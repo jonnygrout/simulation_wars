@@ -2,8 +2,8 @@ import cls
 import simsim
 
 # makes battle simulations for fantesy monsters
-team1 = []
-team2 = []
+team1 = set()
+team2 = set()
 
 def int_put(question, num=True):
         if Hi == "don't print":
@@ -25,9 +25,13 @@ def custom_monster():
     Cna = int_put("What it your custom monster's name? ", False)
     Ct = int_put("What team is your monster on, 1, or 2? ")
     Cnu = int_put("How many of this monster do you want on that team? ")
+    if Cr == "no":
+        Cr = False
+    if Cr == "yes":
+        Cr = True
     if Ct == 1:
         for x in range(Cnu):
-            team1.append(cls.custom(Ch, CAr, CAc, Cp, Cat, Cna, Cr))
+            team1.add(cls.Custom(Ch, CAr, CAc, Cp, Cat, Cna, Cr))
         
 
 
@@ -50,27 +54,27 @@ while cu == "yes":
 # making lists of the cls and number of thoose cls for each team
 if Go_1 != 0:
     for x in range(Go_1):
-        team1.append(cls.goblin())
+        team1.add(cls.Goblin())
 if Go_2 != 0:
     for x in range(Go_2):
-        team2.append(cls.goblin())
+        team2.add(cls.Goblin())
 if Tr_1 != 0:
     for x in range(Tr_1):
-        team1.append(cls.troll())
+        team1.add(cls.Troll())
 if Tr_2 != 0:
     for x in range(Tr_2):
-        team2.append(cls.troll())
+        team2.add(cls.Troll())
 if Hh_1 != 0:
     for x in range(Hh_1):
-        team1.append(cls.helmed_horror())
+        team1.add(cls.Knight())
 if Hh_2 != 0:
     for x in range(Hh_2):
-        team2.append(cls.helmed_horror())
+        team2.add(cls.Knight())
 if Men_1 != 0:
     for x in range(Men_1):
-        team1.append(cls.man())
+        team1.add(cls.Man())
 if Men_2 != 0:
     for x in range(Men_2):
-        team2.append(cls.man())
+        team2.add(cls.Man())
 
 simsim.simulate_battle(team1, team2)

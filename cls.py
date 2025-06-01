@@ -1,53 +1,44 @@
-class goblin:
+class Monster:
+    health = 10
+    armor = 10
+    accuracy = 0
+    power = 5
+    attacks = 1
+    kills = 0
+    name = "Monster"
+    ranged = False
+    def __repr__(self):
+        return self.name
+    
+class Goblin(Monster):
     health = 7
     armor = 11
     accuracy = 2
     power = 3
-    attacks = 1
-    kills = 0
     name = "Goblin"
-    ranged = False
-    ranged = False
-    def __repr__(self):
-        return "Goblin"
     
-class troll:
+class Troll(Monster):
     health = 20
     armor = 14
     accuracy = 4
     power = 15
-    attacks = 1
-    kills = 0
     name = "Troll"
-    ranged = False
-    def __repr__(self):
-        return "Troll"
-    
-class helmed_horror:
+
+class Knight(Monster):
     health = 15
     armor = 16
     accuracy = 8
     power = 8
-    attacks = 1
-    kills = 0
     name = "Helmed Horror"
-    ranged = False
-    def __repr__(self):
-        return "Helmed Horror"
 
-class man:
+class Man(Monster):
     health = 10
     armor = 13
     accuracy = 3
     power = 7
-    attacks = 1
-    kills = 0
     name = "Man"
-    ranged = False
-    def __repr__(self):
-        return "Man"
 
-class custom:
+class Custom(Monster):
     def __init__(self, shealth, sarmor, saccuracy, spower, sattacks, sname, sranged):
         self.health = shealth
         self.armor = sarmor
@@ -57,6 +48,3 @@ class custom:
         self.name = sname
         self.ranged = sranged
         self.kills = 0
-    ranged = False
-    def __repr__(self):
-        return f"{self.name}"
