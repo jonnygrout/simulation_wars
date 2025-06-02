@@ -50,7 +50,7 @@ def custom_monster():
         
 def add_extra(type, number):
     if type in cls.globals():
-        for x in number:
+        for x in range(number):
             team1.add(globals()[type])
 
 # gets numbers for both sides troops, including if there are custom units

@@ -25,9 +25,9 @@ def simulate_battle(team1, team2):
         if attacker.power > 1000:
             dam =  random.randint(attacker.power - 500, attacker.power + 500)
         if attacker.damage_type in defender.resist:
-            dam = 2*(dam/3)
+            dam = 1*(dam/3)
         if attacker.damage_type in defender.weak_to:
-            dam = 4*(dam/3)
+            dam = 5*(dam/3)
         return dam
         
 

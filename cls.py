@@ -55,3 +55,19 @@ class Custom(Monster):
         self.damage_type = sdam_type
         self.resist = sresist
         self.weak_to = sweak
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
