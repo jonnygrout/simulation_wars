@@ -16,11 +16,12 @@ def int_put(question, num=True):
 
 def custom_monster():
     global team1, team2
-    Ch = int_put("What is it's health, goblins are 7, men are 10, trolls are 20, what's yours? ")
-    CAr = int_put("What is it's armor, it goes from 0 to 40, 10 is average, what is yours? ")
-    CAc = int_put("What is it's accuracy, it goes from -20 to 20, men are 3, what's yours? ")
-    Cp = int_put("What is it's damage, men are 7, goblins are 3, trolls are 15, what's yours? ")
-    Cat = int_put("How many attacks can your monster make, normal is 1, what's yours? ")
+    Ch = int_put("What is it's health, goblins are 7, men are 10, trolls are 20 ")
+    CAr = int_put("What is it's armor, it goes from 0 to 40, 10 is average ")
+    CAc = int_put("What is it's accuracy, it goes from -20 to 20, men are 3 ")
+    Cp = int_put("What is it's damage, men are 7, goblins are 3, trolls are 15 ")
+    Cat = int_put("How many attacks can your monster make, normal is 1 ")
+    Cdt = int_put(f"What type of damage does your monster do? it can be any of these: {simsim.damages} ", False)
     Cr = int_put("Is your monster ranged? ", False)
     Cna = int_put("What it your custom monster's name? ", False)
     Ct = int_put("What team is your monster on, 1, or 2? ")
@@ -31,9 +32,12 @@ def custom_monster():
         Cr = True
     if Ct == 1:
         for x in range(Cnu):
-            team1.add(cls.Custom(Ch, CAr, CAc, Cp, Cat, Cna, Cr))
+            team1.add(cls.Custom(Ch, CAr, CAc, Cp, Cat, Cna, Cr, Cdt))
         
-
+def add_extra(type, number):
+    if type in cls.globals():
+        for x in number:
+            team1.add(globals()[type])
 
 # gets numbers for both sides troops, including if there are custom units
 Hi = input("Hi how are you? ")
@@ -41,11 +45,26 @@ Go_1 = int_put("How many goblins are there in team 1? ")
 Tr_1 = int_put("How many trolls do you want on team 1? ")
 Hh_1 = int_put("How many helmed horrors do you want on team 1? ")
 Men_1 = int_put("How many men do you want on team 1? ")
+Es_1 = int_put("Any others you would like to add to team 1? ", False)
+Es_1n = int_put("How many of them?")
+add_extra(Es_1, Es_1n)
+while Es_1 != "no":
+    Es_1 = int_put("Any others you would like to add to team 1? ", False)
+    Es_1n = int_put("How many of them?")
+    add_extra(Es_1, Es_1n)
 print(" ")
 Go_2 = int_put("How many goblins are there in team 2? ")
 Tr_2 = int_put("How many trolls do you want on team 2? ")
 Hh_2 = int_put("How many helmed horrors do you want on team 2? ")
 Men_2 = int_put("How many men do you want on team 2? ")
+Es_2 = int_put("Any others you would like to add to team 2? ", False)
+Es_2n = int_put("How many of them?")
+add_extra(Es_2, Es_2n)
+while Es_2 != "no":
+    Es_2 = int_put("Any others you would like to add to team 2? ", False)
+    Es_2n = int_put("How many of them?")
+    add_extra(Es_2, Es_2n)
+
 cu = int_put("Would you like to make a custom monster? ", False)
 while cu == "yes":
     custom_monster()
@@ -76,6 +95,8 @@ if Men_1 != 0:
 if Men_2 != 0:
     for x in range(Men_2):
         team2.add(cls.Man())
+if Es_1 != "no":
+
 
 team1, team2, team1f, rond, team1fh, team2fh, team2f = simsim.simulate_battle(team1, team2)
 if not team1:

@@ -1,10 +1,11 @@
 import random
 import statistics
-
+damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2):
 
     def damage(amount):
+        damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
         if amount == 1:
             return 1
         if amount == 2:
@@ -120,5 +121,5 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
             print("-"*len(header))
             for x in winteamf:
                 print(f"{x.name:<{maxname}} | {x.health:>3}  | {x.kills}")
-                
+
         return None

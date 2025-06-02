@@ -7,6 +7,7 @@ class Monster:
     kills = 0
     name = "Monster"
     ranged = False
+    damage_type = "slash"
     def __repr__(self):
         return self.name
     
@@ -23,6 +24,7 @@ class Troll(Monster):
     accuracy = 4
     power = 15
     name = "Troll"
+    damage_type = "smash"
 
 class Knight(Monster):
     health = 15
@@ -39,7 +41,7 @@ class Man(Monster):
     name = "Man"
 
 class Custom(Monster):
-    def __init__(self, shealth, sarmor, saccuracy, spower, sattacks, sname, sranged):
+    def __init__(self, shealth, sarmor, saccuracy, spower, sattacks, sname, sranged, sdam_type):
         self.health = shealth
         self.armor = sarmor
         self.accuracy = saccuracy
@@ -48,3 +50,4 @@ class Custom(Monster):
         self.name = sname
         self.ranged = sranged
         self.kills = 0
+        self.damage_type = sdam_type
