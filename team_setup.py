@@ -77,4 +77,17 @@ if Men_2 != 0:
     for x in range(Men_2):
         team2.add(cls.Man())
 
-simsim.simulate_battle(team1, team2)
+team1, team2, team1f, rond, team1fh, team2fh, team2f = simsim.simulate_battle(team1, team2)
+if not team1:
+    print("team 2 won!")
+    ht = input("would you like level 0, 1, or 2 table stats stats on your army? ")
+    hs = input("would you like level 0, 1, or 2 percentage stats stats on your army? ")
+    simsim.stats(team2, team2f, rond, int(ht), int(hs), team2fh, team1f)
+
+if not team2:
+    war = False
+    print("team 1 won!")
+    ht = input("would you like level 0, 1, or 2 table stats stats on your army? ")
+    hs = input("would you like level 0, 1, or 2 percentage stats stats on your army? ")
+    simsim.stats(team1, team1f, rond, int(ht), int(hs), team1fh, team2f)
+simsim.stats
