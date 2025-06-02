@@ -8,6 +8,8 @@ class Monster:
     name = "Monster"
     ranged = False
     damage_type = "slash"
+    resist = []
+    weak_to = []
     def __repr__(self):
         return self.name
     
@@ -41,7 +43,7 @@ class Man(Monster):
     name = "Man"
 
 class Custom(Monster):
-    def __init__(self, shealth, sarmor, saccuracy, spower, sattacks, sname, sranged, sdam_type):
+    def __init__(self, shealth, sarmor, saccuracy, spower, sattacks, sname, sranged, sdam_type, sresist, sweak):
         self.health = shealth
         self.armor = sarmor
         self.accuracy = saccuracy
@@ -51,3 +53,5 @@ class Custom(Monster):
         self.ranged = sranged
         self.kills = 0
         self.damage_type = sdam_type
+        self.resist = sresist
+        self.weak_to = sweak

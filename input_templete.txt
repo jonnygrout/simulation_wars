@@ -1,0 +1,57 @@
+don't print
+team 1 goblins
+team 1 trolls
+team 1 knights
+team 1 men
+team 1 other: no or other name
+team 1 other number
+team 1 other: no or other name
+team 1 other number
+team 2 goblins
+team 2 trolls
+team 2 knights
+team 2 men
+team 2 other: no or other name
+team 2 other number
+team 2 other: no or other name
+team 2 other number
+custom monster: yes or no
+custom monster health
+custom monster armor
+custom monster accuracy
+custom monster damage
+custom monster attack number
+custom monster damage type
+custom monster range
+custom monster name
+custom monster resist: yes or no
+custom monster resist
+custom monster resist: yes or no
+custom monster resist
+custom monster weakness: yes or no
+custom monster weakness
+custom monster weakness: yes or no
+custom monster weakness
+custom monster team
+custom monster number
+custom monster: yes or no
+custom monster health
+custom monster armor
+custom monster accuracy
+custom monster damage
+custom monster attack number
+custom monster damage type
+custom monster range
+custom monster name
+custom monster resist: yes or no
+custom monster resist
+custom monster resist: yes or no
+custom monster resist
+custom monster weakness: yes or no
+custom monster weakness
+custom monster weakness: yes or no
+custom monster weakness
+custom monster team
+custom monster number
+table stats: 0, 1, 2
+percentage stats: 0, 1, 2

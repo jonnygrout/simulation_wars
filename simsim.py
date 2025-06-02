@@ -4,26 +4,32 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2):
 
-    def damage(amount):
-        damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
-        if amount == 1:
-            return 1
-        if amount == 2:
-            return random.randint(1, 3)
-        if 3 <= amount <= 10:
-            return random.randint(amount - 2, amount + 2)
-        if 11 <= amount <= 20:
-            return random.randint(amount - 4, amount + 4)
-        if 21 <= amount <= 30:
-            return random.randint(amount - 8, amount + 8)
-        if 31 <= amount <= 50:
-            return random.randint(amount - 12, amount + 12)
-        if 51 <= amount <= 100:
-            return random.randint(amount - 20, amount + 20)
-        if 101 <= amount <= 1000:
-            return random.randint(amount - 50, amount + 50)
-        if amount > 1000:
-            return random.randint(amount - 500, amount + 500)
+    def damage(attacker, defender):
+        dam = 0
+        if attacker.power == 1:
+            dam =  1
+        if attacker.power == 2:
+            dam =  random.randint(1, 3)
+        if 3 <= attacker.power <= 10:
+            dam =  random.randint(attacker.power - 2, attacker.power + 2)
+        if 11 <= attacker.power <= 20:
+            dam =  random.randint(attacker.power - 4, attacker.power + 4)
+        if 21 <= attacker.power <= 30:
+            dam =  random.randint(attacker.power - 8, attacker.power + 8)
+        if 31 <= attacker.power <= 50:
+            dam =  random.randint(attacker.power - 12, attacker.power + 12)
+        if 51 <= attacker.power <= 100:
+            dam =  random.randint(attacker.power - 20, attacker.power + 20)
+        if 101 <= attacker.power <= 1000:
+            dam =  random.randint(attacker.power - 50, attacker.power + 50)
+        if attacker.power > 1000:
+            dam =  random.randint(attacker.power - 500, attacker.power + 500)
+        if attacker.damage_type in defender.resist:
+            dam = 2*(dam/3)
+        if attacker.damage_type in defender.weak_to:
+            dam = 4*(dam/3)
+        return dam
+        
 
     def choose_target(de_team):
         '''returns valid target'''
@@ -44,7 +50,7 @@ def simulate_battle(team1, team2):
                         break
                     target = choose_target(d_team)
                     if (random.randrange(1, 20) + x.accuracy) >= target.armor:
-                        tdamage = damage(x.power)
+                        tdamage = damage(x, target)
                         target.health -= tdamage
                         if target.health <= 0:
                             x.kills += 1
