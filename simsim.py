@@ -1,5 +1,7 @@
 import random
 import statistics
+import math
+
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2):
@@ -31,32 +33,36 @@ def simulate_battle(team1, team2):
         return dam
         
 
-    def choose_target(de_team):
+    def choose_target(de_teamfr, de_team):
         '''returns valid target'''
-        can_hit = de_team
+        can_hit = de_teamfr
         # checks if there are 1 or 2 types of ranged
         if len({x.ranged for x in de_team}) == 2:
             # seting what targets are valid
-            can_hit = [x for x in de_team if x.ranged == False]
+            can_hit = [x for x in de_teamfr if x.ranged == False]
         return random.choice(list(can_hit))
     
-    def team_attack(a_team, d_team):
+    def team_attack(a_teamfr, a_team, a_teamd, d_teamfr, d_team):
             d_team_dead = set()
-            for x in a_team:
+            a_ranged = {w for w in a_team|a_teamd if w.ranged == True}
+            d_teamfrt = set()
+            for x in a_teamfr|a_teamd|a_ranged:
                 for y in range(x.attacks):
-                    d_team_dead.update(x for x in d_team if x.health <= 0)
+                    d_team_dead.update(w for w in d_team if w.health <= 0)
                     d_team = d_team - d_team_dead
+                    d_teamfr -= d_team_dead
                     if not d_team:
                         break
-                    target = choose_target(d_team)
+                    target = choose_target(d_teamfr|d_teamfrt, d_team)
                     if (random.randrange(1, 20) + x.accuracy) >= target.armor:
                         tdamage = damage(x, target)
                         target.health -= tdamage
                         if target.health <= 0:
                             x.kills += 1
+                            d_teamfrt.add(random.choice([x for x in d_team if x.ranged == False]))
                 if not d_team:
                     break
-            return a_team, d_team, d_team_dead
+            return a_team, d_team, d_team_dead, d_teamfr, d_teamfrt
 
     # the actual battle
     team1f = team1
@@ -66,25 +72,36 @@ def simulate_battle(team1, team2):
     war = True
     rond = 0
     while war == True:
+        team1m = {x for x in team1 if x.ranged == False}
+        team2m = {x for x in team2 if x.ranged == False}
+        if len(team1) > 15:
+            team1fr = set()
+            team1frn = round(4*(math.sqrt(len(team1m)/4)))
+            for x in range(team1frn):
+                team1fr.add(random.choice([x for x in team1 if x.ranged == False]))
+        else:
+            team1fr = team1m
+        if len(team2) > 15:
+            team2frn = round(4*(math.sqrt(len(team2m)/4)))
+            team2fr = set()
+            for x in range(team2frn):
+                team2fr.add(random.choice([x for x in team2 if x.ranged == False]))
+        else:
+            team2fr = team2m
         rond += 1
-        
-        team1, team2, team2_dead = team_attack(team1, team2)
-        team1, team2, fred = team_attack(team2|team2_dead, team1)
+        emp = set()
+        team1, team2, team2_dead, team2fr, team2frt = team_attack(team1fr, team1, emp, team2fr, team2)
+        team2fr = team2fr|team2frt
+        team2, team1, fred, team1fr, team1frt = team_attack(team2fr, team2, team2_dead, team1fr, team1)
+        team1fr = team1fr|team1frt
 
-        # checks for winners (team1 or team2 being empty), then displays health of winning team
+        # checks for winners (team1 or team2 being empty)
         if not team1:
             war = False
-            print("team 2 won!")
-            ht = input("would you like level 0, 1, or 2 table stats stats on your army? ")
-            hs = input("would you like level 0, 1, or 2 percentage stats stats on your army? ")
-            stats(team2, team2f, rond, int(ht), int(hs), team2fh, team1f)
 
         if not team2:
             war = False
-            print("team 1 won!")
-            ht = input("would you like level 0, 1, or 2 table stats stats on your army? ")
-            hs = input("would you like level 0, 1, or 2 percentage stats stats on your army? ")
-            stats(team1, team1f, rond, int(ht), int(hs), team1fh, team2f)
+
     return team1, team2, team1f, rond, team1fh, team2fh, team2f
 
 
