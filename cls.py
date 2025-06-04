@@ -33,7 +33,7 @@ class Knight(Monster):
     armor = 16
     accuracy = 8
     power = 8
-    name = "Helmed Horror"
+    name = "Knight"
 
 class Man(Monster):
     health = 10

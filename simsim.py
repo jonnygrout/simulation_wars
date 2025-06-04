@@ -4,9 +4,10 @@ import math
 
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
-def simulate_battle(team1, team2):
+def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None):
 
     def damage(attacker, defender):
+        # randomizes damage
         dam = 0
         if attacker.power == 1:
             dam =  1
@@ -26,6 +27,7 @@ def simulate_battle(team1, team2):
             dam =  random.randint(attacker.power - 50, attacker.power + 50)
         if attacker.power > 1000:
             dam =  random.randint(attacker.power - 500, attacker.power + 500)
+        # resistance and vurablility
         if attacker.damage_type in defender.resist:
             dam = 1*(dam/3)
         if attacker.damage_type in defender.weak_to:
@@ -33,67 +35,85 @@ def simulate_battle(team1, team2):
         return dam
         
 
-    def choose_target(de_teamfr, de_team):
+    def choose_target(d_team_front, d_team):
         '''returns valid target'''
-        can_hit = de_teamfr
-        # checks if there are 1 or 2 types of ranged
-        if len({x.ranged for x in de_team}) == 2:
-            # seting what targets are valid
-            can_hit = [x for x in de_teamfr if x.ranged == False]
+        can_hit = d_team_front
+        # checks if they can hit ranged
+        if True in [x.ranged for x in d_team] and not d_team_front:
+            can_hit = d_team
         return random.choice(list(can_hit))
     
-    def team_attack(a_teamfr, a_team, a_teamd, d_teamfr, d_team):
-            d_team_dead = set()
-            a_ranged = {w for w in a_team|a_teamd if w.ranged == True}
-            d_teamfrt = set()
-            for x in a_teamfr|a_teamd|a_ranged:
-                for y in range(x.attacks):
-                    d_team_dead.update(w for w in d_team if w.health <= 0)
-                    d_team = d_team - d_team_dead
-                    d_teamfr -= d_team_dead
-                    if not d_team:
-                        break
-                    target = choose_target(d_teamfr|d_teamfrt, d_team)
-                    if (random.randrange(1, 20) + x.accuracy) >= target.armor:
-                        tdamage = damage(x, target)
-                        target.health -= tdamage
-                        if target.health <= 0:
-                            x.kills += 1
-                            d_teamfrt.add(random.choice([x for x in d_team if x.ranged == False]))
+    def team_attack(a_team_front, a_team, a_team_dead, d_team_front, d_team):
+        d_team_dead = set()
+        a_ranged = {w for w in a_team|a_team_dead if w.ranged == True}
+        d_teamfront_temp = set()
+        for x in a_team_front|a_team_dead|a_ranged:
+            for y in range(x.attacks):
+                # checks for dead people and removes them
+                d_team_dead.update(w for w in d_team if w.health <= 0)
+                d_team = d_team - d_team_dead
+                d_team_front -= d_team_dead
                 if not d_team:
                     break
-            return a_team, d_team, d_team_dead, d_teamfr, d_teamfrt
+                target = choose_target(d_team_front|d_teamfront_temp, d_team)
+                # checks for a hit and does damage
+                if (random.randrange(1, 20) + x.accuracy) >= target.armor:
+                    tdamage = damage(x, target)
+                    target.health -= tdamage
+                    # checks for dead target and adds kill, then asigns someone to defencive temperary front line, wicth later becomes real front line
+                    if target.health <= 0:
+                        x.kills += 1
+                        if [x for x in d_team if x.ranged == False]:
+                            d_teamfront_temp.add(random.choice([x for x in d_team if x.ranged == False]))
+                        else:
+                            d_teamfront_temp = d_team
+            if not d_team:
+                break
+        return a_team, d_team, d_team_dead, d_team_front, d_teamfront_temp
 
     # the actual battle
-    team1f = team1
-    team2f = team2
-    team1fh = sum(x.health for x in team1)
-    team2fh = sum(x.health for x in team2)
+    team1_full = team1
+    team2_full = team2
+    team1_fullhealth = sum(x.health for x in team1)
+    team2_fullhealth = sum(x.health for x in team2)
     war = True
     rond = 0
+    team1_melee = {x for x in team1 if x.ranged == False}
+    team2_melee = {x for x in team2 if x.ranged == False}
+    if len(team1) > 15:
+        team1_front_num = round(4*(math.sqrt(len(team1_melee)/4)))
+        team1_front = set()
+        while len(team1_front) < team1_front_num and len(team1_melee) > team1_front_num:
+            team1_front.add(random.choice(list(team1_melee)))
+    else:
+        team1_front = team1_melee
+    if len(team2) > 15:
+        team2_front_num = round(4*(math.sqrt(len(team2_melee)/4)))
+        team2_front = set()
+        while len(team2_front) < team2_front_num and len(team2_melee) > team2_front_num:
+            team2_front.add(random.choice(list(team2_melee)))
+    else:
+        team2_front = team2_melee
     while war == True:
-        team1m = {x for x in team1 if x.ranged == False}
-        team2m = {x for x in team2 if x.ranged == False}
-        if len(team1) > 15:
-            team1fr = set()
-            team1frn = round(4*(math.sqrt(len(team1m)/4)))
-            for x in range(team1frn):
-                team1fr.add(random.choice([x for x in team1 if x.ranged == False]))
-        else:
-            team1fr = team1m
-        if len(team2) > 15:
-            team2frn = round(4*(math.sqrt(len(team2m)/4)))
-            team2fr = set()
-            for x in range(team2frn):
-                team2fr.add(random.choice([x for x in team2 if x.ranged == False]))
-        else:
-            team2fr = team2m
+        team1_melee = {x for x in team1 if x.ranged == False}
+        team2_melee = {x for x in team2 if x.ranged == False}
+        if len(team1) <= 15:
+            team1_front = team1
+        if len(team2) <= 15:
+            team2_front = team2
         rond += 1
-        emp = set()
-        team1, team2, team2_dead, team2fr, team2frt = team_attack(team1fr, team1, emp, team2fr, team2)
-        team2fr = team2fr|team2frt
-        team2, team1, fred, team1fr, team1frt = team_attack(team2fr, team2, team2_dead, team1fr, team1)
-        team1fr = team1fr|team1frt
+        team1, team2, team2_dead, team2_front, team2frt = team_attack(team1_front, team1, set(), team2_front, team2)
+        team2, team1, fred, team1_front, team1frt = team_attack(team2_front, team2, team2_dead, team1_front, team1)
+        team2_front = team2_front|team2frt
+        team1_front = team1_front|team1frt
+        team1_melee = [q for q in team1 if q.ranged == False]
+        team2_melee = [z for z in team2 if z.ranged == False]
+        if len(team1) > 15:
+            while len(team1_front) < team1_front_num and len(team1_melee) > team1_front_num:
+                team1_front.add(random.choice(team1_melee))
+        if len(team2) > 15:
+            while len(team2_front) < team2_front_num and len(team2_melee) > team2_front_num:
+                team2_front.add(random.choice([x for x in team2 if x.ranged == False]))
 
         # checks for winners (team1 or team2 being empty)
         if not team1:
@@ -102,7 +122,7 @@ def simulate_battle(team1, team2):
         if not team2:
             war = False
 
-    return team1, team2, team1f, rond, team1fh, team2fh, team2f
+    return team1, team2, team1_full, rond, team1_fullhealth, team2_fullhealth, team2_full
 
 
 def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):

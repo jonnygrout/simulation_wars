@@ -47,11 +47,6 @@ def custom_monster():
     if Ct == 1:
         for x in range(Cnu):
             team1.add(cls.Custom(Ch, CAr, CAc, Cp, Cat, Cna, Cr, Cdt, Cre, Cw))
-        
-def add_extra(type, number):
-    if type in cls.globals():
-        for x in range(number):
-            team1.add(globals()[type])
 
 # gets numbers for both sides troops, including if there are custom units
 Hi = input("Hi how are you? ")
@@ -59,25 +54,11 @@ Go_1 = int_put("How many goblins are there in team 1? ")
 Tr_1 = int_put("How many trolls do you want on team 1? ")
 Hh_1 = int_put("How many knights do you want on team 1? ")
 Men_1 = int_put("How many men do you want on team 1? ")
-Es_1 = int_put("Any others you would like to add to team 1? ", False)
-Es_1n = int_put("How many of them?")
-add_extra(Es_1, Es_1n)
-while Es_1 != "no":
-    Es_1 = int_put("Any others you would like to add to team 1? ", False)
-    Es_1n = int_put("How many of them?")
-    add_extra(Es_1, Es_1n)
 print(" ")
 Go_2 = int_put("How many goblins are there in team 2? ")
 Tr_2 = int_put("How many trolls do you want on team 2? ")
 Hh_2 = int_put("How many knights do you want on team 2? ")
 Men_2 = int_put("How many men do you want on team 2? ")
-Es_2 = int_put("Any others you would like to add to team 2? ", False)
-Es_2n = int_put("How many of them?")
-add_extra(Es_2, Es_2n)
-while Es_2 != "no":
-    Es_2 = int_put("Any others you would like to add to team 2? ", False)
-    Es_2n = int_put("How many of them?")
-    add_extra(Es_2, Es_2n)
 
 cu = int_put("Would you like to make a custom monster? ", False)
 while cu == "yes":
