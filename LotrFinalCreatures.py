@@ -44,7 +44,7 @@ class WoodElfCaptain(Lotrm.WoodElf):
     power = 7
     attacks = 2
     name = "Wood Elf Captain"
-    value = 300
+    value = 390
 
 class WoodElfSwords(Lotrm.WoodElf):
     ranged = False
@@ -136,7 +136,7 @@ class MordorOrcBow(Lotrm.MordorOrc):
     ranged = True
     health = 8
     name = "Mordor Orc Bowman"
-    value = 210
+    value = 220
     damage_type = "stab"
 
 class MordorOrcWarg(Lotrm.MordorOrc):
@@ -154,18 +154,18 @@ class UrukHaiCaptain(Lotrm.UrukHai):
     power = 6
     attacks = 2
     name = "Uruk Hai Captain"
-    value = 250
+    value = 400
 
 class UrukHaiSword(Lotrm.UrukHai):
     name = "Uruk Hai Swordsman"
-    value = 240
+    value = 140
 
 class UrukHaiSpear(Lotrm.UrukHai):
     health = 15
     power = 8
     damage_type = "stab"
     name = "Uruk Hai Spearman"
-    value = 120
+    value = 160
 
 class UrukHaiCrossbow(Lotrm.UrukHai):
     armor = 12
@@ -178,7 +178,7 @@ class UrukHaiWarg(Lotrm.UrukHai):
     health = 18
     power = 12
     name = "Uruk Hai Warg Ridder"
-    value = 190
+    value = 220
 # ----------------------------
 
 class GoblinCaptain(Lotrm.Goblin):
@@ -187,11 +187,11 @@ class GoblinCaptain(Lotrm.Goblin):
     accuracy = 5
     power = 7
     name = "Goblin Captain"
-    value = 1000
+    value = 130
 
 class GoblinSword(Lotrm.Goblin):
     name = "Goblin Swordsman"
-    value = 230
+    value = 70
 
 class GoblinBow(Lotrm.Goblin):
     ranged = True
@@ -208,18 +208,18 @@ class GondorianCaptain(Lotrm.Gondorian):
     power = 8
     attacks = 2
     name = "Gondorian Captain"
-    value = 1000
+    value = 350
 
 class GondorianSword(Lotrm.Gondorian):
     name = "Gondorian Swordsman"
-    value = 140
+    value = 100
 
 class GondorianSpear(Lotrm.Gondorian):
     armor = 14
     accuracy = 5
     power = 6
     name = "Gondorian Spearman"
-    value = 140
+    value = 120
     damage_type = "stab"
 
 class GondorianBow(Lotrm.Gondorian):
@@ -227,7 +227,7 @@ class GondorianBow(Lotrm.Gondorian):
     ranged = True
     damage_type = "stab"
     name = "Gondorian Archer"
-    value = 230
+    value = 240
 # ----------------------------
 
 class NumonoreanCaptain(Lotrm.Numenorean):
@@ -237,11 +237,11 @@ class NumonoreanCaptain(Lotrm.Numenorean):
     power = 11
     attacks = 3
     name = "Numonorean Captain"
-    value = 1000
+    value = 560
 
 class NumenoreanSword(Lotrm.Numenorean):
     name = "Numenorean Swordsman"
-    value = 220
+    value = 130
 
 class NumenoreanSpear(Lotrm.Numenorean):
     power = 7
@@ -249,7 +249,7 @@ class NumenoreanSpear(Lotrm.Numenorean):
     armor = 14
     damage_type = "stab"
     name = "Numenorean Spearman"
-    value = 100
+    value = 150
 
 class NumenoreanBow(Lotrm.Numenorean):
     accuracy = 8
@@ -262,7 +262,7 @@ class NumenoreanCavalry(Lotrm.Numenorean):
     health = 16
     power = 8
     name = "Numenorean Cavalry"
-    value = 120
+    value = 170
 # -----------------------------
 
 class RohirimCaptain(Lotrm.Monster):
@@ -272,7 +272,7 @@ class RohirimCaptain(Lotrm.Monster):
     power = 7
     attacks = 2
     name = "Rohirim Captain"
-    value = 1000
+    value = 400
 
 class Rohirim(Lotrm.Monster):
     health = 15
@@ -280,7 +280,7 @@ class Rohirim(Lotrm.Monster):
     accuracy = 5
     power = 7
     name = "Rohirim"
-    value = 180
+    value = 150
 # -----------------------------
 
 class TrollCaptain(Lotrm.Troll):
@@ -290,7 +290,7 @@ class TrollCaptain(Lotrm.Troll):
     power = 12
     attacks = 2
     name = "Troll Captain"
-    value = 1000
+    value = 810
 
 class MountainTroll(Lotrm.Troll):
     accuracy = 4
@@ -302,13 +302,13 @@ class MountainTroll(Lotrm.Troll):
 class HillTroll(Lotrm.Troll):
     health = 36
     name = "Hill Troll"
-    value = 470
+    value = 350
 
 class CaveTroll(Lotrm.Troll):
     accuracy = 4
     armor = 15
     name = "Cave Troll"
-    value = 570
+    value = 390
 # -----------------------------
 
 class BlackNumonoreanCaptain(Lotrm.BlackNumenorean):
@@ -318,11 +318,11 @@ class BlackNumonoreanCaptain(Lotrm.BlackNumenorean):
     power = 11
     attacks = 3
     name = "Black Numonorean Captain"
-    value = 1000
+    value = 630
 
 class BlackNumenoreanSword(Lotrm.BlackNumenorean):
     name = "Black Numenorean Swordman"
-    value = 240
+    value = 140
 
 class BlackNumenoreanBow(Lotrm.BlackNumenorean):
     accuracy = 8
@@ -338,7 +338,7 @@ class EntCaptain(Lotrm.Monster):
     attacks = 2
     name = "Ent Captain"
     weak_to = ["fire"]
-    value = 1000
+    value = 1250
 
 class Ent(Lotrm.Monster):
     health = 40
@@ -347,35 +347,36 @@ class Ent(Lotrm.Monster):
     power = 18
     damage_type = "smash"
     name = "Ent"
-    value = 350
+    value = 480
     weak_to = ["fire"]
 #----------------------------------
 
 class HaradrimCaptain(Lotrm.Haradrim):
-    health = 24
+    health = 20
     armor = 15
     accuracy = 8
-    power = 11
+    power = 10
     attacks = 2
     name = "Haradrim Captain"
-    value = 1000
+    value = 390
 
 class HaradrimSword(Lotrm.Haradrim):
     name = "Haradrim Swordman"
-    value = 170
+    value = 110
 
 class HaradrimSpear(Lotrm.Haradrim):
     power = 7
     accuracy = 4
     name = "Haradrim Spearman"
-    value = 100
+    value = 120
     damage_type = "stab"
 
 class HaradrimBow(Lotrm.Haradrim):
     accuracy = 5
     ranged = True
     damage_type = "stab"
-    value = 230
+    name = "Haradrim Bowman"
+    value = 240
 
 class HaradrimMumikil(Lotrm.Haradrim):
     health = 45
@@ -396,16 +397,17 @@ class RingWraithCaptain(Lotrm.Ringwraith):
     power = 15
     attacks = 3
     name = "Ringhwraith Captain"
+    value = 1380
 
 class Nazgul(Lotrm.Ringwraith):
     name = "Nazgul"
-    value = 2270
+    value = 710
 
 class NazgulMounted(Lotrm.Ringwraith):
     health = 25
     power = 15
     name = "Mounted Nazgul"
-    value = 2180
+    value = 1100
 # -------------------------------
 
 class DunedianCaptain(Lotrm.Dunedain):
@@ -416,7 +418,7 @@ class DunedianCaptain(Lotrm.Dunedain):
     attacks = 3
     ranged = True
     name = "Dunedain Capatain"
-    value = 560
+    value = 550
 
 class RangerSword(Lotrm.Dunedain):
     ranged = False
