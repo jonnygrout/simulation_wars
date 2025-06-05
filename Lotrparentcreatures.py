@@ -11,6 +11,7 @@ class Monster:
     resist = []
     weak_to = []
     value = 100
+    champion = False
     def __repr__(self):
         return self.name
 
@@ -20,19 +21,19 @@ class Elf(Monster):
     attacks = 2
     power = 4
     accuracy = 6
-    name = "Elf"
+    name = "Elves"
 
 
 class HighElf(Elf):
     armor = 15
     power = 5
-    name = "High Elf"
+    name = "High Elves"
 
 
 class WoodElf(Elf):
     ranged = True
     accuracy = 8
-    name = "Wood Elf"
+    name = "Wood Elves"
 
 
 class Dwarf(Monster):
@@ -40,33 +41,33 @@ class Dwarf(Monster):
     armor = 14
     accuracy = 4
     power = 7
-    name = "Dwarf"
+    name = "Dwarves"
 
 
 class MountainDwarf(Dwarf):
     health = 20
     armor = 16
     power = 9
-    name = "Mountain Dwarf"
+    name = "Mountain Dwarves"
 
 
 class VolcanoDwarf(Dwarf):
     power = 9
     resist = ["fire"]
     accuracy = 5
-    name = "Volcano Dwarf"
+    name = "Volcano Dwarves"
     damage_type = "fire"
 
 
 class Orc(Monster):
     armor = 11
     accuracy = 3
-    name = "Orc"
+    name = "Orcs"
 
 
 class MordorOrc(Orc): 
     armor = 13
-    name = "Mordor Orc"
+    name = "Mordor Orcs"
 
 
 class UrukHai(Orc):
@@ -80,13 +81,13 @@ class UrukHai(Orc):
 class Goblin(Orc):
     health = 6
     power = 4
-    name = "Goblin"
+    name = "Goblins"
 
 
 class Gondorian(Monster):
     armor = 13
     accuracy = 4
-    name = "Gondorian"
+    name = "Gondorians"
 
 
 class Numenorean(Monster):
@@ -94,7 +95,7 @@ class Numenorean(Monster):
     armor = 13
     power = 6
     accuracy = 6
-    name = "Numenorean"
+    name = "Numenoreans"
 
 
 class Rohirim(Monster):
@@ -111,7 +112,7 @@ class Troll(Monster):
     accuracy = 2
     power = 15
     damage_type = "smash"
-    name = "Troll"
+    name = "Trolls"
 
 
 class BlackNumenorean(Monster):
@@ -119,7 +120,7 @@ class BlackNumenorean(Monster):
     armor = 14
     accuracy = 5
     power = 6
-    name = "Black Numenorean"
+    name = "Black Numenoreans"
 
 
 class Ent(Monster):
@@ -128,7 +129,7 @@ class Ent(Monster):
     accuracy = 5
     power = 18
     damage_type = "smash"
-    name = "Ent"
+    name = "Ents"
     weak_to = ["fire"]
 
 
@@ -149,7 +150,7 @@ class Ringwraith(Monster):
     damage_type = "necrotic"
     resist = ["smash", "stab", "slash"]
     weak_to = ["fire"]
-    name = "Ringhwraith"
+    name = "Ringhwraiths"
 
 
 class Dunedain(Monster):

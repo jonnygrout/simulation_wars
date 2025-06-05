@@ -4,7 +4,7 @@ import math
 
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
-def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None):
+def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Champion=None):
 
     def damage(attacker, defender):
         # randomizes damage
@@ -53,20 +53,25 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None):
                 d_team_dead.update(w for w in d_team if w.health <= 0)
                 d_team = d_team - d_team_dead
                 d_team_front -= d_team_dead
+                d_teamfront_temp -= d_team_dead
                 if not d_team:
                     break
                 target = choose_target(d_team_front|d_teamfront_temp, d_team)
                 # checks for a hit and does damage
-                if (random.randrange(1, 20) + x.accuracy) >= target.armor:
+                if (random.randrange(5, 20) + x.accuracy) >= target.armor:
                     tdamage = damage(x, target)
                     target.health -= tdamage
                     # checks for dead target and adds kill, then asigns someone to defencive temperary front line, wicth later becomes real front line
                     if target.health <= 0:
                         x.kills += 1
-                        if [x for x in d_team if x.ranged == False]:
-                            d_teamfront_temp.add(random.choice([x for x in d_team if x.ranged == False]))
-                        else:
-                            d_teamfront_temp = d_team
+                        d_team_melee = [x for x in d_team if x.ranged == False]
+                        if len(d_team_melee) > 15:
+                            if round(4*(math.sqrt(len(d_team_melee)/4))) == len(d_team_front|d_teamfront_temp):
+                                if d_team_melee:
+                                    d_teamfront_temp.add(random.choice(d_team_melee))
+                                else:
+                                    d_teamfront_temp = set(d_team)
+                        d_teamfront_temp = set(d_team_melee)
             if not d_team:
                 break
         return a_team, d_team, d_team_dead, d_team_front, d_teamfront_temp
@@ -83,6 +88,9 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None):
     if len(team1) > 15:
         team1_front_num = round(4*(math.sqrt(len(team1_melee)/4)))
         team1_front = set()
+        if Champion:
+            if Champion.ranged == False:
+                team1_front.add(Champion)
         while len(team1_front) < team1_front_num and len(team1_melee) > team1_front_num:
             team1_front.add(random.choice(list(team1_melee)))
     else:
@@ -97,9 +105,9 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None):
     while war == True:
         team1_melee = {x for x in team1 if x.ranged == False}
         team2_melee = {x for x in team2 if x.ranged == False}
-        if len(team1) <= 15:
+        if len(team1_melee) <= 15:
             team1_front = team1
-        if len(team2) <= 15:
+        if len(team2_melee) <= 15:
             team2_front = team2
         rond += 1
         team1, team2, team2_dead, team2_front, team2frt = team_attack(team1_front, team1, set(), team2_front, team2)
@@ -164,5 +172,11 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
             print("-"*len(header))
             for x in winteamf:
                 print(f"{x.name:<{maxname}} | {x.health:>3}  | {x.kills}")
-
+        if table_level == 3:
+            header = f"{'Creature':<{maxname}} | Number | Average Life | Total Kills"
+            print(header)
+            print("-"*len(header))
+            nltr = list({x.name for x in winteam})
+            for x in nltr:
+                print(f"{x:<{maxname}} | {tracker(winteam, x):^6} | {round(statistics.fmean(y.health for y in winteam if y.name == x)):^12} | {next((y.kills for y in winteam if y.name == x), 0):^10}")
         return None

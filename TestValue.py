@@ -1,35 +1,23 @@
-import simsim
-import Lotrcreatures
-import LotrFinalCreatures
-import statistics
-
-def valuetester(creature):
-    average_value = []
-    for t in range(8):
-        value = []
-        for y in range(8):
-            health = []
-            for w in range(8):
-                Orcs = set()
-                Other = set()
-                for x in range(50):
-                    Orcs.add(LotrFinalCreatures.MordorOrcSword())
-                    Other.add(creature())
-                Orcs, Others, Orcsf, rond, Orcsfh, Otherfh, Otherf = simsim.simulate_battle(Orcs, Other)
-                if not Orcs:
-                    ahs = sum(y.health for y in Other)
-                    ahp = round(1/(1-(ahs/Otherfh)), 2)
-                    health.append(ahp)
-                if not Other:
-                    ahs = sum(w.health for w in Orcs)
-                    ahp = round(1/(1-(ahs/Orcsfh)), 2)
-                    health.append(-1*ahp)
-
-            value.append(round(statistics.fmean(health)*100))
-
-        average_value.append(round(statistics.fmean(value), -1))
-    aavalue = round(statistics.fmean(average_value), -1)
-    print(f"{creature.name} : {aavalue-10}")
-
-for b in range(len(LotrFinalCreatures.all_creatures)):
-    valuetester(LotrFinalCreatures.all_creatures[b])
+import LotrFinalCreatures as L
+def string_lotr(string):
+    nr = [x for x in L.all_creatures if x.name == string]
+    return nr[0]
+t1v = 0
+t2v = 0
+names = [x.name for x in L.all_creatures]
+while True:
+    t1 = (input(f"What else would you like on team 1? {names}"))
+    t1n = (int(input(f"How many of them? ")))
+    t1e = input("Would you like to add more to team 1? ")
+    t1v += string_lotr(t1).value * t1n
+    if t1e == "no":
+        break
+while True:
+    t2 = (input(f"What else would you like on team 2? {names}"))
+    t2n = (int(input(f"How many of them? ")))
+    t2e = input("Would you like to add more to team 2? ")
+    t2v += string_lotr(t2).value * t2n
+    if t2e == "no":
+        break
+print(f"Team 1 value: {t1v}")
+print(f"Team 2 value: {t2v}")

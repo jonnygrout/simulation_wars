@@ -1,57 +1,122 @@
-don't print
-team 1 goblins
-team 1 trolls
-team 1 knights
-team 1 men
-team 1 other: no or other name
-team 1 other number
-team 1 other: no or other name
-team 1 other number
-team 2 goblins
-team 2 trolls
-team 2 knights
-team 2 men
-team 2 other: no or other name
-team 2 other number
-team 2 other: no or other name
-team 2 other number
-custom monster: yes or no
-custom monster health
-custom monster armor
-custom monster accuracy
-custom monster damage
-custom monster attack number
-custom monster damage type
-custom monster range
-custom monster name
-custom monster resist: yes or no
-custom monster resist
-custom monster resist: yes or no
-custom monster resist
-custom monster weakness: yes or no
-custom monster weakness
-custom monster weakness: yes or no
-custom monster weakness
-custom monster team
-custom monster number
-custom monster: yes or no
-custom monster health
-custom monster armor
-custom monster accuracy
-custom monster damage
-custom monster attack number
-custom monster damage type
-custom monster range
-custom monster name
-custom monster resist: yes or no
-custom monster resist
-custom monster resist: yes or no
-custom monster resist
-custom monster weakness: yes or no
-custom monster weakness
-custom monster weakness: yes or no
-custom monster weakness
-custom monster team
-custom monster number
-table stats: 0, 1, 2
-percentage stats: 0, 1, 2
+Elves
+-------------------------
+High Elves
+-------------------------
+High Elf Captain
+High Elf Dual Swordsman
+High Elf Spearman
+High Elf Archer
+High Elf Cavalry
+
+-------------------------
+Wood Elves
+-------------------------
+Wood Elf Captain
+Wood Elf Dual Swordsman
+Wood Elf Archer
+
+
+Dwarves
+-------------------------
+Mountain Dwarves
+-------------------------
+Mountain Dwarf Captain
+Mountain Dwarf Axeman
+Mountain Dwarf Dreadnaught : 444        
+Mountain Dwarf Chariot
+Mountain Dwarf Crossbowman
+
+-------------------------
+Volcano Dwarves
+-------------------------
+Volcano Dwarf Captain
+Volcano Dwarf Berserker
+
+
+Orcs
+-------------------------
+Mordor Orcs
+-------------------------
+Mordor Orc Captain
+Mordor Orc Swordman
+Mordor Orc Spearman
+Mordor Orc Archer
+Mordor Orc Warg Ridder
+
+-------------------------
+Uruk Hai
+-------------------------
+Uruk Hai Captain
+Uruk Hai Swordman
+Uruk Hai Spearman
+Uruk Hai Crossbowman
+Uruk Hai Warg Ridder
+
+-------------------------
+Goblins
+-------------------------
+Goblin Leader
+Goblin Swordman
+Goblin Archer
+
+
+-------------------------
+Gondorians
+-------------------------
+Gondorian Captain
+Gondorian Swordman
+Gondorian Spearman
+Gondorian Archer
+
+-------------------------
+Numenoreans
+-------------------------
+Numonorean Captain
+Numenorean Swordman
+Numenorean Spearman
+Numenorean Archer
+Numenorean Cavalry
+
+-------------------------
+Trolls
+-------------------------
+Troll King
+Mountain Troll
+Hill Troll
+Cave Troll
+
+-------------------------
+Black Numenoreans
+-------------------------
+Black Numonorean Captain
+Black Numenorean Swordman : 333
+Black Numenorean Archer
+
+-------------------------
+Rohirim
+-------------------------
+Rohirrim Captain
+Rohirrim Cavalry
+
+-------------------------
+Haradrim
+-------------------------
+Haradrim Captain
+Haradrim Swordman
+Haradrim Spearman
+Haradrim Archer
+Mumikil
+
+-------------------------
+Ringhwraiths
+-------------------------
+Witch-King of Angmar
+Nazgul
+Mounted Nazgul
+
+-------------------------
+Dunedain
+-------------------------
+Dunedain Captain
+Dunedain Swordman
+Dunedain Archer

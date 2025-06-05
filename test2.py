@@ -1,5 +1,5 @@
 import LotrFinalCreatures as L
-import simsim
+import battlesim
 num = 2000
 team1a = 0
 team2a = 0
@@ -10,7 +10,7 @@ for x in range(num):
         team1.add(L.MordorOrcSword())
     for x in range(32):
         team2.add(L.MountainDwarfChariot())
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = simsim.simulate_battle(team1, team2)
+    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2)
     team1a += len(team1)
     team2a += len(team2)
 print(f"team 1: {team1a/num}")
