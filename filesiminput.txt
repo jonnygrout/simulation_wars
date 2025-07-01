@@ -1,1 +1,1 @@
-clear && /usr/bin/python3 "/Users/jonny/Simlulation Fight/team_setup.py" < input.txt
+clear && /usr/bin/python3 "/Users/jonny/Simlulation Fight/crea_asbly.py" < input.txt

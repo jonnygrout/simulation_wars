@@ -1,4 +1,4 @@
-import LotrFinalCreatures as L
+import Creatures.LotrFinalCreatures as L
 def string_lotr(string):
     nr = [x for x in L.all_creatures if x.name == string]
     return nr[0]

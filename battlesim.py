@@ -41,7 +41,13 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         # checks if they can hit ranged
         if True in [x.ranged for x in d_team] and not d_team_front:
             can_hit = d_team
-        return random.choice(list(can_hit))
+        target =  random.choice(list(can_hit))
+        while target.ranged == True and False in [x.ranged for x in d_team]:
+            if True in [x.ranged for x in d_team] and not d_team_front:
+                can_hit = d_team
+            target =  random.choice(list(can_hit))
+        return target
+
     
     def team_attack(a_team_front, a_team, a_team_dead, d_team_front, d_team):
         d_team_dead = set()
@@ -58,7 +64,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
                     break
                 target = choose_target(d_team_front|d_teamfront_temp, d_team)
                 # checks for a hit and does damage
-                if (random.randrange(5, 20) + x.accuracy) >= target.armor:
+                if (random.randrange(5, 18) + x.accuracy) >= target.armor:
                     tdamage = damage(x, target)
                     target.health -= tdamage
                     # checks for dead target and adds kill, then asigns someone to defencive temperary front line, wicth later becomes real front line
@@ -152,10 +158,13 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
             dhm = round(winteamh/len(winteamf))
             ahs = sum(x.health for x in winteam)
             ahp = round((1-(ahs/winteamh))*100, 1)
-            print(f"The average life of your alive creatures is {ahm}, your starting army had average life of {dhm}, you have lost {abs(ahp)} or your army's health total.")
+            print(f"The average life of your alive creatures is {ahm}, your starting army had average life of {dhm}, you have lost {abs(ahp)} of your army's health total.")
             print("These are your alive units:")
-            for x in (x.name for x in winteam):
+            alive_types = set(y.name for y in winteam)
+            alu = set()
+            for x in alive_types|alu:
                 print(f"{x:<{maxname}} : {tracker(winteam, x)}")
+                alu.add(x)
             dhse = sum(x.health for x in loseteam)
             print(f"You won in {rond} rounds, which means you dealt an average of {abs(round(dhse/rond, 1))} damage a round.")
 
@@ -163,20 +172,27 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
             header = f"{'Creature':<{maxname}} | Life | Kills"
             print(header)
             print("-"*len(header))
-            for x in winteam:
+            for x in sorted(winteam, key=lambda w: (w.name)):
                 print(f"{x.name:<{maxname}} | {x.health:>3}  | {x.kills}")
 
         if table_level == 2:
-            header = f"{'Creature':<{maxname}} | Life | Kills"
-            print(header)
-            print("-"*len(header))
-            for x in winteamf:
-                print(f"{x.name:<{maxname}} | {x.health:>3}  | {x.kills}")
-        if table_level == 3:
-            header = f"{'Creature':<{maxname}} | Number | Average Life | Total Kills"
-            print(header)
-            print("-"*len(header))
-            nltr = list({x.name for x in winteam})
-            for x in nltr:
-                print(f"{x:<{maxname}} | {tracker(winteam, x):^6} | {round(statistics.fmean(y.health for y in winteam if y.name == x)):^12} | {next((y.kills for y in winteam if y.name == x), 0):^10}")
+            if len(winteamf) < 15:
+                header = f"{'Creature':<{maxname}} | Life | Kills"
+                print(header)
+                print("-"*len(header))
+                for x in sorted(winteam, key=lambda w: (w.name, w.kills), reverse=True):
+                    print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
+                for x in sorted((y for y in winteamf if y.health < 1), key=lambda w: (w.name, w.kills), reverse=True):
+                    print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
+            else:
+                header = f"{'Creature':<{maxname}} | Number | Average Life | Total Kills"
+                print(header)
+                print("-"*len(header))
+                nlt = list(x.name for x in winteam)
+                nltr = []
+                for y in nlt:
+                    if y not in nltr:
+                        nltr.append(y)
+                for x in nltr:
+                    print(f"{x:<{maxname}} | {tracker(winteamf, x):^6} | {round(statistics.fmean(y.health for y in winteamf if y.name == x)):^12} | {sum((y.kills for y in winteamf if y.name == x), 0):^10}")
         return None

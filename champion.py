@@ -1,6 +1,6 @@
-import LotrFinalCreatures as L
+import Creatures.LotrFinalCreatures as L
 import battlesim
-import Lotrparentcreatures as Lp
+import Creatures.Lotrparentcreatures as Lp
 t1 = []
 t1n = []
 t2 = []

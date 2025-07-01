@@ -1,4 +1,4 @@
-import LotrFinalCreatures as L
+import Creatures.LotrFinalCreatures as L
 import battlesim
 num = 2000
 team1a = 0

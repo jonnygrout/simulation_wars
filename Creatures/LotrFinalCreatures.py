@@ -1,25 +1,23 @@
-import Lotrparentcreatures as Lotrm
+import Creatures.Lotrparentcreatures as Lotrm
 
 class HighElfCaptain(Lotrm.HighElf):
-    health = 18
-    armor = 15
+    health = 22
     accuracy = 10
     power = 7
     attacks = 3
     name = "High Elf Captain"
-    value = 380
+    value = 360
 
 class HighElfSwords(Lotrm.HighElf):
     health = 15
     attacks = 3
     name = "High Elf Dual Swordsman"
-    value = 270
+    value = 250
 
 class HighElfSpear(Lotrm.HighElf):
     power = 7
-    armor = 15
     name = "High Elf Spearman"
-    value = 220
+    value = 200
     damage_type = "stab"
 
 class HighElfBow(Lotrm.HighElf):
@@ -27,14 +25,14 @@ class HighElfBow(Lotrm.HighElf):
     health = 10
     accuracy = 8
     name = "High Elf Archer"
-    value = 310
+    value = 290
     damage_type = "stab"
 
 class HighElfCavalry(Lotrm.HighElf):
     health = 17
     power = 8
     name = "High Elf Cavalry"
-    value = 270
+    value = 250
 # ---------------------------
 
 class WoodElfCaptain(Lotrm.WoodElf):
@@ -44,18 +42,18 @@ class WoodElfCaptain(Lotrm.WoodElf):
     power = 7
     attacks = 2
     name = "Wood Elf Captain"
-    value = 390
+    value = 360
 
 class WoodElfSwords(Lotrm.WoodElf):
     ranged = False
     attacks = 3
     name = "Wood Elf Dual Swordsman"
-    value = 220
+    value = 200
 
 class WoodElfBow(Lotrm.WoodElf):
     accuracy = 15
     name = "Wood Elf Archer"
-    value = 320
+    value = 300
     damage_type = "stab"
 #------------------------------
 
@@ -65,32 +63,32 @@ class MountainDwarfCaptain(Lotrm.MountainDwarf):
     accuracy = 6
     power = 12
     name = "Mountain Dwarf Captain"
-    value = 710
+    value = 670
 
 class MountainDwarfAxe(Lotrm.MountainDwarf):
     power = 12
     name = "Mountain Dwarf Axeman"
-    value = 290
+    value = 270
 
 class MountainDwarfDreadnaught(Lotrm.MountainDwarf):
     health = 25
     power = 7
     damage_type = "smash"
     name = "Mountain Dwarf Dreadnaught"
-    value = 240
+    value = 220
 
 class MountainDwarfChariot(Lotrm.MountainDwarf):
     health = 35
     power = 12
     name = "Mountain Dwarf Chariot"
-    value = 450
+    value = 420
 
 class MountainDwarfCrossbow(Lotrm.MountainDwarf):
     health = 15
     accuracy = 6
     ranged = True
     name = "Mountain Dwarf Crossbowman"
-    value = 300
+    value = 280
     damage_type = "stab"
 #---------------------------------
 
@@ -208,7 +206,7 @@ class GondorianCaptain(Lotrm.Gondorian):
     power = 8
     attacks = 2
     name = "Gondorian Captain"
-    value = 350
+    value = 320
 
 class GondorianSword(Lotrm.Gondorian):
     name = "Gondorian Swordman"
@@ -230,39 +228,39 @@ class GondorianBow(Lotrm.Gondorian):
     value = 240
 # ----------------------------
 
-class NumonoreanCaptain(Lotrm.Numenorean):
-    health = 22
-    armor = 17
-    accuracy = 10
-    power = 11
+class NumenoreanCaptain(Lotrm.Numenorean):
+    health = 28
+    armor = 15
+    accuracy = 12
+    power = 12
     attacks = 3
     name = "Numonorean Captain"
-    value = 560
+    value = 570
 
 class NumenoreanSword(Lotrm.Numenorean):
     name = "Numenorean Swordman"
-    value = 130
+    value = 260
 
 class NumenoreanSpear(Lotrm.Numenorean):
-    power = 7
-    accuracy = 7
-    armor = 14
+    power = 10
+    accuracy = 10
+    health = 18
     damage_type = "stab"
     name = "Numenorean Spearman"
-    value = 150
+    value = 310
 
 class NumenoreanBow(Lotrm.Numenorean):
     accuracy = 8
     ranged = True
     damage_type = "stab"
     name = "Numenorean Archer"
-    value = 260
+    value = 310
 
 class NumenoreanCavalry(Lotrm.Numenorean):
-    health = 16
-    power = 8
+    health = 20
+    power = 13
     name = "Numenorean Cavalry"
-    value = 170
+    value = 370
 # -----------------------------
 
 class RohirrimCaptain(Lotrm.Rohirim):
@@ -272,11 +270,11 @@ class RohirrimCaptain(Lotrm.Rohirim):
     power = 7
     attacks = 2
     name = "Rohirrim Captain"
-    value = 400
+    value = 360
 
 class Rohirrim(Lotrm.Rohirim):
     name = "Rohirrim Cavalry"
-    value = 150
+    value = 140
 # -----------------------------
 
 class TrollCaptain(Lotrm.Troll):
@@ -286,28 +284,28 @@ class TrollCaptain(Lotrm.Troll):
     power = 12
     attacks = 2
     name = "Troll King"
-    value = 810
+    value = 760
 
 class MountainTroll(Lotrm.Troll):
     accuracy = 4
     armor = 15
     power = 17
     name = "Mountain Troll"
-    value = 410
+    value = 780
 
 class HillTroll(Lotrm.Troll):
     health = 36
     name = "Hill Troll"
-    value = 350
+    value = 330
 
 class CaveTroll(Lotrm.Troll):
     accuracy = 4
     armor = 15
     name = "Cave Troll"
-    value = 390
+    value = 350
 # -----------------------------
 
-class BlackNumonoreanCaptain(Lotrm.BlackNumenorean):
+class BlackNumenoreanCaptain(Lotrm.BlackNumenorean):
     health = 22
     armor = 18
     accuracy = 10
@@ -318,12 +316,12 @@ class BlackNumonoreanCaptain(Lotrm.BlackNumenorean):
 
 class BlackNumenoreanSword(Lotrm.BlackNumenorean):
     name = "Black Numenorean Swordman"
-    value = 140
+    value = 320
 
 class BlackNumenoreanBow(Lotrm.BlackNumenorean):
     accuracy = 8
     name = "Black Numenorean Archer"
-    value = 150
+    value = 280
 # ------------------------------
 
 class EntCaptain(Lotrm.Ent):
@@ -333,11 +331,11 @@ class EntCaptain(Lotrm.Ent):
     power = 20
     attacks = 2
     name = "Ent Leader"
-    value = 1250
+    value = 1200
 
 class Ent(Lotrm.Ent):
     name = "Ent"
-    value = 480
+    value = 460
 #----------------------------------
 
 class HaradrimCaptain(Lotrm.Haradrim):
@@ -386,17 +384,17 @@ class RingWraithCaptain(Lotrm.Ringwraith):
     power = 15
     attacks = 3
     name = "Witch-King of Angmar"
-    value = 1380
+    value = 1320
 
 class Nazgul(Lotrm.Ringwraith):
     name = "Nazgul"
-    value = 710
+    value = 680
 
 class NazgulMounted(Lotrm.Ringwraith):
     health = 25
     power = 15
     name = "Mounted Nazgul"
-    value = 1100
+    value = 1600
 # -------------------------------
 
 class DunedainCaptain(Lotrm.Dunedain):
@@ -407,22 +405,22 @@ class DunedainCaptain(Lotrm.Dunedain):
     attacks = 3
     ranged = True
     name = "Dunedain Captain"
-    value = 550
+    value = 520
 
 class DunedainSword(Lotrm.Dunedain):
     ranged = False
     armor = 15
     health = 17
     name = "Dunedain Swordman"
-    value = 310
+    value = 280
 
 class DunedainBow(Lotrm.Dunedain):
     name = "Dunedain Archer"
-    value = 350
+    value = 330
 # -------------------------------
 
 all_creatures = [HighElfCaptain, HighElfSwords, HighElfSpear, HighElfBow, HighElfCavalry, WoodElfCaptain, WoodElfSwords, WoodElfBow, MountainDwarfCaptain, MountainDwarfAxe, MountainDwarfDreadnaught, MountainDwarfChariot,
                  MountainDwarfCrossbow, VolcanoDwarfCaptain, VolcanoDwarfBroadsword, MordorOrcCaptain, MordorOrcSword, MordorOrcSpear, MordorOrcBow, MordorOrcWarg, UrukHaiCaptain, UrukHaiSword, UrukHaiSpear, UrukHaiCrossbow,
-                 UrukHaiWarg, GoblinCaptain, GoblinSword, GoblinBow, GondorianCaptain, GondorianSword, GondorianSpear, GondorianBow, NumonoreanCaptain, NumenoreanSword, NumenoreanSpear, NumenoreanBow, NumenoreanCavalry,
-                 RohirrimCaptain, Rohirrim, TrollCaptain, MountainTroll, HillTroll, CaveTroll, BlackNumonoreanCaptain, BlackNumenoreanSword, BlackNumenoreanBow, EntCaptain, Ent, HaradrimCaptain, HaradrimSword, HaradrimSpear, HaradrimBow, HaradrimMumikil,
+                 UrukHaiWarg, GoblinCaptain, GoblinSword, GoblinBow, GondorianCaptain, GondorianSword, GondorianSpear, GondorianBow, NumenoreanCaptain, NumenoreanSword, NumenoreanSpear, NumenoreanBow, NumenoreanCavalry,
+                 RohirrimCaptain, Rohirrim, TrollCaptain, MountainTroll, HillTroll, CaveTroll, BlackNumenoreanCaptain, BlackNumenoreanSword, BlackNumenoreanBow, EntCaptain, Ent, HaradrimCaptain, HaradrimSword, HaradrimSpear, HaradrimBow, HaradrimMumikil,
                  RingWraithCaptain, Nazgul, NazgulMounted, DunedainCaptain, DunedainSword, DunedainBow]

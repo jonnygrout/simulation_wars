@@ -11,6 +11,7 @@ class Monster:
     resist = []
     weak_to = []
     value = 100
+    dname = "Monster"
     champion = False
     def __repr__(self):
         return self.name
@@ -91,10 +92,11 @@ class Gondorian(Monster):
 
 
 class Numenorean(Monster):
-    health = 13
-    armor = 13
-    power = 6
-    accuracy = 6
+    health = 18
+    armor = 14
+    power = 8
+    accuracy = 8
+    attacks = 2
     name = "Numenoreans"
 
 
@@ -116,10 +118,11 @@ class Troll(Monster):
 
 
 class BlackNumenorean(Monster):
-    health = 13
+    health = 18
     armor = 14
-    accuracy = 5
-    power = 6
+    accuracy = 7
+    power = 10
+    attacks = 2
     name = "Black Numenoreans"
 
 

@@ -1,4 +1,4 @@
-import cls
+import Creatures.cls as cls
 import battlesim
 
 # makes battle simulations for fantesy monsters

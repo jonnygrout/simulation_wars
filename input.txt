@@ -1,8 +1,12 @@
-Numonorean Captain
-Elendil
-Numenorean Swordsman
-4
-no
-Mordor Orc Spearman
+Haradrim Spearman
 10
-no
+High Elf Dual Swordsman
+10
+Wood Elf Archer
+1
+Haradrim Spearman
+10
+Haradrim Archer
+20
+Mumikil
+5
