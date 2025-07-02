@@ -2,7 +2,7 @@ import Creatures.LotrFinalCreatures as L
 import Creatures.Lotrparentcreatures as Lp
 import battlesim
 
-def dname(cr, re=False):
+def dname(cr:str, re=False):
     crn = ""
     for y in cr:
         if re == True:
@@ -42,7 +42,7 @@ def battlesetup(team1, team1v, team2, team2v):
                 else:
                     y_name = dname(y.name)
                     y_name += " "
-                    print(f"{y_name:-<{max([len(z.dname)+1 for z in x.__subclasses__()])}} : {y.value:<{32}}")
+                    print(f"{y_name:-<{max([len(z.name)+1 for z in x.__subclasses__()])}} : {y.value:<{32}}")
             print(space)
         return None
 
@@ -88,4 +88,4 @@ def battlesetup(team1, team1v, team2, team2v):
         print("team 2 won!")
         battlesim.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
 
-battlesetup(set(), 10000, set(), 10000)
+battlesetup(set(), 1000, set(), 1000)

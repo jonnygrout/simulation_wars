@@ -5,7 +5,6 @@ import math
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Champion=None):
-
     def damage(attacker, defender):
         # randomizes damage
         dam = 0
