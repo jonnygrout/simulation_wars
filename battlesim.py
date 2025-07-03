@@ -1,3 +1,10 @@
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["plotext"]
+# ///
+
+import plotext as plt
+import time
 import random
 import statistics
 import math
@@ -49,6 +56,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
 
     
     def team_attack(a_team_front, a_team, a_team_dead, d_team_front, d_team):
+        r = 0
         d_team_dead = set()
         a_ranged = {w for w in a_team|a_team_dead if w.ranged == True}
         d_teamfront_temp = set()
@@ -61,6 +69,8 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
                 d_teamfront_temp -= d_team_dead
                 if not d_team:
                     break
+                # if not d_team_front|d_teamfront_temp:
+                #     break
                 target = choose_target(d_team_front|d_teamfront_temp, d_team)
                 # checks for a hit and does damage
                 if (random.randrange(5, 18) + x.accuracy) >= target.armor:
@@ -70,13 +80,15 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
                     if target.health <= 0:
                         x.kills += 1
                         d_team_melee = [x for x in d_team if x.ranged == False]
-                        if len(d_team_melee) > 15:
+                        if len(d_team_melee) > 15: # and r < round(8*(math.sqrt(len(d_team_melee)/4))):
                             if round(4*(math.sqrt(len(d_team_melee)/4))) == len(d_team_front|d_teamfront_temp):
                                 if d_team_melee:
                                     d_teamfront_temp.add(random.choice(d_team_melee))
+                                    r += 1
                                 else:
                                     d_teamfront_temp = set(d_team)
-                        d_teamfront_temp = set(d_team_melee)
+                        else:
+                            d_teamfront_temp = set(d_team_melee)
             if not d_team:
                 break
         return a_team, d_team, d_team_dead, d_team_front, d_teamfront_temp
@@ -88,6 +100,17 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
     team2_fullhealth = sum(x.health for x in team2)
     war = True
     rond = 0
+    roundp = []
+    t1h = []
+    t2h = []
+    plt.subplots(1, 2)
+    plt.subplot(1, 1)
+    plt.title("Team 1 Total Health")
+    plt.subplot(1, 2)
+    plt.title("Team 2 Total Health")
+    plt.main()
+    plt.xlabel("Round")
+    plt.ylabel("Health")
     team1_melee = {x for x in team1 if x.ranged == False}
     team2_melee = {x for x in team2 if x.ranged == False}
     if len(team1) > 15:
@@ -114,6 +137,18 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             team1_front = team1
         if len(team2_melee) <= 15:
             team2_front = team2
+        roundp.append(rond)
+        t1h.append(sum(x.health for x in team1))
+        t2h.append(sum(x.health for x in team2))
+        plt.clear_data()
+        plt.subplot(1, 1)
+        plt.plot(roundp, t1h)
+        plt.ylim(0, max(t1h[0], t2h[0]))
+        plt.subplot(1, 2)
+        plt.plot(roundp, t2h)
+        plt.ylim(0, max(t1h[0], t2h[0]))
+        plt.clear_terminal()
+        plt.show()
         rond += 1
         team1, team2, team2_dead, team2_front, team2frt = team_attack(team1_front, team1, set(), team2_front, team2)
         team2, team1, fred, team1_front, team1frt = team_attack(team2_front, team2, team2_dead, team1_front, team1)
@@ -134,6 +169,8 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
 
         if not team2:
             war = False
+        
+        time.sleep(5)
 
     return team1, team2, team1_full, rond, team1_fullhealth, team2_fullhealth, team2_full
 
@@ -173,25 +210,36 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
             print("-"*len(header))
             for x in sorted(winteam, key=lambda w: (w.name)):
                 print(f"{x.name:<{maxname}} | {x.health:>3}  | {x.kills}")
+            lose = input("would you like to see the other team's stats? (y/n) ")
+            if lose == "y":
+                for x in sorted(loseteam, key=lambda w: (w.name)):
+                    print(f"{x.name:<{maxname}} | {x.health:>3}  | {x.kills}")
 
         if table_level == 2:
-            if len(winteamf) < 15:
-                header = f"{'Creature':<{maxname}} | Life | Kills"
-                print(header)
-                print("-"*len(header))
-                for x in sorted(winteam, key=lambda w: (w.name, w.kills), reverse=True):
-                    print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
-                for x in sorted((y for y in winteamf if y.health < 1), key=lambda w: (w.name, w.kills), reverse=True):
-                    print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
-            else:
-                header = f"{'Creature':<{maxname}} | Number | Average Life | Total Kills"
-                print(header)
-                print("-"*len(header))
-                nlt = list(x.name for x in winteam)
-                nltr = []
-                for y in nlt:
-                    if y not in nltr:
-                        nltr.append(y)
-                for x in nltr:
-                    print(f"{x:<{maxname}} | {tracker(winteamf, x):^6} | {round(statistics.fmean(y.health for y in winteamf if y.name == x)):^12} | {sum((y.kills for y in winteamf if y.name == x), 0):^10}")
+
+            def high_tables(team, teamf):
+                if len(teamf) < 15:
+                    header = f"{'Creature':<{maxname}} | Life | Kills"
+                    print(header)
+                    print("-"*len(header))
+                    for x in sorted(team, key=lambda w: (w.name, w.kills), reverse=True):
+                        print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
+                    for x in sorted((y for y in teamf if y.health < 1), key=lambda w: (w.name, w.kills), reverse=True):
+                        print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
+                else:
+                    header = f"{'Creature':<{maxname}} | Number | Average Life | Total Kills"
+                    print(header)
+                    print("-"*len(header))
+                    nlt = list(x.name for x in team)
+                    nltr = []
+                    for y in nlt:
+                        if y not in nltr:
+                            nltr.append(y)
+                    for x in nltr:
+                        print(f"{x:<{maxname}} | {tracker(teamf, x):^6} | {round(statistics.fmean(y.health for y in teamf if y.name == x)):^12} | {sum((y.kills for y in teamf if y.name == x), 0):^10}")
+
+            high_tables(winteam, winteamf)
+            lose = input("Would you like to see the other team's stats? (y/n) ")
+            if lose == "y":
+                high_tables(loseteam, loseteam)
         return None

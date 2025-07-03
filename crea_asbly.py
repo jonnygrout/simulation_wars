@@ -14,21 +14,20 @@ def dname(cr:str, re=False):
                 y = "."
             crn += y
     return crn
-        
-def battlesetup(team1, team1v, team2, team2v):
-    def print_names_values(type):
+
+def print_creatures(type:int, allowed:list=[], forbiden:list=[]):
+        '''type 1: names, type 2: names and values'''
         space = "" \
             ""
-        teir3 = [Lp.Elf, Lp.Dwarf, Lp.Orc]
-        teir2 = [Lp.Gondorian, Lp.Numenorean, Lp.Troll, Lp.BlackNumenorean, Lp.Rohirim, Lp.Ent, Lp.Haradrim, Lp.Ringwraith, Lp.Dunedain]
-        for w in teir3:
-            print(f"{w.name:<40}")
-            teir2names(w.__subclasses__(), type)
-            print(space*2)
+        teir2 = [Lp.HighElf, Lp.WoodElf, Lp.MountainDwarf, Lp.VolcanoDwarf, Lp.MordorOrc, Lp.UrukHai, Lp.Goblin, Lp.Gondorian, Lp.Numenorean, Lp.Troll, Lp.BlackNumenorean, Lp.Rohirim, Lp.Ent, Lp.Haradrim, Lp.Ringwraith, Lp.Dunedain]
+        if allowed:
+            teir2 = allowed
+        if forbiden:
+            teir2 = [x for x in teir2 if x not in forbiden]
         teir2names(teir2, type)
         return None
 
-    def teir2names(teir2, type):
+def teir2names(teir2:list, type:int):
         block = "-"*32
         space = "" \
         ""
@@ -37,20 +36,22 @@ def battlesetup(team1, team1v, team2, team2v):
             print(f"{x.name:<{32}}")
             print(block)
             for y in x.__subclasses__():
+                y_name = dname(y.name)
+                y_name += " "
                 if type == 1:
-                    print(f"{y.name:<{32}}")
+                    print(f"{y_name:<{32}}")
                 else:
-                    y_name = dname(y.name)
-                    y_name += " "
                     print(f"{y_name:-<{max([len(z.name)+1 for z in x.__subclasses__()])}} : {y.value:<{32}}")
             print(space)
         return None
 
-    def string_lotr(string):
+def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[]):
+
+    def string_lotr(string:str):
         nr = [x for x in L.all_creatures if x.name == dname(string, re=True)]
         return nr[0]
 
-    def assemble_team(team1, total_value):
+    def assemble_team(team1:set, total_value:int):
         if not team1:
             value = total_value
         if total_value == 0:
@@ -59,11 +60,14 @@ def battlesetup(team1, team1v, team2, team2v):
         t2n = []
         team2 = set()
         t2_value = 0
-        print("Here are your choices, with the names and values:" \
+        input("Here are your choices, with the names and values:" \
         "")
-        print_names_values(2)
+        print_creatures(2, allowed=allowed, forbiden=forbiden)
         while True:
-            t2 = (string_lotr(input(f"You have {value-t2_value} money left to spend. What type of creature would you like on this team? ")))
+            t2 = input(f"You have {value-t2_value} money left to spend. What type of creature would you like on this team? ")
+            if t2 == "no":
+                break
+            t2 = string_lotr(t2)
             t2n = (int(input(f"How many of them? ")))
             ra = 0
             while ra != t2n:
@@ -78,14 +82,18 @@ def battlesetup(team1, team1v, team2, team2v):
                 break
         return team2
 
-    team1 = assemble_team(team1, team1v)
-    team2 = assemble_team(team2, team2v)
+    if not team1:
+        team1 = assemble_team(team1, team1v)
+    if not team2:
+        team2 = assemble_team(team2, team2v)
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2)
+    input("Stats:")
     if team1:
         print("team 1 won!")
         battlesim.stats(team1, team1f, rond, 2, 2, team1fh, team2f)
     if team2:
         print("team 2 won!")
         battlesim.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
+    return team1, team2
 
-battlesetup(set(), 1000, set(), 1000)
+# battlesetup(set(), 5000, set(), 5000)

@@ -45,9 +45,9 @@ class WoodElfCaptain(Lotrm.WoodElf):
     armor = 13
     accuracy = 15
     power = 7
-    attacks = 2
+    attacks = 3
     name = "Wood Elf Captain"
-    value = 360
+    value = 390
     
 
 class WoodElfSwords(Lotrm.WoodElf):

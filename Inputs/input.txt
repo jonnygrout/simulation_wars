@@ -1,12 +1,6 @@
-Haradrim Spearman
-10
-High Elf Dual Swordsman
-10
-Wood Elf Archer
-1
-Haradrim Spearman
-10
-Haradrim Archer
+Haradrim.Spearman
 20
-Mumikil
-5
+Haradrim.Archer
+10
+Haradrim.Spearman
+80
