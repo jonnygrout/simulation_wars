@@ -1,6 +1,6 @@
 import Creatures.LotrFinalCreatures as L
 import Creatures.Lotrparentcreatures as Lp
-import battlesim
+import battlesim2
 
 def dname(cr:str, re=False):
     crn = ""
@@ -86,14 +86,14 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         team1 = assemble_team(team1, team1v)
     if not team2:
         team2 = assemble_team(team2, team2v)
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2)
+    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim2.simulate_battle(team1, team2)
     input("Stats:")
     if team1:
         print("team 1 won!")
-        battlesim.stats(team1, team1f, rond, 2, 2, team1fh, team2f)
+        battlesim2.stats(team1, team1f, rond, 2, 2, team1fh, team2f)
     if team2:
         print("team 2 won!")
-        battlesim.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
+        battlesim2.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
     return team1, team2
 
 # battlesetup(set(), 5000, set(), 5000)

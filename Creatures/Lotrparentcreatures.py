@@ -11,7 +11,9 @@ class Monster:
     resist = []
     weak_to = []
     value = 100
-    dname = "Monster"
+    speed = 0
+    attacked = False
+    attack_counter = 0
     champion = False
     def __repr__(self):
         return self.name
