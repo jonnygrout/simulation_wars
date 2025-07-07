@@ -94,9 +94,14 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
     def ranged_team_attack(ateam, dteam):
         arange = [x for x in ateam if x.ranged == True]
         for x in arange:
-            for y in x.attacks:
-                target = random.choice([x for x in dteam if x.health > 0])
-                attack(x, target)
+            for y in range(x.attacks):
+                if [x for x in dteam if x.health > 0]:
+                    target = random.choice([x for x in dteam if x.health > 0])
+                    attack(x, target)
+                else:
+                    break
+            if not [x for x in dteam if x.health > 0]:
+                break
 
 
     def melee_attack(t1_f, t2_f, t1aa=False, t2aa=False):
@@ -128,7 +133,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         global team1_front, team2_front
         attacker.attacked = True
         attacker.attack_counter -= 1
-        if random.randint(5, 18) + attacker.accuracy >= defender.armor:
+        if random.randint(1, 20) + attacker.accuracy >= defender.armor:
             tdamage = damage(attacker, defender)
             defender.health -= tdamage
             if defender.health <= 0:
