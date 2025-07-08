@@ -1,7 +1,5 @@
 import random
 import crea_asbly as ca
-import Creatures.LotrFinalCreatures as Lotr
-import Creatures.Lotrparentcreatures as Lp
 import TestValue as tv
 
 

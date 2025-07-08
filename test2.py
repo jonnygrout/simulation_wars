@@ -5,9 +5,11 @@
 
 import plotext as plt
 
-pizza_t = ["Hawian", "Hawian", "MEGA PINEAPPLE"]
-boys = [100, 100, 100]
-girls = [50, 55, 51]
 
-plt.simple_multiple_bar(pizza_t, [boys, girls], labels=["Boys", "Girls"])
+pizzas = ["Sausage", "Pepperoni", "Mushrooms", "Cheese", "Chicken", "Beef"]
+percentages1 = [14, 36, 11]
+p2 = [8, 7, 4]
+
+plt.bar(pizzas, percentages1+p2, orientation = "horizontal", width = 2 / 5) # or in short orientation = 'h'
+plt.title("Most Favoured Pizzas in the World")
 plt.show()

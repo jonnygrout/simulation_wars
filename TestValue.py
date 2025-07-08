@@ -1,4 +1,3 @@
-import Creatures.LotrFinalCreatures as L
 import crea_asbly
 import jsonclasses as js
 

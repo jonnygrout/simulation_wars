@@ -118,14 +118,14 @@ creatures = {
         attacks = 2,
         name = "Numenoreans",
     ),
-    "Rohirrim":
+    "Rohirrims":
     dict(
         aainherits = "Monster",
         health = 12,
         armor = 13,
         accuracy = 6,
         power = 9,
-        name = "Rohirrim",
+        name = "Rohirrims",
     ),
     "Troll":
     dict(
@@ -148,7 +148,7 @@ creatures = {
         attacks = 2,
         name = "Black Numenoreans",
     ),
-    "Ent":
+    "Ents":
     dict(
         aainherits = "Monster",
         health = 50,
@@ -179,7 +179,7 @@ creatures = {
         attacks = 2,
         damage_type = "necrotic",
         resist = ["smash", "stab", "slash"],
-        name = "Ringwraiths",
+        name = "Ringwraith",
     ),
     "Dunedain":
     dict(
@@ -535,7 +535,7 @@ health = 33,
     ),
     "RohirrimCaptain":
     dict(
-        aainherits = "Rohirrim",
+        aainherits = "Rohirrims",
 health = 38,
     armor = 16,
     accuracy = 9,
@@ -545,7 +545,7 @@ health = 38,
     ),
     "Rohirrim":
     dict(
-        aainherits = "Rohirrim",
+        aainherits = "Rohirrims",
 name = "Rohirrim Cavalry",
     value = 290,
     ),
@@ -615,7 +615,7 @@ ranged = True,
     ),
     "EntCaptain":
     dict(
-        aainherits = "Ent",
+        aainherits = "Ents",
 health = 70,
     armor = 15,
     accuracy = 12,
@@ -626,7 +626,7 @@ health = 70,
     ),
     "Ent":
     dict(
-        aainherits = "Ent",
+        aainherits = "Ents",
 name = "Ent",
     value = 1680,
     ),

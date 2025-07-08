@@ -1,11 +1,9 @@
-import Creatures.LotrFinalCreatures as L
-import Creatures.Lotrparentcreatures as Lp
 import battlesim
 import jsonclasses
 
 def teamadd(team:set, num, cre):
     for x in range(num):
-        team.add(jsonclasses.cre_dict[cre]())
+        team.add(jsonclasses.Monster(jsonclasses.inherit(cre, jsonclasses.cre_dict)))
     return team
 
 def dname(cr:str, re=False):
@@ -25,7 +23,7 @@ def print_creatures(type:int, allowed:list=[], forbiden:list=[]):
         '''type 1: names, type 2: names and values'''
         space = "" \
             ""
-        teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Rohirim", "Ent", "Haradrim", "Ringwraith", "Dunedain"]
+        teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Rohirrims", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
         if allowed:
             teir2 = allowed
         if forbiden:
@@ -39,23 +37,21 @@ def teir2names(teir2:list, type:int):
         ""
         for x in teir2:
             print(block)
-            print(f"{x.name:<{32}}")
+            print(f"{x:<{32}}")
             print(block)
-            for y in [w["name"] for w in jsonclasses.cre_dict if w["aainherit"] == y]:
-                y_name = dname(y.name)
+            for y in [w for w in jsonclasses.cre_dict if jsonclasses.cre_dict[w]["aainherits"] == x]:
+                y_name = dname(jsonclasses.cre_dict[y]["name"])
                 y_name += " "
                 if type == 1:
                     print(f"{y_name:<{32}}")
                 else:
-                    print(f"{y_name:-<{max([len(z.name)+1 for z in x.__subclasses__()])}} : {y.value:<{32}}")
+                    val = jsonclasses.cre_dict[y]["value"]
+                    maxim = max([len(jsonclasses.cre_dict[c]["name"])+1 for c in jsonclasses.cre_dict if jsonclasses.cre_dict[c]["aainherits"] == x])
+                    print(f"{y_name:-<{maxim}} : {val:<{32}}")
             print(space)
         return None
 
 def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[]):
-
-    def string_lotr(string:str):
-        nr = [x for x in L.all_creatures if x.name == dname(string, re=True)]
-        return nr[0]
 
     def assemble_team(team1:set, total_value:int):
         if not team1:
@@ -73,16 +69,17 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
             t2 = input(f"You have {value-t2_value} money left to spend. What type of creature would you like on this team? ")
             if t2 == "no":
                 break
-            t2 = string_lotr(t2)
+            li = [x for x in jsonclasses.cre_dict if jsonclasses.cre_dict[x]["name"] == dname(t2, re=True)]
+            t2 = li[0]
             t2n = (int(input(f"How many of them? ")))
             ra = 0
             while ra != t2n:
-                if t2_value+t2.value > value:
+                if t2_value + jsonclasses.cre_dict[t2]["value"] > value:
                     print("You can't have that many of that creature, so we added as many as we could before you ran out of money, try to buy something not so expensive.")
                     break
                 else:
-                    t2_value += t2.value
-                    team2.add(t2())
+                    t2_value += jsonclasses.cre_dict[t2]["value"]
+                    teamadd(team2, 1, t2)
                     ra += 1
             if value-t2_value < 20:
                 break
@@ -92,7 +89,7 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         team1 = assemble_team(team1, team1v)
     if not team2:
         team2 = assemble_team(team2, team2v)
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=False)
+    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2)
     input("Stats:")
     if team1:
         print("team 1 won!")

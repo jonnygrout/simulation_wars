@@ -13,8 +13,8 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Champion=None, stats=True):
     def sleep(am):
-        sl = (2/(am+20))*300
-        time.sleep(sl)
+        sl = (2/(am+20))*600
+        #time.sleep(sl)
 
     def damage(attacker, defender):
         # randomizes damage
@@ -75,12 +75,6 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         team1_front = frontline(team1, tot=tot)
         team2_front = frontline(team2, tot=tot)
         return team1_front, team2_front
-
-    def horlin(num):
-        if hh > num:
-            plt.horizontal_line(num, color="Black")
-            return True
-        return False
     
     def check_dead(team:set, team_f:set, teamd = set, guy=False):
         if guy:
@@ -151,27 +145,46 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         return tdamage
 
     # the actual battle
-    team1_full = team1
-    team2_full = team2
+    team1_full = frozenset(x for x in team1)
+    team2_full = frozenset(x for x in team2)
     team1_fullhealth = sum(x.health for x in team1)
     team2_fullhealth = sum(x.health for x in team2)
     team1_front, team2_front = assemble_fronts()
     war = True
     rond = 1
     roundp = []
-    fln = []
-    asdf = 0
     if stats:
         t1names = {x.name for x in team1}
         t2names = {x.name for x in team2}
-        bar_titles = ["Health", "Damage", "Number", "Value"]
         bar_labels = []
         bar_h = []
         bar_d = []
         bar_n = []
         bar_v = []
-        for x in t1names|t2names:
-            bar_labels.append(x)
+        bar_h2 = []
+        bar_d2 = []
+        bar_n2 = []
+        bar_v2 = []
+        b1hc = []
+        b1dc = []
+        b1nc = []
+        b1adc = []
+        b2hc = []
+        b2dc = []
+        b2nc = []
+        b2adc = []
+        for y in t1names:
+            bar_labels.append(f"1: {y}")
+            bar_h.append(sum(x.health for x in team1 if x.name == y))
+            bar_d.append(sum(x.power for x in team1 if x.name == y))
+            bar_n.append(len([x for x in team1 if x.name == y]))
+            bar_v.append(round((sum(x.value for x in team1 if x.name == y)/sum(x.value for x in team1))*100))
+        for y in t2names:
+            bar_labels.append(f"2: {y}")
+            bar_h2.append(sum(x.health for x in team2 if x.name == y))
+            bar_d2.append(sum(x.power for x in team2 if x.name == y))
+            bar_n2.append(len([x for x in team2 if x.name == y]))
+            bar_v2.append(round((sum(x.value for x in team2 if x.name == y)/sum(x.value for x in team1))*100))
         t1h = []
         t2h = []
         t1d = []
@@ -180,43 +193,18 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         t2dt = [0]
         t1h.append(sum(x.health for x in team1))
         t2h.append(sum(x.health for x in team2))
-        for y in bar_labels:
-            bar_h.append(sum(x.health for x in team1 if x.name == y))
-            bar_d.append(sum(x.power for x in team1 if x.name == y))
-            bar_n.append(len([x for x in team1 if x.name == y]))
-            bar_v.append((sum(x.value for x in team1 if x.name == y)/sum(x.value for x in team1))*100)
         ht = max(bar_h)
         dt = max(bar_d)
         nt = max(bar_n)
-        vt = max(bar_v)
-        hd = len(str(max(t1h[0], t2h[0])))
-        dd = len(str(max(t1dt[0], t2dt[0])))
-        hh = max(t1h[0], t2h[0])
         #plt.clear_terminal()
-        plt.subplots(3, 2)
+        plt.subplots(2, 2)
         plt.subplot(1, 1)
         plt.title("Health")
-        plt.xlabel("Round")
-        plt.ylabel("Health")
-        plt.horizontal_line(10)
-        for y in range(0, 10):
-            if horlin(10**y):
-                asdf = 10**y
-            else:
-                break
-        for x in range(1, 10):
-            horlin(asdf*x)
         plt.subplot(1, 2)
         plt.title("Damage")
-        plt.xlabel("Round")
-        plt.ylabel("Damage")
         plt.subplot(2, 1)
-        plt.title("Health")
-        plt.subplot(2, 2)
-        plt.title("Damage")
-        plt.subplot(3, 1)
         plt.title("Number")
-        plt.subplot(3, 2)
+        plt.subplot(2, 2)
         plt.title("Value")
         
     if Suprise != 0:
@@ -237,46 +225,42 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         t1dead = set()
         t2dead = set()
         if stats:
+            b1hc.append(sum(bar_h))
+            b1dc.append(sum(bar_d))
+            b1nc.append(sum(bar_n))
+            b1adc.append(sum(t1d))
+            b2hc.append(sum(bar_h2))
+            b2dc.append(sum(bar_d2))
+            b2nc.append(sum(bar_n2))
+            b2adc.append(sum(t2d))
             bar_h = []
+            bar_h2 = []
             bar_d = []
+            bar_d2 = []
             bar_n = []
-            bar_v = []
+            bar_n2 = []
             roundp.append(rond)
-            if rond != 1:
-                t1h.append(sum(x.health for x in team1))
-                t2h.append(sum(x.health for x in team2))
-                fln.append(min(len(team1_front), len(team2_front)))
-            for y in bar_labels:
+            for y in t1names:
                 bar_h.append(sum(x.health for x in team1 if x.name == y))
                 bar_d.append(sum(x.power for x in team1 if x.name == y))
                 bar_n.append(len([x for x in team1 if x.name == y]))
-                bar_v.append(sum(x.value for x in team1 if x.name == y))
+            for y in t2names:
+                bar_h2.append(sum(x.health for x in team2 if x.name == y))
+                bar_d2.append(sum(x.power for x in team2 if x.name == y))
+                bar_n2.append(len([x for x in team2 if x.name == y]))
             plt.clear_data()
             plt.subplot(1, 1)
-            plt.plot(roundp, t1h, label="Team 1", color="Blue")
-            plt.plot(roundp, t2h, label="Team 2", color="Red")
-            print("1, 1")
-            plt.ylim(0, round(1.5*max(t1h[0], t2h[0]), -1*(hd-1)))
-            plt.xlim(0, None)
-            plt.subplot(1, 2)
-            plt.plot(roundp, t1dt, label="Team1 ", color="Blue")
-            plt.plot(roundp, t2dt, label="Team 2", color="Red")
-            plt.ylim(0, max(round(1.5*max(max(t1dt), max(t2dt), -1*(dd-1))), 10))
-            plt.xlim(0, rond+1)
-            print("1, 2")
-            plt.subplot(2, 1)
-            plt.bar(bar_labels, bar_h, orientation="h", width=0.5)
+            plt.bar(bar_labels, bar_h + bar_h2, label="Health", color="Blue", orientation="h", width=0.6)
             plt.xlim(0, ht)
-            print("2, 1")
-            plt.subplot(2, 2)
-            plt.bar(bar_labels, bar_d, orientation="h", width=0.5)
+            plt.subplot(1, 2)
+            plt.bar(bar_labels, bar_d + bar_d2, label="Damage", color="Blue", orientation="h", width=0.6)
             plt.xlim(0, dt)
-            plt.subplot(3, 1)
-            plt.bar(bar_labels, bar_n, orientation="h", width=0.5)
+            plt.subplot(2, 1)
+            plt.bar(bar_labels, bar_n + bar_n2, label="Number", color="Blue", orientation="h", width=0.6)
             plt.xlim(0, nt)
-            plt.subplot(3, 2)
-            plt.bar(bar_labels, bar_v, orientation="h", width=0.5)
-            print(vt)
+            plt.subplot(2, 2)
+            plt.bar(bar_labels, bar_v + bar_v2, label="Value", color="Blue", orientation="h", width=0.6)
+            plt.xlim(0, 100)
             plt.clear_terminal()
             plt.show()
         rond += 1
@@ -312,9 +296,67 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         
         if stats:
             sleep(max(len(team1_full), len(team2_full)))
-            pass
-            t1dt.append(sum(t1d))
-            t2dt.append(sum(t2d))
+
+    if stats:
+        plt.clear_data()
+        b1hc.append(sum(bar_h))
+        b1dc.append(sum(bar_d))
+        b1nc.append(sum(bar_n))
+        b1adc.append(sum(t1d))
+        b2hc.append(sum(bar_h2))
+        b2dc.append(sum(bar_d2))
+        b2nc.append(sum(bar_n2))
+        b2adc.append(sum(t2d))
+        bar_h = []
+        bar_d = []
+        bar_n = []
+        bar_v = []
+        roundp.append(rond)
+        for y in t1names:
+            bar_h.append(sum(x.health for x in team1 if x.name == y))
+            bar_d.append(sum(x.power for x in team1 if x.name == y))
+            bar_n.append(len([x for x in team1 if x.name == y]))
+        for y in t2names:
+            bar_h2.append(sum(x.health for x in team2 if x.name == y))
+            bar_d2.append(sum(x.power for x in team2 if x.name == y))
+            bar_n2.append(len([x for x in team2 if x.name == y]))
+        plt.clear_data()
+        plt.subplots(3, 3)
+        plt.subplot(1, 1)
+        plt.bar(bar_labels, bar_h + bar_h2, label="Health", color="Green", orientation="h", width=0.5)
+        plt.xlim(0, ht)
+        plt.subplot(1, 2)
+        plt.bar(bar_labels, bar_d + bar_d2, label="Damage", color="Green", orientation="h", width=0.5)
+        plt.xlim(0, dt)
+        plt.subplot(1, 3)
+        plt.bar(bar_labels, bar_n + bar_n2, label="Number", color="Green", orientation="h", width=0.5)
+        plt.xlim(0, nt)
+        plt.subplot(2, 1)
+        plt.bar(bar_labels, bar_v + bar_v2, label="Value", color="Green", orientation="h", width=0.5)
+        plt.xlim(0, 100)
+        plt.subplot(2, 2)
+        plt.plot(roundp, b1hc, label="Team 1", color="Blue")
+        plt.plot(roundp, b2hc, label="Team 2", color="Red")
+        plt.ylim(0, max(max(b1hc), max(b2hc)))
+        plt.title("Health Graph")
+        plt.subplot(2, 3)
+        plt.plot(roundp, b1dc, label="Team 1", color="Blue")
+        plt.plot(roundp, b2dc, label="Team 2", color="Red")
+        plt.ylim(0, max(max(b1dc), max(b2dc)))
+        plt.title("Power Graph")
+        plt.subplot(3, 1)
+        plt.plot(roundp, b1nc, label="Team 1", color="Blue")
+        plt.plot(roundp, b2nc, label="Team 2", color="Red")
+        plt.ylim(0, max(max(b1nc), max(b2nc)))
+        plt.title("Numbers Graph")
+        plt.subplot(3, 2)
+        plt.plot(roundp, b1adc, label="Team 1", color="Blue")
+        plt.plot(roundp, b2adc, label="Team 2", color="Red")
+        plt.ylim(0, max(max(b1adc), max(b2adc)))
+        plt.title("Damage Graph")
+        plt.clear_terminal()
+        plt.show()
+        
 
     return team1, team2, team1_full, rond, team1_fullhealth, team2_fullhealth, team2_full
 
@@ -361,15 +403,16 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
 
         if table_level == 2:
 
-            def high_tables(team, teamf):
+            def high_tables(team, teamf, dead=False):
                 if len(teamf) < 15:
                     header = f"{'Creature':<{maxname}} | Life | Kills"
                     print(header)
                     print("-"*len(header))
                     for x in sorted(team, key=lambda w: (w.name, w.kills), reverse=True):
                         print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
-                    for x in sorted((y for y in teamf if y.health < 1), key=lambda w: (w.name, w.kills), reverse=True):
-                        print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
+                    if not dead:
+                        for x in sorted((y for y in teamf if y.health < 1), key=lambda w: (w.name, w.kills), reverse=True):
+                            print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
                 else:
                     header = f"{'Creature':<{maxname}} | Number | Average Life | Total Kills | Average Kills"
                     print(header)
@@ -385,5 +428,5 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
             high_tables(winteam, winteamf)
             lose = input("Would you like to see the other team's stats? (y/n) ")
             if lose == "y":
-                high_tables(loseteam, loseteam)
+                high_tables(loseteam, loseteam, dead=True)
         return None

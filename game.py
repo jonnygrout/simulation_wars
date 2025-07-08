@@ -1,6 +1,3 @@
-import random
-import battlesim
-import crea_asbly
 import gamestages as gs
 
 
