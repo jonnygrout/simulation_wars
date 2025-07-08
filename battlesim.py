@@ -14,7 +14,7 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Champion=None, stats=True):
     def sleep(am):
         sl = (2/(am+20))*300
-        #time.sleep(sl)
+        time.sleep(sl)
 
     def damage(attacker, defender):
         # randomizes damage

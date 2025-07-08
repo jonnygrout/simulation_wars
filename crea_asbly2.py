@@ -1,7 +1,6 @@
 import Creatures.LotrFinalCreatures as L
 import Creatures.Lotrparentcreatures as Lp
 import battlesim
-import Lotr_Creatures as Lc
 import jsonclasses
 
 def teamadd(team:set, num, cre, dictc=None):
@@ -46,7 +45,7 @@ def teir2names(teir2:list, type:int):
             print(block)
             print(f"{x.name:<{32}}")
             print(block)
-            for y in [w["name"] for w in Lc.creatures if w["aainherit"] == y]:
+            for y in [w["name"] for w in jsonclasses.cre_dict if w["aainherit"] == y]:
                 y_name = dname(y.name)
                 y_name += " "
                 if type == 1:

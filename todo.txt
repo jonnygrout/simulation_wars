@@ -1,8 +1,6 @@
 finish game.py
 finish plotext
 skills?
-test values: dunideain
 
 With Dad:
-classes --> config
 predict what stats matter

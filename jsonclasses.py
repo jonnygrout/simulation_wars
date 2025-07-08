@@ -1,4 +1,5 @@
 import json
+import random
 
 with open("creatures.json", "r") as cre_file:
     cre_dict = json.load(cre_file)
@@ -20,8 +21,8 @@ def inherit(creature, data):
     return cre
 
 class Monster():
-     def __init__(self, dictc):
-        self.health = dictc["health"]
+    def __init__(self, dictc):
+        self.health = dictc["health"] + random.randint(round(-dictc["health"]/3.7), round(dictc["health"]/3.7))
         self.armor = dictc["armor"]
         self.accuracy = dictc["accuracy"]
         self.power = dictc["power"]
@@ -36,3 +37,6 @@ class Monster():
         self.speed = dictc["speed"]
         self.attacked = dictc["attacked"]
         self.attack_counter = dictc["attack_counter"]
+    def __repr__(self):
+        return self.name
+    

@@ -1,7 +1,13 @@
-import battlesim
-import crea_asbly
-import jsonclasses as L
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["plotext"]
+# ///
 
-t = crea_asbly.teamadd(set(), 20, L.Monster, dictc=L.inherit("HighElf", L.cre_dict))
-for x in t:
-    print(x.name)
+import plotext as plt
+
+pizza_t = ["Hawian", "Hawian", "MEGA PINEAPPLE"]
+boys = [100, 100, 100]
+girls = [50, 55, 51]
+
+plt.simple_multiple_bar(pizza_t, [boys, girls], labels=["Boys", "Girls"])
+plt.show()

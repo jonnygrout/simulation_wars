@@ -1,4 +1,88 @@
 {
+  "BlackNumenorean": {
+    "aainherits": "Monster",
+    "accuracy": 11,
+    "armor": 14,
+    "attacks": 2,
+    "health": 20,
+    "name": "Black Numenoreans",
+    "power": 12
+  },
+  "BlackNumenoreanBow": {
+    "aainherits": "BlackNumenorean",
+    "accuracy": 8,
+    "armor": 11,
+    "health": 10,
+    "name": "Black Numenorean Archer",
+    "power": 10,
+    "ranged": true,
+    "value": 1200
+  },
+  "BlackNumenoreanCaptain": {
+    "aainherits": "BlackNumenorean",
+    "accuracy": 13,
+    "armor": 15,
+    "attacks": 3,
+    "health": 48,
+    "name": "Black Numonorean Captain",
+    "power": 14,
+    "value": 2400
+  },
+  "BlackNumenoreanSword": {
+    "aainherits": "BlackNumenorean",
+    "name": "Black Numenorean Swordman",
+    "value": 850
+  },
+  "CaveTroll": {
+    "aainherits": "Troll",
+    "accuracy": 7,
+    "armor": 15,
+    "name": "Cave Troll",
+    "value": 1360
+  },
+  "Dunedain": {
+    "aainherits": "Monster",
+    "accuracy": 9,
+    "armor": 13,
+    "attacks": 2,
+    "health": 13,
+    "name": "Dunedain",
+    "power": 7,
+    "ranged": true
+  },
+  "DunedainBow": {
+    "aainherits": "Dunedain",
+    "health": 10,
+    "name": "Dunedain Archer",
+    "power": 7,
+    "value": 910
+  },
+  "DunedainCaptain": {
+    "aainherits": "Dunedain",
+    "accuracy": 10,
+    "armor": 13,
+    "health": 15,
+    "name": "Dunedain Captain",
+    "power": 9,
+    "ranged": true,
+    "value": 2160
+  },
+  "DunedainSword": {
+    "aainherits": "Dunedain",
+    "armor": 15,
+    "health": 17,
+    "name": "Dunedain Swordman",
+    "ranged": false,
+    "value": 500
+  },
+  "Dwarf": {
+    "aainherits": "Monster",
+    "accuracy": 6,
+    "armor": 14,
+    "health": 15,
+    "name": "Dwarves",
+    "power": 8
+  },
   "Elf": {
     "aainherits": "Monster",
     "accuracy": 8,
@@ -8,11 +92,200 @@
     "name": "Elves",
     "power": 5
   },
+  "Ent": {
+    "aainherits": "Ent",
+    "name": "Ent",
+    "value": 1680
+  },
+  "EntCaptain": {
+    "aainherits": "Ent",
+    "accuracy": 12,
+    "armor": 15,
+    "attacks": 4,
+    "health": 70,
+    "name": "Ent Leader",
+    "power": 18,
+    "value": 3580
+  },
+  "Goblin": {
+    "aainherits": "Orc",
+    "accuracy": 0,
+    "armor": 8,
+    "health": 4,
+    "name": "Goblins",
+    "power": 3
+  },
+  "GoblinBow": {
+    "aainherits": "Goblin",
+    "accuracy": -1,
+    "damage_type": "stab",
+    "health": 2,
+    "name": "Goblin Archer",
+    "ranged": true,
+    "value": 60
+  },
+  "GoblinCaptain": {
+    "aainherits": "Goblin",
+    "accuracy": 5,
+    "armor": 12,
+    "health": 10,
+    "name": "Goblin Leader",
+    "power": 7,
+    "value": 160
+  },
+  "GoblinSword": {
+    "aainherits": "Goblin",
+    "name": "Goblin Swordman",
+    "value": 20
+  },
+  "Gondorian": {
+    "aainherits": "Monster",
+    "accuracy": 5,
+    "armor": 14,
+    "health": 8,
+    "name": "Gondorians",
+    "power": 6
+  },
+  "GondorianBow": {
+    "aainherits": "Gondorian",
+    "armor": 12,
+    "damage_type": "stab",
+    "health": 5,
+    "name": "Gondorian Archer",
+    "ranged": true,
+    "value": 130
+  },
+  "GondorianCaptain": {
+    "aainherits": "Gondorian",
+    "accuracy": 9,
+    "armor": 16,
+    "attacks": 2,
+    "health": 30,
+    "name": "Gondorian Captain",
+    "power": 8,
+    "value": 900
+  },
+  "GondorianSpear": {
+    "aainherits": "Gondorian",
+    "accuracy": 6,
+    "damage_type": "stab",
+    "name": "Gondorian Spearman",
+    "power": 8,
+    "value": 210
+  },
+  "GondorianSword": {
+    "aainherits": "Gondorian",
+    "name": "Gondorian Swordman",
+    "value": 140
+  },
+  "Haradrim": {
+    "aainherits": "Monster",
+    "accuracy": 6,
+    "armor": 12,
+    "health": 8,
+    "name": "Haradrim",
+    "power": 7
+  },
+  "HaradrimBow": {
+    "aainherits": "Haradrim",
+    "accuracy": 5,
+    "armor": 10,
+    "damage_type": "stab",
+    "health": 6,
+    "name": "Haradrim Archer",
+    "power": 6,
+    "ranged": true,
+    "value": 130
+  },
+  "HaradrimCaptain": {
+    "aainherits": "Haradrim",
+    "accuracy": 10,
+    "armor": 15,
+    "attacks": 2,
+    "health": 28,
+    "name": "Haradrim Captain",
+    "power": 8,
+    "value": 830
+  },
+  "HaradrimMumikil": {
+    "aainherits": "Haradrim",
+    "accuracy": 10,
+    "armor": 14,
+    "attacks": 5,
+    "damage_type": "smash",
+    "health": 100,
+    "name": "Mumikil",
+    "power": 12,
+    "resist": [
+      "slash",
+      "smash"
+    ],
+    "value": 9600
+  },
+  "HaradrimSpear": {
+    "aainherits": "Haradrim",
+    "accuracy": 7,
+    "damage_type": "stab",
+    "name": "Haradrim Spearman",
+    "power": 8,
+    "value": 190
+  },
+  "HaradrimSword": {
+    "aainherits": "Haradrim",
+    "name": "Haradrim Swordman",
+    "value": 150
+  },
   "HighElf": {
     "aainherits": "Elf",
     "armor": 15,
     "name": "High Elves",
     "power": 7
+  },
+  "HighElfBow": {
+    "aainherits": "HighElf",
+    "armor": 13,
+    "damage_type": "stab",
+    "health": 10,
+    "name": "High Elf Archer",
+    "ranged": true,
+    "value": 770
+  },
+  "HighElfCaptain": {
+    "aainherits": "HighElf",
+    "accuracy": 11,
+    "attacks": 3,
+    "health": 48,
+    "name": "High Elf Captain",
+    "power": 9,
+    "value": 1550
+  },
+  "HighElfCavalry": {
+    "aainherits": "HighElf",
+    "armor": 14,
+    "health": 28,
+    "name": "High Elf Cavalry",
+    "power": 10,
+    "value": 810
+  },
+  "HighElfSpear": {
+    "aainherits": "HighElf",
+    "accuracy": 9,
+    "damage_type": "stab",
+    "name": "High Elf Spearman",
+    "power": 8,
+    "value": 540
+  },
+  "HighElfSwords": {
+    "aainherits": "HighElf",
+    "name": "High Elf Dual Swordsman",
+    "value": 440
+  },
+  "HillTroll": {
+    "aainherits": "Troll",
+    "armor": 10,
+    "health": 48,
+    "name": "Hill Troll",
+    "value": 1190
   },
   "Monster": {
     "aainherits": null,
@@ -32,5 +305,346 @@
     "speed": 0,
     "value": 100,
     "weak_to": []
+  },
+  "MordorOrc": {
+    "aainherits": "Orc",
+    "armor": 13,
+    "name": "Mordor Orcs"
+  },
+  "MordorOrcBow": {
+    "aainherits": "MordorOrc",
+    "accuracy": 0,
+    "armor": 11,
+    "damage_type": "stab",
+    "health": 5,
+    "name": "Mordor Orc Archer",
+    "power": 5,
+    "ranged": true,
+    "value": 90
+  },
+  "MordorOrcCaptain": {
+    "aainherits": "MordorOrc",
+    "accuracy": 8,
+    "armor": 15,
+    "health": 18,
+    "name": "Mordor Orc Captain",
+    "power": 8,
+    "value": 500
+  },
+  "MordorOrcSpear": {
+    "aainherits": "MordorOrc",
+    "accuracy": 5,
+    "damage_type": "stab",
+    "health": 8,
+    "name": "Mordor Orc Spearman",
+    "value": 130
+  },
+  "MordorOrcSword": {
+    "aainherits": "MordorOrc",
+    "name": "Mordor Orc Swordman",
+    "value": 100
+  },
+  "MordorOrcWarg": {
+    "aainherits": "MordorOrc",
+    "accuracy": 9,
+    "armor": 12,
+    "health": 24,
+    "name": "Mordor Orc Warg Ridder",
+    "power": 12,
+    "value": 770
+  },
+  "MountainDwarf": {
+    "aainherits": "Dwarf",
+    "armor": 16,
+    "health": 18,
+    "name": "Mountain Dwarves"
+  },
+  "MountainDwarfAxe": {
+    "aainherits": "MountainDwarf",
+    "name": "Mountain Dwarf Axeman",
+    "power": 10,
+    "value": 570
+  },
+  "MountainDwarfCaptain": {
+    "aainherits": "MountainDwarf",
+    "accuracy": 10,
+    "armor": 18,
+    "health": 50,
+    "name": "Mountain Dwarf Captain",
+    "power": 12,
+    "value": 2510
+  },
+  "MountainDwarfChariot": {
+    "aainherits": "MountainDwarf",
+    "armor": 15,
+    "health": 48,
+    "name": "Mountain Dwarf Chariot",
+    "power": 14,
+    "value": 1550
+  },
+  "MountainDwarfCrossbow": {
+    "aainherits": "MountainDwarf",
+    "armor": 14,
+    "damage_type": "stab",
+    "health": 10,
+    "name": "Mountain Dwarf Crossbowman",
+    "power": 6,
+    "ranged": true,
+    "value": 210
+  },
+  "MountainDwarfShield": {
+    "aainherits": "MountainDwarf",
+    "armor": 17,
+    "damage_type": "smash",
+    "health": 22,
+    "name": "Mountain Dwarf Shieldman",
+    "power": 5,
+    "value": 440
+  },
+  "MountainTroll": {
+    "aainherits": "Troll",
+    "accuracy": 9,
+    "armor": 14,
+    "name": "Mountain Troll",
+    "power": 14,
+    "value": 1600
+  },
+  "Nazgul": {
+    "aainherits": "RingWraith",
+    "name": "Nazgul",
+    "value": 360
+  },
+  "NazgulMounted": {
+    "aainherits": "RingWraith",
+    "accuracy": 14,
+    "armor": 15,
+    "health": 42,
+    "name": "Mounted Nazgul",
+    "power": 13,
+    "value": 5850
+  },
+  "Numenorean": {
+    "aainherits": "Monster",
+    "accuracy": 10,
+    "armor": 15,
+    "attacks": 2,
+    "health": 22,
+    "name": "Numenoreans",
+    "power": 9
+  },
+  "NumenoreanBow": {
+    "aainherits": "Numenorean",
+    "accuracy": 9,
+    "armor": 13,
+    "damage_type": "stab",
+    "health": 10,
+    "name": "Numenorean Archer",
+    "power": 8,
+    "ranged": true,
+    "value": 1200
+  },
+  "NumenoreanCaptain": {
+    "aainherits": "Numenorean",
+    "accuracy": 14,
+    "armor": 17,
+    "attacks": 3,
+    "health": 55,
+    "name": "Numonorean Captain",
+    "power": 12,
+    "value": 2900
+  },
+  "NumenoreanCavalry": {
+    "aainherits": "Numenorean",
+    "accuracy": 12,
+    "health": 33,
+    "name": "Numenorean Cavalry",
+    "power": 13,
+    "value": 1550
+  },
+  "NumenoreanSpear": {
+    "aainherits": "Numenorean",
+    "accuracy": 11,
+    "damage_type": "stab",
+    "name": "Numenorean Spearman",
+    "power": 11,
+    "value": 890
+  },
+  "NumenoreanSword": {
+    "aainherits": "Numenorean",
+    "name": "Numenorean Swordman",
+    "value": 750
+  },
+  "Orc": {
+    "aainherits": "Monster",
+    "accuracy": 3,
+    "armor": 11,
+    "health": 7,
+    "name": "Orcs"
+  },
+  "RingWraithCaptain": {
+    "aainherits": "RingWraith",
+    "accuracy": 17,
+    "armor": 18,
+    "attacks": 3,
+    "health": 63,
+    "name": "Witch-King of Angmar",
+    "power": 17,
+    "value": 13000
+  },
+  "Ringwraith": {
+    "aainherits": "Monster",
+    "accuracy": 13,
+    "armor": 17,
+    "attacks": 2,
+    "damage_type": "necrotic",
+    "health": 28,
+    "name": "Ringwraiths",
+    "power": 10,
+    "resist": [
+      "smash",
+      "stab",
+      "slash"
+    ]
+  },
+  "Rohirrim": {
+    "aainherits": "Rohirrim",
+    "name": "Rohirrim Cavalry",
+    "value": 290
+  },
+  "RohirrimCaptain": {
+    "aainherits": "Rohirrim",
+    "accuracy": 9,
+    "armor": 16,
+    "attacks": 2,
+    "health": 38,
+    "name": "Rohirrim Captain",
+    "value": 1200
+  },
+  "Troll": {
+    "aainherits": "Monster",
+    "accuracy": 8,
+    "armor": 11,
+    "attacks": 2,
+    "damage_type": "smash",
+    "health": 45,
+    "name": "Trolls",
+    "power": 12
+  },
+  "TrollCaptain": {
+    "aainherits": "Troll",
+    "accuracy": 9,
+    "armor": 13,
+    "attacks": 2,
+    "health": 100,
+    "name": "Troll King",
+    "power": 20,
+    "value": 3900
+  },
+  "UrukHai": {
+    "aainherits": "Orc",
+    "accuracy": 5,
+    "armor": 14,
+    "health": 9,
+    "name": "Uruk Hai",
+    "power": 7
+  },
+  "UrukHaiCaptain": {
+    "aainherits": "UrukHai",
+    "accuracy": 9,
+    "armor": 16,
+    "attacks": 2,
+    "health": 24,
+    "name": "Uruk Hai Captain",
+    "power": 6,
+    "value": 590
+  },
+  "UrukHaiCrossbow": {
+    "aainherits": "UrukHai",
+    "accuracy": 3,
+    "armor": 12,
+    "damage_type": "stab",
+    "health": 6,
+    "name": "Uruk Hai Crossbowman",
+    "power": 5,
+    "ranged": true,
+    "value": 120
+  },
+  "UrukHaiSpear": {
+    "aainherits": "UrukHai",
+    "accuracy": 6,
+    "damage_type": "stab",
+    "name": "Uruk Hai Spearman",
+    "power": 8,
+    "value": 230
+  },
+  "UrukHaiSword": {
+    "aainherits": "UrukHai",
+    "name": "Uruk Hai Swordman",
+    "value": 180
+  },
+  "UrukHaiWarg": {
+    "aainherits": "UrukHai",
+    "accuracy": 10,
+    "armor": 13,
+    "health": 25,
+    "name": "Uruk Hai Warg Ridder",
+    "power": 15,
+    "value": 1050
+  },
+  "VolcanoDwarf": {
+    "aainherits": "Dwarf",
+    "damage_type": "fire",
+    "name": "Volcano Dwarves",
+    "power": 10,
+    "resist": [
+      "fire"
+    ]
+  },
+  "VolcanoDwarfBroadsword": {
+    "aainherits": "VolcanoDwarf",
+    "damage_type": "fire",
+    "name": "Volcano Dwarf Berserker",
+    "value": 400
+  },
+  "VolcanoDwarfCaptain": {
+    "aainherits": "VolcanoDwarf",
+    "accuracy": 9,
+    "armor": 15,
+    "attacks": 2,
+    "damage_type": "fire",
+    "health": 30,
+    "name": "Volcano Dwarf Captain",
+    "power": 15,
+    "value": 1250
+  },
+  "WoodElf": {
+    "aainherits": "Elf",
+    "accuracy": 9,
+    "name": "Wood Elves",
+    "ranged": true
+  },
+  "WoodElfBow": {
+    "aainherits": "WoodElf",
+    "armor": 12,
+    "damage_type": "stab",
+    "health": 10,
+    "name": "Wood Elf Archer",
+    "value": 300
+  },
+  "WoodElfCaptain": {
+    "aainherits": "WoodElf",
+    "accuracy": 15,
+    "attacks": 3,
+    "health": 18,
+    "name": "Wood Elf Captain",
+    "power": 7,
+    "value": 3120
+  },
+  "WoodElfSwords": {
+    "aainherits": "WoodElf",
+    "armor": 14,
+    "name": "Wood Elf Dual Swordsman",
+    "ranged": false,
+    "value": 320
   }
 }
