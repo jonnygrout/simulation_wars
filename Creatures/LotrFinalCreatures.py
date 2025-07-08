@@ -500,8 +500,8 @@ class DunedainBow(Lotrm.Dunedain):
 
 # -------------------------------
 
-all_creatures = [HighElfCaptain, HighElfSwords, HighElfSpear, HighElfBow, HighElfCavalry, WoodElfCaptain, WoodElfSwords, WoodElfBow, MountainDwarfCaptain, MountainDwarfAxe, MountainDwarfShield, MountainDwarfChariot,
-                 MountainDwarfCrossbow, VolcanoDwarfCaptain, VolcanoDwarfBroadsword, MordorOrcCaptain, MordorOrcSword, MordorOrcSpear, MordorOrcBow, MordorOrcWarg, UrukHaiCaptain, UrukHaiSword, UrukHaiSpear, UrukHaiCrossbow,
-                 UrukHaiWarg, GoblinCaptain, GoblinSword, GoblinBow, GondorianCaptain, GondorianSword, GondorianSpear, GondorianBow, NumenoreanCaptain, NumenoreanSword, NumenoreanSpear, NumenoreanBow, NumenoreanCavalry,
-                 RohirrimCaptain, Rohirrim, TrollCaptain, MountainTroll, HillTroll, CaveTroll, BlackNumenoreanCaptain, BlackNumenoreanSword, BlackNumenoreanBow, EntCaptain, Ent, HaradrimCaptain, HaradrimSword, HaradrimSpear, HaradrimBow, HaradrimMumikil,
-                 RingWraithCaptain, Nazgul, NazgulMounted, DunedainCaptain, DunedainSword, DunedainBow]
+all_creatures = ["HighElfCaptain", "HighElfSwords", "HighElfSpear", "HighElfBow", "HighElfCavalry", "WoodElfCaptain", "WoodElfSwords", "WoodElfBow", "MountainDwarfCaptain", "MountainDwarfAxe", "MountainDwarfShield", "MountainDwarfChariot",
+                 "MountainDwarfCrossbow", "VolcanoDwarfCaptain", "VolcanoDwarfBroadsword", "MordorOrcCaptain", "MordorOrcSword", "MordorOrcSpear", "MordorOrcBow", "MordorOrcWarg", "UrukHaiCaptain", "UrukHaiSword", "UrukHaiSpear", "UrukHaiCrossbow",
+                 "UrukHaiWarg", "GoblinCaptain", "GoblinSword", "GoblinBow", "GondorianCaptain", "GondorianSword", "GondorianSpear", "GondorianBow", "NumenoreanCaptain", "NumenoreanSword", "NumenoreanSpear", "NumenoreanBow", "NumenoreanCavalry",
+                 "RohirrimCaptain", "Rohirrim", "TrollCaptain", "MountainTroll", "HillTroll", "CaveTroll", "BlackNumenoreanCaptain", "BlackNumenoreanSword", "BlackNumenoreanBow", "EntCaptain", "Ent", "HaradrimCaptain", "HaradrimSword", "HaradrimSpear",
+                "HaradrimBow", "HaradrimMumikil","RingWraithCaptain", "Nazgul", "NazgulMounted", "DunedainCaptain", "DunedainSword", "DunedainBow"]

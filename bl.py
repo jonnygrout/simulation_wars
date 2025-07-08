@@ -10,8 +10,8 @@ def teamadd(team:set, num, cre):
         team.add(cre())
     return team
 
-t1 = teamadd(set(), 20000, Lotr.HighElfSwords)
-t2 = teamadd(set(), 20000, Lotr.MountainDwarfShield)
+t1 = teamadd(set(), 20000, "HighElfSwords")
+t2 = teamadd(set(), 20000, "MountainDwarfShield")
 
 
 

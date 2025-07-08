@@ -1,14 +1,11 @@
 import Creatures.LotrFinalCreatures as L
 import Creatures.Lotrparentcreatures as Lp
 import battlesim
+import jsonclasses
 
-def teamadd(team:set, num, cre, dictc=None):
-    if dictc:
-        for x in range(num):
-            team.add(cre(dictc))
-    else:
-        for x in range(num):
-            team.add(cre())
+def teamadd(team:set, num, cre):
+    for x in range(num):
+        team.add(jsonclasses.cre_dict[cre]())
     return team
 
 def dname(cr:str, re=False):
@@ -28,7 +25,7 @@ def print_creatures(type:int, allowed:list=[], forbiden:list=[]):
         '''type 1: names, type 2: names and values'''
         space = "" \
             ""
-        teir2 = [Lp.HighElf, Lp.WoodElf, Lp.MountainDwarf, Lp.VolcanoDwarf, Lp.MordorOrc, Lp.UrukHai, Lp.Goblin, Lp.Gondorian, Lp.Numenorean, Lp.Troll, Lp.BlackNumenorean, Lp.Rohirim, Lp.Ent, Lp.Haradrim, Lp.Ringwraith, Lp.Dunedain]
+        teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Rohirim", "Ent", "Haradrim", "Ringwraith", "Dunedain"]
         if allowed:
             teir2 = allowed
         if forbiden:
@@ -44,7 +41,7 @@ def teir2names(teir2:list, type:int):
             print(block)
             print(f"{x.name:<{32}}")
             print(block)
-            for y in x.__subclasses__():
+            for y in [w["name"] for w in jsonclasses.cre_dict if w["aainherit"] == y]:
                 y_name = dname(y.name)
                 y_name += " "
                 if type == 1:
@@ -95,7 +92,6 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         team1 = assemble_team(team1, team1v)
     if not team2:
         team2 = assemble_team(team2, team2v)
-    print("setup complete")
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=False)
     input("Stats:")
     if team1:

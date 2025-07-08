@@ -1,9 +1,10 @@
 import Creatures.LotrFinalCreatures as L
 import crea_asbly
+import jsonclasses as js
 
 def test_type():
     def string_lotr(string):
-        nr = [x for x in L.all_creatures if x.name == crea_asbly.dname(string, re=True)]
+        nr = [x for x in js.cre_dict if x["name"] == crea_asbly.dname(string, re=True)]
         return nr[0]
     t1v = 0
     crea_asbly.print_creatures(2)
