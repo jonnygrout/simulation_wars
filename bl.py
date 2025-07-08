@@ -10,8 +10,9 @@ def teamadd(team:set, num, cre):
         team.add(cre())
     return team
 
-t1 = teamadd(set(), 500, Lotr.MordorOrcSword)
-t2 = teamadd(set(), 500, Lotr.MordorOrcSword)
+t1 = teamadd(set(), 20000, Lotr.HighElfSwords)
+t2 = teamadd(set(), 20000, Lotr.MountainDwarfShield)
 
 
-crea_asbly.battlesetup(t1, 100000, t2, 100000)
+
+crea_asbly.battlesetup(t1, 10000, t2, 10000)

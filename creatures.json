@@ -1,0 +1,36 @@
+{
+  "Elf": {
+    "aainherits": "Monster",
+    "accuracy": 8,
+    "armor": 13,
+    "attacks": 2,
+    "health": 18,
+    "name": "Elves",
+    "power": 5
+  },
+  "HighElf": {
+    "aainherits": "Elf",
+    "armor": 15,
+    "name": "High Elves",
+    "power": 7
+  },
+  "Monster": {
+    "aainherits": null,
+    "accuracy": 0,
+    "armor": 10,
+    "attack_counter": 0,
+    "attacked": false,
+    "attacks": 1,
+    "champion": false,
+    "damage_type": "slash",
+    "health": 10,
+    "kills": 0,
+    "name": "Monster",
+    "power": 6,
+    "ranged": false,
+    "resist": [],
+    "speed": 0,
+    "value": 100,
+    "weak_to": []
+  }
+}

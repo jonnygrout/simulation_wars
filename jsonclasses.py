@@ -1,0 +1,38 @@
+import json
+
+with open("creatures.json", "r") as cre_file:
+    cre_dict = json.load(cre_file)
+
+def inherit(creature, data):
+    inher = []
+    cre = data[creature]
+    inher.append(cre)
+    while True:
+        if cre["aainherits"]:
+            cre = data[cre["aainherits"]]
+            inher.append(cre)
+        else:
+            break
+    inher.reverse()
+    cre = {}
+    for x in inher:
+            cre |= x
+    return cre
+
+class Monster():
+     def __init__(self, dictc):
+        self.health = dictc["health"]
+        self.armor = dictc["armor"]
+        self.accuracy = dictc["accuracy"]
+        self.power = dictc["power"]
+        self.attacks = dictc["attacks"]
+        self.kills = dictc["kills"]
+        self.name = dictc["name"]
+        self.ranged = dictc["ranged"]
+        self.damage_type = dictc["damage_type"]
+        self.resist = dictc["resist"]
+        self.weak_to = dictc["weak_to"]
+        self.value = dictc["value"]
+        self.speed = dictc["speed"]
+        self.attacked = dictc["attacked"]
+        self.attack_counter = dictc["attack_counter"]

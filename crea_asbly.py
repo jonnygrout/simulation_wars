@@ -1,6 +1,15 @@
 import Creatures.LotrFinalCreatures as L
 import Creatures.Lotrparentcreatures as Lp
-import battlesim2
+import battlesim
+
+def teamadd(team:set, num, cre, dictc=None):
+    if dictc:
+        for x in range(num):
+            team.add(cre(dictc))
+    else:
+        for x in range(num):
+            team.add(cre())
+    return team
 
 def dname(cr:str, re=False):
     crn = ""
@@ -71,14 +80,14 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
             t2n = (int(input(f"How many of them? ")))
             ra = 0
             while ra != t2n:
-                t2_value += t2.value
-                if t2_value > value:
+                if t2_value+t2.value > value:
                     print("You can't have that many of that creature, so we added as many as we could before you ran out of money, try to buy something not so expensive.")
                     break
                 else:
+                    t2_value += t2.value
                     team2.add(t2())
                     ra += 1
-            if t2_value > (value-70):
+            if value-t2_value < 20:
                 break
         return team2
 
@@ -86,14 +95,15 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         team1 = assemble_team(team1, team1v)
     if not team2:
         team2 = assemble_team(team2, team2v)
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim2.simulate_battle(team1, team2)
+    print("setup complete")
+    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=False)
     input("Stats:")
     if team1:
         print("team 1 won!")
-        battlesim2.stats(team1, team1f, rond, 2, 2, team1fh, team2f)
+        battlesim.stats(team1, team1f, rond, 2, 2, team1fh, team2f)
     if team2:
         print("team 2 won!")
-        battlesim2.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
+        battlesim.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
     return team1, team2
 
 # battlesetup(set(), 5000, set(), 5000)

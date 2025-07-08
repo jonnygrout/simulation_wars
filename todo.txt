@@ -4,6 +4,5 @@ skills?
 test values: dunideain
 
 With Dad:
-speed things up
 classes --> config
 predict what stats matter

@@ -1,7 +1,7 @@
-creatures = [
+creatures = {
+    "Monster":
     dict(
-        key="Monster",
-        inherits=None,
+        aainherits=None,
         health = 10,
         armor = 10,
         accuracy = 0,
@@ -19,26 +19,28 @@ creatures = [
         attack_counter = 0,
         champion = False
     ),
+    "Elf":
     dict(
-        key="Elf"
+        aainherits="Monster",
         health = 18,
-    armor = 13,
-    attacks = 2,
-    power = 5,
-    accuracy = 8,
-    name = "Elves",
+        armor = 13,
+        attacks = 2,
+        power = 5,
+        accuracy = 8,
+        name = "Elves",
     ),
+    "HighElf":
     dict(
-        key="HighElf",
+        aainherits="Elf",
         armor = 15,
         power = 7,
         name = "High Elves"
     )
-]
+}
 
 import json
 
 with open('creatures.json', 'w') as f:
-    json.dump(creatures, f)
+    json.dump(creatures, f, indent=2, sort_keys=True)
 
     
