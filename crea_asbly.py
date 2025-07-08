@@ -1,9 +1,10 @@
 import battlesim
 import jsonclasses
 
-def teamadd(team:set, num, cre):
-    for x in range(num):
-        team.add(jsonclasses.Monster(jsonclasses.inherit(cre, jsonclasses.cre_dict)))
+def teamadd(team:set, cre_num:dict):
+    for x in cre_num:
+        for y in cre_num[x]:
+            team.add(jsonclasses.Monster(jsonclasses.inherit(x, jsonclasses.cre_dict)))
     return team
 
 def dname(cr:str, re=False):
@@ -79,7 +80,7 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
                     break
                 else:
                     t2_value += jsonclasses.cre_dict[t2]["value"]
-                    teamadd(team2, 1, t2)
+                    teamadd(team2, {t2:1})
                     ra += 1
             if value-t2_value < 20:
                 break
