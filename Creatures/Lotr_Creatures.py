@@ -17,7 +17,8 @@ creatures = {
         speed = 0,
         attacked = False,
         attack_counter = 0,
-        champion = False
+        champion = False,
+        final = True,
     ),
     "Elf":
     dict(
@@ -28,6 +29,7 @@ creatures = {
         power = 5,
         attacks = 2,
         name = "Elves",
+        final = False
     ),
     "HighElf":
     dict(
@@ -35,6 +37,7 @@ creatures = {
         armor = 15,
         power = 7,
         name = "High Elves",
+        final = False
     ),
     "WoodElf":
     dict(
@@ -42,6 +45,7 @@ creatures = {
         accuracy = 9,
         ranged = True,
         name = "Wood Elves",
+        final = False
     ),
     "Dwarf":
     dict(
@@ -51,6 +55,7 @@ creatures = {
         accuracy = 6,
         power = 8,
         name = "Dwarves",
+        final = False
     ),
     "MountainDwarf":
     dict(
@@ -58,6 +63,7 @@ creatures = {
         armor = 16,
         health = 18,
         name = "Mountain Dwarves",
+        final = False
     ),
     "VolcanoDwarf":
     dict(
@@ -66,6 +72,7 @@ creatures = {
         resist = ["fire"],
         damage_type = "fire",
         name = "Volcano Dwarves",
+        final = False
     ),
     "Orc":
     dict(
@@ -74,12 +81,14 @@ creatures = {
         health = 7,
         accuracy = 3,
         name = "Orcs",
+        final = False
     ),
     "MordorOrc":
     dict(
         aainherits = "Orc",
         armor = 13,
         name = "Mordor Orcs",
+        final = False
     ),
     "UrukHai":
     dict(
@@ -89,6 +98,7 @@ creatures = {
         accuracy = 5,
         power = 7,
         name = "Uruk Hai",
+        final = False
     ),
     "Goblin":
     dict(
@@ -98,6 +108,7 @@ creatures = {
         power = 3,
         accuracy = 0,
         name = "Goblins",
+        final = False
     ),
     "Gondorian":
     dict(
@@ -107,6 +118,7 @@ creatures = {
         accuracy = 5,
         power = 6,
         name = "Gondorians",
+        final = False
     ),
     "Numenorean":
     dict(
@@ -117,6 +129,7 @@ creatures = {
         accuracy = 10,
         attacks = 2,
         name = "Numenoreans",
+        final = False
     ),
     "Rohirrims":
     dict(
@@ -126,6 +139,7 @@ creatures = {
         accuracy = 6,
         power = 9,
         name = "Rohirrims",
+        final = False
     ),
     "Troll":
     dict(
@@ -137,6 +151,7 @@ creatures = {
         attacks = 2,
         damage_type = "smash",
         name = "Trolls",
+        final = False
     ),
     "BlackNumenorean":
     dict(
@@ -147,6 +162,7 @@ creatures = {
         power = 12,
         attacks = 2,
         name = "Black Numenoreans",
+        final = False
     ),
     "Ents":
     dict(
@@ -159,6 +175,7 @@ creatures = {
         damage_type = "smash",
         weak_to = ["fire"],
         name = "Ents",
+        final = False
     ),
     "Haradrim":
     dict(
@@ -168,6 +185,7 @@ creatures = {
         accuracy = 6,
         power = 7,
         name = "Haradrim",
+        final = False
     ),
     "Ringwraith":
     dict(
@@ -180,6 +198,7 @@ creatures = {
         damage_type = "necrotic",
         resist = ["smash", "stab", "slash"],
         name = "Ringwraith",
+        final = False
     ),
     "Dunedain":
     dict(
@@ -191,10 +210,12 @@ creatures = {
         attacks = 2,
         ranged = True,
         name = "Dunedain",
+        final = False
     ),
     "HighElfCaptain":
     dict(
         aainherits = "HighElf",
+        final = True,
 health = 48,
     accuracy = 11,
     power = 9,
@@ -205,12 +226,14 @@ health = 48,
     "HighElfSwords":
     dict(
         aainherits = "HighElf",
+        final = True,
 name = "High Elf Dual Swordsman",
     value = 440,
     ),
     "HighElfSpear":
     dict(
         aainherits = "HighElf",
+        final = True,
 power = 8,
     accuracy = 9,
     name = "High Elf Spearman",
@@ -220,6 +243,7 @@ power = 8,
     "HighElfBow":
     dict(
         aainherits = "HighElf",
+        final = True,
 armor = 13,
     ranged = True,
     health = 10,
@@ -230,6 +254,7 @@ armor = 13,
     "HighElfCavalry":
     dict(
         aainherits = "HighElf",
+        final = True,
 armor = 14,
     health = 28,
     power = 10,
@@ -239,6 +264,7 @@ armor = 14,
     "WoodElfCaptain":
     dict(
         aainherits = "WoodElf",
+        final = True,
 health = 18,
     accuracy = 15,
     power = 7,
@@ -249,6 +275,7 @@ health = 18,
     "WoodElfSwords":
     dict(
         aainherits = "WoodElf",
+        final = True,
 armor = 14,
     ranged = False,
     name = "Wood Elf Dual Swordsman",
@@ -257,6 +284,7 @@ armor = 14,
     "WoodElfBow":
     dict(
         aainherits = "WoodElf",
+        final = True,
 armor = 12,
     health = 10,
     name = "Wood Elf Archer",
@@ -266,6 +294,7 @@ armor = 12,
     "MountainDwarfCaptain":
     dict(
         aainherits = "MountainDwarf",
+        final = True,
 health = 50,
     armor = 18,
     accuracy = 10,
@@ -276,6 +305,7 @@ health = 50,
     "MountainDwarfAxe":
     dict(
         aainherits = "MountainDwarf",
+        final = True,
 power = 10,
     name = "Mountain Dwarf Axeman",
     value = 570,
@@ -283,6 +313,7 @@ power = 10,
     "MountainDwarfShield":
     dict(
         aainherits = "MountainDwarf",
+        final = True,
 health = 22,
     armor = 17,
     power = 5,
@@ -293,6 +324,7 @@ health = 22,
     "MountainDwarfChariot":
     dict(
         aainherits = "MountainDwarf",
+        final = True,
 health = 48,
     power = 14,
     armor = 15,
@@ -302,6 +334,7 @@ health = 48,
     "MountainDwarfCrossbow":
     dict(
         aainherits = "MountainDwarf",
+        final = True,
 health = 10,
     armor = 14,
     power = 6,
@@ -313,6 +346,7 @@ health = 10,
     "VolcanoDwarfCaptain":
     dict(
         aainherits = "VolcanoDwarf",
+        final = True,
 health = 30,
     armor = 15,
     accuracy = 9,
@@ -325,6 +359,7 @@ health = 30,
     "VolcanoDwarfBroadsword":
     dict(
         aainherits = "VolcanoDwarf",
+        final = True,
 name = "Volcano Dwarf Berserker",
     value = 400,
     damage_type = "fire",
@@ -332,6 +367,7 @@ name = "Volcano Dwarf Berserker",
     "MordorOrcCaptain":
     dict(
         aainherits = "MordorOrc",
+        final = True,
 health = 18,
     armor = 15,
     accuracy = 8,
@@ -342,12 +378,14 @@ health = 18,
     "MordorOrcSword":
     dict(
         aainherits = "MordorOrc",
+        final = True,
 name = "Mordor Orc Swordman",
     value = 100,
     ),
     "MordorOrcSpear":
     dict(
         aainherits = "MordorOrc",
+        final = True,
 health = 8,
     accuracy = 5,
     name = "Mordor Orc Spearman",
@@ -357,6 +395,7 @@ health = 8,
     "MordorOrcBow":
     dict(
         aainherits = "MordorOrc",
+        final = True,
 armor = 11,
     accuracy = 0,
     ranged = True,
@@ -369,6 +408,7 @@ armor = 11,
     "MordorOrcWarg":
     dict(
         aainherits = "MordorOrc",
+        final = True,
 armor = 12,
     health = 24,
     power = 12,
@@ -379,6 +419,7 @@ armor = 12,
     "UrukHaiCaptain":
     dict(
         aainherits = "UrukHai",
+        final = True,
 health = 24,
     armor = 16,
     accuracy = 9,
@@ -390,12 +431,14 @@ health = 24,
     "UrukHaiSword":
     dict(
         aainherits = "UrukHai",
+        final = True,
 name = "Uruk Hai Swordman",
     value = 180,
     ),
     "UrukHaiSpear":
     dict(
         aainherits = "UrukHai",
+        final = True,
 power = 8,
     accuracy = 6,
     damage_type = "stab",
@@ -405,6 +448,7 @@ power = 8,
     "UrukHaiCrossbow":
     dict(
         aainherits = "UrukHai",
+        final = True,
 health = 6,
     armor = 12,
     accuracy = 3,
@@ -417,6 +461,7 @@ health = 6,
     "UrukHaiWarg":
     dict(
         aainherits = "UrukHai",
+        final = True,
 health = 25,
     power = 15,
     armor = 13,
@@ -427,6 +472,7 @@ health = 25,
     "GoblinCaptain":
     dict(
         aainherits = "Goblin",
+        final = True,
 health = 10,
     armor = 12,
     accuracy = 5,
@@ -437,12 +483,14 @@ health = 10,
     "GoblinSword":
     dict(
         aainherits = "Goblin",
+        final = True,
 name = "Goblin Swordman",
     value = 20,
     ),
     "GoblinBow":
     dict(
         aainherits = "Goblin",
+        final = True,
 ranged = True,
     health = 2,
     accuracy = -1,
@@ -453,6 +501,7 @@ ranged = True,
     "GondorianCaptain":
     dict(
         aainherits = "Gondorian",
+        final = True,
 health = 30,
     armor = 16,
     accuracy = 9,
@@ -464,12 +513,14 @@ health = 30,
     "GondorianSword":
     dict(
         aainherits = "Gondorian",
+        final = True,
 name = "Gondorian Swordman",
     value = 140,
     ),
     "GondorianSpear":
     dict(
         aainherits = "Gondorian",
+        final = True,
 accuracy = 6,
     power = 8,
     name = "Gondorian Spearman",
@@ -479,6 +530,7 @@ accuracy = 6,
     "GondorianBow":
     dict(
         aainherits = "Gondorian",
+        final = True,
 armor = 12,
     health = 5,
     ranged = True,
@@ -489,6 +541,7 @@ armor = 12,
     "NumenoreanCaptain":
     dict(
         aainherits = "Numenorean",
+        final = True,
 health = 55,
     armor = 17,
     accuracy = 14,
@@ -500,12 +553,14 @@ health = 55,
     "NumenoreanSword":
     dict(
         aainherits = "Numenorean",
+        final = True,
 name = "Numenorean Swordman",
     value = 750,
     ),
     "NumenoreanSpear":
     dict(
         aainherits = "Numenorean",
+        final = True,
 power = 11,
     accuracy = 11,
     damage_type = "stab",
@@ -515,6 +570,7 @@ power = 11,
     "NumenoreanBow":
     dict(
         aainherits = "Numenorean",
+        final = True,
 health = 10,
     armor = 13,
     accuracy = 9,
@@ -527,6 +583,7 @@ health = 10,
     "NumenoreanCavalry":
     dict(
         aainherits = "Numenorean",
+        final = True,
 health = 33,
     power = 13,
     accuracy = 12,
@@ -536,6 +593,7 @@ health = 33,
     "RohirrimCaptain":
     dict(
         aainherits = "Rohirrims",
+        final = True,
 health = 38,
     armor = 16,
     accuracy = 9,
@@ -546,12 +604,14 @@ health = 38,
     "Rohirrim":
     dict(
         aainherits = "Rohirrims",
+        final = True,
 name = "Rohirrim Cavalry",
     value = 290,
     ),
     "TrollCaptain":
     dict(
         aainherits = "Troll",
+        final = True,
 health = 100,
     armor = 13,
     accuracy = 9,
@@ -563,6 +623,7 @@ health = 100,
     "MountainTroll":
     dict(
         aainherits = "Troll",
+        final = True,
 accuracy = 9,
     armor = 14,
     power = 14,
@@ -572,6 +633,7 @@ accuracy = 9,
     "HillTroll":
     dict(
         aainherits = "Troll",
+        final = True,
 health = 48,
     armor = 10,
     name = "Hill Troll",
@@ -580,6 +642,7 @@ health = 48,
     "CaveTroll":
     dict(
         aainherits = "Troll",
+        final = True,
 accuracy = 7,
     armor = 15,
     name = "Cave Troll",
@@ -588,6 +651,7 @@ accuracy = 7,
     "BlackNumenoreanCaptain":
     dict(
         aainherits = "BlackNumenorean",
+        final = True,
 health = 48,
     armor = 15,
     accuracy = 13,
@@ -599,12 +663,14 @@ health = 48,
     "BlackNumenoreanSword":
     dict(
         aainherits = "BlackNumenorean",
+        final = True,
 name = "Black Numenorean Swordman",
     value = 850,
     ),
     "BlackNumenoreanBow":
     dict(
         aainherits = "BlackNumenorean",
+        final = True,
 ranged = True,
     health = 10,
     accuracy = 8,
@@ -616,6 +682,7 @@ ranged = True,
     "EntCaptain":
     dict(
         aainherits = "Ents",
+        final = True,
 health = 70,
     armor = 15,
     accuracy = 12,
@@ -627,12 +694,14 @@ health = 70,
     "Ent":
     dict(
         aainherits = "Ents",
+        final = True,
 name = "Ent",
     value = 1680,
     ),
     "HaradrimCaptain":
     dict(
         aainherits = "Haradrim",
+        final = True,
 health = 28,
     armor = 15,
     accuracy = 10,
@@ -644,12 +713,14 @@ health = 28,
     "HaradrimSword":
     dict(
         aainherits = "Haradrim",
+        final = True,
 name = "Haradrim Swordman",
     value = 150,
     ),
     "HaradrimSpear":
     dict(
         aainherits = "Haradrim",
+        final = True,
 power = 8,
     accuracy = 7,
     name = "Haradrim Spearman",
@@ -659,6 +730,7 @@ power = 8,
     "HaradrimBow":
     dict(
         aainherits = "Haradrim",
+        final = True,
 health = 6,
     armor = 10,
     accuracy = 5,
@@ -671,6 +743,7 @@ health = 6,
     "HaradrimMumikil":
     dict(
         aainherits = "Haradrim",
+        final = True,
 health = 100,
     armor = 14,
     accuracy = 10,
@@ -683,7 +756,8 @@ health = 100,
     ),
     "RingWraithCaptain":
     dict(
-        aainherits = "RingWraith",
+        aainherits = "Ringwraith",
+        final = True,
 health = 63,
     armor = 18,
     accuracy = 17,
@@ -694,13 +768,15 @@ health = 63,
     ),
     "Nazgul":
     dict(
-        aainherits = "RingWraith",
+        aainherits = "Ringwraith",
+        final = True,
 name = "Nazgul",
     value = 360,
     ),
     "NazgulMounted":
     dict(
-        aainherits = "RingWraith",
+        aainherits = "Ringwraith",
+        final = True,
 health = 42,
     armor = 15,
     power = 13,
@@ -711,6 +787,7 @@ health = 42,
     "DunedainCaptain":
     dict(
         aainherits = "Dunedain",
+        final = True,
 health = 15,
     armor = 13,
     accuracy = 10,
@@ -722,6 +799,7 @@ health = 15,
     "DunedainSword":
     dict(
         aainherits = "Dunedain",
+        final = True,
 ranged = False,
     armor = 15,
     health = 17,
@@ -731,6 +809,7 @@ ranged = False,
     "DunedainBow":
     dict(
         aainherits = "Dunedain",
+        final = True,
 health = 10,
     name = "Dunedain Archer",
     power = 7,

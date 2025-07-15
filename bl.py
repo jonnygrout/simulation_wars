@@ -6,7 +6,7 @@ import crea_asbly
 
 #
 {"Ent":1, "EntCaptain":1}
-t1 = crea_asbly.teamadd(set(), {"Ent":1, "EntCaptain":1})
-t2 = crea_asbly.teamadd(set(), {"Ent":1, "EntCaptain":1})
+t1 = crea_asbly.teamadd(set(), {"HighElfSwords":50})
+t2 = crea_asbly.teamadd(set(), {"MordorOrcSword":50})
 
 crea_asbly.battlesetup(t1, 10000, t2, 10000)

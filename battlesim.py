@@ -13,7 +13,7 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Champion=None, stats=True):
     def sleep(am):
-        sl = (2/(am+20))*600
+        sl = (2/(am+20))*200
         #time.sleep(sl)
 
     def damage(attacker, defender):
@@ -83,7 +83,6 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         else:
             team -= teamd
             team_f -= teamd
-        return team, team_f
 
     def ranged_team_attack(ateam, dteam, tdamage:list, tdead):
         arange = [x for x in ateam if x.ranged == True]
@@ -132,7 +131,6 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         return t1d, t2d, t1dead, t2dead
 
     def attack(attacker, defender, dset:set):
-        global team1_front, team2_front
         attacker.attacked = True
         attacker.attack_counter -= 1
         tdamage = 0
@@ -250,16 +248,16 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
                 bar_n2.append(len([x for x in team2 if x.name == y]))
             plt.clear_data()
             plt.subplot(1, 1)
-            plt.bar(bar_labels, bar_h + bar_h2, label="Health", color="Blue", orientation="h", width=0.6)
+            plt.bar(bar_labels, bar_h + bar_h2, color="Blue", orientation="h", width=0.6)
             plt.xlim(0, ht)
             plt.subplot(1, 2)
-            plt.bar(bar_labels, bar_d + bar_d2, label="Damage", color="Blue", orientation="h", width=0.6)
+            plt.bar(bar_labels, bar_d + bar_d2, color="Blue", orientation="h", width=0.6)
             plt.xlim(0, dt)
             plt.subplot(2, 1)
-            plt.bar(bar_labels, bar_n + bar_n2, label="Number", color="Blue", orientation="h", width=0.6)
+            plt.bar(bar_labels, bar_n + bar_n2, color="Blue", orientation="h", width=0.6)
             plt.xlim(0, nt)
             plt.subplot(2, 2)
-            plt.bar(bar_labels, bar_v + bar_v2, label="Value", color="Blue", orientation="h", width=0.6)
+            plt.bar(bar_labels, bar_v + bar_v2, color="Blue", orientation="h", width=0.6)
             plt.xlim(0, 100)
             plt.clear_terminal()
             plt.show()
@@ -276,14 +274,14 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             if not (team1_front and team2_front):
                 team1_front, team2_front = assemble_fronts()
             t1d, t2d, t1dead, t2dead = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
-            team1, team1_front = check_dead(team1, team1_front, t1dead)
-            team2, team2_front = check_dead(team2, team2_front, t2dead)
+            check_dead(team1, team1_front, t1dead)
+            check_dead(team2, team2_front, t2dead)
         if not (team1_front and team2_front):
             team1_front, team2_front = assemble_fronts()
         ranged_team_attack(team1, team2_front, t1d, t2dead)
         ranged_team_attack(team2, team1_front, t2d, t1dead)
-        team1, team1_front = check_dead(team1, team1_front, t1dead)
-        team2, team2_front = check_dead(team2, team2_front, t2dead)
+        check_dead(team1, team1_front, t1dead)
+        check_dead(team2, team2_front, t2dead)
         for x in team1_front|team2_front:
             x.attacked = False
 
@@ -310,7 +308,9 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         bar_h = []
         bar_d = []
         bar_n = []
-        bar_v = []
+        bar_h2 = []
+        bar_d2 = []
+        bar_n2 = []
         roundp.append(rond)
         for y in t1names:
             bar_h.append(sum(x.health for x in team1 if x.name == y))
@@ -323,16 +323,16 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         plt.clear_data()
         plt.subplots(3, 3)
         plt.subplot(1, 1)
-        plt.bar(bar_labels, bar_h + bar_h2, label="Health", color="Green", orientation="h", width=0.5)
+        plt.bar(bar_labels, bar_h + bar_h2, color="Green", orientation="h", width=0.5)
         plt.xlim(0, ht)
         plt.subplot(1, 2)
-        plt.bar(bar_labels, bar_d + bar_d2, label="Damage", color="Green", orientation="h", width=0.5)
+        plt.bar(bar_labels, bar_d + bar_d2, color="Green", orientation="h", width=0.5)
         plt.xlim(0, dt)
         plt.subplot(1, 3)
-        plt.bar(bar_labels, bar_n + bar_n2, label="Number", color="Green", orientation="h", width=0.5)
+        plt.bar(bar_labels, bar_n + bar_n2, color="Green", orientation="h", width=0.5)
         plt.xlim(0, nt)
         plt.subplot(2, 1)
-        plt.bar(bar_labels, bar_v + bar_v2, label="Value", color="Green", orientation="h", width=0.5)
+        plt.bar(bar_labels, bar_v + bar_v2, color="Green", orientation="h", width=0.5)
         plt.xlim(0, 100)
         plt.subplot(2, 2)
         plt.plot(roundp, b1hc, label="Team 1", color="Blue")
@@ -417,7 +417,7 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
                     header = f"{'Creature':<{maxname}} | Number | Average Life | Total Kills | Average Kills"
                     print(header)
                     print("-"*len(header))
-                    nlt = list(x.name for x in team)
+                    nlt = list(x.name for x in teamf)
                     nltr = []
                     for y in nlt:
                         if y not in nltr:

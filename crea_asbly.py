@@ -2,10 +2,14 @@ import battlesim
 import jsonclasses
 
 def teamadd(team:set, cre_num:dict):
+    '''cre_num is dict of {name:number} like {"MordorOrcSword":100}'''
     for x in cre_num:
-        for y in cre_num[x]:
+        for y in range(cre_num[x]):
             team.add(jsonclasses.Monster(jsonclasses.inherit(x, jsonclasses.cre_dict)))
     return team
+
+def crereturn(cre:str):
+    return jsonclasses.Monster(jsonclasses.inherit(cre, jsonclasses.cre_dict))
 
 def dname(cr:str, re=False):
     crn = ""
@@ -52,7 +56,7 @@ def teir2names(teir2:list, type:int):
             print(space)
         return None
 
-def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[]):
+def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], stat=True):
 
     def assemble_team(team1:set, total_value:int):
         if not team1:
@@ -90,14 +94,15 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         team1 = assemble_team(team1, team1v)
     if not team2:
         team2 = assemble_team(team2, team2v)
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2)
-    input("Stats:")
-    if team1:
-        print("team 1 won!")
-        battlesim.stats(team1, team1f, rond, 2, 2, team1fh, team2f)
-    if team2:
-        print("team 2 won!")
-        battlesim.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
+    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=stat)
+    if stat:
+        input("Stats:")
+        if team1:
+            print("team 1 won!")
+            battlesim.stats(team1, team1f, rond, 2, 2, team1fh, team2f)
+        if team2:
+            print("team 2 won!")
+            battlesim.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
     return team1, team2
 
 # battlesetup(set(), 5000, set(), 5000)

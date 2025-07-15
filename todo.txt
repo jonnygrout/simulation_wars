@@ -1,6 +1,7 @@
 finish game.py
-!!finish plotext!!
 skills?
 
 With Dad:
 predict what stats matter
+plotext widget
+team pick UI
