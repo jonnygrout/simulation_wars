@@ -1,1 +1,2 @@
-clear && /usr/bin/python3 "/Users/jonny/Simlulation Fight/crea_asbly.py" < input.txt
+python -m cProfile -o out.prof bl.py
+snakeviz out.prof

@@ -4,9 +4,9 @@
 # ///
 
 import plotext as plt
-import tester
+import tests.tester as tester
 import jsonclasses as js
-import test
+import tests.test as test
 
 cre = js.cre_dict
 pdict = []

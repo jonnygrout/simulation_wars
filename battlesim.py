@@ -52,6 +52,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             if len(teamm) >= tot:
                 while len(teamf) != tot:
                     teamf.add(random.choice(list(teamm-teamf)))
+                    #teamf.add(list(teamm-teamf)[0])
             else:
                 teamf = team
             return teamf
@@ -60,6 +61,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             if len(teamm) >= num:
                 while len(teamf) != num:
                     teamf.add(random.choice(list(teamm-teamf)))
+                    #teamf.add(list(teamm-teamf)[0])
             else:
                 teamf = teamm
         else:
@@ -182,7 +184,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             bar_h2.append(sum(x.health for x in team2 if x.name == y))
             bar_d2.append(sum(x.power for x in team2 if x.name == y))
             bar_n2.append(len([x for x in team2 if x.name == y]))
-            bar_v2.append(round((sum(x.value for x in team2 if x.name == y)/sum(x.value for x in team1))*100))
+            bar_v2.append(round((sum(x.value for x in team2 if x.name == y)/sum(x.value for x in team2))*100))
         t1h = []
         t2h = []
         t1d = []
@@ -191,9 +193,9 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         t2dt = [0]
         t1h.append(sum(x.health for x in team1))
         t2h.append(sum(x.health for x in team2))
-        ht = max(bar_h)
-        dt = max(bar_d)
-        nt = max(bar_n)
+        ht = max(max(bar_h), max(bar_h2))
+        dt = max(max(bar_d), max(bar_d2))
+        nt = max(max(bar_n), max(bar_n2))
         #plt.clear_terminal()
         plt.subplots(2, 2)
         plt.subplot(1, 1)
@@ -271,8 +273,10 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         else:
             minfront = team2fa
         for x in range(minfront):
-            if not (team1_front and team2_front):
+            if len(team1_front) < minfront or len(team2_front) < minfront:
                 team1_front, team2_front = assemble_fronts()
+            if len(team1_front) < minfront or len(team2_front) < minfront:
+                break
             t1d, t2d, t1dead, t2dead = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
             check_dead(team1, team1_front, t1dead)
             check_dead(team2, team2_front, t2dead)
