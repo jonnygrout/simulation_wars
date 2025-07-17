@@ -421,7 +421,7 @@
     "final": true,
     "name": "Mountain Dwarf Axeman",
     "power": 10,
-    "value": 570
+    "value": 400
   },
   "MountainDwarfCaptain": {
     "aainherits": "MountainDwarf",
@@ -451,7 +451,7 @@
     "name": "Mountain Dwarf Crossbowman",
     "power": 6,
     "ranged": true,
-    "value": 210
+    "value": 410
   },
   "MountainDwarfShield": {
     "aainherits": "MountainDwarf",
@@ -581,13 +581,13 @@
     ]
   },
   "Rohirrim": {
-    "aainherits": "Rohirims",
+    "aainherits": "Rohirrims",
     "final": true,
     "name": "Rohirrim Cavalry",
     "value": 290
   },
   "RohirrimCaptain": {
-    "aainherits": "Rohirims",
+    "aainherits": "Rohirrims",
     "accuracy": 9,
     "armor": 16,
     "attacks": 2,
@@ -596,13 +596,13 @@
     "name": "Rohirrim Captain",
     "value": 1200
   },
-  "Rohirims": {
+  "Rohirrims": {
     "aainherits": "Monster",
     "accuracy": 6,
     "armor": 13,
     "final": false,
     "health": 12,
-    "name": "Rohirims",
+    "name": "Rohirrims",
     "power": 9
   },
   "Troll": {

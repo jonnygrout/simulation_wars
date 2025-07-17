@@ -1,20 +1,25 @@
 import battlesim
-import jsonclasses
+from jsonclasses import inherit, Monster, cre_dict
+
 
 def teamadd(team:set, cre_num:dict):
     '''cre_num is dict of {name:number} like {"MordorOrcSword":100}'''
     for x in cre_num:
         for y in range(cre_num[x]):
-            team.add(jsonclasses.Monster(jsonclasses.inherit(x, jsonclasses.cre_dict)))
+            team.add(Monster(inherit(x, cre_dict)))
     return team
 
 def crereturn(cre:str):
-    return jsonclasses.Monster(jsonclasses.inherit(cre, jsonclasses.cre_dict))
+    return Monster(inherit(cre, cre_dict))
+
+def crename(cre:str):
+    name = [cre_dict[x]["name"] for x in cre_dict if x == cre]
+    return name[0]
 
 def dname(cr:str, re=False):
     crn = ""
     for y in cr:
-        if re == True:
+        if re is True:
             if y == ".":
                 y = " "
             crn += y
@@ -44,25 +49,22 @@ def teir2names(teir2:list, type:int):
             print(block)
             print(f"{x:<{32}}")
             print(block)
-            for y in [w for w in jsonclasses.cre_dict if jsonclasses.cre_dict[w]["aainherits"] == x]:
-                y_name = dname(jsonclasses.cre_dict[y]["name"])
+            for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x]:
+                y_name = dname(cre_dict[y]["name"])
                 y_name += " "
                 if type == 1:
                     print(f"{y_name:<{32}}")
                 else:
-                    val = jsonclasses.cre_dict[y]["value"]
-                    maxim = max([len(jsonclasses.cre_dict[c]["name"])+1 for c in jsonclasses.cre_dict if jsonclasses.cre_dict[c]["aainherits"] == x])
+                    val = cre_dict[y]["value"]
+                    maxim = max([len(cre_dict[c]["name"])+1 for c in cre_dict if cre_dict[c]["aainherits"] == x])
                     print(f"{y_name:-<{maxim}} : {val:<{32}}")
             print(space)
         return None
 
 def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], stat=True):
 
-    def assemble_team(team1:set, total_value:int):
-        if not team1:
-            value = total_value
-        if total_value == 0:
-            value = sum(x.value for x in team1)
+    def assemble_team(total_value:int):
+        value = total_value
         t2 = []
         t2n = []
         team2 = set()
@@ -72,18 +74,21 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         print_creatures(2, allowed=allowed, forbiden=forbiden)
         while True:
             t2 = input(f"You have {value-t2_value} money left to spend. What type of creature would you like on this team? ")
-            if t2 == "no":
+            if t2 == "no" or t2 == "":
                 break
-            li = [x for x in jsonclasses.cre_dict if jsonclasses.cre_dict[x]["name"] == dname(t2, re=True)]
+            li = [x for x in cre_dict if cre_dict[x]["name"] == dname(t2, re=True)]
+            while li == []:
+                print("invalid answer, try again.")
+                t2 = input(f"You have {value-t2_value} money left to spend. What type of creature would you like on this team? ")
             t2 = li[0]
             t2n = (int(input(f"How many of them? ")))
             ra = 0
             while ra != t2n:
-                if t2_value + jsonclasses.cre_dict[t2]["value"] > value:
+                if t2_value + cre_dict[t2]["value"] > value:
                     print("You can't have that many of that creature, so we added as many as we could before you ran out of money, try to buy something not so expensive.")
                     break
                 else:
-                    t2_value += jsonclasses.cre_dict[t2]["value"]
+                    t2_value += cre_dict[t2]["value"]
                     teamadd(team2, {t2:1})
                     ra += 1
             if value-t2_value < 20:
@@ -91,9 +96,9 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         return team2
 
     if not team1:
-        team1 = assemble_team(team1, team1v)
+        team1 = assemble_team(team1v)
     if not team2:
-        team2 = assemble_team(team2, team2v)
+        team2 = assemble_team(team2v)
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=stat)
     if stat:
         input("Stats:")

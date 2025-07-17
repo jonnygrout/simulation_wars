@@ -11,7 +11,7 @@ import tests.test as test
 cre = js.cre_dict
 pdict = []
 pdict2 = {}
-for x in [w for w in cre if js.inherit(w, cre)["final"] == True and js.inherit(w, cre)["name"] != "Monster" and js.inherit(w, cre)["aainherits"] == 'HighElf']:
+for x in [w for w in cre if js.inherit(w, cre)["final"] is True and js.inherit(w, cre)["name"] != "Monster" and js.inherit(w, cre)["aainherits"] == 'HighElf']:
     addt = []
     cvt = []
     itera = []
