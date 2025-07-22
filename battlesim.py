@@ -44,8 +44,8 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Champion=None, stats=True):
     def sleep(am):
-        sl = (2/(am+20))*20
-        #time.sleep(sl)
+        sl = (2/(am+20))*50
+        time.sleep(sl)
 
     def damage(attacker, defender):
         # randomizes damage
@@ -353,7 +353,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         plt.xlim(0, dt)
         plt.subplot(1, 3)
         plt.bar(bar_labels, bar_n + bar_n2, color="Green", orientation="h", width=0.5)
-        # plt.xlim(0, nt)
+        plt.xlim(0, nt)
         plt.subplot(2, 1)
         plt.bar(bar_labels, bar_v + bar_v2, color="Green", orientation="h", width=0.5)
         plt.xlim(0, 100)
