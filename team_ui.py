@@ -6,7 +6,8 @@
 from textual import on
 from textual.app import App
 from textual.containers import Horizontal, Container, Vertical
-from textual.widgets import Footer, Header, Static, Tree, Log
+from textual.widgets import Footer, Header, Static, Tree, Log, Input
+from textual.validation import Validator, ValidationResult
 from textual.reactive import reactive
 from jsonclasses import cre_dict
 from crea_asbly import crereturn
@@ -43,11 +44,16 @@ class Team_Pick(App):
                         warrior = race.add_leaf(y)
                 Troops.action_toggle_node()
                 yield Troops
+                yield Input(type="integer", placeholder="enter to add/remove")
             with Vertical():
                 yield Log(max_lines=7)
             yield Static(classes="box")
 
-
+    @on(Input.Submitted)
+    def sub(self, message: Input.Submitted):
+        inp = self.query_one(Input)
+        submited = str(message.value)
+        inp.clear()
 
     @on(Tree.NodeHighlighted, "#Troops")
     def high(self, message: Tree.NodeHighlighted):
