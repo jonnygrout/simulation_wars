@@ -99,7 +99,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             for y in range(x.attacks):
                 if [x for x in dteam if x.health > 0]:
                     target = random.choice([x for x in dteam if x.health > 0])
-                    tdamage.append(attack(x, target, tdead))
+                    tdamage.append(attack(x, target, tdead, True))
                 else:
                     break
             if not [x for x in dteam if x.health > 0]:
@@ -129,21 +129,25 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             if first.ranged is False or second.ranged is False:
                 if first.ranged is False:
                     if ator > 50:
-                        t1d.append(attack(first, second, t2dead))
+                        t1d.append(attack(first, second, t2dead, first.ranged))
                     else:
-                        t2d.append(attack(first, second, t1dead))
+                        t2d.append(attack(first, second, t1dead, first.ranged))
                 if second.ranged is False:
                     if ator > 50:
-                        t2d.append(attack(second, first, t1dead))
+                        t2d.append(attack(second, first, t1dead, second.ranged))
                     else:
-                        t1d.append(attack(second, first, t2dead))
+                        t1d.append(attack(second, first, t2dead, second.ranged))
         return t1d, t2d, t1dead, t2dead
 
-    def attack(attacker, defender, dset:set):
+    def attack(attacker, defender, dset:set, ranged: bool):
         attacker.attacked = True
         attacker.attack_counter -= 1
         tdamage = 0
-        if random.randint(1, 20) + attacker.accuracy >= defender.armor:
+        if ranged == False:
+            ran_hit = random.randint(1, 20)
+        else:
+            ran_hit = random.randint(-40, 20)
+        if ran_hit + attacker.accuracy >= defender.armor:
             tdamage = damage(attacker, defender)
             defender.health -= tdamage
             if defender.health <= 0:
@@ -285,6 +289,10 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             minfront = team1fa
         else:
             minfront = team2fa
+        ranged_team_attack(team1, team2_front, t1d, t2dead)
+        ranged_team_attack(team2, team1_front, t2d, t1dead)
+        check_dead(team1, team1_front, t1dead)
+        check_dead(team2, team2_front, t2dead)
         for x in range(minfront):
             if len(team1_front) < minfront or len(team2_front) < minfront:
                 team1_front, team2_front = assemble_fronts()
@@ -295,10 +303,10 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             check_dead(team2, team2_front, t2dead)
         if not (team1_front and team2_front):
             team1_front, team2_front = assemble_fronts()
-        ranged_team_attack(team1, team2_front, t1d, t2dead)
-        ranged_team_attack(team2, team1_front, t2d, t1dead)
-        check_dead(team1, team1_front, t1dead)
-        check_dead(team2, team2_front, t2dead)
+        # ranged_team_attack(team1, team2_front, t1d, t2dead)
+        # ranged_team_attack(team2, team1_front, t2d, t1dead)
+        # check_dead(team1, team1_front, t1dead)
+        # check_dead(team2, team2_front, t2dead)
         b1fl.append(len(team1_front))
         b2fl.append(len(team2_front))
         for x in team1_front|team2_front:

@@ -16,7 +16,7 @@
     "final": true,
     "health": 10,
     "name": "Black Numenorean Archer",
-    "power": 10,
+    "power": 7,
     "ranged": true,
     "value": 1200
   },
@@ -53,7 +53,7 @@
     "final": false,
     "health": 13,
     "name": "Dunedain",
-    "power": 7,
+    "power": 6,
     "ranged": true
   },
   "DunedainBow": {
@@ -61,7 +61,7 @@
     "final": true,
     "health": 10,
     "name": "Dunedain Archer",
-    "power": 7,
+    "power": 5,
     "value": 910
   },
   "DunedainCaptain": {
@@ -145,7 +145,7 @@
   },
   "GoblinBow": {
     "aainherits": "Goblin",
-    "accuracy": -1,
+    "accuracy": -3,
     "damage_type": "stab",
     "final": true,
     "health": 2,
@@ -185,6 +185,7 @@
     "final": true,
     "health": 5,
     "name": "Gondorian Archer",
+    "power": 4,
     "ranged": true,
     "value": 130
   },
@@ -231,7 +232,7 @@
     "final": true,
     "health": 6,
     "name": "Haradrim Archer",
-    "power": 6,
+    "power": 4,
     "ranged": true,
     "value": 130
   },
@@ -291,6 +292,7 @@
     "final": true,
     "health": 10,
     "name": "High Elf Archer",
+    "power": 6,
     "ranged": true,
     "value": 770
   },
@@ -370,7 +372,7 @@
     "final": true,
     "health": 5,
     "name": "Mordor Orc Archer",
-    "power": 5,
+    "power": 4,
     "ranged": true,
     "value": 90
   },
@@ -421,7 +423,7 @@
     "final": true,
     "name": "Mountain Dwarf Axeman",
     "power": 10,
-    "value": 400
+    "value": 570
   },
   "MountainDwarfCaptain": {
     "aainherits": "MountainDwarf",
@@ -451,7 +453,7 @@
     "name": "Mountain Dwarf Crossbowman",
     "power": 6,
     "ranged": true,
-    "value": 410
+    "value": 210
   },
   "MountainDwarfShield": {
     "aainherits": "MountainDwarf",
@@ -627,6 +629,11 @@
     "power": 20,
     "value": 3900
   },
+  "Troops": {
+    "aainherits": "Monster",
+    "final": false,
+    "name": "Troops"
+  },
   "UrukHai": {
     "aainherits": "Orc",
     "accuracy": 5,
@@ -727,6 +734,7 @@
     "final": true,
     "health": 10,
     "name": "Wood Elf Archer",
+    "power": 5,
     "value": 300
   },
   "WoodElfCaptain": {

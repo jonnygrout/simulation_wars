@@ -1,5 +1,6 @@
 import battlesim
 from jsonclasses import inherit, Monster, cre_dict
+from team_ui import team_ui
 
 
 def teamadd(team:set, cre_num:dict):
@@ -10,7 +11,10 @@ def teamadd(team:set, cre_num:dict):
     return team
 
 def crereturn(cre:str):
-    return Monster(inherit(cre, cre_dict))
+    if cre in cre_dict:
+        return Monster(inherit(cre, cre_dict))
+    else:
+        return Monster(inherit("HighElf", cre_dict))
 
 def crename(cre:str):
     name = [cre_dict[x]["name"] for x in cre_dict if x == cre]
@@ -63,42 +67,17 @@ def teir2names(teir2:list, type:int):
 
 def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], stat=True):
 
-    def assemble_team(total_value:int):
-        value = total_value
-        t2 = []
-        t2n = []
-        team2 = set()
-        t2_value = 0
-        input("Here are your choices, with the names and values:" \
-        "")
-        print_creatures(2, allowed=allowed, forbiden=forbiden)
-        while True:
-            t2 = input(f"You have {value-t2_value} money left to spend. What type of creature would you like on this team? ")
-            if t2 == "no" or t2 == "":
-                break
-            li = [x for x in cre_dict if cre_dict[x]["name"] == dname(t2, re=True)]
-            while li == []:
-                print("invalid answer, try again.")
-                t2 = input(f"You have {value-t2_value} money left to spend. What type of creature would you like on this team? ")
-            t2 = li[0]
-            t2n = (int(input(f"How many of them? ")))
-            ra = 0
-            while ra != t2n:
-                if t2_value + cre_dict[t2]["value"] > value:
-                    print("You can't have that many of that creature, so we added as many as we could before you ran out of money, try to buy something not so expensive.")
-                    break
-                else:
-                    t2_value += cre_dict[t2]["value"]
-                    teamadd(team2, {t2:1})
-                    ra += 1
-            if value-t2_value < 20:
-                break
-        return team2
 
+
+    teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Rohirrims", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
+    if allowed:
+        teir2 = allowed
+    if forbiden:
+        teir2 = [x for x in teir2 if x not in forbiden]
     if not team1:
-        team1 = assemble_team(team1v)
+        team1 = team_ui(team1v, teir2)
     if not team2:
-        team2 = assemble_team(team2v)
+        team2 = team_ui(team2v, teir2)
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=stat)
     if stat:
         input("Stats:")

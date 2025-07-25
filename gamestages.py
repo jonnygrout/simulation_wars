@@ -361,7 +361,7 @@ def Helms_Deep(side, team=None):
     if side == 0:
         input("You will make an army for the Rohirrim, and because you might need it you will be able to call on elves to help you, like in the movie, you will also have mountain dwarves (for gimli), and numenorean (for Aragorn).")
         t2 = ca.teamadd(set(), {"UrukHaiSpear": 2000, "UrukHaiCaptain": 100, "UrukHaiCrossbow": 150, "UrukHaiSword": 2000, "UrukHaiWarg": 200, "HillTroll": 100})
-        team, t2 = ca.battlesetup(team, roundval(t2, 1.66), t2, 0, allowed=["Rohirims", "Numenorean", "MountainDwarf", "HighElf", "WoodElf", "Ents"])
+        team, t2 = ca.battlesetup(team, roundval(t2, 1.66), t2, 0, allowed=["Rohirfims", "Numenorean", "MountainDwarf", "HighElf", "WoodElf", "Ents"])
         if t2:
             input("You have failed. the rohirrim were crushed, and then later on in the battle of the pelenor fields, gondor even with aragorn was defeted by the lack of rohan flank attacks.")
         if team:

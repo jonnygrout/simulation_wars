@@ -1,5 +1,15 @@
-.box {
-    height: 100%;
-    width: 1fr;
-    border: solid green;
+#tot {
+    height: 4;
+}
+
+#cur {
+    height: 4;  
+}
+
+#rem {
+    height: 4;
+}
+
+#values {
+    height: 6;
 }
