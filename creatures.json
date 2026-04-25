@@ -1,59 +1,59 @@
 {
   "BlackNumenorean": {
     "aainherits": "Monster",
-    "accuracy": 11,
-    "armor": 14,
+    "accuracy": 10,
+    "armor": 11,
     "attacks": 2,
     "final": false,
     "health": 20,
     "name": "Black Numenoreans",
-    "power": 12
+    "power": 11
   },
   "BlackNumenoreanBow": {
     "aainherits": "BlackNumenorean",
-    "accuracy": 8,
-    "armor": 11,
+    "accuracy": 7,
+    "armor": 7,
     "final": true,
     "health": 10,
     "name": "Black Numenorean Archer",
     "power": 7,
     "ranged": true,
-    "value": 1200
+    "value": 850
   },
   "BlackNumenoreanCaptain": {
     "aainherits": "BlackNumenorean",
-    "accuracy": 13,
-    "armor": 15,
+    "accuracy": 12,
+    "armor": 12,
     "attacks": 3,
     "final": true,
     "health": 48,
-    "name": "Black Numonorean Captain",
-    "power": 14,
+    "name": "Black Numenorean Captain",
+    "power": 15,
     "value": 2400
   },
   "BlackNumenoreanSword": {
     "aainherits": "BlackNumenorean",
     "final": true,
-    "name": "Black Numenorean Swordman",
+    "name": "Black Numenorean Swordsman",
     "value": 850
   },
   "CaveTroll": {
     "aainherits": "Troll",
-    "accuracy": 7,
-    "armor": 15,
+    "accuracy": 6,
+    "armor": 10,
     "final": true,
     "name": "Cave Troll",
     "value": 1360
   },
   "Dunedain": {
     "aainherits": "Monster",
-    "accuracy": 9,
-    "armor": 13,
+    "accuracy": 5,
+    "armor": 8,
     "attacks": 2,
     "final": false,
     "health": 13,
     "name": "Dunedain",
-    "power": 6,
+    "power": 7,
     "ranged": true
   },
   "DunedainBow": {
@@ -61,13 +61,13 @@
     "final": true,
     "health": 10,
     "name": "Dunedain Archer",
-    "power": 5,
+    "power": 6,
     "value": 910
   },
   "DunedainCaptain": {
     "aainherits": "Dunedain",
-    "accuracy": 10,
-    "armor": 13,
+    "accuracy": 8,
+    "armor": 9,
     "final": true,
     "health": 15,
     "name": "Dunedain Captain",
@@ -77,17 +77,17 @@
   },
   "DunedainSword": {
     "aainherits": "Dunedain",
-    "armor": 15,
+    "armor": 9,
     "final": true,
     "health": 17,
-    "name": "Dunedain Swordman",
+    "name": "Dunedain Swordsman",
     "ranged": false,
     "value": 500
   },
   "Dwarf": {
     "aainherits": "Monster",
     "accuracy": 6,
-    "armor": 14,
+    "armor": 13,
     "final": false,
     "health": 15,
     "name": "Dwarves",
@@ -95,8 +95,8 @@
   },
   "Elf": {
     "aainherits": "Monster",
-    "accuracy": 8,
-    "armor": 13,
+    "accuracy": 9,
+    "armor": 7,
     "attacks": 2,
     "final": false,
     "health": 18,
@@ -111,8 +111,8 @@
   },
   "EntCaptain": {
     "aainherits": "Ents",
-    "accuracy": 12,
-    "armor": 15,
+    "accuracy": 9,
+    "armor": 13,
     "attacks": 4,
     "final": true,
     "health": 70,
@@ -122,8 +122,8 @@
   },
   "Ents": {
     "aainherits": "Monster",
-    "accuracy": 10,
-    "armor": 12,
+    "accuracy": 7,
+    "armor": 11,
     "attacks": 3,
     "damage_type": "smash",
     "final": false,
@@ -136,8 +136,8 @@
   },
   "Goblin": {
     "aainherits": "Orc",
-    "accuracy": 0,
-    "armor": 8,
+    "accuracy": 2,
+    "armor": 4,
     "final": false,
     "health": 4,
     "name": "Goblins",
@@ -145,7 +145,7 @@
   },
   "GoblinBow": {
     "aainherits": "Goblin",
-    "accuracy": -3,
+    "accuracy": 1,
     "damage_type": "stab",
     "final": true,
     "health": 2,
@@ -155,24 +155,24 @@
   },
   "GoblinCaptain": {
     "aainherits": "Goblin",
-    "accuracy": 5,
-    "armor": 12,
+    "accuracy": 6,
+    "armor": 7,
     "final": true,
-    "health": 10,
-    "name": "Goblin Leader",
-    "power": 7,
+    "health": 11,
+    "name": "Goblin King",
+    "power": 8,
     "value": 160
   },
   "GoblinSword": {
     "aainherits": "Goblin",
     "final": true,
-    "name": "Goblin Swordman",
+    "name": "Goblin Swordsman",
     "value": 20
   },
   "Gondorian": {
     "aainherits": "Monster",
-    "accuracy": 5,
-    "armor": 14,
+    "accuracy": 6,
+    "armor": 8,
     "final": false,
     "health": 8,
     "name": "Gondorians",
@@ -180,7 +180,8 @@
   },
   "GondorianBow": {
     "aainherits": "Gondorian",
-    "armor": 12,
+    "accuracy": 3,
+    "armor": 5,
     "damage_type": "stab",
     "final": true,
     "health": 5,
@@ -192,33 +193,33 @@
   "GondorianCaptain": {
     "aainherits": "Gondorian",
     "accuracy": 9,
-    "armor": 16,
+    "armor": 10,
     "attacks": 2,
     "final": true,
-    "health": 30,
+    "health": 28,
     "name": "Gondorian Captain",
     "power": 8,
     "value": 900
   },
   "GondorianSpear": {
     "aainherits": "Gondorian",
-    "accuracy": 6,
+    "accuracy": 8,
     "damage_type": "stab",
     "final": true,
     "name": "Gondorian Spearman",
-    "power": 8,
+    "power": 7,
     "value": 210
   },
   "GondorianSword": {
     "aainherits": "Gondorian",
     "final": true,
-    "name": "Gondorian Swordman",
+    "name": "Gondorian Swordsman",
     "value": 140
   },
   "Haradrim": {
     "aainherits": "Monster",
     "accuracy": 6,
-    "armor": 12,
+    "armor": 6,
     "final": false,
     "health": 8,
     "name": "Haradrim",
@@ -226,8 +227,8 @@
   },
   "HaradrimBow": {
     "aainherits": "Haradrim",
-    "accuracy": 5,
-    "armor": 10,
+    "accuracy": 3,
+    "armor": 2,
     "damage_type": "stab",
     "final": true,
     "health": 6,
@@ -238,8 +239,8 @@
   },
   "HaradrimCaptain": {
     "aainherits": "Haradrim",
-    "accuracy": 10,
-    "armor": 15,
+    "accuracy": 8,
+    "armor": 9,
     "attacks": 2,
     "final": true,
     "health": 28,
@@ -247,16 +248,16 @@
     "power": 8,
     "value": 830
   },
-  "HaradrimMumikil": {
+  "HaradrimMumakil": {
     "aainherits": "Haradrim",
-    "accuracy": 10,
-    "armor": 14,
-    "attacks": 5,
+    "accuracy": 7,
+    "armor": 15,
+    "attacks": 4,
     "damage_type": "smash",
     "final": true,
     "health": 100,
-    "name": "Mumikil",
-    "power": 12,
+    "name": "Mumakil",
+    "power": 20,
     "resist": [
       "slash",
       "smash"
@@ -275,19 +276,20 @@
   "HaradrimSword": {
     "aainherits": "Haradrim",
     "final": true,
-    "name": "Haradrim Swordman",
+    "name": "Haradrim Swordsman",
     "value": 150
   },
   "HighElf": {
     "aainherits": "Elf",
-    "armor": 15,
+    "armor": 9,
     "final": false,
     "name": "High Elves",
     "power": 7
   },
   "HighElfBow": {
     "aainherits": "HighElf",
-    "armor": 13,
+    "accuracy" : 6,
+    "armor": 5,
     "damage_type": "stab",
     "final": true,
     "health": 10,
@@ -299,6 +301,7 @@
   "HighElfCaptain": {
     "aainherits": "HighElf",
     "accuracy": 11,
+    "armor": 11,
     "attacks": 3,
     "final": true,
     "health": 48,
@@ -308,7 +311,7 @@
   },
   "HighElfCavalry": {
     "aainherits": "HighElf",
-    "armor": 14,
+    "armor": 11,
     "final": true,
     "health": 28,
     "name": "High Elf Cavalry",
@@ -317,7 +320,7 @@
   },
   "HighElfSpear": {
     "aainherits": "HighElf",
-    "accuracy": 9,
+    "accuracy": 8,
     "damage_type": "stab",
     "final": true,
     "name": "High Elf Spearman",
@@ -332,7 +335,7 @@
   },
   "HillTroll": {
     "aainherits": "Troll",
-    "armor": 10,
+    "armor": 9,
     "final": true,
     "health": 48,
     "name": "Hill Troll",
@@ -340,8 +343,8 @@
   },
   "Monster": {
     "aainherits": null,
-    "accuracy": 0,
-    "armor": 10,
+    "accuracy": 7,
+    "armor": 7,
     "attack_counter": 0,
     "attacked": false,
     "attacks": 1,
@@ -360,14 +363,14 @@
   },
   "MordorOrc": {
     "aainherits": "Orc",
-    "armor": 13,
+    "armor": 6,
     "final": false,
     "name": "Mordor Orcs"
   },
   "MordorOrcBow": {
     "aainherits": "MordorOrc",
-    "accuracy": 0,
-    "armor": 11,
+    "accuracy": 3,
+    "armor": 2,
     "damage_type": "stab",
     "final": true,
     "health": 5,
@@ -378,8 +381,8 @@
   },
   "MordorOrcCaptain": {
     "aainherits": "MordorOrc",
-    "accuracy": 8,
-    "armor": 15,
+    "accuracy": 0,
+    "armor": 10,
     "final": true,
     "health": 18,
     "name": "Mordor Orc Captain",
@@ -388,7 +391,7 @@
   },
   "MordorOrcSpear": {
     "aainherits": "MordorOrc",
-    "accuracy": 5,
+    "accuracy": 7,
     "damage_type": "stab",
     "final": true,
     "health": 8,
@@ -398,22 +401,22 @@
   "MordorOrcSword": {
     "aainherits": "MordorOrc",
     "final": true,
-    "name": "Mordor Orc Swordman",
+    "name": "Mordor Orc Swordsman",
     "value": 100
   },
   "MordorOrcWarg": {
     "aainherits": "MordorOrc",
     "accuracy": 9,
-    "armor": 12,
+    "armor": 9,
     "final": true,
     "health": 24,
-    "name": "Mordor Orc Warg Ridder",
+    "name": "Mordor Orc Warg Rider",
     "power": 12,
     "value": 770
   },
   "MountainDwarf": {
     "aainherits": "Dwarf",
-    "armor": 16,
+    "armor": 10,
     "final": false,
     "health": 18,
     "name": "Mountain Dwarves"
@@ -428,7 +431,8 @@
   "MountainDwarfCaptain": {
     "aainherits": "MountainDwarf",
     "accuracy": 10,
-    "armor": 18,
+    "armor": 14,
+    "attacks": 2,
     "final": true,
     "health": 50,
     "name": "Mountain Dwarf Captain",
@@ -437,7 +441,7 @@
   },
   "MountainDwarfChariot": {
     "aainherits": "MountainDwarf",
-    "armor": 15,
+    "armor": 13,
     "final": true,
     "health": 48,
     "name": "Mountain Dwarf Chariot",
@@ -446,7 +450,8 @@
   },
   "MountainDwarfCrossbow": {
     "aainherits": "MountainDwarf",
-    "armor": 14,
+    "accuracy" : 3,
+    "armor": 8,
     "damage_type": "stab",
     "final": true,
     "health": 10,
@@ -457,21 +462,21 @@
   },
   "MountainDwarfShield": {
     "aainherits": "MountainDwarf",
-    "armor": 17,
+    "armor": 15,
     "damage_type": "smash",
     "final": true,
     "health": 22,
     "name": "Mountain Dwarf Shieldman",
-    "power": 5,
+    "power": 4,
     "value": 440
   },
   "MountainTroll": {
     "aainherits": "Troll",
-    "accuracy": 9,
-    "armor": 14,
+    "accuracy": 8,
+    "armor": 13,
     "final": true,
     "name": "Mountain Troll",
-    "power": 14,
+    "power": 16,
     "value": 1600
   },
   "Nazgul": {
@@ -483,17 +488,17 @@
   "NazgulMounted": {
     "aainherits": "Ringwraith",
     "accuracy": 14,
-    "armor": 15,
+    "armor": 12,
     "final": true,
     "health": 42,
     "name": "Mounted Nazgul",
-    "power": 13,
+    "power": 14,
     "value": 5850
   },
   "Numenorean": {
     "aainherits": "Monster",
     "accuracy": 10,
-    "armor": 15,
+    "armor": 9,
     "attacks": 2,
     "final": false,
     "health": 22,
@@ -502,8 +507,8 @@
   },
   "NumenoreanBow": {
     "aainherits": "Numenorean",
-    "accuracy": 9,
-    "armor": 13,
+    "accuracy": 5,
+    "armor": 6,
     "damage_type": "stab",
     "final": true,
     "health": 10,
@@ -514,18 +519,19 @@
   },
   "NumenoreanCaptain": {
     "aainherits": "Numenorean",
-    "accuracy": 14,
-    "armor": 17,
+    "accuracy": 15,
+    "armor": 12,
     "attacks": 3,
     "final": true,
     "health": 55,
-    "name": "Numonorean Captain",
-    "power": 12,
+    "name": "Numenorean Captain",
+    "power": 13,
     "value": 2900
   },
   "NumenoreanCavalry": {
     "aainherits": "Numenorean",
     "accuracy": 12,
+    "armor": 12,
     "final": true,
     "health": 33,
     "name": "Numenorean Cavalry",
@@ -544,21 +550,21 @@
   "NumenoreanSword": {
     "aainherits": "Numenorean",
     "final": true,
-    "name": "Numenorean Swordman",
+    "name": "Numenorean Swordsman",
     "value": 750
   },
   "Orc": {
     "aainherits": "Monster",
-    "accuracy": 3,
-    "armor": 11,
+    "accuracy": 6,
+    "armor": 6,
     "final": false,
     "health": 7,
     "name": "Orcs"
   },
   "RingWraithCaptain": {
     "aainherits": "Ringwraith",
-    "accuracy": 17,
-    "armor": 18,
+    "accuracy": 16,
+    "armor": 16,
     "attacks": 3,
     "final": true,
     "health": 63,
@@ -568,14 +574,14 @@
   },
   "Ringwraith": {
     "aainherits": "Monster",
-    "accuracy": 13,
-    "armor": 17,
+    "accuracy": 12,
+    "armor": 12,
     "attacks": 2,
     "damage_type": "necrotic",
     "final": false,
     "health": 28,
     "name": "Ringwraith",
-    "power": 10,
+    "power": 11,
     "resist": [
       "smash",
       "stab",
@@ -590,39 +596,39 @@
   },
   "RohirrimCaptain": {
     "aainherits": "Rohirrims",
-    "accuracy": 9,
-    "armor": 16,
+    "accuracy": 11,
+    "armor": 11,
     "attacks": 2,
     "final": true,
     "health": 38,
+    "power": 11,
     "name": "Rohirrim Captain",
     "value": 1200
   },
   "Rohirrims": {
     "aainherits": "Monster",
-    "accuracy": 6,
-    "armor": 13,
+    "accuracy": 8,
+    "armor": 8,
     "final": false,
     "health": 12,
     "name": "Rohirrims",
-    "power": 9
+    "power": 11
   },
   "Troll": {
     "aainherits": "Monster",
     "accuracy": 8,
-    "armor": 11,
+    "armor": 9,
     "attacks": 2,
     "damage_type": "smash",
     "final": false,
     "health": 45,
     "name": "Trolls",
-    "power": 12
+    "power": 15
   },
   "TrollCaptain": {
     "aainherits": "Troll",
     "accuracy": 9,
     "armor": 13,
-    "attacks": 2,
     "final": true,
     "health": 100,
     "name": "Troll King",
@@ -636,39 +642,39 @@
   },
   "UrukHai": {
     "aainherits": "Orc",
-    "accuracy": 5,
-    "armor": 14,
+    "accuracy": 6,
+    "armor": 7,
     "final": false,
-    "health": 9,
+    "health": 10,
     "name": "Uruk Hai",
     "power": 7
   },
   "UrukHaiCaptain": {
     "aainherits": "UrukHai",
-    "accuracy": 9,
-    "armor": 16,
+    "accuracy": 8,
+    "armor": 10,
     "attacks": 2,
     "final": true,
     "health": 24,
     "name": "Uruk Hai Captain",
-    "power": 6,
+    "power": 8,
     "value": 590
   },
   "UrukHaiCrossbow": {
     "aainherits": "UrukHai",
-    "accuracy": 3,
-    "armor": 12,
+    "accuracy": 1,
+    "armor": 6,
     "damage_type": "stab",
     "final": true,
     "health": 6,
     "name": "Uruk Hai Crossbowman",
-    "power": 5,
+    "power": 4,
     "ranged": true,
-    "value": 120
+    "value": 130
   },
   "UrukHaiSpear": {
     "aainherits": "UrukHai",
-    "accuracy": 6,
+    "accuracy": 8,
     "damage_type": "stab",
     "final": true,
     "name": "Uruk Hai Spearman",
@@ -678,16 +684,16 @@
   "UrukHaiSword": {
     "aainherits": "UrukHai",
     "final": true,
-    "name": "Uruk Hai Swordman",
+    "name": "Uruk Hai Swordsman",
     "value": 180
   },
   "UrukHaiWarg": {
     "aainherits": "UrukHai",
     "accuracy": 10,
-    "armor": 13,
+    "armor": 9,
     "final": true,
     "health": 25,
-    "name": "Uruk Hai Warg Ridder",
+    "name": "Uruk Hai Warg Rider",
     "power": 15,
     "value": 1050
   },
@@ -710,8 +716,8 @@
   },
   "VolcanoDwarfCaptain": {
     "aainherits": "VolcanoDwarf",
-    "accuracy": 9,
-    "armor": 15,
+    "accuracy": 10,
+    "armor": 13,
     "attacks": 2,
     "damage_type": "fire",
     "final": true,
@@ -722,14 +728,15 @@
   },
   "WoodElf": {
     "aainherits": "Elf",
-    "accuracy": 9,
+    "accuracy": 8,
     "final": false,
     "name": "Wood Elves",
     "ranged": true
   },
   "WoodElfBow": {
     "aainherits": "WoodElf",
-    "armor": 12,
+    "armor": 5,
+    "accuracy": 7,
     "damage_type": "stab",
     "final": true,
     "health": 10,
@@ -739,7 +746,8 @@
   },
   "WoodElfCaptain": {
     "aainherits": "WoodElf",
-    "accuracy": 15,
+    "armor": 6,
+    "accuracy": 7,
     "attacks": 3,
     "final": true,
     "health": 18,
@@ -749,7 +757,7 @@
   },
   "WoodElfSwords": {
     "aainherits": "WoodElf",
-    "armor": 14,
+    "armor": 9,
     "final": true,
     "name": "Wood Elf Dual Swordsman",
     "ranged": false,

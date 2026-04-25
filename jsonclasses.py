@@ -22,7 +22,10 @@ def inherit(creature, data):
 
 class Monster():
     def __init__(self, dictc):
-        self.health = dictc["health"] + random.randint(round(-dictc["health"]/3.7), round(dictc["health"]/3.7))
+        if dictc["final"] is True:
+            self.health = dictc["health"] + random.randint(round(-dictc["health"]/3.7), round(dictc["health"]/3.7))
+        else:
+            self.health = dictc["health"]
         self.armor = dictc["armor"]
         self.accuracy = dictc["accuracy"]
         self.power = dictc["power"]
@@ -45,4 +48,4 @@ all_creatures = ["HighElfCaptain", "HighElfSwords", "HighElfSpear", "HighElfBow"
                  "MountainDwarfCrossbow", "VolcanoDwarfCaptain", "VolcanoDwarfBroadsword", "MordorOrcCaptain", "MordorOrcSword", "MordorOrcSpear", "MordorOrcBow", "MordorOrcWarg", "UrukHaiCaptain", "UrukHaiSword", "UrukHaiSpear", "UrukHaiCrossbow",
                  "UrukHaiWarg", "GoblinCaptain", "GoblinSword", "GoblinBow", "GondorianCaptain", "GondorianSword", "GondorianSpear", "GondorianBow", "NumenoreanCaptain", "NumenoreanSword", "NumenoreanSpear", "NumenoreanBow", "NumenoreanCavalry",
                  "RohirrimCaptain", "Rohirrim", "TrollCaptain", "MountainTroll", "HillTroll", "CaveTroll", "BlackNumenoreanCaptain", "BlackNumenoreanSword", "BlackNumenoreanBow", "EntCaptain", "Ent", "HaradrimCaptain", "HaradrimSword", "HaradrimSpear",
-                "HaradrimBow", "HaradrimMumikil","RingWraithCaptain", "Nazgul", "NazgulMounted", "DunedainCaptain", "DunedainSword", "DunedainBow"]
+                "HaradrimBow", "HaradrimMumakil","RingWraithCaptain", "Nazgul", "NazgulMounted", "DunedainCaptain", "DunedainSword", "DunedainBow"]

@@ -3,5 +3,10 @@ skills?
 
 With Dad:
 predict what stats matter
-plotext widget
-team pick UI
+
+Fix archers
+values
+campain
+morale
+frontline-surrounding
+initiative

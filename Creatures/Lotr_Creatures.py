@@ -30,7 +30,7 @@ creatures  = {
         attacks = 3,
         final = True,
         health = 48,
-        name = "Black Numonorean Captain",
+        name = "Black Numenorean Captain",
         power = 14,
         value = 2400
     ),
@@ -38,7 +38,7 @@ creatures  = {
     dict(
         aainherits = "BlackNumenorean",
         final = True,
-        name = "Black Numenorean Swordman",
+        name = "Black Numenorean Swordsman",
         value = 850
     ),
     "CaveTroll":
@@ -89,7 +89,7 @@ creatures  = {
         armor = 15,
         final = True,
         health = 17,
-        name = "Dunedain Swordman",
+        name = "Dunedain Swordsman",
         ranged = False,
         value = 500
     ),
@@ -184,7 +184,7 @@ creatures  = {
     dict(
         aainherits = "Goblin",
         final = True,
-        name = "Goblin Swordman",
+        name = "Goblin Swordsman",
         value = 20
     ),
     "Gondorian":
@@ -235,7 +235,7 @@ creatures  = {
     dict(
         aainherits = "Gondorian",
         final = True,
-        name = "Gondorian Swordman",
+        name = "Gondorian Swordsman",
         value = 140
     ),
     "Haradrim":
@@ -273,7 +273,7 @@ creatures  = {
         power = 8,
         value = 830
     ),
-    "HaradrimMumikil":
+    "HaradrimMumakil":
     dict(
         aainherits = "Haradrim",
         accuracy = 10,
@@ -282,7 +282,7 @@ creatures  = {
         damage_type = "smash",
         final = True,
         health = 100,
-        name = "Mumikil",
+        name = "Mumakil",
         power = 12,
         resist = [
             "slash",
@@ -304,7 +304,7 @@ creatures  = {
     dict(
         aainherits = "Haradrim",
         final = True,
-        name = "Haradrim Swordman",
+        name = "Haradrim Swordsman",
         value = 150
     ),
     "HighElf":
@@ -440,7 +440,7 @@ creatures  = {
     dict(
         aainherits = "MordorOrc",
         final = True,
-        name = "Mordor Orc Swordman",
+        name = "Mordor Orc Swordsman",
         value = 100
     ),
     "MordorOrcWarg":
@@ -450,7 +450,7 @@ creatures  = {
         armor = 12,
         final = True,
         health = 24,
-        name = "Mordor Orc Warg Ridder",
+        name = "Mordor Orc Warg Rider",
         power = 12,
         value = 770
     ),
@@ -474,11 +474,12 @@ creatures  = {
     dict(
         aainherits = "MountainDwarf",
         accuracy = 10,
-        armor = 18,
+        armor = 22,
         final = True,
         health = 50,
         name = "Mountain Dwarf Captain",
         power = 12,
+        attacks = 10,
         value = 2510
     ),
     "MountainDwarfChariot":
@@ -574,7 +575,7 @@ creatures  = {
         attacks = 3,
         final = True,
         health = 55,
-        name = "Numonorean Captain",
+        name = "Numenorean Captain",
         power = 12,
         value = 2900
     ),
@@ -602,7 +603,7 @@ creatures  = {
     dict(
         aainherits = "Numenorean",
         final = True,
-        name = "Numenorean Swordman",
+        name = "Numenorean Swordsman",
         value = 750
     ),
     "Orc":
@@ -750,7 +751,7 @@ creatures  = {
     dict(
         aainherits = "UrukHai",
         final = True,
-        name = "Uruk Hai Swordman",
+        name = "Uruk Hai Swordsman",
         value = 180
     ),
     "UrukHaiWarg":
@@ -760,7 +761,7 @@ creatures  = {
         armor = 13,
         final = True,
         health = 25,
-        name = "Uruk Hai Warg Ridder",
+        name = "Uruk Hai Warg Rider",
         power = 15,
         value = 1050
     ),

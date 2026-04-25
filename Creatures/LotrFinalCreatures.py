@@ -134,7 +134,7 @@ class MordorOrcCaptain(Lotrm.MordorOrc):
     
 
 class MordorOrcSword(Lotrm.MordorOrc):
-    name = "Mordor Orc Swordman"
+    name = "Mordor Orc Swordsman"
     value = 100
     
 
@@ -162,7 +162,7 @@ class MordorOrcWarg(Lotrm.MordorOrc):
     health = 24
     power = 12
     accuracy = 9
-    name = "Mordor Orc Warg Ridder"
+    name = "Mordor Orc Warg Rider"
     value = 770
     
 
@@ -178,7 +178,7 @@ class UrukHaiCaptain(Lotrm.UrukHai):
     
 
 class UrukHaiSword(Lotrm.UrukHai):
-    name = "Uruk Hai Swordman"
+    name = "Uruk Hai Swordsman"
     value = 180
     
 
@@ -206,7 +206,7 @@ class UrukHaiWarg(Lotrm.UrukHai):
     power = 15
     armor = 13
     accuracy = 10
-    name = "Uruk Hai Warg Ridder"
+    name = "Uruk Hai Warg Rider"
     value = 1050
     
 
@@ -221,7 +221,7 @@ class GoblinCaptain(Lotrm.Goblin):
     
 
 class GoblinSword(Lotrm.Goblin):
-    name = "Goblin Swordman"
+    name = "Goblin Swordsman"
     value = 20
     
 
@@ -246,7 +246,7 @@ class GondorianCaptain(Lotrm.Gondorian):
     
 
 class GondorianSword(Lotrm.Gondorian):
-    name = "Gondorian Swordman"
+    name = "Gondorian Swordsman"
     value = 140
     
 
@@ -274,12 +274,12 @@ class NumenoreanCaptain(Lotrm.Numenorean):
     accuracy = 14
     power = 12
     attacks = 3
-    name = "Numonorean Captain"
+    name = "Numenorean Captain"
     value = 2900
     
 
 class NumenoreanSword(Lotrm.Numenorean):
-    name = "Numenorean Swordman"
+    name = "Numenorean Swordsman"
     value = 750
     
 
@@ -365,12 +365,12 @@ class BlackNumenoreanCaptain(Lotrm.BlackNumenorean):
     accuracy = 13
     power = 14
     attacks = 3
-    name = "Black Numonorean Captain"
+    name = "Black Numenorean Captain"
     value = 2400
     
 
 class BlackNumenoreanSword(Lotrm.BlackNumenorean):
-    name = "Black Numenorean Swordman"
+    name = "Black Numenorean Swordsman"
     value = 850
     
 
@@ -412,7 +412,7 @@ class HaradrimCaptain(Lotrm.Haradrim):
 
 
 class HaradrimSword(Lotrm.Haradrim):
-    name = "Haradrim Swordman"
+    name = "Haradrim Swordsman"
     value = 150
     
 
@@ -435,7 +435,7 @@ class HaradrimBow(Lotrm.Haradrim):
     value = 130
     
 
-class HaradrimMumikil(Lotrm.Haradrim):
+class HaradrimMumakil(Lotrm.Haradrim):
     health = 100
     armor = 14
     accuracy = 10
@@ -443,7 +443,7 @@ class HaradrimMumikil(Lotrm.Haradrim):
     attacks = 5
     damage_type = "smash"
     resist = ["slash", "smash"]
-    name = "Mumikil"
+    name = "Mumakil"
     value = 9600
     
 
@@ -487,7 +487,7 @@ class DunedainSword(Lotrm.Dunedain):
     ranged = False
     armor = 15
     health = 17
-    name = "Dunedain Swordman"
+    name = "Dunedain Swordsman"
     value = 500
     
 
@@ -504,4 +504,4 @@ all_creatures = ["HighElfCaptain", "HighElfSwords", "HighElfSpear", "HighElfBow"
                  "MountainDwarfCrossbow", "VolcanoDwarfCaptain", "VolcanoDwarfBroadsword", "MordorOrcCaptain", "MordorOrcSword", "MordorOrcSpear", "MordorOrcBow", "MordorOrcWarg", "UrukHaiCaptain", "UrukHaiSword", "UrukHaiSpear", "UrukHaiCrossbow",
                  "UrukHaiWarg", "GoblinCaptain", "GoblinSword", "GoblinBow", "GondorianCaptain", "GondorianSword", "GondorianSpear", "GondorianBow", "NumenoreanCaptain", "NumenoreanSword", "NumenoreanSpear", "NumenoreanBow", "NumenoreanCavalry",
                  "RohirrimCaptain", "Rohirrim", "TrollCaptain", "MountainTroll", "HillTroll", "CaveTroll", "BlackNumenoreanCaptain", "BlackNumenoreanSword", "BlackNumenoreanBow", "EntCaptain", "Ent", "HaradrimCaptain", "HaradrimSword", "HaradrimSpear",
-                "HaradrimBow", "HaradrimMumikil","RingWraithCaptain", "Nazgul", "NazgulMounted", "DunedainCaptain", "DunedainSword", "DunedainBow"]
+                "HaradrimBow", "HaradrimMumakil","RingWraithCaptain", "Nazgul", "NazgulMounted", "DunedainCaptain", "DunedainSword", "DunedainBow"]

@@ -31,3 +31,7 @@ class LogApp(App):
 if __name__ == "__main__":
     app = LogApp()
     app.run()
+
+    "/Users/jonny/Simlulation Fight/.venv/bin/activate"
+    python -m cProfile -o out.prof test.py
+    snakeviz out.prof

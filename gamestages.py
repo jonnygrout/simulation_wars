@@ -4,7 +4,7 @@ import TestValue as tv
 
 def roundval(team, adg):
     val = round(adg*tv.test_team(team))
-    return round(val, -1*(len(str(val))-2))
+    return round(val, min(-1*(len(str(val))-3), -1))
 
 def text_assemble(country:str, fights:list, text:list):
     for x in fights:
@@ -124,13 +124,13 @@ def Gondor(team=None):
 def Rohan(team=None):
     def rohan_stage1(t1):
         t2 = ca.teamadd(set(), rohan_fights[0])
-        return ca.battlesetup(t1, roundval(t2, 1.66), t2, 0, forbiden=["Rohirims", "Ents"])
+        return ca.battlesetup(t1, roundval(t2, 1.66), t2, 0, forbiden=["Rohirrims", "Ents"])
     def rohan_stage2(t1):
         t2 = ca.teamadd(set(), rohan_fights[1])
-        return ca.battlesetup(t1, roundval(t2, 0.22), t2, 0, forbiden=["Rohirims", "Ents"])
+        return ca.battlesetup(t1, roundval(t2, 0.22), t2, 0, forbiden=["Rohirrims", "Ents"])
     def rohan_stage3(t1):
         t2 = ca.teamadd(set(), rohan_fights[2])
-        return ca.battlesetup(t1, roundval(t2, 0.88), t2, 0, forbiden=["Rohirims", "Ents"])
+        return ca.battlesetup(t1, roundval(t2, 0.88), t2, 0, forbiden=["Rohirrims", "Ents"])
 
     rohan_fights = [{"Rohirrim": 15}, 
                     {"Rohirrim": 30, "RohirrimCaptain": 1}, 
@@ -294,7 +294,7 @@ def Harad(team=None):
     harad_fights = [{"HaradrimSword": 5, "HaradrimSpear": 5}, 
                     {"HaradrimSpear": 15, "HaradrimSword": 5, "HaradrimBow": 5}, 
                     {"HaradrimSpear": 50, "HaradrimBow": 15, "HaradrimCaptain": 1}, 
-                    {"HaradrimSpear": 150, "HaradrimCaptain": 3, "HaradrimBow": 30, "HaradrimMumikil": 2}]
+                    {"HaradrimSpear": 150, "HaradrimCaptain": 3, "HaradrimBow": 30, "HaradrimMumakil": 2}]
     harad_stages = [harad_stage1, harad_stage2, harad_stage3, harad_stage4]
     harad_text = [""]
 
@@ -342,7 +342,7 @@ def Dagarlad(side, team=None):
     if side == 0:
         input("You will fight against the forces of Salron.")
         t2 = ca.teamadd(set(), {"UrukHaiSpear": 500, "RingWraithCaptain": 1, "MordorOrcCaptain": 100, "MordorOrcBow": 500, "NazgulMounted": 9, "MountainTroll": 200, "MordorOrcSword": 10000, "MordorOrcWarg": 400})
-        team, t2 = ca.battlesetup(team, roundval(t2, 1.66), t2, 0, allowed=["Dunedain", "Gondorian", "HighElf", "Numenorean", "MountainDwarf", "Ents", "Rohirims", "WoodElf", "VolcanoDwarf"])
+        team, t2 = ca.battlesetup(team, roundval(t2, 1.22), t2, 0, allowed=["Dunedain", "Gondorian", "HighElf", "Numenorean", "MountainDwarf", "Ents", "Rohirrims", "WoodElf", "VolcanoDwarf"])
         if t2:
             input("You have failed, and been defeted by Salron.")
         if team:
@@ -357,11 +357,11 @@ def Dagarlad(side, team=None):
             input("You have defeted the good guys and now may rule middle earth in bloody peace.")
 
 def Helms_Deep(side, team=None):
-    input("You will fight in the battle of Helms Deep wicth determind the fate of the wizard soruman and the ridders of Rohan.")
+    input("You will fight in the battle of Helms Deep wicth determind the fate of the wizard soruman and the Riders of Rohan.")
     if side == 0:
         input("You will make an army for the Rohirrim, and because you might need it you will be able to call on elves to help you, like in the movie, you will also have mountain dwarves (for gimli), and numenorean (for Aragorn).")
         t2 = ca.teamadd(set(), {"UrukHaiSpear": 2000, "UrukHaiCaptain": 100, "UrukHaiCrossbow": 150, "UrukHaiSword": 2000, "UrukHaiWarg": 200, "HillTroll": 100})
-        team, t2 = ca.battlesetup(team, roundval(t2, 1.66), t2, 0, allowed=["Rohirfims", "Numenorean", "MountainDwarf", "HighElf", "WoodElf", "Ents"])
+        team, t2 = ca.battlesetup(team, roundval(t2, 1.0), t2, 0, allowed=["Rohirrims", "Numenorean", "MountainDwarf", "HighElf", "WoodElf", "Ents"])
         if t2:
             input("You have failed. the rohirrim were crushed, and then later on in the battle of the pelenor fields, gondor even with aragorn was defeted by the lack of rohan flank attacks.")
         if team:
@@ -369,7 +369,7 @@ def Helms_Deep(side, team=None):
     else:
         input("You will fight against the rohirrim. You will have the Uruk Hai on your side, along with Trolls, Goblins, and Harad (for the dunlanders)")
         t2 = ca.teamadd(set(), {"Rohirrim":4500, "NumenoreanCaptain":6, "MountainDwarfCaptain":6, "HighElfSwords": 100, "HighElfBow": 20, "WoodElfCaptain": 6, "Ent": 50})
-        team, t2 = ca.battlesetup(team, roundval(t2, 1.2), t2, 0, allowed=["UrukHai", "Troll", "Goblin", "Haradrim"])
+        team, t2 = ca.battlesetup(team, roundval(t2, 1.0), t2, 0, allowed=["UrukHai", "Troll", "Goblin", "Haradrim"])
         if t2:
             input("You have failed, Rohan will be able to fight at the aid of gondor.")
         if team:
@@ -379,8 +379,8 @@ def Pelenor_Fields(side, team=None):
     input("You will fight in the battle of Pelenor Fields wicth determind the fate of gondor and rohan.")
     if side == 0:
         "input(""You will make an army for gondor, with access to gondorians, dunidian, rohan, numenoreans, ents, and numenoreans (for Aragorn)"")"
-        t2 = ca.teamadd(set(), {"HaradrimCaptain": 50, "RingWraithCaptain": 1, "Nazgul": 9, "MordorOrcSword": 7000, "MordorOrcCaptain": 100, "MordorOrcBow": 100, "MountainTroll": 75, "HaradrimMumikil": 20, "HaradrimSword": 4000, "BlackNumenoreanSword":100, "BlackNumenoreanCaptain":5})
-        team, t2 = ca.battlesetup(team, roundval(t2, 1.66), t2, 0, allowed=["Rohirims", "Numenorean", "Gondorian", "Dunedain", "Ents"])
+        t2 = ca.teamadd(set(), {"HaradrimCaptain": 50, "RingWraithCaptain": 1, "Nazgul": 9, "MordorOrcSword": 7000, "MordorOrcCaptain": 100, "MordorOrcBow": 100, "MountainTroll": 75, "HaradrimMumakil": 20, "HaradrimSword": 4000, "BlackNumenoreanSword":100, "BlackNumenoreanCaptain":5})
+        team, t2 = ca.battlesetup(team, roundval(t2, 1.2), t2, 0, allowed=["Rohirrims", "Numenorean", "Gondorian", "Dunedain", "Ents"])
         if t2:
             input("You have failed. the gondor was defeted along with rohan. Salron has won and now rules middle earth.")
         if team:
@@ -388,7 +388,7 @@ def Pelenor_Fields(side, team=None):
     else:
         input("You will fight against the gondor, rohan, the dunidain, and the fellowship of the ring.")
         t2 = ca.teamadd(set(), {"WoodElfCaptain": 10, "DunedainCaptain": 10, "DunedainSword": 200, "MountainDwarfCaptain": 10, "NumenoreanCaptain": 20, "Rohirrim": 3500, "RohirrimCaptain": 35, "GondorianCaptain": 50, "GondorianBow": 100, "GondorianSword": 5000})
-        team, t2 = ca.battlesetup(team, roundval(t2, 0.9), t2, 0, allowed=["UrukHai", "Troll", "Goblin", "Haradrim", "BlackNumenorean", "MordorOrc", "Ringwraith"])
+        team, t2 = ca.battlesetup(team, roundval(t2, 0.8), t2, 0, allowed=["UrukHai", "Troll", "Goblin", "Haradrim", "BlackNumenorean", "MordorOrc", "Ringwraith"])
         if t2:
             input("You have failed, gondor has defeted barad-dur, and Salron has lost.")
         if team:

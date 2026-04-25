@@ -104,12 +104,9 @@ def team_ui(tot_value: int, teir2: list):
             self.exit(self.team)
 
         @on(Input.Submitted)
-        # fix entering in 0
         def sub(self, message: Input.Submitted):
             if cre_dict[self.selected]["aainherits"] not in teir2:
                 return None
-            # if self.cur_val + cre_dict[self.selected]["value"] >= self.tot_val:
-            #     return None
             inp = self.query_one(Input)
             try:
                 submited = int(message.value)

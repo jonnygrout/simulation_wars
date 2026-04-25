@@ -8,18 +8,29 @@ import time
 import random
 import statistics
 import math
+from battle_plot import plot_stats_bar
+from collections import defaultdict
 
-def frontline(team, maxi):
-        #takes longest time
-        teamm = [x for x in team if x.ranged is False]
-        if teamm:
-            if len(teamm) >= maxi:
-                teamf = set(random.sample(list(teamm), maxi))
-            else:
-                teamf = set(teamm)
+def pad(x):
+    return int(x * 1.1) + 1
+
+def frontline(team, maxi, teamf=None):
+    if teamf is None:
+        teamf = set()
+
+    melee = [x for x in team if not x.ranged]
+
+    needed = max(0, maxi - len(teamf))  # prevent negative
+
+    if melee:
+        if len(melee) >= needed:
+            teamf |= set(random.sample(melee, needed))
         else:
-            teamf = team
-        return teamf
+            teamf |= set(melee)
+    else:
+        teamf = set(team)
+
+    return teamf
 
 def frontnumbers(team):
     melee_num = 0
@@ -27,7 +38,7 @@ def frontnumbers(team):
         if x.ranged is False:
             melee_num += 1
     if melee_num > 15:
-        num = round(4*(math.sqrt(melee_num/4)))
+        num = round(6*(math.sqrt(melee_num/4)))
         if not melee_num >= num:
             num = melee_num
     else:
@@ -37,42 +48,24 @@ def frontnumbers(team):
                 if x.ranged is True:
                     num += 1
         else:
-            num = melee_num
+            num = len(team)
     return num
 
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
-def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Champion=None, stats=True):
+def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True):
     def sleep(am):
-        sl = (2/(am+20))*50
-        time.sleep(sl)
+        sl = (70/(am+20))
+        #time.sleep(sl)
 
     def damage(attacker, defender):
         # randomizes damage
-        dam = 0
-        if attacker.power == 1:
-            dam =  1
-        if attacker.power == 2:
-            dam = random.randint(1, 3)
-        if 3 <= attacker.power <= 10:
-            dam = random.randint(attacker.power - 2, attacker.power + 2)
-        if 11 <= attacker.power <= 20:
-            dam = random.randint(attacker.power - 4, attacker.power + 4)
-        if 21 <= attacker.power <= 30:
-            dam = random.randint(attacker.power - 8, attacker.power + 8)
-        if 31 <= attacker.power <= 50:
-            dam = random.randint(attacker.power - 12, attacker.power + 12)
-        if 51 <= attacker.power <= 100:
-            dam = random.randint(attacker.power - 20, attacker.power + 20)
-        if 101 <= attacker.power <= 1000:
-            dam = random.randint(attacker.power - 50, attacker.power + 50)
-        if attacker.power > 1000:
-            dam = random.randint(attacker.power - 500, attacker.power + 500)
+        dam = random.randint(int(attacker.power * 0.75), int(attacker.power * 1.25))
         # resistance and vurablility
         if attacker.damage_type in defender.resist:
-            dam = 1*(dam/3)
+            dam = int(dam*0.6)
         if attacker.damage_type in defender.weak_to:
-            dam = 5*(dam/3)
+            dam = int(dam*1.5)
         return dam
         
     
@@ -85,31 +78,44 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
         team2_front = frontline(team2, tot)
         return team1_front, team2_front
     
-    def check_dead(team:set, team_f:set, teamd = set, guy=False):
+    def fix_fronts(team1_front, team2_front, maxi):
+        if len(team1_front) < maxi:
+            team1_front = frontline(team1, maxi, team1_front)
+        if len(team2_front) < maxi:
+            team2_front = frontline(team2, maxi, team2_front)
+        return team1_front, team2_front
+    
+    def check_dead(team, team_f, teamd=None, guy=None):
+        if teamd is None:
+            teamd = set()
         if guy:
-            team.remove(guy)
-            team_f.remove(guy)
+            team.discard(guy)
+            team_f.discard(guy)
         else:
             team -= teamd
             team_f -= teamd
 
     def ranged_team_attack(ateam, dteam, tdamage:list, tdead):
         arange = [x for x in ateam if x.ranged is True]
-        for x in arange:
-            for y in range(x.attacks):
-                if [x for x in dteam if x.health > 0]:
-                    target = random.choice([x for x in dteam if x.health > 0])
-                    tdamage.append(attack(x, target, tdead, True))
-                else:
-                    break
-            if not [x for x in dteam if x.health > 0]:
-                break
+        for attacker in arange:
+            for _ in range(attacker.attacks):
+                alive = [t for t in dteam if t.health > 0]
+                if not alive:
+                    return
+                target = random.choice(alive)
+                tdamage.append(attack(attacker, target, tdead, True, len(arange)))
         return None
 
 
     def melee_attack(t1_f, t2_f, t1d:list, t2d:list, t1dead, t2dead, t1aa=False, t2aa=False):
-        t1a = random.choice([x for x in t1_f if x.health > 0 and (x.attack_counter > 0 and x.attacked is True) or x.attacked is False])
-        t2a = random.choice([x for x in t2_f if x.health > 0 and (x.attack_counter > 0 and x.attacked is True) or x.attacked is False])
+        valid1 = [x for x in t1_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked)]
+        valid2 = [x for x in t2_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked)]
+
+        if not valid1 or not valid2:
+            return t1d, t2d, t1dead, t2dead
+
+        t1a = random.choice(valid1)
+        t2a = random.choice(valid2)
         if t1aa:
             t1a = t1aa
         if t2aa:
@@ -139,21 +145,156 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
                         t1d.append(attack(second, first, t2dead, second.ranged))
         return t1d, t2d, t1dead, t2dead
 
-    def attack(attacker, defender, dset:set, ranged: bool):
+    def attack(attacker, defender, dset:set, ranged: bool, ranged_size=None):
         attacker.attacked = True
         attacker.attack_counter -= 1
         tdamage = 0
         if ranged == False:
-            ran_hit = random.randint(1, 20)
+            #16 is the max armor
+            hit_chance = random.randint(0, 13) + attacker.accuracy
         else:
-            ran_hit = random.randint(-40, 20)
-        if ran_hit + attacker.accuracy >= defender.armor:
+            #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
+            bottom_chance = round(-110+(13*attacker.accuracy)-(9*math.log(6.8*ranged_size)-6))
+            hit_chance = random.randint(bottom_chance, 12) 
+        if hit_chance >= defender.armor:
             tdamage = damage(attacker, defender)
             defender.health -= tdamage
             if defender.health <= 0:
                 attacker.kills += 1
                 dset.add(defender)
         return tdamage
+    
+    def group_by_name(team):
+            groups = defaultdict(list)
+            for unit in team:
+                groups[unit.name].append(unit)
+            return groups
+    
+    def init_plot_state(team1, team2):
+        t1names = {x.name for x in team1}
+        t2names = {x.name for x in team2}
+
+        state = {
+            "t1names": t1names,
+            "t2names": t2names,
+            "labels": [f"1: {n}" for n in t1names] + [f"2: {n}" for n in t2names],
+
+            "rounds": [],
+            "b1hc": [], "b2hc": [],
+            "b1dc": [], "b2dc": [],
+            "b1nc": [], "b2nc": [],
+            "b1adc": [], "b2adc": [],
+            "b1fl": [], "b2fl": [],
+
+            "b1vc": [],
+            "b2vc": [],
+
+            "max_health": 1,
+            "max_damage": 1,
+            "max_units": 1,
+            "max_value": 1
+        }
+        return state
+    
+    def update_plots(state, team1, team2, t1d, t2d):
+        def group_by_name(team):
+            groups = defaultdict(list)
+            for unit in team:
+                groups[unit.name].append(unit)
+            return groups
+
+        t1names = state["t1names"]
+        t2names = state["t2names"]
+
+        team1_groups = group_by_name(team1)
+        team2_groups = group_by_name(team2)
+
+        bar_h  = [sum(u.health for u in team1_groups[n]) for n in t1names]
+        bar_d  = [sum(u.power  for u in team1_groups[n]) for n in t1names]
+        bar_n  = [len(team1_groups[n]) for n in t1names]
+        bar_v = [sum(u.value for u in team1_groups[n]) for n in t1names]
+
+        bar_h2 = [sum(u.health for u in team2_groups[n]) for n in t2names]
+        bar_d2 = [sum(u.power  for u in team2_groups[n]) for n in t2names]
+        bar_n2 = [len(team2_groups[n]) for n in t2names]
+        bar_v2 = [sum(u.value for u in team2_groups[n]) for n in t2names]
+
+        # store history
+        state["b1hc"].append(sum(bar_h))
+        state["b2hc"].append(sum(bar_h2))
+        state["b1dc"].append(sum(bar_d))
+        state["b2dc"].append(sum(bar_d2))
+        state["b1nc"].append(sum(bar_n))
+        state["b2nc"].append(sum(bar_n2))
+        state["b1adc"].append(sum(t1d))
+        state["b2adc"].append(sum(t2d))
+        state["b1vc"].append(sum(bar_v))
+        state["b2vc"].append(sum(bar_v2))
+
+        state["rounds"].append(len(state["rounds"]) + 1)
+
+        state["max_health"] = max(state["max_health"], sum(bar_h), sum(bar_h2))
+        state["max_damage"] = max(state["max_damage"], sum(bar_d), sum(bar_d2))
+        state["max_units"]  = max(state["max_units"], sum(bar_n), sum(bar_n2))
+        state["max_value"]  = max(state["max_value"], sum(bar_v), sum(bar_v2))
+
+        # plotting
+        plt.clear_data()
+        plt.subplots(2, 2)
+
+        labels = state["labels"]
+
+        plt.subplot(1, 1)
+        plt.bar(labels, bar_h + bar_h2, orientation="h")
+        plt.xlim(0, pad(state["max_health"]))
+        plt.title("Health")
+
+        plt.subplot(1, 2)
+        plt.bar(labels, bar_d + bar_d2, orientation="h")
+        plt.xlim(0, pad(state["max_damage"]))
+        plt.title("Damage")
+
+        plt.subplot(2, 1)
+        plt.bar(labels, bar_n + bar_n2, orientation="h")
+        plt.xlim(0, pad(state["max_units"]))
+        plt.title("Number")
+
+        plt.subplot(2, 2)
+        plt.bar(labels, bar_v + bar_v2, orientation="h")
+        plt.xlim(0, pad(state["max_value"]))
+        plt.title("Value")
+
+        plt.clear_terminal()
+        plt.show()
+    
+    def final_plots(state):
+        plt.clear_data()
+        plt.subplots(2, 2)
+
+        r = state["rounds"]
+
+        plt.subplot(1, 1)
+        plt.plot(r, state["b1hc"])
+        plt.plot(r, state["b2hc"])
+        plt.title("Health")
+
+        plt.subplot(1, 2)
+        plt.plot(r, state["b1dc"])
+        plt.plot(r, state["b2dc"])
+        plt.title("Power")
+
+        plt.subplot(2, 1)
+        plt.plot(r, state["b1nc"])
+        plt.plot(r, state["b2nc"])
+        plt.title("Units")
+
+        plt.subplot(2, 2)
+        plt.plot(r, state["b1adc"])
+        plt.plot(r, state["b2adc"])
+        plt.title("Damage")
+
+        plt.clear_terminal()
+        plt.show()
 
     # the actual battle
     team1_full = frozenset(x for x in team1)
@@ -162,153 +303,52 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
     team2_fullhealth = sum(x.health for x in team2)
     team1_front, team2_front = assemble_fronts()
     war = True
-    rond = 1
-    roundp = []
+    rond = 0
     if stats:
-        t1names = {x.name for x in team1}
-        t2names = {x.name for x in team2}
-        bar_labels = []
-        bar_h = []
-        bar_d = []
-        bar_n = []
-        bar_v = []
-        bar_h2 = []
-        bar_d2 = []
-        bar_n2 = []
-        bar_v2 = []
-        b1hc = []
-        b1dc = []
-        b1nc = []
-        b1adc = []
-        b2hc = []
-        b2dc = []
-        b2nc = []
-        b2adc = []
-        b1fl = []
-        b2fl = []
-        for y in t1names:
-            bar_labels.append(f"1: {y}")
-            bar_h.append(sum(x.health for x in team1 if x.name == y))
-            bar_d.append(sum(x.power for x in team1 if x.name == y))
-            bar_n.append(len([x for x in team1 if x.name == y]))
-            bar_v.append(round((sum(x.value for x in team1 if x.name == y)/sum(x.value for x in team1))*100))
-        for y in t2names:
-            bar_labels.append(f"2: {y}")
-            bar_h2.append(sum(x.health for x in team2 if x.name == y))
-            bar_d2.append(sum(x.power for x in team2 if x.name == y))
-            bar_n2.append(len([x for x in team2 if x.name == y]))
-            bar_v2.append(round((sum(x.value for x in team2 if x.name == y)/sum(x.value for x in team2))*100))
-        t1h = []
-        t2h = []
-        t1d = []
-        t2d = []
-        timsuspis = {}
-        t1dt = [0]
-        t2dt = [0]
-        t1h.append(sum(x.health for x in team1))
-        t2h.append(sum(x.health for x in team2))
-        ht = max(max(bar_h), max(bar_h2))
-        dt = max(max(bar_d), max(bar_d2))
-        nt = max(max(bar_n), max(bar_n2))
-        #plt.clear_terminal()
-        plt.subplots(2, 2)
-        plt.subplot(1, 1)
-        plt.title("Health")
-        plt.subplot(1, 2)
-        plt.title("Damage")
-        plt.subplot(2, 1)
-        plt.title("Number")
-        plt.subplot(2, 2)
-        plt.title("Value")
-        
-    if Suprise != 0:
+        plot_state = init_plot_state(team1, team2)
+
+    t1d = []
+    t2d = []
+    t1dead = set()
+    t2dead = set()
+
+    if Surprise != 0:
         if Sup_team == team1:
-            for x in range(Suprise):
+            for x in range(Surprise):
                 if not (team1_front and team2_front):
                     team1_front, team2_front = assemble_fronts()
-                ranged_team_attack(team1, team2_front, t1d)
-                team2, team2_front = check_dead(team2, team2_front)
+                ranged_team_attack(team1, team2_front, t1d, t2dead)
+                check_dead(team2, team2_front, t2dead)
         else:
-            for x in range(Suprise):
+            for x in range(Surprise):
                 if not (team1_front and team2_front):
                     team1_front, team2_front = assemble_fronts()
-                ranged_team_attack(team2, team1_front, t2d)
-                team1, team1_front = check_dead(team1, team1_front)
+                ranged_team_attack(team2, team1_front, t2d, t1dead)
+                check_dead(team1, team1_front, t1dead)
     
     while war is True:
-        for x in range(30):
-            if len(team2) == x:
-                timsuspis[str(len(team2))] = rond
         t1dead = set()
         t2dead = set()
         if stats:
-            b1hc.append(sum(bar_h))
-            b1dc.append(sum(bar_d))
-            b1nc.append(sum(bar_n))
-            b1adc.append(sum(t1d))
-            b2hc.append(sum(bar_h2))
-            b2dc.append(sum(bar_d2))
-            b2nc.append(sum(bar_n2))
-            b2adc.append(sum(t2d))
-            bar_h = []
-            bar_h2 = []
-            bar_d = []
-            bar_d2 = []
-            bar_n = []
-            bar_n2 = []
-            roundp.append(rond)
-            for y in t1names:
-                bar_h.append(sum(x.health for x in team1 if x.name == y))
-                bar_d.append(sum(x.power for x in team1 if x.name == y))
-                bar_n.append(len([x for x in team1 if x.name == y]))
-            for y in t2names:
-                bar_h2.append(sum(x.health for x in team2 if x.name == y))
-                bar_d2.append(sum(x.power for x in team2 if x.name == y))
-                bar_n2.append(len([x for x in team2 if x.name == y]))
-            plt.clear_data()
-            plt.subplot(1, 1)
-            plt.bar(bar_labels, bar_h + bar_h2, color="Blue", orientation="h", width=0.6)
-            plt.xlim(0, ht)
-            plt.subplot(1, 2)
-            plt.bar(bar_labels, bar_d + bar_d2, color="Blue", orientation="h", width=0.6)
-            plt.xlim(0, dt)
-            plt.subplot(2, 1)
-            plt.bar(bar_labels, bar_n + bar_n2, color="Blue", orientation="h", width=0.6)
-            plt.xlim(0, nt)
-            plt.subplot(2, 2)
-            plt.bar(bar_labels, bar_v + bar_v2, color="Blue", orientation="h", width=0.6)
-            plt.xlim(0, 100)
-            plt.clear_terminal()
-            plt.show()
+            update_plots(plot_state, team1, team2, t1d, t2d)
         rond += 1
         team1fa = len(team1_front)
         team2fa = len(team2_front)
         t1d = []
         t2d = []
-        if team1fa < team2fa:
-            minfront = team1fa
-        else:
-            minfront = team2fa
-        ranged_team_attack(team1, team2_front, t1d, t2dead)
-        ranged_team_attack(team2, team1_front, t2d, t1dead)
-        check_dead(team1, team1_front, t1dead)
-        check_dead(team2, team2_front, t2dead)
-        for x in range(minfront):
-            if len(team1_front) < minfront or len(team2_front) < minfront:
-                team1_front, team2_front = assemble_fronts()
-            if len(team1_front) < minfront or len(team2_front) < minfront:
-                break
-            t1d, t2d, t1dead, t2dead = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
+        minfront = min(team1fa, team2fa)
+        if rond % 3 == 0:
+            ranged_team_attack(team1, team2_front, t1d, t2dead)
+            ranged_team_attack(team2, team1_front, t2d, t1dead)
             check_dead(team1, team1_front, t1dead)
             check_dead(team2, team2_front, t2dead)
+            if len(team1_front) < minfront or len(team2_front) < minfront:
+                team1_front, team2_front = fix_fronts(team1_front, team2_front, minfront)
+        t1d, t2d, t1dead, t2dead = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
+        check_dead(team1, team1_front, t1dead)
+        check_dead(team2, team2_front, t2dead)
         if not (team1_front and team2_front):
             team1_front, team2_front = assemble_fronts()
-        # ranged_team_attack(team1, team2_front, t1d, t2dead)
-        # ranged_team_attack(team2, team1_front, t2d, t1dead)
-        # check_dead(team1, team1_front, t1dead)
-        # check_dead(team2, team2_front, t2dead)
-        b1fl.append(len(team1_front))
-        b2fl.append(len(team2_front))
         for x in team1_front|team2_front:
             x.attacked = False
         if len(team2) == 1:
@@ -325,72 +365,7 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
             sleep(max(len(team1_full), len(team2_full)))
 
     if stats:
-        plt.clear_data()
-        b1hc.append(sum(bar_h))
-        b1dc.append(sum(bar_d))
-        b1nc.append(sum(bar_n))
-        b1adc.append(sum(t1d))
-        b2hc.append(sum(bar_h2))
-        b2dc.append(sum(bar_d2))
-        b2nc.append(sum(bar_n2))
-        b2adc.append(sum(t2d))
-        b1fl.append(len(team1_front))
-        b2fl.append(len(team2_front))
-        bar_h = []
-        bar_d = []
-        bar_n = []
-        bar_h2 = []
-        bar_d2 = []
-        bar_n2 = []
-        roundp.append(rond)
-        for y in t1names:
-            bar_h.append(sum(x.health for x in team1 if x.name == y))
-            bar_d.append(sum(x.power for x in team1 if x.name == y))
-            bar_n.append(len([x for x in team1 if x.name == y]))
-        for y in t2names:
-            bar_h2.append(sum(x.health for x in team2 if x.name == y))
-            bar_d2.append(sum(x.power for x in team2 if x.name == y))
-            bar_n2.append(len([x for x in team2 if x.name == y]))
-        plt.clear_data()
-        plt.subplots(3, 3)
-        plt.subplot(1, 1)
-        plt.bar(bar_labels, bar_h + bar_h2, color="Green", orientation="h", width=0.5)
-        plt.xlim(0, ht)
-        plt.subplot(1, 2)
-        plt.bar(bar_labels, bar_d + bar_d2, color="Green", orientation="h", width=0.5)
-        plt.xlim(0, dt)
-        plt.subplot(1, 3)
-        plt.bar(bar_labels, bar_n + bar_n2, color="Green", orientation="h", width=0.5)
-        plt.xlim(0, nt)
-        plt.subplot(2, 1)
-        plt.bar(bar_labels, bar_v + bar_v2, color="Green", orientation="h", width=0.5)
-        plt.xlim(0, 100)
-        plt.subplot(2, 2)
-        plt.plot(roundp, b1hc, label="Team 1", color="Blue")
-        plt.plot(roundp, b2hc, label="Team 2", color="Red")
-        plt.ylim(0, max(max(b1hc), max(b2hc)))
-        plt.title("Health Graph")
-        plt.subplot(2, 3)
-        plt.plot(roundp, b1dc, label="Team 1", color="Blue")
-        plt.plot(roundp, b2dc, label="Team 2", color="Red")
-        plt.ylim(0, max(max(b1dc), max(b2dc)))
-        plt.title("Power Graph")
-        plt.subplot(3, 1)
-        plt.plot(roundp, b1nc, label="Team 1", color="Blue")
-        plt.plot(roundp, b2nc, label="Team 2", color="Red")
-        plt.ylim(0, max(max(b1nc), max(b2nc)))
-        plt.title("Numbers Graph")
-        plt.subplot(3, 2)
-        plt.plot(roundp, b1adc, label="Team 1", color="Blue")
-        plt.plot(roundp, b2adc, label="Team 2", color="Red")
-        plt.ylim(0, max(max(b1adc), max(b2adc)))
-        plt.title("Damage Graph")
-        plt.subplot(3, 3)
-        plt.plot(roundp, b1fl, color="Blue")
-        plt.plot(roundp, b2fl, color="Red")
-        plt.clear_terminal()
-        plt.show()
-        print(timsuspis)
+        final_plots(plot_state)
         
         
 
@@ -398,71 +373,85 @@ def simulate_battle(team1, team2, Narration=False, Suprise=0, Sup_team=None, Cha
 
 
 def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
-        
-        def tracker(list, name):
-            instances = 0
-            for x in list:
-                if x.name == name:
-                    instances += 1
-            return instances
-        
-        maxname = max(max(len(x.name) for x in winteamf|loseteam), 8)
 
-        if perc_level >= 1:
-            print(f"The winning team still has {len(winteam)} alive out of {len(winteamf)}")
+    from collections import Counter
 
-        if perc_level == 2:
-            ahm = round(statistics.fmean(x.health for x in winteam ))
-            dhm = round(winteamh/len(winteamf))
-            ahs = sum(x.health for x in winteam)
-            ahp = round((1-(ahs/winteamh))*100, 1)
-            print(f"The average life of your alive creatures is {ahm}, your starting army had average life of {dhm}, you have lost {abs(ahp)} of your army's health total.")
-            print("These are your alive units:")
-            alive_types = set(y.name for y in winteam)
-            alu = set()
-            for x in alive_types|alu:
-                print(f"{x:<{maxname}} : {tracker(winteam, x)}")
-                alu.add(x)
-            dhse = sum(x.health for x in loseteam)
-            print(f"You won in {rond} rounds, which means you dealt an average of {abs(round(dhse/rond, 1))} damage a round.")
+    def tracker(team):
+        return Counter(x.name for x in team)
 
-        if table_level == 1:
-            header = f"{'Creature':<{maxname}} | Life | Kills"
-            print(header)
-            print("-"*len(header))
-            for x in sorted(winteam, key=lambda w: (w.name)):
-                print(f"{x.name:<{maxname}} | {x.health:>3}  | {x.kills}")
-            lose = input("would you like to see the other team's stats? (y/n) ")
-            if lose == "y":
-                for x in sorted(loseteam, key=lambda w: (w.name)):
-                    print(f"{x.name:<{maxname}} | {x.health:>3}  | {x.kills}")
+    maxname = max(max(len(x.name) for x in winteamf | loseteam), 8)
 
-        if table_level == 2:
+    # --- BASIC INFO ---
+    if perc_level >= 1:
+        print(f"The winning team still has {len(winteam)} alive out of {len(winteamf)}")
 
-            def high_tables(team, teamf, dead=False):
-                if len(teamf) < 15:
-                    header = f"{'Creature':<{maxname}} | Life | Kills"
-                    print(header)
-                    print("-"*len(header))
-                    for x in sorted(team, key=lambda w: (w.name, w.kills), reverse=True):
-                        print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
-                    if not dead:
-                        for x in sorted((y for y in teamf if y.health < 1), key=lambda w: (w.name, w.kills), reverse=True):
-                            print(f"{x.name:<{maxname}} | {round(x.health):>3}  | {x.kills}")
-                else:
-                    header = f"{'Creature':<{maxname}} | Number | Average Life | Total Kills | Average Kills"
-                    print(header)
-                    print("-"*len(header))
-                    nlt = list(x.name for x in teamf)
-                    nltr = []
-                    for y in nlt:
-                        if y not in nltr:
-                            nltr.append(y)
-                    for x in nltr:
-                        print(f"{x:<{maxname}} | {tracker(teamf, x):^6} | {round(statistics.fmean(y.health for y in teamf if y.name == x)):^12} | {sum((y.kills for y in teamf if y.name == x), 0):^10} | {round(statistics.fmean(y.kills for y in teamf if y.name == x), 2):^13}")
+    if perc_level == 2 and winteam:
+        ahm = round(statistics.fmean(x.health for x in winteam))
+        dhm = round(winteamh / len(winteamf))
+        ahs = sum(x.health for x in winteam)
+        ahp = round((1 - (ahs / winteamh)) * 100, 1)
 
-            high_tables(winteam, winteamf)
-            lose = input("Would you like to see the other team's stats? (y/n) ")
-            if lose == "y":
-                high_tables(loseteam, loseteam, dead=True)
-        return None
+        print(f"Average remaining life: {ahm}")
+        print(f"Starting average life: {dhm}")
+        print(f"Total health lost: {ahp}%")
+
+        print("\nAlive units:")
+        counts = tracker(winteam)
+        for name, count in counts.items():
+            print(f"{name:<{maxname}} : {count}")
+
+        # FIXED: damage dealt calculation
+        total_enemy_health = sum(x.health for x in loseteam)
+        avg_damage = round(total_enemy_health / rond, 1) if rond > 0 else 0
+        print(f"\nBattle lasted {rond} rounds")
+        print(f"Average damage per round: {avg_damage}")
+
+    # --- SIMPLE TABLE ---
+    if table_level == 1:
+        header = f"{'Creature':<{maxname}} | Life | Kills"
+        print(header)
+        print("-" * len(header))
+
+        for x in sorted(winteam, key=lambda w: w.name):
+            print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+
+        if input("See enemy stats? (y/n) ") == "y":
+            for x in sorted(loseteam, key=lambda w: w.name):
+                print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+
+    # --- ADVANCED TABLE ---
+    if table_level == 2:
+
+        def high_tables(team_alive, team_full, dead=False):
+            counts = tracker(team_full)
+
+            if len(team_full) < 15:
+                header = f"{'Creature':<{maxname}} | Life | Kills"
+                print(header)
+                print("-" * len(header))
+
+                for x in sorted(team_alive, key=lambda w: (w.name, w.kills), reverse=True):
+                    print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+
+                if not dead:
+                    dead_units = [x for x in team_full if x.health <= 0]
+                    for x in sorted(dead_units, key=lambda w: (w.name, w.kills), reverse=True):
+                        print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+
+            else:
+                header = f"{'Creature':<{maxname}} | Number | Avg Life | Total Kills | Avg Kills"
+                print(header)
+                print("-" * len(header))
+
+                for name in counts:
+                    units = [u for u in team_full if u.name == name]
+                    avg_life = round(statistics.fmean(u.health for u in units), 1)
+                    total_kills = sum(u.kills for u in units)
+                    avg_kills = round(statistics.fmean(u.kills for u in units), 2)
+
+                    print(f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10}")
+
+        high_tables(winteam, winteamf)
+
+        if input("See enemy stats? (y/n) ") == "y":
+            high_tables(loseteam, loseteam, dead=True)

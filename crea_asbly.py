@@ -4,7 +4,6 @@ from team_ui import team_ui
 
 
 def teamadd(team:set, cre_num:dict):
-    '''cre_num is dict of {name:number} like {"MordorOrcSword":100}'''
     for x in cre_num:
         for y in range(cre_num[x]):
             team.add(Monster(inherit(x, cre_dict)))
@@ -59,7 +58,7 @@ def teir2names(teir2:list, type:int):
                 if type == 1:
                     print(f"{y_name:<{32}}")
                 else:
-                    val = cre_dict[y]["value"]
+                    val = cre_dict[y].get("value", 0)
                     maxim = max([len(cre_dict[c]["name"])+1 for c in cre_dict if cre_dict[c]["aainherits"] == x])
                     print(f"{y_name:-<{maxim}} : {val:<{32}}")
             print(space)
