@@ -64,9 +64,7 @@ def teir2names(teir2:list, type:int):
             print(space)
         return None
 
-def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], stat=True):
-
-
+def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], plot=True, stat=True, sleep=True):
 
     teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Rohirrims", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
     if allowed:
@@ -77,7 +75,7 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         team1 = team_ui(team1v, teir2)
     if not team2:
         team2 = team_ui(team2v, teir2)
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=stat)
+    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=plot)
     if stat:
         input("Stats:")
         if team1:

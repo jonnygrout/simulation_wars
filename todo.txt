@@ -8,5 +8,4 @@ Fix archers
 values
 campain
 morale
-frontline-surrounding
 initiative

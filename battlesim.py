@@ -39,7 +39,7 @@ def frontnumbers(team):
             melee_num += 1
     if melee_num > 15:
         num = round(6*(math.sqrt(melee_num/4)))
-        if not melee_num >= num:
+        if  melee_num < num:
             num = melee_num
     else:
         if melee_num == 0:
@@ -53,10 +53,11 @@ def frontnumbers(team):
 
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
-def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True):
+def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True, Sleep=True):
     def sleep(am):
         sl = (70/(am+20))
-        #time.sleep(sl)
+        if Sleep:
+            time.sleep(sl)
 
     def damage(attacker, defender):
         # randomizes damage
@@ -68,22 +69,31 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             dam = int(dam*1.5)
         return dam
         
-    
+    def morale_brake(team1, team2, team1_front, team2_front, maxi):
+        if len(team1) < 15:
+            frontline(team2, maxi*1.8, team2_front)
+        if len(team2) < 15:
+            frontline(team1, maxi*1.8, team1_front)
+        return team1_front, team2_front
+
     
     def assemble_fronts():
+        ad1,ad2=0,0
         team1_n = frontnumbers(team1)
         team2_n = frontnumbers(team2)
         tot = max(team1_n, team2_n)
-        team1_front = frontline(team1, tot)
-        team2_front = frontline(team2, tot)
+        if team1_n > 1.3*team2_n and team2_n != 0:
+            ad1 = round(team1_n*8/team2_n)
+        if team2_n > 1.3*team1_n and team1_n != 0:
+            ad2 = round(team2_n*8/team1_n)
+        team1_front = frontline(team1, tot+ad1)
+        team2_front = frontline(team2, tot+ad2)
         return team1_front, team2_front
     
-    def fix_fronts(team1_front, team2_front, maxi):
-        if len(team1_front) < maxi:
-            team1_front = frontline(team1, maxi, team1_front)
-        if len(team2_front) < maxi:
-            team2_front = frontline(team2, maxi, team2_front)
-        return team1_front, team2_front
+    def fix_fronts(team, team_front, maxi):
+        if len(team_front) < maxi:
+            team_front = frontline(team, maxi, team_front)
+        return team_front
     
     def check_dead(team, team_f, teamd=None, guy=None):
         if teamd is None:
@@ -337,13 +347,15 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         t1d = []
         t2d = []
         minfront = min(team1fa, team2fa)
+        morale_brake(team1, team2, team1_front, team2_front, minfront)
         if rond % 3 == 0:
             ranged_team_attack(team1, team2_front, t1d, t2dead)
             ranged_team_attack(team2, team1_front, t2d, t1dead)
             check_dead(team1, team1_front, t1dead)
             check_dead(team2, team2_front, t2dead)
             if len(team1_front) < minfront or len(team2_front) < minfront:
-                team1_front, team2_front = fix_fronts(team1_front, team2_front, minfront)
+                team1_front = fix_fronts(team1, team1_front, minfront)
+                team2_front = fix_fronts(team2, team2_front, minfront)
         t1d, t2d, t1dead, t2dead = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
         check_dead(team1, team1_front, t1dead)
         check_dead(team2, team2_front, t2dead)
@@ -414,10 +426,9 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
 
         for x in sorted(winteam, key=lambda w: w.name):
             print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
-
-        if input("See enemy stats? (y/n) ") == "y":
-            for x in sorted(loseteam, key=lambda w: w.name):
-                print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+        print("")
+        for x in sorted(loseteam, key=lambda w: w.name):
+            print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
 
     # --- ADVANCED TABLE ---
     if table_level == 2:
@@ -452,6 +463,5 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
                     print(f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10}")
 
         high_tables(winteam, winteamf)
-
-        if input("See enemy stats? (y/n) ") == "y":
-            high_tables(loseteam, loseteam, dead=True)
+        print("")
+        high_tables(loseteam, loseteam, dead=True)
