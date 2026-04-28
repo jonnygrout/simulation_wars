@@ -8,8 +8,54 @@ import time
 import random
 import statistics
 import math
-from battle_plot import plot_stats_bar
 from collections import defaultdict
+
+def xp_to_next(level):
+    return int(50 * (level ** 1.5))
+
+def level_up(unit):
+    """
+    Handles leveling and stat increases
+    """
+
+    # XP needed grows per level
+    while unit.xp >= xp_to_next(unit.level):
+        unit.xp -= xp_to_next(unit.level)
+        unit.level += 1
+
+        if unit.level == 5:
+            unit.name = "Veteran " + unit.name
+
+        # --- STAT SCALING ---
+        unit.health = int(unit.health * 1.15)
+        unit.power = int(unit.power * 1.12)
+        unit.accuracy += 1
+
+        # small armor scaling
+        if unit.level % 3 == 0:
+            unit.armor += 1
+
+        print(f"{unit.name} leveled up to {unit.level}!")
+
+def grant_xp(team, enemy_team):
+    """
+    Gives XP after a battle based on kills and enemy strength
+    """
+
+    for unit in team:
+        # base XP from kills
+        xp_gain = unit.kills * 20
+
+        # bonus for surviving
+        if unit.health > 0:
+            xp_gain += 10
+
+        # scale slightly by enemy value
+        xp_gain += int(sum(e.value for e in enemy_team) / max(1, len(team)) * 0.05)
+
+        unit.xp += xp_gain
+
+        level_up(unit)
 
 def pad(x):
     return int(x * 1.1) + 1
@@ -378,11 +424,11 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
 
     if stats:
         final_plots(plot_state)
-        
-        
+
+    grant_xp(team1, team2_full)
+    grant_xp(team2, team1_full)
 
     return team1, team2, team1_full, rond, team1_fullhealth, team2_fullhealth, team2_full
-
 
 def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
 
@@ -420,15 +466,15 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
 
     # --- SIMPLE TABLE ---
     if table_level == 1:
-        header = f"{'Creature':<{maxname}} | Life | Kills"
+        header = f"{'Creature':<{maxname}} | LvL | Life | Kills"
         print(header)
         print("-" * len(header))
 
         for x in sorted(winteam, key=lambda w: w.name):
-            print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+            print(f"{x.name:<{maxname}} | {x.level:<2} | {round(x.health):>3} | {x.kills}")
         print("")
         for x in sorted(loseteam, key=lambda w: w.name):
-            print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+            print(f"{x.name:<{maxname}} | {x.level:<2} | {round(x.health):>3} | {x.kills}")
 
     # --- ADVANCED TABLE ---
     if table_level == 2:
@@ -437,17 +483,17 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
             counts = tracker(team_full)
 
             if len(team_full) < 15:
-                header = f"{'Creature':<{maxname}} | Life | Kills"
+                header = f"{'Creature':<{maxname}} | LvL | Life | Kills"
                 print(header)
                 print("-" * len(header))
 
                 for x in sorted(team_alive, key=lambda w: (w.name, w.kills), reverse=True):
-                    print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+                    print(f"{x.name:<{maxname}} | {x.level:<2} | {round(x.health):>3} | {x.kills}")
 
                 if not dead:
                     dead_units = [x for x in team_full if x.health <= 0]
                     for x in sorted(dead_units, key=lambda w: (w.name, w.kills), reverse=True):
-                        print(f"{x.name:<{maxname}} | {round(x.health):>3} | {x.kills}")
+                        print(f"{x.name:<{maxname}} | {x.level:<2} | {round(x.health):>3} | {x.kills}")
 
             else:
                 header = f"{'Creature':<{maxname}} | Number | Avg Life | Total Kills | Avg Kills"

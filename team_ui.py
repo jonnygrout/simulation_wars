@@ -28,12 +28,12 @@ def team_ui(tot_value: int, teir2: list):
             return "No Stats"
         cre = crereturn(title)
         stats = f"""Name: {cre.name}
-    Value: {cre.value}
-    Armor: {cre.armor}
-    Health: {cre.health}
-    Accuracy: {cre.accuracy}
-    Damage: {cre.power}
-    Attacks: {cre.attacks}"""
+        Value: {cre.value}
+        Armor: {cre.armor}
+        Health: {cre.health}
+        Accuracy: {cre.accuracy}
+        Damage: {cre.power}
+        Attacks: {cre.attacks}"""
         return stats
 
     def add_cretures(cre, num, tot, cur, team):
