@@ -151,4 +151,4 @@ def team_ui(tot_value: int, teir2: list):
 
 
     hi = Team_Pick(tot_value=tot_value)
-    return teamadd(set(), hi.run())
+    return teamadd(set(), hi.run()), Team_Pick.rem

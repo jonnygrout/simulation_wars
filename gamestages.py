@@ -1,6 +1,7 @@
 import random
 import crea_asbly as ca
 import TestValue as tv
+from rewards import reward_xp
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):
     import crea_asbly as ca
@@ -13,7 +14,8 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
     while remaining_enemy:
         input("You have failed, try again.")
-        team, remaining_enemy = stage_func(team)
+        result = stage_func(team)
+        team, remaining_enemy = result
 
     # reward
     reward = roundval(enemy_team, 0.5)
@@ -21,33 +23,10 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)
 
+    # NEW: XP reward
+    reward_xp(team, enemy_team)
+
     return team, gold
-
-def make_region(name, fights, mults, forbidden=None):
-    if forbidden is None:
-        forbidden = []
-
-    def make_stage(i):
-        def stage(team):
-            t2 = ca.teamadd(set(), fights[i])
-            return ca.battlesetup(
-                team,
-                roundval(t2, mults[i]),
-                t2,
-                0,
-                forbiden=forbidden
-            )
-        return stage
-
-    stages = [make_stage(i) for i in range(len(fights))]
-
-    text = []
-    text_assemble(name, fights, text)
-
-    return [
-        (stages[i], fights[i], text[i])
-        for i in range(len(stages))
-    ] + [(None, None, text[-1])]
 
 def roundval(team, adg):
     val = round(adg*tv.test_team(team))
@@ -70,7 +49,28 @@ def text_assemble(country:str, fights:list, text:list):
         text.append(f"Great job, now fight {tad}")
     text.append(f"Wonderful, you have conquered {country}.")
 
+def make_region(name, fights, multipliers, forbiden=None):
+    import crea_asbly as ca
 
+    def make_stage(i):
+        def stage(team, gold, reward_fn):
+            return run_stage(
+                lambda t: (
+                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), multipliers[i]), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden)
+                ),
+                fights[i],
+                team,
+                gold,
+                reward_fn
+            )
+        return stage
+
+    stages = [make_stage(i) for i in range(len(fights))]
+
+    text = []
+    text_assemble(name, fights, text)
+
+    return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
 
 def Khazad_dum():
     return make_region(
@@ -87,17 +87,44 @@ def Khazad_dum():
 
 
 def Numenor():
-    return make_region(
-        "Numenor",
-        [
-            {"NumenoreanBow":4, "NumenoreanSpear":7, "NumenoreanSword":10},
-            {"NumenoreanBow":15, "NumenoreanCavalry":15, "NumenoreanSword":30},
-            {"NumenoreanCaptain":2, "NumenoreanBow":20, "NumenoreanCavalry":20, "NumenoreanSpear":100},
-            {"NumenoreanCaptain":5, "NumenoreanBow":30, "NumenoreanCavalry":35, "NumenoreanSpear":300}
-        ],
-        [1.66, 1.33, 1, 0.88],
-        ["Numenorean"]
-    )
+    fights = [
+        {"NumenoreanBow": 4, "NumenoreanSpear": 7, "NumenoreanSword": 10}, 
+        {"NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 30}, 
+        {"NumenoreanCaptain": 2, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100}, 
+        {"NumenoreanCaptain": 5, "NumenoreanBow": 30, "NumenoreanCavalry": 35, "NumenoreanSpear": 300}
+    ]
+
+    def make_stage(i, mult):
+        def stage(team, gold, reward_fn):
+            return run_stage(
+                lambda t: (
+                    ca.battlesetup(
+                        t,
+                        roundval(ca.teamadd(set(), fights[i]), mult),
+                        ca.teamadd(set(), fights[i]),
+                        0,
+                        forbiden=["Numenorean"]
+                    ),
+                    ca.teamadd(set(), fights[i])
+                ),
+                fights[i],
+                team,
+                gold,
+                reward_fn
+            )
+        return stage
+
+    stages = [
+        make_stage(0, 1.66),
+        make_stage(1, 1.33),
+        make_stage(2, 1),
+        make_stage(3, 0.88)
+    ]
+
+    text = []
+    text_assemble("Numenor", fights, text)
+
+    return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
 
 
 def Gondor():
@@ -199,14 +226,14 @@ def Harad():
 
 def Goblin_Town():
     return make_region(
-        "Goblin Town",
+        "Goblin town",
         [
-            {"GoblinSword":10},
-            {"GoblinSword":25, "GoblinBow":5},
-            {"CaveTroll":2, "GoblinCaptain":2, "GoblinBow":10, "GoblinSword":100}
+            {"GoblinSword": 10},
+            {"GoblinSword": 25, "GoblinBow": 5},
+            {"CaveTroll": 2, "GoblinCaptain": 2, "GoblinBow": 10, "GoblinSword": 100}
         ],
         [1.66, 1.33, 1],
-        ["Goblin"]
+        forbiden=["Goblin"]
     )
 
 

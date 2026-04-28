@@ -20,32 +20,61 @@ def inherit(creature, data):
             cre |= x
     return cre
 
-class Monster():
-    def __init__(self, dictc):
-        if dictc["final"] is True:
-            self.health = dictc["health"] + random.randint(round(-dictc["health"]/3.7), round(dictc["health"]/3.7))
-        else:
-            self.health = dictc["health"]
-        self.armor = dictc["armor"]
-        self.accuracy = dictc["accuracy"]
-        self.power = dictc["power"]
-        self.attacks = dictc["attacks"]
-        self.kills = dictc["kills"]
-        self.name = dictc["name"]
-        self.ranged = dictc["ranged"]
-        self.damage_type = dictc["damage_type"]
-        self.resist = dictc["resist"]
-        self.weak_to = dictc["weak_to"]
-        self.value = dictc["value"]
-        self.speed = dictc["speed"]
-        self.attacked = dictc["attacked"]
-        self.attack_counter = dictc["attack_counter"]
-        self.max_health = dictc["health"]
-        self.attack_speed = 1/self.attacks
+class Monster:
+    def __init__(self, data):
+        self.name = data["name"]
+        self.value = data["value"]
+        self.armor = data["armor"]
+        self.health = data["health"]
+        self.max_health = data["health"]
+        self.accuracy = data["accuracy"]
+        self.power = data["power"]
+        self.attacks = data["attacks"]
+        self.ranged = data["ranged"]
+        self.attack_counter = data["attack_counter"]
+        self.attacked = data["attacked"]
+        self.champion = data["champion"]
+        self.damage_type = data["damage_type"]
+        self.final = data["final"]
+        self.kills = data["kills"]
+        self.resist = data["resist"]
+        self.speed = 0
+        self.weak_to = data["weak_to"]
         self.xp = 0
-        self.level = round(self.value/3000, -1)
+        self.level = 1
+        self.is_hero = False
+        self.custom_name = None
+
     def __repr__(self):
-        return self.name
+        return self.custom_name if self.custom_name else self.name
+
+    def gain_xp(self, amount):
+        self.xp += amount
+
+        # simple leveling curve
+        while self.xp >= self.xp_to_next():
+            self.xp -= self.xp_to_next()
+            self.level_up()
+
+    def xp_to_next(self):
+        return 7.9**self.level + 36*self.level + 56
+
+    def level_up(self):
+        self.level += 1
+
+        # 🔥 scaling (tweak later)
+        self.max_health = round(self.max_health * 1.25)
+        self.health = self.max_health
+        self.power = round(self.power * 1.2)
+        if self.level % 2 == 0:
+            self.armor += 1
+        self.accuracy += 1
+        if self.level % 4 == 0:
+            self.attacks += 1
+        if self.level == 5:
+            self.custom_name = "Veteran " + self.name
+
+        print(f"{self.name} leveled up to {self.level}!")
     
 all_creatures = ["HighElfCaptain", "HighElfSwords", "HighElfSpear", "HighElfBow", "HighElfCavalry", "WoodElfCaptain", "WoodElfSwords", "WoodElfBow", "MountainDwarfCaptain", "MountainDwarfAxe", "MountainDwarfShield", "MountainDwarfChariot",
                  "MountainDwarfCrossbow", "VolcanoDwarfCaptain", "VolcanoDwarfBroadsword", "MordorOrcCaptain", "MordorOrcSword", "MordorOrcSpear", "MordorOrcBow", "MordorOrcWarg", "UrukHaiCaptain", "UrukHaiSword", "UrukHaiSpear", "UrukHaiCrossbow",

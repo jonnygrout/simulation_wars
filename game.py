@@ -1,5 +1,21 @@
 import gamestages as gs
 
+def reward_xp(player_team, enemy_team):
+    import TestValue as tv
+
+    base_xp = int(tv.test_team(enemy_team) * 0.1)
+    base_xp = max(base_xp, 5)
+
+    for unit in player_team:
+        if unit.health > 0:
+            xp_gain = base_xp
+
+            # HERO BONUS
+            if unit.is_hero:
+                xp_gain = int(xp_gain * 1.5)
+
+            unit.gain_xp(xp_gain)
+
 def campain():
     import crea_asbly as ca
 
@@ -9,22 +25,20 @@ def campain():
         print("\n=== SHOP ===")
         print(f"You have {gold} gold.")
 
-        new_units = ca.team_ui(gold, allowed)
-
-        spent = 0
-        for unit in new_units:
-            for key in cre_dict:
-                if cre_dict[key]["name"] == unit.name:
-                    spent += cre_dict[key].get("value", 100)
-                    break
-
-        spent = min(spent, gold)
-        gold -= spent
+        new_units, remaining_gold = ca.team_ui(gold, ca.teir2, allowed=allowed)
+        spent = gold - remaining_gold
+        gold = remaining_gold
 
         print(f"Spent {spent} gold. Remaining: {gold}")
 
         player_team |= new_units
         return player_team, gold
+
+    def heal_army(team):
+        for x in team:
+            lost = x.max_health - x.health
+            x.health += round(lost * 0.85)
+            return None
 
     def reward_player(player_team, gold, reward):
         print(f"\nYou earned {reward} gold!")
@@ -38,12 +52,27 @@ def campain():
 
         return player_team, gold
 
-    player_team = set()
+    print("\nChoose your HERO:")
+
+    hero_set, cash = ca.team_ui(1800, ca.teir2)  # bigger budget for hero choice
+
+    # pick ONE unit only
+    hero = next(iter(hero_set))
+
+    hero.is_hero = True
+
+    new_name = input(f"Name your hero ({hero.name}): ")
+    if new_name.strip():
+        hero.name = new_name
+
+    player_team = {hero}
+    hero.xp += 100
+
     gold = 500
 
     print("\nBuild your starting army:")
-    player_team |= ca.team_ui(gold, ca.teir2)
-    gold = 0
+    new_units, gold = ca.team_ui(gold, ca.teir2)
+    player_team |= new_units
 
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
@@ -59,6 +88,7 @@ def campain():
 
             # THIS is the only line that matters
             player_team, gold = stage_func(player_team, gold, reward_player)
+            heal_army(player_team)
 
     print("\n=== CAMPAIGN COMPLETE ===")
 
