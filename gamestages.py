@@ -15,19 +15,20 @@ def text_assemble(country:str, fights:list, text:list):
         tad = ""
         for y in x:
             if y in hide:
-                tad += f"{x[y]} mistieros others, "
+                tad += f"{x[y]} mysterious others, "
             else:
                 tad += f"{x[y]} {ca.crename(y)}, "
         tad = tad[:-2]
         tad += "."
         text.append(f"Great job, now fight {tad}")
-    text.append(f"Wonderful, you have concered {country}.")
+    text.append(f"Wonderful, you have conquered {country}.")
 
 
 
-def Khazad_dum(team=None):
+def Khazad_dum(team=None, rewards=None):
     def khazad_dum_stage1(t1):
         t2 = ca.teamadd(set(), khazad_dum_fights[0])
+        rewards.append(roundval(t2, 0.5))
         return ca.battlesetup(t1, roundval(t2, 1.66), t2, 0, forbiden=["MountainDwarf", "VolcanoDwarf"])
     def khazad_dum_stage2(t1):
         t2 = ca.teamadd(set(), khazad_dum_fights[1])
@@ -44,16 +45,17 @@ def Khazad_dum(team=None):
                         {"MountainDwarfChariot": 5, "MountainDwarfAxe": 40, "MountainDwarfCrossbow": 10}, 
                         {"MountainDwarfChariot": 15, "MountainDwarfAxe": 100, "MountainDwarfCaptain": 4, "MountainDwarfCrossbow": 10, "VolcanoDwarfCaptain": 3}]
     khazad_dum_stages = [khazad_dum_stage1, khazad_dum_stage2, khazad_dum_stage3, khazad_dum_stage4]
+    rewards = []
     khazad_dum_text = []
 
     text_assemble("Khazad-dum", khazad_dum_fights, khazad_dum_text)
     for x in range(len(khazad_dum_stages)):
         input(khazad_dum_text[x])
-        team, t2 = khazad_dum_stages[x](team)
+        team, t2 = khazad_dum_stages[x](team, rewards)
         while t2:
             input("You have failed, try again.")
-            team, t2 = khazad_dum_stages[x](team)
-    input(khazad_dum_text[x+1])
+            team, t2 = khazad_dum_stages[x](team, rewards)
+    input(khazad_dum_text[x])
     return team
 
 
@@ -85,7 +87,7 @@ def Numenor(team=None):
         while t2:
             input("You have failed, try again.")
             team, t2 = numenor_stages[x](team)
-    input(numenor_text[x+1])
+    input(numenor_text[x])
     return team
 
 
@@ -117,7 +119,7 @@ def Gondor(team=None):
         while t2:
             input("You have failed, try again.")
             team, t2 = gondor_stages[x](team)
-    input(gondor_text[x+1])
+    input(gondor_text[x])
     return team
 
 
@@ -145,7 +147,7 @@ def Rohan(team=None):
         while t2:
             input("You have failed, try again.")
             team, t2 = rohan_stages[x](team)
-    input(rohan_text[x+1])
+    input(rohan_text[x])
     return team
 
 
@@ -177,7 +179,7 @@ def Isengaurd(team=None):
         while t2:
             input("You have failed, try again.")
             team, t2 = isengaurd_stages[x](team)
-    input(isengaurd_text[x+1])
+    input(isengaurd_text[x])
     return team
 
 
@@ -213,7 +215,7 @@ def Mordor(team=None):
         while t2:
             input("You have failed, try again.")
             team, t2 = mordor_stages[x](team)
-    input(mordor_text[x+1])
+    input(mordor_text[x])
     return team
 
 
@@ -245,7 +247,7 @@ def Gondolin(team=None):
         while t2:
             input("You have failed, try again.")
             team, t2 = gondolin_stages[x](team)
-    input(gondolin_text[x+1])
+    input(gondolin_text[x])
     return team
 
 
@@ -273,7 +275,7 @@ def Mirkwood(team=None):
         while t2:
             input("You have failed, try again.")
             team, t2 = mirkwood_stages[x](team)
-    input(mirkwood_text[x+1])
+    input(mirkwood_text[x])
     return team
 
 
@@ -305,7 +307,7 @@ def Harad(team=None):
         while t2:
             input("You have failed, try again.")
             team, t2 = harad_stages[x](team)
-    input(harad_text[x+1])
+    input(harad_text[x])
     return team
 
 
@@ -356,6 +358,9 @@ def Dagarlad(side, team=None):
         if team:
             input("You have defeted the good guys and now may rule middle earth in bloody peace.")
 
+
+
+#Battles
 def Helms_Deep(side, team=None):
     input("You will fight in the battle of Helms Deep wicth determind the fate of the wizard soruman and the Riders of Rohan.")
     if side == 0:

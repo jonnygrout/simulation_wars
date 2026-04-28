@@ -42,6 +42,8 @@ class Monster():
         self.attack_counter = dictc["attack_counter"]
         self.max_health = dictc["health"]
         self.attack_speed = 1/self.attacks
+        self.xp = 0
+        self.level = 1
     def __repr__(self):
         return self.name
     

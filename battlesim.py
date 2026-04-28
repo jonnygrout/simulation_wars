@@ -20,7 +20,7 @@ def frontline(team, maxi, teamf=None):
 
     melee = [x for x in team if not x.ranged]
 
-    needed = max(0, maxi - len(teamf))  # prevent negative
+    needed = int(max(0, maxi - len(teamf)))  # prevent negative
 
     if melee:
         if len(melee) >= needed:
