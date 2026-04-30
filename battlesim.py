@@ -9,7 +9,7 @@ import random
 import statistics
 import math
 from collections import defaultdict
-from abilities import apply_on_hit, apply_on_turn_start
+from abilities import apply_on_hit, apply_on_turn_start, cleave_attack
 
 def grant_xp(team, enemy_team):
     """
@@ -185,14 +185,14 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
             bottom_chance = round(-125+(10*attacker.accuracy)-(9*math.log(6.8*ranged_size)-6))
-            hit_chance = random.randint(bottom_chance, 12) 
+            hit_chance = random.randint(bottom_chance, 12)
         if hit_chance >= defender.armor:
             tdamage = damage(attacker, defender)
+            tdamage, dset = apply_on_hit(attacker, defender, tdamage, enemy_front, dset)
             defender.health -= tdamage
             if defender.health <= 0:
                 attacker.kills += 1
                 dset.add(defender)
-            tdamage = apply_on_hit(attacker, defender, tdamage, enemy_front)
         return tdamage
     
     def group_by_name(team):
