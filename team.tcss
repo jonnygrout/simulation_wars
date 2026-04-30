@@ -13,3 +13,9 @@
 #values {
     height: 6;
 }
+
+#stats_panel {
+    border: solid green;
+    padding: 1;
+    height: 1fr;
+}

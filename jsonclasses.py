@@ -22,6 +22,7 @@ def inherit(creature, data):
 
 class Monster:
     def __init__(self, data):
+        self.inherits = data["aainherits"]
         self.name = data["name"]
         self.value = data["value"]
         self.armor = data["armor"]
@@ -43,10 +44,15 @@ class Monster:
         self.xp = 0
         self.level = 1
         self.is_hero = False
-        self.custom_name = None
+        self.display_name = self.name
+        self.abilities = []
+        self.ability = data["ability"]
+        if self.ability:
+            self.abilities.append(self.ability)
+        self.stunned = False
 
     def __repr__(self):
-        return self.custom_name if self.custom_name else self.name
+        return self.display_name if self.display_name else self.name
 
     def gain_xp(self, amount):
         self.xp += amount
@@ -57,24 +63,55 @@ class Monster:
             self.level_up()
 
     def xp_to_next(self):
-        return 7.9**self.level + 36*self.level + 56
+        return 5*(self.level**2) + 40*self.level + 65 + (self.value/10)
 
     def level_up(self):
         self.level += 1
 
-        # 🔥 scaling (tweak later)
-        self.max_health = round(self.max_health * 1.25)
+        import random
+
+def level_up(self, unit):
+    unit.level += 1
+
+    # 🔥 ability unlocks (RARE but impactful)
+    while True:
+        if unit.level in [4, 8, 12]:
+            new_ability = random.choice([
+                "lifesteal",
+                "cleave",
+                "stun",
+                "crit"
+            ])
+
+        if new_ability not in unit.abilities:
+            unit.abilities.append(new_ability)
+            print(f"{getattr(unit,'display_name',unit.name)} gained {new_ability.upper()}!")
+            break
+
+
+    # 🔥 scaling (tweak later)
+    if self.ranged == False:
+        self.max_health += max(round(self.max_health * 0.3), 2)
         self.health = self.max_health
-        self.power = round(self.power * 1.2)
+        self.power += max(round(self.power * 0.2), 1)
         if self.level % 2 == 0:
             self.armor += 1
-        self.accuracy += 1
-        if self.level % 4 == 0:
-            self.attacks += 1
-        if self.level == 5:
-            self.custom_name = "Veteran " + self.name
+        if self.level % 2 == 1:
+            self.accuracy += 1
+    else:
+        self.accuracy = max(round(self.accuracy * 1.2), 1)
+        self.power += 1
+        if self.level % 2 == 0:
+            self.health += 1
+            self.max_health += 1
+    if self.level % 4 == 0:
+        self.attacks += 1
+    if self.level == 4:
+        self.display_name = "Veteran " + self.name
+    if self.level == 8:
+        self.display_name = "Elite " + self.name
 
-        print(f"{self.name} leveled up to {self.level}!")
+    print(f"{self.name} leveled up to {self.level}!")
     
 all_creatures = ["HighElfCaptain", "HighElfSwords", "HighElfSpear", "HighElfBow", "HighElfCavalry", "WoodElfCaptain", "WoodElfSwords", "WoodElfBow", "MountainDwarfCaptain", "MountainDwarfAxe", "MountainDwarfShield", "MountainDwarfChariot",
                  "MountainDwarfCrossbow", "VolcanoDwarfCaptain", "VolcanoDwarfBroadsword", "MordorOrcCaptain", "MordorOrcSword", "MordorOrcSpear", "MordorOrcBow", "MordorOrcWarg", "UrukHaiCaptain", "UrukHaiSword", "UrukHaiSpear", "UrukHaiCrossbow",

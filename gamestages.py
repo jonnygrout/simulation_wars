@@ -18,7 +18,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
         team, remaining_enemy = result
 
     # reward
-    reward = roundval(enemy_team, 0.5)
+    reward = roundval(enemy_team, 0.4)
 
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)
@@ -81,50 +81,23 @@ def Khazad_dum():
             {"MountainDwarfChariot":5, "MountainDwarfAxe":40, "MountainDwarfCrossbow":10},
             {"MountainDwarfChariot":15, "MountainDwarfAxe":100, "MountainDwarfCaptain":4, "MountainDwarfCrossbow":10, "VolcanoDwarfCaptain":3}
         ],
-        [1.66, 1.33, 1, 0.88],
+        [1.00, 0.9, 0.8, 0.7],
         ["MountainDwarf", "VolcanoDwarf"]
     )
 
 
 def Numenor():
-    fights = [
-        {"NumenoreanBow": 4, "NumenoreanSpear": 7, "NumenoreanSword": 10}, 
-        {"NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 30}, 
-        {"NumenoreanCaptain": 2, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100}, 
-        {"NumenoreanCaptain": 5, "NumenoreanBow": 30, "NumenoreanCavalry": 35, "NumenoreanSpear": 300}
-    ]
-
-    def make_stage(i, mult):
-        def stage(team, gold, reward_fn):
-            return run_stage(
-                lambda t: (
-                    ca.battlesetup(
-                        t,
-                        roundval(ca.teamadd(set(), fights[i]), mult),
-                        ca.teamadd(set(), fights[i]),
-                        0,
-                        forbiden=["Numenorean"]
-                    ),
-                    ca.teamadd(set(), fights[i])
-                ),
-                fights[i],
-                team,
-                gold,
-                reward_fn
-            )
-        return stage
-
-    stages = [
-        make_stage(0, 1.66),
-        make_stage(1, 1.33),
-        make_stage(2, 1),
-        make_stage(3, 0.88)
-    ]
-
-    text = []
-    text_assemble("Numenor", fights, text)
-
-    return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
+    return make_region(
+        "Numenor",
+        [
+            {"NumenoreanBow": 4, "NumenoreanSpear": 7, "NumenoreanSword": 10}, 
+            {"NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 30}, 
+            {"NumenoreanCaptain": 2, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100}, 
+            {"NumenoreanCaptain": 5, "NumenoreanBow": 30, "NumenoreanCavalry": 35, "NumenoreanSpear": 300}
+        ],
+        [1.66, 1.33, 1, 0.88],
+        ["Numenorean"]
+    )
 
 
 def Gondor():

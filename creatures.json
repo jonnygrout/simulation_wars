@@ -359,7 +359,8 @@
         "resist": [],
         "speed": 0,
         "value": 100,
-        "weak_to": []
+        "weak_to": [],
+        "ability": []
     },
     "MordorOrc": {
         "aainherits": "Orc",
@@ -476,7 +477,7 @@
         "armor": 13,
         "final": true,
         "name": "Mountain Troll",
-        "power": 16,
+        "power": 23,
         "value": 1600
     },
     "Nazgul": {
@@ -586,7 +587,8 @@
             "smash",
             "stab",
             "slash"
-        ]
+        ],
+        "ability": ["lifesteal"]
     },
     "Rohirrim": {
         "aainherits": "Rohirrims",
@@ -618,12 +620,13 @@
         "aainherits": "Monster",
         "accuracy": 8,
         "armor": 9,
-        "attacks": 2,
+        "attacks": 1,
         "damage_type": "smash",
         "final": false,
         "health": 45,
         "name": "Trolls",
-        "power": 15
+        "power": 25,
+        "ability": ["cleave"]
     },
     "TrollCaptain": {
         "aainherits": "Troll",
@@ -632,7 +635,7 @@
         "final": true,
         "health": 100,
         "name": "Troll King",
-        "power": 20,
+        "power": 38,
         "value": 3900
     },
     "Troops": {

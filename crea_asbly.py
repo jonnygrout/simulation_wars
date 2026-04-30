@@ -73,10 +73,10 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
     if forbiden:
         teir2 = [x for x in teir2 if x not in forbiden]
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, teir2)
+        new_units, team1v = team_ui(team1v, teir2, current_team=team1)
         team1 |= new_units
     if team2v != 0:
-        new_units, team2v = team_ui(team2v, teir2)
+        new_units, team2v = team_ui(team2v, teir2, current_team=team2)
         team2 |= new_units
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=plot)
     if stat:

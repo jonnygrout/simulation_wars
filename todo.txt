@@ -10,6 +10,6 @@ campain
 morale
 initiative
 
-ui gold return
 ui team reality
 fix campaign troop stacking
+be able to display defferent levels of troops stats

@@ -9,6 +9,7 @@ import random
 import statistics
 import math
 from collections import defaultdict
+from abilities import apply_on_hit, apply_on_turn_start
 
 def grant_xp(team, enemy_team):
     """
@@ -72,7 +73,7 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True, Sleep=True):
     def sleep(am):
-        sl = (70/(am+20))
+        sl = (90/(am+20))
         if Sleep:
             time.sleep(sl)
 
@@ -162,26 +163,28 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             if first.ranged is False or second.ranged is False:
                 if first.ranged is False:
                     if ator > 50:
-                        t1d.append(attack(first, second, t2dead, first.ranged))
+                        t1d.append(attack(first, second, t2_f, t2dead, first.ranged))
                     else:
-                        t2d.append(attack(first, second, t1dead, first.ranged))
+                        t2d.append(attack(first, second, t1_f, t1dead, first.ranged))
                 if second.ranged is False:
                     if ator > 50:
-                        t2d.append(attack(second, first, t1dead, second.ranged))
+                        t2d.append(attack(second, first, t1_f, t1dead, second.ranged))
                     else:
-                        t1d.append(attack(second, first, t2dead, second.ranged))
+                        t1d.append(attack(second, first, t2_f, t2dead, second.ranged))
         return t1d, t2d, t1dead, t2dead
 
-    def attack(attacker, defender, dset:set, ranged: bool, ranged_size=None):
+    def attack(attacker, defender, enemy_front, dset:set, ranged: bool, ranged_size=None):
         attacker.attacked = True
         attacker.attack_counter -= 1
         tdamage = 0
+        if apply_on_turn_start(attacker):
+            return
         if ranged == False:
             #16 is the max armor
             hit_chance = random.randint(0, 13) + attacker.accuracy
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
-            bottom_chance = round(-110+(13*attacker.accuracy)-(9*math.log(6.8*ranged_size)-6))
+            bottom_chance = round(-125+(10*attacker.accuracy)-(9*math.log(6.8*ranged_size)-6))
             hit_chance = random.randint(bottom_chance, 12) 
         if hit_chance >= defender.armor:
             tdamage = damage(attacker, defender)
@@ -189,6 +192,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             if defender.health <= 0:
                 attacker.kills += 1
                 dset.add(defender)
+            tdamage = apply_on_hit(attacker, defender, tdamage, enemy_front)
         return tdamage
     
     def group_by_name(team):
@@ -253,8 +257,8 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         state["b2dc"].append(sum(bar_d2))
         state["b1nc"].append(sum(bar_n))
         state["b2nc"].append(sum(bar_n2))
-        state["b1adc"].append(sum(t1d))
-        state["b2adc"].append(sum(t2d))
+        state["b1adc"].append(sum(x for x in t1d if x is not None))
+        state["b2adc"].append(sum(x for x in t2d if x is not None))
         state["b1vc"].append(sum(bar_v))
         state["b2vc"].append(sum(bar_v2))
 

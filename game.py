@@ -25,7 +25,7 @@ def campain():
         print("\n=== SHOP ===")
         print(f"You have {gold} gold.")
 
-        new_units, remaining_gold = ca.team_ui(gold, ca.teir2, allowed=allowed)
+        new_units, remaining_gold = ca.team_ui(gold, ca.teir2, current_team=player_team)
         spent = gold - remaining_gold
         gold = remaining_gold
 
@@ -37,7 +37,7 @@ def campain():
     def heal_army(team):
         for x in team:
             lost = x.max_health - x.health
-            x.health += round(lost * 0.85)
+            x.health += round(lost * 0.75)
             return None
 
     def reward_player(player_team, gold, reward):
@@ -54,7 +54,11 @@ def campain():
 
     print("\nChoose your HERO:")
 
-    hero_set, cash = ca.team_ui(1800, ca.teir2)  # bigger budget for hero choice
+    while True:
+        hero_set, cash = ca.team_ui(1800, ca.teir2)
+        if len(hero_set) == 1:
+            break
+        print("Select exactly ONE hero.")  # bigger budget for hero choice
 
     # pick ONE unit only
     hero = next(iter(hero_set))
@@ -64,14 +68,17 @@ def campain():
     new_name = input(f"Name your hero ({hero.name}): ")
     if new_name.strip():
         hero.name = new_name
+        hero.display_name = new_name
 
+    hero.health = round(hero.health * 1.5)
+    hero.max_health = hero.health
     player_team = {hero}
     hero.xp += 100
 
     gold = 500
 
     print("\nBuild your starting army:")
-    new_units, gold = ca.team_ui(gold, ca.teir2)
+    new_units, gold = ca.team_ui(gold, ca.teir2, current_team=player_team)
     player_team |= new_units
 
     for region_id, region_name in region_order:
