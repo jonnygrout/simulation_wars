@@ -8,8 +8,42 @@ from textual.app import App
 from textual.containers import Horizontal, Vertical
 from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, Static
 from jsonclasses import cre_dict, Monster, inherit
+from rich.text import Text
+
 
 def team_ui(tot_value: int, teir2: list, current_team=None):
+
+    def get_faction_color(cre_key):
+        tier2 = get_tier2(cre_key)
+
+        # 🎨 Muted palette (not neon, not harsh)
+        mapping = {
+            "HighElf": "#99baba",        # soft teal
+            "WoodElf": "#869386",        # muted green
+            "Goblin": "#97a373",         # dirty green
+
+            "MordorOrc": "#9e8a8a",      # muted red
+            "UrukHai": "#876c6c",        # darker red
+
+            "MountainDwarf": "#bfb395",  # dull gold
+            "VolcanoDwarf": "#9e8677",   # burnt orange
+
+            "Gondorian": "#a9aeba",      # soft blue
+            "Numenorean": "#848ca1",     # deeper blue
+            "Dunedain": "#8fa5ba",       # pale steel blue
+
+            "BlackNumenorean": "#636a7a",
+
+            "Rohirrims": "#bdb99d",       # faded yellow
+
+            "Troll": "#aaa3bf",          # muted purple
+            "Ents": "#919c91",            # earthy green
+
+            "Haradrim": "#bdb1a0",       # sand tone
+            "RingWraith": "#919191",     # grey
+        }
+
+        return mapping.get(tier2, "#aaaaaa")  # fallback neutral
 
     def team_to_counts(team_set):
         counts = {}
@@ -46,6 +80,15 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
             monster.key = "HighElf"
             return monster
 
+    def get_tier2(cre_key):
+        cur = cre_dict.get(cre_key)
+        while cur and cur.get("aainherits"):
+            parent = cur["aainherits"]
+            if parent not in cre_dict:
+                return parent
+            cur = cre_dict[parent]
+        return cre_key
+
     def add_cretures(cre, num, tot, cur, team):
         team.setdefault(cre, 0)
         for x in range(num):
@@ -60,6 +103,9 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
         cur -= team[cre] * cre_dict[cre]["value"]
         del team[cre]
         return cur
+
+    def is_affordable(cre_key, remaining):
+        return cre_dict[cre_key]["value"] <= remaining
 
     def group_by_display_name(team_set):
         groups = {}
@@ -76,36 +122,55 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
             return result
         
         def get_real_unit(self, key):
-            # 1. Try existing army
+            # ONLY used for owned units
             for unit in getattr(self, "current_team_set", []):
                 if getattr(unit, "key", None) == key:
                     return unit
-
-            # 2. Try purchased (build a temporary correct one)
-            if key in cre_dict:
-                monster = Monster(inherit(key, cre_dict))
-                monster.key = key
-                return monster
-
-            return None
     
-        def stats(self, title):
+        def stats(self, title, kind="shop"):
             if title == "Troops":
                 return "No Stats"
+
+            # -------------------------
+            # SHOP VIEW (template data)
+            # -------------------------
+            if kind == "shop":
+                data = cre_dict.get(title)
+                if not data:
+                    return "No Stats"
+
+                abilities = ", ".join(data.get("abilities", [])) or "None"
+
+                return f"""Name: {data.get('display_name', data['name'])}
+        Value: {data['value']}
+        Armor: {data['armor']}
+        Health: {data['health']}
+        Accuracy: {data['accuracy']}
+        Damage: {data['power']}
+        Attacks: {data['attacks']}
+        Level: {data['level']}
+        Abilities: {abilities}
+        """
+
+            # -------------------------
+            # OWNED VIEW (instances)
+            # -------------------------
             cre = self.get_real_unit(title)
-            abilities = ", ".join(str(a) for a in getattr(cre, "abilities", []) or []) or "None"
-            stats = f"""
-[b]Name:[/b] {cre.display_name}
-[b]Value:[/b] {cre.value}
-[b]Armor:[/b] {cre.armor}
-[b]Health:[/b] {cre.health}
-[b]Accuracy:[/b] {cre.accuracy}
-[b]Damage:[/b] {cre.power}
-[b]Attacks:[/b] {cre.attacks}
-[b]Level:[/b] {cre.level}
-[b]Abilities:[/b] {abilities}
-"""
-            return stats
+            if not cre:
+                return "No Stats"
+
+            abilities = ", ".join(getattr(cre, "abilities", []) or []) or "None"
+
+            return f"""Name: {cre.display_name}
+        Value: {cre.value}
+        Armor: {cre.armor}
+        Health: {cre.health}
+        Accuracy: {cre.accuracy}
+        Damage: {cre.power}
+        Attacks: {cre.attacks}
+        Level: {cre.level}
+        Abilities: {abilities}
+        """
 
         CSS_PATH = "team.tcss"
         BINDINGS = [("r", "attack", "Ready to Attack")]
@@ -126,7 +191,8 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
         def __init__(self, tot_value, driver_class=None, css_path=None, watch_css=False, ansi_color=False, current_team=None):
             self.current_team_set = current_team if current_team else set()
             self.tot_val = tot_value
-
+            self.buy_mode = False
+            self.selected_shop_unit = None
             # EXISTING army
             self.base_team = team_to_counts(current_team) if current_team else {}
 
@@ -204,12 +270,32 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
                     Troops = Tree("Troops", id="Troops")
 
                     for x in teir2:
-                        race = Troops.root.add(x)
-                        for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x]:
-                            warrior = race.add_leaf(y)
-                            warrior.data = ("shop", y)
+                        color = get_faction_color(x)
 
-                    Troops.action_toggle_node()
+                        # 🔹 Tier 2 header (bold + tinted)
+                        race = Troops.root.add(
+                            Text(x, style=f"bold {color}")
+                        )
+                        race.data = ("tier2", x)
+
+                        # 🔹 All children of that tier
+                        for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x]:
+                            unit_color = get_faction_color(y)
+
+                            display = cre_dict[y].get("display_name", cre_dict[y]["name"])
+
+                            remaining = self.tot_val - self.cur_val
+
+                            affordable = is_affordable(y, remaining)
+
+                            style = unit_color if affordable else f"{unit_color} dim"
+
+                            warrior = race.add_leaf(
+                                Text(display, style=style)
+                            )
+
+                            warrior.data = ("shop", y)
+                            warrior.data = ("shop", y)
                     yield Troops
                     yield Input(type="integer", placeholder="enter to add/remove")
                 with Vertical():
@@ -230,9 +316,28 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
                     te.add_column("Number")
                     yield te
 
-        def on_key(self, event):
-            if event.key == "enter":
-                event.stop()
+        def refresh_shop_colors(self):
+            tree = self.query_one(Tree)
+
+            remaining = self.tot_val - self.cur_val
+
+            for node in tree.root.walk():
+                if not node.data:
+                    continue
+
+                kind, value = node.data
+
+                if kind != "shop":
+                    continue
+
+                affordable = is_affordable(value, remaining)
+
+                color = get_faction_color(value)
+                display = cre_dict[value].get("display_name", cre_dict[value]["name"])
+
+                style = color if affordable else f"{color} dim"
+
+                node.set_label(Text(display, style=style))
 
         def action_attack(self):
             self._result = (self.purchased_team, self.tot_val - self.cur_val)
@@ -269,40 +374,53 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
             panel.update(self.group_stats(units))
 
             # 🔥 disable buying when selecting owned
-            self.selected = None
+            self.buy_mode = False
+            self.selected_shop_unit = None
 
         @on(Input.Submitted)
         def sub(self, message: Input.Submitted):
             message.stop()
-            message.prevent_default()   # 🔥 THIS is the missing piece
-            if not self.selected or self.selected not in cre_dict:
+            message.prevent_default()
+
+            # 🔥 ONLY allow buying in shop mode
+            if not self.buy_mode or not self.selected_shop_unit:
                 return
+
+            cre = self.selected_shop_unit
             inp = self.query_one(Input)
+
             try:
-                submited = int(message.value)
+                submitted = int(message.value)
             except ValueError:
-                submited = 0
+                submitted = 0
+
             inp.clear()
             teamtable = self.query_one(DataTable)
-            if self.selected in self.purchased_team:
-                self.cur_val = remove_cretures(self.selected, self.purchased_team, self.cur_val)
-                self.cur_val = add_cretures(self.selected, submited, self.tot_val, self.cur_val, self.purchased_team)
-            else:
-                self.purchased_team[self.selected] = 0
-                self.cur_val = add_cretures(self.selected, submited, self.tot_val, self.cur_val, self.purchased_team)
-            if self.selected in self.purchased_team and self.purchased_team[self.selected] < 0:
-                del self.purchased_team[self.selected]
+
+            # 🔥 ALWAYS use cre (never self.selected anymore)
+
+            if cre in self.purchased_team:
+                self.cur_val = remove_cretures(cre, self.purchased_team, self.cur_val)
+
+            self.cur_val = add_cretures(cre, submitted, self.tot_val, self.cur_val, self.purchased_team)
+
+            if cre in self.purchased_team and self.purchased_team[cre] < 0:
+                del self.purchased_team[cre]
                 return
-            if self.purchased_team[self.selected] != submited:
-                self.notify(f"The creatures were to expensive, and we only managed to buy {self.purchased_team[self.selected]} of them, buy less expensive troops, remove other creatures, or be satisfied with your team.", title="Not Enough Money", timeout=12, severity="warning")
+
+            if cre in self.purchased_team and self.purchased_team[cre] != submitted:
+                self.notify(
+                    f"Only bought {self.purchased_team[cre]} (not enough gold)",
+                    title="Not Enough Money",
+                    timeout=8,
+                    severity="warning"
+                )
+
+            # 🔥 rebuild right-side table
             teamtable.clear(columns=False)
 
-            teamtable.clear(columns=False)
-
-            # rebuild full team as actual units
             full_team = list(self.current_team_set)
 
-            # add purchased units temporarily
             for k, v in self.purchased_team.items():
                 for _ in range(v):
                     m = Monster(inherit(k, cre_dict))
@@ -313,45 +431,50 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
             grouped = group_by_display_name(full_team)
 
             for name, units in grouped.items():
-                teamtable.add_row(f"{name}", f"x{len(units)}", key=("owned_group", name))
+                teamtable.add_row(name, f"x{len(units)}", key=("owned_group", name))
+
             self.cur.update(str(self.cur_val))
-            self.rem.update(str(self.tot_val-self.cur_val))
-            self.query_one(Tree).move_cursor(self.selected_node)
+            self.rem.update(str(self.tot_val - self.cur_val))
+            self.refresh_shop_colors()
+
+            if self.selected_node:
+                self.query_one(Tree).move_cursor(self.selected_node)
 
         @on(Tree.NodeHighlighted, "#Troops")
         def high(self, message: Tree.NodeHighlighted):
             self.selected_node = message.node
             data = message.node.data
+            panel = self.query_one("#stats_panel", Static)
 
             if not data:
-                self.selected = None   # 🔥 IMPORTANT
+                self.buy_mode = False
+                self.selected_shop_unit = None
                 return
 
             kind, value = data
 
-            panel = self.query_one("#stats_panel", Static)
+            if kind == "shop":
+                self.buy_mode = True
+                self.selected_shop_unit = value
+                panel.update(self.stats(value, kind="shop"))
 
-            if kind == "owned_group":
+            elif kind == "owned_group":
+                self.buy_mode = False
+                self.selected_shop_unit = None
                 units = self.grouped_units.get(value, [])
-                disp = self.group_stats(units)
-                self.selected = None   # 🔥 cannot buy owned groups
+                panel.update(self.group_stats(units))
 
-            elif kind == "shop":
-                disp = self.stats(value)
-                self.selected = value   # 🔥 THIS FIXES BUYING
+            elif kind == "tier2":
+                # ✅ SAFE: clicking faction header
+                self.buy_mode = False
+                self.selected_shop_unit = None
+                panel.update(f"[b]{value}[/b]\n\nSelect a unit below.")
 
             else:
-                self.selected = None
-                return
+                self.buy_mode = False
+                self.selected_shop_unit = None
 
-            panel.update(disp)
-
-            # Input handling
-            inp = self.query_one(Input)
-            inp.clear()
-
-            if kind == "shop" and value in self.purchased_team:
-                inp.insert(str(self.purchased_team[value]), 0)
+            self.query_one(Input).clear()
 
 
     hi = Team_Pick(tot_value=tot_value, current_team=current_team)

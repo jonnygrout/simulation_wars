@@ -1,21 +1,133 @@
-#tot {
-    height: 4;
+/* Overall app */
+Screen {
+    layout: vertical;
+    background: #0f1117;
+    color: #e6e6e6;
 }
 
-#cur {
-    height: 4;  
+/* Header / Footer */
+Header {
+    background: #1f2933;
+    color: #ffffff;
+    text-style: bold;
 }
 
-#rem {
-    height: 4;
+Footer {
+    background: #1f2933;
+    color: #aaaaaa;
 }
 
-#values {
-    height: 6;
-}
-
-#stats_panel {
-    border: solid green;
-    padding: 1;
+/* Layout spacing */
+Horizontal {
     height: 1fr;
 }
+
+Vertical {
+    padding: 1 2;
+}
+
+/* Tree (shop list) */
+#Troops {
+    border: solid #3a3f4b;
+    background: #161a22;
+    height: 1fr;
+}
+
+Tree > .tree--cursor {
+    background: #2d3748;
+    color: #ffffff;
+    text-style: bold;
+}
+
+/* Input box */
+Input {
+    margin-top: 1;
+    border: solid #3a3f4b;
+    background: #0f1117;
+}
+
+Input:focus {
+    border: solid #5aa9ff;
+}
+
+/* Stats panel */
+#stats_panel {
+    border: solid #3a3f4b;
+    background: #161a22;
+    padding: 1 2;
+    height: 12;
+    overflow: auto;
+}
+
+/* Value section */
+#values {
+    margin-top: 1;
+}
+
+/* Digits (gold display) */
+Digits {
+    background: #0f1117;
+    border: solid #3a3f4b;
+    padding: 0 1;
+    color: #7dd3fc;
+}
+
+/* Labels */
+Label {
+    color: #9ca3af;
+}
+
+/* DataTable (owned units) */
+DataTable {
+    border: solid #3a3f4b;
+    background: #161a22;
+    height: 1fr;
+}
+
+DataTable > .datatable--header {
+    background: #1f2933;
+    color: #ffffff;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #2d3748;
+    color: #ffffff;
+}
+
+DataTable > .datatable--row:hover {
+    background: #222938;
+}
+
+/* Notifications (when you can't afford units) */
+Notification {
+    background: #3b1f1f;
+    color: #ffb4b4;
+    border: solid #ff6b6b;
+}
+
+/* ===== Tier 2 headers ===== */
+.tier2 {
+    text-style: bold underline;
+}
+
+/* ===== Faction colors ===== */
+
+.faction-highelf { color: #66ffcc; }
+.faction-woodelf { color: #33cc66; }
+.faction-goblin { color: #99cc33; }
+
+.faction-orc { color: #ff5555; }
+.faction-uruk { color: #cc3333; }
+
+.faction-dwarf { color: #ffaa33; }
+.faction-volcanodwarf { color: #ff6633; }
+
+.faction-gondor { color: #ccccff; }
+.faction-rohan { color: #ffee88; }
+
+.faction-troll { color: #aa88ff; }
+.faction-ent { color: #55aa55; }
+
+.faction-haradrim { color: #ffcc66; }
+.faction-nazgul { color: #888888; }

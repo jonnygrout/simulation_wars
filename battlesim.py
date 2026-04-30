@@ -73,7 +73,7 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True, Sleep=True):
     def sleep(am):
-        sl = (90/(am+20))
+        sl = (110/(am+10))
         if Sleep:
             time.sleep(sl)
 
@@ -131,7 +131,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 if not alive:
                     return
                 target = random.choice(alive)
-                tdamage.append(attack(attacker, target, tdead, True, len(arange)))
+                tdamage.append(attack(attacker, target, dteam, tdead, True, ranged_size=len(arange)))
         return None
 
 

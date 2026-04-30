@@ -17,7 +17,7 @@ def test(cre, cre2=None, plot=True):
     t1n = []
     ylist = []
     num = 500
-    for y in range(20):
+    for y in range(50):
         gteam = set()
         bteam = set()
         ca.teamadd(gteam, {good[0]:num})

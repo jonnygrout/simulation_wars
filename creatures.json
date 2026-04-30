@@ -360,7 +360,10 @@
         "speed": 0,
         "value": 100,
         "weak_to": [],
-        "ability": []
+        "ability": [],
+        "abilities": [],
+        "level": 1,
+        "xp": 0
     },
     "MordorOrc": {
         "aainherits": "Orc",

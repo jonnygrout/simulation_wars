@@ -13,3 +13,4 @@ initiative
 ui team reality
 fix campaign troop stacking
 be able to display defferent levels of troops stats
+count cleave kills
