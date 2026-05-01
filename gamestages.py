@@ -3,6 +3,13 @@ import crea_asbly as ca
 import TestValue as tv
 from rewards import reward_xp
 
+def healC(team):
+    for x in team:
+        x.health = x.max_health
+        x.armor = x.armor_total
+        x.accuracy = x.accuracy_total
+        x.power = x.power_total
+
 def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.3):
     """
     Keep strong units, lose weak ones.
@@ -30,18 +37,15 @@ def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.3):
     for u in elites:
         if u.is_hero:
             new_team.add(u)
-            u.health = u.max_health
             continue
         if u.health > 0 and random.random() < keep_elite_ratio:
-            u.health = u.max_health
             new_team.add(u)
 
     # weak units mostly die
     for u in chaff:
         if u.health > 0 and random.random() < keep_chaff_ratio:
-            u.health = u.max_health
             new_team.add(u)
-
+    healC(new_team)
     return new_team
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):

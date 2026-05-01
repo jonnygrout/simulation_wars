@@ -79,6 +79,9 @@ class Monster:
             for x in self.ability:
                 self.abilities.append(x)
         self.stunned = False
+        self.armor_total = self.armor
+        self.accuracy_total = self.accuracy
+        self.power_total = self.power
 
     def __repr__(self):
         return self.display_name if self.display_name else self.name
@@ -121,16 +124,18 @@ def level_up(unit):
         possible = [a for a in pool if a not in unit.abilities]
 
         if possible:
-            ability_level = random.randint(0, 100) + unit.level*5
-            ability_list_level = {L1_abilities: 0, L2_abilities: 33, L3_abilities: 65, L4_abilities: 95}
+            ability_level = random.randint(0, 100) + unit.level*4
+            ability_list_level = {0: L1_abilities, 50: L2_abilities, 85: L3_abilities, 100: L4_abilities}
             can_choose = []
             for x in ability_list_level:
-                if ability_level >= ability_list_level[x]:
-                    can_choose += x
+                if ability_level >= x:
+                    can_choose += ability_list_level[x]
             can_choose = [x for x in can_choose if x in possible]
-            ability = input(f"What ability do you want {unit.display_name} to gain. \nHere are the options: {can_choose} ")
-            if ability in can_choose:
-                unit.abilities.add(ability)
+            while True and can_choose:
+                ability = input(f"What ability do you want {unit.display_name} to gain. \nHere are the options: {can_choose} ")
+                if ability in can_choose:
+                    unit.abilities.append(ability)
+                    break
             
         
 
@@ -158,6 +163,9 @@ def level_up(unit):
         unit.display_name = "Elite " + unit.name
     if unit.level == 12:
         unit.display_name = "Legendary " + unit.name
+    unit.armor_total = unit.armor
+    unit.accuracy_total = unit.accuracy
+    unit.power_total = unit.power
 
     print(f"{unit.name} leveled up to {unit.level}!")
     
