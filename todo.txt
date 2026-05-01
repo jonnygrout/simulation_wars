@@ -1,16 +1,8 @@
-finish game.py
-skills?
-
 With Dad:
 predict what stats matter
 
-Fix archers
 values
-campain
-morale
 initiative
 
-ui team reality
 fix campaign troop stacking
 be able to display defferent levels of troops stats
-count cleave kills

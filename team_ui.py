@@ -135,22 +135,24 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
             # SHOP VIEW (template data)
             # -------------------------
             if kind == "shop":
-                data = cre_dict.get(title)
-                if not data:
+                try:
+                    m = Monster(cre_dict[title])
+                    m.display_name = cre_dict[title].get("display_name", m.name)
+                except:
                     return "No Stats"
 
-                abilities = ", ".join(data.get("abilities", [])) or "None"
+                abilities = ", ".join(m.abilities) or "None"
 
-                return f"""Name: {data.get('display_name', data['name'])}
-        Value: {data['value']}
-        Armor: {data['armor']}
-        Health: {data['health']}
-        Accuracy: {data['accuracy']}
-        Damage: {data['power']}
-        Attacks: {data['attacks']}
-        Level: {data['level']}
-        Abilities: {abilities}
-        """
+                return f"""Name: {m.display_name}
+Value: {m.value}
+Armor: {m.armor}
+Health: {m.health}
+Accuracy: {m.accuracy}
+Damage: {m.power}
+Attacks: {m.attacks}
+Level: {m.level}
+Abilities: {abilities}
+"""
 
             # -------------------------
             # OWNED VIEW (instances)
@@ -186,7 +188,9 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
         base_team = {}
         purchased_team = {}
 
-        
+        def on_key(self, event):
+            if event.key == "enter":
+                event.stop()
 
         def __init__(self, tot_value, driver_class=None, css_path=None, watch_css=False, ansi_color=False, current_team=None):
             self.current_team_set = current_team if current_team else set()
@@ -295,7 +299,6 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
                             )
 
                             warrior.data = ("shop", y)
-                            warrior.data = ("shop", y)
                     yield Troops
                     yield Input(type="integer", placeholder="enter to add/remove")
                 with Vertical():
@@ -318,26 +321,27 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
 
         def refresh_shop_colors(self):
             tree = self.query_one(Tree)
-
             remaining = self.tot_val - self.cur_val
 
-            for node in tree.root.walk():
-                if not node.data:
-                    continue
+            def visit(node):
+                if node.data:
+                    kind, value = node.data
 
-                kind, value = node.data
+                    if kind == "shop":
+                        affordable = is_affordable(value, remaining)
 
-                if kind != "shop":
-                    continue
+                        color = get_faction_color(value)
+                        display = cre_dict[value].get("display_name", cre_dict[value]["name"])
 
-                affordable = is_affordable(value, remaining)
+                        style = color if affordable else f"{color} dim"
 
-                color = get_faction_color(value)
-                display = cre_dict[value].get("display_name", cre_dict[value]["name"])
+                        node.set_label(Text(display, style=style))
 
-                style = color if affordable else f"{color} dim"
+                # 🔁 recurse into children
+                for child in node.children:
+                    visit(child)
 
-                node.set_label(Text(display, style=style))
+            visit(tree.root)
 
         def action_attack(self):
             self._result = (self.purchased_team, self.tot_val - self.cur_val)
@@ -384,6 +388,7 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
 
             # 🔥 ONLY allow buying in shop mode
             if not self.buy_mode or not self.selected_shop_unit:
+                message.stop()
                 return
 
             cre = self.selected_shop_unit

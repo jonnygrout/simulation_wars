@@ -3,6 +3,47 @@ import crea_asbly as ca
 import TestValue as tv
 from rewards import reward_xp
 
+def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.3):
+    """
+    Keep strong units, lose weak ones.
+    """
+    import random
+
+    if not team:
+        return team
+
+    # sort by strength (level + value)
+    sorted_units = sorted(
+        team,
+        key=lambda u: (u.level * 100 + u.value),
+        reverse=True
+    )
+
+    # top 30% are elites
+    cutoff = max(1, int(len(sorted_units) * 0.3))
+    elites = set(sorted_units[:cutoff])
+    chaff = set(sorted_units[cutoff:])
+
+    new_team = set()
+
+    # elites mostly survive
+    for u in elites:
+        if u.is_hero:
+            new_team.add(u)
+            u.health = u.max_health
+            continue
+        if u.health > 0 and random.random() < keep_elite_ratio:
+            u.health = u.max_health
+            new_team.add(u)
+
+    # weak units mostly die
+    for u in chaff:
+        if u.health > 0 and random.random() < keep_chaff_ratio:
+            u.health = u.max_health
+            new_team.add(u)
+
+    return new_team
+
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):
     import crea_asbly as ca
 
@@ -17,8 +58,11 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
         result = stage_func(team)
         team, remaining_enemy = result
 
+    # 🔥 APPLY ATTRITION SYSTEM
+    team = carryover_elite(team)
+
     # reward
-    reward = roundval(enemy_team, 0.4)
+    reward = roundval(enemy_team, 0.25)
 
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)
@@ -56,7 +100,7 @@ def make_region(name, fights, multipliers, forbiden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), multipliers[i]), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden)
+                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), multipliers[i]), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True)
                 ),
                 fights[i],
                 team,
@@ -71,7 +115,7 @@ def make_region(name, fights, multipliers, forbiden=None):
     text_assemble(name, fights, text)
 
     return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
-
+#not updated
 def Khazad_dum():
     return make_region(
         "Khazad-dum",
@@ -85,7 +129,7 @@ def Khazad_dum():
         ["MountainDwarf", "VolcanoDwarf"]
     )
 
-
+#not updated
 def Numenor():
     return make_region(
         "Numenor",
@@ -99,7 +143,7 @@ def Numenor():
         ["Numenorean"]
     )
 
-
+#not updated
 def Gondor():
     return make_region(
         "Gondor",
@@ -118,8 +162,8 @@ def Rohan():
     return make_region(
         "Rohan",
         [
-            {"Rohirrim":15},
-            {"Rohirrim":30, "RohirrimCaptain":1},
+            {"Rohirrim":20},
+            {"Rohirrim":30, "RohirrimCaptain":2},
             {"Rohirrim":100, "RohirrimCaptain":3, "Ent":1}
         ],
         [1.66, 1.22, 0.88],
@@ -131,12 +175,12 @@ def Isengaurd():
     return make_region(
         "Isengaurd",
         [
-            {"UrukHaiSpear":5, "UrukHaiSword":8},
-            {"UrukHaiSpear":20, "UrukHaiCrossbow":5, "UrukHaiWarg":2},
+            {"UrukHaiSpear":10, "UrukHaiSword":8},
+            {"UrukHaiSpear":25, "UrukHaiCrossbow":5, "UrukHaiWarg":5},
             {"UrukHaiSword":80, "UrukHaiCaptain":1, "UrukHaiCrossbow":20},
-            {"UrukHaiCaptain":5, "UrukHaiWarg":20, "UrukHaiCrossbow":50, "UrukHaiSpear":200}
+            {"UrukHaiCaptain":5, "UrukHaiWarg":30, "UrukHaiCrossbow":50, "UrukHaiSpear":200}
         ],
-        [1.66, 1.33, 1, 0.88],
+        [1.33, 1, 1, 0.88],
         ["UrukHai"]
     )
 
@@ -145,13 +189,13 @@ def Mordor():
     return make_region(
         "Mordor",
         [
-            {"MordorOrcSword":15, "MordorOrcSpear":5},
-            {"MordorOrcCaptain":1, "MordorOrcSword":50, "MordorOrcBow":5},
-            {"MordorOrcCaptain":3, "MordorOrcBow":15, "MordorOrcSword":150, "MordorOrcWarg":20},
-            {"MordorOrcCaptain":5, "MordorOrcBow":30, "MordorOrcSword":300, "MountainTroll":5},
-            {"RingWraithCaptain":1, "MordorOrcCaptain":10, "MordorOrcBow":50, "NazgulMounted":3, "MountainTroll":15, "MordorOrcSword":800, "MordorOrcWarg":40}
+            {"MordorOrcSword":35, "MordorOrcSpear":10, "MordorOrcCaptain": 2},
+            {"MordorOrcCaptain":3, "MordorOrcSword":50, "MordorOrcBow":10, "HillTroll": 1},
+            {"MordorOrcCaptain":5, "MordorOrcBow":15, "MordorOrcSword":150, "MordorOrcWarg":20, "MountainTroll":2},
+            {"MordorOrcCaptain":8, "MordorOrcBow":30, "MordorOrcSword":300, "MountainTroll":5, "Nazgul":2},
+            {"RingWraithCaptain":1, "MordorOrcCaptain":10, "MordorOrcBow":50, "NazgulMounted":3, "MountainTroll":15, "MordorOrcSword":800, "MordorOrcWarg":40, "TrollCaptian":2}
         ],
-        [1.66, 0.44, 0.22, 0.9, 0.8],
+        [1.2, 0.8, 0.7, 0.6, 0.5],
         ["MordorOrc", "Troll", "Ringwraith"]
     )
 
@@ -160,12 +204,12 @@ def Gondolin():
     return make_region(
         "Gondolin",
         [
-            {"HighElfSpear":7, "HighElfBow":5},
+            {"HighElfSpear":12, "HighElfBow":7},
             {"HighElfSwords":20, "HighElfBow":13, "HighElfCavalry":7},
-            {"HighElfBow":20, "HighElfCaptain":1, "HighElfSwords":50, "HighElfCavalry":10},
+            {"HighElfBow":20, "HighElfCaptain":2, "HighElfSwords":50, "HighElfCavalry":10},
             {"HighElfBow":35, "HighElfCaptain":4, "HighElfSwords":100, "HighElfCavalry":20, "HighElfSpear":25}
         ],
-        [1.66, 1.33, 1, 0.88],
+        [1, 0.9, 0.8, 0.7],
         ["HighElf"]
     )
 
@@ -174,12 +218,12 @@ def Mirkwood():
     return make_region(
         "Mirkwood",
         [
-            {"WoodElfBow":5, "WoodElfSwords":5},
-            {"WoodElfSwords":15, "WoodElfBow":20},
-            {"WoodElfBow":45, "WoodElfCaptain":2, "WoodElfSwords":50}
+            {"WoodElfBow":10, "WoodElfSwords":10},
+            {"WoodElfSwords":20, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 1},
+            {"WoodElfBow":45, "WoodElfCaptain":3, "WoodElfSwords":50, "EntCaptain": 2}
         ],
-        [1.66, 1, 0.88],
-        ["WoodElf"]
+        [1.3, 1, 0.8],
+        ["WoodElf", "Ents"]
     )
 
 
@@ -187,12 +231,12 @@ def Harad():
     return make_region(
         "Harad",
         [
-            {"HaradrimSword":5, "HaradrimSpear":5},
-            {"HaradrimSpear":15, "HaradrimSword":5, "HaradrimBow":5},
-            {"HaradrimSpear":50, "HaradrimBow":15, "HaradrimCaptain":1},
+            {"HaradrimSword":10, "HaradrimSpear":10},
+            {"HaradrimSpear":15, "HaradrimSword":10, "HaradrimBow":10},
+            {"HaradrimSpear":50, "HaradrimBow":15, "HaradrimCaptain":2},
             {"HaradrimSpear":150, "HaradrimCaptain":3, "HaradrimBow":30, "HaradrimMumakil":2}
         ],
-        [1.66, 1.33, 1, 0.88],
+        [1.33, 1, 0.8, 0.7],
         ["Haradrim"]
     )
 
@@ -203,7 +247,7 @@ def Goblin_Town():
         [
             {"GoblinSword": 10},
             {"GoblinSword": 25, "GoblinBow": 5},
-            {"CaveTroll": 2, "GoblinCaptain": 2, "GoblinBow": 10, "GoblinSword": 100}
+            {"GoblinCaptain": 2, "GoblinBow": 15, "GoblinSword": 80}
         ],
         [1.66, 1.33, 1],
         forbiden=["Goblin"]

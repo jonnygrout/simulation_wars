@@ -1,0 +1,2 @@
+python -m cProfile -o out.prof chat_test.py
+snakeviz out.prof

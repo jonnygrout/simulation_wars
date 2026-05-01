@@ -9,7 +9,7 @@ import random
 import statistics
 import math
 from collections import defaultdict
-from abilities import apply_on_hit, apply_on_turn_start, cleave_attack
+from abilities import apply_on_hit, apply_on_turn_start
 
 def grant_xp(team, enemy_team):
     """
@@ -71,7 +71,7 @@ def frontnumbers(team):
 
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
-def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True, Sleep=True):
+def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True, Sleep=True, xp=False):
     def sleep(am):
         sl = (110/(am+10))
         if Sleep:
@@ -177,14 +177,14 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         attacker.attacked = True
         attacker.attack_counter -= 1
         tdamage = 0
-        if apply_on_turn_start(attacker):
+        if apply_on_turn_start(attacker) is True:
             return
         if ranged == False:
             #16 is the max armor
             hit_chance = random.randint(0, 13) + attacker.accuracy
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
-            bottom_chance = round(-125+(10*attacker.accuracy)-(9*math.log(6.8*ranged_size)-6))
+            bottom_chance = min(round(-125+(10*attacker.accuracy)-(9*math.log(6.8*ranged_size)-6)), 7)
             hit_chance = random.randint(bottom_chance, 12)
         if hit_chance >= defender.armor:
             tdamage = damage(attacker, defender)
@@ -327,6 +327,12 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         plt.clear_terminal()
         plt.show()
 
+    def ranged_check(team):
+        ranged = list()
+        for x in team:
+            if x.ranged == True:
+                ranged.append(x)
+
     # the actual battle
     team1_full = frozenset(x for x in team1)
     team2_full = frozenset(x for x in team2)
@@ -337,11 +343,23 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
     rond = 0
     if stats:
         plot_state = init_plot_state(team1, team2)
-
     t1d = []
     t2d = []
     t1dead = set()
     t2dead = set()
+    team1_ranged = False
+    team2_ranged = False
+    team1_melee = False
+    team2_melee = False
+
+    if [1 for x in team1 if x.ranged == True]:
+        team1_ranged = True
+    if [1 for x in team2 if x.ranged == True]:
+        team2_ranged = True
+    if [1 for x in team1 if x.ranged == False]:
+        team1_melee = True
+    if [1 for x in team2 if x.ranged == False]:
+        team2_melee = True
 
     if Surprise != 0:
         if Sup_team == team1:
@@ -369,7 +387,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         t2d = []
         minfront = min(team1fa, team2fa)
         morale_brake(team1, team2, team1_front, team2_front, minfront)
-        if rond % 3 == 0:
+        if rond % 3 == 0 and (team1_ranged or team2_ranged):
             ranged_team_attack(team1, team2_front, t1d, t2dead)
             ranged_team_attack(team2, team1_front, t2d, t1dead)
             check_dead(team1, team1_front, t1dead)
@@ -377,11 +395,12 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             if len(team1_front) < minfront or len(team2_front) < minfront:
                 team1_front = fix_fronts(team1, team1_front, minfront)
                 team2_front = fix_fronts(team2, team2_front, minfront)
-        t1d, t2d, t1dead, t2dead = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
-        check_dead(team1, team1_front, t1dead)
-        check_dead(team2, team2_front, t2dead)
-        if not (team1_front and team2_front):
-            team1_front, team2_front = assemble_fronts()
+        if team1_melee or team2_melee:
+            t1d, t2d, t1dead, t2dead = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
+            check_dead(team1, team1_front, t1dead)
+            check_dead(team2, team2_front, t2dead)
+            if not (team1_front and team2_front):
+                team1_front, team2_front = assemble_fronts()
         for x in team1_front|team2_front:
             x.attacked = False
 
@@ -398,8 +417,9 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
     if stats:
         final_plots(plot_state)
 
-    grant_xp(team1, team2_full)
-    grant_xp(team2, team1_full)
+    if xp:
+        grant_xp(team1, team2_full)
+        grant_xp(team2, team1_full)
 
     return team1, team2, team1_full, rond, team1_fullhealth, team2_fullhealth, team2_full
 

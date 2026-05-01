@@ -4,6 +4,11 @@ import random
 with open("creatures.json", "r") as cre_file:
     cre_dict = json.load(cre_file)
 
+L1_abilities = ["crit", "armor_break", "slow", "cripple", "block"]
+L2_abilities = ["stun", "execute", "thorns", "berserk"]
+L3_abilities = ["fear", "double_strike", "splash", "regenerate"]
+L4_abilities = ["lifesteal", "cleave"]
+
 def inherit(creature, data):
     inher = []
     cre = data[creature]
@@ -71,7 +76,8 @@ class Monster:
         self.abilities = []
         self.ability = data["ability"]
         if self.ability:
-            self.abilities.append(self.ability)
+            for x in self.ability:
+                self.abilities.append(x)
         self.stunned = False
 
     def __repr__(self):
@@ -86,24 +92,46 @@ class Monster:
             level_up(self)
 
     def xp_to_next(self):
-        return 5*(self.level**2) + 40*self.level + 65 + (self.value/10)
+        return 10*(self.level**2) + 40*self.level + 65 + (self.value/5)
 
 def level_up(unit):
     unit.level += 1
 
     # 🔥 ability unlocks (RARE but impactful)
-    while unit.level in [4, 8, 12]:
-        new_ability = random.choice([
-            "lifesteal",
-            "cleave",
-            "stun",
-            "crit"
-        ])
+    if unit.level in [4, 8, 12, 16, 20]:
 
-        if new_ability not in unit.abilities:
-            unit.abilities.append(new_ability)
-            print(f"{getattr(unit,'display_name',unit.name)} gained {new_ability.upper()}!")
-            break
+        pool = [
+            "crit",
+            "execute",
+            "double_strike",
+            "cleave",
+            "splash",
+            "armor_break",
+            "cripple",
+            "slow",
+            "stun",
+            "fear",
+            "lifesteal",
+            "regenerate",
+            "block",
+            "thorns",
+            "berserk",
+        ]
+
+        possible = [a for a in pool if a not in unit.abilities]
+
+        if possible:
+            ability_level = random.randint(0, 100) + unit.level*5
+            ability_list_level = {L1_abilities: 0, L2_abilities: 33, L3_abilities: 65, L4_abilities: 95}
+            can_choose = []
+            for x in ability_list_level:
+                if ability_level >= ability_list_level[x]:
+                    can_choose += x
+            can_choose = [x for x in can_choose if x in possible]
+            ability = input(f"What ability do you want {unit.display_name} to gain. \nHere are the options: {can_choose} ")
+            if ability in can_choose:
+                unit.abilities.add(ability)
+            
         
 
 
@@ -128,6 +156,8 @@ def level_up(unit):
         unit.display_name = "Veteran " + unit.name
     if unit.level == 8:
         unit.display_name = "Elite " + unit.name
+    if unit.level == 12:
+        unit.display_name = "Legendary " + unit.name
 
     print(f"{unit.name} leveled up to {unit.level}!")
     
