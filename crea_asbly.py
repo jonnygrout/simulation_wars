@@ -65,7 +65,7 @@ def teir2names(teir2:list, type:int):
             print(space)
         return None
 
-def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], plot=True, stat=True, sleep=True, xp=False):
+def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], plot=True, stat=True, sleep=True, xp=False, imidiate_show=False):
 
     teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Rohirrims", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
     if allowed:
@@ -80,7 +80,8 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
         team2 |= new_units
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=plot, xp=xp, Sleep=sleep)
     if stat:
-        input("Stats:")
+        if not imidiate_show:
+            input("Stats:")
         if team1:
             print("team 1 won!")
             battlesim.stats(team1, team1f, rond, 2, 2, team1fh, team2f)

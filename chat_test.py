@@ -114,7 +114,7 @@ def balance_units_hp(unit_a, unit_b, base_n=1000, raw=None):
 # PASS 1 — SMART STEPPING (FAST)
 # ---------------------------
 
-    guess = base_n
+    guess = (raw[unit_a]["value"]/raw[unit_b]["value"])*base_n
 
     for step in [0.5, 0.25, 0.1, 0.05]:
         team_b = {unit_b: int(guess)}
@@ -132,9 +132,9 @@ def balance_units_hp(unit_a, unit_b, base_n=1000, raw=None):
 
         # adjust guess
         if diff > 0:
-            guess *= (1 + step)
+            guess *= (1 + step*(len(str(round(diff)))/4))
         else:
-            guess *= (1 - step)
+            guess *= (1 - step*(len(str(round(diff)))/4))
 
     coarse = max(1, int(guess))
 
@@ -149,7 +149,8 @@ def balance_units_hp(unit_a, unit_b, base_n=1000, raw=None):
     if value_b <= 0:
         value_b = 1
 
-    estimate = int((base_n * value_a) / value_b)
+    #estimate = int((base_n * value_a) / value_b)
+    estimate = round(coarse)
 
     # clamp to sane bounds
     estimate = max(1, min(estimate, base_n * 3))
@@ -178,9 +179,9 @@ def balance_units_hp(unit_a, unit_b, base_n=1000, raw=None):
             return mid
 
         if diff > 0:
-            low = mid + 1
+            low = mid + round(len(str(round(diff)))/2)
         else:
-            high = mid - 1
+            high = mid - round(len(str(round(diff)))/2)
 
         best = mid
 
@@ -190,7 +191,7 @@ def balance_units_hp(unit_a, unit_b, base_n=1000, raw=None):
 def get_final_units(cre_dict):
     units = []
     for k, v in cre_dict.items():
-        if v.get("final") is True and v.get("ranged") is False:
+        if v.get("final") is True:
             units.append(k)
     return units
 
@@ -233,16 +234,15 @@ if __name__ == "__main__":
     ("MordorOrcSword", 1000),
     ("MordorOrcSword", 1500),
     ("MordorOrcSword", 2000),
-    ("HighElfSwords", 300),
     ]
-    B_values = {"MordorOrcSword": 100, "HighElfSwords": 320}
+    B_values = {"MordorOrcSword": 100}
     # 🔍 get all melee final units
 
     full = build_full_cre_dict(raw)
     units = get_final_units(full)
 
     BASELINE = "MordorOrcSword"
-    BASE_N = 1000
+    BASE_N = 100
 
     results = {}
 

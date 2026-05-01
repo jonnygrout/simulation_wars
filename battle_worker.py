@@ -13,12 +13,6 @@ def run_one_battle(args):
     ca.teamadd(t1, team1_dict)
     ca.teamadd(t2, team2_dict)
 
-    # 🔥 quick pre-check (unit count imbalance)
-    if len(t1) > len(t2) * 5:
-        return 999999
-    if len(t2) > len(t1) * 5:
-        return -999999
-
     r1, r2, *_ = bs.simulate_battle(t1, t2, stats=False, Sleep=False)
 
     hp1 = team_remaining_health(r1)
