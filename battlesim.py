@@ -36,17 +36,27 @@ def frontline(team, maxi, teamf=None):
     if teamf is None:
         teamf = set()
 
-    melee = [x for x in team if not x.ranged]
+    # 1. Remove dead or missing units
+    teamf = {u for u in teamf if u in team and u.health > 0}
 
-    needed = int(max(0, maxi - len(teamf)))  # prevent negative
+    # 2. If too big, trim it
+    if len(teamf) > maxi:
+        teamf = set(random.sample(list(teamf), maxi))
 
-    if melee:
-        if len(melee) >= needed:
-            teamf |= set(random.sample(melee, needed))
+    # 3. Fill missing slots
+    needed = maxi - len(teamf)
+
+    if needed > 0:
+        melee_pool = [u for u in team if not u.ranged and u not in teamf and u.health > 0]
+
+        if melee_pool:
+            picks = random.sample(melee_pool, min(len(melee_pool), needed))
         else:
-            teamf |= set(melee)
-    else:
-        teamf = set(team)
+            # fallback: allow ranged if no melee
+            pool = [u for u in team if u not in teamf and u.health > 0]
+            picks = random.sample(pool, min(len(pool), needed))
+
+        teamf |= set(picks)
 
     return teamf
 
@@ -56,7 +66,7 @@ def frontnumbers(team):
         if x.ranged is False:
             melee_num += 1
     if melee_num > 15:
-        num = round(6*(math.sqrt(melee_num/4)))
+        num = round(5*(melee_num/4)**0.75)
         if  melee_num < num:
             num = melee_num
     else:
@@ -73,7 +83,7 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True, Sleep=True, xp=False):
     def sleep(am):
-        sl = (110/(am+10))
+        sl = (150/(am+10))
         if Sleep:
             time.sleep(sl)
 
@@ -89,29 +99,31 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         
     def morale_brake(team1, team2, team1_front, team2_front, maxi):
         if len(team1) < 15:
-            frontline(team2, maxi*1.8, team2_front)
+            team2_front = frontline(team2, int(maxi * 1.8), team2_front)
         if len(team2) < 15:
-            frontline(team1, maxi*1.8, team1_front)
+            team1_front = frontline(team1, int(maxi * 1.8), team1_front)
         return team1_front, team2_front
 
     
-    def assemble_fronts():
-        ad1,ad2=0,0
+    def assemble_fronts(team1, team2, team1_front=None, team2_front=None):
         team1_n = frontnumbers(team1)
         team2_n = frontnumbers(team2)
+        ad1 = ad2 = 0
         tot = max(team1_n, team2_n)
         if team1_n > 1.3*team2_n and team2_n != 0:
-            ad1 = round(team1_n*8/team2_n)
+            ad1 = round(team1_n*1.8/team2_n)
         if team2_n > 1.3*team1_n and team1_n != 0:
-            ad2 = round(team2_n*8/team1_n)
-        team1_front = frontline(team1, tot+ad1)
-        team2_front = frontline(team2, tot+ad2)
+            ad2 = round(team2_n*1.8/team1_n)
+        if random.random() > 0.025:
+            team1_front = frontline(team1, tot+ad1, teamf=team1_front)
+            team2_front = frontline(team2, tot+ad2, teamf=team2_front)
+        else:
+            team1_front = frontline(team1, tot+ad1)
+            team2_front = frontline(team2, tot+ad2)
         return team1_front, team2_front
     
     def fix_fronts(team, team_front, maxi):
-        if len(team_front) < maxi:
-            team_front = frontline(team, maxi, team_front)
-        return team_front
+        return frontline(team, maxi, team_front)
     
     def check_dead(team, team_f, teamd=None, guy=None):
         if teamd is None:
@@ -338,7 +350,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
     team2_full = frozenset(x for x in team2)
     team1_fullhealth = sum(x.health for x in team1)
     team2_fullhealth = sum(x.health for x in team2)
-    team1_front, team2_front = assemble_fronts()
+    team1_front, team2_front = assemble_fronts(team1, team2)
     war = True
     rond = 0
     if stats:
@@ -364,14 +376,14 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
     if Surprise != 0:
         if Sup_team == team1:
             for x in range(Surprise):
-                if not (team1_front and team2_front):
-                    team1_front, team2_front = assemble_fronts()
+                if len(team1_front) == 0 or len(team2_front) == 0:
+                    team1_front, team2_front = assemble_fronts(team1, team2, team1_front, team2_front)
                 ranged_team_attack(team1, team2_front, t1d, t2dead)
                 check_dead(team2, team2_front, t2dead)
         else:
             for x in range(Surprise):
-                if not (team1_front and team2_front):
-                    team1_front, team2_front = assemble_fronts()
+                if len(team1_front) == 0 or len(team2_front) == 0:
+                    team1_front, team2_front = assemble_fronts(team1, team2, team1_front, team2_front)
                 ranged_team_attack(team2, team1_front, t2d, t1dead)
                 check_dead(team1, team1_front, t1dead)
     
@@ -400,7 +412,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             check_dead(team1, team1_front, t1dead)
             check_dead(team2, team2_front, t2dead)
             if not (team1_front and team2_front):
-                team1_front, team2_front = assemble_fronts()
+                team1_front, team2_front = assemble_fronts(team1, team2, team1_front=team1_front, team2_front=team2_front)
         for x in team1_front|team2_front:
             x.attacked = False
 
