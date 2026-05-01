@@ -36,9 +36,6 @@ def team_remaining_health(team):
     """Sum remaining health (dead units count as 0)"""
     return sum(max(0, getattr(u, "health", 0)) for u in team)
 
-def is_ranged(unit_name, full_dict):
-    return full_dict[unit_name].get("ranged", False)
-
 def build_full_cre_dict(raw_dict):
     full = {}
 
@@ -119,11 +116,6 @@ def balance_units_hp(unit_a, unit_b, base_n=1000, raw=None):
     for step in [0.5, 0.25, 0.1, 0.05]:
         team_b = {unit_b: int(guess)}
 
-        # add ranged support
-        if is_ranged(unit_b, FULL_DICT):
-            for m, ratio in RANGED_SUPPORT.items():
-                team_b[m] = int(guess * ratio)
-
         diff = simulate_many_hp(
             {unit_a: base_n},
             team_b,
@@ -165,10 +157,6 @@ def balance_units_hp(unit_a, unit_b, base_n=1000, raw=None):
 
         team_b = {unit_b: mid}
 
-        if is_ranged(unit_b, FULL_DICT):
-            for m, ratio in RANGED_SUPPORT.items():
-                team_b[m] = int(mid * ratio)
-
         diff = simulate_many_hp(
             {unit_a: base_n},
             team_b,
@@ -191,7 +179,7 @@ def balance_units_hp(unit_a, unit_b, base_n=1000, raw=None):
 def get_final_units(cre_dict):
     units = []
     for k, v in cre_dict.items():
-        if v.get("final") is True:
+        if v.get("final") is True and v.get("ranged") is False:
             units.append(k)
     return units
 
@@ -293,14 +281,6 @@ if __name__ == "__main__":
 
             value_estimate = (base_count / needed) * baseline_value
 
-            # 🔥 subtract melee contribution if ranged
-            if is_ranged(unit, FULL_DICT):
-                support_value = 0
-
-                for m, ratio in RANGED_SUPPORT.items():
-                    support_value += ratio * raw[m]["value"]
-
-                value_estimate -= support_value
             values.append(value_estimate)
 
         if values:

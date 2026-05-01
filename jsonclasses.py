@@ -82,6 +82,7 @@ class Monster:
         self.armor_total = self.armor
         self.accuracy_total = self.accuracy
         self.power_total = self.power
+        self.first = False
 
     def __repr__(self):
         return self.display_name if self.display_name else self.name
@@ -124,18 +125,26 @@ def level_up(unit):
         possible = [a for a in pool if a not in unit.abilities]
 
         if possible:
-            ability_level = random.randint(0, 100) + unit.level*4
-            ability_list_level = {0: L1_abilities, 50: L2_abilities, 85: L3_abilities, 100: L4_abilities}
+            ability_level = random.randint(0, 100) + unit.level*4 + unit.value/100
+            ability_list_level = {0: L1_abilities, 60: L2_abilities, 95: L3_abilities, 110: L4_abilities}
             can_choose = []
-            for x in ability_list_level:
-                if ability_level >= x:
-                    can_choose += ability_list_level[x]
-            can_choose = [x for x in can_choose if x in possible]
-            while True and can_choose:
-                ability = input(f"What ability do you want {unit.display_name} to gain. \nHere are the options: {can_choose} ")
-                if ability in can_choose:
-                    unit.abilities.append(ability)
-                    break
+            if unit.value < 400 and unit.level < 10:
+                #Auto choose of the highest level
+                for x in ability_list_level:
+                    if ability_level >= x:
+                        can_choose = ability_list_level[x]
+                unit.abilities.append(random.choice(can_choose))
+            else:
+                #custom choose
+                for x in ability_list_level:
+                    if ability_level >= x:
+                        can_choose += ability_list_level[x]
+                can_choose = [x for x in can_choose if x in possible]
+                while True and can_choose:
+                    ability = input(f"What ability do you want {unit.display_name} to gain. \nHere are the options: {can_choose} ")
+                    if ability in can_choose:
+                        unit.abilities.append(ability)
+                        break
             
         
 
