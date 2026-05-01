@@ -164,15 +164,15 @@ Abilities: {abilities}
             abilities = ", ".join(getattr(cre, "abilities", []) or []) or "None"
 
             return f"""Name: {cre.display_name}
-        Value: {cre.value}
-        Armor: {cre.armor}
-        Health: {cre.health}
-        Accuracy: {cre.accuracy}
-        Damage: {cre.power}
-        Attacks: {cre.attacks}
-        Level: {cre.level}
-        Abilities: {abilities}
-        """
+Value: {cre.value}
+Armor: {cre.armor}
+Health: {cre.health}
+Accuracy: {cre.accuracy}
+Damage: {cre.power}
+Attacks: {cre.attacks}
+Level: {cre.level}
+Abilities: {abilities}
+"""
 
         CSS_PATH = "team.tcss"
         BINDINGS = [("r", "attack", "Ready to Attack")]
@@ -300,6 +300,7 @@ Abilities: {abilities}
 
                             warrior.data = ("shop", y)
                     yield Troops
+                    Troops.root.expand()  # 🔥 auto-open "Troops"
                     yield Input(type="integer", placeholder="enter to add/remove")
                 with Vertical():
                     yield Static("", id="stats_panel")
