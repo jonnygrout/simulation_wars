@@ -107,10 +107,11 @@ def apply_on_hit(attacker, target, damage, enemy_team, dead, is_cleave=False):
         for enemy in enemy_team:
             if hit_count == 5:
                 break
-            if enemy != target:
+            if enemy != target and enemy not in dead and enemy.health >= 0:
                 enemy.health -= round(damage * 0.1)
                 if enemy.health <= 0:
                     attacker.kills += 1
+                    dead.add(enemy)
                 hit_count += 1
 
     if "double_strike" in attacker.abilities:
@@ -146,11 +147,13 @@ def cleave_attack(attacker, targets, dead):
     remaining_damage = attacker.power
     hit_count = 0
     for target in targets:
+        if target in dead or target.health <= 0:
+            continue
         if remaining_damage <= 0:
             break
         if hit_count == hit_count_limit:
             break
-        hit_chance = random.randint(1, 15) + attacker.accuracy
+        hit_chance = random.randint(1, 20) + attacker.accuracy
         if hit_chance >= target.armor:
             dealt = min(target.health, remaining_damage)
             dealt, dead = apply_on_hit(attacker, target, dealt, targets, dead, is_cleave=True)

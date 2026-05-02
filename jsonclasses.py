@@ -151,19 +151,21 @@ def level_up(unit):
 
     # 🔥 scaling (tweak later)
     if unit.ranged == False:
-        unit.max_health += max(round(unit.max_health * 0.3), 2)
+        unit.max_health += max(round(unit.max_health * 0.2), 2)
         unit.health = unit.max_health
-        unit.power += max(round(unit.power * 0.2), 1)
+        unit.power += max(round(unit.power * 0.15), 1)
         if unit.level % 2 == 0:
             unit.armor += 1
+            if unit.armor > 26:
+                unit.armor = 26
         if unit.level % 2 == 1:
             unit.accuracy += 1
     else:
         unit.accuracy = max(round(unit.accuracy * 1.2), 1)
         unit.power += 1
         if unit.level % 2 == 0:
-            unit.health += 1
-            unit.max_health += 1
+            unit.health += max(round(unit.max_health * 0.1), 2)
+            unit.max_health = unit.health
     if unit.level % 4 == 0:
         unit.attacks += 1
     if unit.level == 4:

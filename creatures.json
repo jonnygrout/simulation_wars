@@ -25,7 +25,6 @@
         "aainherits": "BlackNumenorean",
         "accuracy": 10,
         "armor": 18,
-        "attacks": 3,
         "final": true,
         "health": 33,
         "name": "Black Numenorean Captain",
@@ -83,12 +82,12 @@
         ]
     },
     "DunedainSword": {
-        "aainherits": "Dunedain of Gondor",
+        "aainherits": "Dunedain",
         "armor": 13,
         "final": true,
         "health": 17,
         "power": 8,
-        "name": "Dunedain Swordsman",
+        "name": "Dunedain of Gondor",
         "ranged": false,
         "value": 280,
         "abilities": ["double_strike"]
@@ -555,8 +554,7 @@
         "final": true,
         "health": 44,
         "name": "Mounted Nazgul",
-        "power": 15,
-        "attacks": 3,
+        "power": 17,
         "value": 30630,
         "ability": [
             "lifesteal",
@@ -592,7 +590,6 @@
         "aainherits": "Numenorean",
         "accuracy": 11,
         "armor": 20,
-        "attacks": 3,
         "final": true,
         "health": 36,
         "name": "Numenorean Captain",

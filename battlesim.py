@@ -182,8 +182,10 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             t1a.attack_counter = t1a.attacks
         if t2a.attack_counter == 0 and t2a.attacked == False:
             t2a.attack_counter = t2a.attacks
-        for x in range(max(min(t1a.attack_counter, t2a.attack_counter), 1)):
-            if t1a.first == True and t1a.health > 0 and t1a.ranged == False and t1a.attack_counter != 0:
+        for x in range(max(max(t1a.attack_counter, t2a.attack_counter), 1)):
+            if t1a.health <= 0 or t2a.health <= 0:
+                break
+            if t1a.first == True and t1a.ranged == False and t1a.attack_counter != 0:
                 #t1a attacks
                 result = attack(t1a, t2a, t2_f, t2dead, False)
                 t1d.append(result[0])
@@ -192,7 +194,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                     result = attack(t2a, t1a, t1_f, t1dead, False)
                     t2d.append(result[0])
                     t1dead = result[1]
-            elif t2a.ranged == False and t2a.health > 0 and t2a.attack_counter != 0:
+            elif t2a.ranged == False and t2a.attack_counter != 0:
                 #t2a attacks
                 result = attack(t2a, t1a, t1_f, t1dead, False)
                 t2d.append(result[0])
@@ -205,13 +207,15 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
 
     def attack(attacker, defender, enemy_front, dset:set, ranged: bool, ranged_size=None):
         attacker.attacked = True
-        attacker.attack_counter -= 1
+        attacker.attack_counter = max(0, attacker.attack_counter - 1)
         tdamage = 0
         if apply_on_turn_start(attacker) is True:
             return 0, dset
+        if defender.health <= 0:
+            return 0, dset
         if ranged == False:
             #24 is the max armor
-            hit_chance = random.randint(0, 17) + attacker.accuracy
+            hit_chance = random.randint(0, 18) + attacker.accuracy
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
             bottom_chance = min(round(-105+(10*attacker.accuracy)-(9*math.log(5*ranged_size)-6)), 7)
@@ -220,7 +224,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             tdamage = damage(attacker, defender)
             tdamage, dset = apply_on_hit(attacker, defender, tdamage, enemy_front, dset)
             defender.health -= tdamage
-            if defender.health <= 0:
+            if defender.health <= 0 and defender not in dset:
                 attacker.kills += 1
                 dset.add(defender)
         return tdamage, dset
@@ -416,7 +420,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         t1d = []
         t2d = []
         minfront = max(1, min(team1fa, team2fa))
-        morale_brake(team1, team2, team1_front, team2_front, minfront)
+        team1_front, team2_front = morale_brake(team1, team2, team1_front, team2_front, minfront)
         if rond % 3 == 0 and (team1_ranged or team2_ranged):
             ranged_team_attack(team1, team2_front, t1d, t2dead)
             ranged_team_attack(team2, team1_front, t2d, t1dead)
@@ -446,7 +450,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         if not team2:
             war = False
         
-        if stats:
+        if Sleep:
             sleep(max(len(team1_full), len(team2_full)))
 
     if stats:
@@ -488,7 +492,7 @@ def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
 
         # FIXED: damage dealt calculation
         total_enemy_health = sum(x.health for x in loseteam)
-        avg_damage = round(total_enemy_health / rond, 1) if rond > 0 else 0
+        avg_damage = abs(round(total_enemy_health / rond, 1)) if rond > 0 else 0
         print(f"\nBattle lasted {rond} rounds")
         print(f"Average damage per round: {avg_damage}")
 
