@@ -152,14 +152,17 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
 
 
     def melee_attack(t1_f, t2_f, t1d:list, t2d:list, t1dead, t2dead, t1aa=False, t2aa=False):
+        ext = 0
         valid1 = [x for x in t1_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked)]
         if not valid1:
             valid1 = [x for x in t1_f if x.health > 0]
+            ext += 1
         valid2 = [x for x in t2_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked)]
         if not valid2:
             valid2 = [x for x in t2_f if x.health > 0]
+            ext += 1
 
-        if not valid1 or not valid2:
+        if not valid1 or not valid2 or ext == 2:
             return t1d, t2d, t1dead, t2dead, True
 
         t1a = random.choice(valid1)
@@ -175,26 +178,26 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         else:
             t2a.first = True
             t1a.first = False
-        if t1a.attack_counter == 0:
+        if t1a.attack_counter == 0 and t1a.attacked == False:
             t1a.attack_counter = t1a.attacks
-        if t2a.attack_counter == 0:
+        if t2a.attack_counter == 0 and t2a.attacked == False:
             t2a.attack_counter = t2a.attacks
-        for x in range(min(t1a.attacks, t2a.attacks)):
-            if t1a.first == True and t1a.health > 0:
-                if t1a.ranged == False:
-                    result = attack(t1a, t2a, t2_f, t2dead, False)
-                    t1d.append(result[0])
-                    t2dead = result[1]
-                if t2a.ranged == False and t2a.health > 0:
+        for x in range(max(min(t1a.attack_counter, t2a.attack_counter), 1)):
+            if t1a.first == True and t1a.health > 0 and t1a.ranged == False and t1a.attack_counter != 0:
+                #t1a attacks
+                result = attack(t1a, t2a, t2_f, t2dead, False)
+                t1d.append(result[0])
+                t2dead = result[1]
+                if t2a.ranged == False and t2a.health > 0 and t2a.attack_counter != 0:
                     result = attack(t2a, t1a, t1_f, t1dead, False)
                     t2d.append(result[0])
                     t1dead = result[1]
-            else:
-                if t2a.ranged == False and t2a.health > 0:
-                    result = attack(t2a, t1a, t1_f, t1dead, False)
-                    t2d.append(result[0])
-                    t1dead = result[1]
-                if t1a.ranged == False and t1a.health > 0:
+            elif t2a.ranged == False and t2a.health > 0 and t2a.attack_counter != 0:
+                #t2a attacks
+                result = attack(t2a, t1a, t1_f, t1dead, False)
+                t2d.append(result[0])
+                t1dead = result[1]
+                if t1a.ranged == False and t1a.health > 0 and t1a.attack_counter != 0:
                     result = attack(t1a, t2a, t2_f, t2dead, False)
                     t1d.append(result[0])
                     t2dead = result[1]
@@ -205,10 +208,10 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         attacker.attack_counter -= 1
         tdamage = 0
         if apply_on_turn_start(attacker) is True:
-            return
+            return 0, dset
         if ranged == False:
-            #16 is the max armor
-            hit_chance = random.randint(0, 12) + attacker.accuracy
+            #24 is the max armor
+            hit_chance = random.randint(0, 17) + attacker.accuracy
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
             bottom_chance = min(round(-105+(10*attacker.accuracy)-(9*math.log(5*ranged_size)-6)), 7)
@@ -427,8 +430,8 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 t1d, t2d, t1dead, t2dead, exit = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
                 if exit:
                     break
-            if not t1dead or not t2dead:
-                print("Nobody died!")
+            #if not t1dead or not t2dead:
+                #print("Nobody died!")
             check_dead(team1, team1_front, t1dead)
             check_dead(team2, team2_front, t2dead)
             if not (team1_front and team2_front):

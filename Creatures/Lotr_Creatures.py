@@ -646,14 +646,14 @@ creatures  = {
     ),
     "Rohirrim":
     dict(
-        aainherits = "Rohirrims",
+        aainherits = "Eorlingas",
         final = True,
         name = "Rohirrim Cavalry",
         value = 290
     ),
     "RohirrimCaptain":
     dict(
-        aainherits = "Rohirrims",
+        aainherits = "Eorlingas",
         accuracy = 9,
         armor = 16,
         attacks = 2,
@@ -662,14 +662,14 @@ creatures  = {
         name = "Rohirrim Captain",
         value = 1200
     ),
-    "Rohirrims":
+    "Eorlingas":
     dict(
         aainherits = "Monster",
         accuracy = 6,
         armor = 13,
         final = False,
         health = 12,
-        name = "Rohirrims",
+        name = "Eorlingas",
         power = 9
     ),
     "Troll":

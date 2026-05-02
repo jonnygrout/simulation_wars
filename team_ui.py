@@ -34,7 +34,7 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
 
             "BlackNumenorean": "#636a7a",
 
-            "Rohirrims": "#bdb99d",       # faded yellow
+            "Eorlingas": "#bdb99d",       # faded yellow
 
             "Troll": "#aaa3bf",          # muted purple
             "Ents": "#919c91",            # earthy green

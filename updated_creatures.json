@@ -589,13 +589,13 @@
     ]
   },
   "Rohirrim": {
-    "aainherits": "Rohirrims",
+    "aainherits": "Eorlingas",
     "final": true,
     "name": "Rohirrim Cavalry",
     "value": 260
   },
   "RohirrimCaptain": {
-    "aainherits": "Rohirrims",
+    "aainherits": "Eorlingas",
     "accuracy": 11,
     "armor": 11,
     "attacks": 2,
@@ -605,13 +605,13 @@
     "name": "Rohirrim Captain",
     "value": 900
   },
-  "Rohirrims": {
+  "Eorlingas": {
     "aainherits": "Monster",
     "accuracy": 8,
     "armor": 8,
     "final": false,
     "health": 12,
-    "name": "Rohirrims",
+    "name": "Eorlingas",
     "power": 11
   },
   "Troll": {

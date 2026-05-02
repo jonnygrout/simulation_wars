@@ -91,7 +91,7 @@ def apply_on_hit(attacker, target, damage, enemy_team, dead, is_cleave=False):
         threshold = 0.3 + bonuses["execute_threshold_bonus"]
 
         if target.health / target.max_health < threshold:
-            damage = int(damage * 1.5)
+            damage = int(damage * 1.4)
 
     if "armor_break" in attacker.abilities:
         target.armor = max(0, target.armor - (1 + bonuses["debuff_stack"]))

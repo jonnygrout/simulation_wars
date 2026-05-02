@@ -8,7 +8,7 @@ import json
 from multiprocessing import Pool, cpu_count
 from battle_worker import run_one_battle
 
-MODE = "accurate"   # "fast" or "accurate"
+MODE = "fast"   # "fast" or "accurate"
 if MODE == "fast":
     ITERATIONS = 12
     TRIALS_EARLY = 8
@@ -25,9 +25,7 @@ elif MODE == "accurate":
     MAX_HIGH = 3000
 LAST_RESULTS = {}
 SIM_CACHE = {}
-RANGED_SUPPORT = {
-    "MordorOrcSword": 1  # 1:1 screen ratio
-}
+
 # -------------------------------
 # Utility: Remaining HP
 # -------------------------------
@@ -221,23 +219,19 @@ if __name__ == "__main__":
     BASELINES = [
     ("MordorOrcSword", 1000),
     ("MordorOrcSword", 1500),
-    ("MordorOrcSword", 2000),
     ]
-    B_values = {"MordorOrcSword": 100}
+    B_values = {"MordorOrcSword": 100, "DunedainSword": 500, "Ent": 3700}
     # 🔍 get all melee final units
 
     full = build_full_cre_dict(raw)
     units = get_final_units(full)
 
-    BASELINE = "MordorOrcSword"
-    BASE_N = 100
-
     results = {}
 
     for unit in units:
         SIM_CACHE.clear()
-        if unit == BASELINE:
-            results[unit] = BASE_N
+        if unit in BASELINES:
+            results[unit] = B_values[unit]
             continue
 
         print(f"Balancing {unit}...")
@@ -288,7 +282,7 @@ if __name__ == "__main__":
             results[unit] = round(avg_value, -1)
         else:
             results[unit] = raw[unit]["value"]
-        print(round(value_estimate, -1))
+        print(int(round(value_estimate, -1)))
 
     # -------------------------
     # convert to values
