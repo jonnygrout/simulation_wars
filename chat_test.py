@@ -84,7 +84,7 @@ def test_all_units(raw, units_to_test, baselines, B_values, save=False, output_f
                     avg = total_diff / (i + 1)
 
                     # clearly decided
-                    if i >= 20 and abs(avg) > 2:
+                    if i > 30 and abs(avg) < 0.5:
                         return avg
         else:
             # --- parallel ---
@@ -265,7 +265,7 @@ def test_all_units(raw, units_to_test, baselines, B_values, save=False, output_f
 
             baseline_value = B_values[base_name]
 
-            value_estimate = (test_count / needed) * baseline_value
+            value_estimate = (base_count / needed) * baseline_value
 
             values.append(value_estimate)
             print(base_name)
