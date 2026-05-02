@@ -52,10 +52,10 @@ def apply_on_hit(attacker, target, damage, enemy_team, dead, is_cleave=False):
 
     if "lifesteal" in attacker.abilities:
         if random.random() < 0.7:
-            mul = 0.20 + bonuses["lifesteal_multiplier_bonus"]
+            mul = 0.15 + bonuses["lifesteal_multiplier_bonus"]
 
             if attacker.inherits == "Ringwraith":
-                mul = 0.25 + bonuses["lifesteal_multiplier_bonus"]
+                mul = 0.2 + bonuses["lifesteal_multiplier_bonus"]
 
             heal = int(min(damage, target.health) * mul)
             attacker.health = min(attacker.max_health, attacker.health + heal)
@@ -82,7 +82,7 @@ def apply_on_hit(attacker, target, damage, enemy_team, dead, is_cleave=False):
         crit_chance = 0.25
 
         # synergy boost
-        crit_damage = 1.75 + bonuses["crit_multiplier_bonus"]
+        crit_damage = 1.65 + bonuses["crit_multiplier_bonus"]
 
         if random.random() < crit_chance:
             damage = int(damage * crit_damage)

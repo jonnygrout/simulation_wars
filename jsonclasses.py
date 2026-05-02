@@ -69,8 +69,10 @@ class Monster:
         self.resist = data["resist"]
         self.speed = 0
         self.weak_to = data["weak_to"]
-        self.xp = 0
-        self.level = 1
+        self.xp = data["xp"]
+        self.level = data["level"]
+        for x in range(self.level-1):
+            level_up(self)
         self.is_hero = False
         self.display_name = self.name
         self.abilities = []
