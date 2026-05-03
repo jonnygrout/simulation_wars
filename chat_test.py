@@ -79,7 +79,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value):
             return SIM_CACHE[key]
 
         total = 0
-        trials = 14
+        trials = 16
         for i in range(trials):
             total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i)
 
@@ -99,7 +99,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value):
 
     best = high
 
-    for _ in range(14):
+    for _ in range(16):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -176,7 +176,7 @@ with open("creatures.json") as f:
 
 FULL = build_full_cre_dict(raw)
 
-parents = ["Ents", "Ringwraith"]
+parents = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
 
 units = []
 for p in parents:
@@ -187,8 +187,9 @@ baselines = [
     ("HighElfSwords", 150),
     ("MountainDwarfAxe", 150),
     ("UrukHaiSpear", 1000),
-    ("HillTroll", 70),
+    ("HillTroll", 80),
     ("MordorOrcSword", 1500),
+    ("UrukHaiSpear", 1000),
 ]
 
 results = run_balancer(FULL, units, baselines)
@@ -211,4 +212,4 @@ with open(output_file, "w") as f:
 
 print(f"Saved to {output_file}")
 
-#print(results)
+print(results)

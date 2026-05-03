@@ -11,14 +11,29 @@ from battle_worker import run_one_battle
 # CONFIG
 # -------------------------
 
-BASELINE = "MordorOrcSword"
-BASE_N = 1000
+BASELINES = [
+    ("MordorOrcSword", 1000),
+    ("GondorianSword", 500),
+    ("MountainDwarfAxe", 300),
+    ("MordorOrcSword", 100),
+    ("HighElfSwords", 75),
+    ("HillTroll", 15),
+    ("MordorOrcSword", 70),
+    ("MordorOrcSword", 50),
+    ("MordorOrcSpear", 30),
+    ("MordorOrcSpear", 10),
+    ("NumenoreanSpear", 70),
+    ("Rohirrim", 400),
+    ("WoodElfSwords", 100),
+    ("HighElfSwords", 70),
+    ("GondorianCaptain", 40)
+]
 
 TRIALS = 40
 
 # fixed frontline so ranged behaves fairly
 FRONTLINE_SUPPORT = {
-    "MordorOrcSword": 1.5   # 1 melee per ranged
+    "MordorOrcSword": 1.5
 }
 
 
@@ -47,9 +62,11 @@ def is_ranged(unit, full):
 def simulate(team1, team2, trials=TRIALS):
     total = 0
 
+    size = sum(team1.values()) + sum(team2.values())
+
     for _ in range(trials):
         diff = run_one_battle((team1, team2))
-        total += diff
+        total += diff / max(size, 1)
 
     return total / trials
 
@@ -58,64 +75,67 @@ def simulate(team1, team2, trials=TRIALS):
 # CORE BALANCER (HP BASED)
 # -------------------------
 
-def find_equilibrium(unit, raw, full):
-    """
-    Find number of ranged units needed to equal BASE_N baseline units
-    using HP difference convergence (stable)
-    """
+def find_equilibrium(unit, raw, full, base_name, base_n):
 
-    guess = 50   # start small
+    def score(n_ranged):
+        team_ranged = {unit: int(n_ranged)}
+        team_base = {base_name: base_n}
 
-    for _ in range(20):
-
-        # build teams
-        team_ranged = {unit: int(guess)}
-
-        # add fixed frontline
+        # add same support symmetry
         for m, ratio in FRONTLINE_SUPPORT.items():
-            team_ranged[m] = int(guess * ratio)
+            team_ranged[m] = int(n_ranged * ratio)
+            team_base[m] = int(base_n * ratio)
 
-        team_base = {BASELINE: BASE_N}
+        return simulate(team_base, team_ranged)
 
-        diff = simulate(team_base, team_ranged)
+    low = 1
+    high = base_n * 5
 
-        # adjust guess based on HP diff
+    best = high
+
+    for _ in range(12):
+        mid = (low + high) // 2
+        diff = score(mid)
+
+        best = mid
+
+        if abs(diff) < 0.001:
+            return mid
+
         if diff > 0:
-            guess *= 1.2   # ranged too weak → increase
+            low = mid + 1
         else:
-            guess *= 0.8   # ranged too strong → decrease
+            high = mid - 1
 
-        guess = max(1, guess)
-
-        # convergence
-        if abs(diff) < 5:
-            break
-
-    return int(guess)
+    return best
 
 
 # -------------------------
 # VALUE CALCULATION
 # -------------------------
 
-def compute_value(unit, needed, raw):
-    """
-    Stable value calculation (no explosion)
-    """
+def evaluate_unit(raw, unit, full, baselines):
+    estimates = []
 
-    base_value = raw[BASELINE]["value"]
+    for base_name, base_n in baselines:
 
-    # effective ratio
-    ratio = BASE_N / max(needed, 1)
+        needed = find_equilibrium(
+            unit,
+            raw,
+            full,
+            base_name,
+            base_n
+        )
 
-    # subtract frontline contribution
-    frontline_value = sum(
-        raw[m]["value"] * r for m, r in FRONTLINE_SUPPORT.items()
-    )
+        base_value = raw[base_name]["value"]
 
-    value = (ratio * base_value) - frontline_value
+        if needed <= 0:
+            continue
 
-    return max(1, round(value, -1))
+        value = (base_n / needed) * base_value
+        estimates.append(value)
+
+    return sum(estimates) / len(estimates) if estimates else 0
 
 
 # -------------------------
@@ -136,15 +156,33 @@ if __name__ == "__main__":
         if not is_ranged(unit, full):
             continue
 
-        print(f"Balancing ranged unit: {unit}...")
+        print(f"\nBalancing ranged unit: {unit}...")
 
-        needed = find_equilibrium(unit, raw, full)
+        estimates = []
 
-        value = compute_value(unit, needed, raw)
+        for base_name, base_n in BASELINES:
 
-        results[unit] = value
+            needed = find_equilibrium(
+                unit,
+                raw,
+                full,
+                base_name,
+                base_n
+            )
 
-        print(f"{unit}: needed={needed} → value={value}")
+            base_value = raw[base_name]["value"]
+            value = (base_n / max(needed, 1)) * base_value * 1.15
+
+            estimates.append(value)
+
+            print(f"  vs {base_name}: needed={needed}, value={round(value, 1)}")
+
+        # average across baselines
+        final_value = sum(estimates) / len(estimates) if estimates else 0
+
+        results[unit] = round(final_value, -1)
+
+        print(f"→ FINAL: {results[unit]}")
 
     # -------------------------
     # SAVE RESULTS

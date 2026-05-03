@@ -65,8 +65,8 @@ def frontnumbers(team):
     for x in team:
         if x.ranged is False:
             melee_num += 1
-    if melee_num > 15:
-        num = round((melee_num*3)**0.5)
+    if melee_num > 10:
+        num = round((melee_num*3)**0.6)
         if  melee_num < num:
             num = melee_num
     else:
@@ -98,9 +98,9 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         return dam
         
     def morale_brake(team1, team2, team1_front, team2_front, maxi):
-        if len(team1) < 15:
+        if len(team1) < 10:
             team2_front = frontline(team2, int(maxi * 1.5), team2_front)
-        if len(team2) < 15:
+        if len(team2) < 10:
             team1_front = frontline(team1, int(maxi * 1.5), team1_front)
         return team1_front, team2_front
 
@@ -145,7 +145,9 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 if not alive:
                     return
                 target = random.choice(alive)
-                tdamage.append(attack(attacker, target, dteam, tdead, True, ranged_size=len(arange)))
+                result = attack(attacker, target, dteam, tdead, True, ranged_size=len(arange))
+                tdamage.append(result[0])
+                tdead = result[1]
                 if target.health <= 0:
                     alive.remove(target)
         return None
@@ -153,11 +155,11 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
 
     def melee_attack(t1_f, t2_f, t1d:list, t2d:list, t1dead, t2dead, t1aa=False, t2aa=False):
         ext = 0
-        valid1 = [x for x in t1_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked)]
+        valid1 = [x for x in t1_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked) and x.ranged == False]
         if not valid1:
             valid1 = [x for x in t1_f if x.health > 0]
             ext += 1
-        valid2 = [x for x in t2_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked)]
+        valid2 = [x for x in t2_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked) and x.ranged == False]
         if not valid2:
             valid2 = [x for x in t2_f if x.health > 0]
             ext += 1
@@ -185,11 +187,12 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         for x in range(max(max(t1a.attack_counter, t2a.attack_counter), 1)):
             if t1a.health <= 0 or t2a.health <= 0:
                 break
-            if t1a.first == True and t1a.ranged == False and t1a.attack_counter != 0:
-                #t1a attacks
-                result = attack(t1a, t2a, t2_f, t2dead, False)
-                t1d.append(result[0])
-                t2dead = result[1]
+            if t1a.first == True:
+                if t1a.ranged == False and t1a.attack_counter != 0:
+                    #t1a attacks
+                    result = attack(t1a, t2a, t2_f, t2dead, False)
+                    t1d.append(result[0])
+                    t2dead = result[1]
                 if t2a.ranged == False and t2a.health > 0 and t2a.attack_counter != 0:
                     result = attack(t2a, t1a, t1_f, t1dead, False)
                     t2d.append(result[0])
@@ -199,10 +202,10 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 result = attack(t2a, t1a, t1_f, t1dead, False)
                 t2d.append(result[0])
                 t1dead = result[1]
-                if t1a.ranged == False and t1a.health > 0 and t1a.attack_counter != 0:
-                    result = attack(t1a, t2a, t2_f, t2dead, False)
-                    t1d.append(result[0])
-                    t2dead = result[1]
+            if t1a.ranged == False and t1a.health > 0 and t1a.attack_counter != 0 and t1a.first == False:
+                result = attack(t1a, t2a, t2_f, t2dead, False)
+                t1d.append(result[0])
+                t2dead = result[1]
         return t1d, t2d, t1dead, t2dead, False
 
     def attack(attacker, defender, enemy_front, dset:set, ranged: bool, ranged_size=None):
@@ -215,11 +218,11 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             return 0, dset
         if ranged == False:
             #24 is the max armor
-            hit_chance = random.randint(0, 18) + attacker.accuracy
+            hit_chance = random.randint(-7, 17) + attacker.accuracy
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
-            bottom_chance = min(round(-105+(10*attacker.accuracy)-(9*math.log(5*ranged_size)-6)), 7)
-            hit_chance = random.randint(bottom_chance, 12)
+            bottom_chance = min(round(-27+(5*attacker.accuracy)-(11*(ranged_size**0.35-1))), 9)
+            hit_chance = random.randint(bottom_chance, 19)
         if hit_chance >= defender.armor:
             tdamage = damage(attacker, defender)
             tdamage, dset = apply_on_hit(attacker, defender, tdamage, enemy_front, dset)
