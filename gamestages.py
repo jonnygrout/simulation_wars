@@ -3,51 +3,6 @@ import crea_asbly as ca
 import TestValue as tv
 from rewards import reward_xp
 
-def healC(team):
-    for x in team:
-        x.health = x.max_health
-        x.armor = x.armor_total
-        x.accuracy = x.accuracy_total
-        x.power = x.power_total
-
-def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.3):
-    """
-    Keep strong units, lose weak ones.
-    """
-    import random
-
-    if not team:
-        return team
-
-    # sort by strength (level + value)
-    sorted_units = sorted(
-        team,
-        key=lambda u: (u.level * 100 + u.value),
-        reverse=True
-    )
-
-    # top 30% are elites
-    cutoff = max(1, int(len(sorted_units) * 0.3))
-    elites = set(sorted_units[:cutoff])
-    chaff = set(sorted_units[cutoff:])
-
-    new_team = set()
-
-    # elites mostly survive
-    for u in elites:
-        if u.is_hero:
-            new_team.add(u)
-            continue
-        if u.health > 0 and random.random() < keep_elite_ratio:
-            new_team.add(u)
-
-    # weak units mostly die
-    for u in chaff:
-        if u.health > 0 and random.random() < keep_chaff_ratio:
-            new_team.add(u)
-    healC(new_team)
-    return new_team
-
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):
     import crea_asbly as ca
 
@@ -62,8 +17,6 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
         result = stage_func(team)
         team, remaining_enemy = result
 
-    # 🔥 APPLY ATTRITION SYSTEM
-    team = carryover_elite(team)
 
     # reward
     reward = roundval(enemy_team, 0.25)

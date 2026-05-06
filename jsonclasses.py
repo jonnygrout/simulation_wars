@@ -4,10 +4,14 @@ import random
 with open("creatures.json", "r") as cre_file:
     cre_dict = json.load(cre_file)
 
-L1_abilities = ["crit", "armor_break", "slow", "cripple", "block"]
-L2_abilities = ["stun", "execute", "thorns", "berserk"]
-L3_abilities = ["fear", "double_strike", "splash", "regenerate"]
-L4_abilities = ["lifesteal", "cleave"]
+# Semi-permenent abilites (like armor_break or slow) are less imidiately damaging, but more annoying to face
+# Value improvments(per 50 value): L1: crit:3.9, armor_break:1.6, slow:4.1, cripple:2.2
+# block:5.1, stun:2.8 (more powerful against 'bosses'), execute:2.9, thorns: 9.6, berserk: 4.7, 
+# fear:4.6, double_strike: 3.7, splash: 24.7, regenerate: 24.1, lifesteal: 1 (better for higher levels), cleave: 14.2
+L1_abilities = ["crit", "armor_break", "execute", "cripple", "stun", "double_strike"]
+L2_abilities = ["block", "slow", "fear", "berserk"]
+L3_abilities = ["thorns", "cleave", "lifesteal"]
+L4_abilities = ["splash", "regenerate"]
 
 def inherit(creature, data):
     inher = []
@@ -52,7 +56,8 @@ class Monster:
     def __init__(self, data):
         self.inherits = data["aainherits"]
         self.name = data["name"]
-        self.value = data["value"]
+        self.raw_value = data["value"]
+        self.value = round(data["value"], -1)
         self.armor = data["armor"]
         self.health = data["health"]
         self.max_health = data["health"]
@@ -75,11 +80,7 @@ class Monster:
             level_up(self)
         self.is_hero = False
         self.display_name = self.name
-        self.abilities = []
-        self.ability = data["ability"]
-        if self.ability:
-            for x in self.ability:
-                self.abilities.append(x)
+        self.abilities = data["abilities"]
         self.stunned = False
         self.armor_total = self.armor
         self.accuracy_total = self.accuracy
@@ -181,9 +182,5 @@ def level_up(unit):
     unit.power_total = unit.power
 
     print(f"{unit.name} leveled up to {unit.level}!")
-    
-all_creatures = ["HighElfCaptain", "HighElfSwords", "HighElfSpear", "HighElfBow", "HighElfCavalry", "WoodElfCaptain", "WoodElfSwords", "WoodElfBow", "MountainDwarfCaptain", "MountainDwarfAxe", "MountainDwarfShield", "MountainDwarfChariot",
-                 "MountainDwarfCrossbow", "VolcanoDwarfCaptain", "VolcanoDwarfBroadsword", "MordorOrcCaptain", "MordorOrcSword", "MordorOrcSpear", "MordorOrcBow", "MordorOrcWarg", "UrukHaiCaptain", "UrukHaiSword", "UrukHaiSpear", "UrukHaiCrossbow",
-                 "UrukHaiWarg", "GoblinCaptain", "GoblinSword", "GoblinBow", "GondorianCaptain", "GondorianCitadelGaurd", "GondorianSword", "GondorianSpear", "GondorianBow", "NumenoreanCaptain", "NumenoreanSword", "NumenoreanSpear", "NumenoreanBow", "NumenoreanCavalry",
-                 "RohirrimCaptain", "Rohirrim", "TrollCaptain", "MountainTroll", "HillTroll", "CaveTroll", "BlackNumenoreanCaptain", "BlackNumenoreanSword", "BlackNumenoreanBow", "EntCaptain", "Ent", "HaradrimCaptain", "HaradrimSword", "HaradrimSpear",
-                "HaradrimBow", "HaradrimMumakil","RingWraithCaptain", "Nazgul", "NazgulMounted", "DunedainCaptain", "DunedainSword", "DunedainBow"]
+
+all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]

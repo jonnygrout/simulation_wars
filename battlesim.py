@@ -95,6 +95,8 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             dam = int(dam*0.6)
         if attacker.damage_type in defender.weak_to:
             dam = int(dam*1.5)
+        if defender.stunned == True:
+            dam *= 1.2
         return dam
         
     def morale_brake(team1, team2, team1_front, team2_front, maxi):
@@ -145,7 +147,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 if not alive:
                     return
                 target = random.choice(alive)
-                result = attack(attacker, target, dteam, tdead, True, ranged_size=len(arange))
+                result = attack(attacker, target, dteam, set(), tdead, True, ranged_size=len(arange))
                 tdamage.append(result[0])
                 tdead = result[1]
                 if target.health <= 0:
@@ -190,32 +192,32 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             if t1a.first == True:
                 if t1a.ranged == False and t1a.attack_counter != 0:
                     #t1a attacks
-                    result = attack(t1a, t2a, t2_f, t2dead, False)
+                    result = attack(t1a, t2a, t2_f, t1dead, t2dead, False)
                     t1d.append(result[0])
-                    t2dead = result[1]
+                    t1dead, t2dead = result[1], result[2]
                 if t2a.ranged == False and t2a.health > 0 and t2a.attack_counter != 0:
-                    result = attack(t2a, t1a, t1_f, t1dead, False)
+                    result = attack(t2a, t1a, t1_f, t2dead, t1dead, False)
                     t2d.append(result[0])
-                    t1dead = result[1]
+                    t2dead, t1dead = result[1], result[2]
             elif t2a.ranged == False and t2a.attack_counter != 0:
                 #t2a attacks
-                result = attack(t2a, t1a, t1_f, t1dead, False)
+                result = attack(t2a, t1a, t1_f, t2dead, t1dead, False)
                 t2d.append(result[0])
-                t1dead = result[1]
+                t2dead, t1dead = result[1], result[2]
             if t1a.ranged == False and t1a.health > 0 and t1a.attack_counter != 0 and t1a.first == False:
-                result = attack(t1a, t2a, t2_f, t2dead, False)
+                result = attack(t1a, t2a, t2_f, t1dead, t2dead, False)
                 t1d.append(result[0])
-                t2dead = result[1]
+                t1dead, t2dead = result[1], result[2]
         return t1d, t2d, t1dead, t2dead, False
 
-    def attack(attacker, defender, enemy_front, dset:set, ranged: bool, ranged_size=None):
+    def attack(attacker, defender, enemy_front, adset:set, ddset:set, ranged: bool, ranged_size=None):
         attacker.attacked = True
         attacker.attack_counter = max(0, attacker.attack_counter - 1)
         tdamage = 0
         if apply_on_turn_start(attacker) is True:
-            return 0, dset
+            return 0, adset, ddset
         if defender.health <= 0:
-            return 0, dset
+            return 0, adset, ddset
         if ranged == False:
             #24 is the max armor
             hit_chance = random.randint(-7, 17) + attacker.accuracy
@@ -225,12 +227,12 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             hit_chance = random.randint(bottom_chance, 19)
         if hit_chance >= defender.armor:
             tdamage = damage(attacker, defender)
-            tdamage, dset = apply_on_hit(attacker, defender, tdamage, enemy_front, dset)
+            tdamage, adset, ddset = apply_on_hit(attacker, defender, tdamage, adset, ddset, enemy_front)
             defender.health -= tdamage
-            if defender.health <= 0 and defender not in dset:
+            if defender.health <= 0 and defender not in ddset:
                 attacker.kills += 1
-                dset.add(defender)
-        return tdamage, dset
+                ddset.add(defender)
+        return tdamage, adset, ddset
     
     def group_by_name(team):
             groups = defaultdict(list)

@@ -8,29 +8,24 @@ INPUT_FILE = "creatures.json"
 OUTPUT_FILE = "creatures_scaled.json"
 
 
-def scale_armor(data, factor):
+def scale_stat(data, factor, stat):
     """
     Multiply every creature's armor by factor
     """
     for name, unit in data.items():
-        if "armor" in unit:
-            old = unit["armor"] - 2
+        if stat in unit:
+            old = unit[stat]
             new = int(round(old * factor))
 
-            # keep it clean (round but don't kill small values)
-            if new >= 1:
-                new = int(round(new))
-            else:
-                new = round(new, 3)
-
-            unit["armor"] = new + 2
+            unit[stat] = new
 
     return data
 
 
 def main():
+    stat = input("What stat do you want to scale (armor, attacks, power, value,...)? ")
     try:
-        factor = float(input("Enter armor scaling factor (e.g. 1.2, 0.8, 2): "))
+        factor = float(input(f"Enter {stat} scaling factor (e.g. 1.2, 0.8, 2): "))
     except ValueError:
         print("Invalid number.")
         return
@@ -38,7 +33,7 @@ def main():
     with open(INPUT_FILE, "r") as f:
         data = json.load(f)
 
-    scaled = scale_armor(data, factor)
+    scaled = scale_stat(data, factor, stat)
 
     with open(OUTPUT_FILE, "w") as f:
         json.dump(scaled, f, indent=4)

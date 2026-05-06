@@ -23,7 +23,7 @@ ABILITY_SYNERGIES = {
     },
 
     ("double_strike", "crit"): {
-        "extra_attack_chance_bonus": 0.1
+        "extra_attack_chance_bonus": 0.15
     }
 }
 
@@ -47,51 +47,49 @@ def get_synergy_bonus(unit):
 
     return bonuses
 
-def apply_on_hit(attacker, target, damage, enemy_team, dead, is_cleave=False):
+def apply_on_hit(attacker, target, adamage, adead, tdead, enemy_team, is_cleave=False):
     bonuses = get_synergy_bonus(attacker)
 
     if "lifesteal" in attacker.abilities:
-        if random.random() < 0.7:
-            mul = 0.15 + bonuses["lifesteal_multiplier_bonus"]
-
+        if random.random() < 0.75:
+            mul = 0.25 + bonuses["lifesteal_multiplier_bonus"]
             if attacker.inherits == "Ringwraith":
-                mul = 0.2 + bonuses["lifesteal_multiplier_bonus"]
+                mul = 0.3 + bonuses["lifesteal_multiplier_bonus"]
 
-            heal = int(min(damage, target.health) * mul)
+            heal = int(min(adamage, target.health) * mul)
             attacker.health = min(attacker.max_health, attacker.health + heal)
-            damage -= heal/2
+            adamage -= min(heal/4, 1)
 
     # ⚔️ CLEAVE (hits another enemy)
     if "cleave" in attacker.abilities and not is_cleave:
-        dead = cleave_attack(attacker, enemy_team, dead)
-        damage = 0
+        adead, tdead = cleave_attack(attacker, enemy_team, adead, tdead)
+        adamage = 0
 
     control_bonus = bonuses["control_chance_bonus"]
 
     if "stun" in attacker.abilities:
-        if random.random() < 0.2 + control_bonus:
+        if random.random() < 0.3 + control_bonus:
             target.stunned = True
 
     if "fear" in target.abilities:
         if random.random() < 0.25 + control_bonus:
             attacker.stunned = True
-            damage = round(damage*0.8)
+            adamage = round(adamage*0.8)
 
     #Crit
     if "crit" in attacker.abilities:
         crit_chance = 0.25
 
         # synergy boost
-        crit_damage = 1.65 + bonuses["crit_multiplier_bonus"]
+        crit_adamage = 1.65 + bonuses["crit_multiplier_bonus"]
 
         if random.random() < crit_chance:
-            damage = int(damage * crit_damage)
+            adamage = int(adamage * crit_adamage)
 
     if "execute" in attacker.abilities:
-        threshold = 0.3 + bonuses["execute_threshold_bonus"]
-
-        if target.health / target.max_health < threshold:
-            damage = int(damage * 1.4)
+        execute_adamage = adamage * (1.3 + bonuses["execute_threshold_bonus"])
+        if adamage < target.health < execute_adamage and random.random() < 0.85:
+            adamage = min(int(execute_adamage), target.health)
 
     if "armor_break" in attacker.abilities:
         target.armor = max(0, target.armor - (1 + bonuses["debuff_stack"]))
@@ -107,15 +105,15 @@ def apply_on_hit(attacker, target, damage, enemy_team, dead, is_cleave=False):
         for enemy in enemy_team:
             if hit_count == 5:
                 break
-            if enemy != target and enemy not in dead and enemy.health >= 0:
-                enemy.health -= round(damage * 0.1)
+            if enemy != target and enemy not in adead and enemy.health >= 0:
+                enemy.health -= round(adamage * 0.1)
                 if enemy.health <= 0:
                     attacker.kills += 1
-                    dead.add(enemy)
+                    tdead.add(enemy)
                 hit_count += 1
 
     if "double_strike" in attacker.abilities:
-        if random.random() < 0.2:
+        if random.random() < 0.3:
             attacker.attack_counter += 1
 
     if "berserk" in target.abilities:
@@ -124,12 +122,16 @@ def apply_on_hit(attacker, target, damage, enemy_team, dead, is_cleave=False):
 
     if "block" in target.abilities:
         if random.random() < 0.30:
-            damage = int(damage * 0.5)
+            adamage = int(adamage * 0.5)
 
     if "thorns" in target.abilities:
-        attacker.health -= int(damage * 0.3)
+        if attacker.ranged == False:
+            attacker.health -= round(adamage * 0.2)
+            if attacker.health <= 0:
+                adead.add(attacker)
 
-    return damage, dead
+
+    return adamage, adead, tdead
 
 
 def apply_on_turn_start(unit):
@@ -142,12 +144,12 @@ def apply_on_turn_start(unit):
         return True   # skip turn
     return False
 
-def cleave_attack(attacker, targets, dead):
+def cleave_attack(attacker, targets, adead, tdead):
     hit_count_limit = 4 + get_synergy_bonus(attacker)["cleave_targets_bonus"]
     remaining_damage = attacker.power
     hit_count = 0
     for target in targets:
-        if target in dead or target.health <= 0:
+        if target in tdead or target.health <= 0:
             continue
         if remaining_damage <= 0:
             break
@@ -156,15 +158,15 @@ def cleave_attack(attacker, targets, dead):
         hit_chance = random.randint(1, 20) + attacker.accuracy
         if hit_chance >= target.armor:
             dealt = min(target.health, remaining_damage)
-            dealt, dead = apply_on_hit(attacker, target, dealt, targets, dead, is_cleave=True)
+            dealt, adead, tdead = apply_on_hit(attacker, target, dealt, adead, tdead, targets, is_cleave=True)
 
             target.health -= dealt
             remaining_damage -= dealt
 
             if target.health <= 0:
                 attacker.kills += 1
-                dead.add(target)
+                tdead.add(target)
             hit_count += 1
         else:
             remaining_damage -= round(remaining_damage/5)
-    return dead
+    return adead, tdead

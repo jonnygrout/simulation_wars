@@ -61,7 +61,7 @@
         "name": "Dunedain",
         "power": 7,
         "ranged": true,
-        "value": 330
+        "value": 350
     },
     "DunedainBow": {
         "aainherits": "Dunedain",
@@ -71,7 +71,7 @@
             "armor_break",
             "slow"
         ],
-        "value": 330
+        "value": 350
     },
     "DunedainCaptain": {
         "aainherits": "Dunedain",
@@ -175,7 +175,7 @@
         "health": 3,
         "name": "Goblin Archer",
         "ranged": true,
-        "value": 200,
+        "value": 190,
         "armor": 2
     },
     "GoblinCaptain": {
@@ -214,7 +214,7 @@
         "name": "Gondorian Archer",
         "power": 4,
         "ranged": true,
-        "value": 240
+        "value": 230
     },
     "GondorianCitadelGaurd": {
         "aainherits": "Gondorian",
@@ -280,7 +280,7 @@
         "name": "Haradrim Archer",
         "power": 5,
         "ranged": true,
-        "value": 240
+        "value": 230
     },
     "HaradrimCaptain": {
         "aainherits": "Haradrim",
@@ -348,7 +348,7 @@
         "name": "High Elven Archer",
         "power": 8,
         "ranged": true,
-        "value": 330
+        "value": 340
     },
     "HighElfCaptain": {
         "aainherits": "HighElf",
@@ -527,7 +527,7 @@
         "name": "Mountain Dwarf Crossbowman",
         "power": 8,
         "ranged": true,
-        "value": 260
+        "value": 270
     },
     "MountainDwarfShield": {
         "aainherits": "MountainDwarf",
@@ -584,7 +584,7 @@
         "name": "Numenorean Archer",
         "power": 6,
         "ranged": true,
-        "value": 330
+        "value": 340
     },
     "NumenoreanCaptain": {
         "aainherits": "Numenorean",
@@ -855,14 +855,14 @@
         "power": 6,
         "name": "Wood Elves",
         "ranged": true,
-        "value": 310
+        "value": 320
     },
     "WoodElfBow": {
         "aainherits": "WoodElf",
         "damage_type": "stab",
         "final": true,
         "name": "Wood Elven Archer",
-        "value": 310
+        "value": 330
     },
     "WoodElfCaptain": {
         "aainherits": "WoodElf",
@@ -873,7 +873,7 @@
         "health": 14,
         "name": "Wood Elven Captain",
         "power": 9,
-        "value": 560,
+        "value": 570,
         "ability": [
             "execute"
         ]

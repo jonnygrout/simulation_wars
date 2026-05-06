@@ -2,17 +2,47 @@
 # requires-python = ">=3.9"
 # ///
 
+
 import math
 import random
 import json
 import crea_asbly as ca
 import battlesim as bs
 import os
+from jsonclasses import inherit
 
 
 # -------------------------------
 # DATA LOADING HELPERS
 # -------------------------------
+
+def resolve_units(selection, raw_dict, full_dict):
+    """
+    selection can be:
+    - a string (single unit OR parent)
+    - a list of mixed units/parents
+    """
+
+    if isinstance(selection, str):
+        selection = [selection]
+
+    units = set()
+
+    for item in selection:
+        # case 1: exact unit
+        if item in raw_dict and full_dict[item].get("final", False):
+            units.add(item)
+            continue
+
+        # case 2: treat as parent → get all children
+        children = get_subunits_of(item, raw_dict, full_dict)
+
+        if children:
+            units.update(children)
+        else:
+            print(f"⚠️ Warning: '{item}' not found as unit or parent")
+
+    return sorted(units)
 
 def get_subunits_of(parent_name, raw_dict, full_dict):
     return [
@@ -27,7 +57,7 @@ def build_full_cre_dict(raw_dict):
     full = {}
 
     for key in raw_dict:
-        merged = ca.inherit(key, raw_dict)
+        merged = inherit(key, raw_dict)
 
         merged.setdefault("health", 0)
         merged.setdefault("armor", 0)
@@ -35,6 +65,7 @@ def build_full_cre_dict(raw_dict):
         merged.setdefault("power", 0)
         merged.setdefault("attacks", 1)
         merged.setdefault("value", 0)
+        merged.setdefault("ability", None)
         merged.setdefault("name", key)
 
         full[key] = merged
@@ -49,14 +80,11 @@ def build_full_cre_dict(raw_dict):
 # CORE SIMULATION (CLEAN)
 # -------------------------------
 
-def simulate_once(unit_a, unit_b, n_a, n_b, seed):
+def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test):
     random.seed(seed)
 
-    a = set()
-    b = set()
-
-    ca.teamadd(a, {unit_a: n_a})
-    ca.teamadd(b, {unit_b: n_b})
+    a = ca.teamadd(set(), {unit_a: n_a}, full_base)  # baseline stats
+    b = ca.teamadd(set(), {unit_b: n_b}, full_test)  # test stats
 
     r1, r2, *_ = bs.simulate_battle(a, b, stats=False, Sleep=False, xp=False)
 
@@ -70,18 +98,18 @@ def simulate_once(unit_a, unit_b, n_a, n_b, seed):
 # BALANCE SOLVER (FIXED)
 # -------------------------------
 SIM_CACHE = {}
-def solve_unit_value(unit_a, unit_b, base_n, baseline_value):
+def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_test):
 
     def score(n_b):
-        key = (unit_a, unit_b, base_n, n_b)
+        key = (unit_a, unit_b, base_n, n_b, id(full_base), id(full_test))
 
         if key in SIM_CACHE:
             return SIM_CACHE[key]
 
         total = 0
-        trials = 16
+        trials = 18
         for i in range(trials):
-            total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i)
+            total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
 
             if i >= 3:
                 avg = total / (i + 1)
@@ -99,7 +127,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value):
 
     best = high
 
-    for _ in range(16):
+    for _ in range(18):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -121,7 +149,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value):
 # VALUE ESTIMATION (FIXED)
 # -------------------------------
 
-def evaluate_unit(raw, unit, baselines):
+def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
     estimates = []
 
     for base_name, base_count in baselines:
@@ -129,13 +157,15 @@ def evaluate_unit(raw, unit, baselines):
             base_name,
             unit,
             base_count,
-            raw[base_name]["value"]
+            raw_base[base_name]["value"],  # 👈 baseline value comes from baseline file
+            full_base,
+            full_test
         )
 
         if needed <= 0:
             continue
 
-        value = (base_count / needed) * raw[base_name]["value"]
+        value = (base_count / needed) * raw_base[base_name]["value"]
         estimates.append(value)
 
     return sum(estimates) / len(estimates) if estimates else 0
@@ -145,71 +175,94 @@ def evaluate_unit(raw, unit, baselines):
 # MAIN BALANCER
 # -------------------------------
 
-def run_balancer(raw, units, baselines):
+def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
     
     results = {}
+    changes = []
 
     baseline_set = {b[0] for b in baselines}
 
     for unit in units:
-        if unit in baseline_set:
-            results[unit] = raw[unit]["value"]
-            continue
+        # if unit in baseline_set:
+        #     results[unit] = raw_base[unit]["value"]
+        #     continue
+
         print(f"Balancing {unit}...", end=" ")
 
-        value = evaluate_unit(raw, unit, baselines)
+        value = evaluate_unit(
+            raw_base,
+            raw_test,
+            unit,
+            baselines,
+            full_base,
+            full_test
+        )
 
-        results[unit] = round(value)
+        results[unit] = round(value * 13/14)
+        #How much value change is there per 50 units of value
+        changes.append((results[unit] - raw_test[unit]['value'] - 2.75) / (raw_test[unit]['value']/50))
 
-        # ✅ THIS is the important fix
-        print(f"{results[unit]}   |   {round(results[unit]/100, 2)}")
+        print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {results[unit] - raw_test[unit]['value']}")
 
-    return results
+    return results, changes
 
 
 # -------------------------------
 # ENTRY POINT
 # -------------------------------
+if __name__ == "__main__":
+    with open("creatures_scaled.json") as f:
+        raw_base = json.load(f)
 
-with open("creatures.json") as f:
-    raw = json.load(f)
+    with open("creatures_scaled.json") as f:
+        raw_test = json.load(f)
 
-FULL = build_full_cre_dict(raw)
+    FULL_BASE = build_full_cre_dict(raw_base)
+    FULL_TEST = build_full_cre_dict(raw_test)
 
-parents = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
+    # --------------------------------
+    # CHOOSE WHAT TO TEST
+    # --------------------------------
 
-units = []
-for p in parents:
-    units.extend(get_subunits_of(p, raw, FULL))
+    TEST_SELECTION = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
 
-baselines = [
-    ("MordorOrcSword", 1500),
-    ("HighElfSwords", 150),
-    ("MountainDwarfAxe", 150),
-    ("UrukHaiSpear", 1000),
-    ("HillTroll", 80),
-    ("MordorOrcSword", 1500),
-    ("UrukHaiSpear", 1000),
-]
 
-results = run_balancer(FULL, units, baselines)
-# -------------------------------
-# SAVE RESULTS TO JSON
-# -------------------------------
+    units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
-output_file = "creatures.json"
+    baselines = [
+        ("MordorOrcSword", 1500),
+        ("HighElfSwords", 100),
+        ("MountainDwarfAxe", 150),
+        ("HillTroll", 80),
+        ("MordorOrcSword", 1000),
+        ("UrukHaiSpear", 800),
+    ]
 
-updated = raw.copy()
+    results, changes = run_balancer(
+        raw_base,
+        raw_test,
+        FULL_BASE,
+        FULL_TEST,
+        units,
+        baselines
+    )
+    # -------------------------------
+    # SAVE RESULTS TO JSON
+    # -------------------------------
 
-for unit, value in results.items():
-    if unit in updated:
-        updated[unit]["value"] = int(round(value, -1))
+    output_file = "creatures.json"
 
-os.rename("creatures.json", "outdated_creatures.json")
+    updated = raw_base.copy()
 
-with open(output_file, "w") as f:
-    json.dump(updated, f, indent=4)
+    for unit, value in results.items():
+        if unit in updated:
+            updated[unit]["value"] = int(value)
 
-print(f"Saved to {output_file}")
+    os.rename("creatures.json", "outdated_creatures.json")
 
-print(results)
+    with open(output_file, "w") as f:
+        json.dump(updated, f, indent=4)
+
+    print(f"Saved to {output_file}")
+
+    # print((sum(changes)/len(changes))-2.75)

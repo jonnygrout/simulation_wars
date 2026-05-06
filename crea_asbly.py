@@ -4,10 +4,10 @@ from team_ui import team_ui
 
 teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
 
-def teamadd(team:set, cre_num:dict):
+def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
     for x in cre_num:
         for y in range(cre_num[x]):
-            team.add(Monster(inherit(x, cre_dict)))
+            team.add(Monster(inherit(x, full_dict)))
     return team
 
 def crereturn(cre:str):

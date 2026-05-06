@@ -1,5 +1,50 @@
 import gamestages as gs
 
+def healC(team):
+    for x in team:
+        x.health = x.max_health
+        x.armor = x.armor_total
+        x.accuracy = x.accuracy_total
+        x.power = x.power_total
+
+def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.3):
+    """
+    Keep strong units, lose weak ones.
+    """
+    import random
+
+    if not team:
+        return team
+
+    # sort by strength (level + value)
+    sorted_units = sorted(
+        team,
+        key=lambda u: (u.level * 100 + u.value),
+        reverse=True
+    )
+
+    # top 30% are elites
+    cutoff = max(1, int(len(sorted_units) * 0.3))
+    elites = set(sorted_units[:cutoff])
+    chaff = set(sorted_units[cutoff:])
+
+    new_team = set()
+
+    # elites mostly survive
+    for u in elites:
+        if u.is_hero:
+            new_team.add(u)
+            continue
+        if u.health > 0 and random.random() < keep_elite_ratio:
+            new_team.add(u)
+
+    # weak units mostly die
+    for u in chaff:
+        if u.health > 0 and random.random() < keep_chaff_ratio:
+            new_team.add(u)
+    healC(new_team)
+    return new_team
+
 def reward_xp(player_team, enemy_team):
     import TestValue as tv
 
@@ -96,6 +141,7 @@ def campain():
             # THIS is the only line that matters
             player_team, gold = stage_func(player_team, gold, reward_player)
             heal_army(player_team)
+        team = carryover_elite(team)
 
     print("\n=== CAMPAIGN COMPLETE ===")
 

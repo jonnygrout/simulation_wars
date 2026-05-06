@@ -20,13 +20,12 @@ BASELINES = [
     ("HillTroll", 15),
     ("MordorOrcSword", 70),
     ("MordorOrcSword", 50),
-    ("MordorOrcSpear", 30),
-    ("MordorOrcSpear", 10),
     ("NumenoreanSpear", 70),
     ("Rohirrim", 400),
     ("WoodElfSwords", 100),
     ("HighElfSwords", 70),
-    ("GondorianCaptain", 40)
+    ("GondorianCaptain", 40),
+    ("HillTroll", 15),
 ]
 
 TRIALS = 40
@@ -171,7 +170,7 @@ if __name__ == "__main__":
             )
 
             base_value = raw[base_name]["value"]
-            value = (base_n / max(needed, 1)) * base_value * 1.15
+            value = (base_n / max(needed, 1)) * base_value * 1.25
 
             estimates.append(value)
 
