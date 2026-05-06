@@ -91,21 +91,22 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
 
     def add_cretures(cre, num, tot, cur, team):
         team.setdefault(cre, 0)
+        val = round(cre_dict[cre]["value"], -1)
         for x in range(num):
-            if cre_dict[cre]["value"] + cur <= tot:
+            if val + cur <= tot:
                 team[cre] += 1
-                cur += cre_dict[cre]["value"]
+                cur += val
             else:
                 break
         return cur
 
     def remove_cretures(cre, team, cur):
-        cur -= team[cre] * cre_dict[cre]["value"]
+        cur -= team[cre] * round(cre_dict[cre]["value"], -1)
         del team[cre]
         return cur
 
     def is_affordable(cre_key, remaining):
-        return cre_dict[cre_key]["value"] <= remaining
+        return round(cre_dict[cre_key]["value"], -1) <= remaining
 
     def group_by_display_name(team_set):
         groups = {}

@@ -5,4 +5,5 @@ values
 initiative
 
 fix campaign troop stacking
-be able to display defferent levels of troops stats
+abilities clean
+add specific units

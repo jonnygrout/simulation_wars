@@ -57,7 +57,7 @@ def make_region(name, fights, multipliers, forbiden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), multipliers[i]), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True)
+                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.6-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True)
                 ),
                 fights[i],
                 team,
@@ -193,7 +193,7 @@ def Harad():
             {"HaradrimSpear":50, "HaradrimBow":15, "HaradrimCaptain":2},
             {"HaradrimSpear":150, "HaradrimCaptain":3, "HaradrimBow":30, "HaradrimMumakil":2}
         ],
-        [1.33, 1, 0.8, 0.7],
+        [1.4, 1, 0.8, 0.7],
         ["Haradrim"]
     )
 
@@ -206,7 +206,7 @@ def Goblin_Town():
             {"GoblinSword": 25, "GoblinBow": 5},
             {"GoblinCaptain": 2, "GoblinBow": 15, "GoblinSword": 80}
         ],
-        [1.66, 1.33, 1],
+        [1.66, 1, 0.7],
         forbiden=["Goblin"]
     )
 

@@ -149,7 +149,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 target = random.choice(alive)
                 result = attack(attacker, target, dteam, set(), tdead, True, ranged_size=len(arange))
                 tdamage.append(result[0])
-                tdead = result[1]
+                tdead = result[2]
                 if target.health <= 0:
                     alive.remove(target)
         return None
@@ -415,6 +415,9 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 check_dead(team1, team1_front, t1dead)
     
     while war is True:
+        for unit in team1_front | team2_front:
+            if unit.attack_counter <= 0:
+                unit.attack_counter = unit.attacks
         t1dead = set()
         t2dead = set()
         if stats:
@@ -426,7 +429,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         t2d = []
         minfront = max(1, min(team1fa, team2fa))
         team1_front, team2_front = morale_brake(team1, team2, team1_front, team2_front, minfront)
-        if rond % 3 == 0 and (team1_ranged or team2_ranged):
+        if rond % 3 == 1 and (team1_ranged or team2_ranged):
             ranged_team_attack(team1, team2_front, t1d, t2dead)
             ranged_team_attack(team2, team1_front, t2d, t1dead)
             check_dead(team1, team1_front, t1dead)
@@ -439,8 +442,8 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 t1d, t2d, t1dead, t2dead, exit = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead)
                 if exit:
                     break
-            #if not t1dead or not t2dead:
-                #print("Nobody died!")
+            if not t1dead and not t2dead:
+                print("Nobody died!")
             check_dead(team1, team1_front, t1dead)
             check_dead(team2, team2_front, t2dead)
             if not (team1_front and team2_front):

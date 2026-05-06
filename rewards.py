@@ -2,7 +2,7 @@ import TestValue as tv
 import math
 
 def reward_xp(player_team, enemy_team):
-    base_xp = int(round(float(tv.test_team(enemy_team))**0.75))
+    base_xp = int(round(float(tv.test_team(enemy_team))**0.45))
     base_xp = max(base_xp, 5)
 
     print(f"Each unit gains {base_xp} XP")

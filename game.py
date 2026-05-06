@@ -7,7 +7,7 @@ def healC(team):
         x.accuracy = x.accuracy_total
         x.power = x.power_total
 
-def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.3):
+def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     """
     Keep strong units, lose weak ones.
     """
@@ -24,7 +24,7 @@ def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.3):
     )
 
     # top 30% are elites
-    cutoff = max(1, int(len(sorted_units) * 0.3))
+    cutoff = max(1, int(len(sorted_units) * 0.4))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
 
@@ -48,7 +48,7 @@ def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.3):
 def reward_xp(player_team, enemy_team):
     import TestValue as tv
 
-    base_xp = int(tv.test_team(enemy_team) * 0.1)
+    base_xp = int(tv.test_team(enemy_team) * 0.05)
     base_xp = max(base_xp, 5)
 
     for unit in player_team:
@@ -88,7 +88,8 @@ def campain():
     def reward_player(player_team, gold, reward):
         print(f"\nYou earned {reward} gold!")
         gold += reward
-
+        upkeep_fee = round(min(sum([x.value for x in player_team])/40, gold))
+        print(f"You had to pay {upkeep_fee} to maintain your army.")
         print(f"Total gold: {gold}")
 
         spend = input("Spend gold now? (y/n): ")
@@ -100,7 +101,7 @@ def campain():
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, cash = ca.team_ui(1800, ca.teir2)
+        hero_set, cash = ca.team_ui(2500, ca.teir2)
         if len(hero_set) == 1:
             break
         print("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -141,7 +142,7 @@ def campain():
             # THIS is the only line that matters
             player_team, gold = stage_func(player_team, gold, reward_player)
             heal_army(player_team)
-        team = carryover_elite(team)
+        player_team = carryover_elite(player_team)
 
     print("\n=== CAMPAIGN COMPLETE ===")
 

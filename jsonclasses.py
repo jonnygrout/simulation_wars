@@ -105,7 +105,7 @@ def level_up(unit):
     unit.level += 1
 
     # 🔥 ability unlocks (RARE but impactful)
-    if unit.level in [4, 8, 12, 16, 20]:
+    if unit.level in [4, 8, 12, 16, 20, 24]:
 
         pool = [
             "crit",
@@ -154,7 +154,7 @@ def level_up(unit):
 
     # 🔥 scaling (tweak later)
     if unit.ranged == False:
-        unit.max_health += max(round(unit.max_health * 0.2), 2)
+        unit.max_health += max(round(unit.max_health * 0.17), 2)
         unit.health = unit.max_health
         unit.power += max(round(unit.power * 0.15), 1)
         if unit.level % 2 == 0:
@@ -174,13 +174,15 @@ def level_up(unit):
     if unit.level == 4:
         unit.display_name = "Veteran " + unit.name
     if unit.level == 8:
-        unit.display_name = "Elite " + unit.name
+        unit.display_name = "Epic " + unit.name
     if unit.level == 12:
+        unit.display_name = "Elite " + unit.name
+    if unit.level == 16:
         unit.display_name = "Legendary " + unit.name
     unit.armor_total = unit.armor
     unit.accuracy_total = unit.accuracy
     unit.power_total = unit.power
 
-    print(f"{unit.name} leveled up to {unit.level}!")
+    print(f"{unit.display_name} leveled up to {unit.level}!")
 
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
