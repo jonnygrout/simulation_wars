@@ -74,7 +74,6 @@ with open("creatures.json", "r") as cre_file:
 # fear:4.6, double_strike: 3.7, splash: 24.7, regenerate: 24.1, lifesteal: 1 (better for higher levels), cleave: 14.2,
 # pierce:8, hunter:9.3, soul_harvest:4.7, reincarnate:16, chain_attack:8.2, terror:4.3, explode:38.3, assasinate:-0.6,
 # dread:3.7, duelist:0, headhunter:12.5, unyielding:9.2, shieldwall:14.2, revenge:2.4, formation_break:10.9
-Untested = ["pierce", "hunter", "soul_harvest", "chain_attack", "reincarnate", "warcry", "explode", "assisinate", "dread", "duelist", "headhunter", "shieldwall", "unyielding", "revenge", "formation_break"]
 # 0-4
 L1_abilities = ["crit", "armor_break", "execute", "cripple", "stun", "double_strike", "focus", "terror", "assasinate", "terror", "duelist", "revenge"]
 # 4.1-9
@@ -82,7 +81,7 @@ L2_abilities = ["block", "slow", "fear", "berserk", "disengage", "soul_harvest",
 # 9.1-17
 L3_abilities = ["thorns", "cleave", "lifesteal", "reincarnate", "hunter", "head_hunter", "unyielding", "shieldwall", "formation_break"]
 # 17+
-L4_abilities = ["splash", "regenerate"]
+L4_abilities = ["splash", "regenerate", "warcry"]
 
 def inherit(creature, data):
     inher = []
@@ -101,6 +100,7 @@ def inherit(creature, data):
     return cre
 
 def Oliphaunt_advancement(oli):
+    oli.is_hero = True
     if oli.level == 3:
         oli.name = "Young Oliphaunt"
     if oli.level == 6:
@@ -163,7 +163,7 @@ class Monster:
         self.level = data["level"]
         for x in range(self.level-1):
             level_up(self)
-        self.is_hero = data["is_hero"]
+        self.is_hero = False
         self.display_name = self.name
         self.abilities = data["abilities"].copy()
         self.stunned = False

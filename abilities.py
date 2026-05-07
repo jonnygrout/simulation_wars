@@ -359,7 +359,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
         units_affected = 0
         for x in tem_front:
             units_affected += 1
-            if units_affected == 6:
+            if units_affected == 4:
                 break
             x.attack_counter += 1 + bonuses["frontline_buff_bonus"]
             x.stunned = False

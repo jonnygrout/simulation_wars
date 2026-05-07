@@ -130,7 +130,7 @@
         "armor": 11,
         "final": true,
         "health": 54,
-        "name": "Ent Leader",
+        "name": "Elder Ent",
         "value": 5677,
         "abilities": [
             "regenerate",
@@ -408,7 +408,6 @@
         "power": 7,
         "name": "Baby Oliphaunt",
         "value": 100,
-        "is_hero": true,
         "abilities": ["disengage"]
     },
     "Monster": {
@@ -433,8 +432,7 @@
         "ability": [],
         "abilities": [],
         "level": 1,
-        "xp": 0,
-        "is_hero": false
+        "xp": 0
     },
     "MordorOrc": {
         "aainherits": "Orc",

@@ -8,7 +8,7 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # CONFIG
 # -----------------------------------
 
-ABILITY_POOL = ["shieldwall", "revenge", "formation_break"]
+ABILITY_POOL = ["warcry"]
 
 TEST_SELECTION = [
     "HaradrimSpear",
