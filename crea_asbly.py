@@ -77,6 +77,8 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], f
     if team1v != 0:
         new_units, team1v = team_ui(team1v, teir2, current_team=team1)
         team1 |= new_units
+        if len([1 for z in team1 if z.name == "Mumakil"]) >= 2 and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0:
+            team1.add(Monster(inherit("Mumakil_baby", cre_dict)))
     if team2v != 0:
         new_units, team2v = team_ui(team2v, teir2, current_team=team2)
         team2 |= new_units
