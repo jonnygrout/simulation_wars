@@ -126,9 +126,9 @@ def Rohan():
     )
 
 
-def Isengaurd():
+def IsenGuard():
     return make_region(
-        "Isengaurd",
+        "IsenGuard",
         [
             {"UrukHaiSpear":10, "UrukHaiSword":8},
             {"UrukHaiSpear":25, "UrukHaiCrossbow":5, "UrukHaiWarg":5},

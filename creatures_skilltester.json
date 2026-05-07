@@ -215,14 +215,14 @@
         "ranged": true,
         "value": 301
     },
-    "GondorianCitadelGaurd": {
+    "GondorianCitadelGuard": {
         "aainherits": "Gondorian",
         "accuracy": 6,
         "armor": 13,
         "attacks": 2,
         "final": true,
         "health": 17,
-        "name": "Gondorian Citadel Gaurd",
+        "name": "Gondorian Citadel Guard",
         "power": 7,
         "value": 620,
         "abilities": [

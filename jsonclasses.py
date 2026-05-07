@@ -268,3 +268,7 @@ def level_up(unit):
     print(f"{unit.display_name} leveled up to {unit.level}!")
 
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
+creatures_abilities = {}
+for x in all_creatures:
+    creatures_abilities[cre_dict[x]["name"]] = round(cre_dict[x]["value"]/100, 1)
+print(creatures_abilities)
