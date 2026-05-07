@@ -57,7 +57,7 @@ def make_region(name, fights, multipliers, forbiden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.6-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True)
+                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.58-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True)
                 ),
                 fights[i],
                 team,
@@ -77,21 +77,20 @@ def Khazad_dum():
     return make_region(
         "Khazad-dum",
         [
-            {"MountainDwarfAxe":3, "MountainDwarfShield":5},
-            {"MountainDwarfAxe":15, "MountainDwarfCrossbow":5, "VolcanoDwarfBroadsword":20},
-            {"MountainDwarfChariot":5, "MountainDwarfAxe":40, "MountainDwarfCrossbow":10},
-            {"MountainDwarfChariot":15, "MountainDwarfAxe":100, "MountainDwarfCaptain":4, "MountainDwarfCrossbow":10, "VolcanoDwarfCaptain":3}
+            {"MountainDwarfAxe":5, "MountainDwarfShield":5},
+            {"MountainDwarfAxe":20, "MountainDwarfCrossbow":5, "VolcanoDwarfBroadsword":20},
+            {"MountainDwarfChariot":5, "MountainDwarfAxe":45, "MountainDwarfCrossbow":15},
+            {"MountainDwarfChariot":20, "MountainDwarfAxe":150, "MountainDwarfCaptain":5, "MountainDwarfCrossbow":15, "VolcanoDwarfCaptain":5}
         ],
         [1.00, 0.9, 0.8, 0.7],
         ["MountainDwarf", "VolcanoDwarf"]
     )
 
-#not updated
 def Numenor():
     return make_region(
         "Numenor",
         [
-            {"NumenoreanBow": 4, "NumenoreanSpear": 7, "NumenoreanSword": 10}, 
+            {"NumenoreanBow": 5, "NumenoreanSpear": 10, "NumenoreanSword": 10}, 
             {"NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 30}, 
             {"NumenoreanCaptain": 2, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100}, 
             {"NumenoreanCaptain": 5, "NumenoreanBow": 30, "NumenoreanCavalry": 35, "NumenoreanSpear": 300}
@@ -100,15 +99,14 @@ def Numenor():
         ["Numenorean"]
     )
 
-#not updated
 def Gondor():
     return make_region(
         "Gondor",
         [
-            {"GondorianBow":4, "GondorianSpear":7, "GondorianSword":10},
-            {"GondorianBow":20, "GondorianSpear":50},
-            {"GondorianBow":20, "GondorianCaptain":2, "GondorianSword":120},
-            {"GondorianCaptain":5, "GondorianBow":40, "GondorianSpear":50, "GondorianSword":200}
+            {"GondorianBow":10, "GondorianSpear":15, "GondorianSword":10},
+            {"GondorianBow":25, "GondorianSpear":60},
+            {"GondorianBow":30, "GondorianCaptain":5, "GondorianSword":200},
+            {"GondorianCaptain":10, "GondorianBow":50, "GondorianSpear":70, "GondorianSword":300}
         ],
         [1.66, 1.33, 1, 0.88],
         ["Gondorian"]

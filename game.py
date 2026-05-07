@@ -20,7 +20,7 @@ def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     # sort by strength (level + value)
     sorted_units = sorted(
         team,
-        key=lambda u: (u.level * 100 + u.value),
+        key=lambda u: (u.level * 100 * u.value/150 + u.value),
         reverse=True
     )
 

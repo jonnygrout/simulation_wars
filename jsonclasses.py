@@ -78,7 +78,7 @@ Untested = ["pierce", "hunter", "soul_harvest", "chain_attack", "reincarnate", "
 # 0-4
 L1_abilities = ["crit", "armor_break", "execute", "cripple", "stun", "double_strike", "focus", "terror", "assasinate", "terror", "duelist", "revenge"]
 # 4.1-9
-L2_abilities = ["block", "slow", "fear", "berserk", "disengage", "soul_harvest", "pierce", "chain_attack", "explode"]
+L2_abilities = ["block", "slow", "fear", "berserk", "disengage", "soul_harvest", "pierce", "chain_attack", "explode", "dread"]
 # 9.1-17
 L3_abilities = ["thorns", "cleave", "lifesteal", "reincarnate", "hunter", "head_hunter", "unyielding", "shieldwall", "formation_break"]
 # 17+
@@ -174,13 +174,13 @@ class Monster:
             level_up(self)
 
     def xp_to_next(self):
-        return 10*(self.level**2) + 40*self.level + 65 + (self.value/5)
+        return 13*(self.level**2) + 40*self.level + 65 + (self.value/5)
 
 def level_up(unit):
     unit.level += 1
 
     # 🔥 ability unlocks (RARE but impactful)
-    if unit.level in [4, 8, 12, 16, 20, 24]:
+    if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36]:
 
         pool = L1_abilities+L2_abilities+L3_abilities+L4_abilities
 

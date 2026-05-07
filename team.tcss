@@ -55,7 +55,7 @@ Input:focus {
     border: solid #3a3f4b;
     background: #161a22;
     padding: 1 2;
-    height: 16;
+    height: 22;
     overflow: auto;
 }
 
