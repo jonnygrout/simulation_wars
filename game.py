@@ -6,6 +6,7 @@ def healC(team):
         x.armor = x.armor_total
         x.accuracy = x.accuracy_total
         x.power = x.power_total
+        x.reincarnated = False
 
 def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     """

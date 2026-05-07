@@ -7,3 +7,4 @@ initiative
 fix campaign troop stacking
 abilities clean
 add specific units
+fix ability display/getting

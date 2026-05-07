@@ -1,16 +1,87 @@
 import json
 import random
 
+ABILITY_INFO = {
+
+    # -------------------------
+    # BURST DAMAGE
+    # -------------------------
+    "crit": "High burst chance to multiply damage.",
+    "execute": "Deals finishing damage to low-health targets.",
+    "double_strike": "Chance to gain extra attack actions.",
+    "headhunter": "Deals bonus damage to highest-value enemy.",
+    "assasinate": "May instantly target highest-value enemy.",
+    "pierce": "Partially ignores enemy armor.",
+    "hunter": "Deals more damage to wounded enemies.",
+
+    # -------------------------
+    # CONTROL / DEBUFFS
+    # -------------------------
+    "stun": "Chance to prevent enemy action.",
+    "fear": "Chance to stun attacker and reduce damage.",
+    "terror": "On death, stuns nearby enemies.",
+    "dread": "On kill, mass-stuns enemy team.",
+    "slow": "Reduces enemy accuracy.",
+    "cripple": "Reduces enemy power.",
+    "armor_break": "Reduces enemy armor.",
+    "warcry": "Buffs nearby allies and removes stun.",
+
+    # -------------------------
+    # TANK / DEFENSE
+    # -------------------------
+    "shieldwall": "Boosts armor of nearby allies.",
+    "unyielding": "May survive fatal blow with 1 HP.",
+    "regenerate": "Heals over time.",
+    "thorns": "Reflects damage to attackers.",
+
+    # -------------------------
+    # SUSTAIN / SNOWBALL
+    # -------------------------
+    "lifesteal": "Heals based on damage dealt.",
+    "berserk": "May gain extra attacks when damaged.",
+    "revenge": "Gains power when hit.",
+    "soul_harvest": "Heals on kill.",
+    "reincarnate": "Revives once at reduced health.",
+
+    # -------------------------
+    # AOE / CLEAVE
+    # -------------------------
+    "cleave": "Hits multiple enemies in a chain.",
+    "splash": "Deals partial damage to nearby enemies.",
+    "explode": "On death, damages nearby enemies.",
+    "formation_break": "Randomly removes enemy units from larger formation.",
+
+    # -------------------------
+    # MOBILITY / TEMPO
+    # -------------------------
+    "chain_attack": "Chance to grant extra attack actions on kill.",
+    "disengage": "Leaves frontline when low health.",
+
+    # -------------------------
+    # SPECIAL / ELITE
+    # -------------------------
+    "duelist": "Stronger when fighting small groups.",
+    "focus": "Immune to stun.",
+    "block": "Chance of reducing damage when hit.",
+}
+
 with open("creatures.json", "r") as cre_file:
     cre_dict = json.load(cre_file)
 
 # Semi-permenent abilites (like armor_break or slow) are less imidiately damaging, but more annoying to face
 # Value improvments(per 50 value): L1: crit:3.9, armor_break:1.6, slow:4.1, cripple:2.2
 # block:5.1, stun:2.8 (more powerful against 'bosses'), execute:2.9, thorns: 9.6, berserk: 4.7, 
-# fear:4.6, double_strike: 3.7, splash: 24.7, regenerate: 24.1, lifesteal: 1 (better for higher levels), cleave: 14.2
-L1_abilities = ["crit", "armor_break", "execute", "cripple", "stun", "double_strike"]
-L2_abilities = ["block", "slow", "fear", "berserk"]
-L3_abilities = ["thorns", "cleave", "lifesteal"]
+# fear:4.6, double_strike: 3.7, splash: 24.7, regenerate: 24.1, lifesteal: 1 (better for higher levels), cleave: 14.2,
+# pierce:8, hunter:9.3, soul_harvest:4.7, reincarnate:16, chain_attack:8.2, terror:4.3, explode:38.3, assasinate:-0.6,
+# dread:3.7, duelist:0, headhunter:12.5, unyielding:9.2, shieldwall:14.2, revenge:2.4, formation_break:10.9
+Untested = ["pierce", "hunter", "soul_harvest", "chain_attack", "reincarnate", "warcry", "explode", "assisinate", "dread", "duelist", "headhunter", "shieldwall", "unyielding", "revenge", "formation_break"]
+# 0-4
+L1_abilities = ["crit", "armor_break", "execute", "cripple", "stun", "double_strike", "focus", "terror", "assasinate", "terror", "duelist", "revenge"]
+# 4.1-9
+L2_abilities = ["block", "slow", "fear", "berserk", "disengage", "soul_harvest", "pierce", "chain_attack", "explode"]
+# 9.1-17
+L3_abilities = ["thorns", "cleave", "lifesteal", "reincarnate", "hunter", "head_hunter", "unyielding", "shieldwall", "formation_break"]
+# 17+
 L4_abilities = ["splash", "regenerate"]
 
 def inherit(creature, data):
@@ -71,21 +142,25 @@ class Monster:
         self.damage_type = data["damage_type"]
         self.final = data["final"]
         self.kills = data["kills"]
-        self.resist = data["resist"]
+        self.resist = data["resist"].copy()
         self.speed = 0
-        self.weak_to = data["weak_to"]
+        self.weak_to = data["weak_to"].copy()
         self.xp = data["xp"]
         self.level = data["level"]
         for x in range(self.level-1):
             level_up(self)
         self.is_hero = False
         self.display_name = self.name
-        self.abilities = data["abilities"]
+        self.abilities = data["abilities"].copy()
         self.stunned = False
         self.armor_total = self.armor
         self.accuracy_total = self.accuracy
         self.power_total = self.power
+        self.chained = False
         self.first = False
+        self.reincarnated = False
+        self.stun_duration = 0
+        self.base_name = self.name
 
     def __repr__(self):
         return self.display_name if self.display_name else self.name
@@ -107,23 +182,7 @@ def level_up(unit):
     # 🔥 ability unlocks (RARE but impactful)
     if unit.level in [4, 8, 12, 16, 20, 24]:
 
-        pool = [
-            "crit",
-            "execute",
-            "double_strike",
-            "cleave",
-            "splash",
-            "armor_break",
-            "cripple",
-            "slow",
-            "stun",
-            "fear",
-            "lifesteal",
-            "regenerate",
-            "block",
-            "thorns",
-            "berserk",
-        ]
+        pool = L1_abilities+L2_abilities+L3_abilities+L4_abilities
 
         possible = [a for a in pool if a not in unit.abilities]
 
@@ -144,7 +203,14 @@ def level_up(unit):
                         can_choose += ability_list_level[x]
                 can_choose = [x for x in can_choose if x in possible]
                 while True and can_choose:
-                    ability = input(f"What ability do you want {unit.display_name} to gain. \nHere are the options: {can_choose} ")
+                    print(f"{unit.display_name} has these abilities: {unit.abilities}")
+                    while True:
+                        ability = input(f"What ability do you want {unit.display_name} to gain. \nHere are the options: {can_choose} ")
+                        if ability == "?":
+                            for x in can_choose:
+                                print(f"{x}: {ABILITY_INFO[x]}")
+                        else:
+                            break
                     if ability in can_choose:
                         unit.abilities.append(ability)
                         break
@@ -178,7 +244,7 @@ def level_up(unit):
     if unit.level == 12:
         unit.display_name = "Elite " + unit.name
     if unit.level == 16:
-        unit.display_name = "Legendary " + unit.name
+        unit.display_name = "Legendary " + input(f"What do you want your {unit.display_name} to be called? ")
     unit.armor_total = unit.armor
     unit.accuracy_total = unit.accuracy
     unit.power_total = unit.power

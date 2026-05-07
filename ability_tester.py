@@ -8,12 +8,7 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # CONFIG
 # -----------------------------------
 
-ABILITY_POOL = [
-    "lifesteal",
-    "double_strike"
-]
-
-LEVEL_POOL = [(1, 2), (2, 3), (3, 4), (4, 5)]
+ABILITY_POOL = ["shieldwall", "revenge", "formation_break"]
 
 TEST_SELECTION = [
     "HaradrimSpear",
@@ -32,7 +27,7 @@ TEST_SELECTION = [
 # LOAD BASE DATA
 # -----------------------------------
 
-with open("testcre.json") as f:
+with open("creatures.json") as f:
     raw_base = json.load(f)
 
 with open("creatures_skilltester.json") as f:

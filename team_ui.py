@@ -172,6 +172,7 @@ Accuracy: {cre.accuracy}
 Damage: {cre.power}
 Attacks: {cre.attacks}
 Level: {cre.level}
+Kills: {cre.kills}
 Abilities: {abilities}
 """
 
@@ -245,6 +246,7 @@ Abilities: {abilities}
         Avg Damage: {avg("power"):.1f}
         Avg Accuracy: {avg("accuracy"):.1f}
         Avg Attacks: {avg("attacks"):.1f}
+        Avg Kills: {avg("kills"):.1f}
         Avg Level: {avg("level"):.1f}
 
         Abilities: {abilities_str}
