@@ -174,7 +174,7 @@
         "health": 3,
         "name": "Goblin Archer",
         "ranged": true,
-        "value": 38,
+        "value": 48,
         "armor": 2
     },
     "GoblinCaptain": {
