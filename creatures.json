@@ -398,6 +398,19 @@
         "name": "Hill Troll",
         "value": 1932
     },
+    "Mumakil_baby": {
+        "aainherits": "HaradrimMumakil",
+        "accuracy": 5,
+        "armor": 11,
+        "attacks": 1,
+        "final": true,
+        "health": 19,
+        "power": 7,
+        "name": "Baby Oliphaunt",
+        "value": 100,
+        "is_hero": true,
+        "abilities": ["disengage"]
+    },
     "Monster": {
         "aainherits": null,
         "accuracy": 4,
@@ -420,7 +433,8 @@
         "ability": [],
         "abilities": [],
         "level": 1,
-        "xp": 0
+        "xp": 0,
+        "is_hero": false
     },
     "MordorOrc": {
         "aainherits": "Orc",

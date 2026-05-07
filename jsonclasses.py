@@ -100,6 +100,20 @@ def inherit(creature, data):
             cre |= x
     return cre
 
+def Oliphaunt_advancement(oli):
+    if oli.level == 3:
+        oli.name = "Young Oliphaunt"
+    if oli.level == 6:
+        oli.name = "Adolecent Oliphaunt"
+    if oli.level == 9:
+        oli.name = "Adult Oliphaunt"
+    if oli.level == 12:
+        oli.name = "Elder Oliphaunt"
+    if oli.level == 15:
+        oli.name = "Ancient Oliphaunt"
+    if oli.level == 18:
+        oli.name = "Transcendent Oliphaunt"
+
 def build_full_cre_dict(raw_dict):
     full = {}
 
@@ -149,7 +163,7 @@ class Monster:
         self.level = data["level"]
         for x in range(self.level-1):
             level_up(self)
-        self.is_hero = False
+        self.is_hero = data["is_hero"]
         self.display_name = self.name
         self.abilities = data["abilities"].copy()
         self.stunned = False
@@ -180,7 +194,7 @@ def level_up(unit):
     unit.level += 1
 
     # 🔥 ability unlocks (RARE but impactful)
-    if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36]:
+    if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36] if "Oliphaunt" not in unit.name else [2, 5, 8, 11, 14, 17, 20, 23, 26]:
 
         pool = L1_abilities+L2_abilities+L3_abilities+L4_abilities
 
@@ -235,6 +249,8 @@ def level_up(unit):
         if unit.level % 2 == 0:
             unit.health += max(round(unit.max_health * 0.1), 2)
             unit.max_health = unit.health
+    if "Oliphaunt" in unit.name:
+        unit.name = Oliphaunt_advancement(unit)
     if unit.level % 4 == 0:
         unit.attacks += 1
     if unit.level == 4:

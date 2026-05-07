@@ -8,6 +8,8 @@ def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
     for x in cre_num:
         for y in range(cre_num[x]):
             team.add(Monster(inherit(x, full_dict)))
+    if len([1 for z in team if z.name == "Mumakil"]) >= 2:
+        team.add(Monster(inherit("Mumakil_baby", full_dict)))
     return team
 
 def crereturn(cre:str):
