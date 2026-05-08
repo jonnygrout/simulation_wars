@@ -3,12 +3,11 @@
 # dependencies = ["plotext"]
 # ///
 
-import plotext as plt
+from battleplotting import init_plot_state, update_plots, final_plots
 import time
 import random
 import statistics
 import math
-from collections import defaultdict
 from abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
 
 def grant_xp(team, enemy_team):
@@ -28,9 +27,6 @@ def grant_xp(team, enemy_team):
         xp_gain += int(sum(e.value for e in enemy_team) / max(1, len(team)) * 0.05)
 
         unit.gain_xp(xp_gain)
-
-def pad(x):
-    return int(x * 1.1) + 1
 
 def frontline(team, maxi, teamf=None):
     if teamf is None:
@@ -239,138 +235,6 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 adset, ddset = apply_on_kill(attacker, defender, adset, ddset, enemy_front, friendly_front)
 
         return tdamage, adset, ddset
-    
-    def group_by_name(team):
-            groups = defaultdict(list)
-            for unit in team:
-                groups[unit.name].append(unit)
-            return groups
-    
-    def init_plot_state(team1, team2):
-        t1names = {x.name for x in team1}
-        t2names = {x.name for x in team2}
-
-        state = {
-            "t1names": t1names,
-            "t2names": t2names,
-            "labels": [f"1: {n}" for n in t1names] + [f"2: {n}" for n in t2names],
-
-            "rounds": [],
-            "b1hc": [], "b2hc": [],
-            "b1dc": [], "b2dc": [],
-            "b1nc": [], "b2nc": [],
-            "b1adc": [], "b2adc": [],
-            "b1fl": [], "b2fl": [],
-
-            "b1vc": [],
-            "b2vc": [],
-
-            "max_health": 1,
-            "max_damage": 1,
-            "max_units": 1,
-            "max_value": 1
-        }
-        return state
-    
-    def update_plots(state, team1, team2, t1d, t2d):
-        def group_by_name(team):
-            groups = defaultdict(list)
-            for unit in team:
-                groups[unit.name].append(unit)
-            return groups
-
-        t1names = state["t1names"]
-        t2names = state["t2names"]
-
-        team1_groups = group_by_name(team1)
-        team2_groups = group_by_name(team2)
-
-        bar_h  = [sum(u.health for u in team1_groups[n]) for n in t1names]
-        bar_d  = [sum(u.power  for u in team1_groups[n]) for n in t1names]
-        bar_n  = [len(team1_groups[n]) for n in t1names]
-        bar_v = [sum(u.value for u in team1_groups[n]) for n in t1names]
-
-        bar_h2 = [sum(u.health for u in team2_groups[n]) for n in t2names]
-        bar_d2 = [sum(u.power  for u in team2_groups[n]) for n in t2names]
-        bar_n2 = [len(team2_groups[n]) for n in t2names]
-        bar_v2 = [sum(u.value for u in team2_groups[n]) for n in t2names]
-
-        # store history
-        state["b1hc"].append(sum(bar_h))
-        state["b2hc"].append(sum(bar_h2))
-        state["b1dc"].append(sum(bar_d))
-        state["b2dc"].append(sum(bar_d2))
-        state["b1nc"].append(sum(bar_n))
-        state["b2nc"].append(sum(bar_n2))
-        state["b1adc"].append(sum(x for x in t1d if x is not None))
-        state["b2adc"].append(sum(x for x in t2d if x is not None))
-        state["b1vc"].append(sum(bar_v))
-        state["b2vc"].append(sum(bar_v2))
-
-        state["rounds"].append(len(state["rounds"]) + 1)
-
-        state["max_health"] = max(state["max_health"], sum(bar_h), sum(bar_h2))
-        state["max_damage"] = max(state["max_damage"], sum(bar_d), sum(bar_d2))
-        state["max_units"]  = max(state["max_units"], sum(bar_n), sum(bar_n2))
-        state["max_value"]  = max(state["max_value"], sum(bar_v), sum(bar_v2))
-
-        # plotting
-        plt.clear_data()
-        plt.subplots(2, 2)
-
-        labels = state["labels"]
-
-        plt.subplot(1, 1)
-        plt.bar(labels, bar_h + bar_h2, orientation="h")
-        plt.xlim(0, pad(state["max_health"]))
-        plt.title("Health")
-
-        plt.subplot(1, 2)
-        plt.bar(labels, bar_d + bar_d2, orientation="h")
-        plt.xlim(0, pad(state["max_damage"]))
-        plt.title("Damage")
-
-        plt.subplot(2, 1)
-        plt.bar(labels, bar_n + bar_n2, orientation="h")
-        plt.xlim(0, pad(state["max_units"]))
-        plt.title("Number")
-
-        plt.subplot(2, 2)
-        plt.bar(labels, bar_v + bar_v2, orientation="h")
-        plt.xlim(0, pad(state["max_value"]))
-        plt.title("Value")
-
-        plt.clear_terminal()
-        plt.show()
-    
-    def final_plots(state):
-        plt.clear_data()
-        plt.subplots(2, 2)
-
-        r = state["rounds"]
-
-        plt.subplot(1, 1)
-        plt.plot(r, state["b1hc"])
-        plt.plot(r, state["b2hc"])
-        plt.title("Health")
-
-        plt.subplot(1, 2)
-        plt.plot(r, state["b1dc"])
-        plt.plot(r, state["b2dc"])
-        plt.title("Power")
-
-        plt.subplot(2, 1)
-        plt.plot(r, state["b1nc"])
-        plt.plot(r, state["b2nc"])
-        plt.title("Units")
-
-        plt.subplot(2, 2)
-        plt.plot(r, state["b1adc"])
-        plt.plot(r, state["b2adc"])
-        plt.title("Damage")
-
-        plt.clear_terminal()
-        plt.show()
 
     def ranged_check(team):
         ranged = list()
