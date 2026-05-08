@@ -371,7 +371,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
             if units_affected == 5:
                 break
             x.armor += 1
-            x.armor = min(x.armor, 20)
+            x.armor = min(x.armor, 21)
 
     if hasattr(unit, "stunned") and unit.stunned and "focus" not in unit.abilities:
         unit.stunned = False

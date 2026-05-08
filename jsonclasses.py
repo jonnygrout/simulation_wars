@@ -82,6 +82,7 @@ L2_abilities = ["block", "slow", "fear", "berserk", "disengage", "soul_harvest",
 L3_abilities = ["thorns", "cleave", "lifesteal", "reincarnate", "hunter", "head_hunter", "unyielding", "shieldwall", "formation_break"]
 # 17+
 L4_abilities = ["splash", "regenerate", "warcry"]
+print(L1_abilities+L2_abilities+L3_abilities+L4_abilities)
 
 def inherit(creature, data):
     inher = []
@@ -239,8 +240,8 @@ def level_up(unit):
         unit.power += max(round(unit.power * 0.15), 1)
         if unit.level % 2 == 0:
             unit.armor += 1
-            if unit.armor > 26:
-                unit.armor = 26
+            if unit.armor > 24:
+                unit.armor = 24
         if unit.level % 2 == 1:
             unit.accuracy += 1
     else:

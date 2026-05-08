@@ -269,6 +269,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         team1_melee = True
     if [1 for x in team2 if x.ranged == False]:
         team2_melee = True
+    total_narration = []
 
     if Surprise != 0:
         if Sup_team == team1:
