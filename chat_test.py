@@ -107,7 +107,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 18
+        trials = 10
         for i in range(trials):
             total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
 
@@ -127,7 +127,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(18):
+    for _ in range(10):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -187,7 +187,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
         #     results[unit] = raw_base[unit]["value"]
         #     continue
 
-        print(f"Balancing {unit}...", end=" ")
+        #print(f"Balancing {unit}...", end=" ")
 
         value = evaluate_unit(
             raw_base,
@@ -200,9 +200,9 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
 
         results[unit] = round(value * 13/14)
         #How much value change is there per 50 units of value
-        changes.append((results[unit] - raw_test[unit]['value'] - 2.75) / (raw_test[unit]['value']/50))
+        changes.append((results[unit] - raw_test[unit]['value'] - 2.75) / (raw_test[unit]['value']/100))
 
-        print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {results[unit] - raw_test[unit]['value']}")
+        #print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {results[unit] - raw_test[unit]['value']}")
 
     return results, changes
 

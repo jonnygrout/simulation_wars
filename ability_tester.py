@@ -8,7 +8,7 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # CONFIG
 # -----------------------------------
 
-ABILITY_POOL = ["warcry"]
+ABILITY_POOL = ["shieldwall", "formation_break", "splash", "regenerate", "warcry"]
 
 TEST_SELECTION = [
     "HaradrimSpear",
@@ -58,7 +58,7 @@ for ability in ABILITY_POOL:
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     for unit in units:
-        raw_test[unit]["abilities"] = [ability]
+        raw_test[unit]["abilities"] = {ability: 1}
 
     # rebuild full dicts each run
     FULL_TEST = build_full_cre_dict(raw_test)
@@ -86,7 +86,7 @@ for ability in ABILITY_POOL:
 
     ability_results[ability] = avg_change
 
-    print(f"ABILITY {ability} → avg change per 50 value: {avg_change}")
+    print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
 
 for ability in ABILITY_POOL:
     print(f"\n===== TESTING ABILITY: {ability} =====")
@@ -100,7 +100,7 @@ for ability in ABILITY_POOL:
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     for unit in units:
-        raw_test[unit]["abilities"] = [ability]
+        raw_test[unit]["abilities"] = {ability: 1}
 
     # rebuild full dicts each run
     FULL_TEST = build_full_cre_dict(raw_test)
@@ -128,7 +128,7 @@ for ability in ABILITY_POOL:
 
     ability_results[ability] = avg_change
 
-    print(f"ABILITY {ability} → avg change per 50 value: {avg_change}")
+    print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
 
 
 # -----------------------------------

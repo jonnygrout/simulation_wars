@@ -193,13 +193,13 @@ def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_te
 
     if ability_level(attacker, "assasinate") and is_cleave == False:
         assasinate_level = ability_level(attacker, "assasinate")
-        if random.random() < 0.5 + assasinate_level/10:
+        if random.random() < 0.4 + assasinate_level/10:
             defender = max(enemy_team, key=lambda u: u.value)
 
     if ability_level(attacker, "duelist"):
         duelist_level = ability_level(attacker, "duelist")
         if len(enemy_team) < 5+duelist_level:
-            hit_chance += duelist_level+abonuses["duelist_accuracy_bonus"]
+            hit_chance += 1+duelist_level+abonuses["duelist_accuracy_bonus"]
 
     return hit_chance, defender, atk_dead, tar_dead
 
@@ -259,6 +259,11 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
 
+    if ability_level(attacker, "assasinate"):
+        assasinate_level = ability_level(attacker, "assasinate")
+        if target.value == max([x.value for x in enemy_team]):
+            adamage *= 1+assasinate_level/15+abonuses["priority_target_bonus"]
+
     if ability_level(attacker, "hunter"):
         hunter_level = ability_level(attacker, "hunter")
         if target.health < target.max_health:
@@ -275,14 +280,14 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
 
     if ability_level(attacker, "duelist"):
         duelist_level = ability_level(attacker, "duelist")
-        if len(enemy_team) < 4+duelist_level:
+        if len(enemy_team) < 5+duelist_level:
             adamage *= 1.4+duelist_level/10+abonuses["elite_damage_bonus"]
 
     if ability_level(attacker, "headhunter"):
         headhunter_level = ability_level(attacker, "headhunter")
         sorted_units = sorted(enemy_team, key=lambda u: (u.level*5+u.value), reverse=True)
         # top 30% are elites
-        cutoff = max(1, int(len(sorted_units) * headhunter_level/15))
+        cutoff = max(1, round(int(len(sorted_units) * headhunter_level/10)))
         head = set(sorted_units[:cutoff])
         if target in head:
             adamage *= 1.3+headhunter_level/10+abonuses["priority_damage_bonus"]
@@ -294,8 +299,8 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
 
     if ability_level(attacker, "stun"):
         stun_level = ability_level(attacker, "stun")
-        if random.random() < 0.2+stun_level+abonuses["control_chance_bonus"]:
-            target.stunned_duration = round(stun_level/2)
+        if random.random() < 0.2+stun_level/10+abonuses["control_chance_bonus"]:
+            target.stunned_duration = max(round(stun_level/2), 1)
 
     if ability_level(target, "fear"):
         fear_level = ability_level(target, "fear")
@@ -306,7 +311,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
     if ability_level(attacker, "crit"):
         crit_level = ability_level(attacker, "crit")
         crit_adamage = 1.5+crit_level/10+abonuses["crit_multiplier_bonus"]
-        if random.random() < 1.2+crit_level/20:
+        if random.random() < 0.2+crit_level/20:
             adamage = int(adamage * crit_adamage)
 
     if ability_level(attacker, "execute"):
@@ -408,11 +413,11 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
             if units_affected == 4+shieldwall_level:
                 break
             x.armor += 1
-            x.armor = min(x.armor, x.armor_total+shieldwall_level)
+            x.armor = min(x.armor, x.armor_total+shieldwall_level+1)
 
     if ability_level(unit, "formation_break"):
         formation_break_level = ability_level(unit, "formation_break")
-        taken = min(len(emy_front-10, 3+bonuses["formation_panic_bonus"]+formation_break_level))
+        taken = min(len(emy_front)-10, 3+bonuses["formation_panic_bonus"]+formation_break_level)
         if taken > 0:
             scared = random.sample(list(emy_front), taken)
             for x in scared:

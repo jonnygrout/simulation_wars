@@ -83,6 +83,9 @@ L3_abilities = ["thorns", "cleave", "lifesteal", "reincarnate", "hunter", "head_
 # 17+
 L4_abilities = ["splash", "regenerate", "warcry"]
 
+if __name__ == "__main__":
+    print(L1_abilities+L2_abilities+L3_abilities+L4_abilities)
+
 def inherit(creature, data):
     inher = []
     cre = data[creature]
