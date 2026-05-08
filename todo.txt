@@ -6,3 +6,9 @@ initiative
 
 add specific units
 fix ability display/getting
+
+ability levels
+NARATION
+    per round
+    important deaths
+    abilities used (per type (display_name))

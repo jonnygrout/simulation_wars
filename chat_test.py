@@ -211,10 +211,10 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
 # ENTRY POINT
 # -------------------------------
 if __name__ == "__main__":
-    with open("creatures_scaled.json") as f:
+    with open("creatures.json") as f:
         raw_base = json.load(f)
 
-    with open("creatures_scaled.json") as f:
+    with open("creatures_test.json") as f:
         raw_test = json.load(f)
 
     FULL_BASE = build_full_cre_dict(raw_base)
@@ -224,18 +224,18 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
+    TEST_SELECTION = ["WoodElf", "MountainDwarf", "VolcanoDwarf", "UrukHai", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Dunedain"]
 
 
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
         ("MordorOrcSword", 1500),
-        ("HighElfSwords", 100),
-        ("MountainDwarfAxe", 150),
+        ("HighElfSwords", 170),
+        ("MountainDwarfAxe", 170),
         ("HillTroll", 80),
         ("MordorOrcSword", 1000),
-        ("UrukHaiSpear", 800),
+        ("UrukHaiSpear", 900)
     ]
 
     results, changes = run_balancer(
@@ -250,7 +250,7 @@ if __name__ == "__main__":
     # SAVE RESULTS TO JSON
     # -------------------------------
 
-    output_file = "creatures.json"
+    output_file = "creatures_test.json"
 
     updated = raw_base.copy()
 
@@ -258,7 +258,7 @@ if __name__ == "__main__":
         if unit in updated:
             updated[unit]["value"] = int(value)
 
-    os.rename("creatures.json", "outdated_creatures.json")
+    os.rename("creatures_test.json", "outdated_creatures.json")
 
     with open(output_file, "w") as f:
         json.dump(updated, f, indent=4)

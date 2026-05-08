@@ -8,9 +8,9 @@
         "health": 20,
         "name": "Black Numenoreans",
         "power": 11,
-        "abilities": [
-            "execute"
-        ]
+        "abilities": {
+            "execute": 1
+        }
     },
     "BlackNumenoreanBow": {
         "aainherits": "BlackNumenorean",
@@ -32,11 +32,11 @@
         "name": "Black Numenorean Captain",
         "power": 17,
         "value": 4759,
-        "abilities": [
-            "splash",
-            "fear",
-            "execute"
-        ]
+        "abilities": {
+            "splash": 1,
+            "fear": 1,
+            "execute": 1
+        }
     },
     "BlackNumenoreanSword": {
         "aainherits": "BlackNumenorean",
@@ -66,10 +66,10 @@
         "aainherits": "Dunedain",
         "final": true,
         "name": "Dunedain of Arnor",
-        "abilities": [
-            "armor_break",
-            "slow"
-        ],
+        "abilities": {
+            "armor_break": 1,
+            "slow": 1
+        },
         "value": 660
     },
     "DunedainCaptain": {
@@ -81,11 +81,11 @@
         "name": "Dunedain Captain",
         "power": 11,
         "value": 1141,
-        "abilities": [
-            "cripple",
-            "armor_break",
-            "slow"
-        ]
+        "abilities": {
+            "cripple": 1,
+            "armor_break": 1,
+            "slow": 1
+        }
     },
     "DunedainSword": {
         "aainherits": "Dunedain",
@@ -96,9 +96,9 @@
         "name": "Dunedain of Gondor",
         "ranged": false,
         "value": 571,
-        "abilities": [
-            "double_strike"
-        ]
+        "abilities": {
+            "double_strike": 1
+        }
     },
     "Dwarf": {
         "aainherits": "Monster",
@@ -132,13 +132,13 @@
         "health": 54,
         "name": "Elder Ent",
         "value": 5677,
-        "abilities": [
-            "regenerate",
-            "cleave",
-            "armor_break",
-            "cripple",
-            "double_strike"
-        ]
+        "abilities": {
+            "regenerate": 1,
+            "cleave": 1,
+            "armor_break": 1,
+            "cripple": 1,
+            "double_strike": 1
+        }
     },
     "Ents": {
         "aainherits": "Monster",
@@ -152,10 +152,10 @@
         "weak_to": [
             "fire"
         ],
-        "abilities": [
-            "regenerate",
-            "cleave"
-        ]
+        "abilities": {
+            "regenerate": 1,
+            "cleave": 1
+        }
     },
     "Goblin": {
         "aainherits": "Orc",
@@ -186,10 +186,10 @@
         "name": "Goblin King",
         "power": 8,
         "value": 201,
-        "abilities": [
-            "crit",
-            "cripple"
-        ]
+        "abilities": {
+            "crit": 1,
+            "cripple": 1
+        }
     },
     "GoblinSword": {
         "aainherits": "Goblin",
@@ -225,11 +225,11 @@
         "name": "Gondorian Citadel Guard",
         "power": 7,
         "value": 672,
-        "abilities": [
-            "block",
-            "double_strike",
-            "stun"
-        ]
+        "abilities": {
+            "block": 1,
+            "double_strike": 1,
+            "stun": 1
+        }
     },
     "GondorianCaptain": {
         "aainherits": "Gondorian",
@@ -241,10 +241,10 @@
         "name": "Gondorian Captain",
         "power": 8,
         "value": 569,
-        "abilities": [
-            "block",
-            "double_strike"
-        ]
+        "abilities": {
+            "block": 1,
+            "double_strike": 1
+        }
     },
     "GondorianSpear": {
         "aainherits": "Gondorian",
@@ -291,9 +291,9 @@
         "name": "Haradrim Captain",
         "power": 10,
         "value": 603,
-        "abilities": [
-            "execute"
-        ]
+        "abilities": {
+            "execute": 1
+        }
     },
     "HaradrimMumakil": {
         "aainherits": "Haradrim",
@@ -309,10 +309,10 @@
             "slash"
         ],
         "value": 6041,
-        "abilities": [
-            "splash",
-            "berserk"
-        ]
+        "abilities": {
+            "splash": 1,
+            "berserk": 1
+        }
     },
     "HaradrimSpear": {
         "aainherits": "Haradrim",
@@ -359,10 +359,10 @@
         "name": "High Elven Captain",
         "power": 11,
         "value": 2065,
-        "abilities": [
-            "block",
-            "stun"
-        ]
+        "abilities": {
+            "block": 1,
+            "stun": 1
+        }
     },
     "HighElfCavalry": {
         "aainherits": "HighElf",
@@ -408,7 +408,9 @@
         "power": 7,
         "name": "Baby Oliphaunt",
         "value": 100,
-        "abilities": ["disengage"]
+        "abilities": {
+            "disengage": 1
+        }
     },
     "Monster": {
         "aainherits": null,
@@ -430,7 +432,7 @@
         "value": 64,
         "weak_to": [],
         "ability": [],
-        "abilities": [],
+        "abilities": {},
         "level": 1,
         "xp": 0
     },
@@ -460,9 +462,9 @@
         "name": "Mordor Orc Captain",
         "power": 9,
         "value": 239,
-        "abilities": [
-            "fear"
-        ]
+        "abilities": {
+            "fear": 1
+        }
     },
     "MordorOrcSpear": {
         "aainherits": "MordorOrc",
@@ -489,9 +491,9 @@
         "power": 7,
         "value": 370,
         "attacks": 2,
-        "abilities": [
-            "berserk"
-        ]
+        "abilities": {
+            "berserk": 1
+        }
     },
     "MountainDwarf": {
         "aainherits": "Dwarf",
@@ -515,9 +517,9 @@
         "name": "Mountain Dwarf Captain",
         "power": 10,
         "value": 2435,
-        "abilities": [
-            "block"
-        ]
+        "abilities": {
+            "block": 1
+        }
     },
     "MountainDwarfChariot": {
         "aainherits": "MountainDwarf",
@@ -581,9 +583,9 @@
         "health": 24,
         "name": "Numenoreans",
         "power": 8,
-        "abilities": [
-            "block"
-        ]
+        "abilities": {
+            "block": 1
+        }
     },
     "NumenoreanBow": {
         "aainherits": "Numenorean",
@@ -606,11 +608,11 @@
         "name": "Numenorean Captain",
         "power": 11,
         "value": 4783,
-        "abilities": [
-            "double_strike",
-            "block",
-            "stun"
-        ]
+        "abilities": {
+            "double_strike": 1,
+            "block": 1,
+            "stun": 1
+        }
     },
     "NumenoreanCavalry": {
         "aainherits": "Numenorean",
@@ -620,10 +622,10 @@
         "name": "Numenorean Cavalry",
         "power": 12,
         "value": 2570,
-        "abilities": [
-            "stun",
-            "crit"
-        ]
+        "abilities": {
+            "stun": 1,
+            "crit": 1
+        }
     },
     "NumenoreanSpear": {
         "aainherits": "Numenorean",
@@ -659,12 +661,12 @@
         "name": "Witch-King of Angmar",
         "power": 14,
         "value": 73951,
-        "abilities": [
-            "lifesteal",
-            "cripple",
-            "fear",
-            "execute"
-        ]
+        "abilities": {
+            "lifesteal": 1,
+            "cripple": 1,
+            "fear": 1,
+            "execute": 1
+        }
     },
     "Ringwraith": {
         "aainherits": "Monster",
@@ -682,10 +684,10 @@
             "slash",
             "necrotic"
         ],
-        "abilities": [
-            "lifesteal",
-            "fear"
-        ]
+        "abilities": {
+            "lifesteal": 1,
+            "fear": 1
+        }
     },
     "Rohirrim": {
         "aainherits": "Eorlingas",
@@ -703,10 +705,10 @@
         "power": 13,
         "name": "Rohirrim Captain",
         "value": 1517,
-        "abilities": [
-            "cleave",
-            "crit"
-        ]
+        "abilities": {
+            "cleave": 1,
+            "crit": 1
+        }
     },
     "Eorlingas": {
         "aainherits": "Monster",
@@ -716,9 +718,9 @@
         "health": 15,
         "name": "Eorlingas",
         "power": 9,
-        "abilities": [
-            "crit"
-        ]
+        "abilities": {
+            "crit": 1
+        }
     },
     "Troll": {
         "aainherits": "Monster",
@@ -730,9 +732,9 @@
         "health": 50,
         "name": "Trolls",
         "power": 22,
-        "abilities": [
-            "cleave"
-        ]
+        "abilities": {
+            "cleave": 1
+        }
     },
     "TrollCaptain": {
         "aainherits": "Troll",
@@ -743,12 +745,12 @@
         "name": "Troll King",
         "power": 30,
         "value": 7948,
-        "abilities": [
-            "cleave",
-            "berserk",
-            "fear",
-            "splash"
-        ]
+        "abilities": {
+            "cleave": 1,
+            "berserk": 1,
+            "fear": 1,
+            "splash": 1
+        }
     },
     "Troops": {
         "aainherits": "Monster",
@@ -774,10 +776,10 @@
         "name": "Uruk Hai Captain",
         "power": 9,
         "value": 768,
-        "abilities": [
-            "armor_break",
-            "crit"
-        ]
+        "abilities": {
+            "armor_break": 1,
+            "crit": 1
+        }
     },
     "UrukHaiCrossbow": {
         "aainherits": "UrukHai",
@@ -815,9 +817,9 @@
         "name": "Uruk Hai Warg Rider",
         "power": 9,
         "value": 645,
-        "abilities": [
-            "berserk"
-        ]
+        "abilities": {
+            "berserk": 1
+        }
     },
     "VolcanoDwarf": {
         "aainherits": "Dwarf",
@@ -831,9 +833,9 @@
         "resist": [
             "fire"
         ],
-        "abilities": [
-            "crit"
-        ]
+        "abilities": {
+            "crit": 1
+        }
     },
     "VolcanoDwarfBroadsword": {
         "aainherits": "VolcanoDwarf",
@@ -853,9 +855,9 @@
         "name": "Volcano Dwarven Captain",
         "power": 14,
         "value": 1843,
-        "abilities": [
-            "berserk"
-        ]
+        "abilities": {
+            "berserk": 1
+        }
     },
     "WoodElf": {
         "aainherits": "Elf",
@@ -884,9 +886,9 @@
         "name": "Wood Elven Captain",
         "power": 9,
         "value": 1135,
-        "abilities": [
-            "execute"
-        ]
+        "abilities": {
+            "execute": 1
+        }
     },
     "WoodElfSwords": {
         "aainherits": "WoodElf",

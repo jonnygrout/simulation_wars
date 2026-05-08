@@ -1,4 +1,4 @@
-import json
+import json 
 import random
 
 ABILITY_INFO = {
@@ -82,7 +82,6 @@ L2_abilities = ["block", "slow", "fear", "berserk", "disengage", "soul_harvest",
 L3_abilities = ["thorns", "cleave", "lifesteal", "reincarnate", "hunter", "head_hunter", "unyielding", "shieldwall", "formation_break"]
 # 17+
 L4_abilities = ["splash", "regenerate", "warcry"]
-print(L1_abilities+L2_abilities+L3_abilities+L4_abilities)
 
 def inherit(creature, data):
     inher = []
@@ -114,6 +113,14 @@ def Oliphaunt_advancement(oli):
         oli.name = "Ancient Oliphaunt"
     if oli.level == 18:
         oli.name = "Transcendent Oliphaunt"
+
+def hero_powers(hero):
+    hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
+    for x in hero_abilities:
+        if x not in hero.abilities:
+            hero.abilities[x] = 1
+            return True
+    return False
 
 def build_full_cre_dict(raw_dict):
     full = {}
@@ -174,7 +181,7 @@ class Monster:
         self.chained = False
         self.first = False
         self.reincarnated = False
-        self.stun_duration = 0
+        self.stunned_duration = 0
         self.base_name = self.name
 
     def __repr__(self):
@@ -196,7 +203,8 @@ def level_up(unit):
 
     # 🔥 ability unlocks (RARE but impactful)
     if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36] if "Oliphaunt" not in unit.name else [2, 5, 8, 11, 14, 17, 20, 23, 26]:
-
+        if unit.is_hero == True:
+            hero_powers(unit)
         pool = L1_abilities+L2_abilities+L3_abilities+L4_abilities
 
         possible = [a for a in pool if a not in unit.abilities]
@@ -210,7 +218,7 @@ def level_up(unit):
                 for x in ability_list_level:
                     if ability_level >= x:
                         can_choose = ability_list_level[x]
-                unit.abilities.append(random.choice(can_choose))
+                unit.abilities[random.choice(can_choose)] = 1
             else:
                 #custom choose
                 for x in ability_list_level:
@@ -227,7 +235,7 @@ def level_up(unit):
                         else:
                             break
                     if ability in can_choose:
-                        unit.abilities.append(ability)
+                        unit.abilities[ability] = 1
                         break
             
         
@@ -269,7 +277,3 @@ def level_up(unit):
     print(f"{unit.display_name} leveled up to {unit.level}!")
 
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
-creatures_abilities = {}
-for x in all_creatures:
-    creatures_abilities[cre_dict[x]["name"]] = round(cre_dict[x]["value"]/100, 1)
-print(creatures_abilities)

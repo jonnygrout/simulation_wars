@@ -143,7 +143,7 @@ def evaluate_unit(raw, unit, full, baselines):
 
 if __name__ == "__main__":
 
-    with open("creatures.json", "r") as f:
+    with open("creatures_test.json", "r") as f:
         raw = json.load(f)
 
     full = build_full_cre_dict(raw)

@@ -8,6 +8,7 @@ import time
 import random
 import statistics
 import math
+import jsonclasses
 from abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
 
 def grant_xp(team, enemy_team):
@@ -91,7 +92,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
             dam = int(dam*0.6)
         if attacker.damage_type in defender.weak_to:
             dam = int(dam*1.5)
-        if defender.stunned == True:
+        if defender.stunned_duration > 0:
             dam *= 1.2
         return dam
         
@@ -233,6 +234,8 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 attacker.kills += 1
                 ddset.add(defender)
                 adset, ddset = apply_on_kill(attacker, defender, adset, ddset, enemy_front, friendly_front)
+                # if defender.value > attacker.value*10+attacker.level*200:
+                #     jsonclasses.level_up(attacker)
 
         return tdamage, adset, ddset
 

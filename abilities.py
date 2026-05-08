@@ -1,5 +1,8 @@
 import random
 
+def ability_level(unit, ability):
+    return unit.abilities.get(ability, 0)
+
 ABILITY_SYNERGIES = {
 
     # -----------------------------
@@ -36,15 +39,11 @@ ABILITY_SYNERGIES = {
     },
 
     ("terror", "dread"): {
-        "mass_control_bonus": 0.2
+        "mass_control_bonus": 0.15
     },
 
     ("slow", "cripple"): {
-        "debuff_stack": 1
-    },
-
-    ("warcry", "focus"): {
-        "stun_immunity_aura": True
+        "debuff_stack_bonus": 1
     },
 
     # -----------------------------
@@ -182,165 +181,198 @@ def get_synergy_bonus(unit):
 def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_team, friendly_team, is_cleave=False):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(defender)
-    if "pierce" in attacker.abilities:
-        hit_chance += defender.armor/4 + abonuses["armor_ignore_bonus"]
-    if "hunter" in attacker.abilities:
+
+    if ability_level(attacker, "pierce"):
+        pierce_level = ability_level(attacker, "pierce")
+        hit_chance += defender.armor/(5-pierce_level) + abonuses["armor_ignore_bonus"]
+
+    if ability_level(attacker, "hunter"):
+        hunter_level = ability_level(attacker, "hunter")
         if defender.health < defender.max_health:
-            attacker.accuracy += 2
-    if "assasinate" in attacker.abilities and is_cleave == False:
-        if random.random() < 0.6:
+            attacker.accuracy += hunter_level+1
+
+    if ability_level(attacker, "assasinate") and is_cleave == False:
+        assasinate_level = ability_level(attacker, "assasinate")
+        if random.random() < 0.5 + assasinate_level/10:
             defender = max(enemy_team, key=lambda u: u.value)
-    if "duelist" in attacker.abilities:
-        if len(enemy_team) < 5:
-            hit_chance += abonuses["duelist_accuracy_bonus"]
+
+    if ability_level(attacker, "duelist"):
+        duelist_level = ability_level(attacker, "duelist")
+        if len(enemy_team) < 5+duelist_level:
+            hit_chance += duelist_level+abonuses["duelist_accuracy_bonus"]
 
     return hit_chance, defender, atk_dead, tar_dead
 
 def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
-    if "soul_harvest" in attacker.abilities:
-        attacker.health = min(attacker.health + 2 + abonuses["kill_heal_bonus"], attacker.max_health)
-    if "reincarnate" in target.abilities and target.reincarnated == False:
+
+    if ability_level(attacker, "soul_harvest"):
+        soul_harvest_level = ability_level(attacker, "soul_harvest")
+        attacker.health = min(attacker.health+soul_harvest_level+1+abonuses["kill_heal_bonus"], attacker.max_health)
+
+    if ability_level(target, "reincarnate") and target.reincarnated == False:
+        reincarnate_level = ability_level(target, "reincarnate")
         tar_dead.remove(target)
-        target.health = target.max_health/5
+        target.health = target.max_health/(6-reincarnate_level)
         target.reincarnated = True
-    if "terror" in target.abilities:
+
+    if ability_level(target, "terror"):
+        terror_level = ability_level(target, "terror")
         stun_count = 0
         for x in friendly_team:
             stun_count += 1
-            if stun_count == 6 + dbonuses["mass_control_bonus"]:
+            if stun_count == 4+terror_level+dbonuses["mass_control_bonus"]:
                 break
-            x.stunned = True
-    if "chain_attack" in attacker.abilities and attacker.chained == False:
+            x.stunned_duration = 1 + round(terror_level/3)
+
+    if ability_level(attacker, "chain_attack") and attacker.chained == False:
+        chain_attack_level = ability_level(attacker, "chain_attack")
         attacker.attack_counter += 1 + abonuses["chain_target_bonus"]
-        attacker.chained = True
-    if "explode" in target.abilities:
+        if random.random() < 1-chain_attack_level/10:
+            attacker.chained = True
+
+    if ability_level(target, "explode"):
+        explode_level = ability_level(target, "explode")
         dam_count = 0
         for x in friendly_team:
             dam_count += 1
-            if dam_count == 5 + dbonuses["explosion_radius_bonus"]:
+            if dam_count == 4+explode_level+dbonuses["explosion_radius_bonus"]:
                 break
-            x.health -= 5
+            x.health -= 4 + explode_level
             if x.health <= 0:
                 atk_dead.add(x)
                 target.kills += 1
-    if "dread" in attacker.abilities:
+
+    if ability_level(attacker, "dread"):
+        dread_level = ability_level(attacker, "dread")
         stun_count = 0
         for x in enemy_team:
             stun_count += 1
-            if stun_count == 5 + abonuses["mass_control_bonus"]:
+            if stun_count == 4+dread_level+abonuses["mass_control_bonus"]:
                 break
-            x.stunned = True
-    if "formation_break" in attacker.abilities:
-        if len(enemy_team) > 14 + abonuses["formation_panic_bonus"]:
-            scared = random.sample(list(enemy_team), 4 + abonuses["formation_panic_bonus"])
-            for x in scared:
-                enemy_team.remove(x)
+            x.stunned_duration = 1 + round(dread_level/3)
+
     return atk_dead, tar_dead
 
 def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, friendly_team, is_cleave=False):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
 
-    if "hunter" in attacker.abilities:
+    if ability_level(attacker, "hunter"):
+        hunter_level = ability_level(attacker, "hunter")
         if target.health < target.max_health:
-            adamage *= 1 + abonuses["wounded_target_bonus"]
+            adamage *= 1+hunter_level/10+abonuses["wounded_target_bonus"]
 
-    if "lifesteal" in attacker.abilities:
-        if random.random() < 0.75:
-            mul = 0.25 + abonuses["lifesteal_multiplier_bonus"]
-            if attacker.inherits == "Ringwraith":
-                mul = 0.3 + abonuses["lifesteal_multiplier_bonus"]
-
+    if ability_level(attacker, "lifesteal"):
+        lifesteal_level = ability_level(attacker, "lifesteal")
+        if random.random() < 0.7 + lifesteal_level/20:
+            mul = 0.2+lifesteal_level/15+abonuses["lifesteal_multiplier_bonus"]
             heal = int(min(adamage, target.health) * mul)
             heal += abonuses["berserk_heal_bonus"]
             attacker.health = min(attacker.max_health, attacker.health + heal)
             adamage -= min(heal/4, 1)
 
-    if "duelist" in attacker.abilities:
-        if len(enemy_team) < 5:
-            adamage *= 1.5 + abonuses["elite_damage_bonus"]
+    if ability_level(attacker, "duelist"):
+        duelist_level = ability_level(attacker, "duelist")
+        if len(enemy_team) < 4+duelist_level:
+            adamage *= 1.4+duelist_level/10+abonuses["elite_damage_bonus"]
 
-    if "headhunter" in attacker.abilities:
-        if target.value == max(x.value for x in enemy_team):
-            adamage *= 1.4 + abonuses["priority_damage_bonus"]
+    if ability_level(attacker, "headhunter"):
+        headhunter_level = ability_level(attacker, "headhunter")
+        sorted_units = sorted(enemy_team, key=lambda u: (u.level*5+u.value), reverse=True)
+        # top 30% are elites
+        cutoff = max(1, int(len(sorted_units) * headhunter_level/15))
+        head = set(sorted_units[:cutoff])
+        if target in head:
+            adamage *= 1.3+headhunter_level/10+abonuses["priority_damage_bonus"]
 
-    # ⚔️ CLEAVE (hits another enemy)
-    if "cleave" in attacker.abilities and not is_cleave:
-        atk_dead, tar_dead = cleave_attack(attacker, enemy_team, atk_dead, tar_dead, enemy_team, friendly_team)
+    if ability_level(attacker, "cleave") and not is_cleave:
+        cleave_level = ability_level(attacker, "cleave")
+        atk_dead, tar_dead = cleave_attack(attacker, enemy_team, atk_dead, tar_dead, enemy_team, friendly_team, cleave_level)
         adamage = 0
 
-    if "stun" in attacker.abilities:
-        if random.random() < 0.3 + abonuses["control_chance_bonus"]:
-            target.stunned = True
+    if ability_level(attacker, "stun"):
+        stun_level = ability_level(attacker, "stun")
+        if random.random() < 0.2+stun_level+abonuses["control_chance_bonus"]:
+            target.stunned_duration = round(stun_level/2)
 
-    if "fear" in target.abilities:
-        if random.random() < 0.25 + abonuses["control_chance_bonus"]:
-            attacker.stunned = True
-            adamage = round(adamage*0.8)
+    if ability_level(target, "fear"):
+        fear_level = ability_level(target, "fear")
+        if random.random() < 0.2+fear_level/20+abonuses["control_chance_bonus"]:
+            attacker.stunned_duration = 1
+            adamage = round(adamage*(0.9-fear_level/10))
 
-    #Crit
-    if "crit" in attacker.abilities:
-        crit_chance = 0.25
-
-        # synergy boost
-        crit_adamage = 1.65 + abonuses["crit_multiplier_bonus"]
-
-        if random.random() < crit_chance:
+    if ability_level(attacker, "crit"):
+        crit_level = ability_level(attacker, "crit")
+        crit_adamage = 1.5+crit_level/10+abonuses["crit_multiplier_bonus"]
+        if random.random() < 1.2+crit_level/20:
             adamage = int(adamage * crit_adamage)
 
-    if "execute" in attacker.abilities:
-        execute_adamage = adamage * (1.3 + abonuses["execute_threshold_bonus"])
-        if adamage < target.health < execute_adamage and random.random() < 0.85:
+    if ability_level(attacker, "execute"):
+        execute_level = ability_level(attacker, "execute")
+        execute_adamage = adamage * (1.2+execute_level/10+abonuses["execute_threshold_bonus"])
+        if adamage < target.health < execute_adamage and random.random() < 0.8+execute_level/20:
             adamage = min(int(execute_adamage), target.health)
 
-    if "armor_break" in attacker.abilities:
-        target.armor = max(0, target.armor - (1 + abonuses["debuff_stack_bonus"] + abonuses["armor_shred_bonus"]))
+    if ability_level(attacker, "armor_break"):
+        armor_break_level = ability_level(attacker, "armor_break")
+        target.armor = max(0, target.armor - (armor_break_level + abonuses["debuff_stack_bonus"] + abonuses["armor_shred_bonus"]))
 
-    if "slow" in attacker.abilities:
-        target.accuracy = max(0, target.accuracy - 1)
+    if ability_level(attacker, "slow"):
+        slow_level = ability_level(attacker, "slow")
+        target.accuracy = max(0, target.accuracy - slow_level)
 
-    if "cripple" in attacker.abilities:
-        target.power = max(1, target.power - (1 + abonuses["debuff_stack_bonus"]))
+    if ability_level(attacker, "cripple"):
+        cripple_level = ability_level(attacker, "cripple")
+        target.power = max(1, target.power - (cripple_level + abonuses["debuff_stack_bonus"]))
 
-    if "splash" in attacker.abilities:
+    if ability_level(attacker, "splash"):
+        splash_level = ability_level(attacker, "splash")
         hit_count = 0
         for enemy in enemy_team:
-            if hit_count == 5:
+            if hit_count == 4+splash_level:
                 break
             if enemy != target and enemy not in atk_dead and enemy.health >= 0:
-                enemy.health -= round(adamage * 0.1)
+                enemy.health -= round(adamage * splash_level/10)
                 if enemy.health <= 0:
                     attacker.kills += 1
                     tar_dead.add(enemy)
+                    atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team)
                 hit_count += 1
 
-    if "double_strike" in attacker.abilities:
-        if random.random() < 0.3 + abonuses["extra_attack_chance_bonus"] + abonuses["combo_attack_bonus"]:
-            attacker.attack_counter += 1
+    if ability_level(attacker, "double_strike"):
+        double_strike_level = ability_level(attacker, "double_strike")
+        if random.random() < 0.2+double_strike_level/15+abonuses["extra_attack_chance_bonus"]+abonuses["combo_attack_bonus"]:
+            attacker.attack_counter += 1 + round(double_strike_level/5)
 
-    if "berserk" in target.abilities:
-        if random.random() < 0.6:
-            target.attack_counter += 1 + dbonuses["berserk_attack_bonus"]
+    if ability_level(target, "berserk"):
+        berserk_level = ability_level(target, "berserk")
+        if random.random() < 0.5+berserk_level/10:
+            target.attack_counter += 1+round(berserk_level/5)+dbonuses["berserk_attack_bonus"]
 
-    if "block" in target.abilities:
-        if random.random() < 0.30 + dbonuses["block_bonus"]:
-            adamage = int(adamage * 0.5)
+    if ability_level(target, "block"):
+        block_level = ability_level(target, "block")
+        if random.random() < 0.2+block_level/10+dbonuses["block_bonus"]:
+            adamage = int(adamage * (0.6-block_level/15))
 
-    if "thorns" in target.abilities:
+    if ability_level(target, "thorns"):
+        thorns_level = ability_level(target, "thorns")
         if attacker.ranged == False:
-            attacker.health -= round(adamage * 0.2)
+            attacker.health -= round(adamage * 0.1+thorns_level/10)
             if attacker.health <= 0:
                 atk_dead.add(attacker)
+                atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team)
 
-    if "unyielding" in target.abilities:
-        if adamage >= target.health and random.random() < 0.4:
-            adamage = target.health-1
+    if ability_level(target, "unyielding"):
+        unyielding_level = ability_level(target, "unyielding")
+        if adamage >= target.health and random.random() < 0.3+unyielding_level/10:
+            adamage = target.health-unyielding_level
 
-    if "revenge" in target.abilities:
-        if random.random() < 0.8:
-            target.power += 1 + dbonuses["revenge_power_bonus"] + dbonuses["rage_scaling_bonus"]
+    if ability_level(target, "revenge"):
+        revenge_level = ability_level(target, "revenge")
+        if random.random() < 0.7+revenge_level/10:
+            target.power += 1 + round(revenge_level/3) + dbonuses["revenge_power_bonus"] + dbonuses["rage_scaling_bonus"]
 
 
     return adamage, atk_dead, tar_dead
@@ -348,39 +380,52 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
 
 def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
     bonuses = get_synergy_bonus(unit)
-    if "regenerate" in unit.abilities:
-        unit.health = min(unit.max_health, unit.health + 2 + bonuses["survival_heal_bonus"])
+
+    if ability_level(unit, "regenerate"):
+        regenerate_level = ability_level(unit, "regenerate")
+        unit.health = min(unit.max_health, unit.health+1+regenerate_level+bonuses["survival_heal_bonus"])
     
-    if "disengage" in unit.abilities:
+    if ability_level(unit, "disengage"):
         if unit.health/unit.max_health < 0.3 and len(tem_front) > 10 and unit in tem_front:
             tem_front.remove(unit)
 
-    if "warcry" in unit.abilities:
+    if ability_level(unit, "warcry"):
+        warcry_level = ability_level(unit, "warcry")
         units_affected = 0
         for x in tem_front:
             units_affected += 1
-            if units_affected == 4:
+            if units_affected == 3+warcry_level:
                 break
             x.attack_counter += 1 + bonuses["frontline_buff_bonus"]
-            x.stunned = False
+            if warcry_level >= 2:
+                x.stunned_duration = max(x.stunned_duration, 0)
 
-    if "shieldwall" in unit.abilities:
+    if ability_level(unit, "shieldwall"):
+        shieldwall_level = ability_level(unit, "shieldwall")
         units_affected = 0
         for x in tem_front:
             units_affected += 1
-            if units_affected == 5:
+            if units_affected == 4+shieldwall_level:
                 break
             x.armor += 1
-            x.armor = min(x.armor, 21)
+            x.armor = min(x.armor, x.armor_total+shieldwall_level)
 
-    if hasattr(unit, "stunned") and unit.stunned and "focus" not in unit.abilities:
-        unit.stunned = False
+    if ability_level(unit, "formation_break"):
+        formation_break_level = ability_level(unit, "formation_break")
+        taken = min(len(emy_front-10, 3+bonuses["formation_panic_bonus"]+formation_break_level))
+        if taken > 0:
+            scared = random.sample(list(emy_front), taken)
+            for x in scared:
+                emy_front.remove(x)
+
+    if unit.stunned_duration > 0 and "focus" not in unit.abilities:
+        unit.stunned_duration -= 1
         return True, tem_dead, emy_dead   # skip turn
 
     return False, tem_dead, emy_dead
 
-def cleave_attack(attacker, targets, adead, tdead, enemy_front, friendly_front):
-    hit_count_limit = 4 + get_synergy_bonus(attacker)["cleave_targets_bonus"]
+def cleave_attack(attacker, targets, adead, tdead, enemy_front, friendly_front, cleave_level):
+    hit_count_limit = 2+cleave_level+get_synergy_bonus(attacker)["cleave_targets_bonus"]
     remaining_damage = attacker.power
     hit_count = 0
     for target in targets:
