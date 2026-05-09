@@ -526,7 +526,7 @@
         "attacks": 2,
         "final": true,
         "health": 26,
-        "name": "Mountain Dwarf Captain",
+        "name": "Mountain Dwarf King",
         "power": 10,
         "value": 2435,
         "abilities": {
@@ -597,8 +597,8 @@
         "aainherits": "Ringwraith",
         "final": true,
         "name": "Mounted Nazgul",
-        "health": 31,
-        "power": 13,
+        "health": 29,
+        "power": 12,
         "value": 5344,
         "abilities": {
             "lifesteal": 1,
@@ -690,22 +690,23 @@
         "health": 12,
         "name": "Orcs"
     },
-    "RingWraithCaptain": {
+    "RingwraithCaptain": {
         "aainherits": "Ringwraith",
         "accuracy": 11,
-        "armor": 16,
+        "armor": 17,
         "attacks": 3,
         "final": true,
-        "health": 32,
+        "health": 33,
         "name": "Witch-King of Angmar",
-        "power": 12,
+        "power": 13,
         "value": 73951,
         "abilities": {
             "explode": 1,
             "assasinate": 1,
-            "lifesteal": 1,
+            "lifesteal": 2,
             "terror": 1,
-            "fear": 1,
+            "armor_break": 1,
+            "fear": 2,
             "dread": 1,
             "formation_break": 1
         }

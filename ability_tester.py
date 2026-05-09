@@ -8,14 +8,12 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # CONFIG
 # -----------------------------------
 
-ABILITY_POOL = ["shieldwall", "formation_break", "splash", "regenerate", "warcry"]
+ABILITY_POOL = ["duelist"]
 
 TEST_SELECTION = [
-    "HaradrimSpear",
     "MountainDwarfChariot",
     "MountainDwarfChariot",
     "MountainDwarfAxe",
-    "GondorianSword",
     "HighElfSwords",
     "MordorOrcSword",
     "UrukHaiSpear",
@@ -66,11 +64,11 @@ for ability in ABILITY_POOL:
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 800),
-        ("HighElfSwords", 80),
-        ("MountainDwarfAxe", 80),
-        ("HillTroll", 50),
-        ("UrukHaiSpear", 500),
+        ("MordorOrcSword", 80),
+        ("HighElfSwords", 30),
+        ("MountainDwarfAxe", 30),
+        ("HillTroll", 20),
+        ("UrukHaiSpear", 80),
     ]
 
     results, changes = run_balancer(
@@ -137,7 +135,7 @@ for ability in ABILITY_POOL:
 
 with open("ability_results.json", "w") as f:
     json.dump(ability_results, f, indent=4)
-
+print(ability_results)
 print("\nFINAL RESULTS:")
 for k, v in ability_results.items():
     print(f"{k}: {v}")

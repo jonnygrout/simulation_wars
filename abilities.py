@@ -184,7 +184,7 @@ def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_te
 
     if ability_level(attacker, "pierce"):
         pierce_level = ability_level(attacker, "pierce")
-        hit_chance += defender.armor/(5-pierce_level) + abonuses["armor_ignore_bonus"]
+        hit_chance += defender.armor/(8-pierce_level) + abonuses["armor_ignore_bonus"]
 
     if ability_level(attacker, "hunter"):
         hunter_level = ability_level(attacker, "hunter")
@@ -194,7 +194,9 @@ def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_te
     if ability_level(attacker, "assasinate") and is_cleave == False:
         assasinate_level = ability_level(attacker, "assasinate")
         if random.random() < 0.4 + assasinate_level/10:
-            defender = max(enemy_team, key=lambda u: u.value)
+            targets = [x for x in enemy_team if x.health > 0]
+            if targets:
+                defender = max(targets, key=lambda u: u.value / ((u.health) * (u.armor)))
 
     if ability_level(attacker, "duelist"):
         duelist_level = ability_level(attacker, "duelist")
@@ -262,7 +264,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
     if ability_level(attacker, "assasinate"):
         assasinate_level = ability_level(attacker, "assasinate")
         if target.value == max([x.value for x in enemy_team]):
-            adamage *= 1+assasinate_level/15+abonuses["priority_target_bonus"]
+            adamage *= 1+assasinate_level/12+abonuses["priority_damage_bonus"]
 
     if ability_level(attacker, "hunter"):
         hunter_level = ability_level(attacker, "hunter")
@@ -276,7 +278,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
             heal = int(min(adamage, target.health) * mul)
             heal += abonuses["berserk_heal_bonus"]
             attacker.health = min(attacker.max_health, attacker.health + heal)
-            adamage -= min(heal/4, 1)
+            adamage -= min(heal/5-lifesteal_level, 1)
 
     if ability_level(attacker, "duelist"):
         duelist_level = ability_level(attacker, "duelist")
@@ -286,7 +288,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
     if ability_level(attacker, "headhunter"):
         headhunter_level = ability_level(attacker, "headhunter")
         sorted_units = sorted(enemy_team, key=lambda u: (u.level*5+u.value), reverse=True)
-        # top 30% are elites
+        # top level% are elites
         cutoff = max(1, round(int(len(sorted_units) * headhunter_level/10)))
         head = set(sorted_units[:cutoff])
         if target in head:
@@ -413,11 +415,11 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
             if units_affected == 4+shieldwall_level:
                 break
             x.armor += 1
-            x.armor = min(x.armor, x.armor_total+shieldwall_level+1)
+            x.armor = min(x.armor, x.armor_total+shieldwall_level+1, 23)
 
     if ability_level(unit, "formation_break"):
         formation_break_level = ability_level(unit, "formation_break")
-        taken = min(len(emy_front)-10, 3+bonuses["formation_panic_bonus"]+formation_break_level)
+        taken = min(len(emy_front)-10, 2+bonuses["formation_panic_bonus"]+formation_break_level)
         if taken > 0:
             scared = random.sample(list(emy_front), taken)
             for x in scared:

@@ -187,7 +187,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
         #     results[unit] = raw_base[unit]["value"]
         #     continue
 
-        #print(f"Balancing {unit}...", end=" ")
+        print(f"Balancing {unit}...", end=" ")
 
         value = evaluate_unit(
             raw_base,
@@ -199,10 +199,10 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
         )
 
         results[unit] = round(value * 13/14)
-        #How much value change is there per 50 units of value
+        #How much value change is there per 100 units of value
         changes.append((results[unit] - raw_test[unit]['value'] - 2.75) / (raw_test[unit]['value']/100))
 
-        #print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {results[unit] - raw_test[unit]['value']}")
+        print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {results[unit] - raw_test[unit]['value']}")
 
     return results, changes
 
@@ -214,7 +214,7 @@ if __name__ == "__main__":
     with open("creatures.json") as f:
         raw_base = json.load(f)
 
-    with open("creatures_test.json") as f:
+    with open("creatures_testtest.json") as f:
         raw_test = json.load(f)
 
     FULL_BASE = build_full_cre_dict(raw_base)
@@ -224,18 +224,18 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["WoodElf", "MountainDwarf", "VolcanoDwarf", "UrukHai", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Dunedain"]
+    TEST_SELECTION = ["RingwraithCaptain"]
 
 
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
+        ("MordorOrcSword", 1800),
+        ("HighElfSwords", 250),
+        ("MountainDwarfAxe", 250),
+        ("HillTroll", 200),
         ("MordorOrcSword", 1500),
-        ("HighElfSwords", 170),
-        ("MountainDwarfAxe", 170),
-        ("HillTroll", 80),
-        ("MordorOrcSword", 1000),
-        ("UrukHaiSpear", 900)
+        ("UrukHaiSpear", 1300)
     ]
 
     results, changes = run_balancer(

@@ -1,5 +1,6 @@
 import json 
 import random
+import abilities_powerfulness as ap
 
 ABILITY_INFO = {
 
@@ -68,23 +69,62 @@ ABILITY_INFO = {
 with open("creatures.json", "r") as cre_file:
     cre_dict = json.load(cre_file)
 
-# Semi-permenent abilites (like armor_break or slow) are less imidiately damaging, but more annoying to face
-# Value improvments(per 50 value): L1: crit:3.9, armor_break:1.6, slow:4.1, cripple:2.2
-# block:5.1, stun:2.8 (more powerful against 'bosses'), execute:2.9, thorns: 9.6, berserk: 4.7, 
-# fear:4.6, double_strike: 3.7, splash: 24.7, regenerate: 24.1, lifesteal: 1 (better for higher levels), cleave: 14.2,
-# pierce:8, hunter:9.3, soul_harvest:4.7, reincarnate:16, chain_attack:8.2, terror:4.3, explode:38.3, assasinate:-0.6,
-# dread:3.7, duelist:0, headhunter:12.5, unyielding:9.2, shieldwall:14.2, revenge:2.4, formation_break:10.9
-# 0-4
-L1_abilities = ["crit", "armor_break", "execute", "cripple", "stun", "double_strike", "focus", "terror", "assasinate", "terror", "duelist", "revenge"]
-# 4.1-9
-L2_abilities = ["block", "slow", "fear", "berserk", "disengage", "soul_harvest", "pierce", "chain_attack", "explode", "dread"]
-# 9.1-17
-L3_abilities = ["thorns", "cleave", "lifesteal", "reincarnate", "hunter", "head_hunter", "unyielding", "shieldwall", "formation_break"]
-# 17+
-L4_abilities = ["splash", "regenerate", "warcry"]
+low_power = ["assasinate", "disengage", "focus", "head_hunter", "duelist",
+    "chain_attack", "armor_break", "cripple", "revenge", "terror",
+    "stun", "double_strike", "pierce", "execute", "crit", "dread"]
+
+medium_power = ["soul_harvest", "thorns", "berserk", "block", "fear",
+    "lifesteal", "shieldwall", "slow", "unyielding", "hunter"]
+
+high_power = ["cleave", "reincarnate", "explode", "splash"]
+
+extreme_power = ["regenerate", "formation_break", "warcry"]
 
 if __name__ == "__main__":
-    print(L1_abilities+L2_abilities+L3_abilities+L4_abilities)
+    print(low_power+medium_power+high_power+extreme_power)
+
+def pick_abilities(ability_values, ability_level):
+    chosen = []
+    remaining = ability_level
+
+    while len(chosen) < 2:
+
+        # show ONLY affordable + unpicked abilities
+        available = {
+            ability: value
+            for ability, value in ability_values.items()
+            if value <= remaining and ability not in chosen
+        }
+
+        print("\nAvailable abilities:")
+        for ability, value in available.items():
+            print(f"{ability:<20} cost: {value:>5}")
+
+        print(f"\nRemaining points: {remaining}")
+
+        choice = input("Pick an ability (or '?'): ")
+
+        # guide print
+        if choice == "?":
+            print(ABILITY_INFO)
+            continue
+
+        # invalid choice
+        if choice not in available:
+            print("Invalid or unaffordable ability.")
+            continue
+
+        cost = ability_values[choice]
+
+        chosen.append(choice)
+        remaining -= cost
+
+        print(f"Selected {choice}. Remaining: {remaining}")
+
+        if remaining <= 0:
+            break
+
+    return chosen
 
 def inherit(creature, data):
     inher = []
@@ -208,38 +248,29 @@ def level_up(unit):
     if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36] if "Oliphaunt" not in unit.name else [2, 5, 8, 11, 14, 17, 20, 23, 26]:
         if unit.is_hero == True:
             hero_powers(unit)
-        pool = L1_abilities+L2_abilities+L3_abilities+L4_abilities
-
-        possible = [a for a in pool if a not in unit.abilities]
-
-        if possible:
-            ability_level = random.randint(0, 100) + unit.level*4 + unit.value/100
-            ability_list_level = {0: L1_abilities, 60: L2_abilities, 95: L3_abilities, 110: L4_abilities}
-            can_choose = []
-            if unit.value < 400 and unit.level < 10:
-                #Auto choose of the highest level
-                for x in ability_list_level:
-                    if ability_level >= x:
-                        can_choose = ability_list_level[x]
-                unit.abilities[random.choice(can_choose)] = 1
+        ability_level = max(random.randint(0, 10) + unit.level*2 + unit.value/500, 16)
+        ability_prices = {
+        ability: value * unit.abilities.get(ability, 0)
+        for ability, value in ap.ability_values.items()}
+        can_choose = []
+        if unit.value < 400 and unit.level < 8:
+            #Auto choose of the highest level
+            maxv = 0
+            for x in ability_prices:
+                if ability_level >= ability_prices[x] > maxv:
+                    can_choose = x
+            if can_choose in unit.abilities:
+                unit.abilities[can_choose] += 1
             else:
-                #custom choose
-                for x in ability_list_level:
-                    if ability_level >= x:
-                        can_choose += ability_list_level[x]
-                can_choose = [x for x in can_choose if x in possible]
-                while True and can_choose:
-                    print(f"{unit.display_name} has these abilities: {unit.abilities}")
-                    while True:
-                        ability = input(f"What ability do you want {unit.display_name} to gain. \nHere are the options: {can_choose} ")
-                        if ability == "?":
-                            for x in can_choose:
-                                print(f"{x}: {ABILITY_INFO[x]}")
-                        else:
-                            break
-                    if ability in can_choose:
-                        unit.abilities[ability] = 1
-                        break
+                unit.abilities[can_choose] = 1
+        else:
+            #custom choose
+            ad_abi = pick_abilities(ability_prices, ability_level)
+            for x in ad_abi:
+                if x in unit.abilities:
+                    unit.abilities[x] += 1
+                else:
+                    unit.abilities[x] = 1
             
         
 
