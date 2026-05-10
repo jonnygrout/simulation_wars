@@ -12,23 +12,23 @@ from battle_worker import run_one_battle
 # -------------------------
 
 BASELINES = [
-    ("MordorOrcSword", 1000),
-    ("GondorianSword", 500),
+    ("MordorOrcSword", 800),
+    # ("GondorianSword", 500),
     ("MountainDwarfAxe", 300),
     ("MordorOrcSword", 100),
     ("HighElfSwords", 75),
     ("HillTroll", 15),
-    ("MordorOrcSword", 70),
+    # ("MordorOrcSword", 70),
     ("MordorOrcSword", 50),
-    ("NumenoreanSpear", 70),
+    # ("NumenoreanSpear", 70),
     ("Rohirrim", 400),
     ("WoodElfSwords", 100),
-    ("HighElfSwords", 70),
+    # ("HighElfSwords", 70),
     ("GondorianCaptain", 40),
-    ("HillTroll", 15),
+    # ("HillTroll", 15),
 ]
 
-TRIALS = 40
+TRIALS = 20
 
 # fixed frontline so ranged behaves fairly
 FRONTLINE_SUPPORT = {
@@ -92,7 +92,7 @@ def find_equilibrium(unit, raw, full, base_name, base_n):
 
     best = high
 
-    for _ in range(12):
+    for _ in range(10):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -143,7 +143,7 @@ def evaluate_unit(raw, unit, full, baselines):
 
 if __name__ == "__main__":
 
-    with open("creatures_test.json", "r") as f:
+    with open("creatures.json", "r") as f:
         raw = json.load(f)
 
     full = build_full_cre_dict(raw)
@@ -190,7 +190,7 @@ if __name__ == "__main__":
     for unit, value in results.items():
         raw[unit]["value"] = int(value)
 
-    with open("creatures_ranged_balanced.json", "w") as f:
+    with open("creatures.json", "w") as f:
         json.dump(raw, f, indent=4)
 
-    print("\nDone: creatures_ranged_balanced.json written")
+    print("\nDone: creatures.json written")

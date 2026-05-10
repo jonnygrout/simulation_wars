@@ -107,7 +107,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 10
+        trials = 15
         for i in range(trials):
             total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
 
@@ -127,7 +127,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(10):
+    for _ in range(15):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -224,7 +224,7 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["RingwraithCaptain"]
+    TEST_SELECTION = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
 
 
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
@@ -250,7 +250,7 @@ if __name__ == "__main__":
     # SAVE RESULTS TO JSON
     # -------------------------------
 
-    output_file = "creatures_test.json"
+    output_file = "creatures.json"
 
     updated = raw_base.copy()
 
@@ -258,10 +258,10 @@ if __name__ == "__main__":
         if unit in updated:
             updated[unit]["value"] = int(value)
 
-    os.rename("creatures_test.json", "outdated_creatures.json")
+    # os.rename("creatures.json", "outdated_creatures.json")
 
-    with open(output_file, "w") as f:
-        json.dump(updated, f, indent=4)
+    # with open(output_file, "w") as f:
+    #     json.dump(updated, f, indent=4)
 
     print(f"Saved to {output_file}")
 

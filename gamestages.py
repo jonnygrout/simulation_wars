@@ -57,7 +57,7 @@ def make_region(name, fights, multipliers, forbiden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.58-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True)
+                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.58-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True, narration=True)
                 ),
                 fights[i],
                 team,
@@ -175,7 +175,7 @@ def Mirkwood():
         [
             {"WoodElfBow":10, "WoodElfSwords":10},
             {"WoodElfSwords":20, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 1},
-            {"WoodElfBow":45, "WoodElfCaptain":3, "WoodElfSwords":50, "EntCaptain": 2}
+            {"WoodElfBow":45, "WoodElfCaptain":3, "WoodElfSwords":50, "EntCaptain": 2} #Stops before this fight
         ],
         [1.3, 1, 0.8],
         ["WoodElf", "Ents"]

@@ -9,6 +9,8 @@ import random
 import statistics
 import math
 import jsonclasses
+from collections import defaultdict
+from battle_narration import add_event, build_narrative
 from abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
 
 def grant_xp(team, enemy_team):
@@ -57,6 +59,10 @@ def frontline(team, maxi, teamf=None):
 
     return teamf
 
+def team_num_to_round_print(team_num):
+    x = 4.5*team_num**0.4198
+    return round(1.992*x**0.522)
+
 def frontnumbers(team):
     melee_num = 0
     for x in team:
@@ -79,6 +85,9 @@ def frontnumbers(team):
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Champion=None, stats=True, Sleep=True, xp=False):
+    if Narration:
+        narrate_list = []
+
     def sleep(am):
         sl = (35/(am+20))
         if Sleep:
@@ -234,8 +243,11 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 attacker.kills += 1
                 ddset.add(defender)
                 adset, ddset = apply_on_kill(attacker, defender, adset, ddset, enemy_front, friendly_front)
-                # if defender.value > attacker.value*10+attacker.level*200:
-                #     jsonclasses.level_up(attacker)
+                if Narration:
+                    if defender.value > attacker.value*20+attacker.level*200:
+                        jsonclasses.level_up(attacker)
+                    if defender.value + defender.level*20 > 2500:
+                        add_event(round_logs, rond, f"{defender.display_name} was slain by {attacker.display_name}.")
 
         return tdamage, adset, ddset
 
@@ -263,6 +275,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
     team2_ranged = False
     team1_melee = False
     team2_melee = False
+    round_logs = defaultdict(list)
 
     if [1 for x in team1 if x.ranged == True]:
         team1_ranged = True
@@ -272,7 +285,6 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         team1_melee = True
     if [1 for x in team2 if x.ranged == False]:
         team2_melee = True
-    total_narration = []
 
     if Surprise != 0:
         if Sup_team == team1:
@@ -335,8 +347,16 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         if Sleep:
             sleep(max(len(team1_full), len(team2_full)))
 
-    if stats:
-        final_plots(plot_state)
+    if Narration:
+        narrative = build_narrative(round_logs, rond)
+
+        print("\n=== BATTLE NARRATIVE ===\n")
+
+        for line in narrative:
+            print(line)
+
+            if stats:
+                final_plots(plot_state)
 
     if xp:
         grant_xp(team1, team2_full)

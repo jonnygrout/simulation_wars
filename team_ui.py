@@ -9,6 +9,7 @@ from textual.containers import Horizontal, Vertical
 from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, Static
 from jsonclasses import cre_dict, Monster, inherit
 from rich.text import Text
+from collections import Counter
 
 
 def team_ui(tot_value: int, teir2: list, current_team=None):
@@ -100,6 +101,15 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
                 break
         return cur
 
+    def format_abilities(abilities):
+        if not abilities:
+            return "None"
+
+        return ", ".join(
+            f"{ability} {level}"
+            for ability, level in abilities.items()
+        )
+
     def remove_cretures(cre, team, cur):
         cur -= team[cre] * round(cre_dict[cre]["value"], -1)
         del team[cre]
@@ -142,7 +152,7 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
                 except:
                     return "No Stats"
 
-                abilities = ", ".join(m.abilities) or "None"
+                abilities = format_abilities(getattr(m, "abilities", {}))
 
                 return f"""Name: {m.display_name}
 Value: {m.value}
@@ -162,7 +172,22 @@ Abilities: {abilities}
             if not cre:
                 return "No Stats"
 
-            abilities = ", ".join(getattr(cre, "abilities", []) or []) or "None"
+            # count abilities across matching units
+            ability_counts = Counter()
+
+            for unit in self.creatures:
+                if unit.name == cre.name:
+                    for ability in getattr(unit, "abilities", {}):
+                        ability_counts[ability] += 1
+
+            # format displayed abilities
+            if cre.abilities:
+                abilities = ", ".join(
+                    f"{ability} {level} ({ability_counts[ability]} units)"
+                    for ability, level in cre.abilities.items()
+                )
+            else:
+                abilities = "None"
 
             return f"""Name: {cre.display_name}
 Value: {cre.value}

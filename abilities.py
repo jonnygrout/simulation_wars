@@ -226,12 +226,12 @@ def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_tea
             stun_count += 1
             if stun_count == 4+terror_level+dbonuses["mass_control_bonus"]:
                 break
-            x.stunned_duration = 1 + round(terror_level/3)
+            x.stunned_duration = 1 + round(terror_level/3.5)
 
     if ability_level(attacker, "chain_attack") and attacker.chained == False:
         chain_attack_level = ability_level(attacker, "chain_attack")
         attacker.attack_counter += 1 + abonuses["chain_target_bonus"]
-        if random.random() < 1-chain_attack_level/10:
+        if random.random() < 0.2+chain_attack_level/10:
             attacker.chained = True
 
     if ability_level(target, "explode"):
@@ -239,7 +239,7 @@ def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_tea
         dam_count = 0
         for x in friendly_team:
             dam_count += 1
-            if dam_count == 4+explode_level+dbonuses["explosion_radius_bonus"]:
+            if dam_count == 4+round(explode_level/2)+dbonuses["explosion_radius_bonus"]:
                 break
             x.health -= 4 + explode_level
             if x.health <= 0:
@@ -253,7 +253,7 @@ def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_tea
             stun_count += 1
             if stun_count == 4+dread_level+abonuses["mass_control_bonus"]:
                 break
-            x.stunned_duration = 1 + round(dread_level/3)
+            x.stunned_duration = 1 + round(dread_level/3.5)
 
     return atk_dead, tar_dead
 
@@ -338,7 +338,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
         splash_level = ability_level(attacker, "splash")
         hit_count = 0
         for enemy in enemy_team:
-            if hit_count == 4+splash_level:
+            if hit_count == 4+round(splash_level/2):
                 break
             if enemy != target and enemy not in atk_dead and enemy.health >= 0:
                 enemy.health -= round(adamage * splash_level/10)
@@ -390,7 +390,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
 
     if ability_level(unit, "regenerate"):
         regenerate_level = ability_level(unit, "regenerate")
-        unit.health = min(unit.max_health, unit.health+1+regenerate_level+bonuses["survival_heal_bonus"])
+        unit.health = min(unit.max_health, unit.health+1+regenerate_level/1.5+bonuses["survival_heal_bonus"])
     
     if ability_level(unit, "disengage"):
         if unit.health/unit.max_health < 0.3 and len(tem_front) > 10 and unit in tem_front:
@@ -401,7 +401,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
         units_affected = 0
         for x in tem_front:
             units_affected += 1
-            if units_affected == 3+warcry_level:
+            if units_affected == 3+round(warcry_level/1.5):
                 break
             x.attack_counter += 1 + bonuses["frontline_buff_bonus"]
             if warcry_level >= 2:
@@ -415,11 +415,11 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
             if units_affected == 4+shieldwall_level:
                 break
             x.armor += 1
-            x.armor = min(x.armor, x.armor_total+shieldwall_level+1, 23)
+            x.armor = min(x.armor, x.armor_total+round(shieldwall_level/3)+1, 23)
 
     if ability_level(unit, "formation_break"):
         formation_break_level = ability_level(unit, "formation_break")
-        taken = min(len(emy_front)-10, 2+bonuses["formation_panic_bonus"]+formation_break_level)
+        taken = round(min(len(emy_front)-10, 2+bonuses["formation_panic_bonus"]+formation_break_level))
         if taken > 0:
             scared = random.sample(list(emy_front), taken)
             for x in scared:

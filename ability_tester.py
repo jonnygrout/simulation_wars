@@ -8,7 +8,7 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # CONFIG
 # -----------------------------------
 
-ABILITY_POOL = ["duelist"]
+ABILITY_POOL = ["assasinate", "disengage", "focus", "head_hunter", "duelist", "chain_attack", "armor_break", "cripple", "revenge", "terror", "stun", "double_strike", "pierce", "execute", "crit", "dread", "soul_harvest", "thorns", "berserk", "block", "fear", "lifesteal", "shieldwall", "slow", "unyielding", "hunter", "cleave", "reincarnate", "explode", "splash", "regenerate", "formation_break", "warcry"]
 
 TEST_SELECTION = [
     "MountainDwarfChariot",
@@ -16,8 +16,8 @@ TEST_SELECTION = [
     "MountainDwarfAxe",
     "HighElfSwords",
     "MordorOrcSword",
-    "UrukHaiSpear",
-    "WoodElfSwords"
+    # "UrukHaiSpear",
+    # "WoodElfSwords"
 ]
 
 
@@ -56,7 +56,7 @@ for ability in ABILITY_POOL:
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     for unit in units:
-        raw_test[unit]["abilities"] = {ability: 1}
+        raw_test[unit]["abilities"] = {ability: 4.5}
 
     # rebuild full dicts each run
     FULL_TEST = build_full_cre_dict(raw_test)
@@ -68,7 +68,7 @@ for ability in ABILITY_POOL:
         ("HighElfSwords", 30),
         ("MountainDwarfAxe", 30),
         ("HillTroll", 20),
-        ("UrukHaiSpear", 80),
+        # ("UrukHaiSpear", 80),
     ]
 
     results, changes = run_balancer(
@@ -86,47 +86,47 @@ for ability in ABILITY_POOL:
 
     print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
 
-for ability in ABILITY_POOL:
-    print(f"\n===== TESTING ABILITY: {ability} =====")
+# for ability in ABILITY_POOL:
+#     print(f"\n===== TESTING ABILITY: {ability} =====")
 
-    # deep copy so we reset every time
-    raw_test = copy.deepcopy(raw_test_original)
+#     # deep copy so we reset every time
+#     raw_test = copy.deepcopy(raw_test_original)
 
-    FULL_BASE = build_full_cre_dict(raw_base)
-    FULL_TEST = build_full_cre_dict(raw_test)
+#     FULL_BASE = build_full_cre_dict(raw_base)
+#     FULL_TEST = build_full_cre_dict(raw_test)
 
-    units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
+#     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
-    for unit in units:
-        raw_test[unit]["abilities"] = {ability: 1}
+#     for unit in units:
+#         raw_test[unit]["abilities"] = {ability: 1}
 
-    # rebuild full dicts each run
-    FULL_TEST = build_full_cre_dict(raw_test)
+#     # rebuild full dicts each run
+#     FULL_TEST = build_full_cre_dict(raw_test)
 
-    units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
+#     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
-    baselines = [
-        ("MordorOrcSword", 800),
-        ("HighElfSwords", 80),
-        ("MountainDwarfAxe", 80),
-        ("HillTroll", 50),
-        ("UrukHaiSpear", 500),
-    ]
+#     baselines = [
+#         ("MordorOrcSword", 800),
+#         ("HighElfSwords", 80),
+#         ("MountainDwarfAxe", 80),
+#         ("HillTroll", 50),
+#         ("UrukHaiSpear", 500),
+#     ]
 
-    results, changes = run_balancer(
-        raw_base,
-        raw_test,
-        FULL_BASE,
-        FULL_TEST,
-        units,
-        baselines
-    )
+#     results, changes = run_balancer(
+#         raw_base,
+#         raw_test,
+#         FULL_BASE,
+#         FULL_TEST,
+#         units,
+#         baselines
+#     )
 
-    avg_change = sum(changes) / len(changes) if changes else 0
+#     avg_change = sum(changes) / len(changes) if changes else 0
 
-    ability_results[ability] = avg_change
+#     ability_results[ability] = avg_change
 
-    print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
+#     print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
 
 
 # -----------------------------------
