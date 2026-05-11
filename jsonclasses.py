@@ -69,7 +69,7 @@ ABILITY_INFO = {
 with open("creatures.json", "r") as cre_file:
     cre_dict = json.load(cre_file)
 
-low_power = ["assasinate", "disengage", "focus", "head_hunter", "duelist",
+low_power = ["assasinate", "disengage", "focus", "headhunter", "duelist",
     "chain_attack", "armor_break", "cripple", "revenge", "terror",
     "stun", "double_strike", "pierce", "execute", "crit", "dread"]
 
@@ -102,7 +102,7 @@ def pick_abilities(ability_values, ability_level):
 
         print(f"\nRemaining points: {remaining}")
 
-        choice = input("Pick an ability (or '?'): ")
+        choice = input("Pick an ability (or ? or no): ")
 
         # guide print
         if choice == "?":
@@ -113,6 +113,9 @@ def pick_abilities(ability_values, ability_level):
         if choice not in available:
             print("Invalid or unaffordable ability.")
             continue
+
+        if choice == "no":
+            break
 
         cost = ability_values[choice]
 
@@ -156,6 +159,7 @@ def Oliphaunt_advancement(oli):
         oli.name = "Ancient Oliphaunt"
     if oli.level == 18:
         oli.name = "Transcendent Oliphaunt"
+    return oli.name
 
 def hero_powers(hero):
     hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]

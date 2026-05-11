@@ -309,7 +309,7 @@
         "value": 594,
         "abilities": {
             "crit": 1,
-            "head_hunter": 1
+            "headhunter": 1
         }
     },
     "HaradrimMumakil": {
@@ -623,7 +623,7 @@
             "armor_break": 1,
             "terror": 1,
             "unyielding": 1,
-            "head_hunter": 1,
+            "headhunter": 1,
             "formation_break": 1,
             "focus": 1
         }

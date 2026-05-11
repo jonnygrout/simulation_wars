@@ -25,7 +25,7 @@ ability_values = {
 "lifesteal": 20.27,
 "reincarnate": 29.41,
 "hunter": 25.12,
-"head_hunter": 14.00,
+"headhunter": 16.50,
 "unyielding": 23.57,
 "shieldwall": 18.73,
 "formation_break": 52.07,

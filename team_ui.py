@@ -251,17 +251,71 @@ Abilities: {abilities}
             def avg(attr):
                 return sum(getattr(u, attr, 0) for u in units) / count
 
-            abilities = set()
+            # -----------------------------------
+            # Ability collection
+            # -----------------------------------
+
+            # stores:
+            # "fear": {"count": 7, "total_level": 11}
+            ability_data = {}
+
             for u in units:
-                raw = getattr(u, "abilities", []) or []
+                raw = getattr(u, "abilities", {}) or {}
 
-                for a in raw:
-                    if isinstance(a, list):
-                        abilities.update(str(x) for x in a)
-                    else:
-                        abilities.add(str(a))
+                # old list format support
+                if isinstance(raw, list):
+                    for ability in raw:
+                        ability = str(ability)
 
-            abilities_str = ", ".join(sorted(abilities)) or "None"
+                        if ability not in ability_data:
+                            ability_data[ability] = {
+                                "count": 0,
+                                "total_level": 0
+                            }
+
+                        ability_data[ability]["count"] += 1
+                        ability_data[ability]["total_level"] += 1
+
+                # new dict format support
+                elif isinstance(raw, dict):
+                    for ability, level in raw.items():
+                        ability = str(ability)
+
+                        if ability not in ability_data:
+                            ability_data[ability] = {
+                                "count": 0,
+                                "total_level": 0
+                            }
+
+                        ability_data[ability]["count"] += 1
+                        ability_data[ability]["total_level"] += level
+
+            # -----------------------------------
+            # Build ability text
+            # -----------------------------------
+
+            if ability_data:
+                ability_lines = []
+
+                # sort by most common
+                sorted_abilities = sorted(
+                    ability_data.items(),
+                    key=lambda x: (-x[1]["count"], x[0])
+                )
+
+                for ability, data in sorted_abilities:
+                    avg_level = data["total_level"] / data["count"]
+
+                    ability_lines.append(
+                        f"{ability} "
+                        f"(Units: {data['count']}/{count}, "
+                        f"Avg Lv: {avg_level:.1f})"
+                    )
+
+                abilities_str = "\n".join(ability_lines)
+
+            else:
+                abilities_str = "None"
 
             return f"""Name: {units[0].display_name}
         Count: {count}
@@ -274,7 +328,8 @@ Abilities: {abilities}
         Avg Kills: {avg("kills"):.1f}
         Avg Level: {avg("level"):.1f}
 
-        Abilities: {abilities_str}
+        Abilities:
+        {abilities_str}
         """
 
         def on_unmount(self):

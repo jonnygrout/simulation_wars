@@ -8,7 +8,7 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # CONFIG
 # -----------------------------------
 
-ABILITY_POOL = ["assasinate", "disengage", "focus", "head_hunter", "duelist", "chain_attack", "armor_break", "cripple", "revenge", "terror", "stun", "double_strike", "pierce", "execute", "crit", "dread", "soul_harvest", "thorns", "berserk", "block", "fear", "lifesteal", "shieldwall", "slow", "unyielding", "hunter", "cleave", "reincarnate", "explode", "splash", "regenerate", "formation_break", "warcry"]
+ABILITY_POOL = ["headhunter"]
 
 TEST_SELECTION = [
     "MountainDwarfChariot",
@@ -16,8 +16,8 @@ TEST_SELECTION = [
     "MountainDwarfAxe",
     "HighElfSwords",
     "MordorOrcSword",
-    # "UrukHaiSpear",
-    # "WoodElfSwords"
+    "UrukHaiSpear",
+    "WoodElfSwords"
 ]
 
 
@@ -68,7 +68,7 @@ for ability in ABILITY_POOL:
         ("HighElfSwords", 30),
         ("MountainDwarfAxe", 30),
         ("HillTroll", 20),
-        # ("UrukHaiSpear", 80),
+        ("UrukHaiSpear", 80),
     ]
 
     results, changes = run_balancer(

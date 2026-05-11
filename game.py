@@ -102,7 +102,7 @@ def campain():
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, cash = ca.team_ui(2500, ca.teir2)
+        hero_set, cash = ca.team_ui(250000, ca.teir2)
         if len(hero_set) == 1:
             break
         print("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -122,7 +122,7 @@ def campain():
     player_team = {hero}
     hero.xp += 100
 
-    gold = 500
+    gold = 50000
 
     print("\nBuild your starting army:")
     new_units, gold = ca.team_ui(gold, ca.teir2, current_team=player_team)
@@ -147,8 +147,10 @@ def campain():
 
     print("\n=== CAMPAIGN COMPLETE ===")
 
-region_order = [ (1, "Misty Mountains"), (2, "Harad"), (3, "Mirkwood"), (4, "IsenGuard"), (5, "Rohan"), (6, "Gondor"), (7, "Khazad-dum"), (8, "Numenor"), (9, "Gondolin"), (10, "Mordor"),]
-regiondict = {1:gs.Goblin_Town, 2:gs.Harad, 3:gs.Mirkwood, 4:gs.IsenGuard, 5:gs.Rohan, 6:gs.Gondor, 7:gs.Khazad_dum, 8:gs.Numenor, 9:gs.Gondolin, 10:gs.Mordor}
+region_order = [ #(1, "Misty Mountains"), (2, "Harad"), 
+                (1, "Mirkwood"), (4, "IsenGuard"), (5, "Rohan"), (6, "Gondor"), (7, "Khazad-dum"), (8, "Numenor"), (9, "Gondolin"), (10, "Mordor"),]
+regiondict = {#1:gs.Goblin_Town, 2:gs.Harad, 
+              1:gs.Mirkwood, 4:gs.IsenGuard, 5:gs.Rohan, 6:gs.Gondor, 7:gs.Khazad_dum, 8:gs.Numenor, 9:gs.Gondolin, 10:gs.Mordor}
 battledict = {1:gs.Dagarlad, 2:gs.Dagarlad, 3:gs.Helms_Deep, 4:gs.Helms_Deep, 5:gs.Pelenor_Fields, 6:gs.Pelenor_Fields}
 # ordor easyest to hardest: Misty Mountains, Harad, Mirkwood, IsenGuard, Rohan, Gondor, Khazad-dum, Numenor, Gondolin, Mordor
 
