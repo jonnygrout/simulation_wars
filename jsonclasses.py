@@ -189,7 +189,7 @@ def build_full_cre_dict(raw_dict):
 
     return full
 
-
+LEVEL_UP_DEFAULTS = {}
 cre_dict = build_full_cre_dict(cre_dict)
 
 class Monster:
@@ -217,7 +217,7 @@ class Monster:
         self.xp = data["xp"]
         self.level = data["level"]
         for x in range(self.level-1):
-            level_up(self)
+            level_up(self, 1)
         self.is_hero = False
         self.display_name = self.name
         self.abilities = data["abilities"].copy()
@@ -234,18 +234,19 @@ class Monster:
     def __repr__(self):
         return self.display_name if self.display_name else self.name
 
-    def gain_xp(self, amount):
+    def gain_xp(self, amount, num_unit):
         self.xp += amount
 
         # simple leveling curve
         while self.xp >= self.xp_to_next():
             self.xp -= self.xp_to_next()
-            level_up(self)
+            level_up(self, num_unit)
 
     def xp_to_next(self):
         return 14*(self.level**2) + 40*self.level + 65 + (self.value/5)
 
-def level_up(unit):
+def level_up(unit, num_unit):
+    global LEVEL_UP_DEFAULTS
     unit.level += 1
 
     # 🔥 ability unlocks (RARE but impactful)
@@ -254,7 +255,7 @@ def level_up(unit):
             hero_powers(unit)
         ability_level = max(random.randint(0, 10) + unit.level*2 + unit.value/100, 16)
         ability_prices = {
-        ability: value * (unit.abilities.get(ability, 0)+1)
+        ability: value * 0.6*(unit.abilities.get(ability, 0)+1)
         for ability, value in ap.ability_values.items()}
         can_choose = "focus"
         if unit.value < 500 and unit.level <= 8:
@@ -270,7 +271,41 @@ def level_up(unit):
         else:
             #custom choose
             print(f"{unit.display_name} currently has {unit.abilities}")
-            ad_abi = pick_abilities(ability_prices, ability_level)
+            key = (unit.base_name, unit.level)
+
+            # -----------------------------
+            # Existing default
+            # -----------------------------
+            if key in LEVEL_UP_DEFAULTS:
+
+                ad_abi = LEVEL_UP_DEFAULTS[key]
+
+                print(f"Using saved upgrade: {ad_abi}")
+
+            # -----------------------------
+            # Manual choose
+            # -----------------------------
+            else:
+
+                print(f"{unit.display_name} currently has {unit.abilities}")
+
+                ad_abi = pick_abilities(
+                    ability_prices,
+                    ability_level
+                )
+
+                # -----------------------------
+                # Ask to save if many exist
+                # -----------------------------
+                if num_unit >= 5:
+
+                    save = input(
+                        f"Save {ad_abi} as default for "
+                        f"{unit.base_name} level {unit.level}? (y/n): "
+                    ).lower()
+
+                    if save == "y":
+                        LEVEL_UP_DEFAULTS[key] = ad_abi
             for x in ad_abi:
                 if x in unit.abilities:
                     unit.abilities[x] += 1

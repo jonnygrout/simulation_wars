@@ -60,7 +60,7 @@ def reward_xp(player_team, enemy_team):
             if unit.is_hero:
                 xp_gain = int(xp_gain * 1.5)
 
-            unit.gain_xp(xp_gain)
+            unit.gain_xp(xp_gain, len([x for x in player_team if x.display_name == unit.display_name]))
 
 def campain():
     import crea_asbly as ca

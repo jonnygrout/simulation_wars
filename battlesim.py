@@ -29,7 +29,7 @@ def grant_xp(team, enemy_team):
         # scale slightly by enemy value
         xp_gain += int(sum(e.value for e in enemy_team) / max(1, len(team)) * 0.05)
 
-        unit.gain_xp(xp_gain)
+        unit.gain_xp(xp_gain, len([x for x in team if x.display_name == unit.display_name]))
 
 def frontline(team, maxi, teamf=None):
     if teamf is None:
@@ -245,7 +245,7 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
                 adset, ddset = apply_on_kill(attacker, defender, adset, ddset, enemy_front, friendly_front, round_logs, rond)
                 if Narration:
                     if defender.value > attacker.value*20+attacker.level*200:
-                        jsonclasses.level_up(attacker)
+                        jsonclasses.level_up(attacker, 1)
                     if defender.value + defender.level*20 > 2500:
                         add_event(round_logs, rond, f"{defender.display_name} was slain by {attacker.display_name}.")
 

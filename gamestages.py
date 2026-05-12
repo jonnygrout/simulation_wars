@@ -57,7 +57,7 @@ def make_region(name, fights, multipliers, forbiden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.58-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True, narration=True)
+                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.56-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True, narration=True)
                 ),
                 fights[i],
                 team,
