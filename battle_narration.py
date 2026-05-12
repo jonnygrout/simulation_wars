@@ -55,7 +55,7 @@ def build_narrative(round_logs, total_rounds):
 
         # prioritize important events
         deaths = [x for x in events if "slain" in x or "fallen" in x]
-        abilities = [x for x in events if "[" in x]
+        abilities = [x for x in events if "!!" in x]
         normal = [x for x in events if x not in deaths and x not in abilities]
 
         chosen = []

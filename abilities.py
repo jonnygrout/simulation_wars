@@ -1,4 +1,5 @@
 import random
+from battle_narration import add_event
 
 def ability_level(unit, ability):
     return unit.abilities.get(ability, 0)
@@ -178,7 +179,7 @@ def get_synergy_bonus(unit):
                 bonuses[k] += v
     return bonuses
 
-def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, is_cleave=False):
+def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond, is_cleave=False):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(defender)
 
@@ -205,7 +206,7 @@ def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_te
 
     return hit_chance, defender, atk_dead, tar_dead
 
-def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs):
+def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
 
@@ -218,6 +219,7 @@ def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_tea
         tar_dead.remove(target)
         target.health = target.max_health/(6-reincarnate_level)
         target.reincarnated = True
+        add_event(round_logs, rond, f"{target.display_name} reincarnated and came back to life at {target.health} health!!")
 
     if ability_level(target, "terror"):
         terror_level = ability_level(target, "terror")
@@ -227,6 +229,7 @@ def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_tea
             if stun_count == 4+terror_level+dbonuses["mass_control_bonus"]:
                 break
             x.stunned_duration = 1 + round(terror_level/3.5)
+            add_event(round_logs, rond, f"{target.display_name} terrified the enemies as he died!!")
 
     if ability_level(attacker, "chain_attack") and attacker.chained == False:
         chain_attack_level = ability_level(attacker, "chain_attack")
@@ -245,6 +248,7 @@ def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_tea
             if x.health <= 0:
                 atk_dead.add(x)
                 target.kills += 1
+        add_event(round_logs, rond, f"{target.display_name} exploded violently!!")
 
     if ability_level(attacker, "dread"):
         dread_level = ability_level(attacker, "dread")
@@ -257,7 +261,7 @@ def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_tea
 
     return atk_dead, tar_dead
 
-def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, is_cleave=False):
+def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond, is_cleave=False):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
 
@@ -265,6 +269,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
         assasinate_level = ability_level(attacker, "assasinate")
         if target.value == max([x.value for x in enemy_team]):
             adamage *= 1+assasinate_level/12+abonuses["priority_damage_bonus"]
+            add_event(round_logs, rond, f"{attacker.display_name} is assasinating {target.display_name}, doing {adamage} damage!!")
 
     if ability_level(attacker, "hunter"):
         hunter_level = ability_level(attacker, "hunter")
@@ -296,7 +301,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
 
     if ability_level(attacker, "cleave") and not is_cleave:
         cleave_level = ability_level(attacker, "cleave")
-        atk_dead, tar_dead = cleave_attack(attacker, enemy_team, atk_dead, tar_dead, enemy_team, friendly_team, cleave_level, round_logs)
+        atk_dead, tar_dead = cleave_attack(attacker, enemy_team, atk_dead, tar_dead, enemy_team, friendly_team, cleave_level, round_logs, rond)
         adamage = 0
 
     if ability_level(attacker, "stun"):
@@ -345,7 +350,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
                 if enemy.health <= 0:
                     attacker.kills += 1
                     tar_dead.add(enemy)
-                    atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs)
+                    atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond)
                 hit_count += 1
 
     if ability_level(attacker, "double_strike"):
@@ -369,12 +374,13 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
             attacker.health -= round(adamage * 0.1+thorns_level/10)
             if attacker.health <= 0:
                 atk_dead.add(attacker)
-                atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs)
+                atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond)
 
     if ability_level(target, "unyielding"):
         unyielding_level = ability_level(target, "unyielding")
         if adamage >= target.health and random.random() < 0.3+unyielding_level/10:
             adamage = target.health-unyielding_level
+            add_event(round_logs, rond, f"{target.display_name} just survived because he was unyielding!!")
 
     if ability_level(target, "revenge"):
         revenge_level = ability_level(target, "revenge")
@@ -385,7 +391,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
     return adamage, atk_dead, tar_dead
 
 
-def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, round_logs):
+def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, round_logs, rond):
     bonuses = get_synergy_bonus(unit)
 
     if ability_level(unit, "regenerate"):
@@ -395,6 +401,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
     if ability_level(unit, "disengage"):
         if unit.health/unit.max_health < 0.3 and len(tem_front) > 10 and unit in tem_front:
             tem_front.remove(unit)
+            add_event(round_logs, rond, f"{unit.display_name} was wounded, but retreated to the back lines!!")
 
     if ability_level(unit, "warcry"):
         warcry_level = ability_level(unit, "warcry")
@@ -406,6 +413,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
             x.attack_counter += 1 + bonuses["frontline_buff_bonus"]
             if warcry_level >= 2:
                 x.stunned_duration = max(x.stunned_duration, 0)
+        add_event(round_logs, rond, f"{unit.display_name} let out an inspiring battle cry!!")
 
     if ability_level(unit, "shieldwall"):
         shieldwall_level = ability_level(unit, "shieldwall")
@@ -416,6 +424,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
                 break
             x.armor += 1
             x.armor = min(x.armor, x.armor_total+round(shieldwall_level/3)+1, 23)
+        add_event(round_logs, rond, f"{unit.display_name} reinforced {units_affected} of his allies!!")
 
     if ability_level(unit, "formation_break"):
         formation_break_level = ability_level(unit, "formation_break")
@@ -424,6 +433,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
             scared = random.sample(list(emy_front), taken)
             for x in scared:
                 emy_front.remove(x)
+        add_event(round_logs, rond, f"{unit.display_name} frightened his enemies, and {taken} enemies broke and fled!!")
 
     if unit.stunned_duration > 0 and "focus" not in unit.abilities:
         unit.stunned_duration -= 1
@@ -431,7 +441,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
 
     return False, tem_dead, emy_dead
 
-def cleave_attack(attacker, targets, adead, tdead, enemy_front, friendly_front, cleave_level, round_logs):
+def cleave_attack(attacker, targets, adead, tdead, enemy_front, friendly_front, cleave_level, round_logs, rond):
     hit_count_limit = 2+cleave_level+get_synergy_bonus(attacker)["cleave_targets_bonus"]
     remaining_damage = attacker.power
     hit_count = 0
@@ -443,10 +453,10 @@ def cleave_attack(attacker, targets, adead, tdead, enemy_front, friendly_front, 
         if hit_count == hit_count_limit:
             break
         hit_chance = random.randint(1, 15) + attacker.accuracy
-        hit_chance, target, adead, tdead = apply_on_attack(attacker, target, hit_chance, adead, tdead, enemy_front, friendly_front, round_logs, is_cleave=True)
+        hit_chance, target, adead, tdead = apply_on_attack(attacker, target, hit_chance, adead, tdead, enemy_front, friendly_front, round_logs, rond, is_cleave=True)
         if hit_chance >= target.armor:
             dealt = min(target.health, remaining_damage)
-            dealt, adead, tdead = apply_on_hit(attacker, target, dealt, adead, tdead, targets, friendly_front, round_logs, is_cleave=True)
+            dealt, adead, tdead = apply_on_hit(attacker, target, dealt, adead, tdead, targets, friendly_front, round_logs, rond, is_cleave=True)
 
             target.health -= dealt
             remaining_damage -= dealt
