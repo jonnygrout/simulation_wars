@@ -178,7 +178,7 @@ def get_synergy_bonus(unit):
                 bonuses[k] += v
     return bonuses
 
-def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_team, friendly_team, is_cleave=False):
+def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, is_cleave=False):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(defender)
 
@@ -205,7 +205,7 @@ def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_te
 
     return hit_chance, defender, atk_dead, tar_dead
 
-def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team):
+def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
 
@@ -257,7 +257,7 @@ def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_tea
 
     return atk_dead, tar_dead
 
-def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, friendly_team, is_cleave=False):
+def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, is_cleave=False):
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
 
@@ -296,7 +296,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
 
     if ability_level(attacker, "cleave") and not is_cleave:
         cleave_level = ability_level(attacker, "cleave")
-        atk_dead, tar_dead = cleave_attack(attacker, enemy_team, atk_dead, tar_dead, enemy_team, friendly_team, cleave_level)
+        atk_dead, tar_dead = cleave_attack(attacker, enemy_team, atk_dead, tar_dead, enemy_team, friendly_team, cleave_level, round_logs)
         adamage = 0
 
     if ability_level(attacker, "stun"):
@@ -345,7 +345,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
                 if enemy.health <= 0:
                     attacker.kills += 1
                     tar_dead.add(enemy)
-                    atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team)
+                    atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs)
                 hit_count += 1
 
     if ability_level(attacker, "double_strike"):
@@ -369,7 +369,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
             attacker.health -= round(adamage * 0.1+thorns_level/10)
             if attacker.health <= 0:
                 atk_dead.add(attacker)
-                atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team)
+                atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs)
 
     if ability_level(target, "unyielding"):
         unyielding_level = ability_level(target, "unyielding")
@@ -385,7 +385,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
     return adamage, atk_dead, tar_dead
 
 
-def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
+def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, round_logs):
     bonuses = get_synergy_bonus(unit)
 
     if ability_level(unit, "regenerate"):
@@ -431,7 +431,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
 
     return False, tem_dead, emy_dead
 
-def cleave_attack(attacker, targets, adead, tdead, enemy_front, friendly_front, cleave_level):
+def cleave_attack(attacker, targets, adead, tdead, enemy_front, friendly_front, cleave_level, round_logs):
     hit_count_limit = 2+cleave_level+get_synergy_bonus(attacker)["cleave_targets_bonus"]
     remaining_damage = attacker.power
     hit_count = 0
@@ -443,10 +443,10 @@ def cleave_attack(attacker, targets, adead, tdead, enemy_front, friendly_front, 
         if hit_count == hit_count_limit:
             break
         hit_chance = random.randint(1, 15) + attacker.accuracy
-        hit_chance, target, adead, tdead = apply_on_attack(attacker, target, hit_chance, adead, tdead, enemy_front, friendly_front, is_cleave=True)
+        hit_chance, target, adead, tdead = apply_on_attack(attacker, target, hit_chance, adead, tdead, enemy_front, friendly_front, round_logs, is_cleave=True)
         if hit_chance >= target.armor:
             dealt = min(target.health, remaining_damage)
-            dealt, adead, tdead = apply_on_hit(attacker, target, dealt, adead, tdead, targets, friendly_front, is_cleave=True)
+            dealt, adead, tdead = apply_on_hit(attacker, target, dealt, adead, tdead, targets, friendly_front, round_logs, is_cleave=True)
 
             target.health -= dealt
             remaining_damage -= dealt

@@ -327,7 +327,6 @@ Abilities: {abilities}
         Avg Attacks: {avg("attacks"):.1f}
         Avg Kills: {avg("kills"):.1f}
         Avg Level: {avg("level"):.1f}
-
         Abilities:
         {abilities_str}
         """
