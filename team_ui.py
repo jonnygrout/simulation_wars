@@ -328,7 +328,7 @@ Abilities: {abilities}
         Avg Kills: {avg("kills"):.1f}
         Avg Level: {avg("level"):.1f}
         Abilities:
-        {abilities_str}
+{abilities_str}
         """
 
         def on_unmount(self):

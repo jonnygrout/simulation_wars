@@ -347,20 +347,18 @@ def simulate_battle(team1, team2, Narration=False, Surprise=0, Sup_team=None, Ch
         if Sleep:
             sleep(max(len(team1_full), len(team2_full)))
 
-    if Narration:
-        narrative = build_narrative(round_logs, rond)
-
-        print("\n=== BATTLE NARRATIVE ===\n")
-
-        for line in narrative:
-            print(line)
-
-            if stats:
-                final_plots(plot_state)
+    if stats:
+        final_plots(plot_state)
 
     if xp:
         grant_xp(team1, team2_full)
         grant_xp(team2, team1_full)
+
+    if Narration:
+        narrative = build_narrative(round_logs, rond)
+        print("\n=== BATTLE NARRATIVE ===\n")
+        for line in narrative:
+            print(line)
 
     return team1, team2, team1_full, rond, team1_fullhealth, team2_fullhealth, team2_full
 

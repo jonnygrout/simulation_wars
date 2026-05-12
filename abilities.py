@@ -265,12 +265,6 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
 
-    if ability_level(attacker, "assasinate"):
-        assasinate_level = ability_level(attacker, "assasinate")
-        if target.value == max([x.value for x in enemy_team]):
-            adamage *= 1+assasinate_level/12+abonuses["priority_damage_bonus"]
-            add_event(round_logs, rond, f"{attacker.display_name} is assasinating {target.display_name}, doing {adamage} damage!!")
-
     if ability_level(attacker, "hunter"):
         hunter_level = ability_level(attacker, "hunter")
         if target.health < target.max_health:
@@ -387,6 +381,13 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
         if random.random() < 0.7+revenge_level/10:
             target.power += 1 + round(revenge_level/3) + dbonuses["revenge_power_bonus"] + dbonuses["rage_scaling_bonus"]
 
+    if ability_level(attacker, "assasinate"):
+        assasinate_level = ability_level(attacker, "assasinate")
+        if target.value == max([x.value for x in enemy_team]):
+            adamage = round(adamage * (1+assasinate_level/12+abonuses["priority_damage_bonus"]), -1)
+            if adamage > target.health:
+                add_event(round_logs, rond, f"{attacker.display_name} is assasinated {target.display_name}, doing {adamage} damage!!")
+
 
     return adamage, atk_dead, tar_dead
 
@@ -433,7 +434,8 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
             scared = random.sample(list(emy_front), taken)
             for x in scared:
                 emy_front.remove(x)
-        add_event(round_logs, rond, f"{unit.display_name} frightened his enemies, and {taken} enemies broke and fled!!")
+        if taken > 0:
+            add_event(round_logs, rond, f"{unit.display_name} frightened his enemies, and {taken} enemies broke and fled!!")
 
     if unit.stunned_duration > 0 and "focus" not in unit.abilities:
         unit.stunned_duration -= 1

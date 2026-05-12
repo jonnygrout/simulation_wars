@@ -109,13 +109,13 @@ def pick_abilities(ability_values, ability_level):
             print(ABILITY_INFO)
             continue
 
+        if choice == "no":
+            return chosen
+
         # invalid choice
         if choice not in available:
             print("Invalid or unaffordable ability.")
             continue
-
-        if choice == "no":
-            break
 
         cost = ability_values[choice]
 
@@ -243,7 +243,7 @@ class Monster:
             level_up(self)
 
     def xp_to_next(self):
-        return 13*(self.level**2) + 40*self.level + 65 + (self.value/5)
+        return 14*(self.level**2) + 40*self.level + 65 + (self.value/5)
 
 def level_up(unit):
     unit.level += 1
@@ -257,7 +257,7 @@ def level_up(unit):
         ability: value * (unit.abilities.get(ability, 0)+1)
         for ability, value in ap.ability_values.items()}
         can_choose = "focus"
-        if unit.value < 400 and unit.level < 8:
+        if unit.value < 500 and unit.level <= 8:
             #Auto choose of the highest level
             maxv = 0
             for x in ability_prices:
