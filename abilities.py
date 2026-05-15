@@ -1,5 +1,7 @@
 import random
 from battle_narration import add_event
+import crea_asbly as ca
+import jsonclasses as jc
 
 def ability_level(unit, ability):
     return unit.abilities.get(ability, 0)
@@ -11,24 +13,24 @@ ABILITY_SYNERGIES = {
     # -----------------------------
 
     ("crit", "execute"): {
-        "crit_multiplier_bonus": 0.25,
-        "execute_threshold_bonus": 0.1
+        "crit_multiplier_bonus": 0.15,
+        "execute_threshold_bonus": 0.05
     },
 
     ("double_strike", "crit"): {
-        "extra_attack_chance_bonus": 0.15
+        "extra_attack_chance_bonus": 0.1
     },
 
     ("headhunter", "assasinate"): {
-        "priority_damage_bonus": 0.35
+        "priority_damage_bonus": 0.2
     },
 
     ("hunter", "execute"): {
-        "execute_threshold_bonus": 0.15
+        "execute_threshold_bonus": 0.1
     },
 
     ("pierce", "crit"): {
-        "armor_ignore_bonus": 3
+        "armor_ignore_bonus": 1.5
     },
 
     # -----------------------------
@@ -36,11 +38,11 @@ ABILITY_SYNERGIES = {
     # -----------------------------
 
     ("stun", "fear"): {
-        "control_chance_bonus": 0.1
+        "control_chance_bonus": 0.08
     },
 
     ("terror", "dread"): {
-        "mass_control_bonus": 0.15
+        "mass_control_bonus": 0.8
     },
 
     ("slow", "cripple"): {
@@ -52,15 +54,15 @@ ABILITY_SYNERGIES = {
     # -----------------------------
 
     ("block", "shieldwall"): {
-        "block_bonus": 0.15
+        "block_bonus": 0.1
     },
 
     ("unyielding", "regenerate"): {
-        "survival_heal_bonus": 3
+        "survival_heal_bonus": 1.5
     },
 
     ("thorns", "revenge"): {
-        "revenge_power_bonus": 2
+        "revenge_power_bonus": 1
     },
 
     ("shieldwall", "warcry"): {
@@ -92,19 +94,19 @@ ABILITY_SYNERGIES = {
     # -----------------------------
 
     ("lifesteal", "crit"): {
-        "lifesteal_multiplier_bonus": 0.15
+        "lifesteal_multiplier_bonus": 0.1
     },
 
     ("lifesteal", "berserk"): {
-        "berserk_heal_bonus": 2
+        "berserk_heal_bonus": 1
     },
 
     ("soul_harvest", "regenerate"): {
-        "kill_heal_bonus": 3
+        "kill_heal_bonus": 1
     },
 
     ("revenge", "berserk"): {
-        "rage_scaling_bonus": 1
+        "rage_scaling_bonus": 0.5
     },
 
     # -----------------------------
@@ -112,15 +114,15 @@ ABILITY_SYNERGIES = {
     # -----------------------------
 
     ("duelist", "headhunter"): {
-        "elite_damage_bonus": 0.4
+        "elite_damage_bonus": 0.2
     },
 
     ("duelist", "focus"): {
-        "duelist_accuracy_bonus": 3
+        "duelist_accuracy_bonus": 2
     },
 
     ("hunter", "headhunter"): {
-        "wounded_target_bonus": 0.25
+        "wounded_target_bonus": 0.15
     },
 
     # -----------------------------
@@ -128,7 +130,7 @@ ABILITY_SYNERGIES = {
     # -----------------------------
 
     ("formation_break", "chain_attack"): {
-        "chain_target_bonus": 2
+        "chain_target_bonus": 1
     },
 
     ("chain_attack", "double_strike"): {
@@ -265,6 +267,11 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
     abonuses = get_synergy_bonus(attacker)
     dbonuses = get_synergy_bonus(target)
 
+    if ability_level(attacker, "charge"):
+        charge_level = ability_level(attacker, "charge")
+        if rond % 5 == 0 or random.random() < 0.1+charge_level/10:
+            adamage *= 1+charge_level/5
+
     if ability_level(attacker, "hunter"):
         hunter_level = ability_level(attacker, "hunter")
         if target.health < target.max_health:
@@ -395,16 +402,22 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
 def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, round_logs, rond):
     bonuses = get_synergy_bonus(unit)
 
+    if ability_level(unit, "necromancy"):
+        regenerate_level = ability_level(unit, "necromancy")
+        if random.random() < 0.2+regenerate_level/10:
+            tem_front.add(ca.teamadd(tem_front, {"UndeadSlave": 1}, jc.cre_dict))
+
     if ability_level(unit, "regenerate"):
         regenerate_level = ability_level(unit, "regenerate")
         unit.health = min(unit.max_health, unit.health+1+regenerate_level/1.5+bonuses["survival_heal_bonus"])
     
     if ability_level(unit, "disengage"):
-        if unit.health/unit.max_health < 0.3 and len(tem_front) > 10 and unit in tem_front:
+        disengage_level = ability_level(unit, "disengage")
+        if unit.health/unit.max_health < 0.3 and len(tem_front) > 11-disengage_level and unit in tem_front:
             tem_front.remove(unit)
             add_event(round_logs, rond, f"{unit.display_name} was wounded, but retreated to the back lines!!")
 
-    if ability_level(unit, "warcry"):
+    if ability_level(unit, "warcry") and rond%4 == 0:
         warcry_level = ability_level(unit, "warcry")
         units_affected = 0
         for x in tem_front:
@@ -416,7 +429,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
                 x.stunned_duration = max(x.stunned_duration, 0)
         add_event(round_logs, rond, f"{unit.display_name} let out an inspiring battle cry!!")
 
-    if ability_level(unit, "shieldwall"):
+    if ability_level(unit, "shieldwall") and rond%3 == 0:
         shieldwall_level = ability_level(unit, "shieldwall")
         units_affected = 0
         for x in tem_front:
@@ -424,17 +437,16 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
             if units_affected == 4+shieldwall_level:
                 break
             x.armor += 1
-            x.armor = min(x.armor, x.armor_total+round(shieldwall_level/3)+1, 23)
+            x.armor = min(x.armor, x.armor_total+round(shieldwall_level/2)+1, 23)
         add_event(round_logs, rond, f"{unit.display_name} reinforced {units_affected} of his allies!!")
 
-    if ability_level(unit, "formation_break"):
+    if ability_level(unit, "formation_break") and rond%3 == 0:
         formation_break_level = ability_level(unit, "formation_break")
-        taken = round(min(len(emy_front)-10, 2+bonuses["formation_panic_bonus"]+formation_break_level))
+        taken = round(min(len(emy_front)-10, 3+bonuses["formation_panic_bonus"]+formation_break_level))
         if taken > 0:
             scared = random.sample(list(emy_front), taken)
             for x in scared:
                 emy_front.remove(x)
-        if taken > 0:
             add_event(round_logs, rond, f"{unit.display_name} frightened his enemies, and {taken} enemies broke and fled!!")
 
     if unit.stunned_duration > 0 and "focus" not in unit.abilities:

@@ -1,5 +1,4 @@
 import TestValue as tv
-import math
 
 def reward_xp(player_team, enemy_team):
     base_xp = int(round(float(tv.test_team(enemy_team))**0.45))

@@ -12,20 +12,19 @@ from battle_worker import run_one_battle
 # -------------------------
 
 BASELINES = [
-    ("MordorOrcSword", 800),
-    # ("GondorianSword", 500),
-    ("MountainDwarfAxe", 300),
-    ("MordorOrcSword", 100),
-    ("HighElfSwords", 75),
-    ("HillTroll", 15),
-    # ("MordorOrcSword", 70),
-    ("MordorOrcSword", 50),
-    # ("NumenoreanSpear", 70),
-    ("Rohirrim", 400),
-    ("WoodElfSwords", 100),
-    # ("HighElfSwords", 70),
-    ("GondorianCaptain", 40),
-    # ("HillTroll", 15),
+    ("MordorOrcSword", 15000),
+    # ("GondorianSword", 15000),
+    ("MountainDwarfAxe", 13000),
+    # ("MordorOrcSword", 12000),
+    # ("HighElfSwords", 7500),
+    # ("HillTroll", 500),
+    # ("MordorOrcSword", 10000),
+    ("NumenoreanSpear", 10000),
+    # ("Rohirrim", 8000),
+    ("WoodElfSwords", 5000),
+    # ("HighElfSwords", 2000),
+    ("GondorianCaptain", 1000),
+    ("HillTroll", 600),
 ]
 
 TRIALS = 20
@@ -50,8 +49,13 @@ def build_full_cre_dict(raw_dict):
     return full
 
 
-def is_ranged(unit, full):
-    return full[unit].get("ranged", False)
+def is_ranged(unit, full, list):
+    use = full[unit].get("ranged", False)
+    if unit not in list:
+        use = False
+    if unit in list:
+        use = True
+    return use
 
 
 # -------------------------
@@ -88,7 +92,8 @@ def find_equilibrium(unit, raw, full, base_name, base_n):
         return simulate(team_base, team_ranged)
 
     low = 1
-    high = base_n * 5
+    expected_ratio = raw[base_name]["value"] / max(full[unit]["value"], 1)
+    high = int(base_n * expected_ratio * 3)
 
     best = high
 
@@ -149,10 +154,15 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-
+    test = [
+    "Gandalf",
+    "Durin",
+    "ThorinOakenshield",
+    "HelmHammerhand",
+    "Eorl", "WoodElfShadowArcher", "LegolasGreenleaf"]
     for unit in raw:
 
-        if not is_ranged(unit, full):
+        if not is_ranged(unit, full, test):
             continue
 
         print(f"\nBalancing ranged unit: {unit}...")
@@ -170,7 +180,9 @@ if __name__ == "__main__":
             )
 
             base_value = raw[base_name]["value"]
-            value = (base_n / max(needed, 1)) * base_value * 1.25
+            value = (base_n / max(needed, 1)) * base_value
+            if full[unit]["ranged"] == True:
+                value *= 1.2
 
             estimates.append(value)
 

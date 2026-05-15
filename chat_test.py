@@ -81,17 +81,17 @@ def build_full_cre_dict(raw_dict):
 # -------------------------------
 
 def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test):
-    random.seed(seed)
+
 
     a = ca.teamadd(set(), {unit_a: n_a}, full_base)  # baseline stats
-    b = ca.teamadd(set(), {unit_b: n_b}, full_test)  # test stats
+    b = ca.teamadd(set(), {unit_b: max(n_b, 1)}, full_test)  # test stats
 
     r1, r2, *_ = bs.simulate_battle(a, b, stats=False, Sleep=False, xp=False)
 
     hp1 = sum(max(0, u.health) for u in r1)
     hp2 = sum(max(0, u.health) for u in r2)
 
-    return hp1 - hp2
+    return (hp1 - hp2) / max(hp1 + hp2, 1)
 
 
 # -------------------------------
@@ -107,15 +107,15 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 15
+        trials = 10
         for i in range(trials):
             total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
 
-            if i >= 3:
+            if i >= 2:
                 avg = total / (i + 1)
 
-                if abs(avg) > base_n * 0.5:
-                    return avg
+                # if abs(avg) > base_n * 0.5:
+                #     return avg
 
         result = total / trials
         SIM_CACHE[key] = result
@@ -124,14 +124,22 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
     # target: HP difference ≈ 0 (balanced)
     low = 1
     high = base_n * 10
+    high = max(
+        10,
+        round(
+            (base_n * full_test[unit_a]["value"])
+            / max(full_test[unit_b]["value"], 1)
+            * 3
+        )
+    )
 
     best = high
 
-    for _ in range(15):
+    for _ in range(10):
         mid = (low + high) // 2
         diff = score(mid)
 
-        if abs(diff) < 1e-3:
+        if abs(diff) < 0.02:
             return mid
 
         if diff > 0:
@@ -200,7 +208,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
 
         results[unit] = round(value * 13/14)
         #How much value change is there per 100 units of value
-        changes.append((results[unit] - raw_test[unit]['value'] - 2.75) / (raw_test[unit]['value']/100))
+        # changes.append((results[unit] - raw_test[unit]['value'] - 2.75) / (raw_test[unit]['value']/100))
 
         print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {results[unit] - raw_test[unit]['value']}")
 
@@ -214,7 +222,7 @@ if __name__ == "__main__":
     with open("creatures.json") as f:
         raw_base = json.load(f)
 
-    with open("creatures_testtest.json") as f:
+    with open("creatures.json") as f:
         raw_test = json.load(f)
 
     FULL_BASE = build_full_cre_dict(raw_base)
@@ -224,18 +232,15 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
-
-
+    TEST_SELECTION = ['NazgulMounted']
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 1800),
-        ("HighElfSwords", 250),
-        ("MountainDwarfAxe", 250),
-        ("HillTroll", 200),
-        ("MordorOrcSword", 1500),
-        ("UrukHaiSpear", 1300)
+        ("MordorOrcSword", 2000),
+        ("HighElfSwords", 800),
+        ("MountainDwarfAxe", 800),
+        ("HillTroll", 500),
+        ("UrukHaiSpear", 2000)
     ]
 
     results, changes = run_balancer(
@@ -250,7 +255,7 @@ if __name__ == "__main__":
     # SAVE RESULTS TO JSON
     # -------------------------------
 
-    output_file = "creatures.json"
+    output_file = "creatures_balanced.json"
 
     updated = raw_base.copy()
 
@@ -260,8 +265,8 @@ if __name__ == "__main__":
 
     # os.rename("creatures.json", "outdated_creatures.json")
 
-    # with open(output_file, "w") as f:
-    #     json.dump(updated, f, indent=4)
+    with open(output_file, "w") as f:
+        json.dump(updated, f, indent=4)
 
     print(f"Saved to {output_file}")
 

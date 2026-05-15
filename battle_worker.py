@@ -20,6 +20,8 @@ def run_one_battle(args):
     start2 = sum(team2_dict.values())
 
     hp1 = sum(max(0, u.health) for u in r1) / start1
+    if start2 == 0:
+        return hp1
     hp2 = sum(max(0, u.health) for u in r2) / start2
 
     return hp1 - hp2

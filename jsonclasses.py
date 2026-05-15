@@ -71,7 +71,7 @@ with open("creatures.json", "r") as cre_file:
 
 low_power = ["assasinate", "disengage", "focus", "headhunter", "duelist",
     "chain_attack", "armor_break", "cripple", "revenge", "terror",
-    "stun", "double_strike", "pierce", "execute", "crit", "dread"]
+    "stun", "double_strike", "pierce", "execute", "crit", "dread", "charge"]
 
 medium_power = ["soul_harvest", "thorns", "berserk", "block", "fear",
     "lifesteal", "shieldwall", "slow", "unyielding", "hunter"]
@@ -80,8 +80,8 @@ high_power = ["cleave", "reincarnate", "explode", "splash"]
 
 extreme_power = ["regenerate", "formation_break", "warcry"]
 
-if __name__ == "__main__":
-    print(low_power+medium_power+high_power+extreme_power)
+# if __name__ == "__main__":
+#     print(low_power+medium_power+high_power+extreme_power)
 
 def pick_abilities(ability_values, ability_level):
     chosen = []
@@ -160,6 +160,15 @@ def Oliphaunt_advancement(oli):
     if oli.level == 18:
         oli.name = "Transcendent Oliphaunt"
     return oli.name
+
+def teir2_maker(cre_dict):
+    teir2 = set()
+    for x in cre_dict:
+        if cre_dict[x]["final"] == True:
+            if cre_dict[x]["aainherits"] != None:
+                teir2.add(cre_dict[x]["aainherits"])
+    teir2.remove("HaradrimMumakil")
+    return sorted(teir2)
 
 def hero_powers(hero):
     hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
@@ -255,10 +264,10 @@ def level_up(unit, num_unit):
             hero_powers(unit)
         ability_level = max(random.randint(0, 10) + unit.level*2 + unit.value/100, 16)
         ability_prices = {
-        ability: value * 0.6*(unit.abilities.get(ability, 0)+1)
+        ability: round(value * 0.6*(unit.abilities.get(ability, 0)+1), -1)
         for ability, value in ap.ability_values.items()}
         can_choose = "focus"
-        if unit.value < 500 and unit.level <= 8:
+        if unit.value < 300 and unit.level < 8:
             #Auto choose of the highest level
             maxv = 0
             for x in ability_prices:
@@ -351,3 +360,6 @@ def level_up(unit, num_unit):
     print(f"{unit.display_name} leveled up to {unit.level}!")
 
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
+teir2 = teir2_maker(cre_dict)
+if __name__ == "__main__":
+     print(teir2)

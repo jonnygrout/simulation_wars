@@ -55,12 +55,39 @@ Input:focus {
     border: solid #3a3f4b;
     background: #161a22;
     padding: 1 2;
-    height: 22;
-    overflow: auto;
+    height: 1fr;
+    overflow-y: auto;
 }
 
 /* Value section */
 #values {
+    margin-top: 1;
+}
+
+#search_panel {
+    dock: bottom;
+    height: 11;
+    background: #11151c;
+    border-top: solid #3a3f4b;
+    padding: 1;
+    overflow-y: auto;
+}
+
+.hidden {
+    display: none;
+}
+#search_input {
+    width: 24;
+    margin-top: 1;
+}
+
+#search_stat {
+    layer: overlay;
+    height: 4
+}
+
+#search_results {
+    height: 8;
     margin-top: 1;
 }
 

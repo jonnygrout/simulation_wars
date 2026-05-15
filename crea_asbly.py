@@ -1,8 +1,7 @@
 import battlesim
-from jsonclasses import inherit, Monster, cre_dict
+from jsonclasses import inherit, Monster, cre_dict, teir2
 from team_ui import team_ui
 
-teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
 
 def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
     for x in cre_num:
@@ -39,7 +38,6 @@ def print_creatures(type:int, allowed:list=[], forbiden:list=[]):
         '''type 1: names, type 2: names and values'''
         space = "" \
             ""
-        teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
         if allowed:
             teir2 = allowed
         if forbiden:
@@ -68,8 +66,7 @@ def teir2names(teir2:list, type:int):
         return None
 
 def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], plot=True, stat=True, sleep=True, xp=False, imidiate_show=False, narration=False):
-
-    teir2 = ["HighElf", "WoodElf", "MountainDwarf", "VolcanoDwarf", "MordorOrc", "UrukHai", "Goblin", "Gondorian", "Numenorean", "Troll", "BlackNumenorean", "Eorlingas", "Ents", "Haradrim", "Ringwraith", "Dunedain"]
+    global teir2
     if allowed:
         teir2 = allowed
     if forbiden:

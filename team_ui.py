@@ -5,11 +5,12 @@
 
 from textual import on
 from textual.app import App
-from textual.containers import Horizontal, Vertical
-from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, Static
+from textual.containers import Horizontal, Vertical, Container
+from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, Static, RichLog, Select
 from jsonclasses import cre_dict, Monster, inherit
 from rich.text import Text
 from collections import Counter
+import random
 
 
 def team_ui(tot_value: int, teir2: list, current_team=None):
@@ -42,9 +43,18 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
 
             "Haradrim": "#bdb1a0",       # sand tone
             "RingWraith": "#919191",     # grey
+            "Wizard": "#93a3ad"
         }
 
         return mapping.get(tier2, "#aaaaaa")  # fallback neutral
+
+    def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
+        for x in cre_num:
+            for y in range(cre_num[x]):
+                team.add(Monster(inherit(x, full_dict)))
+        if len([1 for z in team if z.name == "Mumakil"]) >= 2:
+            team.add(Monster(inherit("Mumakil_baby", full_dict)))
+        return team
 
     def team_to_counts(team_set):
         counts = {}
@@ -60,15 +70,6 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
                         counts[k] = counts.get(k, 0) + 1
                         break
         return counts
-    
-    def teamadd(team:set, cre_num:dict):
-        for x in cre_num:
-            for y in range(cre_num[x]):
-                monster = Monster(inherit(x, cre_dict))
-                monster.key = x
-                monster.display_name = cre_dict[x].get("display_name", cre_dict[x]["name"])
-                team.add(monster)
-        return team
 
     def crereturn(cre:str):
         if cre in cre_dict:
@@ -132,12 +133,10 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
                 result[k] = result.get(k, 0) + v
             return result
         
-        def get_real_unit(self, key):
-            # ONLY used for owned units
-            for unit in getattr(self, "current_team_set", []):
-                if getattr(unit, "key", None) == key:
-                    return unit
-    
+        def get_units(self, key):
+            return [u for u in self.all_units if u.key == key]
+
+
         def stats(self, title, kind="shop"):
             if title == "Troops":
                 return "No Stats"
@@ -162,32 +161,36 @@ Accuracy: {m.accuracy}
 Damage: {m.power}
 Attacks: {m.attacks}
 Level: {m.level}
+
 Abilities: {abilities}
 """
 
             # -------------------------
             # OWNED VIEW (instances)
             # -------------------------
-            cre = self.get_real_unit(title)
-            if not cre:
+            units = self.get_units(title)
+            if not units:
                 return "No Stats"
 
-            # count abilities across matching units
-            ability_counts = Counter()
-
-            for unit in self.creatures:
-                if unit.name == cre.name:
-                    for ability in getattr(unit, "abilities", {}):
-                        ability_counts[ability] += 1
-
             # format displayed abilities
-            if cre.abilities:
-                abilities = ", ".join(
-                    f"{ability} {level} ({ability_counts[ability]} units)"
-                    for ability, level in cre.abilities.items()
+            ability_data = Counter()
+            level_sum = {}
+
+            for u in units:
+                raw = getattr(u, "abilities", {}) or {}
+                for ability, level in raw.items():
+                    ability_data[ability] += 1
+                    level_sum[ability] = level_sum.get(ability, 0) + level
+
+            ability_lines = []
+
+            for ability in ability_data:
+                avg_level = level_sum[ability] / ability_data[ability]
+                ability_lines.append(
+                    f"{ability} (Units: {ability_data[ability]}, Lv: {avg_level:.1f})"
                 )
-            else:
-                abilities = "None"
+
+            abilities = "\n".join(ability_lines) if ability_lines else "None"
 
             return f"""Name: {cre.display_name}
 Value: {cre.value}
@@ -198,11 +201,12 @@ Damage: {cre.power}
 Attacks: {cre.attacks}
 Level: {cre.level}
 Kills: {cre.kills}
+
 Abilities: {abilities}
 """
 
         CSS_PATH = "team.tcss"
-        BINDINGS = [("r", "attack", "Ready to Attack")]
+        BINDINGS = [("r", "attack", "Ready to Attack"), ("f", "toggle_search", "Search"),]
         selected = "None"
         selected_node = None
         team = team_to_counts(current_team) if current_team else {}        
@@ -223,17 +227,22 @@ Abilities: {abilities}
             self.current_team_set = current_team if current_team else set()
             self.tot_val = tot_value
             self.buy_mode = False
+            self.search_open = False
+            self.all_units = list(current_team) if current_team else []
             self.selected_shop_unit = None
-            # EXISTING army
             self.base_team = team_to_counts(current_team) if current_team else {}
-
-            # NEW purchases this turn
+            # ensure all units have key/display_name set
+            for u in self.all_units:
+                if not hasattr(u, "key") or not u.key:
+                    u.key = next(k for k in cre_dict if cre_dict[k]["name"] == u.base_name)
+                if not hasattr(u, "display_name"):
+                    u.display_name = cre_dict[u.key].get("display_name", u.name)
             self.purchased_team = {}
 
             # gold spent THIS TURN only
             self.cur_val = 0
 
-            self.grouped_units = group_by_display_name(self.current_team_set)
+            self.grouped_units = group_by_display_name(self.all_units)
 
             # UI values
             self.tot = Digits(value=str(tot_value), id="tot")
@@ -308,8 +317,8 @@ Abilities: {abilities}
 
                     ability_lines.append(
                         f"{ability} "
-                        f"(Units: {data['count']}/{count}, "
-                        f"Avg Lv: {avg_level:.1f})"
+                        f"(Units: {data['count']}, "
+                        f"Lv: {avg_level:.1f})"
                     )
 
                 abilities_str = "\n".join(ability_lines)
@@ -327,6 +336,7 @@ Abilities: {abilities}
         Avg Attacks: {avg("attacks"):.1f}
         Avg Kills: {avg("kills"):.1f}
         Avg Level: {avg("level"):.1f}
+        
         Abilities:
 {abilities_str}
         """
@@ -339,10 +349,18 @@ Abilities: {abilities}
             if not hasattr(self, "_result"):
                 self._result = (self.purchased_team, self.tot_val - self.cur_val)
 
+        @on(Input.Changed, "#search_input")
+        def search_changed(self, event: Input.Changed):
+            self.run_search()
+
+        @on(Input.Submitted, "#search_input")
+        def search_submit(self, event: Input.Submitted):
+            self.run_search()
+
         def on_mount(self):
             table = self.query_one(DataTable)
 
-            grouped = group_by_display_name(self.current_team_set)
+            grouped = group_by_display_name(self.all_units)
 
             for name, units in grouped.items():
                 # 🔥 store type + name so we know what was clicked
@@ -383,9 +401,9 @@ Abilities: {abilities}
                             warrior.data = ("shop", y)
                     yield Troops
                     Troops.root.expand()  # 🔥 auto-open "Troops"
-                    yield Input(type="integer", placeholder="enter to add/remove")
+                    yield Input(type="integer", placeholder="enter to add/remove", id="buy_input")
                 with Vertical():
-                    yield Static("", id="stats_panel")
+                    yield RichLog(id="stats_panel", markup=True, wrap=True)
                     with Horizontal(id="values"):
                         with Vertical():
                             yield Label("Total Value")
@@ -396,11 +414,89 @@ Abilities: {abilities}
                     yield Label("Remaining Value")
                     yield self.rem
                 with Vertical():
-                    te = DataTable()
+                    te = DataTable(id="army_table")
                     te.cursor_type = "row"
                     te.add_column("Troop")
                     te.add_column("Number")
+                    grouped = group_by_display_name(self.all_units)
+                    for name, units in grouped.items():
+                        te.add_row(name, f"x{len(units)}", key=(f"owned_group::{name}"))
                     yield te
+            with Container(id="search_panel", classes="hidden"):
+                yield Select(
+                    [
+                        ("Value", "value"),
+                        ("Armor", "armor"),
+                        ("Attacks", "attacks"),
+                        ("Power", "power"),
+                        ("Accuracy", "accuracy"),
+                        ("Health", "health"),
+                    ], prompt="Choose stat", id="search_stat")
+                yield Input(placeholder="Enter number...", id="search_input")
+                results = DataTable(id="search_results")
+                results.add_column("Creature")
+                results.add_column("Stat")
+                yield results
+
+        def action_toggle_search(self):
+
+            panel = self.query_one("#search_panel")
+
+            self.search_open = not self.search_open
+
+            if self.search_open:
+                panel.remove_class("hidden")
+            else:
+                panel.add_class("hidden")
+
+        def run_search(self):
+
+            stat_widget = self.query_one("#search_stat", Select)
+            input_widget = self.query_one("#search_input", Input)
+            table = self.query_one("#search_results", DataTable)
+
+            stat = stat_widget.value
+
+            if not stat:
+                return
+
+            try:
+                target = float(input_widget.value)
+            except:
+                return
+
+            matches = []
+
+            for key, data in cre_dict.items():
+
+                if not data.get("final", False):
+                    continue
+
+                value = data.get(stat, 0)
+
+                # special rule for VALUE
+                if stat == "value":
+                    if value > target:
+                        continue
+
+                diff = abs(value - target)
+
+                matches.append((diff, key, value))
+
+            matches.sort(key=lambda x: x[0])
+
+            best = matches[:5]
+
+            table.clear()
+
+            for _, key, value in best:
+
+                display = cre_dict[key].get(
+                    "display_name",
+                    cre_dict[key]["name"]
+                )
+
+                table.add_row(display, str(value))
 
         def refresh_shop_colors(self):
             tree = self.query_one(Tree)
@@ -426,9 +522,23 @@ Abilities: {abilities}
 
             visit(tree.root)
 
+        def add_unit(self, key):
+            m = Monster(inherit(key, cre_dict))
+            m.key = key
+            if not m.key:
+                raise ValueError(f"Unit created without valid key: {m}")
+            m.display_name = cre_dict[key].get("display_name", cre_dict[key]["name"])
+            self.all_units.append(m)
+
         def action_attack(self):
             self._result = (self.purchased_team, self.tot_val - self.cur_val)
             self.exit(self._result)
+
+        # @on(DataTable.RowSelected, "#search_results")
+
+        @on(Select.Changed, "#search_stat")
+        def search_stat_changed(self):
+            self.run_search()
 
         @on(DataTable.RowSelected)
         def table_select(self, event: DataTable.RowSelected):
@@ -439,32 +549,25 @@ Abilities: {abilities}
             if not row_key:
                 return
 
-            kind, value = row_key
+            kind, value = row_key.split("::", 1)
 
             if kind != "owned_group":
                 return
 
             # rebuild full team again (same logic)
-            full_team = list(self.current_team_set)
-
-            for k, v in self.purchased_team.items():
-                for _ in range(v):
-                    m = Monster(inherit(k, cre_dict))
-                    m.key = k
-                    m.display_name = cre_dict[k].get("display_name", cre_dict[k]["name"])
-                    full_team.append(m)
-
-            grouped = group_by_display_name(full_team)
+            grouped = group_by_display_name(self.all_units)
             units = grouped.get(value, [])
 
-            panel = self.query_one("#stats_panel", Static)
-            panel.update(self.group_stats(units))
+            panel = self.query_one("#stats_panel", RichLog)
+            panel.clear()
+            panel.write(self.group_stats(units))
+            panel.scroll_home(animate=False)
 
             # 🔥 disable buying when selecting owned
             self.buy_mode = False
             self.selected_shop_unit = None
 
-        @on(Input.Submitted)
+        @on(Input.Submitted, "#buy_input")
         def sub(self, message: Input.Submitted):
             message.stop()
             message.prevent_default()
@@ -475,7 +578,7 @@ Abilities: {abilities}
                 return
 
             cre = self.selected_shop_unit
-            inp = self.query_one(Input)
+            inp = self.query_one("#buy_input", Input)
 
             try:
                 submitted = int(message.value)
@@ -483,7 +586,7 @@ Abilities: {abilities}
                 submitted = 0
 
             inp.clear()
-            teamtable = self.query_one(DataTable)
+            teamtable = self.query_one("#army_table", DataTable)
 
             # 🔥 ALWAYS use cre (never self.selected anymore)
 
@@ -507,19 +610,13 @@ Abilities: {abilities}
             # 🔥 rebuild right-side table
             teamtable.clear(columns=False)
 
-            full_team = list(self.current_team_set)
+            for _ in range(submitted):
+                self.add_unit(cre)
 
-            for k, v in self.purchased_team.items():
-                for _ in range(v):
-                    m = Monster(inherit(k, cre_dict))
-                    m.key = k
-                    m.display_name = cre_dict[k].get("display_name", cre_dict[k]["name"])
-                    full_team.append(m)
-
-            grouped = group_by_display_name(full_team)
+            grouped = group_by_display_name(self.all_units)
 
             for name, units in grouped.items():
-                teamtable.add_row(name, f"x{len(units)}", key=("owned_group", name))
+                teamtable.add_row(name, f"x{len(units)}", key=(f"owned_group::{name}"))
 
             self.cur.update(str(self.cur_val))
             self.rem.update(str(self.tot_val - self.cur_val))
@@ -532,7 +629,7 @@ Abilities: {abilities}
         def high(self, message: Tree.NodeHighlighted):
             self.selected_node = message.node
             data = message.node.data
-            panel = self.query_one("#stats_panel", Static)
+            panel = self.query_one("#stats_panel", RichLog)
 
             if not data:
                 self.buy_mode = False
@@ -544,25 +641,38 @@ Abilities: {abilities}
             if kind == "shop":
                 self.buy_mode = True
                 self.selected_shop_unit = value
-                panel.update(self.stats(value, kind="shop"))
+                panel.clear()
+                panel.write(self.stats(value, kind="shop"))
+                panel.scroll_home(animate=False)
+                current_amount = self.purchased_team.get(value, 0)
+
+                inp = self.query_one("#buy_input", Input)
+                if current_amount > 0:
+                    inp.value = str(current_amount)
 
             elif kind == "owned_group":
                 self.buy_mode = False
                 self.selected_shop_unit = None
-                units = self.grouped_units.get(value, [])
-                panel.update(self.group_stats(units))
+                grouped = group_by_display_name(self.all_units)
+                units = grouped.get(value, [])
+                panel.clear()
+                panel.write(self.group_stats(units))
+                panel.scroll_home(animate=False)
 
             elif kind == "tier2":
                 # ✅ SAFE: clicking faction header
                 self.buy_mode = False
                 self.selected_shop_unit = None
-                panel.update(f"[b]{value}[/b]\n\nSelect a unit below.")
+                panel.clear()
+                panel.write(f"[b]{value}[/b]\n\nSelect a unit below.")
+                panel.scroll_home(animate=False)
 
             else:
                 self.buy_mode = False
                 self.selected_shop_unit = None
 
-            self.query_one(Input).clear()
+            if kind != "shop":
+                self.query_one("#buy_input", Input).clear()
 
 
     hi = Team_Pick(tot_value=tot_value, current_team=current_team)
@@ -579,6 +689,6 @@ Abilities: {abilities}
 
     # FINAL army = old + new
     final_team = set(current_team) if current_team else set()
-    final_team |= new_units
+    final_team.update(new_units)
 
     return final_team, remaining_gold

@@ -12,3 +12,5 @@ NARATION
     per round
     important deaths
     abilities used (per type (display_name))
+
+search units in UI

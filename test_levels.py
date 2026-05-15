@@ -5,7 +5,7 @@
 import crea_asbly as ca
 import battlesim as bs
 from team_ui import team_ui
-from jsonclasses import cre_dict
+from jsonclasses import cre_dict, teir2
 
 
 # -------------------------
@@ -23,19 +23,20 @@ ENEMY_ARMY = {
 # XP LEVELING
 # -------------------------
 
-def level_unit(unit, target_level):
+def level_unit(unit, target_level, num_unit):
     """
     Proper leveling using xp_to_next()
     """
     while getattr(unit, "level", 1) < target_level:
-        unit.gain_xp(int(unit.xp_to_next()))
+        unit.gain_xp(int(unit.xp_to_next()), num_unit)
 
 
 def apply_levels(team, level_map):
     for unit in team:
+        num_unit = len([1 for x in team if x.name == unit.name])
         key = getattr(unit, "key", None)
         if key in level_map:
-            level_unit(unit, level_map[key])
+            level_unit(unit, level_map[key], num_unit)
 
 
 # -------------------------
@@ -93,7 +94,7 @@ if __name__ == "__main__":
 
     player_team, remaining = team_ui(
         tot_value=TOTAL_VALUE,
-        teir2=ca.teir2,
+        teir2=teir2,
         current_team=None
     )
 
@@ -104,7 +105,6 @@ if __name__ == "__main__":
     # -------------------------
     # LEVEL SELECTION
     # -------------------------
-
     level_map = choose_levels(player_team)
     apply_levels(player_team, level_map)
 
@@ -139,6 +139,6 @@ if __name__ == "__main__":
     if show == "y":
         team_ui(
         tot_value=0,
-        teir2=ca.teir2,
-        current_team=result[1]
+        teir2=teir2,
+        current_team=result[0]
         )
