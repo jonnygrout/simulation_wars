@@ -10,6 +10,7 @@ import crea_asbly as ca
 import battlesim as bs
 import os
 from jsonclasses import inherit
+import copy
 
 
 # -------------------------------
@@ -107,15 +108,18 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 11
+        trials = 8
         for i in range(trials):
             total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
 
             if i >= 2:
                 avg = total / (i + 1)
 
-                # if abs(avg) > base_n * 0.05:
-                #     return avg
+                if abs(avg) > 0.05:
+                    return avg
+                
+                if abs(avg) < 0.08:
+                    trials = 11
 
         result = total / trials
         SIM_CACHE[key] = result
@@ -135,7 +139,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(12):
+    for _ in range(11):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -232,15 +236,15 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["Durin"]
+    TEST_SELECTION = ['BlackNumenorean', 'Dunedain', 'Ents', 'Eorlingas', 'Goblin', 'Gondorian', 'Haradrim', 'HighElf', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Troll', 'UrukHai', 'VolcanoDwarf', 'Wizard', 'WoodElf']
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 3500),
-        ("HighElfSwords", 1200),
-        ("MountainDwarfAxe", 1200),
-        ("HillTroll", 800),
-        ("UrukHaiSpear", 3500)
+        ("MordorOrcSword", 4000),
+        ("HighElfSwords", 1800),
+        ("MountainDwarfAxe", 1800),
+        ("HillTroll", 1000),
+        ("UrukHaiSpear", 4000)
     ]
 
     results, changes = run_balancer(
@@ -257,7 +261,7 @@ if __name__ == "__main__":
 
     output_file = "creatures_balanced.json"
 
-    updated = raw_base.copy()
+    updated = copy.deepcopy(raw_base)
 
     for unit, value in results.items():
         if unit in updated:

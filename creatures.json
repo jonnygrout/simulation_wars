@@ -758,21 +758,21 @@
     "Durin": {
         "aainherits": "MountainDwarf",
         "accuracy": 11,
-        "armor": 20,
+        "armor": 19,
         "final": true,
-        "health": 65,
+        "health": 60,
         "name": "Durin the Deathless",
         "damage_type": "smash",
         "power": 13,
-        "value": 40250,
-        "attacks": 4,
+        "value": 31746,
+        "attacks": 2,
         "abilities": {
-            "shieldwall": 2,
+            "shieldwall": 1,
             "revenge": 1,
             "unyielding": 2,
             "warcry": 2,
             "focus": 1,
-            "chain_attack": 1,
+            "chain_attack": 2,
             "disengage": 1,
             "formation_break": 3
         }
@@ -997,18 +997,18 @@
     },
     "RingwraithCaptain": {
         "aainherits": "Ringwraith",
-        "accuracy": 11,
-        "armor": 15,
+        "accuracy": 10,
+        "armor": 13,
         "attacks": 3,
         "final": true,
-        "health": 33,
+        "health": 28,
         "name": "Witch-King of Angmar",
-        "power": 13,
+        "power": 10,
         "value": 117255,
         "abilities": {
-            "lifesteal": 2,
+            "lifesteal": 1,
             "terror": 1,
-            "fear": 2,
+            "fear": 1,
             "dread": 1,
             "formation_break": 1
         }

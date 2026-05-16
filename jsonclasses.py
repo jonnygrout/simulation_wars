@@ -1,6 +1,190 @@
 import json 
 import random
 import abilities_powerfulness as ap
+from itertools import combinations
+from collections import defaultdict
+
+
+ABILITY_SYNERGIES = {
+
+    # -----------------------------
+    # BURST DAMAGE
+    # -----------------------------
+
+    frozenset(("crit", "execute")): {
+        "crit_multiplier_bonus": 0.15,
+        "execute_threshold_bonus": 0.05
+    },
+
+    frozenset(("double_strike", "crit")): {
+        "extra_attack_chance_bonus": 0.1
+    },
+
+    frozenset(("headhunter", "assasinate")): {
+        "priority_damage_bonus": 0.15
+    },
+
+    frozenset(("hunter", "execute")): {
+        "execute_threshold_bonus": 0.1
+    },
+
+    frozenset(("pierce", "crit")): {
+        "armor_ignore_bonus": 1.5
+    },
+
+    # -----------------------------
+    # CROWD CONTROL
+    # -----------------------------
+
+    frozenset(("stun", "fear")): {
+        "control_chance_bonus": 0.08
+    },
+
+    frozenset(("terror", "dread")): {
+        "mass_control_bonus": 0.8
+    },
+
+    frozenset(("slow", "cripple")): {
+        "debuff_stack_bonus": 1
+    },
+
+    # -----------------------------
+    # TANK / FRONTLINE
+    # -----------------------------
+
+    frozenset(("block", "shieldwall")): {
+        "block_bonus": 0.1
+    },
+
+    frozenset(("unyielding", "regenerate")): {
+        "survival_heal_bonus": 1.5
+    },
+
+    frozenset(("thorns", "revenge")): {
+        "revenge_power_bonus": 1
+    },
+
+    frozenset(("shieldwall", "warcry")): {
+        "frontline_buff_bonus": 1
+    },
+
+    # -----------------------------
+    # CLEAVE / AOE
+    # -----------------------------
+
+    frozenset(("cleave", "splash")): {
+        "cleave_targets_bonus": 2
+    },
+
+    frozenset(("cleave", "berserk")): {
+        "berserk_attack_bonus": 1
+    },
+
+    frozenset(("explode", "splash")): {
+        "explosion_radius_bonus": 3
+    },
+
+    frozenset(("formation_break", "fear")): {
+        "formation_panic_bonus": 2
+    },
+
+    # -----------------------------
+    # SUSTAIN / SNOWBALL
+    # -----------------------------
+
+    frozenset(("lifesteal", "crit")): {
+        "lifesteal_multiplier_bonus": 0.1
+    },
+
+    frozenset(("lifesteal", "berserk")): {
+        "berserk_heal_bonus": 1
+    },
+
+    frozenset(("soul_harvest", "regenerate")): {
+        "kill_heal_bonus": 1
+    },
+
+    frozenset(("revenge", "berserk")): {
+        "rage_scaling_bonus": 0.5
+    },
+
+    # -----------------------------
+    # ELITE / DUELIST
+    # -----------------------------
+
+    frozenset(("duelist", "headhunter")): {
+        "elite_damage_bonus": 0.2
+    },
+
+    frozenset(("duelist", "focus")): {
+        "duelist_accuracy_bonus": 2
+    },
+
+    frozenset(("hunter", "headhunter")): {
+        "wounded_target_bonus": 0.15
+    },
+
+    # -----------------------------
+    # DISRUPTION
+    # -----------------------------
+
+    frozenset(("formation_break", "chain_attack")): {
+        "chain_target_bonus": 1
+    },
+
+    frozenset(("chain_attack", "double_strike")): {
+        "combo_attack_bonus": 1
+    },
+
+    frozenset(("armor_break", "pierce")): {
+        "armor_shred_bonus": 2
+    },
+}
+
+
+bonus_keys = (
+    "crit_multiplier_bonus",
+    "execute_threshold_bonus",
+    "cleave_targets_bonus",
+    "lifesteal_multiplier_bonus",
+    "control_chance_bonus",
+    "debuff_stack_bonus",
+    "extra_attack_chance_bonus",
+
+    "priority_damage_bonus",
+    "armor_ignore_bonus",
+    "mass_control_bonus",
+    "block_bonus",
+    "survival_heal_bonus",
+    "revenge_power_bonus",
+    "frontline_buff_bonus",
+    "berserk_attack_bonus",
+    "explosion_radius_bonus",
+    "formation_panic_bonus",
+    "berserk_heal_bonus",
+    "kill_heal_bonus",
+    "rage_scaling_bonus",
+    "elite_damage_bonus",
+    "duelist_accuracy_bonus",
+    "wounded_target_bonus",
+    "chain_target_bonus",
+    "combo_attack_bonus",
+    "armor_shred_bonus",
+)
+
+def get_synergy_bonus(unit):
+    bonuses = defaultdict(int)
+
+    abilities = unit.abilities
+
+    for pair in combinations(abilities, 2):
+        effect = ABILITY_SYNERGIES.get(frozenset(pair))
+
+        if effect:
+            for k, v in effect.items():
+                bonuses[k] += v
+
+    return bonuses
 
 ABILITY_INFO = {
 
@@ -176,6 +360,7 @@ def hero_powers(hero):
     for x in hero_abilities:
         if x not in hero.abilities:
             hero.abilities[x] = 1
+            hero.synergies = get_synergy_bonus(hero)
             return True
     return False
 
@@ -222,7 +407,6 @@ class Monster:
         self.final = data["final"]
         self.kills = data["kills"]
         self.resist = data["resist"].copy()
-        self.speed = 0
         self.weak_to = data["weak_to"].copy()
         self.xp = data["xp"]
         self.level = data["level"]
@@ -240,6 +424,7 @@ class Monster:
         self.reincarnated = False
         self.stunned_duration = 0
         self.base_name = self.name
+        self.synergies = get_synergy_bonus(self)
 
     def __repr__(self):
         return self.display_name if self.display_name else self.name
@@ -278,6 +463,7 @@ def level_up(unit, num_unit):
                 unit.abilities[can_choose] += 1
             else:
                 unit.abilities[can_choose] = 1
+                unit.synergies = get_synergy_bonus(unit)
         else:
             #custom choose
             print(f"{unit.display_name} currently has {unit.abilities}")
@@ -318,6 +504,7 @@ def level_up(unit, num_unit):
                     unit.abilities[x] += 1
                 else:
                     unit.abilities[x] = 1
+                    unit.synergies = get_synergy_bonus(unit)
             
         
 

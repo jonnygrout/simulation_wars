@@ -37,25 +37,29 @@ def team_num_to_round_print(team_num):
 
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
-def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, Sup_team:int=None, Champion=None, stats:bool=True, Sleep:bool=True, xp:bool=False, Chokepoint:int=False):
+def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, Sup_team:int=None, Champion=None, stats:bool=True, Sleep:bool=True, xp:bool=False, Chokepoint:int=None):
 
     def frontnumbers(team):
         melee_num = 0
+        ranged_num = 0
+
         for x in team:
-            if x.ranged is False:
+            if x.ranged:
+                ranged_num += 1
+            else:
                 melee_num += 1
-        if melee_num > 10:
-            num = round((melee_num*3)**0.6)
+
+        if melee_num > 12:
+            num = round((melee_num * 3) ** 0.6)
+
             if  melee_num < num:
                 num = melee_num
+
+        elif melee_num == 0:
+            num = max(round(ranged_num/2.5), 15)
+
         else:
-            if melee_num == 0:
-                num = 0
-                for x in team:
-                    if x.ranged is True:
-                        num += 1
-            else:
-                num = len(team)
+            num = max(round(melee_num + ranged_num)/4, 10)
         if Chokepoint and num > Chokepoint:
             num = Chokepoint
         return num
@@ -63,30 +67,62 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
     def frontline(team, maxi, teamf=None):
         if teamf is None:
             teamf = set()
-        maxi = max(1, maxi)
-        if Chokepoint and maxi > Chokepoint:
-            maxi = Chokepoint
-        # 1. Remove dead or missing units
-        teamf = {u for u in teamf if u in team and u.health > 0}
 
-        # 2. If too big, trim it
-        if len(teamf) > maxi:
-            teamf = set(random.sample(list(teamf), maxi))
+        if maxi < 1:
+            maxi = 1
 
-        # 3. Fill missing slots
-        needed = maxi - len(teamf)
+        cp = Chokepoint
+        if cp and maxi > cp:
+            maxi = cp
 
-        if needed > 0:
-            melee_pool = [u for u in team if not u.ranged and u not in teamf and u.health > 0]
+        # Fast cleanup without rebuilding if possible
+        remove = []
 
-            if melee_pool:
-                picks = random.sample(melee_pool, min(len(melee_pool), needed))
+        for u in teamf:
+            if not u.health or u not in team:
+                remove.append(u)
+
+        for u in remove:
+            teamf.remove(u)
+
+        size = len(teamf)
+
+        # Trim oversized frontline
+        if size > maxi:
+            teamf = set(random.sample(tuple(teamf), maxi))
+            size = maxi
+
+        needed = maxi - size
+
+        if needed <= 0:
+            return teamf
+
+        melee_pool = []
+        ranged_pool = []
+
+        append_melee = melee_pool.append
+        append_ranged = ranged_pool.append
+
+        for u in team:
+            if not u.health or u in teamf:
+                continue
+
+            if u.ranged:
+                append_ranged(u)
             else:
-                # fallback: allow ranged if no melee
-                pool = [u for u in team if u not in teamf and u.health > 0]
-                picks = random.sample(pool, min(len(pool), needed))
+                append_melee(u)
 
-            teamf |= set(picks)
+        if melee_pool:
+            if len(melee_pool) <= needed:
+                teamf.update(melee_pool)
+            else:
+                teamf.update(random.sample(melee_pool, needed))
+
+        elif ranged_pool:
+            if len(ranged_pool) <= needed:
+                teamf.update(ranged_pool)
+            else:
+                teamf.update(random.sample(ranged_pool, needed))
 
         return teamf
 
@@ -107,11 +143,34 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
             dam *= 1.2
         return dam
         
-    def morale_brake(team1, team2, team1_front, team2_front, maxi):
-        if len(team1) < 10:
-            team2_front = frontline(team2, int(maxi * 1.5), team2_front)
-        if len(team2) < 10:
-            team1_front = frontline(team1, int(maxi * 1.5), team1_front)
+    def compute_frontlines(team1, team2, maxi):
+        t1n = len(team1)
+        t2n = len(team2)
+
+        def base_scale(base, maxi):
+            return base*0.25+maxi*0.75
+
+        # --- base scaling ---
+        t1_maxi = frontnumbers(team1)*0.25+maxi*0.75
+        t2_maxi = min(frontnumbers(team2)*0.25+maxi*0.75, t1_maxi*1.6)
+        t1_maxi = min(t1_maxi, t2_maxi*1.6)
+
+        # --- override rules (small teams break formations) ---
+
+        if t2n <= 4:
+            t1_maxi = int(t2n * 7)  # mid of 6–8x
+        elif t2n < 15:
+            t1_maxi = round(t2n * 2.5)
+
+        if t1n <= 4:
+            t2_maxi = int(t1n * 7)
+        elif t1n < 15:
+            t2_maxi = round(t1n * 2.5)
+
+        # --- final application ---
+        team1_front = frontline(team1, round(t1_maxi))
+        team2_front = frontline(team2, round(t2_maxi))
+
         return team1_front, team2_front
 
     
@@ -122,9 +181,17 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         tot = max(team1_n, team2_n)
         if team1_n > 1.3*team2_n and team2_n != 0:
             ad1 = round(team1_n*0.2)
+            if team1_n > 5*team2_n:
+                ad1 = round(team1_n*2)
+                if team2_n < 13:
+                    ad1 = team2_n * 3
         if team2_n > 1.3*team1_n and team1_n != 0:
             ad2 = round(team2_n*0.2)
-        if random.random() > 0.025:
+            if team2_n > 5*team1_n:
+                ad2 = round(team2_n*2)
+                if team1_n < 13:
+                    ad2 = team1_n * 3
+        if random.random() > 0.03:
             team1_front = frontline(team1, tot+ad1, teamf=team1_front)
             team2_front = frontline(team2, tot+ad2, teamf=team2_front)
         else:
@@ -165,11 +232,11 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
 
     def melee_attack(t1_f, t2_f, t1d:list, t2d:list, t1dead, t2dead, round_logs, rond, damage_events, t1aa=False, t2aa=False):
         ext = 0
-        valid1 = [x for x in t1_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked) and x.ranged == False]
+        valid1 = [x for x in t1_f if x.health > 0 and (x.attack_counter or not x.attacked) and x.ranged is False]
         if not valid1:
             valid1 = [x for x in t1_f if x.health > 0]
             ext += 1
-        valid2 = [x for x in t2_f if x.health > 0 and (x.attack_counter > 0 or not x.attacked) and x.ranged == False]
+        valid2 = [x for x in t2_f if x.health > 0 and (x.attack_counter or not x.attacked) and x.ranged is False]
         if not valid2:
             valid2 = [x for x in t2_f if x.health > 0]
             ext += 1
@@ -219,7 +286,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         return t1d, t2d, t1dead, t2dead, False
 
     def attack(attacker, defender, enemy_front, friendly_front, adset:set, ddset:set, ranged: bool, round_logs, rond, damage_events, ranged_size=None):
-        abilities_used = []
+        randint = random.randint
         stunned = False
         if attacker.attacked == False:
             stunned, adset, ddset = apply_on_turn_start(attacker, adset, ddset, enemy_front, friendly_front, round_logs, rond)
@@ -232,17 +299,17 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
             return 0, adset, ddset
         if ranged == False:
             #24 is the max armor
-            hit_chance = random.randint(-7, 17) + attacker.accuracy
-            if "Grond" in attacker.name:
-                fd = 12
+            hit_chance = randint(-7, 17) + attacker.accuracy
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
             bottom_chance = min(round(-27+(5*attacker.accuracy)-(12.5*(ranged_size**0.35-1))), 9)
-            hit_chance = random.randint(bottom_chance, 19)
-        hit_chance, defender, adset, ddset = apply_on_attack(attacker, defender, hit_chance, adset, ddset, enemy_front, friendly_front, round_logs, rond)
+            hit_chance = randint(bottom_chance, 19)
+        if attacker.abilities or defender.abilities:
+            hit_chance, defender, adset, ddset = apply_on_attack(attacker, defender, hit_chance, adset, ddset, enemy_front, friendly_front, round_logs, rond)
         if hit_chance >= defender.armor:
             tdamage = damage(attacker, defender)
-            tdamage, adset, ddset = apply_on_hit(attacker, defender, tdamage, adset, ddset, enemy_front, friendly_front, round_logs, rond)
+            if attacker.abilities or defender.abilities:
+                tdamage, adset, ddset = apply_on_hit(attacker, defender, tdamage, adset, ddset, enemy_front, friendly_front, round_logs, rond)
             defender.health -= tdamage
             if defender.health <= 0 and defender not in ddset:
                 attacker.kills += 1
@@ -321,7 +388,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         t1d = []
         t2d = []
         minfront = max(1, min(team1fa, team2fa))
-        team1_front, team2_front = morale_brake(team1, team2, team1_front, team2_front, minfront)
+        team1_front, team2_front = compute_frontlines(team1, team2, minfront)
         if rond % 3 == 1 and (team1_ranged or team2_ranged):
             ranged_team_attack(team1, team2_front, t1d, t2dead, round_logs, rond, damage_events)
             ranged_team_attack(team2, team1_front, t2d, t1dead, round_logs, rond, damage_events)
