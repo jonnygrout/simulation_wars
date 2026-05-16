@@ -8,9 +8,9 @@
         "health": 20,
         "name": "Black Numenoreans",
         "power": 11,
-        "abilities": [
-            "execute"
-        ]
+        "abilities": {
+            "hunter": 1
+        }
     },
     "BlackNumenoreanBow": {
         "aainherits": "BlackNumenorean",
@@ -21,35 +21,54 @@
         "name": "Black Numenorean Archer",
         "power": 9,
         "ranged": true,
-        "value": 756
+        "value": 470,
+        "abilities": {
+            "pierce": 1,
+            "assasinate": 1
+        }
     },
     "BlackNumenoreanCaptain": {
         "aainherits": "BlackNumenorean",
         "accuracy": 10,
-        "armor": 17,
+        "armor": 16,
         "final": true,
-        "health": 33,
+        "health": 30,
         "name": "Black Numenorean Captain",
-        "power": 17,
-        "value": 4523,
-        "abilities": [
-            "splash",
-            "fear",
-            "execute"
-        ]
+        "power": 13,
+        "value": 5498,
+        "abilities": {
+            "hunter": 1,
+            "formation_break": 0.75,
+            "thorns": 0.75,
+            "soul_harvest": 0.5
+        }
+    },
+    "BlackNumenoreanDreadKnight": {
+        "aainherits": "BlackNumenorean",
+        "armor": 18,
+        "final": true,
+        "health": 26,
+        "name": "Black Numenorean Dread Knight",
+        "power": 13,
+        "value": 4497,
+        "abilities": {
+            "fear": 1,
+            "hunter": 1,
+            "unyielding": 1
+        }
     },
     "BlackNumenoreanSword": {
         "aainherits": "BlackNumenorean",
         "final": true,
         "name": "Black Numenorean Swordsman",
-        "value": 1132
+        "value": 1402
     },
     "CaveTroll": {
         "aainherits": "Troll",
         "armor": 14,
         "final": true,
         "name": "Cave Troll",
-        "value": 2398
+        "value": 2410
     },
     "Dunedain": {
         "aainherits": "Monster",
@@ -60,17 +79,45 @@
         "health": 13,
         "name": "Dunedain",
         "power": 7,
-        "ranged": true
+        "ranged": true,
+        "abilities": {
+            "stun": 1
+        },
+        "value": 350
+    },
+    "Aragorn": {
+        "aainherits": "Dunedain",
+        "accuracy": 13,
+        "armor": 15,
+        "final": true,
+        "health": 54,
+        "attacks": 3,
+        "name": "Aragorn Telcontar",
+        "power": 11,
+        "value": 4417,
+        "ranged": false,
+        "abilities": {
+            "duelist": 2,
+            "warcry": 2,
+            "focus": 1,
+            "double_strike": 1,
+            "block": 2,
+            "disengage": 1,
+            "formation_break": 1,
+            "chain_attack": 2,
+            "slow": 2,
+            "unyielding": 2
+        }
     },
     "DunedainBow": {
         "aainherits": "Dunedain",
         "final": true,
-        "name": "Dunedain of Arnor",
-        "abilities": [
-            "armor_break",
-            "slow"
-        ],
-        "value": 660
+        "name": "Dunedain of Gondor",
+        "abilities": {
+            "armor_break": 1,
+            "stun": 1
+        },
+        "value": 380
     },
     "DunedainCaptain": {
         "aainherits": "Dunedain",
@@ -80,12 +127,13 @@
         "health": 20,
         "name": "Dunedain Captain",
         "power": 11,
-        "value": 1141,
-        "abilities": [
-            "cripple",
-            "armor_break",
-            "slow"
-        ]
+        "value": 540,
+        "abilities": {
+            "pierce": 1,
+            "stun": 1,
+            "focus": 1,
+            "assasinate": 1
+        }
     },
     "DunedainSword": {
         "aainherits": "Dunedain",
@@ -93,12 +141,13 @@
         "final": true,
         "health": 17,
         "power": 8,
-        "name": "Dunedain of Gondor",
+        "name": "Dunedain of Arnor",
         "ranged": false,
-        "value": 551,
-        "abilities": [
-            "double_strike"
-        ]
+        "value": 571,
+        "abilities": {
+            "double_strike": 1,
+            "focus": 1
+        }
     },
     "Dwarf": {
         "aainherits": "Monster",
@@ -123,22 +172,24 @@
         "aainherits": "Ents",
         "final": true,
         "name": "Ent",
-        "value": 2519
+        "value": 3432
     },
     "EntCaptain": {
         "aainherits": "Ents",
         "armor": 11,
         "final": true,
-        "health": 54,
-        "name": "Ent Leader",
-        "value": 4751,
-        "abilities": [
-            "regenerate",
-            "cleave",
-            "armor_break",
-            "cripple",
-            "double_strike"
-        ]
+        "health": 51,
+        "name": "Fangorn",
+        "value": 6883,
+        "power": 21,
+        "abilities": {
+            "regenerate": 1,
+            "cleave": 1,
+            "revenge": 1,
+            "cripple": 1,
+            "formation_break": 1,
+            "berserk": 1
+        }
     },
     "Ents": {
         "aainherits": "Monster",
@@ -152,10 +203,30 @@
         "weak_to": [
             "fire"
         ],
-        "abilities": [
-            "regenerate",
-            "cleave"
-        ]
+        "abilities": {
+            "regenerate": 1,
+            "cleave": 1,
+            "berserk": 1
+        }
+    },
+    "FellBeast": {
+        "aainherits": "Ringwraith",
+        "final": true,
+        "name": "Fell Beast",
+        "armor": 9,
+        "accuracy": 8,
+        "health": 32,
+        "power": 10,
+        "resist": [],
+        "attacks": 1,
+        "value": 3962,
+        "abilities": {
+            "fear": 2,
+            "dread": 1,
+            "formation_break": 1,
+            "focus": 1,
+            "splash": 2
+        }
     },
     "Goblin": {
         "aainherits": "Orc",
@@ -166,6 +237,20 @@
         "name": "Goblins",
         "power": 2
     },
+    "GoblinCaveBurrower": {
+        "aainherits": "Goblin",
+        "accuracy": 4,
+        "armor": 8,
+        "final": true,
+        "health": 9,
+        "name": "Goblin Cave Burrower",
+        "power": 5,
+        "value": 157,
+        "abilities": {
+            "formation_break": 1,
+            "disengage": 1
+        }
+    },
     "GoblinBow": {
         "aainherits": "Goblin",
         "accuracy": 1,
@@ -174,7 +259,7 @@
         "health": 3,
         "name": "Goblin Archer",
         "ranged": true,
-        "value": 38,
+        "value": 180,
         "armor": 2
     },
     "GoblinCaptain": {
@@ -185,23 +270,40 @@
         "health": 14,
         "name": "Goblin King",
         "power": 8,
-        "value": 199,
-        "abilities": [
-            "crit",
-            "cripple"
-        ]
+        "value": 220,
+        "abilities": {
+            "crit": 1,
+            "berserk": 1
+        }
     },
     "GoblinSword": {
         "aainherits": "Goblin",
         "final": true,
         "name": "Goblin Swordsman",
-        "value": 47
+        "value": 48
     },
     "Gondorian": {
         "aainherits": "Monster",
         "armor": 10,
         "final": false,
         "name": "Gondorians"
+    },
+    "Trebuchet": {
+        "aainherits": "Gondorian",
+        "accuracy": 7,
+        "armor": 4,
+        "final": true,
+        "ranged": true,
+        "damage_type": "smash",
+        "health": 20,
+        "name": "Trebuchet",
+        "power": 18,
+        "value": 18707,
+        "abilities": {
+            "splash": 3,
+            "formation_break": 1,
+            "cripple": 1
+        }
     },
     "GondorianBow": {
         "aainherits": "Gondorian",
@@ -213,7 +315,7 @@
         "name": "Gondorian Archer",
         "power": 4,
         "ranged": true,
-        "value": 301
+        "value": 220
     },
     "GondorianCitadelGuard": {
         "aainherits": "Gondorian",
@@ -224,12 +326,14 @@
         "health": 17,
         "name": "Gondorian Citadel Guard",
         "power": 7,
-        "value": 620,
-        "abilities": [
-            "block",
-            "double_strike",
-            "stun"
-        ]
+        "value": 588,
+        "damage_type": "stab",
+        "abilities": {
+            "block": 1,
+            "double_strike": 1,
+            "duelist": 1,
+            "focus": 1
+        }
     },
     "GondorianCaptain": {
         "aainherits": "Gondorian",
@@ -240,11 +344,11 @@
         "health": 15,
         "name": "Gondorian Captain",
         "power": 8,
-        "value": 549,
-        "abilities": [
-            "block",
-            "double_strike"
-        ]
+        "value": 585,
+        "abilities": {
+            "block": 1,
+            "stun": 1
+        }
     },
     "GondorianSpear": {
         "aainherits": "Gondorian",
@@ -279,7 +383,7 @@
         "name": "Haradrim Archer",
         "power": 5,
         "ranged": true,
-        "value": 314
+        "value": 220
     },
     "HaradrimCaptain": {
         "aainherits": "Haradrim",
@@ -290,10 +394,11 @@
         "health": 19,
         "name": "Haradrim Captain",
         "power": 10,
-        "value": 538,
-        "abilities": [
-            "execute"
-        ]
+        "value": 594,
+        "abilities": {
+            "crit": 1,
+            "headhunter": 1
+        }
     },
     "HaradrimMumakil": {
         "aainherits": "Haradrim",
@@ -308,11 +413,12 @@
         "resist": [
             "slash"
         ],
-        "value": 5809,
-        "abilities": [
-            "splash",
-            "berserk"
-        ]
+        "value": 5412,
+        "abilities": {
+            "splash": 1,
+            "fear": 1,
+            "unyielding": 1
+        }
     },
     "HaradrimSpear": {
         "aainherits": "Haradrim",
@@ -321,13 +427,13 @@
         "final": true,
         "name": "Haradrim Spearman",
         "power": 7,
-        "value": 137
+        "value": 138
     },
     "HaradrimSword": {
         "aainherits": "Haradrim",
         "final": true,
         "name": "Haradrim Swordsman",
-        "value": 113
+        "value": 112
     },
     "HighElf": {
         "aainherits": "Elf",
@@ -336,6 +442,27 @@
         "name": "High Elves",
         "power": 9,
         "health": 16
+    },
+    "Gil-galad": {
+        "aainherits": "HighElf",
+        "accuracy": 15,
+        "armor": 18,
+        "health": 58,
+        "final": true,
+        "name": "Gil-galad",
+        "power": 16,
+        "attacks": 5,
+        "abilities": {
+            "double_strike": 3,
+            "duelist": 3,
+            "slow": 2,
+            "warcry": 1,
+            "chain_attack": 2,
+            "disengage": 1,
+            "formation_break": 1,
+            "focus": 1
+        },
+        "value": 44966
     },
     "HighElfBow": {
         "aainherits": "HighElf",
@@ -347,7 +474,7 @@
         "name": "High Elven Archer",
         "power": 8,
         "ranged": true,
-        "value": 654
+        "value": 340
     },
     "HighElfCaptain": {
         "aainherits": "HighElf",
@@ -358,11 +485,12 @@
         "health": 25,
         "name": "High Elven Captain",
         "power": 11,
-        "value": 1956,
-        "abilities": [
-            "block",
-            "stun"
-        ]
+        "value": 2217,
+        "abilities": {
+            "double_strike": 1,
+            "slow": 1,
+            "focus": 1
+        }
     },
     "HighElfCavalry": {
         "aainherits": "HighElf",
@@ -371,7 +499,10 @@
         "health": 21,
         "name": "High Elven Cavalry",
         "power": 11,
-        "value": 992
+        "value": 1121,
+        "abilities": {
+            "crit": 1
+        }
     },
     "HighElfSpear": {
         "aainherits": "HighElf",
@@ -382,13 +513,42 @@
         "final": true,
         "name": "High Elven Spearman",
         "power": 10,
-        "value": 699
+        "value": 717
+    },
+    "HighElfBladeDancer": {
+        "aainherits": "HighElf",
+        "armor": 11,
+        "final": true,
+        "name": "High Elven Blade Dancer",
+        "power": 7,
+        "attacks": 3,
+        "abilities": {
+            "double_strike": 2,
+            "chain_attack": 2,
+            "duelist": 3,
+            "focus": 1
+        },
+        "value": 727
+    },
+    "HighElfSentinel": {
+        "aainherits": "HighElf",
+        "armor": 14,
+        "health": 17,
+        "final": true,
+        "name": "High Elven Sentinel",
+        "power": 10,
+        "abilities": {
+            "shieldwall": 1,
+            "slow": 1,
+            "focus": 1
+        },
+        "value": 966
     },
     "HighElfSwords": {
         "aainherits": "HighElf",
         "final": true,
         "name": "High Elven Swordsman",
-        "value": 496
+        "value": 500
     },
     "HillTroll": {
         "aainherits": "Troll",
@@ -396,7 +556,21 @@
         "final": true,
         "health": 53,
         "name": "Hill Troll",
-        "value": 1991
+        "value": 1956
+    },
+    "Mumakil_baby": {
+        "aainherits": "HaradrimMumakil",
+        "accuracy": 5,
+        "armor": 11,
+        "attacks": 1,
+        "final": true,
+        "health": 19,
+        "power": 7,
+        "name": "Baby Oliphaunt",
+        "value": 100,
+        "abilities": {
+            "disengage": 1
+        }
     },
     "Monster": {
         "aainherits": null,
@@ -417,15 +591,55 @@
         "speed": 0,
         "value": 64,
         "weak_to": [],
-        "ability": [],
-        "abilities": [],
+        "abilities": {},
         "level": 1,
         "xp": 0
+    },
+    "Wizard": {
+        "aainherits": "Monster",
+        "final": false,
+        "accuracy": 13,
+        "armor": 15,
+        "attacks": 3,
+        "damage_type": "radiant",
+        "health": 65,
+        "power": 14,
+        "abilities": {
+            "warcry": 1,
+            "focus": 1,
+            "fear": 1,
+            "reincarnate": 2,
+            "splash": 1,
+            "disengage": 1,
+            "slow": 1
+        },
+        "name": "Wizards"
+    },
+    "Gandalf": {
+        "aainherits": "Wizard",
+        "final": true,
+        "name": "Gandalf",
+        "value": 6410
     },
     "MordorOrc": {
         "aainherits": "Orc",
         "final": false,
         "name": "Mordor Orcs"
+    },
+    "Grond": {
+        "aainherits": "MordorOrc",
+        "accuracy": 3,
+        "armor": 20,
+        "final": true,
+        "health": 70,
+        "name": "Grond",
+        "power": 25,
+        "value": 16600,
+        "abilities": {
+            "formation_break": 4,
+            "cleave": 2,
+            "dread": 1
+        }
     },
     "MordorOrcBow": {
         "aainherits": "MordorOrc",
@@ -437,7 +651,7 @@
         "name": "Mordor Orc Archer",
         "power": 4,
         "ranged": true,
-        "value": 301
+        "value": 220
     },
     "MordorOrcCaptain": {
         "aainherits": "MordorOrc",
@@ -447,10 +661,24 @@
         "health": 17,
         "name": "Mordor Orc Captain",
         "power": 9,
-        "value": 235,
-        "abilities": [
-            "fear"
-        ]
+        "value": 276,
+        "abilities": {
+            "execute": 1,
+            "fear": 1
+        }
+    },
+    "MordorOrcDrummer": {
+        "aainherits": "MordorOrc",
+        "accuracy": 2,
+        "armor": 9,
+        "final": true,
+        "health": 14,
+        "name": "Mordor Orc Drummer",
+        "power": 5,
+        "value": 266,
+        "abilities": {
+            "warcry": 1
+        }
     },
     "MordorOrcSpear": {
         "aainherits": "MordorOrc",
@@ -459,7 +687,7 @@
         "damage_type": "stab",
         "final": true,
         "name": "Mordor Orc Spearman",
-        "value": 113
+        "value": 112
     },
     "MordorOrcSword": {
         "aainherits": "MordorOrc",
@@ -475,11 +703,29 @@
         "health": 22,
         "name": "Mordor Orc Warg Rider",
         "power": 7,
-        "value": 365,
+        "value": 409,
         "attacks": 2,
-        "abilities": [
-            "berserk"
-        ]
+        "abilities": {
+            "berserk": 1,
+            "slow": 1
+        }
+    },
+    "MorgulStalker": {
+        "aainherits": "Ringwraith",
+        "accuracy": 9,
+        "armor": 11,
+        "final": true,
+        "health": 11,
+        "name": "Morgul Stalker",
+        "power": 13,
+        "value": 1301,
+        "attacks": 1,
+        "abilities": {
+            "assasinate": 3,
+            "crit": 1,
+            "soul_harvest": 1,
+            "dread": 1
+        }
     },
     "MountainDwarf": {
         "aainherits": "Dwarf",
@@ -491,21 +737,98 @@
         "aainherits": "MountainDwarf",
         "final": true,
         "name": "Mountain Dwarven Axeman",
-        "value": 322
+        "value": 324
     },
     "MountainDwarfCaptain": {
         "aainherits": "MountainDwarf",
         "accuracy": 7,
-        "armor": 19,
+        "armor": 17,
         "attacks": 2,
         "final": true,
         "health": 26,
         "name": "Mountain Dwarf Captain",
         "power": 10,
-        "value": 2511,
-        "abilities": [
-            "block"
-        ]
+        "value": 1971,
+        "abilities": {
+            "shieldwall": 1,
+            "chain_attack": 1,
+            "revenge": 1
+        }
+    },
+    "Durin": {
+        "aainherits": "MountainDwarf",
+        "accuracy": 11,
+        "armor": 21,
+        "final": true,
+        "health": 80,
+        "name": "Durin the Deathless",
+        "damage_type": "smash",
+        "power": 14,
+        "value": 40250,
+        "attacks": 4,
+        "abilities": {
+            "shieldwall": 2,
+            "block": 1,
+            "revenge": 1,
+            "unyielding": 2,
+            "warcry": 3,
+            "focus": 1,
+            "chain_attack": 1,
+            "disengage": 1,
+            "formation_break": 4
+        }
+    },
+    "ThorinOakenshield": {
+        "aainherits": "MountainDwarf",
+        "accuracy": 11,
+        "armor": 18,
+        "final": true,
+        "health": 56,
+        "name": "Thorin Oakenshield",
+        "damage_type": "smash",
+        "power": 12,
+        "value": 14980,
+        "attacks": 3,
+        "abilities": {
+            "crit": 1,
+            "revenge": 1,
+            "warcry": 1,
+            "shieldwall": 1,
+            "focus": 1,
+            "disengage": 1,
+            "formation_break": 2
+        }
+    },
+    "MountainDwarfWarHorner": {
+        "aainherits": "MountainDwarf",
+        "accuracy": 5,
+        "armor": 13,
+        "final": true,
+        "health": 14,
+        "name": "Mountain Dwarf War Horner",
+        "power": 7,
+        "value": 800,
+        "abilities": {
+            "warcry": 2,
+            "shieldwall": 1,
+            "disengage": 1
+        }
+    },
+    "MountainDwarfIronbreaker": {
+        "aainherits": "MountainDwarf",
+        "accuracy": 6,
+        "armor": 15,
+        "final": true,
+        "health": 20,
+        "name": "Mountain Dwarf Ironbreaker",
+        "damage_type": "smash",
+        "power": 10,
+        "value": 785,
+        "abilities": {
+            "block": 2,
+            "unyielding": 2,
+            "thorns": 1
+        }
     },
     "MountainDwarfChariot": {
         "aainherits": "MountainDwarf",
@@ -514,7 +837,10 @@
         "health": 32,
         "name": "Mountain Dwarf Chariot",
         "power": 11,
-        "value": 1075
+        "value": 1182,
+        "abilities": {
+            "stun": 1
+        }
     },
     "MountainDwarfCrossbow": {
         "aainherits": "MountainDwarf",
@@ -526,16 +852,33 @@
         "name": "Mountain Dwarf Crossbowman",
         "power": 8,
         "ranged": true,
-        "value": 423
+        "value": 260
     },
     "MountainDwarfShield": {
         "aainherits": "MountainDwarf",
-        "armor": 18,
+        "armor": 17,
         "damage_type": "smash",
         "final": true,
         "name": "Mountain Dwarf Shieldman",
         "power": 5,
-        "value": 384
+        "abilities": {
+            "block": 1
+        },
+        "value": 367
+    },
+    "MountainDwarfDreadnought": {
+        "aainherits": "MountainDwarf",
+        "armor": 18,
+        "damage_type": "smash",
+        "final": true,
+        "name": "Mountain Dwarf Dreadnought",
+        "power": 6,
+        "health": 20,
+        "abilities": {
+            "fear": 1,
+            "shieldwall": 1
+        },
+        "value": 659
     },
     "MountainTroll": {
         "aainherits": "Troll",
@@ -544,21 +887,30 @@
         "final": true,
         "name": "Mountain Troll",
         "power": 24,
-        "value": 2941
+        "value": 3119
     },
     "Nazgul": {
         "aainherits": "Ringwraith",
         "final": true,
         "name": "Nazgul",
-        "value": 2313
+        "value": 3054
     },
     "NazgulMounted": {
         "aainherits": "Ringwraith",
         "final": true,
         "name": "Mounted Nazgul",
         "health": 31,
-        "power": 13,
-        "value": 2842
+        "power": 12,
+        "value": 5760,
+        "abilities": {
+            "lifesteal": 1,
+            "fear": 1,
+            "unyielding": 1,
+            "headhunter": 0.5,
+            "formation_break": 2,
+            "focus": 1,
+            "splash": 0.7
+        }
     },
     "Numenorean": {
         "aainherits": "Monster",
@@ -569,9 +921,9 @@
         "health": 24,
         "name": "Numenoreans",
         "power": 8,
-        "abilities": [
-            "block"
-        ]
+        "abilities": {
+            "block": 1
+        }
     },
     "NumenoreanBow": {
         "aainherits": "Numenorean",
@@ -583,7 +935,10 @@
         "name": "Numenorean Archer",
         "power": 6,
         "ranged": true,
-        "value": 763
+        "value": 350,
+        "abilities": {
+            "stun": 1
+        }
     },
     "NumenoreanCaptain": {
         "aainherits": "Numenorean",
@@ -593,12 +948,13 @@
         "health": 36,
         "name": "Numenorean Captain",
         "power": 11,
-        "value": 4461,
-        "abilities": [
-            "double_strike",
-            "block",
-            "stun"
-        ]
+        "value": 5558,
+        "abilities": {
+            "double_strike": 1,
+            "block": 1,
+            "focus": 1,
+            "stun": 1
+        }
     },
     "NumenoreanCavalry": {
         "aainherits": "Numenorean",
@@ -607,11 +963,11 @@
         "health": 32,
         "name": "Numenorean Cavalry",
         "power": 12,
-        "value": 2529,
-        "abilities": [
-            "stun",
-            "crit"
-        ]
+        "value": 2729,
+        "abilities": {
+            "stun": 1,
+            "chain_attack": 1
+        }
     },
     "NumenoreanSpear": {
         "aainherits": "Numenorean",
@@ -621,13 +977,16 @@
         "name": "Numenorean Spearman",
         "power": 9,
         "health": 26,
-        "value": 1494
+        "value": 1563,
+        "abilities": {
+            "double_strike": 1
+        }
     },
     "NumenoreanSword": {
         "aainherits": "Numenorean",
         "final": true,
         "name": "Numenorean Swordsman",
-        "value": 1335
+        "value": 1382
     },
     "Orc": {
         "aainherits": "Monster",
@@ -637,22 +996,25 @@
         "health": 12,
         "name": "Orcs"
     },
-    "RingWraithCaptain": {
+    "RingwraithCaptain": {
         "aainherits": "Ringwraith",
-        "accuracy": 13,
-        "armor": 19,
+        "accuracy": 11,
+        "armor": 16,
         "attacks": 3,
         "final": true,
-        "health": 36,
+        "health": 33,
         "name": "Witch-King of Angmar",
-        "power": 14,
-        "value": 52447,
-        "abilities": [
-            "lifesteal",
-            "cripple",
-            "fear",
-            "execute"
-        ]
+        "power": 13,
+        "value": 117255,
+        "abilities": {
+            "explode": 1,
+            "assasinate": 1,
+            "lifesteal": 1,
+            "terror": 1,
+            "fear": 2,
+            "dread": 1,
+            "formation_break": 1
+        }
     },
     "Ringwraith": {
         "aainherits": "Monster",
@@ -670,16 +1032,19 @@
             "slash",
             "necrotic"
         ],
-        "abilities": [
-            "lifesteal",
-            "fear"
-        ]
+        "abilities": {
+            "lifesteal": 1,
+            "armor_break": 1,
+            "terror": 1,
+            "unyielding": 1,
+            "duelist": 1
+        }
     },
     "Rohirrim": {
         "aainherits": "Eorlingas",
         "final": true,
         "name": "Rohirrim Cavalry",
-        "value": 264
+        "value": 265
     },
     "RohirrimCaptain": {
         "aainherits": "Eorlingas",
@@ -690,11 +1055,78 @@
         "health": 20,
         "power": 13,
         "name": "Rohirrim Captain",
-        "value": 1540,
-        "abilities": [
-            "cleave",
-            "crit"
-        ]
+        "value": 1837,
+        "abilities": {
+            "cleave": 1,
+            "stun": 1,
+            "crit": 1
+        }
+    },
+    "RoyalHorseArcher": {
+        "aainherits": "Eorlingas",
+        "accuracy": 6,
+        "armor": 7,
+        "attacks": 2,
+        "final": true,
+        "health": 11,
+        "power": 7,
+        "ranged": true,
+        "name": "Royal Horse Archer",
+        "value": 1837,
+        "abilities": {
+            "slow": 1,
+            "disengage": 1
+        }
+    },
+    "OathboundRider": {
+        "aainherits": "Eorlingas",
+        "accuracy": 8,
+        "armor": 11,
+        "attacks": 2,
+        "final": true,
+        "health": 14,
+        "power": 10,
+        "name": "Oathbound Death Rider",
+        "value": 803,
+        "abilities": {
+            "crit": 1,
+            "berserk": 2,
+            "revenge": 1,
+            "formation_break": 0.4
+        }
+    },
+    "TrollSoulCrusher": {
+        "aainherits": "Troll",
+        "accuracy": 6,
+        "armor": 10,
+        "final": true,
+        "health": 22,
+        "name": "Soul Crusher",
+        "power": 19,
+        "value": 1804,
+        "abilities": {
+            "cleave": 1,
+            "formation_break": 3,
+            "splash": 1,
+            "terror": 1,
+            "fear": 2
+        }
+    },
+    "SwanKnight": {
+        "aainherits": "Gondorian",
+        "accuracy": 5,
+        "armor": 13,
+        "attacks": 2,
+        "final": true,
+        "health": 17,
+        "name": "Swan Knight of Dol Amroth",
+        "power": 9,
+        "value": 672,
+        "abilities": {
+            "crit": 1,
+            "stun": 1,
+            "focus": 1
+        }
     },
     "Eorlingas": {
         "aainherits": "Monster",
@@ -704,9 +1136,52 @@
         "health": 15,
         "name": "Eorlingas",
         "power": 9,
-        "abilities": [
-            "crit"
-        ]
+        "value": 1400,
+        "abilities": {
+            "crit": 1
+        }
+    },
+    "HelmHammerhand": {
+        "aainherits": "Eorlingas",
+        "accuracy": 10,
+        "armor": 17,
+        "attacks": 3,
+        "final": true,
+        "health": 60,
+        "power": 17,
+        "name": "Helm Hammerhand",
+        "value": 17990,
+        "abilities": {
+            "splash": 2,
+            "berserk": 1,
+            "fear": 3,
+            "unyielding": 2,
+            "stun": 1,
+            "crit": 2,
+            "disengage": 1,
+            "formation_break": 3
+        }
+    },
+    "Eorl": {
+        "aainherits": "Eorlingas",
+        "accuracy": 13,
+        "armor": 17,
+        "attacks": 3,
+        "final": true,
+        "health": 48,
+        "power": 14,
+        "name": "Eorl the Young",
+        "value": 140700,
+        "abilities": {
+            "cleave": 1,
+            "stun": 1,
+            "crit": 2,
+            "focus": 1,
+            "chain_attack": 3,
+            "warcry": 2,
+            "disengage": 1,
+            "formation_break": 1
+        }
     },
     "Troll": {
         "aainherits": "Monster",
@@ -718,9 +1193,9 @@
         "health": 50,
         "name": "Trolls",
         "power": 22,
-        "abilities": [
-            "cleave"
-        ]
+        "abilities": {
+            "cleave": 1
+        }
     },
     "TrollCaptain": {
         "aainherits": "Troll",
@@ -730,13 +1205,13 @@
         "health": 70,
         "name": "Troll King",
         "power": 30,
-        "value": 7573,
-        "abilities": [
-            "cleave",
-            "berserk",
-            "fear",
-            "splash"
-        ]
+        "value": 8447,
+        "abilities": {
+            "cleave": 1,
+            "berserk": 1,
+            "formation_break": 1,
+            "splash": 1
+        }
     },
     "Troops": {
         "aainherits": "Monster",
@@ -761,11 +1236,12 @@
         "health": 18,
         "name": "Uruk Hai Captain",
         "power": 9,
-        "value": 764,
-        "abilities": [
-            "armor_break",
-            "crit"
-        ]
+        "value": 1049,
+        "abilities": {
+            "block": 1,
+            "hunter": 1,
+            "armor_break": 1
+        }
     },
     "UrukHaiCrossbow": {
         "aainherits": "UrukHai",
@@ -777,7 +1253,7 @@
         "name": "Uruk Hai Crossbowman",
         "power": 6,
         "ranged": true,
-        "value": 314
+        "value": 230
     },
     "UrukHaiSpear": {
         "aainherits": "UrukHai",
@@ -791,7 +1267,7 @@
         "aainherits": "UrukHai",
         "final": true,
         "name": "Uruk Hai Swordsman",
-        "value": 147
+        "value": 146
     },
     "UrukHaiWarg": {
         "aainherits": "UrukHai",
@@ -802,11 +1278,11 @@
         "attacks": 2,
         "name": "Uruk Hai Warg Rider",
         "power": 9,
-        "value": 647,
-        "abilities": [
-            "berserk",
-            "crit"
-        ]
+        "value": 733,
+        "abilities": {
+            "berserk": 1,
+            "crit": 1
+        }
     },
     "VolcanoDwarf": {
         "aainherits": "Dwarf",
@@ -820,16 +1296,32 @@
         "resist": [
             "fire"
         ],
-        "abilities": [
-            "crit"
-        ]
+        "abilities": {
+            "berserk": 2,
+            "crit": 1
+        }
     },
     "VolcanoDwarfBroadsword": {
         "aainherits": "VolcanoDwarf",
         "damage_type": "fire",
         "final": true,
         "name": "Volcano Dwarven Berserker",
-        "value": 624
+        "value": 673
+    },
+    "VolcanoDwarfDemolisher": {
+        "aainherits": "VolcanoDwarf",
+        "armor": 10,
+        "damage_type": "fire",
+        "final": true,
+        "health": 16,
+        "name": "Volcano Dwarven Demolisher",
+        "power": 12,
+        "value": 672,
+        "abilities": {
+            "berserk": 2,
+            "crit": 1,
+            "explode": 2
+        }
     },
     "VolcanoDwarfCaptain": {
         "aainherits": "VolcanoDwarf",
@@ -841,10 +1333,13 @@
         "health": 22,
         "name": "Volcano Dwarven Captain",
         "power": 14,
-        "value": 1877,
-        "abilities": [
-            "berserk"
-        ]
+        "value": 3173,
+        "abilities": {
+            "berserk": 2,
+            "crit": 2,
+            "splash": 1,
+            "thorns": 1
+        }
     },
     "WoodElf": {
         "aainherits": "Elf",
@@ -854,14 +1349,53 @@
         "health": 11,
         "power": 6,
         "name": "Wood Elves",
-        "ranged": true
+        "abilities": {
+            "pierce": 1
+        },
+        "ranged": true,
+        "value": 330
+    },
+    "WoodElfShadowArcher": {
+        "aainherits": "WoodElf",
+        "accuracy": 9,
+        "final": false,
+        "armor": 8,
+        "health": 10,
+        "power": 9,
+        "name": "Wood Elven Shadow Archer",
+        "abilities": {
+            "pierce": 2,
+            "assasinate": 1,
+            "hunter": 1
+        },
+        "ranged": true,
+        "value": 1450
     },
     "WoodElfBow": {
         "aainherits": "WoodElf",
         "damage_type": "stab",
         "final": true,
         "name": "Wood Elven Archer",
-        "value": 622
+        "value": 340
+    },
+    "LegolasGreenleaf": {
+        "aainherits": "WoodElf",
+        "armor": 14,
+        "accuracy": 14,
+        "attacks": 4,
+        "final": true,
+        "health": 34,
+        "name": "Legolas Greenleaf",
+        "power": 11,
+        "value": 11400,
+        "abilities": {
+            "pierce": 1,
+            "chain_attack": 2,
+            "hunter": 1,
+            "focus": 1,
+            "disengage": 1,
+            "double_strike": 1
+        }
     },
     "WoodElfCaptain": {
         "aainherits": "WoodElf",
@@ -872,10 +1406,13 @@
         "health": 14,
         "name": "Wood Elven Captain",
         "power": 9,
-        "value": 1135,
-        "abilities": [
-            "execute"
-        ]
+        "value": 900,
+        "abilities": {
+            "pierce": 1,
+            "chain_attack": 1,
+            "hunter": 1,
+            "focus": 1
+        }
     },
     "WoodElfSwords": {
         "aainherits": "WoodElf",
@@ -883,7 +1420,7 @@
         "final": true,
         "name": "Wood Elven Swordsman",
         "ranged": false,
-        "value": 441,
+        "value": 472,
         "health": 14,
         "power": 8,
         "accuracy": 8

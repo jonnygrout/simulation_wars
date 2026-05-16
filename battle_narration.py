@@ -1,16 +1,9 @@
 from collections import Counter, defaultdict
 import random
 
-
-def summarize_round(
-    rond,
-    team1,
-    team2,
-    team1_dead,
-    team2_dead,
-    damage_events,
-    round_logs
-):
+last_kill_index = 0
+def summarize_round(rond, team1, team2, team1_dead, team2_dead, damage_events, round_logs):
+    global last_kill_index
     """
     Creates cinematic narration for a battle round.
 
@@ -93,7 +86,7 @@ def summarize_round(
     # -------------------------------------------------
 
     kill_counter = defaultdict(int)
-
+    new_events = damage_events[last_kill_index:]
     for e in damage_events:
         attacker = e["attacker"]
 
@@ -101,17 +94,26 @@ def summarize_round(
             kill_counter[attacker.display_name] += 1
 
     for attacker_name, kills in kill_counter.items():
-        if kills >= 3:
+        if kills >= 4:
             events.append(
                 f"{attacker_name} carves through the battlefield, slaying {kills} foes."
             )
+    last_kill_index = len(damage_events)
+
+    # -------------------------------------------------
+    # ABILITIES
+    # -------------------------------------------------
+    for x in events:
+        if "!!" in x:
+            events.remove(x)
+            events.append(x)
 
     # -------------------------------------------------
     # MASSIVE DAMAGE EVENTS
     # -------------------------------------------------
 
     for e in damage_events:
-        if e["damage"] >= 35:
+        if e["damage"] >= 25:
 
             attacker = e["attacker"]
             defender = e["defender"]

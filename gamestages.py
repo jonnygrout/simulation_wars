@@ -19,7 +19,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
 
     # reward
-    reward = roundval(enemy_team, 0.25)
+    reward = roundval(enemy_team, 0.15)
 
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)
@@ -57,7 +57,7 @@ def make_region(name, fights, multipliers, forbiden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.56-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=forbiden, xp=True, narration=True)
+                    ca.battlesetup(t, roundval(ca.teamadd(set(), fights[i]), (0.53-i/10)), ca.teamadd(set(), fights[i]), 0, forbiden=list(forbiden) if forbiden else None, xp=True, narration=True)
                 ),
                 fights[i],
                 team,
@@ -72,15 +72,15 @@ def make_region(name, fights, multipliers, forbiden=None):
     text_assemble(name, fights, text)
 
     return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
-#not updated
+
 def Khazad_dum():
     return make_region(
         "Khazad-dum",
         [
-            {"MountainDwarfAxe":5, "MountainDwarfShield":5},
-            {"MountainDwarfAxe":20, "MountainDwarfCrossbow":5, "VolcanoDwarfBroadsword":20},
-            {"MountainDwarfChariot":5, "MountainDwarfAxe":45, "MountainDwarfCrossbow":15},
-            {"MountainDwarfChariot":20, "MountainDwarfAxe":150, "MountainDwarfCaptain":5, "MountainDwarfCrossbow":15, "VolcanoDwarfCaptain":5}
+            {"MountainDwarfAxe":15, "MountainDwarfShield":10},
+            {"MountainDwarfAxe":30, "MountainDwarfCrossbow":10, "VolcanoDwarfBroadsword":20},
+            {"MountainDwarfWarHorner":10, "MountainDwarfCaptain":5, "MountainDwarfChariot":10, "MountainDwarfAxe":60, "MountainDwarfCrossbow":20, "VolcanoDwarfBroadsword":20},
+            {"MountainDwarfDreadnought":20, "MountainDwarfIronbreaker":35, "MountainDwarfWarHorner":20, "ThorinOakenshield":2, "MountainDwarfChariot":25, "MountainDwarfAxe":200, "MountainDwarfCaptain":10, "MountainDwarfCrossbow":15, "VolcanoDwarfCaptain":8, "VolcanoDwarfBroadsword":30}
         ],
         [1.00, 0.9, 0.8, 0.7],
         ["MountainDwarf", "VolcanoDwarf"]
@@ -90,8 +90,8 @@ def Numenor():
     return make_region(
         "Numenor",
         [
-            {"NumenoreanBow": 5, "NumenoreanSpear": 10, "NumenoreanSword": 10}, 
-            {"NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 30}, 
+            {"NumenoreanBow": 5, "NumenoreanSpear": 15, "NumenoreanSword": 10}, 
+            {"NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 35}, 
             {"NumenoreanCaptain": 2, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100}, 
             {"NumenoreanCaptain": 5, "NumenoreanBow": 30, "NumenoreanCavalry": 35, "NumenoreanSpear": 300}
         ],
@@ -103,10 +103,10 @@ def Gondor():
     return make_region(
         "Gondor",
         [
-            {"GondorianBow":10, "GondorianSpear":15, "GondorianSword":10},
-            {"GondorianBow":25, "GondorianSpear":60},
-            {"GondorianBow":30, "GondorianCaptain":5, "GondorianSword":200},
-            {"GondorianCaptain":10, "GondorianBow":50, "GondorianSpear":70, "GondorianSword":300}
+            {"GondorianBow":10, "GondorianSpear":25, "GondorianSword":10},
+            {"GondorianBow":25, "GondorianSpear":100},
+            {"GondorianBow":30, "GondorianCaptain":5, "GondorianSword":300, "Trebuchet": 2},
+            {"GondorianCaptain":20, "GondorianBow":100, "GondorianSpear":120, "GondorianSword":600, "Trebuchet": 10}
         ],
         [1.66, 1.33, 1, 0.88],
         ["Gondorian"]
@@ -117,9 +117,10 @@ def Rohan():
     return make_region(
         "Rohan",
         [
-            {"Rohirrim":20},
-            {"Rohirrim":30, "RohirrimCaptain":2},
-            {"Rohirrim":100, "RohirrimCaptain":3, "Ent":1}
+            {"Rohirrim":30},
+            {"Rohirrim":100, "RohirrimCaptain":3, "RoyalHorseArcher":15},
+            {"Rohirrim":300, "RohirrimCaptain":5, "Ent":2, "Eorl":1, "RoyalHorseArcher":20, "OathboundRider":20},
+            {"Rohirrim":500, "RohirrimCaptain":10, "Ent":2, "Eorl":1, "HelmHammerhand":2, "RoyalHorseArcher":30, "OathboundRider":50}
         ],
         [1.66, 1.22, 0.88],
         ["Eorlingas", "Ents"]
@@ -130,10 +131,10 @@ def IsenGuard():
     return make_region(
         "IsenGuard",
         [
-            {"UrukHaiSpear":10, "UrukHaiSword":8},
-            {"UrukHaiSpear":25, "UrukHaiCrossbow":5, "UrukHaiWarg":5},
-            {"UrukHaiSword":80, "UrukHaiCaptain":1, "UrukHaiCrossbow":20},
-            {"UrukHaiCaptain":5, "UrukHaiWarg":30, "UrukHaiCrossbow":50, "UrukHaiSpear":200}
+            {"UrukHaiSpear":20, "UrukHaiSword":10},
+            {"UrukHaiSpear":35, "UrukHaiCrossbow":15, "UrukHaiWarg":15},
+            {"UrukHaiSword":110, "UrukHaiCaptain":3, "UrukHaiCrossbow":25, "UrukHaiWarg":20},
+            {"UrukHaiCaptain":10, "UrukHaiWarg":40, "UrukHaiCrossbow":50, "UrukHaiSpear":250}
         ],
         [1.33, 1, 1, 0.88],
         ["UrukHai"]
@@ -144,14 +145,14 @@ def Mordor():
     return make_region(
         "Mordor",
         [
-            {"MordorOrcSword":35, "MordorOrcSpear":10, "MordorOrcCaptain": 2},
-            {"MordorOrcCaptain":3, "MordorOrcSword":50, "MordorOrcBow":10, "HillTroll": 1},
-            {"MordorOrcCaptain":5, "MordorOrcBow":15, "MordorOrcSword":150, "MordorOrcWarg":20, "MountainTroll":2},
-            {"MordorOrcCaptain":8, "MordorOrcBow":30, "MordorOrcSword":300, "MountainTroll":5, "Nazgul":2},
-            {"RingWraithCaptain":1, "MordorOrcCaptain":10, "MordorOrcBow":50, "NazgulMounted":3, "MountainTroll":15, "MordorOrcSword":800, "MordorOrcWarg":40, "TrollCaptian":2}
+            {"MordorOrcSword":35, "MordorOrcSpear":15, "MordorOrcCaptain": 3, "MorgulStalker":1},
+            {"MordorOrcCaptain":5, "MordorOrcSword":100, "MordorOrcBow":20, "HillTroll": 2, "MordorOrcDrummer":5},
+            {"MordorOrcCaptain":10, "MordorOrcBow":30, "MordorOrcSpear":400, "MordorOrcWarg":20, "MountainTroll":5, "Grond":1, "MordorOrcDrummer":15, "MorgulStalker":3},
+            {"MordorOrcCaptain":15, "MordorOrcBow":60, "MordorOrcSword":1200, "MountainTroll":10, "Nazgul":2, "MordorOrcDrummer":25, "FellBeast": 5, "TrollSoulCrusher":3, "BlackNumenoreanDreadKnight":5},
+            {"RingwraithCaptain":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollCaptian":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15}
         ],
         [1.2, 0.8, 0.7, 0.6, 0.5],
-        ["MordorOrc", "Troll", "Ringwraith"]
+        ["MordorOrc", "Troll", "Ringwraith", "Goblin", "UrukHai", "BlackNumenorean"]
     )
 
 
@@ -159,10 +160,10 @@ def Gondolin():
     return make_region(
         "Gondolin",
         [
-            {"HighElfSpear":12, "HighElfBow":7},
-            {"HighElfSwords":20, "HighElfBow":13, "HighElfCavalry":7},
-            {"HighElfBow":20, "HighElfCaptain":2, "HighElfSwords":50, "HighElfCavalry":10},
-            {"HighElfBow":35, "HighElfCaptain":4, "HighElfSwords":100, "HighElfCavalry":20, "HighElfSpear":25}
+            {"HighElfSpear":20, "HighElfBow":10},
+            {"HighElfCaptain":1, "HighElfSwords":50, "HighElfBow":15, "HighElfCavalry":12, "HighElfBladeDancer":10},
+            {"HighElfSpear":50, "HighElfBow":25, "HighElfCaptain":2, "HighElfSwords":100, "HighElfCavalry":25, "HighElfSentinel":25},
+            {"HighElfBow":40, "HighElfCaptain":6, "HighElfSwords":150, "HighElfCavalry":40, "HighElfSpear":250, "Gil-galad":1, "HighElfBladeDancer":25, "HighElfSentinel":30}
         ],
         [1, 0.9, 0.8, 0.7],
         ["HighElf"]
@@ -173,12 +174,12 @@ def Mirkwood():
     return make_region(
         "Mirkwood",
         [
-            {"WoodElfBow":10, "WoodElfSwords":10},
-            {"WoodElfSwords":20, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 1},
-            {"WoodElfBow":45, "WoodElfCaptain":3, "WoodElfSwords":50, "EntCaptain": 2} #Stops before this fight
+            {"WoodElfBow":12, "WoodElfSwords":15},
+            {"WoodElfSwords":35, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 2, "WoodElfShadowArcher":5},
+            {"WoodElfBow":80, "WoodElfCaptain":4, "WoodElfSwords":50, "EntCaptain": 2, "Ent": 11, "LegolasGreenleaf":1}
         ],
         [1.3, 1, 0.8],
-        ["WoodElf", "Ents"]
+        ["WoodElf", "Ents", "HighElf"]
     )
 
 
@@ -186,10 +187,10 @@ def Harad():
     return make_region(
         "Harad",
         [
-            {"HaradrimSword":10, "HaradrimSpear":10},
-            {"HaradrimSpear":15, "HaradrimSword":10, "HaradrimBow":10},
-            {"HaradrimSpear":50, "HaradrimBow":15, "HaradrimCaptain":2},
-            {"HaradrimSpear":150, "HaradrimCaptain":3, "HaradrimBow":30, "HaradrimMumakil":2}
+            {"HaradrimSword":30, "HaradrimSpear":20},
+            {"HaradrimSpear":40, "HaradrimSword":50, "HaradrimBow":20},
+            {"HaradrimSpear":50, "HaradrimBow":25, "HaradrimCaptain":3, "HaradrimMumakil":2, "HaradrimSword":90},
+            {"HaradrimSpear":150, "HaradrimCaptain":7, "HaradrimBow":40, "HaradrimMumakil":5, "HaradrimSword":200}
         ],
         [1.4, 1, 0.8, 0.7],
         ["Haradrim"]
@@ -200,12 +201,12 @@ def Goblin_Town():
     return make_region(
         "Goblin town",
         [
-            {"GoblinSword": 10},
-            {"GoblinSword": 25, "GoblinBow": 5},
-            {"GoblinCaptain": 2, "GoblinBow": 15, "GoblinSword": 80}
+            {"GoblinSword": 15},
+            {"GoblinSword": 25, "GoblinBow": 5, "GoblinCaveBurrower":5},
+            {"GoblinCaptain": 3, "GoblinBow": 20, "GoblinSword": 90, "GoblinCaveBurrower":20}
         ],
         [1.66, 1, 0.7],
-        forbiden=["Goblin"]
+        ["Goblin"]
     )
 
 

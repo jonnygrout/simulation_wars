@@ -106,10 +106,18 @@ def team_ui(tot_value: int, teir2: list, current_team=None):
         if not abilities:
             return "None"
 
-        return ", ".join(
+        parts = [
             f"{ability} {level}"
             for ability, level in abilities.items()
-        )
+        ]
+
+        # group into chunks of 2
+        lines = [
+            ", ".join(parts[i:i+2])
+            for i in range(0, len(parts), 2)
+        ]
+
+        return "\n".join(lines)
 
     def remove_cretures(cre, team, cur):
         cur -= team[cre] * round(cre_dict[cre]["value"], -1)
@@ -191,16 +199,16 @@ Abilities: {abilities}
                 )
 
             abilities = "\n".join(ability_lines) if ability_lines else "None"
-
-            return f"""Name: {cre.display_name}
-Value: {cre.value}
-Armor: {cre.armor}
-Health: {cre.health}
-Accuracy: {cre.accuracy}
-Damage: {cre.power}
-Attacks: {cre.attacks}
-Level: {cre.level}
-Kills: {cre.kills}
+            sample = units[0]
+            return f"""Name: {sample.display_name}
+Value: {sample.value}
+Armor: {sample.armor}
+Health: {sample.health}
+Accuracy: {sample.accuracy}
+Damage: {sample.power}
+Attacks: {sample.attacks}
+Level: {sample.level}
+Kills: {sample.kills}
 
 Abilities: {abilities}
 """
@@ -336,7 +344,7 @@ Abilities: {abilities}
         Avg Attacks: {avg("attacks"):.1f}
         Avg Kills: {avg("kills"):.1f}
         Avg Level: {avg("level"):.1f}
-        
+
         Abilities:
 {abilities_str}
         """
@@ -403,7 +411,7 @@ Abilities: {abilities}
                     Troops.root.expand()  # 🔥 auto-open "Troops"
                     yield Input(type="integer", placeholder="enter to add/remove", id="buy_input")
                 with Vertical():
-                    yield RichLog(id="stats_panel", markup=True, wrap=True)
+                    yield RichLog(id="stats_panel", markup=True, wrap=True, auto_scroll=False)
                     with Horizontal(id="values"):
                         with Vertical():
                             yield Label("Total Value")
@@ -561,7 +569,7 @@ Abilities: {abilities}
             panel = self.query_one("#stats_panel", RichLog)
             panel.clear()
             panel.write(self.group_stats(units))
-            panel.scroll_home(animate=False)
+            self.call_after_refresh(panel.scroll_home, animate=False)
 
             # 🔥 disable buying when selecting owned
             self.buy_mode = False
@@ -643,7 +651,7 @@ Abilities: {abilities}
                 self.selected_shop_unit = value
                 panel.clear()
                 panel.write(self.stats(value, kind="shop"))
-                panel.scroll_home(animate=False)
+                self.call_after_refresh(panel.scroll_home, animate=False)
                 current_amount = self.purchased_team.get(value, 0)
 
                 inp = self.query_one("#buy_input", Input)
@@ -657,7 +665,7 @@ Abilities: {abilities}
                 units = grouped.get(value, [])
                 panel.clear()
                 panel.write(self.group_stats(units))
-                panel.scroll_home(animate=False)
+                self.call_after_refresh(panel.scroll_home, animate=False)
 
             elif kind == "tier2":
                 # ✅ SAFE: clicking faction header
@@ -665,7 +673,7 @@ Abilities: {abilities}
                 self.selected_shop_unit = None
                 panel.clear()
                 panel.write(f"[b]{value}[/b]\n\nSelect a unit below.")
-                panel.scroll_home(animate=False)
+                self.call_after_refresh(panel.scroll_home, animate=False)
 
             else:
                 self.buy_mode = False

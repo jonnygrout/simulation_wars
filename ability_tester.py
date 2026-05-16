@@ -8,7 +8,7 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # CONFIG
 # -----------------------------------
 
-ABILITY_POOL = ["warcry", "shieldwall", "formation_break"]
+ABILITY_POOL = ["assasinate", "disengage", "focus", "headhunter", "duelist", "chain_attack", "armor_break", "cripple", "revenge", "terror", "stun", "double_strike", "pierce", "execute", "crit", "dread", "charge", "soul_harvest", "thorns", "berserk", "block", "fear", "lifesteal", "shieldwall", "slow", "unyielding", "hunter", "cleave", "reincarnate", "explode", "splash", "regenerate", "formation_break", "warcry"]
 
 TEST_SELECTION = [
     "MountainDwarfChariot",
@@ -56,7 +56,7 @@ for ability in ABILITY_POOL:
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     for unit in units:
-        raw_test[unit]["abilities"] = {ability: 4.5}
+        raw_test[unit]["abilities"] = {ability: 1}
 
     # rebuild full dicts each run
     FULL_TEST = build_full_cre_dict(raw_test)
@@ -64,11 +64,11 @@ for ability in ABILITY_POOL:
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 80),
-        ("HighElfSwords", 30),
-        ("MountainDwarfAxe", 30),
-        ("HillTroll", 20),
-        ("UrukHaiSpear", 80),
+        ("MordorOrcSword", 800),
+        ("HighElfSwords", 300),
+        ("MountainDwarfAxe", 300),
+        ("HillTroll", 200),
+        ("UrukHaiSpear", 800),
     ]
 
     results, changes = run_balancer(

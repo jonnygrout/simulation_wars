@@ -80,8 +80,8 @@ high_power = ["cleave", "reincarnate", "explode", "splash"]
 
 extreme_power = ["regenerate", "formation_break", "warcry"]
 
-# if __name__ == "__main__":
-#     print(low_power+medium_power+high_power+extreme_power)
+if __name__ == "__main__":
+    print(low_power+medium_power+high_power+extreme_power)
 
 def pick_abilities(ability_values, ability_level):
     chosen = []
@@ -121,6 +121,7 @@ def pick_abilities(ability_values, ability_level):
 
         chosen.append(choice)
         remaining -= cost
+        remaining = round(remaining, 1)
 
         print(f"Selected {choice}. Remaining: {remaining}")
 
@@ -252,7 +253,7 @@ class Monster:
             level_up(self, num_unit)
 
     def xp_to_next(self):
-        return 14*(self.level**2) + 40*self.level + 65 + (self.value/5)
+        return 15*(self.level**2) + 41*self.level + 65 + (self.value/5)
 
 def level_up(unit, num_unit):
     global LEVEL_UP_DEFAULTS
@@ -264,10 +265,10 @@ def level_up(unit, num_unit):
             hero_powers(unit)
         ability_level = max(random.randint(0, 10) + unit.level*2 + unit.value/100, 16)
         ability_prices = {
-        ability: round(value * 0.6*(unit.abilities.get(ability, 0)+1), -1)
+        ability: round(value * 0.6*(unit.abilities.get(ability, 0)+1), 1)
         for ability, value in ap.ability_values.items()}
         can_choose = "focus"
-        if unit.value < 300 and unit.level < 8:
+        if unit.value < 300 and unit.level < 8 and num_unit < 5:
             #Auto choose of the highest level
             maxv = 0
             for x in ability_prices:
@@ -295,9 +296,6 @@ def level_up(unit, num_unit):
             # Manual choose
             # -----------------------------
             else:
-
-                print(f"{unit.display_name} currently has {unit.abilities}")
-
                 ad_abi = pick_abilities(
                     ability_prices,
                     ability_level

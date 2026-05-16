@@ -290,7 +290,7 @@
     },
     "Trebuchet": {
         "aainherits": "Gondorian",
-        "accuracy": 6,
+        "accuracy": 7,
         "armor": 4,
         "final": true,
         "ranged": true,
@@ -628,7 +628,7 @@
     },
     "Grond": {
         "aainherits": "MordorOrc",
-        "accuracy": 2,
+        "accuracy": 3,
         "armor": 20,
         "final": true,
         "health": 70,
@@ -757,25 +757,24 @@
     },
     "Durin": {
         "aainherits": "MountainDwarf",
-        "accuracy": 12,
-        "armor": 23,
+        "accuracy": 11,
+        "armor": 20,
         "final": true,
-        "health": 80,
+        "health": 65,
         "name": "Durin the Deathless",
         "damage_type": "smash",
-        "power": 14,
-        "value": 46250,
+        "power": 13,
+        "value": 40250,
         "attacks": 4,
         "abilities": {
             "shieldwall": 2,
-            "block": 1,
             "revenge": 1,
             "unyielding": 2,
-            "warcry": 3,
+            "warcry": 2,
             "focus": 1,
             "chain_attack": 1,
             "disengage": 1,
-            "formation_break": 4
+            "formation_break": 3
         }
     },
     "ThorinOakenshield": {
@@ -999,7 +998,7 @@
     "RingwraithCaptain": {
         "aainherits": "Ringwraith",
         "accuracy": 11,
-        "armor": 16,
+        "armor": 15,
         "attacks": 3,
         "final": true,
         "health": 33,
@@ -1007,9 +1006,7 @@
         "power": 13,
         "value": 117255,
         "abilities": {
-            "explode": 1,
-            "assasinate": 1,
-            "lifesteal": 1,
+            "lifesteal": 2,
             "terror": 1,
             "fear": 2,
             "dread": 1,

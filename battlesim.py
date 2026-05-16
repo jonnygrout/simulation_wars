@@ -219,6 +219,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         return t1d, t2d, t1dead, t2dead, False
 
     def attack(attacker, defender, enemy_front, friendly_front, adset:set, ddset:set, ranged: bool, round_logs, rond, damage_events, ranged_size=None):
+        abilities_used = []
         stunned = False
         if attacker.attacked == False:
             stunned, adset, ddset = apply_on_turn_start(attacker, adset, ddset, enemy_front, friendly_front, round_logs, rond)
@@ -232,6 +233,8 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         if ranged == False:
             #24 is the max armor
             hit_chance = random.randint(-7, 17) + attacker.accuracy
+            if "Grond" in attacker.name:
+                fd = 12
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
             bottom_chance = min(round(-27+(5*attacker.accuracy)-(12.5*(ranged_size**0.35-1))), 9)
@@ -250,13 +253,14 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
                         jsonclasses.level_up(attacker, 1)
                     if defender.value + defender.level*20 > 2500:
                         add_event(round_logs, rond, f"{defender.display_name} was slain by {attacker.display_name}.")
-                    damage_events.append({
-                        "attacker": attacker,
-                        "defender": defender,
-                        "damage": tdamage,
-                        "kill": defender.health <= 0,
-                        "ability": "cleave"
-                    })
+            if Narration:
+                damage_events.append({
+                    "attacker": attacker,
+                    "defender": defender,
+                    "damage": tdamage,
+                    "kill": defender.health <= 0,
+                    "ability": "cleave"
+                })
 
         return tdamage, adset, ddset
 

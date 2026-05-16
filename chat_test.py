@@ -107,14 +107,14 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 10
+        trials = 11
         for i in range(trials):
             total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
 
             if i >= 2:
                 avg = total / (i + 1)
 
-                # if abs(avg) > base_n * 0.5:
+                # if abs(avg) > base_n * 0.05:
                 #     return avg
 
         result = total / trials
@@ -135,7 +135,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(10):
+    for _ in range(12):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -208,7 +208,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
 
         results[unit] = round(value * 13/14)
         #How much value change is there per 100 units of value
-        # changes.append((results[unit] - raw_test[unit]['value'] - 2.75) / (raw_test[unit]['value']/100))
+        changes.append((results[unit] - raw_test[unit]['value']) / (raw_test[unit]['value']/100))
 
         print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {results[unit] - raw_test[unit]['value']}")
 
@@ -232,15 +232,15 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ['NazgulMounted']
+    TEST_SELECTION = ["Durin"]
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 2000),
-        ("HighElfSwords", 800),
-        ("MountainDwarfAxe", 800),
-        ("HillTroll", 500),
-        ("UrukHaiSpear", 2000)
+        ("MordorOrcSword", 3500),
+        ("HighElfSwords", 1200),
+        ("MountainDwarfAxe", 1200),
+        ("HillTroll", 800),
+        ("UrukHaiSpear", 3500)
     ]
 
     results, changes = run_balancer(
