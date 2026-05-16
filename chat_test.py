@@ -108,7 +108,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 8
+        trials = 9
         for i in range(trials):
             total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
 
@@ -119,7 +119,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
                     return avg
                 
                 if abs(avg) < 0.08:
-                    trials = 11
+                    trials = 12
 
         result = total / trials
         SIM_CACHE[key] = result
@@ -139,7 +139,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(11):
+    for _ in range(12):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -187,7 +187,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 # MAIN BALANCER
 # -------------------------------
 
-def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
+def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, change_dict={}):
     
     results = {}
     changes = []
@@ -212,9 +212,10 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
 
         results[unit] = round(value)
         #How much value change is there per 100 units of value
-        changes.append((results[unit] - raw_test[unit]['value']) / (raw_test[unit]['value']/100))
+        change = round(((results[unit] - raw_test[unit]['value']) - change_dict.get(unit, 0)) / (raw_test[unit]['value']/100))
+        changes.append(change)
 
-        print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {results[unit] - raw_test[unit]['value']}")
+        print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}")
 
     return results, changes
 

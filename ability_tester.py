@@ -20,6 +20,14 @@ TEST_SELECTION = [
     "WoodElfSwords"
 ]
 
+unit_balance_offsets = {
+    "HighElfSwords": 74,
+    "MordorOrcSword": -1.5,
+    "MountainDwarfAxe": 72.8,
+    "MountainDwarfChariot": 2,
+    "UrukHaiSpear": 35.0,
+    "WoodElfSwords": 41
+}
 
 # -----------------------------------
 # LOAD BASE DATA
@@ -77,12 +85,13 @@ for ability in ABILITY_POOL:
         FULL_BASE,
         FULL_TEST,
         units,
-        baselines
+        baselines,
+        change_dict=unit_balance_offsets
     )
 
-    avg_change = sum(changes) / len(changes) if changes else 0
+    avg_change = round(sum(changes) / len(changes) if changes else 0, 1)
 
-    ability_results[ability] = round(avg_change, 1)
+    ability_results[ability] = avg_change
 
     print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
 
