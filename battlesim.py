@@ -192,11 +192,11 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
                 if team1_n < 13:
                     ad2 = team1_n * 3
         if random.random() > 0.03:
-            team1_front = frontline(team1, tot+ad1, teamf=team1_front)
-            team2_front = frontline(team2, tot+ad2, teamf=team2_front)
+            team1_front = frontline(team1, round(tot+ad1), teamf=team1_front)
+            team2_front = frontline(team2, round(tot+ad2), teamf=team2_front)
         else:
-            team1_front = frontline(team1, tot+ad1)
-            team2_front = frontline(team2, tot+ad2)
+            team1_front = frontline(team1, round(tot+ad1))
+            team2_front = frontline(team2, round(tot+ad2))
         return team1_front, team2_front
     
     def fix_fronts(team, team_front, maxi):

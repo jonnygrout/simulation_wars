@@ -64,11 +64,11 @@ for ability in ABILITY_POOL:
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 800),
-        ("HighElfSwords", 300),
-        ("MountainDwarfAxe", 300),
-        ("HillTroll", 200),
-        ("UrukHaiSpear", 800),
+        ("MordorOrcSword", 400),
+        ("HighElfSwords", 200),
+        ("MountainDwarfAxe", 200),
+        ("HillTroll", 150),
+        ("UrukHaiSpear", 400),
     ]
 
     results, changes = run_balancer(
@@ -82,7 +82,7 @@ for ability in ABILITY_POOL:
 
     avg_change = sum(changes) / len(changes) if changes else 0
 
-    ability_results[ability] = avg_change
+    ability_results[ability] = round(avg_change, 1)
 
     print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
 

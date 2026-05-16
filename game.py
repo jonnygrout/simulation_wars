@@ -3,9 +3,9 @@ import gamestages as gs
 def healC(team):
     for x in team:
         x.health = x.max_health
-        x.armor = x.armor_total
-        x.accuracy = x.accuracy_total
-        x.power = x.power_total
+        x.armor = x.max_armor
+        x.accuracy = x.max_accuracy
+        x.power = x.max_power
         x.reincarnated = False
 
 def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.4):

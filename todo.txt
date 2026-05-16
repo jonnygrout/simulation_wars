@@ -4,13 +4,8 @@ predict what stats matter
 values
 initiative
 
-add specific units
-fix ability display/getting
-
 ability levels
 NARATION
     per round
     important deaths
     abilities used (per type (display_name))
-
-search units in UI

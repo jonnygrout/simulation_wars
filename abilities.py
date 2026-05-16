@@ -4,20 +4,17 @@ import crea_asbly as ca
 import jsonclasses as jc
 from itertools import combinations
 
-# def abilities.get(ability):
-#     return unit.abilities.get(ability, 0)
-
-def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond, is_cleave=False):
+def apply_on_attack(attacker, target, hit_chance, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond, is_cleave=False):
     a_abilities = attacker.abilities
-
+    t_abilities = target.abilities
 
     if a_abilities.get("pierce", 0):
         pierce_level = a_abilities.get("pierce")
-        hit_chance += defender.armor/(8-pierce_level) + attacker.synergies["armor_ignore_bonus"]
+        hit_chance += target.armor/(8-pierce_level) + attacker.synergies["armor_ignore_bonus"]
 
     if a_abilities.get("hunter", 0):
         hunter_level = a_abilities.get("hunter")
-        if defender.health < defender.max_health:
+        if target.health < target.max_health:
             hit_chance += hunter_level+1
 
     if a_abilities.get("assasinate", 0) and is_cleave == False:
@@ -25,14 +22,19 @@ def apply_on_attack(attacker, defender, hit_chance, atk_dead, tar_dead, enemy_te
         if random.random() < 0.2 + assasinate_level/7:
             targets = [x for x in enemy_team if x.health > 0]
             if targets:
-                defender = max(targets, key=lambda u: u.value / ((u.health) * (u.armor)))
+                target = max(targets, key=lambda u: u.value / ((u.health) * (u.armor)))
 
     if a_abilities.get("duelist", 0):
         duelist_level = a_abilities.get("duelist")
         if len(enemy_team) < 3+duelist_level*3:
             hit_chance += 1+duelist_level+attacker.synergies["duelist_accuracy_bonus"]
 
-    return hit_chance, defender, atk_dead, tar_dead
+    if t_abilities.get("deflect", 0):
+        deflect_level = t_abilities.get("duelist")
+        if attacker.ranged is True:
+            hit_chance -= deflect_level
+
+    return hit_chance, target, atk_dead, tar_dead
 
 def apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond):
     a_abilities = attacker.abilities
@@ -225,6 +227,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
         revenge_level = t_abilities.get("revenge")
         if random.random() < 0.65+revenge_level/6:
             target.power += 1 + round(revenge_level/2.5) + target.synergies["revenge_power_bonus"] + target.synergies["rage_scaling_bonus"]
+            target.power = min(target.power, target.max_power+5+revenge_level)
             add_event(round_logs, rond, f"{target.display_name} got hit by {target.display_name}, and will seek revenge!!")
 
     if a_abilities.get("assasinate", 0):
@@ -278,7 +281,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
             if units_affected == total_units or x == unit:
                 break
             x.armor += 1
-            x.armor = min(x.armor, x.armor_total+round(shieldwall_level/2)+1, 19+shieldwall_level)
+            x.armor = min(x.armor, x.max_armor+round(shieldwall_level/2)+1, 19+shieldwall_level)
         add_event(round_logs, rond, f"{unit.display_name} reinforced {units_affected} of his allies!!")
 
     if abilities.get("formation_break", 0) and rond%3 == 1:

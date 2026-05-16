@@ -12,22 +12,22 @@ from battle_worker import run_one_battle
 # -------------------------
 
 BASELINES = [
-    ("MordorOrcSword", 15000),
+    ("MordorOrcSword", 1500),
     # ("GondorianSword", 15000),
-    ("MountainDwarfAxe", 13000),
+    ("MountainDwarfAxe", 1300),
     # ("MordorOrcSword", 12000),
     # ("HighElfSwords", 7500),
     # ("HillTroll", 500),
     # ("MordorOrcSword", 10000),
-    ("NumenoreanSpear", 10000),
+    ("NumenoreanSpear", 1000),
     # ("Rohirrim", 8000),
-    ("WoodElfSwords", 5000),
+    ("WoodElfSwords", 500),
     # ("HighElfSwords", 2000),
-    ("GondorianCaptain", 1000),
-    ("HillTroll", 600),
+    ("GondorianCaptain", 100),
+    ("HillTroll", 60),
 ]
 
-TRIALS = 20
+TRIALS = 12
 
 # fixed frontline so ranged behaves fairly
 FRONTLINE_SUPPORT = {
@@ -51,10 +51,14 @@ def build_full_cre_dict(raw_dict):
 
 def is_ranged(unit, full, list):
     use = full[unit].get("ranged", False)
-    if unit not in list:
+    if full[unit].get("final", False) is False:
         use = False
-    if unit in list:
-        use = True
+    # if unit not in list:
+    #     use = False
+    # if full[unit].get("aainherits", False) in list:
+    #     use = True
+    # if unit in list:
+    #     use = True
     return use
 
 
@@ -136,7 +140,7 @@ def evaluate_unit(raw, unit, full, baselines):
         if needed <= 0:
             continue
 
-        value = (base_n / needed) * base_value
+        value = (base_n / needed) * base_value * 1.4
         estimates.append(value)
 
     return sum(estimates) / len(estimates) if estimates else 0
@@ -154,12 +158,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = [
-    "Gandalf",
-    "Durin",
-    "ThorinOakenshield",
-    "HelmHammerhand",
-    "Eorl", "WoodElfShadowArcher", "LegolasGreenleaf"]
+    test = ['BlackNumenorean', 'Dunedain', 'Ents', 'Eorlingas', 'Goblin', 'Gondorian', 'Haradrim', 'HighElf', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Troll', 'UrukHai', 'VolcanoDwarf', 'Wizard', 'WoodElf']
     for unit in raw:
 
         if not is_ranged(unit, full, test):
@@ -182,7 +181,7 @@ if __name__ == "__main__":
             base_value = raw[base_name]["value"]
             value = (base_n / max(needed, 1)) * base_value
             if full[unit]["ranged"] == True:
-                value *= 1.2
+                value *= 1.35
 
             estimates.append(value)
 
@@ -191,7 +190,7 @@ if __name__ == "__main__":
         # average across baselines
         final_value = sum(estimates) / len(estimates) if estimates else 0
 
-        results[unit] = round(final_value, -1)
+        results[unit] = round(final_value)
 
         print(f"→ FINAL: {results[unit]}")
 

@@ -198,6 +198,7 @@ ABILITY_INFO = {
     "assasinate": "May instantly target highest-value enemy.",
     "pierce": "Partially ignores enemy armor.",
     "hunter": "Deals more damage to wounded enemies.",
+    "charge": "Deal more damage every couple rounds.",
 
     # -------------------------
     # CONTROL / DEBUFFS
@@ -218,6 +219,7 @@ ABILITY_INFO = {
     "unyielding": "May survive fatal blow with 1 HP.",
     "regenerate": "Heals over time.",
     "thorns": "Reflects damage to attackers.",
+    "deflect": "Decreases ranged's ability to hit.",
 
     # -------------------------
     # SUSTAIN / SNOWBALL
@@ -258,7 +260,7 @@ low_power = ["assasinate", "disengage", "focus", "headhunter", "duelist",
     "stun", "double_strike", "pierce", "execute", "crit", "dread", "charge"]
 
 medium_power = ["soul_harvest", "thorns", "berserk", "block", "fear",
-    "lifesteal", "shieldwall", "slow", "unyielding", "hunter"]
+    "lifesteal", "shieldwall", "slow", "unyielding", "hunter", "deflect"]
 
 high_power = ["cleave", "reincarnate", "explode", "splash"]
 
@@ -416,9 +418,9 @@ class Monster:
         self.display_name = self.name
         self.abilities = data["abilities"].copy()
         self.stunned = False
-        self.armor_total = self.armor
-        self.accuracy_total = self.accuracy
-        self.power_total = self.power
+        self.max_armor = self.armor
+        self.max_accuracy = self.accuracy
+        self.max_power = self.power
         self.chained = False
         self.first = False
         self.reincarnated = False
@@ -538,9 +540,9 @@ def level_up(unit, num_unit):
         unit.display_name = "Elite " + unit.name
     if unit.level == 16:
         unit.display_name = "Legendary " + input(f"What do you want your {unit.display_name} to be called? ")
-    unit.armor_total = unit.armor
-    unit.accuracy_total = unit.accuracy
-    unit.power_total = unit.power
+    unit.max_armor = unit.armor
+    unit.max_accuracy = unit.accuracy
+    unit.max_power = unit.power
 
     print(f"{unit.display_name} leveled up to {unit.level}!")
 

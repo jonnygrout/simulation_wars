@@ -210,7 +210,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines):
             full_test
         )
 
-        results[unit] = round(value * 13/14)
+        results[unit] = round(value)
         #How much value change is there per 100 units of value
         changes.append((results[unit] - raw_test[unit]['value']) / (raw_test[unit]['value']/100))
 
@@ -236,7 +236,7 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ['BlackNumenorean', 'Dunedain', 'Ents', 'Eorlingas', 'Goblin', 'Gondorian', 'Haradrim', 'HighElf', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Troll', 'UrukHai', 'VolcanoDwarf', 'Wizard', 'WoodElf']
+    TEST_SELECTION = ["GoblinFanatic", "WestfoldMilitia", "UrukHaiBerserker"]
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
@@ -267,7 +267,7 @@ if __name__ == "__main__":
         if unit in updated:
             updated[unit]["value"] = int(value)
 
-    # os.rename("creatures.json", "outdated_creatures.json")
+    os.rename("creatures.json", "outdated_creatures.json")
 
     with open(output_file, "w") as f:
         json.dump(updated, f, indent=4)

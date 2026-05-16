@@ -3,21 +3,23 @@
 # ///
 
 import json
+from jsonclasses import cre_dict
 
 INPUT_FILE = "creatures.json"
 OUTPUT_FILE = "creatures_scaled.json"
 
 
 def scale_stat(data, factor, stat):
+    global cre_dict
     """
     Multiply every creature's armor by factor
     """
-    for name, unit in data.items():
+    for name, unit in cre_dict.items():
         if stat in unit:
             old = unit[stat]
             new = int(round(old * factor))
 
-            unit[stat] = new
+            data[name][stat] = new
 
     return data
 

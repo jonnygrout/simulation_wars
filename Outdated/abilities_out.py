@@ -362,7 +362,7 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set):
             if units_affected == 5:
                 break
             x.armor += 1
-            x.armor = min(x.armor, x.armor_total+2)
+            x.armor = min(x.armor, x.max_armor+2)
 
     if "formation_break" in unit.abilities:
         if len(emy_front) > 14 + bonuses["formation_panic_bonus"]:
