@@ -4,6 +4,7 @@
 
 import json
 from simwars.model.jsonclasses import cre_dict
+from simwars.paths import DATA_DIR
 
 INPUT_FILE = "creatures.json"
 OUTPUT_FILE = "creatures_scaled.json"
@@ -32,12 +33,12 @@ def main():
         print("Invalid number.")
         return
 
-    with open(INPUT_FILE, "r") as f:
+    with open(DATA_DIR / INPUT_FILE, "r") as f:
         data = json.load(f)
 
     scaled = scale_stat(data, factor, stat)
 
-    with open(OUTPUT_FILE, "w") as f:
+    with open(DATA_DIR / OUTPUT_FILE, "w") as f:
         json.dump(scaled, f, indent=4)
 
     print(f"\nDone. Scaled file written to '{OUTPUT_FILE}'")

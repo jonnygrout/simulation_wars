@@ -12,6 +12,8 @@ import os
 from simwars.model.jsonclasses import inherit
 import copy
 
+from simwars.paths import DATA_DIR
+
 
 # -------------------------------
 # DATA LOADING HELPERS
@@ -224,10 +226,10 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
 # ENTRY POINT
 # -------------------------------
 if __name__ == "__main__":
-    with open("creatures.json") as f:
+    with open(DATA_DIR / "creatures.json") as f:
         raw_base = json.load(f)
 
-    with open("creatures.json") as f:
+    with open(DATA_DIR / "creatures.json") as f:
         raw_test = json.load(f)
 
     FULL_BASE = build_full_cre_dict(raw_base)
@@ -268,9 +270,9 @@ if __name__ == "__main__":
         if unit in updated:
             updated[unit]["value"] = int(value)
 
-    os.rename("creatures.json", "outdated_creatures.json")
+    os.rename(DATA_DIR / "creatures.json", DATA_DIR / "outdated_creatures.json")
 
-    with open(output_file, "w") as f:
+    with open(DATA_DIR / output_file, "w") as f:
         json.dump(updated, f, indent=4)
 
     print(f"Saved to {output_file}")

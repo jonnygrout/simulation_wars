@@ -1,6 +1,7 @@
 import json
 import copy
 
+from simwars.paths import DATA_DIR
 from tests.chat_test import run_balancer, build_full_cre_dict, resolve_units
 
 
@@ -33,10 +34,10 @@ unit_balance_offsets = {
 # LOAD BASE DATA
 # -----------------------------------
 
-with open("creatures.json") as f:
+with open(DATA_DIR / "creatures.json") as f:
     raw_base = json.load(f)
 
-with open("skilltester.json") as f:
+with open(DATA_DIR / "skilltester.json") as f:
     raw_test_original = json.load(f)
 
 
@@ -142,7 +143,7 @@ for ability in ABILITY_POOL:
 # SAVE RESULTS
 # -----------------------------------
 
-with open("ability_results.json", "w") as f:
+with open(DATA_DIR / "ability_results.json", "w") as f:
     json.dump(ability_results, f, indent=4)
 print(ability_results)
 print("\nFINAL RESULTS:")

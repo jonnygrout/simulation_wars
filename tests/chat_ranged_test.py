@@ -6,6 +6,7 @@ import json
 import simwars.model.crea_asbly as ca
 import simwars.combat.battlesim as bs
 from simwars.combat.battle_worker import run_one_battle
+from simwars.paths import DATA_DIR
 
 # -------------------------
 # CONFIG
@@ -152,7 +153,7 @@ def evaluate_unit(raw, unit, full, baselines):
 
 if __name__ == "__main__":
 
-    with open("creatures.json", "r") as f:
+    with open(DATA_DIR / "creatures.json", "r") as f:
         raw = json.load(f)
 
     full = build_full_cre_dict(raw)
@@ -201,7 +202,7 @@ if __name__ == "__main__":
     for unit, value in results.items():
         raw[unit]["value"] = int(value)
 
-    with open("creatures.json", "w") as f:
+    with open(DATA_DIR / "creatures.json", "w") as f:
         json.dump(raw, f, indent=4)
 
     print("\nDone: creatures.json written")

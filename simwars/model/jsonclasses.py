@@ -4,6 +4,9 @@ import simwars.data.abilities_powerfulness as ap
 from itertools import combinations
 from collections import defaultdict
 from simwars.data.synergies import ABILITY_SYNERGIES
+from pathlib import Path
+
+from simwars.paths import DATA_DIR
 
 bonus_keys = (
     "crit_multiplier_bonus",
@@ -115,7 +118,7 @@ ABILITY_INFO = {
     "block": "Chance of reducing damage when hit.",
 }
 
-with open("creatures.json", "r") as cre_file:
+with open(DATA_DIR / "creatures.json", "r") as cre_file:
     cre_dict = json.load(cre_file)
 
 low_power = ["assasinate", "disengage", "focus", "headhunter", "duelist",
