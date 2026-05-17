@@ -9,3 +9,7 @@ NARATION
     per round
     important deaths
     abilities used (per type (display_name))
+
+Mega-heros:
+Hurin
+Elladan and Elrohir

@@ -305,7 +305,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
             hit_chance = randint(-7, 17) + attacker.accuracy
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
-            bottom_chance = min(round(-27+(5*attacker.accuracy)-(12.5*(ranged_size**0.35-1))), 9)
+            bottom_chance = min(round(-30+(5*attacker.accuracy)-(12.5*(ranged_size**0.35-1))), 9)
             hit_chance = randint(bottom_chance, 19)
         if attacker.abilities or defender.abilities:
             hit_chance, defender, adset, ddset = apply_on_attack(attacker, defender, hit_chance, adset, ddset, enemy_front, friendly_front, round_logs, rond)

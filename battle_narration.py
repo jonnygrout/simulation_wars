@@ -167,7 +167,8 @@ def summarize_round(rond, team1, team2, team1_dead, team2_dead, damage_events, r
         "Witch",
         "Leader",
         "Troll",
-        "Oliphaunt"
+        "Oliphaunt",
+        "Mumakil"
     ]
 
     for dead in list(team1_dead) + list(team2_dead):

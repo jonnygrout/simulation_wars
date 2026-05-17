@@ -1,6 +1,0 @@
-Haradrim.Spearman
-20
-Haradrim.Archer
-10
-Haradrim.Spearman
-80

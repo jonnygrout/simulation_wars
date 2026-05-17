@@ -1,2 +1,2 @@
-python -m cProfile -o out.prof chat_test.py
+python -m cProfile -o out.prof file_name.py
 snakeviz out.prof

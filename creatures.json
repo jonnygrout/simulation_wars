@@ -168,6 +168,91 @@
         "name": "Elves",
         "power": 8
     },
+    "Eldar": {
+        "aainherits": "Elf",
+        "accuracy": 8,
+        "armor": 15,
+        "final": false,
+        "health": 18,
+        "name": "Eldar",
+        "power": 10,
+        "value": 1200,
+        "abilities": {
+            "focus": 1,
+            "double_strike": 2,
+            "duelist": 1
+        }
+    },
+    "Glorfindel": {
+        "aainherits": "Eldar",
+        "accuracy": 13,
+        "armor": 17,
+        "final": true,
+        "health": 58,
+        "attacks": 4,
+        "name": "Glorfindel Golden-Flower",
+        "ranged": true,
+        "power": 12,
+        "value": 4500,
+        "abilities": {
+            "focus": 1,
+            "double_strike": 2,
+            "block": 1,
+            "disengage": 1,
+            "formation_break": 3,
+            "fear": 2,
+            "reincarnate": 2,
+            "warcry": 2,
+            "dread": 1,
+            "shieldwall": 1
+        }
+    },
+    "Fingolfin": {
+        "aainherits": "Eldar",
+        "accuracy": 14,
+        "armor": 18,
+        "final": true,
+        "health": 79,
+        "attacks": 5,
+        "name": "King Fingolfin of the Noldor",
+        "ranged": true,
+        "power": 18,
+        "value": 4500,
+        "abilities": {
+            "focus": 1,
+            "double_strike": 3,
+            "chain_attack": 4,
+            "block": 2,
+            "duelist": 5,
+            "disengage": 1,
+            "formation_break": 1,
+            "fear": 2.5,
+            "stun": 2,
+            "warcry": 3
+        }
+    },
+    "Beleg": {
+        "aainherits": "Eldar",
+        "accuracy": 12,
+        "armor": 16,
+        "final": true,
+        "health": 28,
+        "attacks": 4,
+        "name": "Beleg Strongbow",
+        "ranged": true,
+        "power": 15,
+        "value": 4500,
+        "abilities": {
+            "focus": 1,
+            "double_strike": 2,
+            "chain_attack": 1,
+            "hunter": 2,
+            "pierce": 2,
+            "slow": 1,
+            "dread": 2,
+            "duelist": 2
+        }
+    },
     "Ent": {
         "aainherits": "Ents",
         "final": true,
