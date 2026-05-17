@@ -8,7 +8,7 @@ def healC(team):
         x.power = x.max_power
         x.reincarnated = False
 
-def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.4):
+def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.5):
     """
     Keep strong units, lose weak ones.
     """
@@ -35,8 +35,7 @@ def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.4):
     for u in elites:
         if u.is_hero:
             new_team.add(u)
-            continue
-        if u.health > 0 and random.random() < keep_elite_ratio:
+        elif u.health > 0 and random.random() < keep_elite_ratio:
             new_team.add(u)
 
     # weak units mostly die
@@ -66,12 +65,12 @@ def campain():
     import crea_asbly as ca
 
     def spend_gold(player_team, gold, allowed=[]):
-        from jsonclasses import cre_dict
+        from jsonclasses import cre_dict, teir2
 
         print("\n=== SHOP ===")
         print(f"You have {gold} gold.")
 
-        new_units, remaining_gold = ca.team_ui(gold, ca.teir2, current_team=player_team)
+        new_units, remaining_gold = ca.team_ui(gold, teir2, current_team=player_team)
         spent = gold - remaining_gold
         gold = remaining_gold
 

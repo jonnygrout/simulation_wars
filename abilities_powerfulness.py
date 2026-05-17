@@ -26,7 +26,7 @@ ability_values = {
 	"slow": 37.5,
 	"unyielding": 33.3,
 	"hunter": 22.3,
-	"cleave": 32.3,
+	"cleave": 62.3,
 	"reincarnate": 47.3,
 	"explode": 66.5,
 	"splash": 20.5,

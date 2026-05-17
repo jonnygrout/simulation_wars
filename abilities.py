@@ -213,6 +213,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
         if attacker.ranged == False:
             attacker.health -= round(adamage * thorns_level/5)
             if attacker.health <= 0:
+                target.kills += 1
                 atk_dead.add(attacker)
                 atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond)
                 add_event(round_logs, rond, f"{attacker.display_name} was killed by {target.display_name}'s thorns!!")
@@ -228,7 +229,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
         if random.random() < 0.65+revenge_level/6:
             target.power += 1 + round(revenge_level/2.5) + target.synergies["revenge_power_bonus"] + target.synergies["rage_scaling_bonus"]
             target.power = min(target.power, target.max_power+5+revenge_level)
-            add_event(round_logs, rond, f"{target.display_name} got hit by {target.display_name}, and will seek revenge!!")
+            add_event(round_logs, rond, f"{target.display_name} got hit by {attacker.display_name}, and will seek revenge!!")
 
     if a_abilities.get("assasinate", 0):
         assasinate_level = a_abilities.get("assasinate")
@@ -247,7 +248,8 @@ def apply_on_turn_start(unit, tem_dead, emy_dead, emy_front:set, tem_front:set, 
     if abilities.get("necromancy", 0):
         regenerate_level = abilities.get("necromancy")
         if random.random() < 0.1+regenerate_level/7:
-            tem_front.add(ca.teamadd(tem_front, {"UndeadSlave": 1}, jc.cre_dict))
+            new_units = ca.teamadd(set(), {"UndeadSlave": 1}, jc.cre_dict)
+            tem_front.update(new_units)
 
     if abilities.get("regenerate", 0):
         regenerate_level = abilities.get("regenerate")

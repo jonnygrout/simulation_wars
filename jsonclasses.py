@@ -3,144 +3,7 @@ import random
 import abilities_powerfulness as ap
 from itertools import combinations
 from collections import defaultdict
-
-
-ABILITY_SYNERGIES = {
-
-    # -----------------------------
-    # BURST DAMAGE
-    # -----------------------------
-
-    frozenset(("crit", "execute")): {
-        "crit_multiplier_bonus": 0.15,
-        "execute_threshold_bonus": 0.05
-    },
-
-    frozenset(("double_strike", "crit")): {
-        "extra_attack_chance_bonus": 0.1
-    },
-
-    frozenset(("headhunter", "assasinate")): {
-        "priority_damage_bonus": 0.15
-    },
-
-    frozenset(("hunter", "execute")): {
-        "execute_threshold_bonus": 0.1
-    },
-
-    frozenset(("pierce", "crit")): {
-        "armor_ignore_bonus": 1.5
-    },
-
-    # -----------------------------
-    # CROWD CONTROL
-    # -----------------------------
-
-    frozenset(("stun", "fear")): {
-        "control_chance_bonus": 0.08
-    },
-
-    frozenset(("terror", "dread")): {
-        "mass_control_bonus": 0.8
-    },
-
-    frozenset(("slow", "cripple")): {
-        "debuff_stack_bonus": 1
-    },
-
-    # -----------------------------
-    # TANK / FRONTLINE
-    # -----------------------------
-
-    frozenset(("block", "shieldwall")): {
-        "block_bonus": 0.1
-    },
-
-    frozenset(("unyielding", "regenerate")): {
-        "survival_heal_bonus": 1.5
-    },
-
-    frozenset(("thorns", "revenge")): {
-        "revenge_power_bonus": 1
-    },
-
-    frozenset(("shieldwall", "warcry")): {
-        "frontline_buff_bonus": 1
-    },
-
-    # -----------------------------
-    # CLEAVE / AOE
-    # -----------------------------
-
-    frozenset(("cleave", "splash")): {
-        "cleave_targets_bonus": 2
-    },
-
-    frozenset(("cleave", "berserk")): {
-        "berserk_attack_bonus": 1
-    },
-
-    frozenset(("explode", "splash")): {
-        "explosion_radius_bonus": 3
-    },
-
-    frozenset(("formation_break", "fear")): {
-        "formation_panic_bonus": 2
-    },
-
-    # -----------------------------
-    # SUSTAIN / SNOWBALL
-    # -----------------------------
-
-    frozenset(("lifesteal", "crit")): {
-        "lifesteal_multiplier_bonus": 0.1
-    },
-
-    frozenset(("lifesteal", "berserk")): {
-        "berserk_heal_bonus": 1
-    },
-
-    frozenset(("soul_harvest", "regenerate")): {
-        "kill_heal_bonus": 1
-    },
-
-    frozenset(("revenge", "berserk")): {
-        "rage_scaling_bonus": 0.5
-    },
-
-    # -----------------------------
-    # ELITE / DUELIST
-    # -----------------------------
-
-    frozenset(("duelist", "headhunter")): {
-        "elite_damage_bonus": 0.2
-    },
-
-    frozenset(("duelist", "focus")): {
-        "duelist_accuracy_bonus": 2
-    },
-
-    frozenset(("hunter", "headhunter")): {
-        "wounded_target_bonus": 0.15
-    },
-
-    # -----------------------------
-    # DISRUPTION
-    # -----------------------------
-
-    frozenset(("formation_break", "chain_attack")): {
-        "chain_target_bonus": 1
-    },
-
-    frozenset(("chain_attack", "double_strike")): {
-        "combo_attack_bonus": 1
-    },
-
-    frozenset(("armor_break", "pierce")): {
-        "armor_shred_bonus": 2
-    },
-}
-
+from synergies import ABILITY_SYNERGIES
 
 bonus_keys = (
     "crit_multiplier_bonus",
@@ -440,7 +303,7 @@ class Monster:
             level_up(self, num_unit)
 
     def xp_to_next(self):
-        return 15*(self.level**2) + 41*self.level + 65 + (self.value/5)
+        return 17*(self.level**2.5) + 45*self.level + 65 + (self.value/5) + self.abilities.get("cleave", 0)*150
 
 def level_up(unit, num_unit):
     global LEVEL_UP_DEFAULTS
@@ -515,7 +378,7 @@ def level_up(unit, num_unit):
     if unit.ranged == False:
         unit.max_health += max(round(unit.max_health * 0.17), 2)
         unit.health = unit.max_health
-        unit.power += max(round(unit.power * 0.15), 1)
+        unit.power += min(max(round(unit.power * 0.15), 1), 40)
         if unit.level % 2 == 0:
             unit.armor += 1
             if unit.armor > 24:

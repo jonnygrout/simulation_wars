@@ -7,7 +7,7 @@ from textual import on
 from textual.app import App
 from textual.containers import Horizontal, Vertical, Container
 from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, Static, RichLog, Select
-from jsonclasses import cre_dict, Monster, inherit
+from jsonclasses import cre_dict, Monster, inherit, teir2
 from rich.text import Text
 from collections import Counter
 import random
