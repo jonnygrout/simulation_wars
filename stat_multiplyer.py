@@ -15,7 +15,7 @@ def scale_stat(data, factor, stat):
     Multiply every creature's armor by factor
     """
     for name, unit in cre_dict.items():
-        if stat in unit:
+        if stat in unit and cre_dict[name]["ranged"] is True:
             old = unit[stat]
             new = int(round(old * factor))
 
