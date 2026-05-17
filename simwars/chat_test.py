@@ -6,10 +6,10 @@
 import math
 import random
 import json
-import crea_asbly as ca
-import battlesim as bs
+import simwars.model.crea_asbly as ca
+import simwars.combat.battlesim as bs
 import os
-from jsonclasses import inherit
+from simwars.model.jsonclasses import inherit
 import copy
 
 

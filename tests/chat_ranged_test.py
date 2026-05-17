@@ -3,9 +3,9 @@
 # ///
 
 import json
-import crea_asbly as ca
-import battlesim as bs
-from battle_worker import run_one_battle
+import simwars.model.crea_asbly as ca
+import simwars.combat.battlesim as bs
+from simwars.combat.battle_worker import run_one_battle
 
 # -------------------------
 # CONFIG

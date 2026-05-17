@@ -1,9 +1,9 @@
 import json 
 import random
-import abilities_powerfulness as ap
+import simwars.data.abilities_powerfulness as ap
 from itertools import combinations
 from collections import defaultdict
-from synergies import ABILITY_SYNERGIES
+from simwars.data.synergies import ABILITY_SYNERGIES
 
 bonus_keys = (
     "crit_multiplier_bonus",
@@ -211,14 +211,14 @@ def Oliphaunt_advancement(oli):
         oli.name = "Transcendent Oliphaunt"
     return oli.name
 
-def teir2_maker(cre_dict):
-    teir2 = set()
+def tier2_maker(cre_dict):
+    tier2 = set()
     for x in cre_dict:
         if cre_dict[x]["final"] == True:
             if cre_dict[x]["aainherits"] != None:
-                teir2.add(cre_dict[x]["aainherits"])
-    teir2.remove("HaradrimMumakil")
-    return sorted(teir2)
+                tier2.add(cre_dict[x]["aainherits"])
+    tier2.remove("HaradrimMumakil")
+    return sorted(tier2)
 
 def hero_powers(hero):
     hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
@@ -410,6 +410,6 @@ def level_up(unit, num_unit):
     print(f"{unit.display_name} leveled up to {unit.level}!")
 
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
-teir2 = teir2_maker(cre_dict)
+tier2 = tier2_maker(cre_dict)
 if __name__ == "__main__":
-     print(teir2)
+     print(tier2)

@@ -1,4 +1,4 @@
-import gamestages as gs
+import simwars.campaign.gamestages as gs
 
 def healC(team):
     for x in team:
@@ -46,9 +46,8 @@ def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     return new_team
 
 def reward_xp(player_team, enemy_team):
-    import TestValue as tv
-
-    base_xp = int(tv.test_team(enemy_team) * 0.05)
+    import simwars.model.crea_asbly as ca
+    base_xp = int(ca.test_team(enemy_team) * 0.05)
     base_xp = max(base_xp, 5)
 
     for unit in player_team:
@@ -62,15 +61,15 @@ def reward_xp(player_team, enemy_team):
             unit.gain_xp(xp_gain, len([x for x in player_team if x.display_name == unit.display_name]))
 
 def campain():
-    import crea_asbly as ca
+    import simwars.model.crea_asbly as ca
 
     def spend_gold(player_team, gold, allowed=[]):
-        from jsonclasses import cre_dict, teir2
+        from simwars.model.jsonclasses import cre_dict, tier2
 
         print("\n=== SHOP ===")
         print(f"You have {gold} gold.")
 
-        new_units, remaining_gold = ca.team_ui(gold, teir2, current_team=player_team)
+        new_units, remaining_gold = ca.team_ui(gold, tier2, current_team=player_team)
         spent = gold - remaining_gold
         gold = remaining_gold
 
@@ -101,7 +100,7 @@ def campain():
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, cash = ca.team_ui(10000, ca.teir2)
+        hero_set, cash = ca.team_ui(10000, ca.tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -124,7 +123,7 @@ def campain():
     gold = 500
 
     print("\nBuild your starting army:")
-    new_units, gold = ca.team_ui(gold, ca.teir2, current_team=player_team)
+    new_units, gold = ca.team_ui(gold, ca.tier2, current_team=player_team)
     player_team |= new_units
 
     for region_id, region_name in region_order:

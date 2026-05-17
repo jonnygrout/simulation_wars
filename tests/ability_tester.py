@@ -1,7 +1,7 @@
 import json
 import copy
 
-from chat_test import run_balancer, build_full_cre_dict, resolve_units
+from tests.chat_test import run_balancer, build_full_cre_dict, resolve_units
 
 
 # -----------------------------------
@@ -36,7 +36,7 @@ unit_balance_offsets = {
 with open("creatures.json") as f:
     raw_base = json.load(f)
 
-with open("creatures_skilltester.json") as f:
+with open("skilltester.json") as f:
     raw_test_original = json.load(f)
 
 

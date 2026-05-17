@@ -1,10 +1,8 @@
 import random
-import crea_asbly as ca
-import TestValue as tv
-from rewards import reward_xp
+import simwars.model.crea_asbly as ca
+from simwars.campaign.rewards import reward_xp
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):
-    import crea_asbly as ca
 
     # build enemy
     enemy_team = ca.teamadd(set(), fight_dict)
@@ -30,7 +28,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
     return team, gold
 
 def roundval(team, adg):
-    val = round(adg*tv.test_team(team))
+    val = round(adg*ca.test_team(team))
     return round(val, min(-1*(len(str(val))-3), -1))
 
 def text_assemble(country:str, fights:list, text:list):
@@ -51,7 +49,7 @@ def text_assemble(country:str, fights:list, text:list):
     text.append(f"Wonderful, you have conquered {country}.")
 
 def make_region(name, fights, multipliers, forbiden=None):
-    import crea_asbly as ca
+    import simwars.model.crea_asbly as ca
 
     def make_stage(i):
         def stage(team, gold, reward_fn):

@@ -1,7 +1,7 @@
 import random
-from battle_narration import add_event
-import crea_asbly as ca
-import jsonclasses as jc
+from simwars.combat.battle_narration import add_event
+import simwars.model.crea_asbly as ca
+import simwars.model.jsonclasses as jc
 from itertools import combinations
 
 def apply_on_attack(attacker, target, hit_chance, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond, is_cleave=False):

@@ -3,15 +3,15 @@
 # dependencies = ["plotext"]
 # ///
 
-from battleplotting import init_plot_state, update_plots, final_plots
+from simwars.combat.battleplotting import init_plot_state, update_plots, final_plots
 import time
 import random
 import statistics
 import math
-import jsonclasses
+import simwars.model.jsonclasses as jsonclasses
 from collections import defaultdict
-from battle_narration import add_event, summarize_round, build_narrative
-from abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
+from simwars.combat.battle_narration import add_event, summarize_round, build_narrative
+from simwars.abilities.abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
 
 def grant_xp(team, enemy_team):
     """

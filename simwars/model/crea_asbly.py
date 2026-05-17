@@ -1,6 +1,6 @@
-import battlesim
-from jsonclasses import inherit, Monster, cre_dict, teir2
-from team_ui import team_ui
+import simwars.combat.battlesim as battlesim
+from simwars.model.jsonclasses import inherit, Monster, cre_dict, tier2
+from simwars.ui.team_ui import team_ui
 
 
 def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
@@ -17,11 +17,17 @@ def crereturn(cre:str):
     else:
         return Monster(inherit("HighElf", cre_dict))
 
+def test_team(team:set):
+    tval = 0
+    for x in team:
+        tval += x.value
+    return tval
+
 def crename(cre:str):
     name = [cre_dict[x]["name"] for x in cre_dict if x == cre]
     return name[0]
 
-def dname(cr:str, re=False):
+def space_name(cr:str, re=False):
     crn = ""
     for y in cr:
         if re is True:
@@ -39,22 +45,22 @@ def print_creatures(type:int, allowed:list=[], forbiden:list=[]):
         space = "" \
             ""
         if allowed:
-            teir2 = allowed
+            tier2 = allowed
         if forbiden:
-            teir2 = [x for x in teir2 if x not in forbiden]
-        teir2names(teir2, type)
+            tier2 = [x for x in tier2 if x not in forbiden]
+        tier2names(tier2, type)
         return None
 
-def teir2names(teir2:list, type:int):
+def tier2names(tier2:list, type:int):
         block = "-"*32
         space = "" \
         ""
-        for x in teir2:
+        for x in tier2:
             print(block)
             print(f"{x:<{32}}")
             print(block)
             for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x]:
-                y_name = dname(cre_dict[y]["name"])
+                y_name = space_name(cre_dict[y]["name"])
                 y_name += " "
                 if type == 1:
                     print(f"{y_name:<{32}}")
@@ -66,8 +72,8 @@ def teir2names(teir2:list, type:int):
         return None
 
 def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forbiden=None, plot=True, stat=True, sleep=True, xp=False, imidiate_show=False, narration=False):
-    global teir2
-    available_tiers = list(teir2)
+    global tier2
+    available_tiers = list(tier2)
     if allowed:
         available_tiers = list(allowed)
     if forbiden:
@@ -79,7 +85,7 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forb
         if len([1 for z in team1 if z.name == "Mumakil"]) >= 2 and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0:
             team1.add(Monster(inherit("Mumakil_baby", cre_dict)))
     if team2v != 0:
-        new_units, team2v = team_ui(team2v, teir2, current_team=team2)
+        new_units, team2v = team_ui(team2v, tier2, current_team=team2)
         team2 |= new_units
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=plot, xp=xp, Sleep=sleep, Narration=narration)
     if stat:

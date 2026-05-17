@@ -2,10 +2,10 @@
 # requires-python = ">=3.9"
 # ///
 
-import crea_asbly as ca
-import battlesim as bs
-from team_ui import team_ui
-from jsonclasses import cre_dict, teir2
+import simwars.model.crea_asbly as ca
+import simwars.combat.battlesim as bs
+from simwars.ui.team_ui import team_ui
+from simwars.model.jsonclasses import cre_dict, tier2
 
 
 # -------------------------
@@ -94,7 +94,7 @@ if __name__ == "__main__":
 
     player_team, remaining = team_ui(
         tot_value=TOTAL_VALUE,
-        teir2=teir2,
+        tier2=tier2,
         current_team=None
     )
 
@@ -139,6 +139,6 @@ if __name__ == "__main__":
     if show == "y":
         team_ui(
         tot_value=0,
-        teir2=teir2,
+        tier2=tier2,
         current_team=result[0]
         )

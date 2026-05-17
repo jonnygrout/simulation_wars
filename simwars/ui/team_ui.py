@@ -7,13 +7,13 @@ from textual import on
 from textual.app import App
 from textual.containers import Horizontal, Vertical, Container
 from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, Static, RichLog, Select
-from jsonclasses import cre_dict, Monster, inherit, teir2
+from simwars.model.jsonclasses import cre_dict, Monster, inherit, tier2
 from rich.text import Text
 from collections import Counter
 import random
 
 
-def team_ui(tot_value: int, teir2: list, current_team=None):
+def team_ui(tot_value: int, tier2: list, current_team=None):
 
     def get_faction_color(cre_key):
         tier2 = get_tier2(cre_key)
@@ -381,7 +381,7 @@ Abilities: {abilities}
                 with Vertical():
                     Troops = Tree("Troops", id="Troops")
 
-                    for x in teir2:
+                    for x in tier2:
                         color = get_faction_color(x)
 
                         # 🔹 Tier 2 header (bold + tinted)

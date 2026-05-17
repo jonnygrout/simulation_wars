@@ -3,7 +3,7 @@
 # ///
 
 import json
-from jsonclasses import cre_dict
+from simwars.model.jsonclasses import cre_dict
 
 INPUT_FILE = "creatures.json"
 OUTPUT_FILE = "creatures_scaled.json"
