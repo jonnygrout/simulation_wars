@@ -65,14 +65,16 @@ def teir2names(teir2:list, type:int):
             print(space)
         return None
 
-def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed:list=[], forbiden:list=[], plot=True, stat=True, sleep=True, xp=False, imidiate_show=False, narration=False):
+def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forbiden=None, plot=True, stat=True, sleep=True, xp=False, imidiate_show=False, narration=False):
     global teir2
+    available_tiers = list(teir2)
     if allowed:
-        teir2 = allowed
+        available_tiers = list(allowed)
     if forbiden:
-        teir2 = [x for x in teir2 if x not in forbiden]
+        available_tiers = [x for x in available_tiers if x not in forbiden]
+
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, teir2, current_team=team1)
+        new_units, team1v = team_ui(team1v, available_tiers, current_team=team1)
         team1 |= new_units
         if len([1 for z in team1 if z.name == "Mumakil"]) >= 2 and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0:
             team1.add(Monster(inherit("Mumakil_baby", cre_dict)))

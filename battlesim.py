@@ -79,7 +79,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         remove = []
 
         for u in teamf:
-            if not u.health or u not in team:
+            if u.health <= 0 or u not in team:
                 remove.append(u)
 
         for u in remove:
@@ -216,18 +216,18 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         arange = [x for x in ateam if x.ranged is True and x not in atdead]
         alive = [t for t in dteam if t.health > 0]
         if not alive:
-            return
+            return atdead, tdead
         for attacker in arange:
             for _ in range(attacker.attacks):
                 if not alive:
                     return atdead, tdead
                 target = random.choice(alive)
-                result = attack(attacker, target, dteam, ateam, set(), tdead, True, round_logs, rond, damage_events, ranged_size=len(arange))
+                result = attack(attacker, target, dteam, ateam, atdead, tdead, True, round_logs, rond, damage_events, ranged_size=len(arange))
                 tdamage.append(result[0])
                 tdead = result[2]
                 atdead = result[1]
-                if tdead is None or atdead is None:
-                    print("Error: atdead or tdead is None")
+                # if tdead is None or atdead is None:
+                #     print("Error: atdead or tdead is None")
                 if target.health <= 0:
                     alive.remove(target)
         return atdead, tdead

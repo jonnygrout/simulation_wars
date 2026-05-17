@@ -8,7 +8,7 @@ def healC(team):
         x.power = x.max_power
         x.reincarnated = False
 
-def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.5):
+def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     """
     Keep strong units, lose weak ones.
     """

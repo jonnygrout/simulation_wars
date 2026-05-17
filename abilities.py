@@ -22,7 +22,7 @@ def apply_on_attack(attacker, target, hit_chance, atk_dead, tar_dead, enemy_team
         if random.random() < 0.2 + assasinate_level/7:
             targets = [x for x in enemy_team if x.health > 0]
             if targets:
-                target = max(targets, key=lambda u: u.value / ((u.health) * (u.armor)))
+                target = max(targets, key=lambda u: u.value / (u.health * u.armor*0.8))
 
     if a_abilities.get("duelist", 0):
         duelist_level = a_abilities.get("duelist")
@@ -185,7 +185,7 @@ def apply_on_hit(attacker, target, adamage, atk_dead, tar_dead, enemy_team, frie
             for enemy in enemy_team:
                 if hit_count == 3+splash_level:
                     break
-                if enemy != target and enemy not in atk_dead and enemy.health >= 0:
+                if enemy != target and enemy not in atk_dead and enemy.health > 0:
                     enemy.health -= round(adamage * splash_level/10)
                     if enemy.health <= 0:
                         attacker.kills += 1

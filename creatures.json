@@ -21,7 +21,7 @@
         "name": "Black Numenorean Archer",
         "power": 9,
         "ranged": true,
-        "value": 892,
+        "value": 1392,
         "abilities": {
             "pierce": 1,
             "assasinate": 1
@@ -117,7 +117,7 @@
             "armor_break": 1,
             "stun": 1
         },
-        "value": 639
+        "value": 659
     },
     "DunedainCaptain": {
         "aainherits": "Dunedain",
@@ -127,7 +127,7 @@
         "health": 20,
         "name": "Dunedain Captain",
         "power": 11,
-        "value": 998,
+        "value": 1598,
         "abilities": {
             "pierce": 1,
             "stun": 1,
@@ -246,7 +246,7 @@
         "health": 5,
         "name": "Goblin Fanatic",
         "power": 3,
-        "value": 52,
+        "value": 72,
         "abilities": {
             "explode": 1
         }
@@ -312,10 +312,10 @@
         "health": 20,
         "name": "Trebuchet",
         "power": 20,
-        "value": 10740,
+        "value": 8740,
         "abilities": {
-            "splash": 3,
-            "formation_break": 1,
+            "splash": 4,
+            "formation_break": 2,
             "cripple": 2
         }
     },
