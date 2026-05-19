@@ -1,6 +1,6 @@
 import simwars.campaign.gamestages as gs
 import simwars.rewards as rewards
-from simwars.model.real_creatures import cre_dict, tier2, nation_buffs
+from simwars.model.real_creatures import cre_dict, tier2, nation_buffs, alignment_buffs
 import simwars.model.crea_asbly as ca
 
 def healC(team):
@@ -11,7 +11,7 @@ def healC(team):
         x.power = x.max_power
         x.reincarnated = False
 
-def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
+def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.6):
     """
     Keep strong units, lose weak ones.
     """
@@ -27,8 +27,8 @@ def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
         reverse=True
     )
 
-    # top 30% are elites
-    cutoff = max(1, int(len(sorted_units) * 0.4))
+    # top 45% are elites
+    cutoff = max(1, int(len(sorted_units) * 0.45))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
 
@@ -116,6 +116,14 @@ def campain():
         nation_buffs(nation)
     else:
         nation = "None"
+
+    align = input("Choose your alignment: 1: Good, 2: Evil: ")
+    if align == "1":
+        print("You have chosen the path of Good.")
+        alignment_buffs("Good")
+    elif align == "2":
+        print("You have chosen the path of Evil.")
+        alignment_buffs("Evil")
 
     rewards.nation = nation  # Set the global nation variable
 

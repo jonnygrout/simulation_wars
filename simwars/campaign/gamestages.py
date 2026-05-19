@@ -2,6 +2,7 @@ import random
 from simwars.model.crea_asbly import teamadd, battlesetup, test_team, crename
 from simwars.campaign.rewards import reward_xp
 from simwars.rewards import nation
+from simwars.paths import DATA_DIR
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
@@ -70,6 +71,9 @@ def make_region(name, fights, multipliers=None, forbiden=None):
     text_assemble(name, fights, text)
 
     return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
+
+with open(DATA_DIR / "gamestages.json", "r") as f:
+    gamestages = json.load(f)
 
 def Khazad_dum():
     return make_region(
