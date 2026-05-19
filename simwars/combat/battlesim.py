@@ -12,6 +12,7 @@ from simwars.model import levels
 from collections import defaultdict
 from simwars.combat.battle_narration import add_event, summarize_round, build_narrative
 from simwars.abilities.abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
+from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
 
 def grant_xp(team, enemy_team):
     """
@@ -39,93 +40,6 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, Sup_team:int=None, Champion=None, stats:bool=True, Sleep:bool=True, xp:bool=False, Chokepoint:int=None):
 
-    def frontnumbers(team):
-        melee_num = 0
-        ranged_num = 0
-
-        for x in team:
-            if x.ranged:
-                ranged_num += 1
-            else:
-                melee_num += 1
-
-        if melee_num > 12:
-            num = round((melee_num * 3) ** 0.6)
-
-            if  melee_num < num:
-                num = melee_num
-
-        elif melee_num == 0:
-            num = max(round(ranged_num/2.5), 15)
-
-        else:
-            num = max(round(melee_num + ranged_num)/4, 10)
-        if Chokepoint and num > Chokepoint:
-            num = Chokepoint
-        return num
-
-    def frontline(team, maxi, teamf=None):
-        if teamf is None:
-            teamf = set()
-
-        if maxi < 1:
-            maxi = 1
-
-        cp = Chokepoint
-        if cp and maxi > cp:
-            maxi = cp
-
-        # Fast cleanup without rebuilding if possible
-        remove = []
-
-        for u in teamf:
-            if u.health <= 0 or u not in team:
-                remove.append(u)
-
-        for u in remove:
-            teamf.remove(u)
-
-        size = len(teamf)
-
-        # Trim oversized frontline
-        if size > maxi:
-            teamf = set(random.sample(tuple(teamf), maxi))
-            size = maxi
-
-        needed = maxi - size
-
-        if needed <= 0:
-            return teamf
-
-        melee_pool = []
-        ranged_pool = []
-
-        append_melee = melee_pool.append
-        append_ranged = ranged_pool.append
-
-        for u in team:
-            if not u.health or u in teamf:
-                continue
-
-            if u.ranged:
-                append_ranged(u)
-            else:
-                append_melee(u)
-
-        if melee_pool:
-            if len(melee_pool) <= needed:
-                teamf.update(melee_pool)
-            else:
-                teamf.update(random.sample(melee_pool, needed))
-
-        elif ranged_pool:
-            if len(ranged_pool) <= needed:
-                teamf.update(ranged_pool)
-            else:
-                teamf.update(random.sample(ranged_pool, needed))
-
-        return teamf
-
     def sleep(am):
         sl = (35/(am+20))
         if Sleep:
@@ -142,62 +56,6 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         if defender.stunned_duration > 0:
             dam *= 1.2
         return dam
-        
-    def compute_frontlines(team1_front, team2_front, team1, team2, maxi):
-        t1n = len(team1)
-        t2n = len(team2)
-
-        # --- base scaling ---
-        t1_maxi = frontnumbers(team1)*0.25+maxi*0.75
-        t2_maxi = min(frontnumbers(team2)*0.25+maxi*0.75, t1_maxi*1.6)
-        t1_maxi = min(t1_maxi, t2_maxi*1.6)
-
-        # --- override rules (small teams break formations) ---
-
-        if t2n <= 4:
-            t1_maxi = int(t2n * 7)  # mid of 6–8x
-        elif t2n < 15:
-            t1_maxi = round(t2n * 2.5)
-
-        if t1n <= 4:
-            t2_maxi = int(t1n * 7)
-        elif t1n < 15:
-            t2_maxi = round(t1n * 2.5)
-
-        # --- final application ---
-        team1_front = frontline(team1, round(t1_maxi), teamf=team1_front)
-        team2_front = frontline(team2, round(t2_maxi), teamf=team2_front)
-
-        return team1_front, team2_front
-
-    
-    def assemble_fronts(team1, team2, team1_front=None, team2_front=None):
-        team1_n = frontnumbers(team1)
-        team2_n = frontnumbers(team2)
-        ad1 = ad2 = 0
-        tot = max(team1_n, team2_n)
-        if team1_n > 1.3*team2_n and team2_n != 0:
-            ad1 = round(team1_n*0.2)
-            if team1_n > 5*team2_n:
-                ad1 = round(team1_n*2)
-                if team2_n < 13:
-                    ad1 = team2_n * 3
-        if team2_n > 1.3*team1_n and team1_n != 0:
-            ad2 = round(team2_n*0.2)
-            if team2_n > 5*team1_n:
-                ad2 = round(team2_n*2)
-                if team1_n < 13:
-                    ad2 = team1_n * 3
-        if random.random() > 0.03:
-            team1_front = frontline(team1, round(tot+ad1), teamf=team1_front)
-            team2_front = frontline(team2, round(tot+ad2), teamf=team2_front)
-        else:
-            team1_front = frontline(team1, round(tot+ad1))
-            team2_front = frontline(team2, round(tot+ad2))
-        return team1_front, team2_front
-    
-    def fix_fronts(team, team_front, maxi):
-        return frontline(team, maxi, teamf=team_front)
     
     def check_dead(team, team_f, teamd=None, guy=None):
         if teamd is None:
@@ -339,7 +197,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
     team2_full = frozenset(x for x in team2)
     team1_fullhealth = sum(x.health for x in team1)
     team2_fullhealth = sum(x.health for x in team2)
-    team1_front, team2_front = assemble_fronts(team1, team2)
+    team1_front, team2_front = assemble_fronts(team1, team2, Chokepoint=Chokepoint)
     war = True
     rond = 0
     if stats:
@@ -368,13 +226,13 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         if Sup_team == 1:
             for x in range(Surprise):
                 if len(team1_front) == 0 or len(team2_front) == 0:
-                    team1_front, team2_front = assemble_fronts(team1, team2, team1_front, team2_front)
+                    team1_front, team2_front = assemble_fronts(team1, team2, team1_front, team2_front, Chokepoint=Chokepoint)
                 t1dead, t2dead = ranged_team_attack(team1, team2_front, t1d, t1dead, t2dead, round_logs, rond, damage_events)
                 team2, team2_front = check_dead(team2, team2_front, t2dead)
         else:
             for x in range(Surprise):
                 if len(team1_front) == 0 or len(team2_front) == 0:
-                    team1_front, team2_front = assemble_fronts(team1, team2, team1_front, team2_front)
+                    team1_front, team2_front = assemble_fronts(team1, team2, team1_front, team2_front, Chokepoint=Chokepoint)
                 t2dead, t1dead = ranged_team_attack(team2, team1_front, t2d, t2dead, t1dead, round_logs, rond, damage_events)
                 team1, team1_front = check_dead(team1, team1_front, t1dead)
     
@@ -392,7 +250,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         t1d = []
         t2d = []
         minfront = max(1, min(team1fa, team2fa))
-        team1_front, team2_front = compute_frontlines(team1_front, team2_front, team1, team2, minfront)
+        team1_front, team2_front = compute_frontlines(team1_front, team2_front, team1, team2, minfront, Chokepoint=Chokepoint)
         t1fl = len(team1_front)
         t2fl = len(team2_front)
         if rond % 3 == 1 and (team1_ranged or team2_ranged):
@@ -401,8 +259,8 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
             team1, team1_front = check_dead(team1, team1_front, t1dead)
             team2, team2_front = check_dead(team2, team2_front, t2dead)
             if len(team1_front) < t1fl or len(team2_front) < t2fl:
-                team1_front = fix_fronts(team1, team1_front, minfront)
-                team2_front = fix_fronts(team2, team2_front, minfront)
+                team1_front = fix_fronts(team1, team1_front, minfront, Chokepoint=Chokepoint)
+                team2_front = fix_fronts(team2, team2_front, minfront, Chokepoint=Chokepoint)
         if team1_melee or team2_melee:
             while True:
                 t1d, t2d, t1dead, t2dead, exit = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead, round_logs, rond, damage_events)
@@ -411,11 +269,11 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
             if not t1dead and not t2dead:
                 no_kills.append(rond)
             if len(no_kills) > 5:
-                print("\nThe battle has reached a stalemate and will end in a draw.")
+                print("\nThe battle has reached a stalemate.")
             team1, team1_front = check_dead(team1, team1_front, t1dead)
             team2, team2_front = check_dead(team2, team2_front, t2dead)
             if not (team1_front and team2_front):
-                team1_front, team2_front = assemble_fronts(team1, team2, team1_front=team1_front, team2_front=team2_front)
+                team1_front, team2_front = assemble_fronts(team1, team2, team1_front=team1_front, team2_front=team2_front, Chokepoint=Chokepoint)
         for x in team1_front|team2_front:
             x.attacked = False
 
@@ -453,86 +311,3 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
             print(line)
 
     return team1, team2, team1_full, rond, team1_fullhealth, team2_fullhealth, team2_full
-
-def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
-
-    from collections import Counter
-
-    def tracker(team):
-        return Counter(x.name for x in team)
-
-    maxname = max(max(len(x.name) for x in winteamf | loseteam), 8)
-
-    # --- BASIC INFO ---
-    if perc_level >= 1:
-        print(f"The winning team still has {len(winteam)} alive out of {len(winteamf)}")
-
-    if perc_level == 2 and winteam:
-        ahm = round(statistics.fmean(x.health for x in winteam))
-        dhm = round(winteamh / len(winteamf))
-        ahs = sum(x.health for x in winteam)
-        ahp = round((1 - (ahs / winteamh)) * 100, 1)
-
-        print(f"Average remaining life: {ahm}")
-        print(f"Starting average life: {dhm}")
-        print(f"Total health lost: {ahp}%")
-
-        print("\nAlive units:")
-        counts = tracker(winteam)
-        for name, count in counts.items():
-            print(f"{name:<{maxname}} : {count}")
-
-        # FIXED: damage dealt calculation
-        total_enemy_health = sum(x.health for x in loseteam)
-        avg_damage = abs(round(total_enemy_health / rond, 1)) if rond > 0 else 0
-        print(f"\nBattle lasted {rond} rounds")
-        print(f"Average damage per round: {avg_damage}")
-
-    # --- SIMPLE TABLE ---
-    if table_level == 1:
-        header = f"{'Creature':<{maxname}} | LvL | Life | Kills"
-        print(header)
-        print("-" * len(header))
-
-        for x in sorted(winteam, key=lambda w: w.name):
-            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}")
-        print("")
-        for x in sorted(loseteam, key=lambda w: w.name):
-            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}")
-
-    # --- ADVANCED TABLE ---
-    if table_level == 2:
-
-        def high_tables(team_alive, team_full, dead=False):
-            counts = tracker(team_full)
-
-            if len(team_full) < 15:
-                header = f"{'Creature':<{maxname}} | LvL | Life | Kills"
-                print(header)
-                print("-" * len(header))
-
-                for x in sorted(team_alive, key=lambda w: (w.name, w.kills), reverse=True):
-                    print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}")
-
-                if not dead:
-                    dead_units = [x for x in team_full if x.health <= 0]
-                    for x in sorted(dead_units, key=lambda w: (w.name, w.kills), reverse=True):
-                        print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}")
-
-            else:
-                header = f"{'Creature':<{maxname}} | Number | Avg Life | Total Kills | Avg Kills | Avg Level"
-                print(header)
-                print("-" * len(header))
-
-                for name in counts:
-                    units = [u for u in team_full if u.name == name]
-                    avg_life = round(statistics.fmean(u.health for u in units), 1)
-                    total_kills = sum(u.kills for u in units)
-                    avg_kills = round(statistics.fmean(u.kills for u in units), 2)
-                    avg_level = round(statistics.fmean(u.level for u in units))
-
-                    print(f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10} | {avg_level}")
-
-        high_tables(winteam, winteamf)
-        print("")
-        high_tables(loseteam, loseteam, dead=True)

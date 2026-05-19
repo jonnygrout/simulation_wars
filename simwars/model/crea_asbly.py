@@ -2,6 +2,7 @@ from simwars.combat import battlesim
 from simwars.model.real_creatures import cre_dict, tier2, inherit
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
+from simwars.model.battlestats import stats
 
 
 def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
@@ -94,10 +95,10 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forb
             input("Stats:")
         if team1:
             print("team 1 won!")
-            battlesim.stats(team1, team1f, rond, 2, 2, team1fh, team2f)
+            stats(team1, team1f, rond, 2, 2, team1fh, team2f)
             team2 = set()
         if team2:
             print("team 2 won!")
-            battlesim.stats(team2, team2f, rond, 2, 2, team2fh, team1f)
+            stats(team2, team2f, rond, 2, 2, team2fh, team1f)
             team1 = set()
     return team1, team2
