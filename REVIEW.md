@@ -20,11 +20,11 @@ def on_hit(name): return lambda fn: ON_HIT.setdefault(name, fn)
 def _crit(ctx): ...
 ```
 
-Each ability becomes one file/section co-located with its data; `battlesim.attack` just iterates the relevant registry. This is the single largest readability/extensibility win available, and it makes the synergy + powerfulness tables self-documenting (you'd know an ability exists only if it's registered).
+Each ability becomes one file/section co-located with its mechanics and structural metadata; balance numbers can still live in machine-writable JSON. `battlesim.attack` just iterates the relevant registry. This is the single largest readability/extensibility win available, and it makes the synergy + powerfulness tables self-documenting (you'd know an ability exists only if it's registered).
 
 ### 2. Collapse the three near-identical balancer scripts
 
-`simwars/chat_test.py`, `tests/chat_test.py`, and `tests/chat_ranged_test.py` are 80% the same code (`build_full_cre_dict`, `resolve_units`, `solve_unit_value`, etc.) with three sets of constants. The `simwars/chat_test.py` and `tests/chat_test.py` files are literal copies. Pick one location (a `simwars/balance/` package), parameterize ranged-vs-melee, and delete the duplicates. `tests/ability_tester.py` then imports from there instead of `from tests.chat_test import …` (which is the wrong direction anyway).
+`simwars/chat_test.py`, `tests/chat_test.py`, and `tests/chat_ranged_test.py` are 80% the same code (`build_full_cre_dict`, `resolve_units`, `solve_unit_value`, etc.) with three sets of constants. The `simwars/chat_test.py` and `tests/chat_test.py` files are near-copies with only tiny import/spacing drift. Pick one location (a `simwars/balance/` package), parameterize ranged-vs-melee, and delete the duplicates. `tests/ability_tester.py` then imports from there instead of `from tests.chat_test import …` (which is the wrong direction anyway).
 
 ### 3. Split `model/jsonclasses.py` (already flagged in `todo.txt`)
 
@@ -59,12 +59,13 @@ Then `gamestages.py` collapses to ~40 lines of stage-runner logic, and balance t
 | `tier2` import path is `from simwars.model.jsonclasses import cre_dict, tier2` but also reassigned at module bottom | jsonclasses + crea_asbly | Already a source of subtle bugs |
 | Folder with space: `simwars/stat modifiers/` | filesystem | Rename to `stat_modifiers/` — currently un-importable as a package |
 | `Outdated/` folder with one cprofile note | repo root | Delete or move to `docs/` |
-| `LEVEL_UP_DEFAULTS = {}` global mutated by manual user input during `Monster.__init__` | jsonclasses.py | Move out of the constructor; constructing a Monster should never prompt for input |
+| `Monster.__init__` calls `level_up` before core fields are initialized | `jsonclasses.py:281` | Initialize state first, and keep interactive leveling outside construction |
+| `LEVEL_UP_DEFAULTS = {}` global mutated by manual user input during leveling | jsonclasses.py | Move into campaign/UI state; constructing or testing a Monster should never prompt for input |
 | Top-level `last_kill_index` global in `battle_narration.py` | bugs across battles | Pass state in or make per-battle |
 
-### 7. The `Monster.__init__` calls `level_up` in a loop, which can `input()` the user
+### 7. The `Monster.__init__` / `level_up` coupling is a correctness and testability bug
 
-A Monster of level 5 will trigger interactive ability prompts during construction. This is why the balancer scripts have to disable so many things, and why testing is hard. Separate **constructing a stat-block** from **leveling a unit interactively** — level-ups during balancer runs should be fully deterministic.
+A Monster of level 5 can trigger interactive ability prompts during construction. Worse, the loop runs before `is_hero`, `display_name`, `abilities`, and `base_name` are initialized, while `level_up()` reads several of those fields on some paths. This is why the balancer scripts have to disable so many things, and why testing is hard. Separate **constructing a stat-block** from **leveling a unit interactively** — level-ups during balancer runs should be fully deterministic.
 
 ### 8. Typos in names will bite you eventually
 
@@ -81,20 +82,24 @@ A Monster of level 5 will trigger interactive ability prompts during constructio
 - `abilities/abilities.py` uses `target.synergies` and `attacker.synergies` heavily — but synergies are only recomputed on level-up/init. If you ever buff abilities mid-battle (`revenge` adds `target.power`), synergies stay stale. Either freeze at the structural level (current behavior, document it) or recompute on ability change.
 - `chat_test.py` (the production one in `simwars/`) calls `os.rename(creatures.json → outdated_creatures.json)` then writes `creatures_balanced.json` — meaning every run renames the source file and the next run fails. Either write in place or write to a fresh name.
 - The `tier2_maker` hard-codes `tier2.remove("HaradrimMumakil")`. Make that a `"hidden": true` flag in JSON instead.
-- `frozenset(("crit", "execute"))` pattern in `synergies.py` is fine, but `apply_on_attack` references `target.synergies["armor_ignore_bonus"]` with a bare `[]` lookup — and `synergies` is a `defaultdict(int)`, so any typo silently returns 0. Promote to a typed dataclass or at least a fixed-key dict-from-the-keys-list with `KeyError` on miss.
+- `frozenset(("crit", "execute"))` pattern in `synergies.py` is fine, but `apply_on_attack` references `attacker.synergies["armor_ignore_bonus"]` with a bare `[]` lookup — and `synergies` is a `defaultdict(int)`, so any typo silently returns 0. Promote to a typed dataclass or at least a fixed-key dict-from-the-keys-list with `KeyError` on miss.
+- `deflect` is declared in `ABILITY_INFO`/`medium_power` and implemented in `apply_on_attack`, but it is missing from `ability_values`, so pricing/upgrade logic cannot select it consistently.
+- `apply_on_attack` has a real copy-paste bug: the `deflect` branch reads `t_abilities.get("duelist")`, so a deflect-only defender can subtract `None` from ranged hit chance.
 
 ---
 
 ## Recommended order of attack
 
-1. **Folder rename** (`stat modifiers/` → `stat_modifiers/`), spelling fixes, delete duplicate `reward_xp`/balancer files. *(1 commit, low risk)*
-2. **Move data out of `gamestages.py`** into `regions.json`. *(1 commit, mostly mechanical)*
-3. **Ability registry** (`@on_hit`, `@on_kill`, etc.). Biggest design win. *(1–2 commits)*
-4. **Split `jsonclasses.py`** along the lines above; pull `level_up`'s `input()` out of `Monster.__init__`. *(1 commit, touches imports widely)*
-5. **`battlesim` decomposition** — extract `BattleConfig`, lift inner functions. *(1 commit)*
-6. **Consolidate balancers** under `simwars/balance/`. *(1 commit)*
+1. **Add validation first.** Validate creature keys, parent keys, ability keys, synergy keys, and campaign unit references at startup or in a dedicated test. This catches `RingWraithCaptain`, `TrollCaptian`, missing ability pricing, and orphan ability branches before any refactor moves code around. *(1 small commit, high leverage)*
+2. **Add one seeded golden battle test.** Seed RNG, run a small fixed battle, and snapshot the winner/basic stats. It will not prove balance, but it gives every later refactor a tripwire. *(1 commit, low complexity)*
+3. **Fix the known correctness bugs.** `deflect`, invalid campaign unit names, and the `Monster.__init__`/`level_up` ordering belong here. *(1 commit, visible behavior fix)*
+4. **Consolidate duplicate balancers and reward modules.** Move balancers under `simwars/balance/`; keep one `reward_xp`. *(1 commit, mostly mechanical once validation exists)*
+5. **Ability registry** (`@on_hit`, `@on_kill`, etc.). Biggest design win. Migrate a few abilities at a time, with unit tests as each one moves. *(1–2 commits)*
+6. **Split `jsonclasses.py`** along the lines above; keep interactive choices in campaign/UI code, not constructors. *(1 commit, touches imports widely)*
+7. **Move data out of `gamestages.py`** into `regions.json`. The validator from step 1 makes this much safer. *(1 commit, mostly mechanical)*
+8. **`battlesim` decomposition** — extract `BattleConfig`, lift inner functions. *(1 commit)*
 
-Steps 1, 2, 6 are pure refactors with no behavior change and would be safe to do first to build confidence. Step 3 is where you'll feel the biggest quality-of-life win going forward — every new ability becomes a single decorated function instead of edits in four places.
+The key refinement: do not start with spelling/rename work. Those changes look cosmetic, but here they cross Python, JSON, tests, UI color maps, campaign data, and saved balance assumptions. Add validation and one golden test first, then rename with confidence.
 
 ---
 
@@ -117,7 +122,7 @@ if a_abilities.get("lifesteal", 0):
             add_event(round_logs, rond, f"{attacker.display_name} healed for {heal}!!")
 ```
 
-To know that `lifesteal` exists you have to grep four files: this branch in `abilities.py`, its cost in `data/abilities_powerfulness.py`, its description in `model/jsonclasses.py:ABILITY_INFO`, and its synergies in `data/synergies.py`. Add a new ability and you'll forget one — `deflect` (in `ABILITY_INFO` and used in `apply_on_attack`) is missing from `ability_values` and never appears in `low_power`/`medium_power`/`high_power` lists, so the balancer can't price it.
+To know that `lifesteal` exists you have to grep four files: this branch in `abilities.py`, its cost in `data/abilities_powerfulness.py`, its description in `model/jsonclasses.py:ABILITY_INFO`, and its synergies in `data/synergies.py`. Add a new ability and you'll forget one — `deflect` is in `ABILITY_INFO`, appears in `medium_power`, and is used in `apply_on_attack`, but is missing from `ability_values`, so pricing/upgrade logic cannot select it consistently.
 
 ### After the refactor
 
@@ -142,20 +147,24 @@ class Ability:
     # --- numerical (filled at startup from balance.json) ---
     cost: float = 0.0                 # was ability_values[name]
     tier: str   = ""                  # "low" | "medium" | "high" | "extreme"
+    hooks: dict[str, object] = field(default_factory=dict)
 
 REGISTRY: dict[str, Ability] = {}
 
-def _register(table, name, **meta):
+def _register(table, hook_name, name, **meta):
     def deco(fn):
-        REGISTRY[name] = Ability(name=name, **meta)
+        ability = REGISTRY.setdefault(name, Ability(name=name, **meta))
+        for key, value in meta.items():
+            setattr(ability, key, value)
+        ability.hooks[hook_name] = fn
         table[name] = fn
         return fn
     return deco
 
 # Tiny helpers so call sites read nicely
-def on_hit_atk(name, **m):  return _register(ON_HIT_ATK, name, **m)
-def on_hit_tgt(name, **m):  return _register(ON_HIT_TGT, name, **m)
-def on_kill_atk(name, **m): return _register(ON_KILL_ATK, name, **m)
+def on_hit_atk(name, **m):  return _register(ON_HIT_ATK, "on_hit_atk", name, **m)
+def on_hit_tgt(name, **m):  return _register(ON_HIT_TGT, "on_hit_tgt", name, **m)
+def on_kill_atk(name, **m): return _register(ON_KILL_ATK, "on_kill_atk", name, **m)
 # ... etc
 
 @dataclass
@@ -201,7 +210,7 @@ def lifesteal(ctx, lvl):
         ctx.events.append(f"{ctx.attacker.display_name} healed for {heal}!!")
 ```
 
-The decorator carries the **structural** knowledge: this ability exists, what it does, which other abilities it cares about, which bonus keys it reads. It does **not** carry numbers.
+The decorator carries the **structural** knowledge: this ability exists, what it does, which other abilities it cares about, which bonus keys it reads, and which hook(s) it participates in. It does **not** carry numbers. The registry should merge repeated decorators for the same ability instead of overwriting the previous spec, because some abilities may eventually need both attacker and defender hooks.
 
 #### Numbers live in `data/balance.json` — machine-writable, balancer-owned
 
@@ -284,14 +293,14 @@ tdamage, adset, ddset = ctx.damage, ctx.atk_dead, ctx.tar_dead
 
 | Before | After |
 |---|---|
-| Ability lives in 4 files | Ability lives in 1 file |
-| Adding `vampirism` = edit `abilities.py`, `abilities_powerfulness.py`, `synergies.py`, `ABILITY_INFO` | Adding `vampirism` = add one decorated function |
-| Drift: `deflect` is in `ABILITY_INFO` and `apply_on_attack` but absent from `ability_values` and the tier lists. The balancer silently can't price it. | Startup validation requires every registered ability to have an entry in `balance.json` (and vice versa); a missing one is a loud error at import, not a silent bug. |
+| Ability mechanics + structural metadata live across several files | Ability mechanics + structural metadata live together; balance numbers stay in JSON |
+| Adding `vampirism` = edit `abilities.py`, `abilities_powerfulness.py`, `synergies.py`, `ABILITY_INFO` | Adding `vampirism` = add one decorated function plus one balance JSON entry |
+| Drift: `deflect` is in `ABILITY_INFO`, `medium_power`, and `apply_on_attack` but absent from `ability_values`. Pricing/upgrade logic cannot select it consistently. | Startup validation requires every registered ability to have an entry in `balance.json` (and vice versa); a missing one is a loud error at import, not a silent bug. |
 | Balancer rewrites `abilities_powerfulness.py` — a Python source file, awkward to edit programmatically | Balancer rewrites `balance.json` — a pure data round-trip via `json.dump` |
 | `assasinate` vs `assassinate` typos compound across 4 files | One spot to fix |
-| `target.synergies["lifesteal_multiplier_bonus"]` typos return 0 silently (it's a `defaultdict(int)`) | Synergy keys can be auto-generated from `REGISTRY[*].synergies`, validated at startup |
-| The 6 different "where is `lifesteal` triggered?" branches inside one 240-line function | One function named `lifesteal`, greppable instantly |
-| `apply_on_hit` has the copy-paste bug `deflect_level = a_abilities.get("duelist")` (`abilities.py:33`) — easy to miss in a wall of similar `.get()` calls | Each ability is its own function; a bug like this can't span ability boundaries |
+| `unit.synergies["lifesteal_multiplier_bonus"]` typos return 0 silently (it's a `defaultdict(int)`) | Synergy keys can be auto-generated from `REGISTRY[*].synergies`, validated at startup |
+| The `lifesteal` behavior is buried inside a 240-line hook function with many unrelated branches | One function named `lifesteal`, greppable instantly |
+| `apply_on_attack` has the copy-paste bug `deflect_level = t_abilities.get("duelist")` (`abilities.py:33`) — easy to miss in a wall of similar `.get()` calls | Each ability is its own function; a bug like this can't span ability boundaries |
 | Unit-testing one ability means standing up two `Monster` objects and calling `apply_on_hit` with 9 arguments | `lifesteal(HitCtx(...), lvl=3)` — directly testable |
 
 The biggest qualitative shift: **the ability becomes the unit of code**, instead of being scattered shards of a system. Once that's true, all the meta-work (balancing, listing, validating, documenting) becomes "iterate the registry" instead of "remember to update four lists in lockstep."
@@ -300,7 +309,7 @@ The biggest qualitative shift: **the ability becomes the unit of code**, instead
 
 ## Appendix B — Preventing hard-coded string drift across the codebase
 
-The root problem is that string keys are used as **distributed enums without an enum** — you can't typo `Color.RED` into `Color.RD` because `Color.RD` doesn't exist, but you can absolutely type `"Ringwraith"` when the rest of the codebase says `"RingWraith"`. The same class of bug hits unit keys, faction names, stat names, ability names, synergy bonus keys, and damage types.
+The root problem is that string keys are used as **distributed enums without an enum** — you can't typo `Color.RED` into `Color.RD` because `Color.RD` doesn't exist, but you can absolutely type `"RingWraith"` in one file while the creature data says `"Ringwraith"`. The same class of bug hits unit keys, faction names, stat names, ability names, synergy bonus keys, and damage types.
 
 Three approaches, in order of cost-to-benefit:
 
@@ -323,7 +332,7 @@ def validate_region(name, allowed, fights):
         if bad: raise ValueError(f"{name}: unknown units {bad}")
 ```
 
-Cost: ~50 lines. Catches every drift bug *the moment Python imports the module*, instead of mid-battle. This alone would have caught `RingWraithCaptain` vs `RingwraithCaptain` instantly.
+Cost: ~50 lines. Catches every drift bug *the moment Python imports the module*, instead of mid-battle. This alone would have caught `RingWraithCaptain` vs `RingwraithCaptain`, `TrollCaptian` vs `TrollCaptain`, and missing ability-pricing entries like `deflect` instantly.
 
 ### 2. Replace the silent-default with a strict lookup (smallest change, kills one bug class)
 
@@ -359,7 +368,7 @@ The codebase has roughly four testability blockers, ranked by how much they hurt
 
 ### 1. `input()` and `print()` are interleaved with logic — the single biggest blocker
 
-`Monster.__init__` calls `level_up` in a loop, and `level_up` calls `input()`. **Constructing a level-5 Monster prompts the user.** Same problem in `game.py`, `chat_test.py`, `gamestages.py` (`input(text)` gates every stage), `battlesetup` (asks "Stats:" before showing). You cannot run any of this headlessly without stubbing stdin.
+`Monster.__init__` calls `level_up` in a loop before the object is fully initialized, and `level_up` can call `input()`. **Constructing a level-5 Monster can prompt the user or read fields that do not exist yet.** Same problem in `game.py`, `chat_test.py`, `gamestages.py` (`input(text)` gates every stage), `battlesetup` (asks "Stats:" before showing). You cannot run any of this headlessly without stubbing stdin.
 
 Fix: a hard rule — **logic functions never touch stdin/stdout**. They return data, raise exceptions, or call a callback. A thin UI shell at the top of the call stack does the printing and prompting. Concretely:
 
