@@ -49,7 +49,7 @@ def text_assemble(country:str, fights:list, text:list):
         text.append(f"Great job, now fight {tad}")
     text.append(f"Wonderful, you have conquered {country}.")
 
-def make_region(name, fights, multipliers, forbiden=None):
+def make_region(name, fights, multipliers=None, forbiden=None):
 
     def make_stage(i):
         def stage(team, gold, reward_fn):
@@ -80,7 +80,6 @@ def Khazad_dum():
             {"MountainDwarfWarHorner":10, "MountainDwarfCaptain":5, "MountainDwarfChariot":10, "MountainDwarfAxe":60, "MountainDwarfCrossbow":20, "VolcanoDwarfBroadsword":20},
             {"MountainDwarfDreadnought":20, "MountainDwarfIronbreaker":35, "MountainDwarfWarHorner":20, "ThorinOakenshield":2, "MountainDwarfChariot":25, "MountainDwarfAxe":200, "MountainDwarfCaptain":10, "MountainDwarfCrossbow":15, "VolcanoDwarfCaptain":8, "VolcanoDwarfBroadsword":30}
         ],
-        [1.00, 0.9, 0.8, 0.7],
         ["MountainDwarf", "VolcanoDwarf"]
     )
 
@@ -93,7 +92,6 @@ def Numenor():
             {"NumenoreanCaptain": 2, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100}, 
             {"NumenoreanCaptain": 5, "NumenoreanBow": 30, "NumenoreanCavalry": 35, "NumenoreanSpear": 300}
         ],
-        [1.66, 1.33, 1, 0.88],
         ["Numenorean"]
     )
 
@@ -106,7 +104,6 @@ def Gondor():
             {"GondorianBow":30, "GondorianCaptain":5, "GondorianSword":300, "Trebuchet": 2},
             {"GondorianCaptain":20, "GondorianBow":100, "GondorianSpear":120, "GondorianSword":600, "Trebuchet": 10}
         ],
-        [1.66, 1.33, 1, 0.88],
         ["Gondorian"]
     )
 
@@ -120,7 +117,6 @@ def Rohan():
             {"Rohirrim":300, "RohirrimCaptain":5, "Ent":2, "Eorl":1, "RoyalHorseArcher":20, "OathboundRider":20},
             {"Rohirrim":500, "RohirrimCaptain":10, "Ent":2, "Eorl":1, "HelmHammerhand":2, "RoyalHorseArcher":30, "OathboundRider":50}
         ],
-        [1.66, 1.22, 0.88],
         ["Eorlingas", "Ents"]
     )
 
@@ -134,7 +130,6 @@ def IsenGuard():
             {"UrukHaiSword":110, "UrukHaiCaptain":3, "UrukHaiCrossbow":25, "UrukHaiWarg":20},
             {"UrukHaiCaptain":10, "UrukHaiWarg":40, "UrukHaiCrossbow":50, "UrukHaiSpear":250}
         ],
-        [1.33, 1, 1, 0.88],
         ["UrukHai"]
     )
 
@@ -149,7 +144,6 @@ def Mordor():
             {"MordorOrcCaptain":15, "MordorOrcBow":60, "MordorOrcSword":1200, "MountainTroll":10, "Nazgul":2, "MordorOrcDrummer":25, "FellBeast": 5, "TrollSoulCrusher":3, "BlackNumenoreanDreadKnight":5},
             {"RingwraithCaptain":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollCaptian":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15}
         ],
-        [1.2, 0.8, 0.7, 0.6, 0.5],
         ["MordorOrc", "Troll", "Ringwraith", "Goblin", "UrukHai", "BlackNumenorean"]
     )
 
@@ -163,7 +157,6 @@ def Gondolin():
             {"HighElfSpear":50, "HighElfBow":25, "HighElfCaptain":2, "HighElfSwords":100, "HighElfCavalry":25, "HighElfSentinel":25},
             {"HighElfBow":40, "HighElfCaptain":6, "HighElfSwords":150, "HighElfCavalry":40, "HighElfSpear":250, "Gil-galad":1, "HighElfBladeDancer":25, "HighElfSentinel":30}
         ],
-        [1, 0.9, 0.8, 0.7],
         ["HighElf"]
     )
 
@@ -176,7 +169,6 @@ def Mirkwood():
             {"WoodElfSwords":35, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 2, "WoodElfShadowArcher":5},
             {"WoodElfBow":80, "WoodElfCaptain":4, "WoodElfSwords":50, "EntCaptain": 2, "Ent": 11, "LegolasGreenleaf":1}
         ],
-        [1.3, 1, 0.8],
         ["WoodElf", "Ents", "HighElf"]
     )
 
@@ -190,7 +182,6 @@ def Harad():
             {"HaradrimSpear":50, "HaradrimBow":25, "HaradrimCaptain":3, "HaradrimMumakil":2, "HaradrimSword":90},
             {"HaradrimSpear":150, "HaradrimCaptain":7, "HaradrimBow":40, "HaradrimMumakil":5, "HaradrimSword":200}
         ],
-        [1.4, 1, 0.8, 0.7],
         ["Haradrim"]
     )
 
@@ -203,7 +194,6 @@ def Goblin_Town():
             {"GoblinSword": 25, "GoblinBow": 5, "GoblinCaveBurrower":5},
             {"GoblinCaptain": 3, "GoblinBow": 20, "GoblinSword": 90, "GoblinCaveBurrower":20}
         ],
-        [1.66, 1, 0.7],
         ["Goblin"]
     )
 
@@ -265,3 +255,17 @@ def Pelenor_Fields(side, team=None):
             input("You have failed, gondor has defeted barad-dur, and Salron has lost.")
         if team:
             input("You have succeded, beat godor and rohan at once, you now have almost free reign at most of the world.")
+
+def final_battle(team):
+    score = 0
+    for x in range(20):
+        input(f"You are on stage {x+1} of 20 with a score of {score}, prepare for battle.")
+        t2 = teamadd(set(), {"MordorOrcSword": round(100*x+2), "MordorOrcCaptain": round(2*x/3), "MordorOrcBow": round(20*x), "NazgulMounted": round(x/3), "MountainTroll": round(4*x), "MordorOrcWarg": round(8*x), "TrollCaptian": round(x/5), "Grond": round(x/10), "MordorOrcDrummer": round(10*x), "MorgulStalker": round(1*x)})
+        val = test_team(t2)
+        team, t2 = battlesetup(team, 0, t2, 0, xp=True, narration=True)
+        if t2:
+            input(f"you reached stage {x+1} with a score of {score}.")
+            break
+        else:
+            score += val
+    input(f"You have completed the final battle with a score of {score}.")
