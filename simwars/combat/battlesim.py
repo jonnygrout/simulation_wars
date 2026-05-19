@@ -8,7 +8,7 @@ import time
 import random
 import statistics
 import math
-import simwars.model.jsonclasses as jsonclasses
+from simwars.model import levels
 from collections import defaultdict
 from simwars.combat.battle_narration import add_event, summarize_round, build_narrative
 from simwars.abilities.abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
@@ -308,7 +308,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
             bottom_chance = min(round(-30+(5*attacker.accuracy)-(12.5*(ranged_size**0.35-1))), 9)
             hit_chance = randint(bottom_chance, 19)
         if attacker.abilities or defender.abilities:
-            hit_chance, defender, adset, ddset = apply_on_attack(attacker, defender, hit_chance, adset, ddset, enemy_front, friendly_front, round_logs, rond)
+            hit_chance, adset, ddset = apply_on_attack(attacker, defender, hit_chance, adset, ddset, enemy_front, friendly_front, round_logs, rond)
         if hit_chance >= defender.armor:
             tdamage = damage(attacker, defender)
             if attacker.abilities or defender.abilities:
@@ -320,7 +320,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
                 adset, ddset = apply_on_kill(attacker, defender, adset, ddset, enemy_front, friendly_front, round_logs, rond)
                 if Narration:
                     if defender.value > attacker.value*20+attacker.level*200:
-                        jsonclasses.level_up(attacker, 1)
+                        levels.level_up(attacker, 1)
                     if defender.value + defender.level*20 > 2500:
                         add_event(round_logs, rond, f"{defender.display_name} was slain by {attacker.display_name}.")
             if Narration:

@@ -1,7 +1,6 @@
 With Dad:
 predict what stats matter
 
-values
 initiative
 
 ability levels
@@ -16,9 +15,6 @@ Elladan and Elrohir
 
 Folders
 break up battle_sim?
-replace ability if/elif with registry (@on_hit("berserker")def berserker)
-split jsonclasses
-less "outdated", "balanced"...
-spelling
-one-home for xp & teamadd
 make data in game_stages into json
+campaign as a nation (more forbidens)
+favored nation (auto open in ui, cost less?)

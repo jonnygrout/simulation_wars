@@ -5,7 +5,7 @@
 import simwars.model.crea_asbly as ca
 import simwars.combat.battlesim as bs
 from simwars.ui.team_ui import team_ui
-from simwars.model.jsonclasses import cre_dict, tier2
+from simwars.model.real_creatures import cre_dict, tier2
 
 
 # -------------------------

@@ -3,7 +3,7 @@
 # ///
 
 import json
-from simwars.model.jsonclasses import cre_dict
+from simwars.model.real_creatures import cre_dict
 from simwars.paths import DATA_DIR
 
 INPUT_FILE = "creatures.json"

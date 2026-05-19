@@ -1,4 +1,7 @@
 import simwars.campaign.gamestages as gs
+import simwars.rewards as rewards
+from simwars.model.real_creatures import cre_dict, tier2, nation_buffs
+import simwars.model.crea_asbly as ca
 
 def healC(team):
     for x in team:
@@ -45,31 +48,14 @@ def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     healC(new_team)
     return new_team
 
-def reward_xp(player_team, enemy_team):
-    import simwars.model.crea_asbly as ca
-    base_xp = int(ca.test_team(enemy_team) * 0.05)
-    base_xp = max(base_xp, 5)
-
-    for unit in player_team:
-        if unit.health > 0:
-            xp_gain = base_xp
-
-            # HERO BONUS
-            if unit.is_hero:
-                xp_gain = int(xp_gain * 1.5)
-
-            unit.gain_xp(xp_gain, len([x for x in player_team if x.display_name == unit.display_name]))
-
 def campain():
-    import simwars.model.crea_asbly as ca
 
-    def spend_gold(player_team, gold, allowed=[]):
-        from simwars.model.jsonclasses import cre_dict, tier2
+    def spend_gold(player_team, gold, allowed=[], nation="None"):
 
         print("\n=== SHOP ===")
         print(f"You have {gold} gold.")
 
-        new_units, remaining_gold = ca.team_ui(gold, tier2, current_team=player_team)
+        new_units, remaining_gold = ca.team_ui(gold, tier2, current_team=player_team, nation=nation)
         spent = gold - remaining_gold
         gold = remaining_gold
 
@@ -93,7 +79,7 @@ def campain():
 
         spend = input("Spend gold now? (y/n): ")
         if spend.lower() == "y":
-            player_team, gold = spend_gold(player_team, gold)
+            player_team, gold = spend_gold(player_team, gold, nation=nation)
 
         return player_team, gold
 
@@ -121,9 +107,20 @@ def campain():
     hero.xp += 100
 
     gold = 500
+    nation = hero.inherits
+    if cre_dict[hero.inherits]["aainherits"]:
+        nation = cre_dict[hero.inherits]["aainherits"]
+    accept = input(f"{cre_dict[nation]['name']} is your nation, do you want to align with them? (y/n): ")
+    if accept.lower() == "y":
+        print(f"The {cre_dict[nation]['name']} has accepted you, and will fight for you more willingly!")
+        nation_buffs(nation)
+    else:
+        nation = "None"
+
+    rewards.nation = nation  # Set the global nation variable
 
     print("\nBuild your starting army:")
-    new_units, gold = ca.team_ui(gold, ca.tier2, current_team=player_team)
+    new_units, gold = ca.team_ui(gold, ca.tier2, current_team=player_team, nation=nation)
     player_team |= new_units
 
     for region_id, region_name in region_order:

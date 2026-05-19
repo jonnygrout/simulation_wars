@@ -7,13 +7,15 @@ from textual import on
 from textual.app import App
 from textual.containers import Horizontal, Vertical, Container
 from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, Static, RichLog, Select
-from simwars.model.jsonclasses import cre_dict, Monster, inherit, tier2
+from simwars.model.real_creatures import cre_dict, tier2, inherit
+from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
 import random
+import copy
 
 
-def team_ui(tot_value: int, tier2: list, current_team=None):
+def team_ui(tot_value: int, tier2: list, current_team=None, nation="None"):
 
     def get_faction_color(cre_key):
         tier2 = get_tier2(cre_key)
@@ -47,6 +49,7 @@ def team_ui(tot_value: int, tier2: list, current_team=None):
         }
 
         return mapping.get(tier2, "#aaaaaa")  # fallback neutral
+
 
     def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
         for x in cre_num:
@@ -380,7 +383,7 @@ Abilities: {abilities}
             with Horizontal():
                 with Vertical():
                     Troops = Tree("Troops", id="Troops")
-
+                    nation_race = []
                     for x in tier2:
                         color = get_faction_color(x)
 
@@ -389,6 +392,8 @@ Abilities: {abilities}
                             Text(x, style=f"bold {color}")
                         )
                         race.data = ("tier2", x)
+                        if x == nation or cre_dict[x]["aainherits"] == nation:
+                            nation_race.append(race)
 
                         # 🔹 All children of that tier
                         for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x]:
@@ -407,8 +412,13 @@ Abilities: {abilities}
                             )
 
                             warrior.data = ("shop", y)
+
                     yield Troops
                     Troops.root.expand()  # 🔥 auto-open "Troops"
+                    if nation_race:
+                        for r in nation_race:
+                            r.expand_all()  # 🔥 auto-open favored nation
+
                     yield Input(type="integer", placeholder="enter to add/remove", id="buy_input")
                 with Vertical():
                     yield RichLog(id="stats_panel", markup=True, wrap=True, auto_scroll=False)
@@ -693,7 +703,7 @@ Abilities: {abilities}
     purchased_dict, remaining_gold = result
 
     # convert purchased into Monster set
-    new_units = teamadd(set(), purchased_dict)
+    new_units = teamadd(set(), purchased_dict, cre_dict)
 
     # FINAL army = old + new
     final_team = set(current_team) if current_team else set()

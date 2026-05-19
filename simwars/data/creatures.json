@@ -193,7 +193,7 @@
         "name": "Glorfindel Golden-Flower",
         "ranged": true,
         "power": 12,
-        "value": 4500,
+        "value": 10000,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -217,7 +217,7 @@
         "name": "King Fingolfin of the Noldor",
         "ranged": true,
         "power": 18,
-        "value": 4500,
+        "value": 45000,
         "abilities": {
             "focus": 1,
             "double_strike": 3,
@@ -241,7 +241,7 @@
         "name": "Beleg Strongbow",
         "ranged": true,
         "power": 15,
-        "value": 4500,
+        "value": 6000,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -672,7 +672,7 @@
         }
     },
     "Monster": {
-        "aainherits": null,
+        "aainherits": false,
         "accuracy": 4,
         "armor": 9,
         "attack_counter": 0,

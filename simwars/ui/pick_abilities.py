@@ -1,0 +1,48 @@
+from simwars.data.ability_info import ABILITY_INFO
+
+def pick_abilities(ability_values, ability_level):
+    chosen = []
+    remaining = ability_level
+
+    while len(chosen) < 2:
+
+        # show ONLY affordable + unpicked abilities
+        available = {
+            ability: value
+            for ability, value in ability_values.items()
+            if value <= remaining and ability not in chosen
+        }
+
+        print("\nAvailable abilities:")
+        for ability, value in available.items():
+            print(f"{ability:<20} cost: {value:>5}")
+
+        print(f"\nRemaining points: {remaining}")
+
+        choice = input("Pick an ability (or ? or no): ")
+
+        # guide print
+        if choice == "?":
+            print(ABILITY_INFO)
+            continue
+
+        if choice == "no":
+            return chosen
+
+        # invalid choice
+        if choice not in available:
+            print("Invalid or unaffordable ability.")
+            continue
+
+        cost = ability_values[choice]
+
+        chosen.append(choice)
+        remaining -= cost
+        remaining = round(remaining, 1)
+
+        print(f"Selected {choice}. Remaining: {remaining}")
+
+        if remaining <= 0:
+            break
+
+    return chosen

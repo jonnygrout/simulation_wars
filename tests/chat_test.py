@@ -4,14 +4,14 @@
 
 
 import math
+from pathlib import Path
 import random
 import json
 import simwars.model.crea_asbly as ca
 import simwars.combat.battlesim as bs
 import os
-from simwars.model.jsonclasses import inherit
+from simwars.model.real_creatures import inherit
 import copy
-
 from simwars.paths import DATA_DIR
 
 
