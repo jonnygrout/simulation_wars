@@ -1,7 +1,9 @@
 import simwars.campaign.gamestages as gs
 import simwars.rewards as rewards
-from simwars.model.real_creatures import cre_dict, tier2, nation_buffs, alignment_buffs
+from simwars.model.nations import nation_buffs, alignment_buffs, anti_alignment
+from simwars.model.real_creatures import cre_dict, tier2
 import simwars.model.crea_asbly as ca
+import copy
 
 def healC(team):
     for x in team:
@@ -50,12 +52,12 @@ def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.6):
 
 def campain():
 
-    def spend_gold(player_team, gold, allowed=[], nation="None"):
+    def spend_gold(player_team, gold, allowed=[], nation="None", anti_aligned=[]):
 
         print("\n=== SHOP ===")
         print(f"You have {gold} gold.")
-
-        new_units, remaining_gold = ca.team_ui(gold, tier2, current_team=player_team, nation=nation)
+        available_tiers = [x for x in tier2 if x not in anti_aligned]
+        new_units, remaining_gold = ca.team_ui(gold, available_tiers, current_team=player_team, nation=nation)
         spent = gold - remaining_gold
         gold = remaining_gold
 
@@ -79,14 +81,14 @@ def campain():
 
         spend = input("Spend gold now? (y/n): ")
         if spend.lower() == "y":
-            player_team, gold = spend_gold(player_team, gold, nation=nation)
+            player_team, gold = spend_gold(player_team, gold, nation=nation, anti_aligned=anti_alignment)
 
         return player_team, gold
 
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, cash = ca.team_ui(10000, ca.tier2)
+        hero_set, cash = ca.team_ui(10000, tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -125,10 +127,8 @@ def campain():
         print("You have chosen the path of Evil.")
         alignment_buffs("Evil")
 
-    rewards.nation = nation  # Set the global nation variable
-
     print("\nBuild your starting army:")
-    new_units, gold = ca.team_ui(gold, ca.tier2, current_team=player_team, nation=nation)
+    new_units, gold = spend_gold(player_team, gold, tier2, nation=nation, anti_aligned=anti_alignment)
     player_team |= new_units
 
     for region_id, region_name in region_order:

@@ -50,36 +50,7 @@ def build_full_cre_dict(raw_dict):
 
     return full
 
-GOOD = ["Dunedain", "Gondorian", "Rohirrim", "Eorlingas", "HighElf", "WoodElf", "Eldar", "Numenorean"]
-EVIL = ["BlackNumenorean", "Goblin", "Haradrim", "MordorOrc", "Ringwraith", "Troll", "UrukHai"]
-nation = "None"
-alignment = "None"
-anti_alignment = "None"
 
-def nation_buffs(nation_new):
-    global cre_dict
-    global nation
-    nation = nation_new
-    for x in cre_dict:
-        y = cre_dict[x]
-        if y["aainherits"] == nation or cre_dict.get(y["aainherits"], {}).get("aainherits") == nation:
-            y["value"] = round(y["value"] * 0.85)
-
-def alignment_buffs(alignment_new):
-    global cre_dict, GOOD, EVIL, anti_alignment, alignment
-    alignment = alignment_new
-    if alignment == "Good":
-        fred = [0.9, 1.3]
-        anti_alignment = EVIL
-    else:
-        fred = [1.3, 0.9]
-        anti_alignment = GOOD
-    for x in cre_dict:
-        y = cre_dict[x]
-        if y["aainherits"] in GOOD or cre_dict.get(y["aainherits"], {}).get("aainherits") in GOOD:
-            y["value"] = round(y["value"] * fred[0])
-        elif y["aainherits"] in EVIL or cre_dict.get(y["aainherits"], {}).get("aainherits") in EVIL:
-            y["value"] = round(y["value"] * fred[1])
 
 cre_dict = build_full_cre_dict(cre_dict)
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
