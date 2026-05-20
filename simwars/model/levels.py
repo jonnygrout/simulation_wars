@@ -48,7 +48,7 @@ def level_up(unit, num_unit):
     if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36] if "Oliphaunt" not in unit.name else [2, 5, 8, 11, 14, 17, 20, 23, 26]:
         if unit.is_hero == True:
             hero_powers(unit)
-        ability_level = max(random.randint(0, 10) + unit.level*2 + unit.value/100, 16)
+        ability_level = max(random.randint(0, 5) + unit.level*1.5 + unit.value/100, 10)
         ability_prices = {
         ability: round(value * 0.6*(unit.abilities.get(ability, 0)+1), 1)
         for ability, value in ap.ability_values.items()}

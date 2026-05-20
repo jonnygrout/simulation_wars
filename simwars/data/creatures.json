@@ -157,11 +157,11 @@
         "accuracy": 13,
         "armor": 15,
         "final": true,
-        "health": 54,
+        "health": 50,
         "attacks": 3,
         "name": "Aragorn Telcontar",
         "power": 11,
-        "value": 8817,
+        "value": 10217,
         "ranged": false,
         "abilities": {
             "duelist": 2,
@@ -170,7 +170,6 @@
             "double_strike": 1,
             "block": 2,
             "disengage": 1,
-            "formation_break": 1,
             "chain_attack": 2,
             "slow": 2,
             "unyielding": 2

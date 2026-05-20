@@ -12,16 +12,16 @@ def nation_buffs(nation_new):
     for x in rc.cre_dict:
         y = rc.cre_dict[x]
         if y["aainherits"] == nation or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") == nation:
-            y["value"] = round(y["value"] * 0.8)
+            y["value"] = round(y["value"] * 0.9)
 
 def alignment_buffs(alignment_new):
     global alignment, anti_alignment
     alignment = alignment_new
     if alignment == "Good":
-        fred = [0.9, 1.3]
+        fred = [0.92, 1.3]
         anti_alignment = EVIL
     else:
-        fred = [1.3, 0.9]
+        fred = [1.3, 0.92]
         anti_alignment = GOOD
     for x in rc.cre_dict:
         y = rc.cre_dict[x]

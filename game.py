@@ -119,17 +119,19 @@ def campain():
     else:
         nation = "None"
 
-    align = input("Choose your alignment: 1: Good, 2: Evil: ")
+    align = input("Choose your alignment: 1: Good, 2: Evil (3: Neutral): ")
     if align == "1":
         print("You have chosen the path of Good.")
         ns.alignment_buffs("Good")
     elif align == "2":
         print("You have chosen the path of Evil.")
         ns.alignment_buffs("Evil")
+    elif align == "3":
+        print("You have chosen neither path.")
 
     print("\nBuild your starting army:")
-    new_units, gold = spend_gold(player_team, gold, tier2, nation=nation, anti_aligned=ns.anti_alignment)
-    player_team |= new_units
+    player_team, gold = spend_gold(player_team, gold, tier2, nation=nation, anti_aligned=ns.anti_alignment)
+    team_name = input("Name your army: ")    
 
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")

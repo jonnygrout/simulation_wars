@@ -1,6 +1,6 @@
 from collections import Counter
 import statistics
-
+# sort by display_name
 def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
 
     def tracker(team):

@@ -20,7 +20,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
 
     # reward
-    reward = roundval(enemy_team, 0.15)
+    reward = roundval(enemy_team, 0.08)
 
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)

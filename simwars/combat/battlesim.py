@@ -13,24 +13,9 @@ from collections import defaultdict
 from simwars.combat.battle_narration import add_event, summarize_round, build_narrative
 from simwars.abilities.abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
+from simwars.rewards import grant_battle_xp
 
-def grant_xp(team, enemy_team):
-    """
-    Gives XP after a battle based on kills and enemy strength
-    """
 
-    for unit in team:
-        # base XP from kills
-        xp_gain = unit.kills * 20
-
-        # bonus for surviving
-        if unit.health > 0:
-            xp_gain += 10
-
-        # scale slightly by enemy value
-        xp_gain += int(sum(e.value for e in enemy_team) / max(1, len(team)) * 0.05)
-
-        unit.gain_xp(xp_gain, len([x for x in team if x.display_name == unit.display_name]))
 
 def team_num_to_round_print(team_num):
     x = 4.5*team_num**0.4198
@@ -187,6 +172,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
                     "defender": defender,
                     "damage": tdamage,
                     "kill": defender.health <= 0,
+                    #fix?
                     "ability": "cleave"
                 })
 
@@ -301,8 +287,8 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         final_plots(plot_state)
 
     if xp:
-        grant_xp(team1, team2_full)
-        grant_xp(team2, team1_full)
+        grant_battle_xp(team1, team2_full)
+        grant_battle_xp(team2, team1_full)
 
     if Narration:
         narrative = build_narrative(round_logs, rond)

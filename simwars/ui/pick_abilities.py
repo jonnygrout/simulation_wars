@@ -28,8 +28,7 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
             print("Reachable synergies:")
             for synergy in missing_synergies(unit_abilities, ABILITY_SYNERGIES):
                 print(f"  {', '.join(synergy)}")
-                choice = input("Pick an ability (or ? or no or synergies): ")
-                continue
+            choice = input("Pick an ability (or ? or no or synergies): ")
         if choice == "?":
             print(ABILITY_INFO)
             continue

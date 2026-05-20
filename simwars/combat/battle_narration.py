@@ -87,7 +87,7 @@ def summarize_round(rond, team1, team2, team1_dead, team2_dead, damage_events, r
 
     kill_counter = defaultdict(int)
     new_events = damage_events[last_kill_index:]
-    for e in damage_events:
+    for e in new_events:
         attacker = e["attacker"]
 
         if e.get("kill", False):

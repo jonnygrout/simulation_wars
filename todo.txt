@@ -18,3 +18,4 @@ break up battle_sim?
 make data in game_stages into json
 campaign as a nation (more forbidens)
 favored nation (auto open in ui, cost less?)
+Try exept team save (class --> dict)
