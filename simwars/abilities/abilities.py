@@ -172,7 +172,7 @@ def duelist_target(ctx):
     if len(ctx.enemy_team) < 3+duelist_level*3:
         ctx.value += 1+duelist_level+attacker.synergies["duelist_accuracy_bonus"]
 
-@on_attack("deflect")
+@on_attack("defender:deflect")
 def deflect(ctx):
     attacker, target, deflect_level = setup_ability(ctx, "deflect")
     if attacker.ranged is True:
@@ -183,7 +183,7 @@ def soul_harvest(ctx):
     attacker, target, soul_harvest_level = setup_ability(ctx, "soul_harvest")
     attacker.health = min(attacker.health+soul_harvest_level+attacker.synergies["kill_heal_bonus"], attacker.max_health)
 
-@on_kill("reincarnate")
+@on_kill("defender:reincarnate")
 def reincarnate(ctx):
     attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate")
     ctx.tar_dead.remove(target)
@@ -191,18 +191,7 @@ def reincarnate(ctx):
     target.reincarnated = True
     add_event(ctx.round_logs, ctx.round, f"{target.display_name} reincarnated and came back to life at {target.health} health!!")
 
-@on_kill("terror")
-def terror(ctx):
-    attacker, target, terror_level = setup_ability(ctx, "terror")
-    stun_count = 0
-    for x in ctx.friendly_team:
-        stun_count += 1
-        if stun_count == 2+terror_level*3+target.synergies["mass_control_bonus"]:
-            break
-        x.stunned_duration = 1 + round(terror_level/2.5)
-        add_event(ctx.round_logs, ctx.round, f"{target.display_name} terrified the enemies as he died!!")
-
-@on_kill("terror")
+@on_kill("defender:terror")
 def terror(ctx):
     attacker, target, terror_level = setup_ability(ctx, "terror")
     stun_count = 0
@@ -221,7 +210,7 @@ def chain_attack(ctx):
         if random.random() > 0.1+chain_attack_level/7.5:
             attacker.chained = True
 
-@on_kill("explode")
+@on_kill("defender:explode")
 def explode(ctx):
     attacker, target, explode_level = setup_ability(ctx, "explode")
     hit_count = 0
@@ -301,7 +290,7 @@ def stun(ctx):
     if random.random() < 0.13+stun_level/7+attacker.synergies["control_chance_bonus"]:
         target.stunned_duration = max(round(stun_level/2), 1)
 
-@on_hit("fear")
+@on_hit("defender:fear")
 def fear(ctx):
     attacker, target, fear_level = setup_ability(ctx, "fear")
     if random.random() < 0.1+fear_level/10+target.synergies["control_chance_bonus"]:
@@ -345,12 +334,12 @@ def splash(ctx):
         for enemy in ctx.enemy_team:
             if hit_count == 3+splash_level:
                 break
-            if enemy != target and enemy not in atk_dead and enemy.health > 0:
+            if enemy != target and enemy not in ctx.tar_dead and enemy.health > 0:
                 enemy.health -= round(ctx.value * splash_level/10)
                 if enemy.health <= 0:
                     attacker.kills += 1
-                    tar_dead.add(enemy)
-                    atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round)
+                    ctx.tar_dead.add(enemy)
+                    ctx.atk_dead, ctx.tar_dead = apply_on_kill(attacker, target, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round)
                 hit_count += 1
 
 @on_hit("double_strike")
@@ -359,37 +348,37 @@ def double_strike(ctx):
     if random.random() < 0.15+double_strike_level/10+attacker.synergies["extra_attack_chance_bonus"]+attacker.synergies["combo_attack_bonus"]:
         attacker.attack_counter += 1 + round(double_strike_level/4)
 
-@on_hit("berserk")
+@on_hit("defender:berserk")
 def berserk(ctx):
     attacker, target, berserk_level = setup_ability(ctx, "berserk")
     if random.random() < 0.35+berserk_level/7:
         target.attack_counter += 1+round(berserk_level/4)+target.synergies["berserk_attack_bonus"]
 
-@on_hit("block")
+@on_hit("defender:block")
 def block(ctx):
     attacker, target, block_level = setup_ability(ctx, "block")
     if random.random() < 0.15+block_level/7+target.synergies["block_bonus"]:
         ctx.value = int(ctx.value * (0.63-block_level/10))
 
-@on_hit("thorns")
+@on_hit("defender:thorns")
 def thorns(ctx):
     attacker, target, thorns_level = setup_ability(ctx, "thorns")
     if attacker.ranged == False:
         attacker.health -= round(ctx.value * thorns_level/5)
         if attacker.health <= 0:
             target.kills += 1
-            atk_dead.add(attacker)
-            atk_dead, tar_dead = apply_on_kill(attacker, target, atk_dead, tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round)
+            ctx.atk_dead.add(attacker)
+            ctx.atk_dead, ctx.tar_dead = apply_on_kill(attacker, target, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round)
             add_event(ctx.round_logs, ctx.round, f"{attacker.display_name} was killed by {target.display_name}'s thorns!!")
 
-@on_hit("unyielding")
+@on_hit("defender:unyielding")
 def unyielding(ctx):
     attacker, target, unyielding_level = setup_ability(ctx, "unyielding")
     if ctx.value >= target.health and random.random() < 0.3+unyielding_level/7:
             ctx.value = target.health+1-unyielding_level*2
             add_event(ctx.round_logs, ctx.round, f"{target.display_name} barly survived because he was unyielding!!")
 
-@on_hit("revenge")
+@on_hit("defender:revenge")
 def revenge(ctx):
     attacker, target, revenge_level = setup_ability(ctx, "revenge")
     if random.random() < 0.65+revenge_level/6:
@@ -481,22 +470,22 @@ def cleave(ctx):
             if remaining_damage <= 0 or hit_count == hit_count_limit:
                 break
             ctx.value = random.randint(round(3+cleave_level*1.5), 16) + attacker.accuracy
-            ctx.value, target, ctx.team_dead, ctx.enemy_dead = apply_on_attack(attacker, target, ctx.value, ctx.team_dead, ctx.enemy_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round, is_cleave=True)
+            ctx.value, target, ctx.atk_dead, ctx.tar_dead = apply_on_attack(attacker, target, ctx.value, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round, is_cleave=True)
             if ctx.value >= target.armor:
                 dealt = min(target.health, remaining_damage)
-                dealt, ctx.team_dead, ctx.enemy_dead = apply_on_hit(attacker, target, dealt, ctx.team_dead, ctx.enemy_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round, is_cleave=True)
+                dealt, ctx.atk_dead, ctx.tar_dead = apply_on_hit(attacker, target, dealt, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round, is_cleave=True)
 
                 target.health -= dealt
                 remaining_damage -= dealt
 
                 if target.health <= 0:
                     attacker.kills += 1
-                    ctx.enemy_dead.add(target)
-                    ctx.team_dead, ctx.enemy_dead = apply_on_kill(attacker, target, ctx.team_dead, ctx.enemy_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round)
+                    ctx.tar_dead.add(target)
+                    ctx.atk_dead, ctx.tar_dead = apply_on_kill(attacker, target, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round)
                 hit_count += 1
             else:
                 remaining_damage -= round(remaining_damage/4+cleave_level)
         killed = attacker.kills - old_killed_count
         if cleave_level > 2 and killed > 5:
             add_event(ctx.round_logs, ctx.round, f"{attacker.display_name} cleaved through the front lines, killing {killed} enemies!!")
-        return remaining_damage, ctx.team_dead, ctx.enemy_dead
+        return remaining_damage, ctx.atk_dead, ctx.tar_dead

@@ -1,3 +1,26 @@
+def missing_synergies(unit_abilities, synergies):
+    """
+    Returns synergies where the unit has EXACTLY ONE
+    of the required abilities.
+
+    """
+
+    owned = set(unit_abilities.keys())
+
+    result = []
+
+    for synergy in synergies:
+        abilities = list(synergy)
+
+        # count how many abilities the unit has
+        matches = sum(1 for ability in abilities if ability in owned)
+
+        # exactly one ability present
+        if matches == 1:
+            result.append(abilities)
+
+    return result
+
 ABILITY_SYNERGIES = {
 
     # -----------------------------

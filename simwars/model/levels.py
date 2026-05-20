@@ -53,7 +53,7 @@ def level_up(unit, num_unit):
         ability: round(value * 0.6*(unit.abilities.get(ability, 0)+1), 1)
         for ability, value in ap.ability_values.items()}
         can_choose = "focus"
-        if unit.value < 300 and unit.level < 8 and num_unit < 5:
+        if unit.value < 200 and num_unit < 3:
             #Auto choose of the highest level
             maxv = 0
             for x in ability_prices:
@@ -84,13 +84,14 @@ def level_up(unit, num_unit):
             else:
                 ad_abi = pick_abilities(
                     ability_prices,
-                    ability_level
+                    ability_level,
+                    unit.abilities
                 )
 
                 # -----------------------------
                 # Ask to save if many exist
                 # -----------------------------
-                if num_unit >= 5:
+                if num_unit >= 3:
 
                     save = input(
                         f"Save {ad_abi} as default for "

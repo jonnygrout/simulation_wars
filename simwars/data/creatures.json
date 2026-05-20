@@ -70,8 +70,75 @@
         "name": "Cave Troll",
         "value": 3615
     },
-    "Dunedain": {
+    "Westron Man": {
         "aainherits": "Monster",
+        "armor": 10,
+        "final": false,
+        "name": "Men of the West"
+    },
+    "Edain": {
+        "aainherits": "Westron Man",
+        "name": "Edain",
+        "accuracy": 10,
+        "armor": 17,
+        "attacks": 2,
+        "final": false,
+        "health": 38,
+        "power": 15,
+        "abilities": {
+            "block": 1,
+            "focus": 1,
+            "charge": 1
+        }
+    },
+    "Hurin": {
+        "aainherits": "Edain",
+        "accuracy": 11,
+        "armor": 18,
+        "final": true,
+        "health": 85,
+        "name": "Hurin Thalion Lord of Dor-lomin",
+        "power": 20,
+        "value": 60000,
+        "abilities": {
+            "block": 2,
+            "focus": 1,
+            "charge": 3,
+            "unyielding": 2,
+            "revenge": 2,
+            "cripple": 2,
+            "splash": 2,
+            "fear": 2,
+            "warcry": 3
+        }
+    },
+    "Turin": {
+        "aainherits": "Edain",
+        "accuracy": 13,
+        "armor": 17,
+        "final": true,
+        "health": 65,
+        "attacks": 3,
+        "name": "Turin Turambar Prince of Dor-lomin",
+        "power": 16,
+        "value": 45000,
+        "abilities": {
+            "block": 2,
+            "focus": 1,
+            "crit": 1,
+            "revenge": 2,
+            "disengage": 2,
+            "execute": 1,
+            "formation_break": 2,
+            "reincarnate": 1,
+            "shieldwall": 3,
+            "charge": 2,
+            "stun": 2,
+            "warcry": 4
+        }
+    },
+    "Dunedain": {
+        "aainherits": "Westron Man",
         "accuracy": 6,
         "armor": 11,
         "attacks": 2,
@@ -94,7 +161,7 @@
         "attacks": 3,
         "name": "Aragorn Telcontar",
         "power": 11,
-        "value": 4417,
+        "value": 8817,
         "ranged": false,
         "abilities": {
             "duelist": 2,
@@ -193,7 +260,7 @@
         "name": "Glorfindel Golden-Flower",
         "ranged": true,
         "power": 12,
-        "value": 10000,
+        "value": 18000,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -217,7 +284,7 @@
         "name": "King Fingolfin of the Noldor",
         "ranged": true,
         "power": 18,
-        "value": 45000,
+        "value": 55000,
         "abilities": {
             "focus": 1,
             "double_strike": 3,
@@ -241,7 +308,7 @@
         "name": "Beleg Strongbow",
         "ranged": true,
         "power": 15,
-        "value": 6000,
+        "value": 14000,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -382,9 +449,7 @@
         "value": 48
     },
     "Gondorian": {
-        "aainherits": "Monster",
-        "armor": 10,
-        "final": false,
+        "aainherits": "Westron Man",
         "name": "Gondorians"
     },
     "Trebuchet": {
@@ -1047,7 +1112,7 @@
         }
     },
     "Numenorean": {
-        "aainherits": "Monster",
+        "aainherits": "Westron Man",
         "accuracy": 8,
         "armor": 16,
         "attacks": 2,

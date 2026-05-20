@@ -1,6 +1,9 @@
 from simwars.data.ability_info import ABILITY_INFO
+from simwars.data.synergies import ABILITY_SYNERGIES, missing_synergies
 
-def pick_abilities(ability_values, ability_level):
+
+
+def pick_abilities(ability_values, ability_level, unit_abilities):
     chosen = []
     remaining = ability_level
 
@@ -19,13 +22,17 @@ def pick_abilities(ability_values, ability_level):
 
         print(f"\nRemaining points: {remaining}")
 
-        choice = input("Pick an ability (or ? or no): ")
+        choice = input("Pick an ability (or ? or no or synergies): ")
 
         # guide print
         if choice == "?":
             print(ABILITY_INFO)
             continue
-
+        if choice == "synergies":
+            print("Reachable synergies:")
+            for synergy in missing_synergies(unit_abilities, ABILITY_SYNERGIES):
+                print(f"  {', '.join(synergy)}")
+                continue
         if choice == "no":
             return chosen
 

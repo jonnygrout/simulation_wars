@@ -55,3 +55,4 @@ def build_full_cre_dict(raw_dict):
 cre_dict = build_full_cre_dict(cre_dict)
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
 tier2 = tier2_maker(cre_dict)
+tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
