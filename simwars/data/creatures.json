@@ -461,7 +461,7 @@
         "damage_type": "smash",
         "health": 20,
         "name": "Trebuchet",
-        "power": 20,
+        "power": 25,
         "value": 17480,
         "abilities": {
             "splash": 4,

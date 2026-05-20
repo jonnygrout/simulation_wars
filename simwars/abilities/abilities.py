@@ -329,7 +329,7 @@ def cripple(ctx):
 @on_hit("splash")
 def splash(ctx):
     attacker, target, splash_level = setup_ability(ctx, "splash")
-    if random.random() < 0.1+splash_level/7:
+    if random.random() < 0.2+splash_level/7:
         hit_count = 0
         for enemy in ctx.enemy_team:
             if hit_count == 3+splash_level:
@@ -470,7 +470,7 @@ def cleave(ctx):
             if remaining_damage <= 0 or hit_count == hit_count_limit:
                 break
             ctx.value = random.randint(round(3+cleave_level*1.5), 16) + attacker.accuracy
-            ctx.value, target, ctx.atk_dead, ctx.tar_dead = apply_on_attack(attacker, target, ctx.value, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round, is_cleave=True)
+            ctx.value, ctx.atk_dead, ctx.tar_dead = apply_on_attack(attacker, target, ctx.value, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round, is_cleave=True)
             if ctx.value >= target.armor:
                 dealt = min(target.health, remaining_damage)
                 dealt, ctx.atk_dead, ctx.tar_dead = apply_on_hit(attacker, target, dealt, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round, is_cleave=True)

@@ -52,4 +52,4 @@ class Monster:
             level_up(self, num_unit)
 
     def xp_to_next(self):
-        return 17*(self.level**2.5) + 45*self.level + 65 + (self.value/5) + self.abilities.get("cleave", 0)*150
+        return 17*(self.level**2.2) + 45*self.level + 65 + (self.value/4) + self.abilities.get("cleave", 0)*120

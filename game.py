@@ -88,7 +88,7 @@ def campain():
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, cash = ca.team_ui(10000, tier2)
+        hero_set, cash = ca.team_ui(1000000, tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice
