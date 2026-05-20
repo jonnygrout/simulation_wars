@@ -3,6 +3,7 @@ from simwars.model.crea_asbly import teamadd, battlesetup, test_team, crename
 from simwars.campaign.rewards import reward_xp
 from simwars.rewards import nation
 from simwars.paths import DATA_DIR
+import json
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
@@ -75,131 +76,61 @@ def make_region(name, fights, multipliers=None, forbiden=None):
 with open(DATA_DIR / "gamestages.json", "r") as f:
     gamestages = json.load(f)
 
-def Khazad_dum():
-    return make_region(
-        "Khazad-dum",
-        [
-            {"MountainDwarfAxe":15, "MountainDwarfShield":10},
-            {"MountainDwarfAxe":30, "MountainDwarfCrossbow":10, "VolcanoDwarfBroadsword":20},
-            {"MountainDwarfWarHorner":10, "MountainDwarfCaptain":5, "MountainDwarfChariot":10, "MountainDwarfAxe":60, "MountainDwarfCrossbow":20, "VolcanoDwarfBroadsword":20},
-            {"MountainDwarfDreadnought":20, "MountainDwarfIronbreaker":35, "MountainDwarfWarHorner":20, "ThorinOakenshield":2, "MountainDwarfChariot":25, "MountainDwarfAxe":200, "MountainDwarfCaptain":10, "MountainDwarfCrossbow":15, "VolcanoDwarfCaptain":8, "VolcanoDwarfBroadsword":30}
-        ],
-        ["MountainDwarf", "VolcanoDwarf"]
-    )
-
-def Numenor():
-    return make_region(
-        "Numenor",
-        [
-            {"NumenoreanBow": 5, "NumenoreanSpear": 15, "NumenoreanSword": 10}, 
-            {"NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 35}, 
-            {"NumenoreanCaptain": 2, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100}, 
-            {"NumenoreanCaptain": 5, "NumenoreanBow": 30, "NumenoreanCavalry": 35, "NumenoreanSpear": 300}
-        ],
-        ["Numenorean"]
-    )
-
-def Gondor():
-    return make_region(
-        "Gondor",
-        [
-            {"GondorianBow":10, "GondorianSpear":25, "GondorianSword":10},
-            {"GondorianBow":25, "GondorianSpear":100},
-            {"GondorianBow":30, "GondorianCaptain":5, "GondorianSword":300, "Trebuchet": 2},
-            {"GondorianCaptain":20, "GondorianBow":100, "GondorianSpear":120, "GondorianSword":600, "Trebuchet": 10}
-        ],
-        ["Gondorian"]
-    )
-
-
-def Rohan():
-    return make_region(
-        "Rohan",
-        [
-            {"Rohirrim":30},
-            {"Rohirrim":100, "RohirrimCaptain":3, "RoyalHorseArcher":15},
-            {"Rohirrim":300, "RohirrimCaptain":5, "Ent":2, "Eorl":1, "RoyalHorseArcher":20, "OathboundRider":20},
-            {"Rohirrim":500, "RohirrimCaptain":10, "Ent":2, "Eorl":1, "HelmHammerhand":2, "RoyalHorseArcher":30, "OathboundRider":50}
-        ],
-        ["Eorlingas", "Ents"]
-    )
-
-
-def IsenGuard():
-    return make_region(
-        "IsenGuard",
-        [
-            {"UrukHaiSpear":20, "UrukHaiSword":10},
-            {"UrukHaiSpear":35, "UrukHaiCrossbow":15, "UrukHaiWarg":15},
-            {"UrukHaiSword":110, "UrukHaiCaptain":3, "UrukHaiCrossbow":25, "UrukHaiWarg":20},
-            {"UrukHaiCaptain":10, "UrukHaiWarg":40, "UrukHaiCrossbow":50, "UrukHaiSpear":250}
-        ],
-        ["UrukHai"]
-    )
-
+#tier 3 regions
 
 def Mordor():
-    return make_region(
-        "Mordor",
-        [
-            {"MordorOrcSword":35, "MordorOrcSpear":15, "MordorOrcCaptain": 3, "MorgulStalker":1},
-            {"MordorOrcCaptain":5, "MordorOrcSword":100, "MordorOrcBow":20, "HillTroll": 2, "MordorOrcDrummer":5},
-            {"MordorOrcCaptain":10, "MordorOrcBow":30, "MordorOrcSpear":400, "MordorOrcWarg":20, "MountainTroll":5, "Grond":1, "MordorOrcDrummer":15, "MorgulStalker":3},
-            {"MordorOrcCaptain":15, "MordorOrcBow":60, "MordorOrcSword":1200, "MountainTroll":10, "Nazgul":2, "MordorOrcDrummer":25, "FellBeast": 5, "TrollSoulCrusher":3, "BlackNumenoreanDreadKnight":5},
-            {"RingwraithCaptain":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollCaptian":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15}
-        ],
-        ["MordorOrc", "Troll", "Ringwraith", "Goblin", "UrukHai", "BlackNumenorean"]
-    )
-
+    return make_region("Mordor",
+        gamestages["Mordor"]["stages"],
+        forbiden=gamestages["Mordor"]["forbidden"])
 
 def Gondolin():
-    return make_region(
-        "Gondolin",
-        [
-            {"HighElfSpear":20, "HighElfBow":10},
-            {"HighElfCaptain":1, "HighElfSwords":50, "HighElfBow":15, "HighElfCavalry":12, "HighElfBladeDancer":10},
-            {"HighElfSpear":50, "HighElfBow":25, "HighElfCaptain":2, "HighElfSwords":100, "HighElfCavalry":25, "HighElfSentinel":25},
-            {"HighElfBow":40, "HighElfCaptain":6, "HighElfSwords":150, "HighElfCavalry":40, "HighElfSpear":250, "Gil-galad":1, "HighElfBladeDancer":25, "HighElfSentinel":30}
-        ],
-        ["HighElf"]
-    )
+    return make_region("Gondolin",
+        gamestages["Gondolin"]["stages"],
+        forbiden=gamestages["Gondolin"]["forbidden"])
 
+def Numenor():
+    return make_region("Numenor",
+        gamestages["Numenor"]["stages"],
+        forbiden=gamestages["Numenor"]["forbidden"])
+
+def Khazad_dum():
+    return make_region("Khazad-dum",
+        gamestages["Khazad-dum"]["stages"],
+        forbiden=gamestages["Khazad-dum"]["forbidden"])
+
+#tier 2 regions
+
+def Gondor():
+    return make_region("Gondor",
+        gamestages["Gondor"]["stages"],
+        forbiden=gamestages["Gondor"]["forbidden"])
+
+def Rohan():
+    return make_region("Rohan",
+        gamestages["Rohan"]["stages"],
+        forbiden=gamestages["Rohan"]["forbidden"])
+
+def IsenGuard():
+    return make_region("IsenGuard",
+        gamestages["IsenGuard"]["stages"],
+        forbiden=gamestages["IsenGuard"]["forbidden"])
+
+#tier 1 regions
 
 def Mirkwood():
-    return make_region(
-        "Mirkwood",
-        [
-            {"WoodElfBow":12, "WoodElfSwords":15},
-            {"WoodElfSwords":35, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 2, "WoodElfShadowArcher":5},
-            {"WoodElfBow":80, "WoodElfCaptain":4, "WoodElfSwords":50, "EntCaptain": 2, "Ent": 11, "LegolasGreenleaf":1}
-        ],
-        ["WoodElf", "Ents", "HighElf"]
-    )
-
+    return make_region("Mirkwood",
+        gamestages["Mirkwood"]["stages"],
+        forbiden=gamestages["Mirkwood"]["forbidden"])
 
 def Harad():
-    return make_region(
-        "Harad",
-        [
-            {"HaradrimSword":30, "HaradrimSpear":20},
-            {"HaradrimSpear":40, "HaradrimSword":50, "HaradrimBow":20},
-            {"HaradrimSpear":50, "HaradrimBow":25, "HaradrimCaptain":3, "HaradrimMumakil":2, "HaradrimSword":90},
-            {"HaradrimSpear":150, "HaradrimCaptain":7, "HaradrimBow":40, "HaradrimMumakil":5, "HaradrimSword":200}
-        ],
-        ["Haradrim"]
-    )
-
+    return make_region("Harad",
+        gamestages["Harad"]["stages"],
+        forbiden=gamestages["Harad"]["forbidden"])
 
 def Goblin_Town():
-    return make_region(
-        "Goblin town",
-        [
-            {"GoblinSword": 15},
-            {"GoblinSword": 25, "GoblinBow": 5, "GoblinCaveBurrower":5},
-            {"GoblinCaptain": 3, "GoblinBow": 20, "GoblinSword": 90, "GoblinCaveBurrower":20}
-        ],
-        ["Goblin"]
-    )
+    return make_region("Goblin town",
+        gamestages["Goblin town"]["stages"],
+        forbiden=gamestages["Goblin town"]["forbidden"])
 
 
 #Battles

@@ -103,5 +103,5 @@
     {"GoblinSword": 25, "GoblinBow": 5, "GoblinCaveBurrower":5},
     {"GoblinCaptain": 3, "GoblinBow": 20, "GoblinSword": 90, "GoblinCaveBurrower":20}
 ],
-"forbidden": ["Goblin"]},
+"forbidden": ["Goblin"]}
 }
