@@ -26,8 +26,14 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
 
         if choice == "synergies":
             print("Reachable synergies:")
+            formatted = []
             for synergy in missing_synergies(unit_abilities, ABILITY_SYNERGIES):
-                print(f"  {', '.join(synergy)}")
+                # find owned vs missing
+                owned = next(a for a in synergy if a in unit_abilities)
+                missing = next(a for a in synergy if a not in unit_abilities)
+                formatted.append(f"{owned}: {missing}")
+            for line in sorted(formatted):
+                print(f"  {line}")
             choice = input("Pick an ability (or ? or no or synergies): ")
         if choice == "?":
             print(ABILITY_INFO)
