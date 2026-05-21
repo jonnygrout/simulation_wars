@@ -5,6 +5,15 @@ import simwars.model.nations as ns
 from simwars.paths import DATA_DIR
 import json
 
+def healC(team):
+    for x in team:
+        lost = x.max_health - x.health
+        x.health += round(lost * 0.60)
+        x.armor = x.max_armor
+        x.accuracy = x.max_accuracy
+        x.power = x.max_power
+        x.reincarnated = False
+
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
     # build enemy
@@ -195,9 +204,10 @@ def final_battle(team):
     score = 0
     for x in range(20):
         input(f"You are on stage {x+1} of 20 with a score of {score}, prepare for battle.")
-        t2 = teamadd(set(), {"MordorOrcSword": round(200*(x+2)), "MordorOrcCaptain": round(3*x), "MordorOrcBow": round(50*x), "NazgulMounted": round(x*2), "MountainTroll": round(15*x), "MordorOrcWarg": round(20*x), "TrollCaptain": round(x/3), "Grond": round(x/2), "MordorOrcDrummer": round(20*x), "MorgulStalker": round(5*x), "BlackNumenoreanCaptain": round(x/3), "BlackNumenoreanSword": round(250*x), "BlackNumenoreanBow": round(x*2), "RingwraithCaptain": round(x/4), "HaradrimMumakil": round(x/2), "HillTroll": round(x/3), "UrukHaiCaptain": round(10*x), "UrukHaiSpear": round(200*x), "UrukHaiCrossbow": round(50*x), "UrukHaiSword": round(200*x), "UrukHaiWarg": round(20*x)})
-        val = test_team(t2)/10000
+        t2 = teamadd(set(), {"MordorOrcSword": round(200*(x+2)), "MordorOrcCaptain": round(3*x), "MordorOrcBow": round(50*x), "NazgulMounted": round(x*2), "MountainTroll": round(15*x), "MordorOrcWarg": round(20*x), "TrollCaptain": round(x/3), "Grond": round(x/2), "MordorOrcDrummer": round(20*x), "MorgulStalker": round(5*x), "BlackNumenoreanCaptain": round(x/3), "BlackNumenoreanSword": round(80*x), "BlackNumenoreanBow": round(x*2), "RingwraithCaptain": round(x/4), "HaradrimMumakil": round(x/2), "HillTroll": round(x/3), "UrukHaiCaptain": round(10*x), "UrukHaiSpear": round(200*x), "UrukHaiCrossbow": round(50*x), "UrukHaiSword": round(200*x), "UrukHaiWarg": round(20*x)})
+        val = round(test_team(t2)/10000, -1)
         team, t2 = battlesetup(team, 10, t2, 0, xp=False, narration=True)
+        healC(team)
         if t2:
             input(f"you reached stage {x+1} with a score of {score}.")
             break

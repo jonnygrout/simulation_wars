@@ -20,7 +20,7 @@ from simwars.model.team_recover import team_recover
 TOTAL_VALUE = 1000000000000
 
 ENEMY_ARMY = {
-    "MordorOrcSword": 1000
+    "MordorOrcSword": 0
 }
 
 

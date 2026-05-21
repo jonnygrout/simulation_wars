@@ -24,8 +24,6 @@ class Monster:
         self.weak_to = data["weak_to"].copy()
         self.xp = data["xp"]
         self.level = data["level"]
-        for x in range(self.level-1):
-            level_up(self, 1)
         self.is_hero = False
         self.display_name = self.name
         self.abilities = data["abilities"].copy()
@@ -39,6 +37,9 @@ class Monster:
         self.stunned_duration = 0
         self.base_name = self.name
         self.synergies = get_synergy_bonus(self)
+        if self.xp == 0:
+            for x in range(self.level-1):
+                level_up(self, 1)
 
     def __repr__(self):
         return self.display_name if self.display_name else self.name
@@ -56,7 +57,7 @@ class Monster:
     
     def to_dict(self):
         return {
-            "inherits": self.inherits,
+            "aainherits": self.inherits,
             "name": self.name,
             "value": self.value,
             "armor": self.max_armor,
@@ -69,6 +70,7 @@ class Monster:
             "attacked": self.attacked,
             "champion": self.champion,
             "damage_type": self.damage_type,
+            "is_hero": self.is_hero,
             "final": self.final,
             "kills": self.kills,
             "resist": self.resist,

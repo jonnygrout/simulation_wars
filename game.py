@@ -135,6 +135,11 @@ def campain():
     team_name = input("Name your army: ")
     if team_name == "saved army":
         player_team = team_recover()
+        skip = input("Saved army loaded. Do you want to skip the campaign and go straight to testing? (y/n): ")
+        if skip.lower() == "y":
+            print("Skipping campaign. Starting tests.")
+            gs.final_battle(player_team)
+            return
     else:
         print("\nBuild your starting army:")
         player_team, gold = spend_gold(player_team, gold, tier2, nation=nation, anti_aligned=ns.anti_alignment)
