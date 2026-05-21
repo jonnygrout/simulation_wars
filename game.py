@@ -53,40 +53,41 @@ def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.4):
     healC(new_team)
     return new_team
 
+def spend_gold(player_team, gold, allowed=[], nation=ns.nation, anti_aligned=[]):
+
+    print("\n=== SHOP ===")
+    print(f"You have {gold} gold.")
+    available_tiers = [x for x in tier2 if x not in anti_aligned]
+    new_units, remaining_gold = ca.team_ui(gold, available_tiers, current_team=player_team, nation=nation)
+    spent = gold - remaining_gold
+    gold = remaining_gold
+
+    print(f"Spent {spent} gold. Remaining: {gold}")
+
+    player_team |= new_units
+    return player_team, gold
+
+def heal_army(team):
+    for x in team:
+        lost = x.max_health - x.health
+        x.health += round(lost * 0.70)
+        return None
+
+def reward_player(player_team, gold, reward):
+    print(f"\nYou earned {reward} gold!")
+    gold += reward
+    upkeep_fee = round(min(sum([x.value for x in player_team])/25+len(player_team)*0.85, gold))
+    print(f"You had to pay {upkeep_fee} to maintain your army.")
+    print(f"Total gold: {gold}")
+
+    spend = input("Spend gold now? (y/n): ")
+    if spend.lower() == "y":
+        player_team, gold = spend_gold(player_team, gold, nation="None", anti_aligned=ns.anti_alignment)
+
+    return player_team, gold
+
+
 def campain():
-
-    def spend_gold(player_team, gold, allowed=[], nation="None", anti_aligned=[]):
-
-        print("\n=== SHOP ===")
-        print(f"You have {gold} gold.")
-        available_tiers = [x for x in tier2 if x not in anti_aligned]
-        new_units, remaining_gold = ca.team_ui(gold, available_tiers, current_team=player_team, nation=nation)
-        spent = gold - remaining_gold
-        gold = remaining_gold
-
-        print(f"Spent {spent} gold. Remaining: {gold}")
-
-        player_team |= new_units
-        return player_team, gold
-
-    def heal_army(team):
-        for x in team:
-            lost = x.max_health - x.health
-            x.health += round(lost * 0.70)
-            return None
-
-    def reward_player(player_team, gold, reward):
-        print(f"\nYou earned {reward} gold!")
-        gold += reward
-        upkeep_fee = round(min(sum([x.value for x in player_team])/25+len(player_team)*0.85, gold))
-        print(f"You had to pay {upkeep_fee} to maintain your army.")
-        print(f"Total gold: {gold}")
-
-        spend = input("Spend gold now? (y/n): ")
-        if spend.lower() == "y":
-            player_team, gold = spend_gold(player_team, gold, nation=nation, anti_aligned=ns.anti_alignment)
-
-        return player_team, gold
 
     print("\nChoose your HERO:")
 
@@ -191,7 +192,17 @@ if play_type == 1:
     re = int(input("Would you like to play a 1: country, or 2: in a battle "))
     if re == 1:
         region = int(input("Would you like to play 1: Goblin Town, 2: Harad, 3: Mirkwood, 4: IsenGuard, 5: Rohan, 6: Gondor, 7: Khazad-dum, 8: Numenor, 9: Gondolin or 10: Mordor? "))
-        regiondict[region]()
+        region_data = regiondict[region]()
+        for stage_func, text in region_data:
+            input(text)
+            # final "you won region" message
+            if stage_func is None:
+                break
+            player_team = ca.team_ui(1000*region, tier2)
+            # THIS is the only line that matters
+            gold = 0
+            player_team, gold = stage_func(player_team, gold, reward_player)
+            heal_army(player_team)
     if re == 2:
         battle = int(input("What battle and side would you like to fight in, even numbers are good side, odd is bad. Dagarlad: 1, 2. Helm's Deep: 3, 4. Pelenor Fields: 5, 6. "))
         battledict[battle](battle%2, set())

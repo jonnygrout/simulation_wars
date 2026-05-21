@@ -815,12 +815,12 @@
     "MorannonOrc": {
         "aainherits": "MordorOrc",
         "accuracy": 4,
-        "armor": 12,
+        "armor": 13,
         "final": true,
         "health": 14,
         "name": "Morannon Orc Axeman",
         "power": 8,
-        "value": 16600,
+        "value": 533,
         "abilities": {
             "revenge": 1
         }

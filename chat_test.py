@@ -110,7 +110,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 9
+        trials = 12
         for i in range(trials):
             total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
 
@@ -121,7 +121,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
                     return avg
                 
                 if abs(avg) < 0.08:
-                    trials = 12
+                    trials = 15
 
         result = total / trials
         SIM_CACHE[key] = result
@@ -239,15 +239,15 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["GoblinFanatic", "WestfoldMilitia", "UrukHaiBerserker"]
+    TEST_SELECTION = ["MorannonOrc"]
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 4000),
-        ("HighElfSwords", 1800),
-        ("MountainDwarfAxe", 1800),
-        ("HillTroll", 1000),
-        ("UrukHaiSpear", 4000)
+        ("MordorOrcSword", 1000),
+        ("HighElfSwords", 600),
+        ("MountainDwarfAxe", 400),
+        ("HillTroll", 100),
+        ("UrukHaiSpear", 800)
     ]
 
     results, changes = run_balancer(
