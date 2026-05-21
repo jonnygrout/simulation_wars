@@ -53,3 +53,27 @@ class Monster:
 
     def xp_to_next(self):
         return 18*(self.level**2.2) + 47*self.level + 65 + (self.value/3.5) + self.abilities.get("cleave", 0)*120
+    
+    def to_dict(self):
+        return {
+            "inherits": self.inherits,
+            "name": self.name,
+            "value": self.value,
+            "armor": self.max_armor,
+            "health": self.max_health,
+            "accuracy": self.max_accuracy,
+            "power": self.max_power,
+            "attacks": self.attacks,
+            "ranged": self.ranged,
+            "attack_counter": self.attack_counter,
+            "attacked": self.attacked,
+            "champion": self.champion,
+            "damage_type": self.damage_type,
+            "final": self.final,
+            "kills": self.kills,
+            "resist": self.resist,
+            "weak_to": self.weak_to,
+            "xp": self.xp,
+            "level": self.level,
+            "abilities": self.abilities,
+        }

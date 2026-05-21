@@ -1619,6 +1619,24 @@
             "double_strike": 1
         }
     },
+    "Thranduil": {
+        "aainherits": "WoodElf",
+        "accuracy": 11,
+        "armor": 15,
+        "attacks": 3,
+        "final": true,
+        "health": 28,
+        "name": "King Thranduil of Mirkwood",
+        "power": 8,
+        "value": 10920,
+        "abilities": {
+            "pierce": 1,
+            "chain_attack": 2,
+            "hunter": 1,
+            "focus": 1,
+            "disengage": 1
+        }
+    },
     "WoodElfCaptain": {
         "aainherits": "WoodElf",
         "armor": 13,

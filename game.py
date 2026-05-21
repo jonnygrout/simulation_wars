@@ -1,9 +1,12 @@
 import simwars.campaign.gamestages as gs
+from simwars.paths import DATA_DIR
 import simwars.rewards as rewards
 import simwars.model.nations as ns
 from simwars.model.real_creatures import cre_dict, tier2, tier1
 import simwars.model.crea_asbly as ca
 import copy
+import json
+from simwars.model.team_recover import team_recover
 
 def healC(team):
     for x in team:
@@ -129,26 +132,37 @@ def campain():
     elif align == "3":
         print("You have chosen neither path.")
 
-    print("\nBuild your starting army:")
-    player_team, gold = spend_gold(player_team, gold, tier2, nation=nation, anti_aligned=ns.anti_alignment)
-    team_name = input("Name your army: ")    
+    team_name = input("Name your army: ")
+    if team_name == "saved army":
+        player_team = team_recover()
+    else:
+        print("\nBuild your starting army:")
+        player_team, gold = spend_gold(player_team, gold, tier2, nation=nation, anti_aligned=ns.anti_alignment)
 
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
+        try:
 
-        region_data = regiondict[region_id]()  # list of (stage_func, text)
+            region_data = regiondict[region_id]()  # list of (stage_func, text)
 
-        for stage_func, text in region_data:
-            input(text)
+            for stage_func, text in region_data:
+                input(text)
 
-            # final "you won region" message
-            if stage_func is None:
-                break
+                # final "you won region" message
+                if stage_func is None:
+                    break
 
-            # THIS is the only line that matters
-            player_team, gold = stage_func(player_team, gold, reward_player)
-            heal_army(player_team)
-        player_team = carryover_elite(player_team)
+                # THIS is the only line that matters
+                player_team, gold = stage_func(player_team, gold, reward_player)
+                heal_army(player_team)
+            player_team = carryover_elite(player_team)
+        except:
+            print("An error occurred during the campaign. Ending campaign.")
+            team_dict = [x.to_dict() for x in player_team]
+            with open(DATA_DIR / "saved_team.json", "w") as f:
+                json.dump(team_dict, f, indent=4)
+            return
+
 
     print("\n=== CAMPAIGN COMPLETE ===")
     test = input("Would you like to test your army against pregressively harder battles? (y/n): ")
