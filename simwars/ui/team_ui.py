@@ -220,7 +220,7 @@ Abilities: {abilities}
 """
 
         CSS_PATH = "team.tcss"
-        BINDINGS = [("r", "attack", "Ready to Attack"), ("f", "toggle_search", "Search"),]
+        BINDINGS = [("r", "attack", "Ready to Attack"), ("f", "toggle_search", "Search"), ("x", "buy_max", "Buy Max")]
         selected = "None"
         selected_node = None
         team = team_to_counts(current_team) if current_team else {}        
@@ -264,6 +264,37 @@ Abilities: {abilities}
             self.rem = Digits(value=str(tot_value), id="rem")
 
             super().__init__(driver_class, css_path, watch_css, ansi_color)
+
+        def action_buy_max(self):
+
+            # must have a selected shop unit
+            if not self.buy_mode or not self.selected_shop_unit:
+                return
+
+            cre = self.selected_shop_unit
+
+            value = round(cre_dict[cre]["value"], -1)
+
+            remaining = self.tot_val - self.cur_val
+
+            if value <= 0:
+                return
+
+            max_units = remaining // value
+
+            inp = self.query_one("#buy_input", Input)
+
+            # autofill the input box
+            inp.value = str(max_units)
+
+            # optionally auto-submit:
+            self.sub(
+                Input.Submitted(
+                    input=inp,
+                    value=str(max_units),
+                    validation_result=None
+                )
+            )
 
         def group_stats(self, units):
             if not units:

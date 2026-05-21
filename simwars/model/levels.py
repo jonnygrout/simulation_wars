@@ -114,7 +114,7 @@ def level_up(unit, num_unit):
     if unit.ranged == False:
         unit.max_health += max(round(unit.max_health * 0.17), 2)
         unit.health = unit.max_health
-        unit.power += min(max(round(unit.power * 0.15), 1), 40)
+        unit.power += min(max(round(unit.power * 0.125), 1), 40)
         if unit.level % 2 == 0:
             unit.armor += 1
             if unit.armor > 24:
@@ -129,7 +129,7 @@ def level_up(unit, num_unit):
             unit.max_health = unit.health
     if "Oliphaunt" in unit.name:
         unit.name = Oliphaunt_advancement(unit)
-    if unit.level % 4 == 0:
+    if unit.level % 5 == 0:
         unit.attacks += 1
     if unit.level == 4:
         unit.display_name = "Veteran " + unit.name

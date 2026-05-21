@@ -156,18 +156,25 @@ def campain():
                 player_team, gold = stage_func(player_team, gold, reward_player)
                 heal_army(player_team)
             player_team = carryover_elite(player_team)
-        except:
+        except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")
             team_dict = [x.to_dict() for x in player_team]
             with open(DATA_DIR / "saved_team.json", "w") as f:
                 json.dump(team_dict, f, indent=4)
-            return
+            raise e
 
 
     print("\n=== CAMPAIGN COMPLETE ===")
     test = input("Would you like to test your army against pregressively harder battles? (y/n): ")
     if test.lower() == "y":
-        gs.final_battle(player_team)
+        try:
+            gs.final_battle(player_team)
+        except Exception as e:
+            print("An error occurred during the campaign. Ending campaign.")
+            team_dict = [x.to_dict() for x in player_team]
+            with open(DATA_DIR / "saved_team.json", "w") as f:
+                json.dump(team_dict, f, indent=4)
+            raise e
 
 region_order = [ (1, "Misty Mountains"), (2, "Harad"), (3, "Mirkwood"), (4, "IsenGuard"), (5, "Rohan"), (6, "Gondor"), (7, "Khazad-dum"), (8, "Numenor"), (9, "Gondolin"), (10, "Mordor"),]
 regiondict = {1:gs.Goblin_Town, 2:gs.Harad, 3:gs.Mirkwood, 4:gs.IsenGuard, 5:gs.Rohan, 6:gs.Gondor, 7:gs.Khazad_dum, 8:gs.Numenor, 9:gs.Gondolin, 10:gs.Mordor}
