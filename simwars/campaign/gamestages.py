@@ -8,7 +8,7 @@ import json
 def healC(team):
     for x in team:
         lost = x.max_health - x.health
-        x.health += round(lost * 0.60)
+        x.health += round(lost * 0.3)
         x.armor = x.max_armor
         x.accuracy = x.max_accuracy
         x.power = x.max_power
@@ -204,9 +204,9 @@ def final_battle(team):
     score = 0
     for x in range(20):
         input(f"You are on stage {x+1} of 20 with a score of {score}, prepare for battle.")
-        t2 = teamadd(set(), {"MordorOrcSword": round(200*(x+2)), "MordorOrcCaptain": round(3*x), "MordorOrcBow": round(50*x), "NazgulMounted": round(x*2), "MountainTroll": round(15*x), "MordorOrcWarg": round(20*x), "TrollCaptain": round(x/3), "Grond": round(x/2), "MordorOrcDrummer": round(20*x), "MorgulStalker": round(5*x), "BlackNumenoreanCaptain": round(x/3), "BlackNumenoreanSword": round(80*x), "BlackNumenoreanBow": round(x*2), "RingwraithCaptain": round(x/4), "HaradrimMumakil": round(x/2), "HillTroll": round(x/3), "UrukHaiCaptain": round(10*x), "UrukHaiSpear": round(200*x), "UrukHaiCrossbow": round(50*x), "UrukHaiSword": round(200*x), "UrukHaiWarg": round(20*x)})
+        t2 = teamadd(set(), {"MordorOrcSword": round(300*(x+2)), "MordorOrcCaptain": round(4*x), "MordorOrcBow": round(70*x), "NazgulMounted": round(x*4), "MountainTroll": round(25*x), "MordorOrcWarg": round(30*x), "TrollCaptain": round(x/2), "Grond": round(x/21.5), "MordorOrcDrummer": round(35*x), "MorgulStalker": round(15*x), "BlackNumenoreanCaptain": round(x), "BlackNumenoreanSword": round(100*x), "BlackNumenoreanBow": round(x*5), "RingwraithCaptain": round(x/2), "HaradrimMumakil": round(x), "HillTroll": round(x*10), "UrukHaiCaptain": round(20*x), "UrukHaiSpear": round(250*x), "UrukHaiCrossbow": round(75*x), "UrukHaiSword": round(200*x), "UrukHaiWarg": round(100*x)})
         val = round(test_team(t2)/10000, -1)
-        team, t2 = battlesetup(team, 10, t2, 0, xp=False, narration=True)
+        team, t2 = battlesetup(team, 10, t2, 0, xp=True, narration=True)
         healC(team)
         if t2:
             input(f"you reached stage {x+1} with a score of {score}.")
