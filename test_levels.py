@@ -2,17 +2,22 @@
 # requires-python = ">=3.9"
 # ///
 
+import json
+
 import simwars.model.crea_asbly as ca
 import simwars.combat.battlesim as bs
+from simwars.paths import DATA_DIR
 from simwars.ui.team_ui import team_ui
 from simwars.model.real_creatures import cre_dict, tier2
+from simwars.model.levels import level_up
+from simwars.model.team_recover import team_recover
 
 
 # -------------------------
 # CONFIG
 # -------------------------
 
-TOTAL_VALUE = 100000
+TOTAL_VALUE = 1000000000000
 
 ENEMY_ARMY = {
     "MordorOrcSword": 1000
@@ -34,7 +39,7 @@ def level_unit(unit, target_level, num_unit):
 def apply_levels(team, level_map):
     for unit in team:
         num_unit = len([1 for x in team if x.name == unit.name])
-        key = getattr(unit, "key", None)
+        key = getattr(unit, "key", unit.base_name)
         if key in level_map:
             level_unit(unit, level_map[key], num_unit)
 
@@ -53,7 +58,7 @@ def choose_levels(team_set):
     print("\n--- Set Levels ---")
 
     for unit in team_set:
-        key = getattr(unit, "key", None)
+        key = getattr(unit, "key", unit.base_name)
 
         if not key or key in seen:
             continue
@@ -142,3 +147,7 @@ if __name__ == "__main__":
         tier2=tier2,
         current_team=result[0]
         )
+
+    team_dict = [x.to_dict() for x in player_team]
+    with open(DATA_DIR / "saved_team.json", "w") as f:
+        json.dump(team_dict, f, indent=4)
