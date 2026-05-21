@@ -16,7 +16,7 @@ def healC(team):
         x.power = x.max_power
         x.reincarnated = False
 
-def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.6):
+def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.4):
     """
     Keep strong units, lose weak ones.
     """
@@ -32,8 +32,8 @@ def carryover_elite(team, keep_elite_ratio=0.9, keep_chaff_ratio=0.6):
         reverse=True
     )
 
-    # top 45% are elites
-    cutoff = max(1, int(len(sorted_units) * 0.45))
+    # top 25% are elites
+    cutoff = max(1, int(len(sorted_units) * 0.25))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
 
@@ -72,13 +72,13 @@ def campain():
     def heal_army(team):
         for x in team:
             lost = x.max_health - x.health
-            x.health += round(lost * 0.75)
+            x.health += round(lost * 0.70)
             return None
 
     def reward_player(player_team, gold, reward):
         print(f"\nYou earned {reward} gold!")
         gold += reward
-        upkeep_fee = round(min(sum([x.value for x in player_team])/30+len(player_team)*0.8, gold))
+        upkeep_fee = round(min(sum([x.value for x in player_team])/25+len(player_team)*0.85, gold))
         print(f"You had to pay {upkeep_fee} to maintain your army.")
         print(f"Total gold: {gold}")
 

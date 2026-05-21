@@ -220,7 +220,7 @@ Abilities: {abilities}
 """
 
         CSS_PATH = "team.tcss"
-        BINDINGS = [("r", "attack", "Ready to Attack"), ("f", "toggle_search", "Search"), ("x", "buy_max", "Buy Max")]
+        BINDINGS = [("r", "attack", "Ready to Attack"), ("f", "toggle_search", "Search"), ("x", "buy_max", "Buy Max"), ("1", "buy_one", "Buy 1"), ("2", "buy_ten", "Buy 10"), ("3", "buy_hundred", "Buy 100")]
         selected = "None"
         selected_node = None
         team = team_to_counts(current_team) if current_team else {}        
@@ -265,6 +265,36 @@ Abilities: {abilities}
 
             super().__init__(driver_class, css_path, watch_css, ansi_color)
 
+        def action_buy_one(self):
+            # must have a selected shop unit
+            if not self.buy_mode or not self.selected_shop_unit:
+                return
+            inp = self.query_one("#buy_input", Input)
+            # autofill the input box
+            inp.value = str(1)
+            # auto-submit:
+            self.sub(Input.Submitted(input=inp, value=str(1), validation_result=None))
+
+        def action_buy_ten(self):
+            # must have a selected shop unit
+            if not self.buy_mode or not self.selected_shop_unit:
+                return
+            inp = self.query_one("#buy_input", Input)
+            # autofill the input box
+            inp.value = str(10)
+            # auto-submit:
+            self.sub(Input.Submitted(input=inp, value=str(10), validation_result=None))
+
+        def action_buy_hundred(self):
+            # must have a selected shop unit
+            if not self.buy_mode or not self.selected_shop_unit:
+                return
+            inp = self.query_one("#buy_input", Input)
+            # autofill the input box
+            inp.value = str(100)
+            # auto-submit:
+            self.sub(Input.Submitted(input=inp, value=str(100), validation_result=None))
+
         def action_buy_max(self):
 
             # must have a selected shop unit
@@ -280,7 +310,9 @@ Abilities: {abilities}
             if value <= 0:
                 return
 
-            max_units = remaining // value
+            already_bought = self.purchased_team.get(cre, 0)
+
+            max_units = already_bought + (remaining // value)
 
             inp = self.query_one("#buy_input", Input)
 

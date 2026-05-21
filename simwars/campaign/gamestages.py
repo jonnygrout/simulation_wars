@@ -195,8 +195,8 @@ def final_battle(team):
     score = 0
     for x in range(20):
         input(f"You are on stage {x+1} of 20 with a score of {score}, prepare for battle.")
-        t2 = teamadd(set(), {"MordorOrcSword": round(100*(x+2)), "MordorOrcCaptain": round(2*x), "MordorOrcBow": round(30*x), "NazgulMounted": round(x), "MountainTroll": round(6*x), "MordorOrcWarg": round(12*x), "TrollCaptain": round(x/5), "Grond": round(x/10), "MordorOrcDrummer": round(10*x), "MorgulStalker": round(1*x)})
-        val = test_team(t2)
+        t2 = teamadd(set(), {"MordorOrcSword": round(200*(x+2)), "MordorOrcCaptain": round(3*x), "MordorOrcBow": round(50*x), "NazgulMounted": round(x*2), "MountainTroll": round(15*x), "MordorOrcWarg": round(20*x), "TrollCaptain": round(x/3), "Grond": round(x/2), "MordorOrcDrummer": round(20*x), "MorgulStalker": round(5*x), "BlackNumenoreanCaptain": round(x/3), "BlackNumenoreanSword": round(250*x), "BlackNumenoreanBow": round(x*2), "RingwraithCaptain": round(x/4), "HaradrimMumakil": round(x/2), "HillTroll": round(x/3), "UrukHaiCaptain": round(10*x), "UrukHaiSpear": round(200*x), "UrukHaiCrossbow": round(50*x), "UrukHaiSword": round(200*x), "UrukHaiWarg": round(20*x)})
+        val = test_team(t2)/10000
         team, t2 = battlesetup(team, 10, t2, 0, xp=False, narration=True)
         if t2:
             input(f"you reached stage {x+1} with a score of {score}.")

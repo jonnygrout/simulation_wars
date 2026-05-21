@@ -148,7 +148,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
             hit_chance = randint(-7, 17) + attacker.accuracy
         else:
             #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
-            bottom_chance = min(round(-33+(4*attacker.accuracy)-(12.5*(ranged_size**0.35-1))), 9)
+            bottom_chance = min(round(-32+(4.5*attacker.accuracy)-(11*(ranged_size**0.35-1))), 10)
             hit_chance = randint(bottom_chance, 19)
         if attacker.abilities or defender.abilities:
             hit_chance, adset, ddset = apply_on_attack(attacker, defender, hit_chance, adset, ddset, enemy_front, friendly_front, round_logs, rond)
@@ -239,7 +239,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         team1_front, team2_front = compute_frontlines(team1_front, team2_front, team1, team2, minfront, Chokepoint=Chokepoint)
         t1fl = len(team1_front)
         t2fl = len(team2_front)
-        if rond % 3 == 1 and (team1_ranged or team2_ranged):
+        if rond % 4 == 1 and (team1_ranged or team2_ranged):
             t1dead, t2dead = ranged_team_attack(team1, team2_front, t1d, t1dead, t2dead, round_logs, rond, damage_events)
             t2dead, t1dead = ranged_team_attack(team2, team1_front, t2d, t2dead, t1dead, round_logs, rond, damage_events)
             team1, team1_front = check_dead(team1, team1_front, t1dead)

@@ -186,6 +186,8 @@ def soul_harvest(ctx):
 @on_kill("defender:reincarnate")
 def reincarnate(ctx):
     attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate")
+    if target.reincarnated == True:
+        return
     ctx.tar_dead.remove(target)
     target.health = target.max_health/(6-reincarnate_level)
     target.reincarnated = True
@@ -329,13 +331,13 @@ def cripple(ctx):
 @on_hit("splash")
 def splash(ctx):
     attacker, target, splash_level = setup_ability(ctx, "splash")
-    if random.random() < 0.2+splash_level/7:
+    if random.random() < 0.2+splash_level/10:
         hit_count = 0
         for enemy in ctx.enemy_team:
-            if hit_count == 3+splash_level:
+            if hit_count == 1+splash_level:
                 break
             if enemy != target and enemy not in ctx.tar_dead and enemy.health > 0:
-                enemy.health -= round(ctx.value * splash_level/10)
+                enemy.health -= round(ctx.value * splash_level/11)
                 if enemy.health <= 0:
                     attacker.kills += 1
                     ctx.tar_dead.add(enemy)
@@ -460,7 +462,7 @@ def formation_break(ctx):
 def cleave(ctx):
     if not ctx.is_cleave and len(ctx.enemy_team) > 1:
         attacker, target, cleave_level = setup_ability(ctx, "cleave")            
-        hit_count_limit = round(1.5+cleave_level*1.5+attacker.synergies["cleave_targets_bonus"])
+        hit_count_limit = round(1+cleave_level*1.5+attacker.synergies["cleave_targets_bonus"])
         remaining_damage = attacker.power
         hit_count = 0
         old_killed_count = attacker.kills
@@ -469,7 +471,7 @@ def cleave(ctx):
                 continue
             if remaining_damage <= 0 or hit_count == hit_count_limit:
                 break
-            ctx.value = random.randint(round(3+cleave_level*1.5), 16) + attacker.accuracy
+            ctx.value = random.randint(round(2+cleave_level*1.25), 16) + attacker.accuracy
             ctx.value, ctx.atk_dead, ctx.tar_dead = apply_on_attack(attacker, target, ctx.value, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round, is_cleave=True)
             if ctx.value >= target.armor:
                 dealt = min(target.health, remaining_damage)
