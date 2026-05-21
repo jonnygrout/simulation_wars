@@ -249,6 +249,23 @@
             "duelist": 1
         }
     },
+    "NoldorBlademaster": {
+        "aainherits": "Eldar",
+        "accuracy": 11,
+        "armor": 14,
+        "attacks": 3,
+        "final": true,
+        "health": 20,
+        "name": "Noldorian Blademaster",
+        "power": 10,
+        "value": 4100,
+        "abilities": {
+            "double_strike": 4,
+            "duelist": 2,
+            "focus": 1,
+            "disengage": 1
+        }
+    },
     "Glorfindel": {
         "aainherits": "Eldar",
         "accuracy": 13,
@@ -812,6 +829,24 @@
         "final": false,
         "name": "Mordor Orcs"
     },
+    "MouthOfSauron": {
+        "aainherits": "MordorOrc",
+        "accuracy": 10,
+        "armor": 14,
+        "attacks": 2,
+        "final": true,
+        "health": 34,
+        "name": "Mouth of Sauron",
+        "power": 10,
+        "value": 13800,
+        "abilities": {
+            "terror": 3,
+            "fear": 2,
+            "warcry": 2,
+            "slow": 2,
+            "focus": 1
+        }
+    },
     "MorannonOrc": {
         "aainherits": "MordorOrc",
         "accuracy": 4,
@@ -909,6 +944,26 @@
             "slow": 1
         }
     },
+    "MorgulKnight": {
+        "aainherits": "Ringwraith",
+        "accuracy": 8,
+        "armor": 15,
+        "attacks": 2,
+        "final": true,
+        "health": 24,
+        "name": "Morgul Knight",
+        "power": 11,
+        "value": 2400,
+        "resist": [
+            "stab"
+        ],
+        "abilities": {
+            "fear": 2,
+            "charge": 2,
+            "terror": 1,
+            "crit": 1
+        }
+    },
     "MorgulStalker": {
         "aainherits": "Ringwraith",
         "accuracy": 9,
@@ -931,6 +986,23 @@
         "armor": 14,
         "final": false,
         "name": "Mountain Dwarves"
+    },
+    "KhazadHearthguard": {
+        "aainherits": "MountainDwarf",
+        "accuracy": 8,
+        "armor": 18,
+        "attacks": 2,
+        "final": true,
+        "health": 28,
+        "name": "Khazad Hearthguard",
+        "power": 11,
+        "value": 3400,
+        "abilities": {
+            "shieldwall": 2,
+            "block": 3,
+            "revenge": 1,
+            "unyielding": 2
+        }
     },
     "MountainDwarfAxe": {
         "aainherits": "MountainDwarf",
@@ -1404,6 +1476,23 @@
         },
         "value": 96
     },
+    "OlogHai": {
+        "aainherits": "Troll",
+        "accuracy": 6,
+        "armor": 17,
+        "attacks": 2,
+        "final": true,
+        "health": 62,
+        "name": "Olog-hai",
+        "power": 24,
+        "value": 8920,
+        "abilities": {
+            "cleave": 2,
+            "fear": 2,
+            "unyielding": 2,
+            "formation_break": 2
+        }
+    },
     "TrollCaptain": {
         "aainherits": "Troll",
         "accuracy": 7,
@@ -1523,6 +1612,22 @@
             "crit": 1
         }
     },
+    "DwarvenFlamecaster": {
+        "aainherits": "VolcanoDwarf",
+        "accuracy": 4,
+        "armor": 11,
+        "final": true,
+        "health": 16,
+        "name": "Dwarven Flamecaster",
+        "power": 12,
+        "ranged": true,
+        "value": 2100,
+        "abilities": {
+            "splash": 2,
+            "fear": 1,
+            "explode": 2
+        }
+    },
     "VolcanoDwarfBroadsword": {
         "aainherits": "VolcanoDwarf",
         "damage_type": "fire",
@@ -1542,7 +1647,7 @@
         "abilities": {
             "berserk": 2,
             "crit": 1,
-            "explode": 2
+            "explode": 3
         }
     },
     "VolcanoDwarfCaptain": {
