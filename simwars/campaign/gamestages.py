@@ -20,7 +20,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
 
     # reward
-    reward = roundval(enemy_team, 0.08)
+    reward = roundval(enemy_team, 0.13)
 
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)
@@ -195,9 +195,9 @@ def final_battle(team):
     score = 0
     for x in range(20):
         input(f"You are on stage {x+1} of 20 with a score of {score}, prepare for battle.")
-        t2 = teamadd(set(), {"MordorOrcSword": round(100*x+2), "MordorOrcCaptain": round(2*x/3), "MordorOrcBow": round(20*x), "NazgulMounted": round(x/3), "MountainTroll": round(4*x), "MordorOrcWarg": round(8*x), "TrollCaptain": round(x/5), "Grond": round(x/10), "MordorOrcDrummer": round(10*x), "MorgulStalker": round(1*x)})
+        t2 = teamadd(set(), {"MordorOrcSword": round(100*(x+2)), "MordorOrcCaptain": round(2*x), "MordorOrcBow": round(30*x), "NazgulMounted": round(x), "MountainTroll": round(6*x), "MordorOrcWarg": round(12*x), "TrollCaptain": round(x/5), "Grond": round(x/10), "MordorOrcDrummer": round(10*x), "MorgulStalker": round(1*x)})
         val = test_team(t2)
-        team, t2 = battlesetup(team, 10, t2, 0, xp=True, narration=True)
+        team, t2 = battlesetup(team, 10, t2, 0, xp=False, narration=True)
         if t2:
             input(f"you reached stage {x+1} with a score of {score}.")
             break
