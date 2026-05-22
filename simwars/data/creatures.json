@@ -161,7 +161,7 @@
         "attacks": 3,
         "name": "Aragorn Telcontar",
         "power": 11,
-        "value": 10217,
+        "value": 11217,
         "ranged": false,
         "abilities": {
             "duelist": 2,
@@ -1428,7 +1428,7 @@
         "health": 60,
         "power": 17,
         "name": "Helm Hammerhand",
-        "value": 17990,
+        "value": 17090,
         "abilities": {
             "splash": 2,
             "berserk": 1,
@@ -1437,7 +1437,7 @@
             "stun": 1,
             "crit": 2,
             "disengage": 1,
-            "formation_break": 3
+            "formation_break": 2
         }
     },
     "Eorl": {
@@ -1447,18 +1447,19 @@
         "attacks": 3,
         "final": true,
         "health": 48,
-        "power": 14,
+        "power": 17,
         "name": "Eorl the Young",
-        "value": 211050,
+        "value": 181050,
         "abilities": {
-            "cleave": 1,
-            "stun": 1,
+            "cleave": 2,
+            "stun": 2,
             "crit": 2,
             "focus": 1,
-            "chain_attack": 3,
+            "chain_attack": 4,
             "warcry": 2,
             "disengage": 1,
-            "formation_break": 1
+            "formation_break": 2,
+            "charge": 3
         }
     },
     "Troll": {
