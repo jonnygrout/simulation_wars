@@ -149,7 +149,7 @@ ABILITY_SYNERGIES = {
     },
 
     frozenset(("chain_attack", "double_strike")): {
-        "combo_attack_bonus": 1
+        "combo_attack_bonus": 0.1
     },
 
     frozenset(("armor_break", "pierce")): {

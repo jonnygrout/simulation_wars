@@ -348,7 +348,7 @@ def splash(ctx):
 def double_strike(ctx):
     attacker, target, double_strike_level = setup_ability(ctx, "double_strike")
     if random.random() < 0.15+double_strike_level/10+attacker.synergies["extra_attack_chance_bonus"]+attacker.synergies["combo_attack_bonus"]:
-        attacker.attack_counter += 1 + round(double_strike_level/4)
+        attacker.attack_counter += 1 + round(double_strike_level/7)
 
 @on_hit("defender:berserk")
 def berserk(ctx):
@@ -450,25 +450,26 @@ def shieldwall(ctx):
 def fortify(ctx):
     unit, fortify_level = setup_ability(ctx, "fortify", unit=ctx.unit)
 
-    if ctx.round % round(8-fortify_level) == 0:
-        unit.armor += 1 + round(fortify_level/7)
-    unit.armor = min(unit.armor, 25)
+    if ctx.round % round(9-fortify_level) == 0:
+        unit.armor += 1 + round(fortify_level/10)
+    unit.armor = min(unit.armor, 23)
 
 @on_turn_start("banner")
 def banner(ctx):
     unit, banner_level = setup_ability(ctx, "banner", unit=ctx.unit)
 
-    affected = 0
+    if ctx.round % round(6-banner_level) == 0:
+        affected = 0
 
-    for ally in ctx.friendly_team:
-        if ally == unit:
-            continue
+        for ally in ctx.friendly_team:
+            if ally == unit:
+                continue
 
-        ally.accuracy += 1
-        affected += 1
+            ally.accuracy += 1
+            affected += 1
 
-        if affected >= 2 + banner_level:
-            break
+            if affected >= 2 + banner_level:
+                break
 
 @on_turn_start("formation_break")
 def formation_break(ctx):

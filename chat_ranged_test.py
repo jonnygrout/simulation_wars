@@ -54,12 +54,12 @@ def is_ranged(unit, full, list):
     use = full[unit].get("ranged", False)
     if full[unit].get("final", False) is False:
         use = False
-    # if unit not in list:
-    #     use = False
-    # if full[unit].get("aainherits", False) in list:
-    #     use = True
-    # if unit in list:
-    #     use = True
+    if unit not in list:
+        use = False
+    if full[unit].get("aainherits", False) in list:
+        use = True
+    if unit in list:
+        use = True
     return use
 
 
@@ -159,7 +159,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ['BlackNumenorean', 'Dunedain', 'Ents', 'Eorlingas', 'Goblin', 'Gondorian', 'Haradrim', 'HighElf', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Troll', 'UrukHai', 'VolcanoDwarf', 'Wizard', 'WoodElf']
+    test = ["Beleg", "LegolasGreenleaf"]
     for unit in raw:
 
         if not is_ranged(unit, full, test):

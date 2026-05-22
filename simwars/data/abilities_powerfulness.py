@@ -33,6 +33,6 @@ ability_values = {
 	"regenerate": 41.5,
 	"formation_break": 34.0,
 	"warcry": 37.8,
-    "fortify": 10.7,
-    "bannar": 15
+    "fortify": 26.5,
+    "bannar": 17.5
 }
