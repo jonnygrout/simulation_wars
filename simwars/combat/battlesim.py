@@ -254,7 +254,7 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
                     break
             if not t1dead and not t2dead:
                 no_kills.append(rond)
-            if len(no_kills) > 5:
+            if len(no_kills) > 5 and all(no_kills[i] == no_kills[i - 1] + 1 for i in range(len(no_kills) - 4, len(no_kills))):
                 print("\nThe battle has reached a stalemate.")
             team1, team1_front = check_dead(team1, team1_front, t1dead)
             team2, team2_front = check_dead(team2, team2_front, t2dead)

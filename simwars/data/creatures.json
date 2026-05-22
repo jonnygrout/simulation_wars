@@ -161,7 +161,7 @@
         "attacks": 3,
         "name": "Aragorn Telcontar",
         "power": 11,
-        "value": 11217,
+        "value": 12217,
         "ranged": false,
         "abilities": {
             "duelist": 2,
@@ -258,12 +258,13 @@
         "health": 20,
         "name": "Noldorian Blademaster",
         "power": 10,
-        "value": 4100,
+        "value": 2809,
         "abilities": {
             "double_strike": 4,
             "duelist": 2,
             "focus": 1,
-            "disengage": 1
+            "disengage": 1,
+            "stun": 1
         }
     },
     "Glorfindel": {
@@ -324,7 +325,7 @@
         "name": "Beleg Strongbow",
         "ranged": true,
         "power": 15,
-        "value": 14000,
+        "value": 14800,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -705,8 +706,7 @@
         "abilities": {
             "double_strike": 2,
             "chain_attack": 2,
-            "duelist": 3,
-            "focus": 1
+            "duelist": 3
         },
         "value": 727
     },
@@ -799,7 +799,7 @@
         "aainherits": "Wizard",
         "final": true,
         "name": "Gandalf",
-        "value": 6410
+        "value": 9924
     },
     "Saruman": {
         "aainherits": "Wizard",
@@ -822,7 +822,7 @@
             "disengage": 1,
             "slow": 1
         },
-        "value": 2558
+        "value": 12558
     },
     "MordorOrc": {
         "aainherits": "Orc",
@@ -838,7 +838,7 @@
         "health": 34,
         "name": "Mouth of Sauron",
         "power": 10,
-        "value": 13800,
+        "value": 1779,
         "abilities": {
             "terror": 3,
             "fear": 2,
@@ -953,7 +953,7 @@
         "health": 24,
         "name": "Morgul Knight",
         "power": 11,
-        "value": 2400,
+        "value": 1779,
         "resist": [
             "stab"
         ],
@@ -996,7 +996,7 @@
         "health": 28,
         "name": "Khazad Hearthguard",
         "power": 11,
-        "value": 3400,
+        "value": 4389,
         "abilities": {
             "shieldwall": 2,
             "block": 3,
@@ -1272,10 +1272,10 @@
         "armor": 13,
         "attacks": 3,
         "final": true,
-        "health": 28,
+        "health": 33,
         "name": "Witch-King of Angmar",
         "power": 10,
-        "value": 117255,
+        "value": 55964,
         "abilities": {
             "lifesteal": 1,
             "terror": 1,
@@ -1327,7 +1327,8 @@
         "abilities": {
             "cleave": 1,
             "stun": 1,
-            "crit": 1
+            "crit": 1,
+            "charge": 1
         }
     },
     "RoyalHorseArcher": {
@@ -1449,7 +1450,7 @@
         "health": 48,
         "power": 17,
         "name": "Eorl the Young",
-        "value": 181050,
+        "value": 23635,
         "abilities": {
             "cleave": 2,
             "stun": 2,
@@ -1481,16 +1482,15 @@
         "aainherits": "Troll",
         "accuracy": 6,
         "armor": 17,
-        "attacks": 2,
         "final": true,
-        "health": 62,
+        "health": 58,
         "name": "Olog-hai",
-        "power": 24,
-        "value": 8920,
+        "power": 23,
+        "value": 9362,
         "abilities": {
             "cleave": 2,
-            "fear": 2,
-            "unyielding": 2,
+            "fear": 1,
+            "unyielding": 1,
             "formation_break": 2
         }
     },

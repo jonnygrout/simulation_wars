@@ -37,7 +37,7 @@ ABILITY_SYNERGIES = {
     },
 
     frozenset(("headhunter", "assassinate")): {
-        "priority_damage_bonus": 0.15
+        "priority_damage_bonus": 0.1
     },
 
     frozenset(("hunter", "execute")): {
@@ -57,7 +57,7 @@ ABILITY_SYNERGIES = {
     },
 
     frozenset(("terror", "dread")): {
-        "mass_control_bonus": 0.8
+        "mass_control_bonus": 0.3
     },
 
     frozenset(("slow", "cripple")): {

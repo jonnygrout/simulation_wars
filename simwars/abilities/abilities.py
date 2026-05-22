@@ -264,7 +264,7 @@ def lifesteal(ctx):
         heal = int(min(ctx.value, target.health) * mul)
         heal += attacker.synergies["berserk_heal_bonus"]
         attacker.health = min(attacker.max_health, attacker.health + heal)
-        ctx.value -= round(max(heal/(4+lifesteal_level/2), 1))
+        ctx.value -= round(max(heal/(3+lifesteal_level/3), 1))
         if heal >= 10 or attacker.health-heal < 5:
             add_event(ctx.round_logs, ctx.round, f"{attacker.display_name} healed for {heal}!!")
 

@@ -239,15 +239,17 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["MorannonOrc"]
+    TEST_SELECTION = ["RingwraithCaptain"]
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 1000),
-        ("HighElfSwords", 600),
-        ("MountainDwarfAxe", 400),
-        ("HillTroll", 100),
-        ("UrukHaiSpear", 800)
+        ("MordorOrcSword", 3000),
+        ("HighElfSwords", 2000),
+        ("MountainDwarfAxe", 2000),
+        ("HillTroll", 500),
+        ("UrukHaiSpear", 2500),
+        ("NumenoreanSword", 1000),
+        ("HighElfCaptain", 600)
     ]
 
     results, changes = run_balancer(
@@ -262,7 +264,9 @@ if __name__ == "__main__":
     # SAVE RESULTS TO JSON
     # -------------------------------
 
-    output_file = "creatures_balanced.json"
+    r = input("Ready to update file? ")
+
+    output_file = "creatures.json"
 
     updated = copy.deepcopy(raw_base)
 
