@@ -1,5 +1,5 @@
 ability_values = {
-	"assasinate": 16.3,
+	"assassinate": 16.3,
 	"disengage": 3.6,
 	"focus": 8.1,
 	"headhunter": 11.0,

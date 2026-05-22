@@ -36,7 +36,7 @@ ABILITY_SYNERGIES = {
         "extra_attack_chance_bonus": 0.1
     },
 
-    frozenset(("headhunter", "assasinate")): {
+    frozenset(("headhunter", "assassinate")): {
         "priority_damage_bonus": 0.15
     },
 

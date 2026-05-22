@@ -4,7 +4,7 @@ from simwars.data.synergies import ABILITY_SYNERGIES
 from collections import defaultdict
 from itertools import combinations
 
-low_power = ["assasinate", "disengage", "focus", "headhunter", "duelist",
+low_power = ["assassinate", "disengage", "focus", "headhunter", "duelist",
     "chain_attack", "armor_break", "cripple", "revenge", "terror",
     "stun", "double_strike", "pierce", "execute", "crit", "dread", "charge"]
 
@@ -44,6 +44,15 @@ bonus_keys = (
     "combo_attack_bonus",
     "armor_shred_bonus",
 )
+
+crowd_control_abilities = ["terror", "dread", "cleave", "explode", "splash", "formation_break"]
+tough_abilities = ["disengage", "soul_harvest", "thorns", "block", "fear", "lifesteal", "shieldwall", "unyielding", "reincarnate", "regenerate", "fortify"]
+damaging_abilities = ["duelist", "chain_attack", "revenge", "double_strike", "pierce", "crit", "berserk", "hunter", "warcry"]
+assassin_abilities = ["assassinate", "headhunter", "soul_harvest", "disengage"]
+crowd_control_factions = ["Ringwraith", "Troll", "Ents"]
+tough_factions = ["Gondorian", "MountainDwarf", "UrukHai"]
+damaging_factions = ["BlackNumenorean", "Eldar", "HighElf", "VolcanoDwarf", "WoodElf"]
+assassin_factions = ["BlackNumenorean", "WoodElf", "Dunedain", "Ringwraith"]
 
 def get_synergy_bonus(unit):
     bonuses = defaultdict(int)

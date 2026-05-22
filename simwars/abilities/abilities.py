@@ -158,10 +158,10 @@ def hunter_target(ctx):
     if target.health < target.max_health:
         ctx.value += hunter_level+1
 
-@on_attack("assasinate")
-def assasinate_target(ctx):
-    attacker, target, assasinate_level = setup_ability(ctx, "assasinate")
-    if random.random() < 0.2 + assasinate_level/7:
+@on_attack("assassinate")
+def assassinate_target(ctx):
+    attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
+    if random.random() < 0.2 + assassinate_level/7:
         targets = [x for x in ctx.enemy_team if x.health > 0]
         if targets:
             ctx.target = max(targets, key=lambda u: u.value / (u.health * u.armor*0.8))
@@ -388,13 +388,13 @@ def revenge(ctx):
         target.power = min(target.power, target.max_power+5+revenge_level)
         add_event(ctx.round_logs, ctx.round, f"{target.display_name} got hit by {attacker.display_name}, and will seek revenge!!")
 
-@on_hit("assasinate")
-def assasinate_attack(ctx):
-    attacker, target, assasinate_level = setup_ability(ctx, "assasinate")
+@on_hit("assassinate")
+def assassinate_attack(ctx):
+    attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
     if target.value == max([x.value for x in ctx.enemy_team]):
-        ctx.value = round(ctx.value * (1+assasinate_level/12+attacker.synergies["priority_damage_bonus"]), 1)
+        ctx.value = round(ctx.value * (1+assassinate_level/12+attacker.synergies["priority_damage_bonus"]), 1)
         if ctx.value > target.health:
-            add_event(ctx.round_logs, ctx.round, f"{attacker.display_name} assasinated {target.display_name}, doing {ctx.value} damage!!")
+            add_event(ctx.round_logs, ctx.round, f"{attacker.display_name} assassinated {target.display_name}, doing {ctx.value} damage!!")
 
 @on_turn_start("necromancy")
 def necromancy(ctx):

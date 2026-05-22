@@ -24,7 +24,7 @@
         "value": 1784,
         "abilities": {
             "pierce": 1,
-            "assasinate": 1
+            "assassinate": 1
         }
     },
     "BlackNumenoreanCaptain": {
@@ -198,7 +198,7 @@
             "pierce": 1,
             "stun": 1,
             "focus": 1,
-            "assasinate": 1
+            "assassinate": 1
         }
     },
     "DunedainSword": {
@@ -975,7 +975,7 @@
         "value": 1301,
         "attacks": 1,
         "abilities": {
-            "assasinate": 3,
+            "assassinate": 3,
             "crit": 1,
             "soul_harvest": 1,
             "dread": 1
@@ -1692,7 +1692,7 @@
         "name": "Wood Elven Shadow Archer",
         "abilities": {
             "pierce": 2,
-            "assasinate": 1,
+            "assassinate": 1,
             "hunter": 1
         },
         "ranged": true,

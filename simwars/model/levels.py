@@ -1,6 +1,7 @@
 import simwars.data.abilities_powerfulness as ap
 from simwars.data.synergies import ABILITY_SYNERGIES
 import random
+import simwars.model.ability_progression as ap
 from simwars.model.ability_progression import get_synergy_bonus, hero_powers
 from simwars.ui.pick_abilities import pick_abilities
 from simwars.paths import DATA_DIR
@@ -8,7 +9,31 @@ import json
 
 LEVEL_UP_DEFAULTS = {}
 
-def Oliphaunt_advancement(oli):
+def level_melee_unit(unit):
+    crowd_control, tough, damaging = 0, 0, 0
+    level_dict = {"tough": level_tough_melee, "crowd_control": level_crowd_control_melee, "damaging": level_damaging_melee}
+    crowd_control += sum([unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities])
+    tough += sum([unit.abilities[x] for x in unit.abilities if x in ap.tough_abilities])
+    damaging += sum([unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities])
+    crowd_control += 2*len([x for x in ap.crowd_control_factions if x == unit.inherits])
+    tough += 2*len([x for x in ap.tough_factions if x == unit.inherits])
+    damaging += 2*len([x for x in ap.damaging_factions if x == unit.inherits])
+    best_path = max(level_dict, key=level_dict.get)
+    best_path(unit)
+
+def level_ranged_unit(unit):
+    crowd_control, tough, assassin = 0, 0, 0
+    level_dict = {"damaging": level_damaging_ranged, "assassin": level_assassin_ranged, "crowd_control": level_crowd_control_ranged}
+    crowd_control += sum([unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities])
+    assassin += sum([unit.abilities[x] for x in unit.abilities if x in ap.assassin_abilities])
+    damaging += sum([unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities])
+    crowd_control += 2*len([x for x in ap.crowd_control_factions if x == unit.inherits])
+    tough += 2*len([x for x in ap.tough_factions if x == unit.inherits])
+    damaging += 2*len([x for x in ap.damaging_factions if x == unit.inherits])
+    best_path = max(level_dict, key=level_dict.get)
+    best_path(unit)
+
+def oliphaunt_advancement(oli):
     oli.is_hero = True
     if oli.level == 3:
         oli.name = "Young Oliphaunt"
@@ -116,38 +141,32 @@ def level_up(unit, num_unit):
                     unit.abilities[x] = 1
                     unit.synergies = get_synergy_bonus(unit)
             
-        
-
-
-    # 🔥 scaling (tweak later)
-    if unit.ranged == False:
-        unit.max_health += max(round(unit.max_health * 0.1), 2)
-        unit.health = unit.max_health
-        unit.power += min(max(round(unit.power * 0.1), 1), 15)
-        if unit.level % 2 == 0:
-            unit.armor += 1
-            if unit.armor > 24:
-                unit.armor = 24
-        if unit.level % 3 == 1:
-            unit.accuracy += 1
-    else:
-        unit.accuracy = max(round(unit.accuracy * 1.1), 1)
-        unit.power += 1
-        if unit.level % 3 == 0:
-            unit.health += max(round(unit.max_health * 0.08), 2)
-            unit.max_health = unit.health
+def namer(unit):
     if "Oliphaunt" in unit.name:
-        unit.name = Oliphaunt_advancement(unit)
-    if unit.level % 5 == 0:
-        unit.attacks += 1
+        unit.name = oliphaunt_advancement(unit)
     if unit.level == 4:
         unit.display_name = "Veteran " + unit.name
     if unit.level == 8:
         unit.display_name = "Epic " + unit.name
     if unit.level == 12:
         unit.display_name = "Elite " + unit.name
-    if unit.level == 16:
-        unit.display_name = "Legendary " + input(f"What do you want your {unit.display_name} to be called? ")
+    if unit.level == 14:
+        unit.display_name = "Master " + unit.name
+    if unit.level == 18:
+        unit.name = input(f"What do you want your {unit.display_name} to be called? ")
+        unit.display_name = "Legendary " + unit.name
+    if unit.level == 22:
+        unit.display_name = "Ancient " + unit.name
+    if unit.level == 26:
+        unit.display_name = "Mythic " + unit.name        
+
+
+    # 🔥 scaling (tweak later)
+    if unit.ranged == False:
+        level_melee_unit(unit)
+    else:
+        level_ranged_unit(unit)
+    namer(unit)
     unit.max_armor = unit.armor
     unit.max_accuracy = unit.accuracy
     unit.max_power = unit.power
@@ -169,7 +188,7 @@ def level_crowd_control_melee(unit):
 
     if unit.level % 3 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 22)
+        unit.armor = min(unit.armor, 23)
 
     if unit.level % 5 == 0:
         unit.attacks += 1
@@ -183,11 +202,11 @@ def level_tough_melee(unit):
     unit.max_health += max(round(unit.max_health * 0.16), 5)
     unit.health = unit.max_health
 
-    unit.power += min(max(round(unit.power * 0.05), 1), 9)
+    unit.power += min(max(round(unit.power * 0.05), 1), 5)
 
-    if unit.level % 2 == 0:
-        unit.armor += 2
-        unit.armor = min(unit.armor, 28)
+    if unit.level % 2 == 0 or unit.level % 3 == 0:
+        unit.armor += 1
+        unit.armor = min(unit.armor, 25)
 
     if unit.level % 5 == 0:
         unit.attacks += 1
@@ -201,15 +220,12 @@ def level_damaging_melee(unit):
     unit.max_health += max(round(unit.max_health * 0.07), 2)
     unit.health = unit.max_health
 
-    unit.power += min(max(round(unit.power * 0.11), 2), 14)
+    unit.power += min(max(round(unit.power * 0.1), 2), 14)
 
     if unit.level % 2 == 1:
         unit.accuracy += 1
 
     if unit.level % 3 == 0:
-        unit.attacks += 1
-
-    if unit.level % 5 == 0:
         unit.attacks += 1
 
     if unit.level % 4 == 0:
@@ -225,28 +241,29 @@ def level_crowd_control_ranged(unit):
     # Focuses on damage and attacks
     unit.power += 2
 
-    if unit.level % 2 == 0:
+    if unit.level % 4 == 0:
         unit.attacks += 1
 
-    unit.accuracy = max(round(unit.accuracy * 1.07), 1)
+    unit.accuracy = max(round(unit.accuracy * 1.05), 1)
 
     if unit.level % 3 == 0:
-        unit.max_health += max(round(unit.max_health * 0.04), 1)
+        unit.max_health += max(round(unit.max_health * 0.06), 1)
         unit.health = unit.max_health
 
     if unit.level % 5 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 12)
+        unit.armor = min(unit.armor, 18)
 
 
 def level_damaging_ranged(unit):
     # Focuses on accuracy and attacks
     unit.accuracy = max(round(unit.accuracy * 1.15), 1)
 
-    if unit.level % 2 == 1:
+    if unit.level % 2 == 0:
         unit.attacks += 1
 
-    unit.power += 1
+    if unit.level % 2 == 0 or unit.level % 3 == 0:
+        unit.power += 1
 
     if unit.level % 4 == 0:
         unit.max_health += max(round(unit.max_health * 0.05), 1)
@@ -254,7 +271,7 @@ def level_damaging_ranged(unit):
 
     if unit.level % 5 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 10)
+        unit.armor = min(unit.armor, 16)
 
 
 def level_assassin_ranged(unit):
@@ -263,10 +280,7 @@ def level_assassin_ranged(unit):
 
     unit.power += max(round(unit.power * 0.14), 2)
 
-    if unit.level % 3 == 0:
-        unit.accuracy += 1
-
-    if unit.level % 5 == 0:
+    if unit.level % 6 == 0:
         unit.attacks += 1
 
     if unit.level % 4 == 0:

@@ -7,7 +7,7 @@ ABILITY_INFO = {
     "execute": "Deals finishing damage to low-health targets.",
     "double_strike": "Chance to gain extra attack actions.",
     "headhunter": "Deals bonus damage to highest-value enemy.",
-    "assasinate": "May instantly target highest-value enemy.",
+    "assassinate": "May instantly target highest-value enemy.",
     "pierce": "Partially ignores enemy armor.",
     "hunter": "Deals more damage to wounded enemies.",
     "charge": "Deal more damage every couple rounds.",
