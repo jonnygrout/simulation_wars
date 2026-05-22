@@ -25,6 +25,10 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, Sup_team:int=None, Champion=None, stats:bool=True, Sleep:bool=True, xp:int=0, Chokepoint:int=None):
 
+    def update_kills(team):
+        for x in team:
+            x.total_kills = x.kills
+
     def sleep(am):
         sl = (35/(am+20))
         if Sleep:
@@ -289,6 +293,9 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
     if xp > 0:
         grant_battle_xp(team1, team2_full, xp)
         grant_battle_xp(team2, team1_full, xp)
+
+    update_kills(team1_full)
+    update_kills(team2_full)
 
     if Narration:
         narrative = build_narrative(round_logs, rond)

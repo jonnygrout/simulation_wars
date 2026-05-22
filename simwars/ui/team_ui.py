@@ -148,6 +148,21 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None"):
                 result[k] = result.get(k, 0) + v
             return result
         
+        def max_able(self, max=None):
+            cre = self.selected_shop_unit
+
+            value = round(cre_dict[cre]["value"], -1)
+
+            remaining = self.tot_val - self.cur_val
+
+            if value <= 0:
+                return
+
+            already_bought = self.purchased_team.get(cre, 0)
+
+            buy = min((remaining // value), max if max else 9000000)
+            return buy+already_bought
+
         def get_units(self, key):
             return [u for u in self.all_units if u.key == key]
 
@@ -271,33 +286,30 @@ Abilities: {abilities}
             if not self.buy_mode or not self.selected_shop_unit:
                 return
             inp = self.query_one("#buy_input", Input)
-            already_bought = self.purchased_team.get(self.selected_shop_unit, 0)
             # autofill the input box
-            inp.value = str(1+already_bought)
+            inp.value = str(self.max_able(max=1))
             # auto-submit:
-            self.sub(Input.Submitted(input=inp, value=str(1), validation_result=None))
+            self.sub(Input.Submitted(input=inp, value=inp.value, validation_result=None))
 
         def action_buy_ten(self):
             # must have a selected shop unit
             if not self.buy_mode or not self.selected_shop_unit:
                 return
             inp = self.query_one("#buy_input", Input)
-            already_bought = self.purchased_team.get(self.selected_shop_unit, 0)
             # autofill the input box
-            inp.value = str(10+already_bought)
+            inp.value = str(self.max_able(max=10))
             # auto-submit:
-            self.sub(Input.Submitted(input=inp, value=str(10), validation_result=None))
+            self.sub(Input.Submitted(input=inp, value=inp.value, validation_result=None))
 
         def action_buy_hundred(self):
             # must have a selected shop unit
             if not self.buy_mode or not self.selected_shop_unit:
                 return
             inp = self.query_one("#buy_input", Input)
-            already_bought = self.purchased_team.get(self.selected_shop_unit, 0)
             # autofill the input box
-            inp.value = str(100+already_bought)
+            inp.value = str(self.max_able(max=100))
             # auto-submit:
-            self.sub(Input.Submitted(input=inp, value=str(100), validation_result=None))
+            self.sub(Input.Submitted(input=inp, value=inp.value, validation_result=None))
 
         def action_buy_max(self):
 
@@ -698,7 +710,23 @@ Abilities: {abilities}
             # 🔥 rebuild right-side table
             teamtable.clear(columns=False)
 
-            for _ in range(submitted):
+            # remove previously purchased copies of this creature
+            base_count = self.base_team.get(cre, 0)
+
+            self.all_units = [
+                u for u in self.all_units
+                if not (
+                    u.key == cre and
+                    len([
+                        x for x in self.all_units
+                        if x.key == cre
+                    ]) > base_count
+                )
+            ]
+
+            actual_bought = self.purchased_team.get(cre, 0)
+
+            for _ in range(actual_bought):
                 self.add_unit(cre)
 
             grouped = group_by_display_name(self.all_units)

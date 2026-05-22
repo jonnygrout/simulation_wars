@@ -1,6 +1,6 @@
 import random
 from simwars.model.crea_asbly import teamadd, battlesetup, test_team, crename
-from simwars.campaign.rewards import reward_xp
+from simwars.rewards import reward_xp
 import simwars.model.nations as ns
 from simwars.paths import DATA_DIR
 import json
@@ -29,7 +29,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
 
     # reward
-    reward = roundval(enemy_team, 0.13)
+    reward = roundval(enemy_team, 0.15)
 
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)
@@ -66,7 +66,7 @@ def make_region(name, fights, multipliers=None, forbiden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    battlesetup(t, roundval(teamadd(set(), fights[i]), (0.6-i/10)), teamadd(set(), fights[i]), 0, forbiden=(list(forbiden)+ns.anti_alignment), xp=1, narration=True, nation=ns.nation)
+                    battlesetup(t, roundval(teamadd(set(), fights[i]), (0.65-i/13)), teamadd(set(), fights[i]), 0, forbiden=(list(forbiden)+ns.anti_alignment), xp=1, narration=True, nation=ns.nation)
                 ),
                 fights[i],
                 team,
