@@ -275,9 +275,9 @@
         "health": 58,
         "attacks": 4,
         "name": "Glorfindel Golden-Flower",
-        "ranged": true,
+        "ranged": false,
         "power": 12,
-        "value": 18000,
+        "value": 16575,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -297,14 +297,14 @@
         "armor": 18,
         "final": true,
         "health": 79,
-        "attacks": 5,
+        "attacks": 6,
         "name": "King Fingolfin of the Noldor",
-        "ranged": true,
+        "ranged": false,
         "power": 18,
-        "value": 55000,
+        "value": 30088,
         "abilities": {
             "focus": 1,
-            "double_strike": 3,
+            "double_strike": 4,
             "chain_attack": 4,
             "block": 2,
             "duelist": 5,
@@ -312,7 +312,8 @@
             "formation_break": 1,
             "fear": 2.5,
             "stun": 2,
-            "warcry": 3
+            "warcry": 3,
+            "deflect": 2
         }
     },
     "Beleg": {

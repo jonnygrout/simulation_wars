@@ -196,12 +196,12 @@ if play_type == 1:
     if re == 1:
         region = int(input("Would you like to play 1: Goblin Town, 2: Harad, 3: Mirkwood, 4: IsenGuard, 5: Rohan, 6: Gondor, 7: Khazad-dum, 8: Numenor, 9: Gondolin or 10: Mordor? "))
         region_data = regiondict[region]()
+        player_team, gold = ca.team_ui(1500*region, tier2)
         for stage_func, text in region_data:
             input(text)
             # final "you won region" message
             if stage_func is None:
                 break
-            player_team = ca.team_ui(1000*region, tier2)
             # THIS is the only line that matters
             gold = 0
             player_team, gold = stage_func(player_team, gold, reward_player)

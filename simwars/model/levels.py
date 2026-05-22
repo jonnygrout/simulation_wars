@@ -1,4 +1,4 @@
-import simwars.data.abilities_powerfulness as ap
+import simwars.data.abilities_powerfulness as app
 from simwars.data.synergies import ABILITY_SYNERGIES
 import random
 import simwars.model.ability_progression as ap
@@ -75,7 +75,7 @@ def level_up(unit, num_unit):
     if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44] if "Oliphaunt" not in unit.name else [2, 5, 8, 11, 14, 17, 20, 23, 26]:
         if unit.is_hero == True:
             hero_powers(unit)
-        pickable_abilities = ap.ability_values
+        pickable_abilities = app.ability_values
         with open(DATA_DIR / "faction_abilities.json", "r") as cre_file:
             cant = json.load(cre_file)
         cant_pick = cant[unit.inherits]

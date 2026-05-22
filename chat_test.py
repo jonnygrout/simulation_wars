@@ -239,17 +239,17 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["RingwraithCaptain"]
+    TEST_SELECTION = ["Fingolfin"]
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 3000),
-        ("HighElfSwords", 2000),
-        ("MountainDwarfAxe", 2000),
-        ("HillTroll", 500),
-        ("UrukHaiSpear", 2500),
-        ("NumenoreanSword", 1000),
-        ("HighElfCaptain", 600)
+        ("MordorOrcSword", 4000),
+        ("HighElfSwords", 3000),
+        ("MountainDwarfAxe", 3000),
+        ("HillTroll", 1000),
+        ("UrukHaiSpear", 400),
+        ("NumenoreanSword", 2000),
+        ("HighElfCaptain", 1200)
     ]
 
     results, changes = run_balancer(
