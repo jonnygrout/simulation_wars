@@ -22,7 +22,7 @@ ability_values = {
 	"block": 22.5,
 	"fear": 24.6,
 	"lifesteal": 9.6,
-	"shieldwall": 10.8,
+	"shieldwall": 12.3,
 	"slow": 37.5,
 	"unyielding": 33.3,
 	"hunter": 22.3,
@@ -33,4 +33,6 @@ ability_values = {
 	"regenerate": 41.5,
 	"formation_break": 34.0,
 	"warcry": 37.8,
+    "fortify": 10.7,
+    "bannar": 15
 }

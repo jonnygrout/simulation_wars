@@ -1,5 +1,4 @@
 import json
-
 from simwars.paths import DATA_DIR
 
 with open(DATA_DIR / "creatures.json", "r") as cre_file:
@@ -56,3 +55,5 @@ cre_dict = build_full_cre_dict(cre_dict)
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
 tier2 = tier2_maker(cre_dict)
 tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
+if __name__ == "__main__":
+    print(tier2)

@@ -446,6 +446,29 @@ def shieldwall(ctx):
             x.armor = min(x.armor, x.max_armor+round(shieldwall_level/2)+1, 19+shieldwall_level)
         add_event(ctx.round_logs, ctx.round, f"{unit.display_name} reinforced {units_affected} of his allies!!")
 
+@on_turn_start("fortify")
+def fortify(ctx):
+    unit, fortify_level = setup_ability(ctx, "fortify", unit=ctx.unit)
+
+    if ctx.round % round(6-fortify_level) == 0:
+        unit.armor += 1 + round(fortify_level/6)
+
+@on_turn_start("banner")
+def banner(ctx):
+    unit, banner_level = setup_ability(ctx, "banner", unit=ctx.unit)
+
+    affected = 0
+
+    for ally in ctx.friendly_team:
+        if ally == unit:
+            continue
+
+        ally.accuracy += 1
+        affected += 1
+
+        if affected >= 2 + banner_level:
+            break
+
 @on_turn_start("formation_break")
 def formation_break(ctx):
     unit, formation_break_level = setup_ability(ctx, "formation_break", unit=ctx.unit)
