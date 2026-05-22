@@ -63,7 +63,7 @@ def spend_gold(player_team, gold, allowed=[], nation=ns.nation, anti_aligned=[])
     print("\n=== SHOP ===")
     print(f"You have {gold} gold.")
     available_tiers = [x for x in tier2 if x not in anti_aligned]
-    new_units, remaining_gold = ca.team_ui(gold, available_tiers, current_team=player_team, nation=nation)
+    new_units, remaining_gold = ca.team_ui(gold, available_tiers, current_team=player_team, nation=ns.nation)
     spent = gold - remaining_gold
     gold = remaining_gold
 

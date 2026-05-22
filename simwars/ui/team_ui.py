@@ -65,6 +65,7 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None"):
     def team_to_counts(team_set):
         counts = {}
         for unit in team_set:
+
             key = getattr(unit, "key", None)
 
             if key:
@@ -220,7 +221,7 @@ Abilities: {abilities}
 """
 
         CSS_PATH = "team.tcss"
-        BINDINGS = [("r", "attack", "Ready to Attack"), ("f", "toggle_search", "Search"), ("x", "buy_max", "Buy Max"), ("1", "buy_one", "Buy 1"), ("2", "buy_ten", "Buy 10"), ("3", "buy_hundred", "Buy 100")]
+        BINDINGS = [("r", "attack", "Ready to Attack"), ("f", "toggle_search", "Search"), ("1", "buy_one", "Buy 1"), ("2", "buy_ten", "Buy 10"), ("3", "buy_hundred", "Buy 100"), ("4", "buy_max", "Buy Max")]
         selected = "None"
         selected_node = None
         team = team_to_counts(current_team) if current_team else {}        
