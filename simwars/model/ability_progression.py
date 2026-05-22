@@ -4,17 +4,6 @@ from simwars.data.synergies import ABILITY_SYNERGIES
 from collections import defaultdict
 from itertools import combinations
 
-low_power = ["assassinate", "disengage", "focus", "headhunter", "duelist",
-    "chain_attack", "armor_break", "cripple", "revenge", "terror",
-    "stun", "double_strike", "pierce", "execute", "crit", "dread", "charge"]
-
-medium_power = ["soul_harvest", "thorns", "berserk", "block", "fear",
-    "lifesteal", "shieldwall", "slow", "unyielding", "hunter", "deflect"]
-
-high_power = ["cleave", "reincarnate", "explode", "splash"]
-
-extreme_power = ["regenerate", "formation_break", "warcry"]
-
 bonus_keys = (
     "crit_multiplier_bonus",
     "execute_threshold_bonus",

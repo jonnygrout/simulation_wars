@@ -270,8 +270,9 @@ Abilities: {abilities}
             if not self.buy_mode or not self.selected_shop_unit:
                 return
             inp = self.query_one("#buy_input", Input)
+            already_bought = self.purchased_team.get(self.selected_shop_unit, 0)
             # autofill the input box
-            inp.value = str(1)
+            inp.value = str(1+already_bought)
             # auto-submit:
             self.sub(Input.Submitted(input=inp, value=str(1), validation_result=None))
 
@@ -280,8 +281,9 @@ Abilities: {abilities}
             if not self.buy_mode or not self.selected_shop_unit:
                 return
             inp = self.query_one("#buy_input", Input)
+            already_bought = self.purchased_team.get(self.selected_shop_unit, 0)
             # autofill the input box
-            inp.value = str(10)
+            inp.value = str(10+already_bought)
             # auto-submit:
             self.sub(Input.Submitted(input=inp, value=str(10), validation_result=None))
 
@@ -290,8 +292,9 @@ Abilities: {abilities}
             if not self.buy_mode or not self.selected_shop_unit:
                 return
             inp = self.query_one("#buy_input", Input)
+            already_bought = self.purchased_team.get(self.selected_shop_unit, 0)
             # autofill the input box
-            inp.value = str(100)
+            inp.value = str(100+already_bought)
             # auto-submit:
             self.sub(Input.Submitted(input=inp, value=str(100), validation_result=None))
 
