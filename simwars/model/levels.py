@@ -11,27 +11,29 @@ import copy
 LEVEL_UP_DEFAULTS = {}
 
 def level_melee_unit(unit):
-    crowd_control, tough, damaging = 0, 0, 0
-    level_dict = {"tough": level_tough_melee, "crowd_control": level_crowd_control_melee, "damaging": level_damaging_melee}
-    crowd_control += sum([unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities])
-    tough += sum([unit.abilities[x] for x in unit.abilities if x in ap.tough_abilities])
-    damaging += sum([unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities])
-    crowd_control += 2*len([x for x in ap.crowd_control_factions if x == unit.inherits])
-    tough += 2*len([x for x in ap.tough_factions if x == unit.inherits])
-    damaging += 2*len([x for x in ap.damaging_factions if x == unit.inherits])
+    level_dict = {"tough": 0, "crowd_control": 0, "damaging": 0}
+    level_function_dict = {"tough": level_tough_melee, "crowd_control": level_crowd_control_melee, "damaging": level_damaging_melee}
+    level_dict["crowd_control"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities])
+    level_dict["tough"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.tough_abilities])
+    level_dict["damaging"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities])
+    level_dict["crowd_control"] += 2*len([x for x in ap.crowd_control_factions if x == unit.inherits])
+    level_dict["tough"] += 2*len([x for x in ap.tough_factions if x == unit.inherits])
+    level_dict["damaging"] += 2*len([x for x in ap.damaging_factions if x == unit.inherits])
     best_path = max(level_dict, key=level_dict.get)
+    best_path = level_function_dict[best_path]
     best_path(unit)
 
 def level_ranged_unit(unit):
-    crowd_control, tough, assassin = 0, 0, 0
-    level_dict = {"damaging": level_damaging_ranged, "assassin": level_assassin_ranged, "crowd_control": level_crowd_control_ranged}
-    crowd_control += sum([unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities])
-    assassin += sum([unit.abilities[x] for x in unit.abilities if x in ap.assassin_abilities])
-    damaging += sum([unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities])
-    crowd_control += 2*len([x for x in ap.crowd_control_factions if x == unit.inherits])
-    tough += 2*len([x for x in ap.tough_factions if x == unit.inherits])
-    damaging += 2*len([x for x in ap.damaging_factions if x == unit.inherits])
+    level_dict = {"assassin": 0, "crowd_control": 0, "damaging": 0}
+    level_function_dict = {"damaging": level_damaging_ranged, "assassin": level_assassin_ranged, "crowd_control": level_crowd_control_ranged}
+    level_dict["crowd_control"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities])
+    level_dict["assassin"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.assassin_abilities])
+    level_dict["damaging"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities])
+    level_dict["crowd_control"] += 2*len([x for x in ap.crowd_control_factions if x == unit.inherits])
+    level_dict["assassin"] += 2*len([x for x in ap.assassin_factions if x == unit.inherits])
+    level_dict["damaging"] += 2*len([x for x in ap.damaging_factions if x == unit.inherits])
     best_path = max(level_dict, key=level_dict.get)
+    best_path = level_function_dict[best_path]
     best_path(unit)
 
 def oliphaunt_advancement(oli):
@@ -143,24 +145,24 @@ def level_up(unit, num_unit):
                     unit.abilities[x] = 1
                     unit.synergies = get_synergy_bonus(unit)
             
-def namer(unit):
-    if "Oliphaunt" in unit.name:
-        unit.name = oliphaunt_advancement(unit)
-    if unit.level == 4:
-        unit.display_name = "Veteran " + unit.name
-    if unit.level == 8:
-        unit.display_name = "Epic " + unit.name
-    if unit.level == 12:
-        unit.display_name = "Elite " + unit.name
-    if unit.level == 14:
-        unit.display_name = "Master " + unit.name
-    if unit.level == 18:
-        unit.name = input(f"What do you want your {unit.display_name} to be called? ")
-        unit.display_name = "Legendary " + unit.name
-    if unit.level == 22:
-        unit.display_name = "Ancient " + unit.name
-    if unit.level == 26:
-        unit.display_name = "Mythic " + unit.name        
+    def namer(unit):
+        if "Oliphaunt" in unit.name:
+            unit.name = oliphaunt_advancement(unit)
+        if unit.level == 4:
+            unit.display_name = "Veteran " + unit.name
+        if unit.level == 8:
+            unit.display_name = "Epic " + unit.name
+        if unit.level == 12:
+            unit.display_name = "Elite " + unit.name
+        if unit.level == 14:
+            unit.display_name = "Master " + unit.name
+        if unit.level == 18:
+            unit.name = input(f"What do you want your {unit.display_name} to be called? ")
+            unit.display_name = "Legendary " + unit.name
+        if unit.level == 22:
+            unit.display_name = "Ancient " + unit.name
+        if unit.level == 26:
+            unit.display_name = "Mythic " + unit.name        
 
 
     # 🔥 scaling (tweak later)
@@ -172,9 +174,6 @@ def namer(unit):
     unit.max_armor = unit.armor
     unit.max_accuracy = unit.accuracy
     unit.max_power = unit.power
-
-    print(f"{unit.display_name} leveled up to {unit.level}!")
-
 
 
 # -----------------------------
@@ -197,6 +196,7 @@ def level_crowd_control_melee(unit):
 
     if unit.level % 4 == 1:
         unit.accuracy += 1
+    print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
 
 
 def level_tough_melee(unit):
@@ -215,6 +215,7 @@ def level_tough_melee(unit):
 
     if unit.level % 4 == 0:
         unit.accuracy += 1
+    print(f"{unit.display_name} leveled up to {unit.level}! (tough)")
 
 
 def level_damaging_melee(unit):
@@ -233,6 +234,7 @@ def level_damaging_melee(unit):
     if unit.level % 4 == 0:
         unit.armor += 1
         unit.armor = min(unit.armor, 20)
+    print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
 
 
 # -----------------------------
@@ -255,6 +257,7 @@ def level_crowd_control_ranged(unit):
     if unit.level % 5 == 0:
         unit.armor += 1
         unit.armor = min(unit.armor, 18)
+    print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
 
 
 def level_damaging_ranged(unit):
@@ -274,6 +277,7 @@ def level_damaging_ranged(unit):
     if unit.level % 5 == 0:
         unit.armor += 1
         unit.armor = min(unit.armor, 16)
+    print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
 
 
 def level_assassin_ranged(unit):
@@ -292,3 +296,4 @@ def level_assassin_ranged(unit):
     if unit.level % 6 == 0:
         unit.armor += 1
         unit.armor = min(unit.armor, 8)
+    print(f"{unit.display_name} leveled up to {unit.level}! (assassin)")

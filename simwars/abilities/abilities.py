@@ -450,8 +450,9 @@ def shieldwall(ctx):
 def fortify(ctx):
     unit, fortify_level = setup_ability(ctx, "fortify", unit=ctx.unit)
 
-    if ctx.round % round(6-fortify_level) == 0:
-        unit.armor += 1 + round(fortify_level/6)
+    if ctx.round % round(8-fortify_level) == 0:
+        unit.armor += 1 + round(fortify_level/7)
+    unit.armor = min(unit.armor, 25)
 
 @on_turn_start("banner")
 def banner(ctx):
