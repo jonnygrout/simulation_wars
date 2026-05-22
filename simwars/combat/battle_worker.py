@@ -13,7 +13,7 @@ def run_one_battle(args):
     ca.teamadd(t1, team1_dict)
     ca.teamadd(t2, team2_dict)
 
-    r1, r2, *_ = bs.simulate_battle(t1, t2, stats=False, Sleep=False, xp=False)
+    r1, r2, *_ = bs.simulate_battle(t1, t2, stats=False, Sleep=False, xp=0)
 
     # 🔥 normalize by starting size, not remaining size
     start1 = sum(team1_dict.values())

@@ -73,7 +73,7 @@ def tier2names(tier2:list, type:int):
             print(space)
         return None
 
-def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forbiden=None, plot=True, stat=True, sleep=True, xp=False, imidiate_show=False, narration=False, nation="None"):
+def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forbiden=None, plot=True, stat=True, sleep=True, xp=0, imidiate_show=False, narration=False, nation="None"):
     global tier2
     available_tiers = list(tier2)
     if allowed:

@@ -136,7 +136,7 @@ if __name__ == "__main__":
         0,
         stat=True,     # ✅ plots enabled
         sleep=True,     # ✅ animation timing
-        xp=False,
+        xp=0,
         plot=True
     )
 

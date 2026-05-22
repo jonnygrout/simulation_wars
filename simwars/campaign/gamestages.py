@@ -66,7 +66,7 @@ def make_region(name, fights, multipliers=None, forbiden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    battlesetup(t, roundval(teamadd(set(), fights[i]), (0.6-i/10)), teamadd(set(), fights[i]), 0, forbiden=(list(forbiden)+ns.anti_alignment), xp=True, narration=True, nation=ns.nation)
+                    battlesetup(t, roundval(teamadd(set(), fights[i]), (0.6-i/10)), teamadd(set(), fights[i]), 0, forbiden=(list(forbiden)+ns.anti_alignment), xp=1, narration=True, nation=ns.nation)
                 ),
                 fights[i],
                 team,
@@ -206,7 +206,7 @@ def final_battle(team):
         input(f"You are on stage {x+1} of 20 with a score of {score}, prepare for battle.")
         t2 = teamadd(set(), {"MordorOrcSword": round(300*(x+2)), "MordorOrcCaptain": round(4*x), "MordorOrcBow": round(70*x), "NazgulMounted": round(x*4), "MorannonOrc": round(100*x), "MountainTroll": round(25*x), "MordorOrcWarg": round(30*x), "TrollCaptain": round(x/2), "Grond": round(x/21.5), "MordorOrcDrummer": round(35*x), "MorgulStalker": round(15*x), "BlackNumenoreanCaptain": round(x), "BlackNumenoreanSword": round(100*x), "BlackNumenoreanBow": round(x*5), "RingwraithCaptain": round(x/2), "HaradrimMumakil": round(x), "HillTroll": round(x*10), "UrukHaiCaptain": round(20*x), "UrukHaiSpear": round(250*x), "UrukHaiCrossbow": round(75*x), "UrukHaiSword": round(200*x), "UrukHaiWarg": round(100*x)})
         val = round(test_team(t2)/10000, -1)
-        team, t2 = battlesetup(team, 10, t2, 0, xp=True, narration=True)
+        team, t2 = battlesetup(team, 10, t2, 0, xp=0.5, narration=True)
         healC(team)
         if t2:
             input(f"you reached stage {x+1} with a score of {score}.")

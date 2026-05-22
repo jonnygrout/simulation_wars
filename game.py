@@ -8,6 +8,11 @@ import copy
 import json
 from simwars.model.team_recover import team_recover
 
+def store_team(team):
+    team_dict = [x.to_dict() for x in team]
+    with open(DATA_DIR / "saved_team.json", "w") as f:
+        json.dump(team_dict, f, indent=4)
+
 def healC(team):
     for x in team:
         x.health = x.max_health
@@ -164,10 +169,9 @@ def campain():
             player_team = carryover_elite(player_team)
         except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")
-            team_dict = [x.to_dict() for x in player_team]
-            with open(DATA_DIR / "saved_team.json", "w") as f:
-                json.dump(team_dict, f, indent=4)
+            store_team(player_team)
             raise e
+        store_team(player_team)
 
 
     print("\n=== CAMPAIGN COMPLETE ===")
@@ -175,11 +179,10 @@ def campain():
     if test.lower() == "y":
         try:
             gs.final_battle(player_team)
+            store_team(player_team)
         except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")
-            team_dict = [x.to_dict() for x in player_team]
-            with open(DATA_DIR / "saved_team.json", "w") as f:
-                json.dump(team_dict, f, indent=4)
+            store_team(player_team)
             raise e
 
 region_order = [ (1, "Misty Mountains"), (2, "Harad"), (3, "Mirkwood"), (4, "IsenGuard"), (5, "Rohan"), (6, "Gondor"), (7, "Khazad-dum"), (8, "Numenor"), (9, "Gondolin"), (10, "Mordor"),]

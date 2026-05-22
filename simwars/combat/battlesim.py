@@ -23,7 +23,7 @@ def team_num_to_round_print(team_num):
 
 damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
 # makes battle simulations for fantesy monsters
-def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, Sup_team:int=None, Champion=None, stats:bool=True, Sleep:bool=True, xp:bool=False, Chokepoint:int=None):
+def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, Sup_team:int=None, Champion=None, stats:bool=True, Sleep:bool=True, xp:int=0, Chokepoint:int=None):
 
     def sleep(am):
         sl = (35/(am+20))
@@ -286,9 +286,9 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
     if stats:
         final_plots(plot_state)
 
-    if xp:
-        grant_battle_xp(team1, team2_full)
-        grant_battle_xp(team2, team1_full)
+    if xp > 0:
+        grant_battle_xp(team1, team2_full, xp)
+        grant_battle_xp(team2, team1_full, xp)
 
     if Narration:
         narrative = build_narrative(round_logs, rond)
