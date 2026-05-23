@@ -239,7 +239,7 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["Aragorn", "Fingolfin", "Gil-galad", "HighElfBladeDancer"]
+    TEST_SELECTION = ['BlackNumenorean', 'Dunedain', 'Edain', 'Eldar', 'Ents', 'Eorlingas', 'Goblin', 'Gondorian', 'Haradrim', 'HighElf', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Troll', 'UrukHai', 'VolcanoDwarf', 'Wizard', 'WoodElf']
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
