@@ -208,7 +208,7 @@ def terror(ctx):
 @on_kill("chain_attack")
 def chain_attack(ctx):
     attacker, target, chain_attack_level = setup_ability(ctx, "chain_attack")
-    if attacker.chained == False and random.random < 0.5+chain_attack_level/10:
+    if attacker.chained == False and random.random() < 0.5+chain_attack_level/10:
         attacker.attack_counter += 1 + attacker.synergies["chain_target_bonus"]
         if random.random() > 0.1+chain_attack_level/8:
             attacker.chained = True
