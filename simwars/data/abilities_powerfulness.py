@@ -34,5 +34,5 @@ ability_values = {
 	"formation_break": 34.0,
 	"warcry": 37.8,
     "fortify": 26.5,
-    "bannar": 17.5
+    "banner": 17.5
 }

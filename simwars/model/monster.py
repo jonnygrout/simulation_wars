@@ -54,7 +54,7 @@ class Monster:
             level_up(self, num_unit)
 
     def xp_to_next(self):
-        return 13*(self.level**2) + 48*self.level + 70 + (self.value/30) + self.abilities.get("cleave", 0)*60
+        return 20*(self.level**2) + 48*self.level + 70 + (self.value/30) + self.abilities.get("cleave", 0)*60
     
     def to_dict(self):
         return {
@@ -79,4 +79,5 @@ class Monster:
             "xp": self.xp,
             "level": self.level,
             "abilities": self.abilities,
+            "display_name": self.display_name
         }

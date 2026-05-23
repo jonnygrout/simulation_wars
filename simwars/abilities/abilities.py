@@ -125,6 +125,7 @@ def apply_on_turn_start(
     
     stun = False
     ability_runner(unit, ctx, ON_TURN_START, unit=True)
+    unit.chained == False
     if unit.stunned_duration > 0 and "focus" not in unit.abilities:
         unit.stunned_duration -= 1
         stun = True
@@ -207,9 +208,9 @@ def terror(ctx):
 @on_kill("chain_attack")
 def chain_attack(ctx):
     attacker, target, chain_attack_level = setup_ability(ctx, "chain_attack")
-    if attacker.chained == False:
+    if attacker.chained == False and random.random < 0.5+chain_attack_level/10:
         attacker.attack_counter += 1 + attacker.synergies["chain_target_bonus"]
-        if random.random() > 0.1+chain_attack_level/7.5:
+        if random.random() > 0.1+chain_attack_level/8:
             attacker.chained = True
 
 @on_kill("defender:explode")
@@ -344,12 +345,6 @@ def splash(ctx):
                     ctx.atk_dead, ctx.tar_dead = apply_on_kill(attacker, target, ctx.atk_dead, ctx.tar_dead, ctx.enemy_team, ctx.friendly_team, ctx.round_logs, ctx.round)
                 hit_count += 1
 
-@on_hit("double_strike")
-def double_strike(ctx):
-    attacker, target, double_strike_level = setup_ability(ctx, "double_strike")
-    if random.random() < 0.15+double_strike_level/10+attacker.synergies["extra_attack_chance_bonus"]+attacker.synergies["combo_attack_bonus"]:
-        attacker.attack_counter += 1 + round(double_strike_level/7)
-
 @on_hit("defender:berserk")
 def berserk(ctx):
     attacker, target, berserk_level = setup_ability(ctx, "berserk")
@@ -403,6 +398,12 @@ def necromancy(ctx):
         new_units = ca.teamadd(set(), {"UndeadSlave": 1}, cre_dict)
         ctx.friendly_team.update(new_units)
 
+@on_turn_start("double_strike")
+def double_strike(ctx):
+    unit, double_strike_level = setup_ability(ctx, "double_strike", unit=ctx.unit)
+    if random.random() < 0.1+double_strike_level/10+unit.synergies["extra_attack_chance_bonus"]+unit.synergies["combo_attack_bonus"]:
+        unit.attack_counter += 1 + round(double_strike_level/7)
+
 @on_turn_start("regenerate")
 def regenerate(ctx):
     unit, regenerate_level = setup_ability(ctx, "regenerate", unit=ctx.unit)
@@ -443,7 +444,7 @@ def shieldwall(ctx):
             if units_affected == total_units or x == unit:
                 break
             x.armor += 1
-            x.armor = min(x.armor, x.max_armor+round(shieldwall_level/2)+1, 19+shieldwall_level)
+            x.armor = max(min(x.armor, x.max_armor+round(shieldwall_level/2)+1, 19+shieldwall_level), x.max_armor)
         add_event(ctx.round_logs, ctx.round, f"{unit.display_name} reinforced {units_affected} of his allies!!")
 
 @on_turn_start("fortify")
@@ -458,7 +459,7 @@ def fortify(ctx):
 def banner(ctx):
     unit, banner_level = setup_ability(ctx, "banner", unit=ctx.unit)
 
-    if ctx.round % round(6-banner_level) == 0:
+    if ctx.round % round(8-banner_level) == 0:
         affected = 0
 
         for ally in ctx.friendly_team:

@@ -6,7 +6,7 @@
         "attacks": 2,
         "final": false,
         "health": 20,
-        "name": "Black Numenoreans",
+        "name": "Black Númenóreans",
         "power": 11,
         "abilities": {
             "hunter": 1
@@ -18,7 +18,7 @@
         "armor": 12,
         "final": true,
         "health": 18,
-        "name": "Black Numenorean Archer",
+        "name": "Black Númenórean Archer",
         "power": 9,
         "ranged": true,
         "value": 1784,
@@ -33,7 +33,7 @@
         "armor": 16,
         "final": true,
         "health": 30,
-        "name": "Black Numenorean Captain",
+        "name": "Black Númenórean Captain",
         "power": 13,
         "value": 5498,
         "abilities": {
@@ -48,7 +48,7 @@
         "armor": 18,
         "final": true,
         "health": 26,
-        "name": "Black Numenorean Dread Knight",
+        "name": "Black Númenórean Dread Knight",
         "power": 13,
         "value": 4497,
         "abilities": {
@@ -60,7 +60,7 @@
     "BlackNumenoreanSword": {
         "aainherits": "BlackNumenorean",
         "final": true,
-        "name": "Black Numenorean Swordsman",
+        "name": "Black Númenórean Swordsman",
         "value": 1402
     },
     "CaveTroll": {
@@ -97,7 +97,7 @@
         "armor": 18,
         "final": true,
         "health": 85,
-        "name": "Hurin Thalion Lord of Dor-lomin",
+        "name": "Húrin Thalion Lord of Dor-lómin",
         "power": 20,
         "value": 60000,
         "abilities": {
@@ -119,7 +119,7 @@
         "final": true,
         "health": 65,
         "attacks": 3,
-        "name": "Turin Turambar Prince of Dor-lomin",
+        "name": "Túrin Turambar Lord of Dor-Cúarthol",
         "power": 16,
         "value": 45000,
         "abilities": {
@@ -144,7 +144,7 @@
         "attacks": 2,
         "final": false,
         "health": 13,
-        "name": "Dunedain",
+        "name": "Dúnedain",
         "power": 7,
         "ranged": true,
         "abilities": {
@@ -179,7 +179,7 @@
     "DunedainBow": {
         "aainherits": "Dunedain",
         "final": true,
-        "name": "Dunedain of Gondor",
+        "name": "Dúnedain of Gondor",
         "abilities": {
             "armor_break": 1,
             "stun": 1
@@ -192,7 +192,7 @@
         "armor": 13,
         "final": true,
         "health": 20,
-        "name": "Dunedain Captain",
+        "name": "Dúnedain Captain",
         "power": 11,
         "value": 1996,
         "abilities": {
@@ -208,7 +208,7 @@
         "final": true,
         "health": 17,
         "power": 8,
-        "name": "Dunedain of Arnor",
+        "name": "Dúnedain of Arnor",
         "ranged": false,
         "value": 571,
         "abilities": {
@@ -257,7 +257,7 @@
         "attacks": 3,
         "final": true,
         "health": 20,
-        "name": "Noldorian Blademaster",
+        "name": "Noldorin Blademaster",
         "power": 10,
         "value": 2809,
         "abilities": {
@@ -1164,7 +1164,7 @@
     "Nazgul": {
         "aainherits": "Ringwraith",
         "final": true,
-        "name": "Nazgul",
+        "name": "Nazgûl",
         "value": 3054
     },
     "NazgulMounted": {
@@ -1191,7 +1191,7 @@
         "attacks": 2,
         "final": false,
         "health": 24,
-        "name": "Numenoreans",
+        "name": "Númenóreans",
         "power": 8,
         "abilities": {
             "block": 1
@@ -1204,7 +1204,7 @@
         "damage_type": "stab",
         "final": true,
         "health": 20,
-        "name": "Numenorean Archer",
+        "name": "Númenórean Archer",
         "power": 6,
         "ranged": true,
         "value": 1408,
@@ -1218,7 +1218,7 @@
         "armor": 19,
         "final": true,
         "health": 36,
-        "name": "Numenorean Captain",
+        "name": "Númenórean Captain",
         "power": 11,
         "value": 5558,
         "abilities": {
@@ -1233,7 +1233,7 @@
         "armor": 17,
         "final": true,
         "health": 32,
-        "name": "Numenorean Cavalry",
+        "name": "Númenórean Cavalry",
         "power": 12,
         "value": 2729,
         "abilities": {
@@ -1246,7 +1246,7 @@
         "accuracy": 9,
         "damage_type": "stab",
         "final": true,
-        "name": "Numenorean Spearman",
+        "name": "Númenórean Spearman",
         "power": 9,
         "health": 26,
         "value": 1563,
@@ -1257,7 +1257,7 @@
     "NumenoreanSword": {
         "aainherits": "Numenorean",
         "final": true,
-        "name": "Numenorean Swordsman",
+        "name": "Númenórean Swordsman",
         "value": 1382
     },
     "Orc": {

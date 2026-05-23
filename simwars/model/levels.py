@@ -9,6 +9,23 @@ import json
 import copy
 
 LEVEL_UP_DEFAULTS = {}
+Heros = [
+  "Húrin Thalion Lord of Dor-lómin",
+  "Túrin Turambar Lord of Dor-Cúarthol",
+  "Beleg Strongbow",
+  "King Fingolfin of the Noldor",
+  "Glorfindel Golden-Flower",
+  "Gil-galad",
+  "Durin the Deathless",
+  "Eorl the Young",
+  "Helm Hammerhand",
+  "Thorin Oakenshield",
+  "Witch-King of Angmar",
+  "Aragorn Telcontar",
+  "Legolas Greenleaf",
+  "King Thranduil of Mirkwood",
+  "Fangorn",
+  "Grond"]
 
 def level_melee_unit(unit):
     level_dict = {"tough": 0, "crowd_control": 0, "damaging": 0}
@@ -36,19 +53,58 @@ def level_ranged_unit(unit):
     best_path = level_function_dict[best_path]
     best_path(unit)
 
+def namer(unit):
+    global Heros
+    if "Oliphaunt" in unit.name:
+        unit.name = oliphaunt_advancement(unit)
+        return
+    prefix = {4: "Veteran", 8: "Epic", 12: "Elite", 16: "Master", 20: "Legendary", 24: "Ancient", 28: "Mythic"}
+
+    if unit.level in prefix:
+        unit.display_name = prefix[unit.level] + " " + unit.name
+
+    if unit.is_hero == True:
+        if unit.level == 20:
+            unit.name = input(f"What do you want {unit.display_name} to be called? ")
+            unit.display_name = prefix[unit.level] + " " + unit.name
+        if unit.level == 24:
+            unit.name = unit.name + input(f"What do you want {unit.display_name}'s sirname to be? ")
+            unit.display_name = prefix[unit.level] + " " + unit.name
+        if unit.level == 28:
+            unit.display_name = prefix[unit.level] + " " + unit.name + input(f"What do you want {unit.display_name}'s title to be? ")
+
+    if unit.level == 20:
+        if unit.name not in Heros:
+            with open(DATA_DIR / "names.json", "r") as cre_file:
+                names = json.load(cre_file)
+            unit.name = random.choice(names[unit.inherits])
+            unit.display_name = prefix[unit.level] + " " + unit.name
+            input(f"{unit.base_name} has become {unit.display_name}")
+
+    if unit.level == 24:
+        with open(DATA_DIR / "sirnames.json", "r") as cre_file:
+            sirnames = json.load(cre_file)
+        unit.name = unit.name + " " + random.choice(sirnames[unit.base_name])
+        unit.display_name = prefix[unit.level] + " " + unit.name
+
+    if unit.level == 28:
+        with open(DATA_DIR / "titles.json", "r") as cre_file:
+            titles = json.load(cre_file)
+        unit.display_name = prefix[unit.level] + " " + unit.name + " " + random.choice(titles[unit.base_name])
+
 def oliphaunt_advancement(oli):
     oli.is_hero = True
     if oli.level == 3:
         oli.name = "Young Oliphaunt"
-    if oli.level == 6:
+    if oli.level == 7:
         oli.name = "Adolecent Oliphaunt"
-    if oli.level == 9:
+    if oli.level == 11:
         oli.name = "Adult Oliphaunt"
-    if oli.level == 12:
-        oli.name = "Elder Oliphaunt"
     if oli.level == 15:
+        oli.name = "Elder Oliphaunt"
+    if oli.level == 19:
         oli.name = "Ancient Oliphaunt"
-    if oli.level == 18:
+    if oli.level == 22:
         oli.name = "Transcendent Oliphaunt"
     return oli.name
 
@@ -88,8 +144,14 @@ def level_up(unit, num_unit):
                 del pickable_abilities[x]
         ability_level = max(random.randint(0, 5) + unit.level*2 + unit.value/100, 8)
         ability_prices = {
-        ability: round(value * 0.6*(unit.abilities.get(ability, 0)+1), 1)
+        ability: round(value + 5*(unit.abilities.get(ability, 0)+1), 1)
         for ability, value in pickable_abilities.items()}
+        nono = []
+        for x in ability_prices:
+            if unit.abilities.get(x, 0) >= 5:
+                nono.append(x)
+        for x in nono:
+            del ability_prices[x]
         can_choose = "focus"
         if unit.value < 200 and num_unit < 3:
             #Auto choose of the highest level
@@ -144,25 +206,6 @@ def level_up(unit, num_unit):
                 else:
                     unit.abilities[x] = 1
                     unit.synergies = get_synergy_bonus(unit)
-            
-    def namer(unit):
-        if "Oliphaunt" in unit.name:
-            unit.name = oliphaunt_advancement(unit)
-        if unit.level == 4:
-            unit.display_name = "Veteran " + unit.name
-        if unit.level == 8:
-            unit.display_name = "Epic " + unit.name
-        if unit.level == 12:
-            unit.display_name = "Elite " + unit.name
-        if unit.level == 14:
-            unit.display_name = "Master " + unit.name
-        if unit.level == 18:
-            unit.name = input(f"What do you want your {unit.display_name} to be called? ")
-            unit.display_name = "Legendary " + unit.name
-        if unit.level == 22:
-            unit.display_name = "Ancient " + unit.name
-        if unit.level == 26:
-            unit.display_name = "Mythic " + unit.name        
 
 
     # 🔥 scaling (tweak later)
