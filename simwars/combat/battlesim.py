@@ -25,6 +25,13 @@ damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant"
 # makes battle simulations for fantesy monsters
 def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, Sup_team:int=None, Champion=None, stats:bool=True, Sleep:bool=True, xp:int=0, Chokepoint:int=None):
 
+    def start_turn(attacker, atdead, tdead, dteam, ateam, round_logs, rond):
+        stunned, adset, ddset = apply_on_turn_start(attacker, atdead, tdead, dteam, ateam, round_logs, rond)
+        if stunned:
+            unit.attacked == True
+            return True
+        return False
+
     def update_kills(team):
         for x in team:
             x.total_kills = x.kills
@@ -65,6 +72,8 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         if not alive:
             return atdead, tdead
         for attacker in arange:
+            if start_turn(attacker, atdead, tdead, dteam, ateam, round_logs, rond):
+                continue
             for _ in range(attacker.attacks):
                 if not alive:
                     return atdead, tdead
@@ -73,8 +82,6 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
                 tdamage.append(result[0])
                 tdead = result[2]
                 atdead = result[1]
-                # if tdead is None or atdead is None:
-                #     print("Error: atdead or tdead is None")
                 if target.health <= 0:
                     alive.remove(target)
         return atdead, tdead
@@ -96,6 +103,10 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
 
         t1a = random.choice(valid1)
         t2a = random.choice(valid2)
+        if t1a.attacked is False:
+            start_turn(t1a, t1dead, t2dead, t2_f, t1_f, round_logs, rond)
+        if t2a.attacked is False:
+            start_turn(t2a, t2dead, t1dead, t1_f, t2_f, round_logs, rond)
         if t1aa:
             t1a = t1aa
         if t2aa:
@@ -107,29 +118,29 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
         else:
             t2a.first = True
             t1a.first = False
-        if t1a.attack_counter == 0 and t1a.attacked == False:
+        if t1a.attack_counter and t1a.attacked is False:
             t1a.attack_counter = t1a.attacks
-        if t2a.attack_counter == 0 and t2a.attacked == False:
+        if t2a.attack_counter and t2a.attacked is False:
             t2a.attack_counter = t2a.attacks
         for x in range(max(max(t1a.attack_counter, t2a.attack_counter), 1)):
             if t1a.health <= 0 or t2a.health <= 0:
                 break
-            if t1a.first == True:
-                if t1a.ranged == False and t1a.attack_counter != 0:
+            if t1a.first is True:
+                if t1a.ranged is False and t1a.attack_counter:
                     #t1a attacks
                     result = attack(t1a, t2a, t2_f, t1_f, t1dead, t2dead, False, round_logs, rond, damage_events)
                     t1d.append(result[0])
                     t1dead, t2dead = result[1], result[2]
-                if t2a.ranged == False and t2a.health > 0 and t2a.attack_counter != 0:
+                if t2a.ranged is False and t2a.health > 0 and t2a.attack_counter:
                     result = attack(t2a, t1a, t1_f, t2_f, t2dead, t1dead, False, round_logs, rond, damage_events)
                     t2d.append(result[0])
                     t2dead, t1dead = result[1], result[2]
-            elif t2a.ranged == False and t2a.attack_counter != 0:
+            elif t2a.ranged is False and t2a.attack_counter != 0:
                 #t2a attacks
                 result = attack(t2a, t1a, t1_f, t2_f, t2dead, t1dead, False, round_logs, rond, damage_events)
                 t2d.append(result[0])
                 t2dead, t1dead = result[1], result[2]
-            if t1a.ranged == False and t1a.health > 0 and t1a.attack_counter != 0 and t1a.first == False:
+            if t1a.ranged is False and t1a.health > 0 and t1a.attack_counter != 0 and t1a.first is False:
                 result = attack(t1a, t2a, t2_f, t1_f, t1dead, t2dead, False, round_logs, rond, damage_events)
                 t1d.append(result[0])
                 t1dead, t2dead = result[1], result[2]
@@ -137,17 +148,12 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
 
     def attack(attacker, defender, enemy_front, friendly_front, adset:set, ddset:set, ranged: bool, round_logs, rond, damage_events, ranged_size=None):
         randint = random.randint
-        stunned = False
-        if attacker.attacked == False:
-            stunned, adset, ddset = apply_on_turn_start(attacker, adset, ddset, enemy_front, friendly_front, round_logs, rond)
         attacker.attacked = True
         attacker.attack_counter = max(0, attacker.attack_counter - 1)
         tdamage = 0
-        if stunned is True:
-            return 0, adset, ddset
         if defender.health <= 0:
             return 0, adset, ddset
-        if ranged == False:
+        if ranged is False:
             #24 is the max armor
             hit_chance = randint(-7, 17) + attacker.accuracy
         else:
@@ -203,13 +209,13 @@ def simulate_battle(team1:set, team2:set, Narration:bool=False, Surprise:int=0, 
     round_logs = defaultdict(list)
     damage_events = []
     no_kills = []
-    if [1 for x in team1 if x.ranged == True]:
+    if [1 for x in team1 if x.ranged is True]:
         team1_ranged = True
-    if [1 for x in team2 if x.ranged == True]:
+    if [1 for x in team2 if x.ranged is True]:
         team2_ranged = True
-    if [1 for x in team1 if x.ranged == False]:
+    if [1 for x in team1 if x.ranged is False]:
         team1_melee = True
-    if [1 for x in team2 if x.ranged == False]:
+    if [1 for x in team2 if x.ranged is False]:
         team2_melee = True
 
     if Surprise != 0:

@@ -23,7 +23,7 @@ def inherit(creature, data):
 def tier2_maker(cre_dict):
     tier2 = set()
     for x in cre_dict:
-        if cre_dict[x]["final"] == True:
+        if cre_dict[x]["final"] is True:
             if cre_dict[x]["aainherits"] != False:
                 tier2.add(cre_dict[x]["aainherits"])
     tier2.remove("HaradrimMumakil")
@@ -52,7 +52,7 @@ def build_full_cre_dict(raw_dict):
 
 
 cre_dict = build_full_cre_dict(cre_dict)
-all_creatures = [x for x in cre_dict if cre_dict[x]["final"] == True]
+all_creatures = [x for x in cre_dict if cre_dict[x]["final"] is True]
 tier2 = tier2_maker(cre_dict)
 tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
 if __name__ == "__main__":

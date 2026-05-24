@@ -181,7 +181,7 @@ if __name__ == "__main__":
 
             base_value = raw[base_name]["value"]
             value = (base_n / max(needed, 1)) * base_value
-            if full[unit]["ranged"] == True:
+            if full[unit]["ranged"] is True:
                 value *= 1.35
 
             estimates.append(value)

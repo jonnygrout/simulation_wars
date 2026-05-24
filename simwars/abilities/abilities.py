@@ -125,7 +125,7 @@ def apply_on_turn_start(
     
     stun = False
     ability_runner(unit, ctx, ON_TURN_START, unit=True)
-    unit.chained == False
+    unit.chained is False
     if unit.stunned_duration > 0 and "focus" not in unit.abilities:
         unit.stunned_duration -= 1
         stun = True
@@ -187,7 +187,7 @@ def soul_harvest(ctx):
 @on_kill("defender:reincarnate")
 def reincarnate(ctx):
     attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate")
-    if target.reincarnated == True:
+    if target.reincarnated is True:
         return
     ctx.tar_dead.remove(target)
     target.health = target.max_health/(6-reincarnate_level)
@@ -208,7 +208,7 @@ def terror(ctx):
 @on_kill("chain_attack")
 def chain_attack(ctx):
     attacker, target, chain_attack_level = setup_ability(ctx, "chain_attack")
-    if attacker.chained == False and random.random() < 0.5+chain_attack_level/10:
+    if attacker.chained is False and random.random() < 0.5+chain_attack_level/10:
         attacker.attack_counter += 1 + attacker.synergies["chain_target_bonus"]
         if random.random() > 0.1+chain_attack_level/8:
             attacker.chained = True
@@ -360,7 +360,7 @@ def block(ctx):
 @on_hit("defender:thorns")
 def thorns(ctx):
     attacker, target, thorns_level = setup_ability(ctx, "thorns")
-    if attacker.ranged == False:
+    if attacker.ranged is False:
         attacker.health -= round(ctx.value * thorns_level/5)
         if attacker.health <= 0:
             target.kills += 1

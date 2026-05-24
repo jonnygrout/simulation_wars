@@ -63,7 +63,7 @@ def namer(unit):
     if unit.level in prefix:
         unit.display_name = prefix[unit.level] + " " + unit.name
 
-    if unit.is_hero == True:
+    if unit.is_hero is True:
         if unit.level == 20:
             unit.name = input(f"What do you want {unit.display_name} to be called? ")
             unit.display_name = prefix[unit.level] + " " + unit.name
@@ -111,7 +111,7 @@ def oliphaunt_advancement(oli):
 def tier2_maker(cre_dict):
     tier2 = set()
     for x in cre_dict:
-        if cre_dict[x]["final"] == True:
+        if cre_dict[x]["final"] is True:
             if cre_dict[x]["aainherits"] != None:
                 tier2.add(cre_dict[x]["aainherits"])
     tier2.remove("HaradrimMumakil")
@@ -132,7 +132,7 @@ def level_up(unit, num_unit):
 
     # 🔥 ability unlocks (RARE but impactful)
     if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44] if "Oliphaunt" not in unit.name else [2, 5, 8, 11, 14, 17, 20, 23, 26]:
-        if unit.is_hero == True:
+        if unit.is_hero is True:
             hero_powers(unit)
         pickable = app.ability_values
         with open(DATA_DIR / "faction_abilities.json", "r") as cre_file:
@@ -209,7 +209,7 @@ def level_up(unit, num_unit):
 
 
     # 🔥 scaling (tweak later)
-    if unit.ranged == False:
+    if unit.ranged is False:
         level_melee_unit(unit)
     else:
         level_ranged_unit(unit)
