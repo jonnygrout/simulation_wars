@@ -14,7 +14,7 @@ class Monster:
         self.power = data["power"]
         self.attacks = data["attacks"]
         self.ranged = data["ranged"]
-        self.attack_counter = data["attack_counter"]
+        self.attack_counter = 0
         self.attacked = data["attacked"]
         self.champion = data["champion"]
         self.damage_type = data["damage_type"]
@@ -67,8 +67,8 @@ class Monster:
             "power": self.max_power,
             "attacks": self.attacks,
             "ranged": self.ranged,
-            "attack_counter": self.attack_counter,
-            "attacked": self.attacked,
+            "attack_counter": 0,
+            "attacked": False,
             "champion": self.champion,
             "damage_type": self.damage_type,
             "is_hero": self.is_hero,

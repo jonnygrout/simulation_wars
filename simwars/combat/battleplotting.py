@@ -5,7 +5,8 @@
 
 import plotext as plt
 from collections import defaultdict
-
+vertical = False
+changed_vertical = False
 
 def pad(x):
     return int(x * 1.1) + 1
@@ -47,9 +48,15 @@ def init_plot_state(team1, team2):
 
 
 def update_plots(state, team1, team2, t1d, t2d):
-
+    global vertical, changed_vertical
     t1names = state["t1names"]
     t2names = state["t2names"]
+    if not changed_vertical:
+        name_number = len(t1names)+len(t2names)
+        vertical = False
+        if name_number > 12:
+            vertical = True
+        changed_vertical = True
 
     team1_groups = group_by_name(team1)
     team2_groups = group_by_name(team2)
@@ -89,7 +96,10 @@ def update_plots(state, team1, team2, t1d, t2d):
 
     # rendering
     plt.clear_data()
-    plt.subplots(1, 2)
+    if vertical:
+        plt.subplots(1, 2)
+    else:
+        plt.subplots(2, 1)
 
     labels = state["labels"]
 
@@ -98,15 +108,18 @@ def update_plots(state, team1, team2, t1d, t2d):
     plt.xlim(0, pad(state["max_health"]))
     plt.title("Health")
 
+    if vertical:
+        plt.subplot(1, 2)
+    else:
+        plt.subplot(2, 1)
+    plt.bar(labels, bar_n + bar_n2, orientation="h")
+    plt.xlim(0, pad(state["max_units"]))
+    plt.title("Number")
+
     # plt.subplot(1, 2)
     # plt.bar(labels, bar_d + bar_d2, orientation="h")
     # plt.xlim(0, pad(state["max_damage"]))
     # plt.title("Damage")
-
-    plt.subplot(1, 2)
-    plt.bar(labels, bar_n + bar_n2, orientation="h")
-    plt.xlim(0, pad(state["max_units"]))
-    plt.title("Number")
 
     # plt.subplot(2, 2)
     # plt.bar(labels, bar_v + bar_v2, orientation="h")

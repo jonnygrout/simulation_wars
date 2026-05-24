@@ -24,7 +24,6 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None"):
         mapping = {
             "Edain": "#8381b8",         # light grey
             "Eldar": "#79a09c",        # light grey
-            "Wizard": "#a8a0a0",       # neutral grey
             "HighElf": "#99baba",        # soft teal
             "WoodElf": "#869386",        # muted green
             "Goblin": "#97a373",         # dirty green
