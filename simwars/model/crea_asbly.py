@@ -4,7 +4,6 @@ from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.model.battlestats import stats
 
-
 def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
         for x in cre_num:
             for y in range(cre_num[x]):
@@ -29,57 +28,13 @@ def crename(cre:str):
     name = [cre_dict[x]["name"] for x in cre_dict if x == cre]
     return name[0]
 
-def space_name(cr:str, re=False):
-    crn = ""
-    for y in cr:
-        if re is True:
-            if y == ".":
-                y = " "
-            crn += y
-        else:
-            if y == " ":
-                y = "."
-            crn += y
-    return crn
-
-def print_creatures(type:int, allowed:list=[], forbiden:list=[]):
-        '''type 1: names, type 2: names and values'''
-        space = "" \
-            ""
-        if allowed:
-            tier2 = allowed
-        if forbiden:
-            tier2 = [x for x in tier2 if x not in forbiden]
-        tier2names(tier2, type)
-        return None
-
-def tier2names(tier2:list, type:int):
-        block = "-"*32
-        space = "" \
-        ""
-        for x in tier2:
-            print(block)
-            print(f"{x:<{32}}")
-            print(block)
-            for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x]:
-                y_name = space_name(cre_dict[y]["name"])
-                y_name += " "
-                if type == 1:
-                    print(f"{y_name:<{32}}")
-                else:
-                    val = cre_dict[y].get("value", 0)
-                    maxim = max([len(cre_dict[c]["name"])+1 for c in cre_dict if cre_dict[c]["aainherits"] == x])
-                    print(f"{y_name:-<{maxim}} : {val:<{32}}")
-            print(space)
-        return None
-
-def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forbiden=None, plot=True, stat=True, sleep=True, xp=0, imidiate_show=False, narration=False, nation="None"):
+def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forbidden=None, plot=True, stat=True, sleep=True, xp=0, imidiate_show=False, narration=False, nation="None"):
     global tier2
     available_tiers = list(tier2)
     if allowed:
         available_tiers = list(allowed)
-    if forbiden:
-        available_tiers = [x for x in available_tiers if x not in forbiden]
+    if forbidden:
+        available_tiers = [x for x in available_tiers if x not in forbidden]
 
     if team1v != 0:
         new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation)

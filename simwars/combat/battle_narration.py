@@ -82,6 +82,14 @@ def summarize_round(rond, team1, team2, team1_dead, team2_dead, damage_events, r
             events.append(random.choice(text_options))
 
     # -------------------------------------------------
+    # ABILITIES
+    # -------------------------------------------------
+    for x in events:
+        if "!!" in x:
+            events.remove(x)
+            events.append(x)
+
+    # -------------------------------------------------
     # HEROIC KILL STREAKS
     # -------------------------------------------------
 
@@ -94,19 +102,11 @@ def summarize_round(rond, team1, team2, team1_dead, team2_dead, damage_events, r
             kill_counter[attacker.display_name] += 1
 
     for attacker_name, kills in kill_counter.items():
-        if kills >= 4:
+        if kills >= 10:
             events.append(
                 f"{attacker_name} carves through the battlefield, slaying {kills} foes."
             )
     last_kill_index = len(damage_events)
-
-    # -------------------------------------------------
-    # ABILITIES
-    # -------------------------------------------------
-    for x in events:
-        if "!!" in x:
-            events.remove(x)
-            events.append(x)
 
     # -------------------------------------------------
     # MASSIVE DAMAGE EVENTS

@@ -26,7 +26,7 @@ def tier2_maker(cre_dict):
         if cre_dict[x]["final"] is True:
             if cre_dict[x]["aainherits"] != False:
                 tier2.add(cre_dict[x]["aainherits"])
-    tier2.remove("HaradrimMumakil")
+    tier2.discard("HaradrimMumakil")
     return sorted(tier2)
 
 def build_full_cre_dict(raw_dict):

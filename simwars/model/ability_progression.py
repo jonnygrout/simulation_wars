@@ -56,13 +56,3 @@ def get_synergy_bonus(unit):
                 bonuses[k] += v
 
     return bonuses
-
-
-def hero_powers(hero):
-    hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
-    for x in hero_abilities:
-        if x not in hero.abilities:
-            hero.abilities[x] = 1
-            hero.synergies = get_synergy_bonus(hero)
-            return True
-    return False

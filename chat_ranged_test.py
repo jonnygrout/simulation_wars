@@ -7,6 +7,7 @@ import simwars.model.crea_asbly as ca
 import simwars.combat.battlesim as bs
 from simwars.combat.battle_worker import run_one_battle
 from simwars.paths import DATA_DIR
+from simwars.model.real_creatures import build_full_cre_dict
 
 # -------------------------
 # CONFIG
@@ -34,20 +35,6 @@ TRIALS = 12
 FRONTLINE_SUPPORT = {
     "MordorOrcSword": 1.5
 }
-
-
-# -------------------------
-# BUILD FULL DICT
-# -------------------------
-
-def build_full_cre_dict(raw_dict):
-    full = {}
-    for key in raw_dict:
-        merged = ca.inherit(key, raw_dict)
-        merged.setdefault("ranged", False)
-        merged.setdefault("value", 1)
-        full[key] = merged
-    return full
 
 
 def is_ranged(unit, full, list):

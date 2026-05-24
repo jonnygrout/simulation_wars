@@ -16,6 +16,6 @@ Elladan and Elrohir
 Folders
 break up battle_sim?
 make data in game_stages into json
-campaign as a nation (more forbidens)
+campaign as a nation (more forbiddens)
 favored nation (auto open in ui, cost less?)
 Try exept team save (class --> dict)

@@ -8,6 +8,8 @@ from simwars.paths import DATA_DIR
 import json
 import copy
 
+ability_levels = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44]
+oliphaunt_ability_levels = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38]
 LEVEL_UP_DEFAULTS = {}
 Heros = [
   "Húrin Thalion Lord of Dor-lómin",
@@ -108,15 +110,6 @@ def oliphaunt_advancement(oli):
         oli.name = "Transcendent Oliphaunt"
     return oli.name
 
-def tier2_maker(cre_dict):
-    tier2 = set()
-    for x in cre_dict:
-        if cre_dict[x]["final"] is True:
-            if cre_dict[x]["aainherits"] != None:
-                tier2.add(cre_dict[x]["aainherits"])
-    tier2.remove("HaradrimMumakil")
-    return sorted(tier2)
-
 def hero_powers(hero):
     hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
     for x in hero_abilities:
@@ -131,7 +124,9 @@ def level_up(unit, num_unit):
     unit.level += 1
 
     # 🔥 ability unlocks (RARE but impactful)
-    if unit.level in [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44] if "Oliphaunt" not in unit.name else [2, 5, 8, 11, 14, 17, 20, 23, 26]:
+    oli = "Oliphaunt" in unit.name
+    ability_gain_levels = oliphaunt_ability_levels if oli else ability_levels
+    if unit.level in ability_gain_levels:
         if unit.is_hero is True:
             hero_powers(unit)
         pickable = app.ability_values

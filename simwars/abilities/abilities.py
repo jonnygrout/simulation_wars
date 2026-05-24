@@ -125,10 +125,13 @@ def apply_on_turn_start(
     
     stun = False
     ability_runner(unit, ctx, ON_TURN_START, unit=True)
-    unit.chained is False
+    unit.chained = False
     if unit.stunned_duration > 0 and "focus" not in unit.abilities:
         unit.stunned_duration -= 1
+        unit.sunned = True
         stun = True
+    else:
+        unit.stunned = False
     return stun, ctx.atk_dead, ctx.tar_dead
 
 def apply_on_kill(
@@ -246,14 +249,12 @@ def dread(ctx):
 @on_hit("charge")
 def charge(ctx):
     attacker, target, charge_level = setup_ability(ctx, "charge")
-    charge_level = attacker.abilities.get("charge")
     if ctx.round % 5 == 0 or random.random() < 0.08+charge_level/7.5:
         ctx.value *= 1+charge_level/5
 
 @on_hit("hunter")
 def hunter_attack(ctx):
     attacker, target, hunter_level = setup_ability(ctx, "hunter")
-    hunter_level = attacker.abilities.get("hunter")
     if target.health < target.max_health:
         ctx.value *= 0.9+hunter_level/5+attacker.synergies["wounded_target_bonus"]
 
@@ -279,7 +280,6 @@ def duelist_attack(ctx):
 @on_hit("headhunter")
 def headhunter(ctx):
     attacker, target, headhunter_level = setup_ability(ctx, "headhunter")
-    headhunter_level = attacker.abilities.get("headhunter")
     sorted_units = sorted(ctx.enemy_team, key=lambda u: (u.level*5+u.value), reverse=True)
     # top level% are elites
     cutoff = max(1, round(int(len(sorted_units) * headhunter_level/10)))

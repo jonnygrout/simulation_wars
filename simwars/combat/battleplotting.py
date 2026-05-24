@@ -89,7 +89,7 @@ def update_plots(state, team1, team2, t1d, t2d):
 
     # rendering
     plt.clear_data()
-    plt.subplots(2, 2)
+    plt.subplots(1, 2)
 
     labels = state["labels"]
 
@@ -98,20 +98,20 @@ def update_plots(state, team1, team2, t1d, t2d):
     plt.xlim(0, pad(state["max_health"]))
     plt.title("Health")
 
-    plt.subplot(1, 2)
-    plt.bar(labels, bar_d + bar_d2, orientation="h")
-    plt.xlim(0, pad(state["max_damage"]))
-    plt.title("Damage")
+    # plt.subplot(1, 2)
+    # plt.bar(labels, bar_d + bar_d2, orientation="h")
+    # plt.xlim(0, pad(state["max_damage"]))
+    # plt.title("Damage")
 
-    plt.subplot(2, 1)
+    plt.subplot(1, 2)
     plt.bar(labels, bar_n + bar_n2, orientation="h")
     plt.xlim(0, pad(state["max_units"]))
     plt.title("Number")
 
-    plt.subplot(2, 2)
-    plt.bar(labels, bar_v + bar_v2, orientation="h")
-    plt.xlim(0, pad(state["max_value"]))
-    plt.title("Value")
+    # plt.subplot(2, 2)
+    # plt.bar(labels, bar_v + bar_v2, orientation="h")
+    # plt.xlim(0, pad(state["max_value"]))
+    # plt.title("Value")
 
     plt.clear_terminal()
     plt.show()

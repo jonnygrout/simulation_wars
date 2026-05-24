@@ -10,7 +10,7 @@ import json
 import simwars.model.crea_asbly as ca
 import simwars.combat.battlesim as bs
 import os
-from simwars.model.real_creatures import inherit
+from simwars.model.real_creatures import inherit, build_full_cre_dict
 import copy
 from simwars.paths import DATA_DIR
 
@@ -54,30 +54,6 @@ def get_subunits_of(parent_name, raw_dict, full_dict):
         and full_dict[k].get("final", False)
         and not full_dict[k].get("ranged", False)
         ]
-
-
-def build_full_cre_dict(raw_dict):
-    full = {}
-
-    for key in raw_dict:
-        merged = inherit(key, raw_dict)
-
-        merged.setdefault("health", 0)
-        merged.setdefault("armor", 0)
-        merged.setdefault("accuracy", 0)
-        merged.setdefault("power", 0)
-        merged.setdefault("attacks", 1)
-        merged.setdefault("value", 0)
-        merged.setdefault("ability", None)
-        merged.setdefault("name", key)
-
-        full[key] = merged
-
-    return full
-
-# -------------------------------
-# STRATEGY SAMPLER (NEW CORE)
-# -------------------------------
 
 # -------------------------------
 # CORE SIMULATION (CLEAN)
