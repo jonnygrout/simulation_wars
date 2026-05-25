@@ -1,7 +1,7 @@
 from collections import Counter
 import statistics
 # sort by display_name
-def stats(winteam, winteamf, rond, table_level, perc_level, winteamh, loseteam):
+def stats(winteam:set, winteamf:set, rond:int, table_level:int, perc_level:int, winteamh:int, loseteam:set):
 
     def tracker(team):
         return Counter(x.name for x in team)

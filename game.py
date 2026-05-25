@@ -58,8 +58,11 @@ def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     healC(new_team)
     return new_team
 
-def spend_gold(player_team, gold, allowed=[], nation=ns.nation, anti_aligned=[]):
-
+def spend_gold(player_team, gold, allowed=None, nation=ns.nation, anti_aligned=None):
+    if not allowed:
+        allowed = []
+    if not anti_aligned:
+        anti_aligned = []
     print("\n=== SHOP ===")
     print(f"You have {gold} gold.")
     available_tiers = [x for x in tier2 if x not in anti_aligned]
@@ -92,7 +95,7 @@ def reward_player(player_team, gold, reward):
     return player_team, gold
 
 
-def campain():
+def campaign():
 
     print("\nChoose your HERO:")
 
@@ -190,7 +193,7 @@ regiondict = {1:gs.Goblin_Town, 2:gs.Harad, 3:gs.Mirkwood, 4:gs.IsenGuard, 5:gs.
 battledict = {1:gs.Dagarlad, 2:gs.Dagarlad, 3:gs.Helms_Deep, 4:gs.Helms_Deep, 5:gs.Pelenor_Fields, 6:gs.Pelenor_Fields}
 # ordor easyest to hardest: Misty Mountains, Harad, Mirkwood, IsenGuard, Rohan, Gondor, Khazad-dum, Numenor, Gondolin, Mordor
 
-play_type = int(input("would you like to 1: play a single round, or 2: a campain? respond with a number "))
+play_type = int(input("would you like to 1: play a single round, or 2: a campaign? respond with a number "))
 if play_type == 1:
     re = int(input("Would you like to play a 1: country, or 2: in a battle "))
     if re == 1:
@@ -210,4 +213,4 @@ if play_type == 1:
         battle = int(input("What battle and side would you like to fight in, even numbers are good side, odd is bad. Dagarlad: 1, 2. Helm's Deep: 3, 4. Pelenor Fields: 5, 6. "))
         battledict[battle](battle%2, set())
 if play_type == 2:
-    campain()
+    campaign()

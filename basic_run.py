@@ -5,7 +5,7 @@ import json
 
 t1 = crea_asbly.teamadd(set(), {"MordorOrcSword": 11})
 t2 = crea_asbly.teamadd(set(), {"MordorOrcSword": 11})
-crea_asbly.battlesetup(t1, 0, t2, 0, sleep=False, plot=False, imidiate_show=True)
+crea_asbly.battlesetup(t1, 0, t2, 0, sleep=False, plot=False, immediate_show=True)
 
 # list = [rs.cre_dict[x]["name"] for x in rs.cre_dict]
 # print(list)

@@ -9,7 +9,7 @@ NARATION
     important deaths
     abilities used (per type (display_name))
 
-Mega-heros:
+Mega-HEROES:
 Hurin
 Elladan and Elrohir
 

@@ -3,7 +3,7 @@ from simwars.model.monster import Monster
 from simwars.paths import DATA_DIR
 import json
 
-def team_recover():
+def team_recover() -> set[Monster]:
     try:
         with open(DATA_DIR / "saved_team.json", "r") as f:
             team_data = json.load(f)

@@ -4,7 +4,7 @@ from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.model.battlestats import stats
 
-def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
+def teamadd(team:set[Monster], cre_num:dict[str: int], full_dict=cre_dict) -> set[Monster]:
         for x in cre_num:
             for y in range(cre_num[x]):
                 team.add(Monster(inherit(x, full_dict)))
@@ -12,23 +12,23 @@ def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
             team.add(Monster(inherit("Mumakil_baby", full_dict)))
         return team
 
-def crereturn(cre:str):
+def crereturn(cre:str) -> Monster:
     if cre in cre_dict:
         return Monster(inherit(cre, cre_dict))
     else:
         return Monster(inherit("HighElf", cre_dict))
 
-def test_team(team:set):
+def test_team(team:set[Monster]) -> Monster:
     tval = 0
     for x in team:
         tval += x.value
     return tval
 
-def crename(cre:str):
+def crename(cre:str) -> str:
     name = [cre_dict[x]["name"] for x in cre_dict if x == cre]
     return name[0]
 
-def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forbidden=None, plot=True, stat=True, sleep=True, xp=0, imidiate_show=False, narration=False, nation="None"):
+def battlesetup(team1:set[Monster], team1v:int, team2:set[Monster], team2v:int, allowed:list=None, forbidden:list=None, plot:bool=True, stat:bool=True, sleep:bool=True, xp:int=0, immediate_show:bool=False, narration:bool=False, nation:str="None") -> tuple[set[Monster], set[Monster]]:
     global tier2
     available_tiers = list(tier2)
     if allowed:
@@ -44,9 +44,9 @@ def battlesetup(team1:set, team1v:int, team2:set, team2v:int, allowed=None, forb
     if team2v != 0:
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
         team2 |= new_units
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=plot, xp=xp, Sleep=sleep, Narration=narration)
+    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration)
     if stat:
-        if not imidiate_show:
+        if not immediate_show:
             input("Stats:")
         if team1:
             print("team 1 won!")

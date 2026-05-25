@@ -2,7 +2,7 @@ from collections import Counter, defaultdict
 import random
 
 last_kill_index = 0
-def summarize_round(rond, team1, team2, team1_dead, team2_dead, damage_events, round_logs):
+def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:set, damage_events:list, round_logs):
     global last_kill_index
     """
     Creates cinematic narration for a battle round.

@@ -4,7 +4,7 @@ from simwars.paths import DATA_DIR
 with open(DATA_DIR / "creatures.json", "r") as cre_file:
     cre_dict = json.load(cre_file)
 
-def inherit(creature, data):
+def inherit(creature:str, data:dict[str, dict]) -> dict:
     inher = []
     cre = data[creature]
     inher.append(cre)
@@ -20,7 +20,7 @@ def inherit(creature, data):
             cre |= x
     return cre
 
-def tier2_maker(cre_dict):
+def tier2_maker(cre_dict:dict[str, dict]) -> list:
     tier2 = set()
     for x in cre_dict:
         if cre_dict[x]["final"] is True:
@@ -29,7 +29,7 @@ def tier2_maker(cre_dict):
     tier2.discard("HaradrimMumakil")
     return sorted(tier2)
 
-def build_full_cre_dict(raw_dict):
+def build_full_cre_dict(raw_dict:dict[str, dict]) -> dict[str, dict]:
     full = {}
 
     for key in raw_dict:

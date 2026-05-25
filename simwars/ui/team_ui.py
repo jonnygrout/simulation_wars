@@ -15,7 +15,7 @@ import random
 import copy
 
 
-def team_ui(tot_value: int, tier2: list, current_team=None, nation="None"):
+def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tuple[set[Monster], int]:
 
     def get_faction_color(cre_key):
         tier2 = get_tier2(cre_key)
@@ -177,7 +177,7 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None"):
                 try:
                     m = Monster(cre_dict[title])
                     m.display_name = cre_dict[title].get("display_name", m.name)
-                except:
+                except KeyError:
                     return "No Stats"
 
                 abilities = format_abilities(getattr(m, "abilities", {}))
@@ -561,7 +561,7 @@ Abilities: {abilities}
 
             try:
                 target = float(input_widget.value)
-            except:
+            except ValueError:
                 return
 
             matches = []

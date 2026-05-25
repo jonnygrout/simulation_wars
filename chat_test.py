@@ -65,7 +65,7 @@ def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test):
     a = ca.teamadd(set(), {unit_a: n_a}, full_base)  # baseline stats
     b = ca.teamadd(set(), {unit_b: max(n_b, 1)}, full_test)  # test stats
 
-    r1, r2, *_ = bs.simulate_battle(a, b, stats=False, Sleep=False, xp=0)
+    r1, r2, *_ = bs.simulate_battle(a, b, stats=False, sleep=False, xp=0)
 
     hp1 = sum(max(0, u.health) for u in r1)
     hp2 = sum(max(0, u.health) for u in r2)

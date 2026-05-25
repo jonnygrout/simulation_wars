@@ -11,7 +11,7 @@ import copy
 ability_levels = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44]
 oliphaunt_ability_levels = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38]
 LEVEL_UP_DEFAULTS = {}
-Heros = [
+HEROES = [
   "Húrin Thalion Lord of Dor-lómin",
   "Túrin Turambar Lord of Dor-Cúarthol",
   "Beleg Strongbow",
@@ -56,7 +56,7 @@ def level_ranged_unit(unit):
     best_path(unit)
 
 def namer(unit):
-    global Heros
+    global HEROES
     if "Oliphaunt" in unit.name:
         unit.name = oliphaunt_advancement(unit)
         return
@@ -76,7 +76,7 @@ def namer(unit):
             unit.display_name = prefix[unit.level] + " " + unit.name + input(f"What do you want {unit.display_name}'s title to be? ")
 
     if unit.level == 20:
-        if unit.name not in Heros:
+        if unit.name not in HEROES:
             with open(DATA_DIR / "names.json", "r") as cre_file:
                 names = json.load(cre_file)
             unit.name = random.choice(names[unit.inherits])
@@ -110,7 +110,7 @@ def oliphaunt_advancement(oli):
         oli.name = "Transcendent Oliphaunt"
     return oli.name
 
-def hero_powers(hero):
+def hero_powers(hero) -> bool:
     hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
     for x in hero_abilities:
         if x not in hero.abilities:
@@ -119,7 +119,7 @@ def hero_powers(hero):
             return True
     return False
 
-def level_up(unit, num_unit):
+def level_up(unit, num_unit:int):
     global LEVEL_UP_DEFAULTS
     unit.level += 1
 

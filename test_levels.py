@@ -69,7 +69,7 @@ def choose_levels(team_set):
 
         try:
             lvl = int(lvl)
-        except:
+        except ValueError:
             lvl = 1
 
         level_map[key] = max(1, lvl)
