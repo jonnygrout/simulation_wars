@@ -745,11 +745,8 @@ Abilities: {abilities}
                 panel.clear()
                 panel.write(self.stats(value, kind="shop"))
                 self.call_after_refresh(panel.scroll_home, animate=False)
-                current_amount = self.purchased_team.get(value, 0)
-
                 inp = self.query_one("#buy_input", Input)
-                if current_amount > 0:
-                    inp.value = str(current_amount)
+                inp.clear()
 
             elif kind == "owned_group":
                 self.buy_mode = False
