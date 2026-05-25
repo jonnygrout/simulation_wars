@@ -35,7 +35,7 @@ class Monster:
         self.first = False
         self.reincarnated = False
         self.stunned_duration = 0
-        self.base_name = self.name
+        self.base_name = data.get("base_name", data["name"])
         self.total_kills = 0
         self.synergies = get_synergy_bonus(self)
         if self.xp == 0:
@@ -54,7 +54,7 @@ class Monster:
             level_up(self, num_unit)
 
     def xp_to_next(self):
-        return 20*(self.level**2) + 48*self.level + 70 + (self.value/30) + self.abilities.get("cleave", 0)*60
+        return 21*(self.level**2) + 48*self.level + 70 + (self.value/45) + self.abilities.get("cleave", 0)*55
     
     def to_dict(self):
         return {
@@ -79,5 +79,6 @@ class Monster:
             "xp": self.xp,
             "level": self.level,
             "abilities": self.abilities,
-            "display_name": self.display_name
+            "display_name": self.display_name,
+            "base_name": self.base_name
         }

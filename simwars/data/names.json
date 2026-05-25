@@ -140,5 +140,14 @@
         "Ellavor", "Erthor", "Padror", "Thalion", "Legoril", "Tauriel",
         "Gelmir", "Rúmil", "Haldirion", "Beleglas", "Nimloth", "Faelwen",
         "Letharion"
+    ],
+    "HaradrimMumakil": [
+        "Ghaurak", "Mûrshûl", "Zarqûl", "Dûmshûl", "Kharzûl",
+        "Thrakûl", "Ghazrûn", "Moktar", "Durbag", "Suldob",
+        "Mithi", "Sufoth", "Wamraakr", "Arwoth", "Dibras",
+        "Khidnib", "Duraas", "Ghi'Naan", "Jaatbayth", "Wa'Nab",
+        "Haqayd", "Dushooth", "Ju'Nah", "Maldab", "Ludhor",
+        "Las'Om", "Jas'As", "Sanal", "Ghiqa", "Nuqqih",
+        "Qizoo", "Unnol", "Nuldid", "Wa'Nooh"
     ]
 }

@@ -137,7 +137,7 @@ def level_up(unit, num_unit:int):
         for x in pickable:
             if x in cant_pick and x not in unit.abilities:
                 del pickable_abilities[x]
-        ability_level = round(max(random.randint(0, 6) + unit.level*2.5 + unit.value/100, 10))
+        ability_level = round(max(random.randint(0, 8) + unit.level*3 + unit.value/100, 11))
         ability_prices = {
         ability: round(value + 5*(unit.abilities.get(ability, 0)+1), 1)
         for ability, value in pickable_abilities.items()}

@@ -17,5 +17,6 @@
     "UrukHai": ["regenerate", "reincarnate", "headhunter", "assassinate"],
     "VolcanoDwarf": ["assassinate", "reincarnate", "soul_harvest"],
     "Wizard": [],
-    "WoodElf": ["shieldwall", "berserk", "explode", "splash", "unyielding", "terror", "dread", "soul_harvest", "thorns", "reincarnate", "lifesteal"]
+    "WoodElf": ["shieldwall", "berserk", "explode", "splash", "unyielding", "terror", "dread", "soul_harvest", "thorns", "reincarnate", "lifesteal"],
+    "HaradrimMumakil": []
 }

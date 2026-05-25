@@ -39,9 +39,19 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
     return team, gold
 
-def roundval(team, adg):
-    val = round(adg*test_team(team))
-    return round(val, min(-1*(len(str(val))-3), -1))
+def roundval(team, mult):
+    val = round(mult * test_team(team))
+
+    if val < 100:
+        return round(val)
+
+    if val < 1000:
+        return round(val, -1)
+
+    if val < 10000:
+        return round(val, -2)
+
+    return round(val, -3)
 
 def text_assemble(country:str, fights:list, text:list):
     for x in fights:
@@ -66,7 +76,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
         def stage(team, gold, reward_fn):
             return run_stage(
                 lambda t: (
-                    battlesetup(t, roundval(teamadd(set(), fights[i]), (0.65-i/13)), teamadd(set(), fights[i]), 0, forbidden=(list(forbidden)+ns.anti_alignment), xp=1, narration=True, nation=ns.nation)
+                    battlesetup(t, roundval(teamadd(set(), fights[i]), (0.6-i*0.05)), teamadd(set(), fights[i]), 0, forbidden=(list(forbidden)+ns.anti_alignment), xp=1, narration=True, nation=ns.nation)
                 ),
                 fights[i],
                 team,

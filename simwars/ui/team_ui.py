@@ -259,7 +259,11 @@ Abilities: {abilities}
             # ensure all units have key/display_name set
             for u in self.all_units:
                 if not hasattr(u, "key") or not u.key:
-                    u.key = next(k for k in cre_dict if cre_dict[k]["name"] == u.base_name)
+                    try:
+                        u.key = next(k for k in cre_dict if cre_dict[k]["name"] == u.base_name)
+                    except StopIteration:
+                        u.key = None
+                        print(f"Warning: Could not find key for unit with name '{u.base_name}'")
                 if not hasattr(u, "display_name"):
                     u.display_name = cre_dict[u.key].get("display_name", u.name)
             self.purchased_team = {}
@@ -451,7 +455,7 @@ Abilities: {abilities}
 
             for name, units in grouped.items():
                 # 🔥 store type + name so we know what was clicked
-                table.add_row(f"{name}", f"x{len(units)}", key=("owned_group", name))
+                table.add_row(f"{name}", f"x{len(units)}", key=f"owned_group::{name}")
 
         def compose(self):
             yield Header()
@@ -468,7 +472,7 @@ Abilities: {abilities}
                             Text(x, style=f"bold {color}")
                         )
                         race.data = ("tier2", x)
-                        if x == nation or cre_dict[x]["aainherits"] == nation:
+                        if x == nation or cre_dict[x].get("aainherits") == nation:
                             nation_race.append(race)
 
                         # 🔹 All children of that tier
@@ -696,13 +700,9 @@ Abilities: {abilities}
 
             actual_added = self.purchased_team.get(cre, 0) - before
 
-            if cre in self.purchased_team and self.purchased_team[cre] < 0:
-                del self.purchased_team[cre]
-                return
-
-            if cre in self.purchased_team and self.purchased_team[cre] != submitted:
+            if actual_added != submitted:
                 self.notify(
-                    f"Only bought {self.purchased_team[cre]} (not enough gold)",
+                    f"Only bought {actual_added} (not enough gold)",
                     title="Not Enough Money",
                     timeout=8,
                     severity="warning"

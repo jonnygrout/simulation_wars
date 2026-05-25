@@ -21,12 +21,13 @@ def healC(team):
         x.power = x.max_power
         x.reincarnated = False
 
-def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
+def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     """
     Keep strong units, lose weak ones.
     """
     import random
 
+    keep_chaff_ratio -= stage_number*0.025
     if not team:
         return team
 
@@ -38,7 +39,8 @@ def carryover_elite(team, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     )
 
     # top 25% are elites
-    cutoff = max(1, int(len(sorted_units) * 0.25))
+    elite_ratio = max(0.6-stage_number*0.025, 0.05)
+    cutoff = max(1, int(len(sorted_units) * elite_ratio))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
 
@@ -148,6 +150,7 @@ def campaign():
         if skip.lower() == "y":
             print("Skipping campaign. Starting tests.")
             gs.final_battle(player_team)
+            store_team(player_team)
             return
     else:
         print("\nBuild your starting army:")
@@ -169,7 +172,7 @@ def campaign():
                 # THIS is the only line that matters
                 player_team, gold = stage_func(player_team, gold, reward_player)
                 heal_army(player_team)
-            player_team = carryover_elite(player_team)
+            player_team = carryover_elite(player_team, region_id)
         except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")
             store_team(player_team)
