@@ -157,10 +157,8 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tu
             if value <= 0:
                 return
 
-            already_bought = self.purchased_team.get(cre, 0)
-
             buy = min((remaining // value), max if max else 9000000)
-            return buy+already_bought
+            return buy
 
         def get_units(self, key):
             return [u for u in self.all_units if u.key == key]
@@ -239,14 +237,12 @@ Abilities: {abilities}
         selected = "None"
         selected_node = None
         team = team_to_counts(current_team) if current_team else {}        
-        oteam = team
+        oteam = team.copy()
         tot_val = 0
         cur_val = 0
         tot = Digits(value=str(tot_val), name="Total Value", id="tot")
         cur = Digits(value=str(cur_val), name="Current Value", id="cur")
         rem = Digits(value=str(tot_val-cur_val), name="Remaining Value", id="rem")
-        base_team = {}
-        purchased_team = {}
 
         def on_key(self, event):
             if event.key == "enter":
@@ -325,9 +321,8 @@ Abilities: {abilities}
             if value <= 0:
                 return
 
-            already_bought = self.purchased_team.get(cre, 0)
 
-            max_units = already_bought + (remaining // value)
+            max_units = remaining // value
 
             inp = self.query_one("#buy_input", Input)
 
@@ -689,10 +684,17 @@ Abilities: {abilities}
 
             # 🔥 ALWAYS use cre (never self.selected anymore)
 
-            if cre in self.purchased_team:
-                self.cur_val = remove_cretures(cre, self.purchased_team, self.cur_val)
+            before = self.purchased_team.get(cre, 0)
 
-            self.cur_val = add_cretures(cre, submitted, self.tot_val, self.cur_val, self.purchased_team)
+            self.cur_val = add_cretures(
+                cre,
+                submitted,
+                self.tot_val,
+                self.cur_val,
+                self.purchased_team
+            )
+
+            actual_added = self.purchased_team.get(cre, 0) - before
 
             if cre in self.purchased_team and self.purchased_team[cre] < 0:
                 del self.purchased_team[cre]
@@ -709,23 +711,7 @@ Abilities: {abilities}
             # 🔥 rebuild right-side table
             teamtable.clear(columns=False)
 
-            # remove previously purchased copies of this creature
-            base_count = self.base_team.get(cre, 0)
-
-            self.all_units = [
-                u for u in self.all_units
-                if not (
-                    u.key == cre and
-                    len([
-                        x for x in self.all_units
-                        if x.key == cre
-                    ]) > base_count
-                )
-            ]
-
-            actual_bought = self.purchased_team.get(cre, 0)
-
-            for _ in range(actual_bought):
+            for _ in range(actual_added):
                 self.add_unit(cre)
 
             grouped = group_by_display_name(self.all_units)

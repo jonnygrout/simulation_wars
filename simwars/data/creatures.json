@@ -180,7 +180,7 @@
     "DunedainBow": {
         "aainherits": "Dunedain",
         "final": true,
-        "name": "Dúnedain of Gondor",
+        "name": "Dúnedain of Arnor",
         "abilities": {
             "armor_break": 1,
             "stun": 1
@@ -209,7 +209,7 @@
         "final": true,
         "health": 17,
         "power": 8,
-        "name": "Dúnedain of Arnor",
+        "name": "Dúnedain of Gondor",
         "ranged": false,
         "value": 605,
         "abilities": {
