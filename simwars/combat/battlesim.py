@@ -29,7 +29,7 @@ def update_kills(team):
     for x in team:
         x.total_kills = x.kills
 
-def sleep(am:int):
+def sleep_time(am:int):
     time.sleep(0.8*(35/(am+20)))
 
 def damage(attacker, defender) -> int:
@@ -223,9 +223,6 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
         team1_front, team2_front = compute_frontlines(team1_front, team2_front, team1, team2, minfront, Chokepoint=Chokepoint)
         t1fl = len(team1_front)
         t2fl = len(team2_front)
-        for unit in team1_front | team2_front:
-            unit.attack_counter = unit.attacks
-            unit.attacked = False
 
         if rond % 4 == 1 and (team1_ranged or team2_ranged):
             t1dead, t2dead = ranged_team_attack(team1, team2_front, t1d, t1dead, t2dead, round_logs, rond, damage_events, narration=narration)
@@ -236,11 +233,15 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
                 team1_front = fix_fronts(team1, team1_front, minfront, Chokepoint=Chokepoint)
                 team2_front = fix_fronts(team2, team2_front, minfront, Chokepoint=Chokepoint)
 
+        for unit in team1_front | team2_front:
+            unit.attack_counter = unit.attacks
+            unit.attacked = False
+
         if team1_melee or team2_melee:
+            for x in team1_front|team2_front:
+                if x.attack_counter == 0 and x.attacked == False:
+                    input("WHAT!!!")
             while True:
-                for x in team1_front|team2_front:
-                    if x.attack_counter == 0 and x.attacked == False:
-                        print("WHAT!!!")
                 t1d, t2d, t1dead, t2dead, exit = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead, round_logs, rond, damage_events, narration=narration)
                 if exit:
                     break
@@ -263,7 +264,7 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
             war = False
         
         if sleep:
-            sleep(max(len(team1_full), len(team2_full)))
+            sleep_time(max(len(team1_full), len(team2_full)))
 
         summarize_round(
             rond,
