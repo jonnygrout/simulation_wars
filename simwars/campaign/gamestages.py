@@ -5,6 +5,7 @@ import simwars.model.nations as ns
 from simwars.paths import DATA_DIR
 import json
 
+
 def healC(team):
     for x in team:
         lost = x.max_health - x.health
@@ -13,6 +14,7 @@ def healC(team):
         x.accuracy = x.max_accuracy
         x.power = x.max_power
         x.reincarnated = False
+
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn):
 
@@ -27,7 +29,6 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
         result = stage_func(team)
         team, remaining_enemy = result
 
-
     # reward
     reward = roundval(enemy_team, 0.15)
 
@@ -38,6 +39,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
     reward_xp(team, enemy_team)
 
     return team, gold
+
 
 def roundval(team, mult):
     val = round(mult * test_team(team))
@@ -53,7 +55,8 @@ def roundval(team, mult):
 
     return round(val, -3)
 
-def text_assemble(country:str, fights:list, text:list):
+
+def text_assemble(country: str, fights: list, text: list):
     for x in fights:
         erase = random.randint(1, 15)
         if erase != 1:
@@ -70,19 +73,28 @@ def text_assemble(country:str, fights:list, text:list):
         text.append(f"Great job, now fight {tad}")
     text.append(f"Wonderful, you have conquered {country}.")
 
+
 def make_region(name, fights, multipliers=None, forbidden=None):
 
     def make_stage(i):
         def stage(team, gold, reward_fn):
             return run_stage(
-                lambda t: (
-                    battlesetup(t, roundval(teamadd(set(), fights[i]), (0.6-i*0.05)), teamadd(set(), fights[i]), 0, forbidden=(list(forbidden)+ns.anti_alignment), xp=1, narration=True, nation=ns.nation)
+                lambda t: battlesetup(
+                    t,
+                    roundval(teamadd(set(), fights[i]), (0.6 - i * 0.05)),
+                    teamadd(set(), fights[i]),
+                    0,
+                    forbidden=(list(forbidden) + ns.anti_alignment),
+                    xp=1,
+                    narration=True,
+                    nation=ns.nation,
                 ),
                 fights[i],
                 team,
                 gold,
-                reward_fn
+                reward_fn,
             )
+
         return stage
 
     stages = [make_stage(i) for i in range(len(fights))]
@@ -92,134 +104,368 @@ def make_region(name, fights, multipliers=None, forbidden=None):
 
     return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
 
+
 with open(DATA_DIR / "gamestages.json", "r") as f:
     gamestages = json.load(f)
 
-#tier 3 regions
+# tier 3 regions
+
 
 def Mordor():
-    return make_region("Mordor",
+    return make_region(
+        "Mordor",
         gamestages["Mordor"]["stages"],
-        forbidden=gamestages["Mordor"]["forbidden"])
+        forbidden=gamestages["Mordor"]["forbidden"],
+    )
+
 
 def Gondolin():
-    return make_region("Gondolin",
+    return make_region(
+        "Gondolin",
         gamestages["Gondolin"]["stages"],
-        forbidden=gamestages["Gondolin"]["forbidden"])
+        forbidden=gamestages["Gondolin"]["forbidden"],
+    )
+
 
 def Numenor():
-    return make_region("Numenor",
+    return make_region(
+        "Numenor",
         gamestages["Numenor"]["stages"],
-        forbidden=gamestages["Numenor"]["forbidden"])
+        forbidden=gamestages["Numenor"]["forbidden"],
+    )
+
 
 def Khazad_dum():
-    return make_region("Khazad-dum",
+    return make_region(
+        "Khazad-dum",
         gamestages["Khazad-dum"]["stages"],
-        forbidden=gamestages["Khazad-dum"]["forbidden"])
+        forbidden=gamestages["Khazad-dum"]["forbidden"],
+    )
 
-#tier 2 regions
+
+# tier 2 regions
+
 
 def Gondor():
-    return make_region("Gondor",
+    return make_region(
+        "Gondor",
         gamestages["Gondor"]["stages"],
-        forbidden=gamestages["Gondor"]["forbidden"])
+        forbidden=gamestages["Gondor"]["forbidden"],
+    )
+
 
 def Rohan():
-    return make_region("Rohan",
+    return make_region(
+        "Rohan",
         gamestages["Rohan"]["stages"],
-        forbidden=gamestages["Rohan"]["forbidden"])
+        forbidden=gamestages["Rohan"]["forbidden"],
+    )
+
 
 def IsenGuard():
-    return make_region("IsenGuard",
+    return make_region(
+        "IsenGuard",
         gamestages["IsenGuard"]["stages"],
-        forbidden=gamestages["IsenGuard"]["forbidden"])
+        forbidden=gamestages["IsenGuard"]["forbidden"],
+    )
 
-#tier 1 regions
+
+# tier 1 regions
+
 
 def Mirkwood():
-    return make_region("Mirkwood",
+    return make_region(
+        "Mirkwood",
         gamestages["Mirkwood"]["stages"],
-        forbidden=gamestages["Mirkwood"]["forbidden"])
+        forbidden=gamestages["Mirkwood"]["forbidden"],
+    )
+
 
 def Harad():
-    return make_region("Harad",
+    return make_region(
+        "Harad",
         gamestages["Harad"]["stages"],
-        forbidden=gamestages["Harad"]["forbidden"])
+        forbidden=gamestages["Harad"]["forbidden"],
+    )
+
 
 def Goblin_Town():
-    return make_region("Goblin town",
+    return make_region(
+        "Goblin town",
         gamestages["Goblin town"]["stages"],
-        forbidden=gamestages["Goblin town"]["forbidden"])
+        forbidden=gamestages["Goblin town"]["forbidden"],
+    )
 
 
-#Battles
+# Battles
 def Dagarlad(side, team=None):
-    input("You will be fighting at the battle of Dagarlad, where elendil and gilgalad defeated Sauron forces and Isildur took the ring of power.")
+    input(
+        "You will be fighting at the battle of Dagarlad, where elendil and gilgalad defeated Sauron forces and Isildur took the ring of power."
+    )
     if side == 0:
         input("You will fight against the forces of Sauron.")
-        t2 = teamadd(set(), {"UrukHaiSpear": 500, "RingwraithCaptain": 1, "MordorOrcCaptain": 100, "MordorOrcBow": 500, "NazgulMounted": 9, "MountainTroll": 200, "MordorOrcSword": 10000, "MordorOrcWarg": 400})
-        team, t2 = battlesetup(team, roundval(t2, 1.22), t2, 0, allowed=["Dunedain", "Gondorian", "HighElf", "Numenorean", "MountainDwarf", "Ents", "Eorlingas", "WoodElf", "VolcanoDwarf"])
+        t2 = teamadd(
+            set(),
+            {
+                "UrukHaiSpear": 500,
+                "RingwraithCaptain": 1,
+                "MordorOrcCaptain": 100,
+                "MordorOrcBow": 500,
+                "NazgulMounted": 9,
+                "MountainTroll": 200,
+                "MordorOrcSword": 10000,
+                "MordorOrcWarg": 400,
+            },
+        )
+        team, t2 = battlesetup(
+            team,
+            roundval(t2, 1.22),
+            t2,
+            0,
+            allowed=[
+                "Dunedain",
+                "Gondorian",
+                "HighElf",
+                "Numenorean",
+                "MountainDwarf",
+                "Ents",
+                "Eorlingas",
+                "WoodElf",
+                "VolcanoDwarf",
+            ],
+        )
         if t2:
             input("You have failed, and been defeated by Sauron.")
         if team:
-            input("You have sucseded and though Isildur took the ring, we know it plays out well in the end.")
+            input(
+                "You have sucseded and though Isildur took the ring, we know it plays out well in the end."
+            )
     else:
-        input("You will be fighting against the great allience of elves and men, along with gil-galed and elendil.")
-        t2 = teamadd(set(), {"NumenoreanCavalry": 40, "HighElfBow": 100, "HighElfCaptain": 10, "HighElfSwords": 1000, "WoodElfBow": 200, "NumenoreanSpear": 500, "NumenoreanCaptain": 10, "GondorianSpear": 5000, "GondorianCaptain": 50})
-        team, t2 = battlesetup(team, roundval(t2, 0.9), t2, 0, allowed=["MordorOrc", "UrukHai", "Goblin", "Troll", "BlackNumenorean", "Haradrim", "Ringwraith"])
+        input(
+            "You will be fighting against the great allience of elves and men, along with gil-galed and elendil."
+        )
+        t2 = teamadd(
+            set(),
+            {
+                "NumenoreanCavalry": 40,
+                "HighElfBow": 100,
+                "HighElfCaptain": 10,
+                "HighElfSwords": 1000,
+                "WoodElfBow": 200,
+                "NumenoreanSpear": 500,
+                "NumenoreanCaptain": 10,
+                "GondorianSpear": 5000,
+                "GondorianCaptain": 50,
+            },
+        )
+        team, t2 = battlesetup(
+            team,
+            roundval(t2, 0.9),
+            t2,
+            0,
+            allowed=[
+                "MordorOrc",
+                "UrukHai",
+                "Goblin",
+                "Troll",
+                "BlackNumenorean",
+                "Haradrim",
+                "Ringwraith",
+            ],
+        )
         if t2:
             input("You have failed and the good guys won!")
         if team:
             input("You have defeated the good guys and now may rule middle earth in bloody peace.")
 
+
 def Helms_Deep(side, team=None):
-    input("You will fight in the battle of Helms Deep which determind the fate of the wizard Saruman and the Riders of Rohan.")
+    input(
+        "You will fight in the battle of Helms Deep which determind the fate of the wizard Saruman and the Riders of Rohan."
+    )
     if side == 0:
-        input("You will make an army for the Rohirrim, and because you might need it you will be able to call on elves to help you, like in the movie, you will also have mountain dwarves (for gimli), and numenorean (for Aragorn).")
-        t2 = teamadd(set(), {"UrukHaiSpear": 2000, "UrukHaiCaptain": 100, "UrukHaiCrossbow": 150, "UrukHaiSword": 2000, "UrukHaiWarg": 200, "HillTroll": 100})
-        team, t2 = battlesetup(team, roundval(t2, 1.0), t2, 0, allowed=["Eorlingas", "Numenorean", "MountainDwarf", "HighElf", "WoodElf", "Ents"])
+        input(
+            "You will make an army for the Rohirrim, and because you might need it you will be able to call on elves to help you, like in the movie, you will also have mountain dwarves (for gimli), and numenorean (for Aragorn)."
+        )
+        t2 = teamadd(
+            set(),
+            {
+                "UrukHaiSpear": 2000,
+                "UrukHaiCaptain": 100,
+                "UrukHaiCrossbow": 150,
+                "UrukHaiSword": 2000,
+                "UrukHaiWarg": 200,
+                "HillTroll": 100,
+            },
+        )
+        team, t2 = battlesetup(
+            team,
+            roundval(t2, 1.0),
+            t2,
+            0,
+            allowed=[
+                "Eorlingas",
+                "Numenorean",
+                "MountainDwarf",
+                "HighElf",
+                "WoodElf",
+                "Ents",
+            ],
+        )
         if t2:
-            input("You have failed. the rohirrim were crushed, and then later on in the battle of the pelenor fields, gondor even with aragorn was defeated by the lack of rohan flank attacks.")
+            input(
+                "You have failed. the rohirrim were crushed, and then later on in the battle of the pelenor fields, gondor even with aragorn was defeated by the lack of rohan flank attacks."
+            )
         if team:
-            input("You have succeded and beaten soruman, and rohan will now be able to gather their forces and march to the aid of gondor.")
+            input(
+                "You have succeded and beaten soruman, and rohan will now be able to gather their forces and march to the aid of gondor."
+            )
     else:
-        input("You will fight against the rohirrim. You will have the Uruk Hai on your side, along with Trolls, Goblins, and Harad (for the dunlanders)")
-        t2 = teamadd(set(), {"Rohirrim":4500, "NumenoreanCaptain":6, "MountainDwarfCaptain":6, "HighElfSwords": 100, "HighElfBow": 20, "WoodElfCaptain": 6, "Ent": 50})
-        team, t2 = battlesetup(team, roundval(t2, 1.0), t2, 0, allowed=["UrukHai", "Troll", "Goblin", "Haradrim"])
+        input(
+            "You will fight against the rohirrim. You will have the Uruk Hai on your side, along with Trolls, Goblins, and Harad (for the dunlanders)"
+        )
+        t2 = teamadd(
+            set(),
+            {
+                "Rohirrim": 4500,
+                "NumenoreanCaptain": 6,
+                "MountainDwarfCaptain": 6,
+                "HighElfSwords": 100,
+                "HighElfBow": 20,
+                "WoodElfCaptain": 6,
+                "Ent": 50,
+            },
+        )
+        team, t2 = battlesetup(
+            team,
+            roundval(t2, 1.0),
+            t2,
+            0,
+            allowed=["UrukHai", "Troll", "Goblin", "Haradrim"],
+        )
         if t2:
             input("You have failed, Rohan will be able to fight at the aid of gondor.")
         if team:
-            input("You have succeded, and have stoped rohan from progressing in the war of the ring.")
+            input(
+                "You have succeded, and have stoped rohan from progressing in the war of the ring."
+            )
+
 
 def Pelenor_Fields(side, team=None):
-    input("You will fight in the battle of Pelenor Fields which determind the fate of gondor and rohan.")
+    input(
+        "You will fight in the battle of Pelenor Fields which determind the fate of gondor and rohan."
+    )
     if side == 0:
-        input("You will make an army for gondor, with access to gondorians, dunidian, rohan, numenoreans, ents, and numenoreans (for Aragorn)")
-        t2 = teamadd(set(), {"HaradrimCaptain": 50, "RingwraithCaptain": 1, "Nazgul": 9, "MordorOrcSword": 7000, "MordorOrcCaptain": 100, "MordorOrcBow": 100, "MountainTroll": 75, "HaradrimMumakil": 20, "HaradrimSword": 4000, "BlackNumenoreanSword":100, "BlackNumenoreanCaptain":5})
-        team, t2 = battlesetup(team, roundval(t2, 1.2), t2, 0, allowed=["Eorlingas", "Numenorean", "Gondorian", "Dunedain", "Ents"])
+        input(
+            "You will make an army for gondor, with access to gondorians, dunidian, rohan, numenoreans, ents, and numenoreans (for Aragorn)"
+        )
+        t2 = teamadd(
+            set(),
+            {
+                "HaradrimCaptain": 50,
+                "RingwraithCaptain": 1,
+                "Nazgul": 9,
+                "MordorOrcSword": 7000,
+                "MordorOrcCaptain": 100,
+                "MordorOrcBow": 100,
+                "MountainTroll": 75,
+                "HaradrimMumakil": 20,
+                "HaradrimSword": 4000,
+                "BlackNumenoreanSword": 100,
+                "BlackNumenoreanCaptain": 5,
+            },
+        )
+        team, t2 = battlesetup(
+            team,
+            roundval(t2, 1.2),
+            t2,
+            0,
+            allowed=["Eorlingas", "Numenorean", "Gondorian", "Dunedain", "Ents"],
+        )
         if t2:
-            input("You have failed. the gondor was defeated along with rohan. Sauron has won and now rules middle earth.")
+            input(
+                "You have failed. the gondor was defeated along with rohan. Sauron has won and now rules middle earth."
+            )
         if team:
             input("You have succeded and Sauron's forces have been defeated, like the book.")
     else:
-        input("You will fight against the gondor, rohan, the dunidain, and the fellowship of the ring.")
-        t2 = teamadd(set(), {"WoodElfCaptain": 10, "DunedainCaptain": 10, "DunedainSword": 200, "MountainDwarfCaptain": 10, "NumenoreanCaptain": 20, "Rohirrim": 3500, "RohirrimCaptain": 35, "GondorianCaptain": 50, "GondorianBow": 100, "GondorianSword": 5000})
-        team, t2 = battlesetup(team, roundval(t2, 0.8), t2, 0, allowed=["UrukHai", "Troll", "Goblin", "Haradrim", "BlackNumenorean", "MordorOrc", "Ringwraith"])
+        input(
+            "You will fight against the gondor, rohan, the dunidain, and the fellowship of the ring."
+        )
+        t2 = teamadd(
+            set(),
+            {
+                "WoodElfCaptain": 10,
+                "DunedainCaptain": 10,
+                "DunedainSword": 200,
+                "MountainDwarfCaptain": 10,
+                "NumenoreanCaptain": 20,
+                "Rohirrim": 3500,
+                "RohirrimCaptain": 35,
+                "GondorianCaptain": 50,
+                "GondorianBow": 100,
+                "GondorianSword": 5000,
+            },
+        )
+        team, t2 = battlesetup(
+            team,
+            roundval(t2, 0.8),
+            t2,
+            0,
+            allowed=[
+                "UrukHai",
+                "Troll",
+                "Goblin",
+                "Haradrim",
+                "BlackNumenorean",
+                "MordorOrc",
+                "Ringwraith",
+            ],
+        )
         if t2:
             input("You have failed, gondor has defeated barad-dur, and Sauron has lost.")
         if team:
-            input("You have succeded, beat Gondor and rohan at once, you now have almost free reign at most of the world.")
+            input(
+                "You have succeded, beat Gondor and rohan at once, you now have almost free reign at most of the world."
+            )
+
 
 def final_battle(team):
     score = 0
     for x in range(20):
-        input(f"You are on stage {x+1} of 20 with a score of {score}, prepare for battle.")
-        t2 = teamadd(set(), {"MordorOrcSword": round(300*(x+2)), "MordorOrcCaptain": round(4*x), "MordorOrcBow": round(70*x), "NazgulMounted": round(x*4), "MorannonOrc": round(100*x), "MountainTroll": round(25*x), "MordorOrcWarg": round(30*x), "TrollCaptain": round(x/2), "Grond": round(x/21.5), "MordorOrcDrummer": round(35*x), "MorgulStalker": round(15*x), "BlackNumenoreanCaptain": round(x), "BlackNumenoreanSword": round(100*x), "BlackNumenoreanBow": round(x*5), "RingwraithCaptain": round(x/2), "HaradrimMumakil": round(x), "HillTroll": round(x*10), "UrukHaiCaptain": round(20*x), "UrukHaiSpear": round(250*x), "UrukHaiCrossbow": round(75*x), "UrukHaiSword": round(200*x), "UrukHaiWarg": round(100*x)})
-        val = round(test_team(t2)/10000, -1)
+        input(f"You are on stage {x + 1} of 20 with a score of {score}, prepare for battle.")
+        t2 = teamadd(
+            set(),
+            {
+                "MordorOrcSword": round(300 * (x + 2)),
+                "MordorOrcCaptain": round(4 * x),
+                "MordorOrcBow": round(70 * x),
+                "NazgulMounted": round(x * 4),
+                "MorannonOrc": round(100 * x),
+                "MountainTroll": round(25 * x),
+                "MordorOrcWarg": round(30 * x),
+                "TrollCaptain": round(x / 2),
+                "Grond": round(x / 21.5),
+                "MordorOrcDrummer": round(35 * x),
+                "MorgulStalker": round(15 * x),
+                "BlackNumenoreanCaptain": round(x),
+                "BlackNumenoreanSword": round(100 * x),
+                "BlackNumenoreanBow": round(x * 5),
+                "RingwraithCaptain": round(x / 2),
+                "HaradrimMumakil": round(x),
+                "HillTroll": round(x * 10),
+                "UrukHaiCaptain": round(20 * x),
+                "UrukHaiSpear": round(250 * x),
+                "UrukHaiCrossbow": round(75 * x),
+                "UrukHaiSword": round(200 * x),
+                "UrukHaiWarg": round(100 * x),
+            },
+        )
+        val = round(test_team(t2) / 10000, -1)
         team, t2 = battlesetup(team, 10, t2, 0, xp=0.5, narration=True)
         healC(team)
         if t2:
-            input(f"you reached stage {x+1} with a score of {score}.")
+            input(f"you reached stage {x + 1} with a score of {score}.")
             break
         else:
             score += val

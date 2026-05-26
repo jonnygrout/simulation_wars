@@ -2,7 +2,17 @@ from collections import Counter, defaultdict
 import random
 
 last_kill_index = 0
-def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:set, damage_events:list, round_logs):
+
+
+def summarize_round(
+    rond: int,
+    team1: set,
+    team2: set,
+    team1_dead: set,
+    team2_dead: set,
+    damage_events: list,
+    round_logs,
+):
     global last_kill_index
     """
     Creates cinematic narration for a battle round.
@@ -49,15 +59,11 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
 
     for name, count in t1_losses.items():
         if count >= 5:
-            events.append(
-                f"{count} {name}s are cut down in brutal fighting."
-            )
+            events.append(f"{count} {name}s are cut down in brutal fighting.")
 
     for name, count in t2_losses.items():
         if count >= 5:
-            events.append(
-                f"{count} {name}s fall beneath the assault."
-            )
+            events.append(f"{count} {name}s fall beneath the assault.")
 
     # -------------------------------------------------
     # ARCHER VOLLEYS
@@ -76,7 +82,7 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
             text_options = [
                 f"The {unit_name}s unleash a deadly volley, killing {kills} enemies.",
                 f"A rain of arrows from the {unit_name}s tears through enemy ranks.",
-                f"The {unit_name}s darken the skies with arrows."
+                f"The {unit_name}s darken the skies with arrows.",
             ]
 
             events.append(random.choice(text_options))
@@ -103,9 +109,7 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
 
     for attacker_name, kills in kill_counter.items():
         if kills >= 10:
-            events.append(
-                f"{attacker_name} carves through the battlefield, slaying {kills} foes."
-            )
+            events.append(f"{attacker_name} carves through the battlefield, slaying {kills} foes.")
     last_kill_index = len(damage_events)
 
     # -------------------------------------------------
@@ -114,15 +118,16 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
 
     for e in damage_events:
         if e["damage"] >= 25:
-
             attacker = e["attacker"]
             defender = e["defender"]
 
-            text = random.choice([
-                f"{attacker.display_name} devastates {defender.display_name} with a crushing blow.",
-                f"{defender.display_name} is nearly destroyed by a massive strike from {attacker.display_name}.",
-                f"{attacker.display_name} lands a catastrophic hit."
-            ])
+            text = random.choice(
+                [
+                    f"{attacker.display_name} devastates {defender.display_name} with a crushing blow.",
+                    f"{defender.display_name} is nearly destroyed by a massive strike from {attacker.display_name}.",
+                    f"{attacker.display_name} lands a catastrophic hit.",
+                ]
+            )
 
             events.append(text)
 
@@ -137,24 +142,16 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
             ability_triggers[e["ability"]] += 1
 
     if ability_triggers["explode"] >= 2:
-        events.append(
-            "Explosions erupt across the battlefield."
-        )
+        events.append("Explosions erupt across the battlefield.")
 
     if ability_triggers["fear"] >= 3:
-        events.append(
-            "Terror spreads through the ranks."
-        )
+        events.append("Terror spreads through the ranks.")
 
     if ability_triggers["formation_break"] >= 2:
-        events.append(
-            "Enemy lines collapse under the assault."
-        )
+        events.append("Enemy lines collapse under the assault.")
 
     if ability_triggers["warcry"] >= 1:
-        events.append(
-            "A mighty warcry rallies nearby warriors."
-        )
+        events.append("A mighty warcry rallies nearby warriors.")
 
     # -------------------------------------------------
     # IMPORTANT DEATHS
@@ -168,13 +165,11 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
         "Leader",
         "Troll",
         "Oliphaunt",
-        "Mumakil"
+        "Mumakil",
     ]
 
     for dead in list(team1_dead) + list(team2_dead):
-
         if any(k in dead.display_name for k in important_keywords):
-
             killer = None
 
             for e in damage_events:
@@ -183,27 +178,19 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
                     break
 
             if killer:
-                events.append(
-                    f"{dead.display_name} is slain by {killer.display_name}!"
-                )
+                events.append(f"{dead.display_name} is slain by {killer.display_name}!")
             else:
-                events.append(
-                    f"{dead.display_name} falls in battle!"
-                )
+                events.append(f"{dead.display_name} falls in battle!")
 
     # -------------------------------------------------
     # TEAM COLLAPSE
     # -------------------------------------------------
 
     if len(team1) <= 0.25 * (len(team1) + len(team1_dead)):
-        events.append(
-            "One army teeters on the brink of destruction."
-        )
+        events.append("One army teeters on the brink of destruction.")
 
     if len(team2) <= 0.25 * (len(team2) + len(team2_dead)):
-        events.append(
-            "The defenders begin to collapse beneath the assault."
-        )
+        events.append("The defenders begin to collapse beneath the assault.")
 
     # -------------------------------------------------
     # QUIET ROUND HANDLER
@@ -214,7 +201,7 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
             "The battle rages on.",
             "Steel clashes across the battlefield.",
             "Both sides struggle for ground.",
-            "The fighting continues without pause."
+            "The fighting continues without pause.",
         ]
 
         events.append(random.choice(quiet_lines))
@@ -225,6 +212,7 @@ def summarize_round(rond:int, team1:set, team2:set, team1_dead:set, team2_dead:s
 
     for e in events[:3]:
         round_logs[rond].append(e)
+
 
 def split_rounds(total_rounds, summary_lines):
     """
@@ -253,7 +241,7 @@ def narration_line_count(rounds):
     if rounds <= 3:
         return rounds
 
-    return max(3, round(rounds ** 0.55))
+    return max(3, round(rounds**0.55))
 
 
 def build_narrative(round_logs, total_rounds):
@@ -268,7 +256,6 @@ def build_narrative(round_logs, total_rounds):
     final_lines = []
 
     for start, end in grouped:
-
         events = []
 
         for r in range(start, end + 1):

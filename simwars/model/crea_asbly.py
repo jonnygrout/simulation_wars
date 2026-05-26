@@ -4,31 +4,50 @@ from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.model.battlestats import stats
 
-def teamadd(team:set[Monster], cre_num:dict[str: int], full_dict=cre_dict) -> set[Monster]:
-        for x in cre_num:
-            for y in range(cre_num[x]):
-                team.add(Monster(inherit(x, full_dict)))
-        if len([1 for z in team if z.name == "Mumakil"]) >= 2:
-            team.add(Monster(inherit("Mumakil_baby", full_dict)))
-        return team
 
-def crereturn(cre:str) -> Monster:
+def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
+    for x in cre_num:
+        for y in range(cre_num[x]):
+            team.add(Monster(inherit(x, full_dict)))
+    if len([1 for z in team if z.name == "Mumakil"]) >= 2:
+        team.add(Monster(inherit("Mumakil_baby", full_dict)))
+    return team
+
+
+def crereturn(cre: str) -> Monster:
     if cre in cre_dict:
         return Monster(inherit(cre, cre_dict))
     else:
         return Monster(inherit("HighElf", cre_dict))
 
-def test_team(team:set[Monster]) -> Monster:
+
+def test_team(team: set[Monster]) -> Monster:
     tval = 0
     for x in team:
         tval += x.value
     return tval
 
-def crename(cre:str) -> str:
+
+def crename(cre: str) -> str:
     name = [cre_dict[x]["name"] for x in cre_dict if x == cre]
     return name[0]
 
-def battlesetup(team1:set[Monster], team1v:int, team2:set[Monster], team2v:int, allowed:list=None, forbidden:list=None, plot:bool=True, stat:bool=True, sleep:bool=True, xp:int=0, immediate_show:bool=False, narration:bool=False, nation:str="None") -> tuple[set[Monster], set[Monster]]:
+
+def battlesetup(
+    team1: set[Monster],
+    team1v: int,
+    team2: set[Monster],
+    team2v: int,
+    allowed: list = None,
+    forbidden: list = None,
+    plot: bool = True,
+    stat: bool = True,
+    sleep: bool = True,
+    xp: int = 0,
+    immediate_show: bool = False,
+    narration: bool = False,
+    nation: str = "None",
+) -> tuple[set[Monster], set[Monster]]:
     global tier2
     available_tiers = list(tier2)
     if allowed:
@@ -39,12 +58,17 @@ def battlesetup(team1:set[Monster], team1v:int, team2:set[Monster], team2v:int, 
     if team1v != 0:
         new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation)
         team1 |= new_units
-        if len([1 for z in team1 if z.name == "Mumakil"]) >= 2 and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0:
+        if (
+            len([1 for z in team1 if z.name == "Mumakil"]) >= 2
+            and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0
+        ):
             team1.add(Monster(inherit("Mumakil_baby", cre_dict)))
     if team2v != 0:
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
         team2 |= new_units
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration)
+    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
+        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration
+    )
     if stat:
         if not immediate_show:
             input("Stats:")

@@ -2,13 +2,11 @@ from simwars.data.ability_info import ABILITY_INFO
 from simwars.data.synergies import ABILITY_SYNERGIES, missing_synergies
 
 
-
 def pick_abilities(ability_values, ability_level, unit_abilities):
     chosen = []
     remaining = ability_level
 
     while len(chosen) < 2:
-
         # show ONLY affordable + unpicked abilities
         available = {
             ability: value

@@ -6,10 +6,12 @@ import simwars.model.crea_asbly as ca
 import json
 from simwars.model.team_recover import team_recover
 
+
 def store_team(team):
     team_dict = [x.to_dict() for x in team]
     with open(DATA_DIR / "saved_team.json", "w") as f:
         json.dump(team_dict, f, indent=4)
+
 
 def healC(team):
     for x in team:
@@ -19,25 +21,22 @@ def healC(team):
         x.power = x.max_power
         x.reincarnated = False
 
+
 def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     """
     Keep strong units, lose weak ones.
     """
     import random
 
-    keep_chaff_ratio -= stage_number*0.025
+    keep_chaff_ratio -= stage_number * 0.025
     if not team:
         return team
 
     # sort by strength (level + value)
-    sorted_units = sorted(
-        team,
-        key=lambda u: (u.level * 100 * u.value/150 + u.value),
-        reverse=True
-    )
+    sorted_units = sorted(team, key=lambda u: u.level * 100 * u.value / 150 + u.value, reverse=True)
 
     # top 25% are elites
-    elite_ratio = max(0.6-stage_number*0.025, 0.05)
+    elite_ratio = max(0.6 - stage_number * 0.025, 0.05)
     cutoff = max(1, int(len(sorted_units) * elite_ratio))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
@@ -58,6 +57,7 @@ def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=
     healC(new_team)
     return new_team
 
+
 def spend_gold(player_team, gold, allowed=None, nation=None, anti_aligned=None):
     if allowed is None:
         allowed = []
@@ -68,7 +68,9 @@ def spend_gold(player_team, gold, allowed=None, nation=None, anti_aligned=None):
     print("\n=== SHOP ===")
     print(f"You have {gold} gold.")
     available_tiers = [x for x in tier2 if x not in anti_aligned]
-    new_units, remaining_gold = ca.team_ui(gold, available_tiers, current_team=player_team, nation=ns.nation)
+    new_units, remaining_gold = ca.team_ui(
+        gold, available_tiers, current_team=player_team, nation=ns.nation
+    )
     spent = gold - remaining_gold
     gold = remaining_gold
 
@@ -77,22 +79,28 @@ def spend_gold(player_team, gold, allowed=None, nation=None, anti_aligned=None):
     player_team |= new_units
     return player_team, gold
 
+
 def heal_army(team):
     for x in team:
         lost = x.max_health - x.health
         x.health += round(lost * 0.70)
         return None
 
+
 def reward_player(player_team, gold, reward):
     print(f"\nYou earned {reward} gold!")
     gold += reward
-    upkeep_fee = round(min(sum([x.value for x in player_team])/25+len(player_team)*0.85, gold))
+    upkeep_fee = round(
+        min(sum([x.value for x in player_team]) / 25 + len(player_team) * 0.85, gold)
+    )
     print(f"You had to pay {upkeep_fee} to maintain your army.")
     print(f"Total gold: {gold}")
 
     spend = input("Spend gold now? (y/n): ")
     if spend.lower() == "y":
-        player_team, gold = spend_gold(player_team, gold, nation="None", anti_aligned=ns.anti_alignment)
+        player_team, gold = spend_gold(
+            player_team, gold, nation="None", anti_aligned=ns.anti_alignment
+        )
 
     return player_team, gold
 
@@ -126,9 +134,13 @@ def campaign():
     nation = hero.inherits
     if cre_dict[hero.inherits]["aainherits"] in tier1:
         nation = cre_dict[hero.inherits]["aainherits"]
-    accept = input(f"{cre_dict[nation]['name']} is your nation, do you want to align with them? (y/n): ")
+    accept = input(
+        f"{cre_dict[nation]['name']} is your nation, do you want to align with them? (y/n): "
+    )
     if accept.lower() == "y":
-        print(f"The {cre_dict[nation]['name']} has accepted you, and will fight for you more willingly!")
+        print(
+            f"The {cre_dict[nation]['name']} has accepted you, and will fight for you more willingly!"
+        )
         ns.nation_buffs(nation)
     else:
         nation = "None"
@@ -146,7 +158,9 @@ def campaign():
     team_name = input("Name your army: ")
     if team_name == "saved army":
         player_team = team_recover()
-        skip = input("Saved army loaded. Do you want to skip the campaign and go straight to testing? (y/n): ")
+        skip = input(
+            "Saved army loaded. Do you want to skip the campaign and go straight to testing? (y/n): "
+        )
         if skip.lower() == "y":
             print("Skipping campaign. Starting tests.")
             gs.final_battle(player_team)
@@ -154,12 +168,13 @@ def campaign():
             return
     else:
         print("\nBuild your starting army:")
-        player_team, gold = spend_gold(player_team, gold, tier2, nation=nation, anti_aligned=ns.anti_alignment)
+        player_team, gold = spend_gold(
+            player_team, gold, tier2, nation=nation, anti_aligned=ns.anti_alignment
+        )
 
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
-
             region_data = regiondict[region_id]()  # list of (stage_func, text)
 
             for stage_func, text in region_data:
@@ -179,7 +194,6 @@ def campaign():
             raise e
         store_team(player_team)
 
-
     print("\n=== CAMPAIGN COMPLETE ===")
     test = input("Would you like to test your army against pregressively harder battles? (y/n): ")
     if test.lower() == "y":
@@ -191,18 +205,54 @@ def campaign():
             store_team(player_team)
             raise e
 
-region_order = [ (1, "Misty Mountains"), (2, "Harad"), (3, "Mirkwood"), (4, "IsenGuard"), (5, "Rohan"), (6, "Gondor"), (7, "Khazad-dum"), (8, "Numenor"), (9, "Gondolin"), (10, "Mordor"),]
-regiondict = {1:gs.Goblin_Town, 2:gs.Harad, 3:gs.Mirkwood, 4:gs.IsenGuard, 5:gs.Rohan, 6:gs.Gondor, 7:gs.Khazad_dum, 8:gs.Numenor, 9:gs.Gondolin, 10:gs.Mordor}
-battledict = {1:gs.Dagarlad, 2:gs.Dagarlad, 3:gs.Helms_Deep, 4:gs.Helms_Deep, 5:gs.Pelenor_Fields, 6:gs.Pelenor_Fields}
+
+region_order = [
+    (1, "Misty Mountains"),
+    (2, "Harad"),
+    (3, "Mirkwood"),
+    (4, "IsenGuard"),
+    (5, "Rohan"),
+    (6, "Gondor"),
+    (7, "Khazad-dum"),
+    (8, "Numenor"),
+    (9, "Gondolin"),
+    (10, "Mordor"),
+]
+regiondict = {
+    1: gs.Goblin_Town,
+    2: gs.Harad,
+    3: gs.Mirkwood,
+    4: gs.IsenGuard,
+    5: gs.Rohan,
+    6: gs.Gondor,
+    7: gs.Khazad_dum,
+    8: gs.Numenor,
+    9: gs.Gondolin,
+    10: gs.Mordor,
+}
+battledict = {
+    1: gs.Dagarlad,
+    2: gs.Dagarlad,
+    3: gs.Helms_Deep,
+    4: gs.Helms_Deep,
+    5: gs.Pelenor_Fields,
+    6: gs.Pelenor_Fields,
+}
 # ordor easyest to hardest: Misty Mountains, Harad, Mirkwood, IsenGuard, Rohan, Gondor, Khazad-dum, Numenor, Gondolin, Mordor
 
-play_type = int(input("would you like to 1: play a single round, or 2: a campaign? respond with a number "))
+play_type = int(
+    input("would you like to 1: play a single round, or 2: a campaign? respond with a number ")
+)
 if play_type == 1:
     re = int(input("Would you like to play a 1: country, or 2: in a battle "))
     if re == 1:
-        region = int(input("Would you like to play 1: Goblin Town, 2: Harad, 3: Mirkwood, 4: IsenGuard, 5: Rohan, 6: Gondor, 7: Khazad-dum, 8: Numenor, 9: Gondolin or 10: Mordor? "))
+        region = int(
+            input(
+                "Would you like to play 1: Goblin Town, 2: Harad, 3: Mirkwood, 4: IsenGuard, 5: Rohan, 6: Gondor, 7: Khazad-dum, 8: Numenor, 9: Gondolin or 10: Mordor? "
+            )
+        )
         region_data = regiondict[region]()
-        player_team, gold = ca.team_ui(1500*region, tier2)
+        player_team, gold = ca.team_ui(1500 * region, tier2)
         for stage_func, text in region_data:
             input(text)
             # final "you won region" message
@@ -213,7 +263,11 @@ if play_type == 1:
             player_team, gold = stage_func(player_team, gold, reward_player)
             heal_army(player_team)
     if re == 2:
-        battle = int(input("What battle and side would you like to fight in, even numbers are good side, odd is bad. Dagarlad: 1, 2. Helm's Deep: 3, 4. Pelenor Fields: 5, 6. "))
-        battledict[battle](battle%2, set())
+        battle = int(
+            input(
+                "What battle and side would you like to fight in, even numbers are good side, odd is bad. Dagarlad: 1, 2. Helm's Deep: 3, 4. Pelenor Fields: 5, 6. "
+            )
+        )
+        battledict[battle](battle % 2, set())
 if play_type == 2:
     campaign()

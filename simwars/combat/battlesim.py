@@ -9,42 +9,57 @@ import random
 from simwars.model import levels
 from collections import defaultdict
 from simwars.combat.battle_narration import add_event, summarize_round, build_narrative
-from simwars.abilities.abilities import apply_on_hit, apply_on_turn_start, apply_on_attack, apply_on_kill
+from simwars.abilities.abilities import (
+    apply_on_hit,
+    apply_on_turn_start,
+    apply_on_attack,
+    apply_on_kill,
+)
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
 from simwars.rewards import grant_battle_xp
 
-def team_num_to_round_print(team_num:int) -> int:
-    x = 4.5*team_num**0.4198
-    return round(1.992*x**0.522)
 
-def start_turn(attacker, atdead:set, tdead:set, dteam:set, ateam:set, round_logs, rond:int) -> bool:
-    stunned, adset, ddset = apply_on_turn_start(attacker, atdead, tdead, dteam, ateam, round_logs, rond)
+def team_num_to_round_print(team_num: int) -> int:
+    x = 4.5 * team_num**0.4198
+    return round(1.992 * x**0.522)
+
+
+def start_turn(
+    attacker, atdead: set, tdead: set, dteam: set, ateam: set, round_logs, rond: int
+) -> bool:
+    stunned, adset, ddset = apply_on_turn_start(
+        attacker, atdead, tdead, dteam, ateam, round_logs, rond
+    )
     if stunned:
         attacker.attacked = True
         attacker.attack_counter = 0
         return True
     return False
 
+
 def update_kills(team):
     for x in team:
         x.total_kills = x.kills
 
-def sleep_time(am:int):
-    time.sleep(0.8*(35/(am+20)))
+
+def sleep_time(am: int):
+    time.sleep(0.8 * (35 / (am + 20)))
+
 
 def damage(attacker, defender) -> int:
     # randomizes damage
     dam = random.randint(int(attacker.power * 0.75), int(attacker.power * 1.25))
     # resistance and vurablility
     if attacker.damage_type in defender.resist:
-        dam = int(dam*0.6)
+        dam = int(dam * 0.6)
     if attacker.damage_type in defender.weak_to:
-        dam = int(dam*1.5)
+        dam = int(dam * 1.5)
     if defender.stunned:
         dam *= 1.2
     return dam
 
-def check_dead(team:set, team_f:set, teamd:set=None, guy=None) -> tuple[set, set]:
+
+def check_dead(team: set, team_f: set, teamd: set = None, guy=None) -> tuple[set, set]:
     if teamd is None:
         teamd = set()
     if guy:
@@ -57,7 +72,21 @@ def check_dead(team:set, team_f:set, teamd:set=None, guy=None) -> tuple[set, set
         print("Error: Dead unit in frontline")
     return team, team_f
 
-def attack(attacker, defender, enemy_front:set, friendly_front:set, adset:set, ddset:set, ranged: bool, round_logs, rond:int, damage_events:list, ranged_size:int=None, narrate:bool=False) -> tuple[int, set, set]:
+
+def attack(
+    attacker,
+    defender,
+    enemy_front: set,
+    friendly_front: set,
+    adset: set,
+    ddset: set,
+    ranged: bool,
+    round_logs,
+    rond: int,
+    damage_events: list,
+    ranged_size: int = None,
+    narrate: bool = False,
+) -> tuple[int, set, set]:
     randint = random.randint
     attacker.attacked = True
     attacker.attack_counter = max(0, attacker.attack_counter - 1)
@@ -65,47 +94,106 @@ def attack(attacker, defender, enemy_front:set, friendly_front:set, adset:set, d
     if defender.health <= 0:
         return 0, adset, ddset
     if ranged is False:
-        #24 is the max armor
+        # 24 is the max armor
         hit_chance = randint(-7, 17) + attacker.accuracy
     else:
-        #ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
-        bottom_chance = min(round(-32+(4.5*attacker.accuracy)-(11*(ranged_size**0.35-1))), 10)
+        # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
+        bottom_chance = min(
+            round(-32 + (4.5 * attacker.accuracy) - (11 * (ranged_size**0.35 - 1))), 10
+        )
         hit_chance = randint(bottom_chance, 19)
     if attacker.abilities or defender.abilities:
-        hit_chance, adset, ddset = apply_on_attack(attacker, defender, hit_chance, adset, ddset, enemy_front, friendly_front, round_logs, rond)
+        hit_chance, adset, ddset = apply_on_attack(
+            attacker,
+            defender,
+            hit_chance,
+            adset,
+            ddset,
+            enemy_front,
+            friendly_front,
+            round_logs,
+            rond,
+        )
     if hit_chance >= defender.armor:
         tdamage = damage(attacker, defender)
         if attacker.abilities or defender.abilities:
-            tdamage, adset, ddset = apply_on_hit(attacker, defender, attacker, adset, ddset, enemy_front, friendly_front, round_logs, rond)
+            tdamage, adset, ddset = apply_on_hit(
+                attacker,
+                defender,
+                attacker,
+                adset,
+                ddset,
+                enemy_front,
+                friendly_front,
+                round_logs,
+                rond,
+            )
         defender.health -= tdamage
         if defender.health <= 0 and defender not in ddset:
             attacker.kills += 1
             ddset.add(defender)
-            adset, ddset = apply_on_kill(attacker, defender, adset, ddset, enemy_front, friendly_front, round_logs, rond)
+            adset, ddset = apply_on_kill(
+                attacker,
+                defender,
+                adset,
+                ddset,
+                enemy_front,
+                friendly_front,
+                round_logs,
+                rond,
+            )
             if narrate:
-                if defender.value > attacker.value*20+attacker.level*200:
+                if defender.value > attacker.value * 20 + attacker.level * 200:
                     levels.level_up(attacker, 1)
-                if defender.value + defender.level*20 > 2500:
-                    add_event(round_logs, rond, f"{defender.display_name} was slain by {attacker.display_name}.")
+                if defender.value + defender.level * 20 > 2500:
+                    add_event(
+                        round_logs,
+                        rond,
+                        f"{defender.display_name} was slain by {attacker.display_name}.",
+                    )
         if narrate:
-            damage_events.append({
-                "attacker": attacker,
-                "defender": defender,
-                "damage": tdamage,
-                "kill": defender.health <= 0,
-                #fix?
-                "ability": "cleave"
-            })
+            damage_events.append(
+                {
+                    "attacker": attacker,
+                    "defender": defender,
+                    "damage": tdamage,
+                    "kill": defender.health <= 0,
+                    # fix?
+                    "ability": "cleave",
+                }
+            )
 
     return tdamage, adset, ddset
 
-def melee_attack(t1_f:set, t2_f:set, t1d:list, t2d:list, t1dead:set, t2dead:set, round_logs, rond:int, damage_events:list, t1aa=False, t2aa=False, narration:bool=False) -> tuple[list, list, set, set, False]:
+
+def melee_attack(
+    t1_f: set,
+    t2_f: set,
+    t1d: list,
+    t2d: list,
+    t1dead: set,
+    t2dead: set,
+    round_logs,
+    rond: int,
+    damage_events: list,
+    t1aa=False,
+    t2aa=False,
+    narration: bool = False,
+) -> tuple[list, list, set, set, False]:
     ext = 0
-    valid1 = [x for x in t1_f if x.health > 0 and (x.attack_counter or not x.attacked) and x.ranged is False]
+    valid1 = [
+        x
+        for x in t1_f
+        if x.health > 0 and (x.attack_counter or not x.attacked) and x.ranged is False
+    ]
     if not valid1:
         valid1 = [x for x in t1_f if x.health > 0]
         ext += 1
-    valid2 = [x for x in t2_f if x.health > 0 and (x.attack_counter or not x.attacked) and x.ranged is False]
+    valid2 = [
+        x
+        for x in t2_f
+        if x.health > 0 and (x.attack_counter or not x.attacked) and x.ranged is False
+    ]
     if not valid2:
         valid2 = [x for x in t2_f if x.health > 0]
         ext += 1
@@ -136,26 +224,90 @@ def melee_attack(t1_f:set, t2_f:set, t1d:list, t2d:list, t1dead:set, t2dead:set,
             break
         if t1a.first is True:
             if t1a.ranged is False and t1a.attack_counter:
-                #t1a attacks
-                result = attack(t1a, t2a, t2_f, t1_f, t1dead, t2dead, False, round_logs, rond, damage_events, narrate=narration)
+                # t1a attacks
+                result = attack(
+                    t1a,
+                    t2a,
+                    t2_f,
+                    t1_f,
+                    t1dead,
+                    t2dead,
+                    False,
+                    round_logs,
+                    rond,
+                    damage_events,
+                    narrate=narration,
+                )
                 t1d.append(result[0])
                 t1dead, t2dead = result[1], result[2]
             if t2a.ranged is False and t2a.health > 0 and t2a.attack_counter:
-                result = attack(t2a, t1a, t1_f, t2_f, t2dead, t1dead, False, round_logs, rond, damage_events, narrate=narration)
+                result = attack(
+                    t2a,
+                    t1a,
+                    t1_f,
+                    t2_f,
+                    t2dead,
+                    t1dead,
+                    False,
+                    round_logs,
+                    rond,
+                    damage_events,
+                    narrate=narration,
+                )
                 t2d.append(result[0])
                 t2dead, t1dead = result[1], result[2]
         elif t2a.ranged is False and t2a.attack_counter != 0:
-            #t2a attacks
-            result = attack(t2a, t1a, t1_f, t2_f, t2dead, t1dead, False, round_logs, rond, damage_events, narrate=narration)
+            # t2a attacks
+            result = attack(
+                t2a,
+                t1a,
+                t1_f,
+                t2_f,
+                t2dead,
+                t1dead,
+                False,
+                round_logs,
+                rond,
+                damage_events,
+                narrate=narration,
+            )
             t2d.append(result[0])
             t2dead, t1dead = result[1], result[2]
-        if t1a.ranged is False and t1a.health > 0 and t1a.attack_counter != 0 and t1a.first is False:
-            result = attack(t1a, t2a, t2_f, t1_f, t1dead, t2dead, False, round_logs, rond, damage_events, narrate=narration)
+        if (
+            t1a.ranged is False
+            and t1a.health > 0
+            and t1a.attack_counter != 0
+            and t1a.first is False
+        ):
+            result = attack(
+                t1a,
+                t2a,
+                t2_f,
+                t1_f,
+                t1dead,
+                t2dead,
+                False,
+                round_logs,
+                rond,
+                damage_events,
+                narrate=narration,
+            )
             t1d.append(result[0])
             t1dead, t2dead = result[1], result[2]
     return t1d, t2d, t1dead, t2dead, False
 
-def ranged_team_attack(ateam:set, dteam:set, tdamage:list, atdead:set, tdead:set, round_logs, rond:int, damage_events:list, narration:bool=False) -> tuple[set, set]:
+
+def ranged_team_attack(
+    ateam: set,
+    dteam: set,
+    tdamage: list,
+    atdead: set,
+    tdead: set,
+    round_logs,
+    rond: int,
+    damage_events: list,
+    narration: bool = False,
+) -> tuple[set, set]:
     arange = [x for x in ateam if x.ranged is True and x not in atdead]
     alive = [t for t in dteam if t.health > 0]
     if not alive:
@@ -169,7 +321,20 @@ def ranged_team_attack(ateam:set, dteam:set, tdamage:list, atdead:set, tdead:set
             if not alive:
                 return atdead, tdead
             target = random.choice(alive)
-            result = attack(attacker, target, dteam, ateam, atdead, tdead, True, round_logs, rond, damage_events, ranged_size=len(arange), narrate=narration)
+            result = attack(
+                attacker,
+                target,
+                dteam,
+                ateam,
+                atdead,
+                tdead,
+                True,
+                round_logs,
+                rond,
+                damage_events,
+                ranged_size=len(arange),
+                narrate=narration,
+            )
             tdamage.append(result[0])
             tdead = result[2]
             atdead = result[1]
@@ -177,9 +342,33 @@ def ranged_team_attack(ateam:set, dteam:set, tdamage:list, atdead:set, tdead:set
                 alive.remove(target)
     return atdead, tdead
 
-damages = ["slash", "smash", "stab", "fire", "cold", "acid", "poison", "radiant", "necrotic", "thunder", "force"]
+
+damages = [
+    "slash",
+    "smash",
+    "stab",
+    "fire",
+    "cold",
+    "acid",
+    "poison",
+    "radiant",
+    "necrotic",
+    "thunder",
+    "force",
+]
+
+
 # makes battle simulations for fantesy monsters
-def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=None, stats:bool=True, sleep:bool=True, xp:int=0, Chokepoint:int=None) -> tuple[set, set, frozenset, int, int, int, frozenset]:
+def simulate_battle(
+    team1: set,
+    team2: set,
+    narration: bool = False,
+    Champion: bool = None,
+    stats: bool = True,
+    sleep: bool = True,
+    xp: int = 0,
+    Chokepoint: int = None,
+) -> tuple[set, set, frozenset, int, int, int, frozenset]:
 
     # the actual battle
     team1_full = frozenset(x for x in team1)
@@ -206,7 +395,7 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
     team2_ranged = any(x.ranged for x in team2)
     team1_melee = any(not x.ranged for x in team1)
     team2_melee = any(not x.ranged for x in team2)
-    
+
     while war is True:
         if narration:
             damage_events = []
@@ -220,13 +409,35 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
         t1d = []
         t2d = []
         minfront = max(1, min(team1fa, team2fa))
-        team1_front, team2_front = compute_frontlines(team1_front, team2_front, team1, team2, minfront, Chokepoint=Chokepoint)
+        team1_front, team2_front = compute_frontlines(
+            team1_front, team2_front, team1, team2, minfront, Chokepoint=Chokepoint
+        )
         t1fl = len(team1_front)
         t2fl = len(team2_front)
 
         if rond % 4 == 1 and (team1_ranged or team2_ranged):
-            t1dead, t2dead = ranged_team_attack(team1, team2_front, t1d, t1dead, t2dead, round_logs, rond, damage_events, narration=narration)
-            t2dead, t1dead = ranged_team_attack(team2, team1_front, t2d, t2dead, t1dead, round_logs, rond, damage_events, narration=narration)
+            t1dead, t2dead = ranged_team_attack(
+                team1,
+                team2_front,
+                t1d,
+                t1dead,
+                t2dead,
+                round_logs,
+                rond,
+                damage_events,
+                narration=narration,
+            )
+            t2dead, t1dead = ranged_team_attack(
+                team2,
+                team1_front,
+                t2d,
+                t2dead,
+                t1dead,
+                round_logs,
+                rond,
+                damage_events,
+                narration=narration,
+            )
             team1, team1_front = check_dead(team1, team1_front, t1dead)
             team2, team2_front = check_dead(team2, team2_front, t2dead)
             if len(team1_front) < t1fl or len(team2_front) < t2fl:
@@ -238,23 +449,42 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
             unit.attacked = False
 
         if team1_melee or team2_melee:
-            for x in team1_front|team2_front:
+            for x in team1_front | team2_front:
                 if x.attack_counter == 0 and x.attacked is False:
                     input("WHAT!!!")
             while True:
-                t1d, t2d, t1dead, t2dead, exit = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead, round_logs, rond, damage_events, narration=narration)
+                t1d, t2d, t1dead, t2dead, exit = melee_attack(
+                    team1_front,
+                    team2_front,
+                    t1d,
+                    t2d,
+                    t1dead,
+                    t2dead,
+                    round_logs,
+                    rond,
+                    damage_events,
+                    narration=narration,
+                )
                 if exit:
                     break
 
             if not t1dead and not t2dead:
                 no_kills.append(rond)
-            if len(no_kills) > 5 and all(no_kills[i] == no_kills[i - 1] + 1 for i in range(len(no_kills) - 4, len(no_kills))):
+            if len(no_kills) > 5 and all(
+                no_kills[i] == no_kills[i - 1] + 1 for i in range(len(no_kills) - 4, len(no_kills))
+            ):
                 print("\nThe battle has reached a stalemate.")
 
             team1, team1_front = check_dead(team1, team1_front, t1dead)
             team2, team2_front = check_dead(team2, team2_front, t2dead)
             if not (team1_front and team2_front):
-                team1_front, team2_front = assemble_fronts(team1, team2, team1_front=team1_front, team2_front=team2_front, Chokepoint=Chokepoint)
+                team1_front, team2_front = assemble_fronts(
+                    team1,
+                    team2,
+                    team1_front=team1_front,
+                    team2_front=team2_front,
+                    Chokepoint=Chokepoint,
+                )
 
         # checks for winners (team1 or team2 being empty)
         if not team1:
@@ -262,19 +492,11 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
 
         if not team2:
             war = False
-        
+
         if sleep:
             sleep_time(max(len(team1_full), len(team2_full)))
 
-        summarize_round(
-            rond,
-            team1,
-            team2,
-            t1dead,
-            t2dead,
-            damage_events,
-            round_logs
-        )
+        summarize_round(rond, team1, team2, t1dead, t2dead, damage_events, round_logs)
 
     if stats:
         final_plots(plot_state)
@@ -287,10 +509,17 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
     update_kills(team2_full)
 
     if narration:
-
         narrative = build_narrative(round_logs, rond)
         print("\n=== BATTLE NARRATIVE ===\n")
         for line in narrative:
             print(line)
 
-    return team1, team2, team1_full, rond, team1_fullhealth, team2_fullhealth, team2_full
+    return (
+        team1,
+        team2,
+        team1_full,
+        rond,
+        team1_fullhealth,
+        team2_fullhealth,
+        team2_full,
+    )

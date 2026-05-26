@@ -1,18 +1,40 @@
 import simwars.model.real_creatures as rc
 
-GOOD = ["Dunedain", "Gondorian", "Rohirrim", "Eorlingas", "HighElf", "WoodElf", "Eldar", "Numenorean"]
-EVIL = ["BlackNumenorean", "Goblin", "Haradrim", "MordorOrc", "Ringwraith", "Troll", "UrukHai"]
+GOOD = [
+    "Dunedain",
+    "Gondorian",
+    "Rohirrim",
+    "Eorlingas",
+    "HighElf",
+    "WoodElf",
+    "Eldar",
+    "Numenorean",
+]
+EVIL = [
+    "BlackNumenorean",
+    "Goblin",
+    "Haradrim",
+    "MordorOrc",
+    "Ringwraith",
+    "Troll",
+    "UrukHai",
+]
 nation = "None"
 alignment = "None"
 anti_alignment = []
+
 
 def nation_buffs(nation_new):
     global nation
     nation = nation_new
     for x in rc.cre_dict:
         y = rc.cre_dict[x]
-        if y["aainherits"] == nation or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") == nation:
+        if (
+            y["aainherits"] == nation
+            or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") == nation
+        ):
             y["value"] = round(y["value"] * 0.9)
+
 
 def alignment_buffs(alignment_new):
     global alignment, anti_alignment
@@ -25,7 +47,13 @@ def alignment_buffs(alignment_new):
         anti_alignment = GOOD
     for x in rc.cre_dict:
         y = rc.cre_dict[x]
-        if y["aainherits"] in GOOD or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in GOOD:
+        if (
+            y["aainherits"] in GOOD
+            or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in GOOD
+        ):
             y["value"] = round(y["value"] * fred[0])
-        elif y["aainherits"] in EVIL or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in EVIL:
+        elif (
+            y["aainherits"] in EVIL
+            or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in EVIL
+        ):
             y["value"] = round(y["value"] * fred[1])

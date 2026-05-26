@@ -6,52 +6,56 @@
 from textual import on
 from textual.app import App
 from textual.containers import Horizontal, Vertical, Container
-from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, RichLog, Select
+from textual.widgets import (
+    Footer,
+    Header,
+    Tree,
+    Input,
+    DataTable,
+    Digits,
+    Label,
+    RichLog,
+    Select,
+)
 from simwars.model.real_creatures import cre_dict, inherit
 from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
 
 
-def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tuple[set[Monster], int]:
+def team_ui(
+    tot_value: int, tier2: list, current_team=None, nation="None"
+) -> tuple[set[Monster], int]:
 
     def get_faction_color(cre_key):
         tier2 = get_tier2(cre_key)
 
         # 🎨 Muted palette (not neon, not harsh)
         mapping = {
-            "Edain": "#8381b8",         # light grey
-            "Eldar": "#79a09c",        # light grey
-            "HighElf": "#99baba",        # soft teal
-            "WoodElf": "#869386",        # muted green
-            "Goblin": "#97a373",         # dirty green
-
-            "MordorOrc": "#9e8a8a",      # muted red
-            "UrukHai": "#876c6c",        # darker red
-
+            "Edain": "#8381b8",  # light grey
+            "Eldar": "#79a09c",  # light grey
+            "HighElf": "#99baba",  # soft teal
+            "WoodElf": "#869386",  # muted green
+            "Goblin": "#97a373",  # dirty green
+            "MordorOrc": "#9e8a8a",  # muted red
+            "UrukHai": "#876c6c",  # darker red
             "MountainDwarf": "#bfb395",  # dull gold
-            "VolcanoDwarf": "#9e8677",   # burnt orange
-
-            "Gondorian": "#a9aeba",      # soft blue
-            "Numenorean": "#848ca1",     # deeper blue
-            "Dunedain": "#8fa5ba",       # pale steel blue
-
+            "VolcanoDwarf": "#9e8677",  # burnt orange
+            "Gondorian": "#a9aeba",  # soft blue
+            "Numenorean": "#848ca1",  # deeper blue
+            "Dunedain": "#8fa5ba",  # pale steel blue
             "BlackNumenorean": "#636a7a",
-
-            "Eorlingas": "#bdb99d",       # faded yellow
-
-            "Troll": "#aaa3bf",          # muted purple
-            "Ents": "#919c91",            # earthy green
-
-            "Haradrim": "#bdb1a0",       # sand tone
-            "RingWraith": "#919191",     # grey
-            "Wizard": "#93a3ad"
+            "Eorlingas": "#bdb99d",  # faded yellow
+            "Troll": "#aaa3bf",  # muted purple
+            "Ents": "#919c91",  # earthy green
+            "Haradrim": "#bdb1a0",  # sand tone
+            "RingWraith": "#919191",  # grey
+            "Wizard": "#93a3ad",
         }
 
         return mapping.get(tier2, "#aaaaaa")  # fallback neutral
 
-
-    def teamadd(team:set, cre_num:dict, full_dict=cre_dict):
+    def teamadd(team: set, cre_num: dict, full_dict=cre_dict):
         for x in cre_num:
             for y in range(cre_num[x]):
                 team.add(Monster(inherit(x, full_dict)))
@@ -62,7 +66,6 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tu
     def team_to_counts(team_set):
         counts = {}
         for unit in team_set:
-
             key = getattr(unit, "key", None)
 
             if key:
@@ -75,7 +78,7 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tu
                         break
         return counts
 
-    def crereturn(cre:str):
+    def crereturn(cre: str):
         if cre in cre_dict:
             monster = Monster(inherit(cre, cre_dict))
             monster.key = cre
@@ -110,16 +113,10 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tu
         if not abilities:
             return "None"
 
-        parts = [
-            f"{ability} {level}"
-            for ability, level in abilities.items()
-        ]
+        parts = [f"{ability} {level}" for ability, level in abilities.items()]
 
         # group into chunks of 2
-        lines = [
-            ", ".join(parts[i:i+2])
-            for i in range(0, len(parts), 2)
-        ]
+        lines = [", ".join(parts[i : i + 2]) for i in range(0, len(parts), 2)]
 
         return "\n".join(lines)
 
@@ -144,7 +141,7 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tu
             for k, v in self.purchased_team.items():
                 result[k] = result.get(k, 0) + v
             return result
-        
+
         def max_able(self, max=None):
             cre = self.selected_shop_unit
 
@@ -160,7 +157,6 @@ def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tu
 
         def get_units(self, key):
             return [u for u in self.all_units if u.key == key]
-
 
         def stats(self, title, kind="shop"):
             if title == "Troops":
@@ -231,22 +227,37 @@ Abilities: {abilities}
 """
 
         CSS_PATH = "team.tcss"
-        BINDINGS = [("r", "attack", "Ready to Attack"), ("f", "toggle_search", "Search"), ("1", "buy_one", "Buy 1"), ("2", "buy_ten", "Buy 10"), ("3", "buy_hundred", "Buy 100"), ("4", "buy_max", "Buy Max")]
+        BINDINGS = [
+            ("r", "attack", "Ready to Attack"),
+            ("f", "toggle_search", "Search"),
+            ("1", "buy_one", "Buy 1"),
+            ("2", "buy_ten", "Buy 10"),
+            ("3", "buy_hundred", "Buy 100"),
+            ("4", "buy_max", "Buy Max"),
+        ]
         selected = "None"
         selected_node = None
-        team = team_to_counts(current_team) if current_team else {}        
+        team = team_to_counts(current_team) if current_team else {}
         oteam = team.copy()
         tot_val = 0
         cur_val = 0
         tot = Digits(value=str(tot_val), name="Total Value", id="tot")
         cur = Digits(value=str(cur_val), name="Current Value", id="cur")
-        rem = Digits(value=str(tot_val-cur_val), name="Remaining Value", id="rem")
+        rem = Digits(value=str(tot_val - cur_val), name="Remaining Value", id="rem")
 
         def on_key(self, event):
             if event.key == "enter":
                 event.stop()
 
-        def __init__(self, tot_value, driver_class=None, css_path=None, watch_css=False, ansi_color=False, current_team=None):
+        def __init__(
+            self,
+            tot_value,
+            driver_class=None,
+            css_path=None,
+            watch_css=False,
+            ansi_color=False,
+            current_team=None,
+        ):
             self.current_team_set = current_team if current_team else set()
             self.tot_val = tot_value
             self.buy_mode = False
@@ -323,7 +334,6 @@ Abilities: {abilities}
             if value <= 0:
                 return
 
-
             max_units = remaining // value
 
             inp = self.query_one("#buy_input", Input)
@@ -332,13 +342,7 @@ Abilities: {abilities}
             inp.value = str(max_units)
 
             # optionally auto-submit:
-            self.sub(
-                Input.Submitted(
-                    input=inp,
-                    value=str(max_units),
-                    validation_result=None
-                )
-            )
+            self.sub(Input.Submitted(input=inp, value=str(max_units), validation_result=None))
 
         def group_stats(self, units):
             if not units:
@@ -366,10 +370,7 @@ Abilities: {abilities}
                         ability = str(ability)
 
                         if ability not in ability_data:
-                            ability_data[ability] = {
-                                "count": 0,
-                                "total_level": 0
-                            }
+                            ability_data[ability] = {"count": 0, "total_level": 0}
 
                         ability_data[ability]["count"] += 1
                         ability_data[ability]["total_level"] += 1
@@ -380,10 +381,7 @@ Abilities: {abilities}
                         ability = str(ability)
 
                         if ability not in ability_data:
-                            ability_data[ability] = {
-                                "count": 0,
-                                "total_level": 0
-                            }
+                            ability_data[ability] = {"count": 0, "total_level": 0}
 
                         ability_data[ability]["count"] += 1
                         ability_data[ability]["total_level"] += level
@@ -397,18 +395,13 @@ Abilities: {abilities}
 
                 # sort by most common
                 sorted_abilities = sorted(
-                    ability_data.items(),
-                    key=lambda x: (-x[1]["count"], x[0])
+                    ability_data.items(), key=lambda x: (-x[1]["count"], x[0])
                 )
 
                 for ability, data in sorted_abilities:
                     avg_level = data["total_level"] / data["count"]
 
-                    ability_lines.append(
-                        f"{ability} "
-                        f"(Units: {data['count']}, "
-                        f"Lv: {avg_level:.1f})"
-                    )
+                    ability_lines.append(f"{ability} (Units: {data['count']}, Lv: {avg_level:.1f})")
 
                 abilities_str = "\n".join(ability_lines)
 
@@ -466,9 +459,7 @@ Abilities: {abilities}
                         color = get_faction_color(x)
 
                         # 🔹 Tier 2 header (bold + tinted)
-                        race = Troops.root.add(
-                            Text(x, style=f"bold {color}")
-                        )
+                        race = Troops.root.add(Text(x, style=f"bold {color}"))
                         race.data = ("tier2", x)
                         if x == nation or cre_dict[x].get("aainherits") == nation:
                             nation_race.append(race)
@@ -485,9 +476,7 @@ Abilities: {abilities}
 
                             style = unit_color if affordable else f"{unit_color} dim"
 
-                            warrior = race.add_leaf(
-                                Text(display, style=style)
-                            )
+                            warrior = race.add_leaf(Text(display, style=style))
 
                             warrior.data = ("shop", y)
 
@@ -497,7 +486,11 @@ Abilities: {abilities}
                         for r in nation_race:
                             r.expand_all()  # 🔥 auto-open favored nation
 
-                    yield Input(type="integer", placeholder="enter to add/remove", id="buy_input")
+                    yield Input(
+                        type="integer",
+                        placeholder="enter to add/remove",
+                        id="buy_input",
+                    )
                 with Vertical():
                     yield RichLog(id="stats_panel", markup=True, wrap=True, auto_scroll=False)
                     with Horizontal(id="values"):
@@ -527,7 +520,10 @@ Abilities: {abilities}
                         ("Power", "power"),
                         ("Accuracy", "accuracy"),
                         ("Health", "health"),
-                    ], prompt="Choose stat", id="search_stat")
+                    ],
+                    prompt="Choose stat",
+                    id="search_stat",
+                )
                 yield Input(placeholder="Enter number...", id="search_input")
                 results = DataTable(id="search_results")
                 results.add_column("Creature")
@@ -564,7 +560,6 @@ Abilities: {abilities}
             matches = []
 
             for key, data in cre_dict.items():
-
                 if not data.get("final", False):
                     continue
 
@@ -586,11 +581,7 @@ Abilities: {abilities}
             table.clear()
 
             for _, key, value in best:
-
-                display = cre_dict[key].get(
-                    "display_name",
-                    cre_dict[key]["name"]
-                )
+                display = cre_dict[key].get("display_name", cre_dict[key]["name"])
 
                 table.add_row(display, str(value))
 
@@ -689,11 +680,7 @@ Abilities: {abilities}
             before = self.purchased_team.get(cre, 0)
 
             self.cur_val = add_cretures(
-                cre,
-                submitted,
-                self.tot_val,
-                self.cur_val,
-                self.purchased_team
+                cre, submitted, self.tot_val, self.cur_val, self.purchased_team
             )
 
             actual_added = self.purchased_team.get(cre, 0) - before
@@ -703,7 +690,7 @@ Abilities: {abilities}
                     f"Only bought {actual_added} (not enough gold)",
                     title="Not Enough Money",
                     timeout=8,
-                    severity="warning"
+                    severity="warning",
                 )
 
             # 🔥 rebuild right-side table
@@ -769,7 +756,6 @@ Abilities: {abilities}
 
             if kind != "shop":
                 self.query_one("#buy_input", Input).clear()
-
 
     hi = Team_Pick(tot_value=tot_value, current_team=current_team)
     result = hi.run()

@@ -16,14 +16,13 @@ from simwars.model.real_creatures import tier2
 
 TOTAL_VALUE = 1000000000000
 
-ENEMY_ARMY = {
-    "MordorOrcSword": 0
-}
+ENEMY_ARMY = {"MordorOrcSword": 0}
 
 
 # -------------------------
 # XP LEVELING
 # -------------------------
+
 
 def level_unit(unit, target_level, num_unit):
     """
@@ -44,6 +43,7 @@ def apply_levels(team, level_map):
 # -------------------------
 # LEVEL INPUT
 # -------------------------
+
 
 def choose_levels(team_set):
     """
@@ -78,6 +78,7 @@ def choose_levels(team_set):
 # BUILD ENEMY
 # -------------------------
 
+
 def build_enemy():
     team = set()
     ca.teamadd(team, ENEMY_ARMY)
@@ -89,16 +90,11 @@ def build_enemy():
 # -------------------------
 
 if __name__ == "__main__":
-
     # -------------------------
     # TEAM UI
     # -------------------------
 
-    player_team, remaining = team_ui(
-        tot_value=TOTAL_VALUE,
-        tier2=tier2,
-        current_team=None
-    )
+    player_team, remaining = team_ui(tot_value=TOTAL_VALUE, tier2=tier2, current_team=None)
 
     if not player_team:
         print("No army selected.")
@@ -131,19 +127,15 @@ if __name__ == "__main__":
         0,
         enemy_team,
         0,
-        stat=True,     # ✅ plots enabled
-        sleep=True,     # ✅ animation timing
+        stat=True,  # ✅ plots enabled
+        sleep=True,  # ✅ animation timing
         xp=0,
-        plot=True
+        plot=True,
     )
 
     show = input("Do you want to see your units? (y/n) ")
     if show == "y":
-        team_ui(
-        tot_value=0,
-        tier2=tier2,
-        current_team=result[0]
-        )
+        team_ui(tot_value=0, tier2=tier2, current_team=result[0])
 
     team_dict = [x.to_dict() for x in player_team]
     with open(DATA_DIR / "saved_team.json", "w") as f:

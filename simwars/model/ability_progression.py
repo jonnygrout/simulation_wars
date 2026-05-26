@@ -10,7 +10,6 @@ bonus_keys = (
     "control_chance_bonus",
     "debuff_stack_bonus",
     "extra_attack_chance_bonus",
-
     "priority_damage_bonus",
     "armor_ignore_bonus",
     "mass_control_bonus",
@@ -32,14 +31,44 @@ bonus_keys = (
     "armor_shred_bonus",
 )
 
-crowd_control_abilities = ["terror", "dread", "cleave", "explode", "splash", "formation_break"]
-tough_abilities = ["disengage", "soul_harvest", "thorns", "block", "fear", "lifesteal", "shieldwall", "unyielding", "reincarnate", "regenerate", "fortify"]
-damaging_abilities = ["duelist", "chain_attack", "revenge", "double_strike", "pierce", "crit", "berserk", "hunter", "warcry"]
+crowd_control_abilities = [
+    "terror",
+    "dread",
+    "cleave",
+    "explode",
+    "splash",
+    "formation_break",
+]
+tough_abilities = [
+    "disengage",
+    "soul_harvest",
+    "thorns",
+    "block",
+    "fear",
+    "lifesteal",
+    "shieldwall",
+    "unyielding",
+    "reincarnate",
+    "regenerate",
+    "fortify",
+]
+damaging_abilities = [
+    "duelist",
+    "chain_attack",
+    "revenge",
+    "double_strike",
+    "pierce",
+    "crit",
+    "berserk",
+    "hunter",
+    "warcry",
+]
 assassin_abilities = ["assassinate", "headhunter", "soul_harvest", "disengage"]
 crowd_control_factions = ["Ringwraith", "Troll", "Ents"]
 tough_factions = ["Gondorian", "MountainDwarf", "UrukHai"]
 damaging_factions = ["BlackNumenorean", "Eldar", "HighElf", "VolcanoDwarf", "WoodElf"]
 assassin_factions = ["BlackNumenorean", "WoodElf", "Dunedain", "Ringwraith"]
+
 
 def get_synergy_bonus(unit):
     bonuses = defaultdict(int)

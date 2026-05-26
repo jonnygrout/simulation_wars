@@ -5,8 +5,10 @@
 
 import plotext as plt
 from collections import defaultdict
+
 vertical = False
 changed_vertical = False
+
 
 def pad(x):
     return int(x * 1.1) + 1
@@ -30,18 +32,21 @@ def init_plot_state(team1, team2):
         "t1names": t1names,
         "t2names": t2names,
         "labels": [f"1: {n}" for n in t1names] + [f"2: {n}" for n in t2names],
-
         "rounds": [],
-        "b1hc": [], "b2hc": [],
-        "b1dc": [], "b2dc": [],
-        "b1nc": [], "b2nc": [],
-        "b1adc": [], "b2adc": [],
-        "b1vc": [], "b2vc": [],
-
+        "b1hc": [],
+        "b2hc": [],
+        "b1dc": [],
+        "b2dc": [],
+        "b1nc": [],
+        "b2nc": [],
+        "b1adc": [],
+        "b2adc": [],
+        "b1vc": [],
+        "b2vc": [],
         "max_health": 1,
         "max_damage": 1,
         "max_units": 1,
-        "max_value": 1
+        "max_value": 1,
     }
 
     return state
@@ -52,7 +57,7 @@ def update_plots(state, team1, team2, t1d, t2d):
     t1names = state["t1names"]
     t2names = state["t2names"]
     if not changed_vertical:
-        name_number = len(t1names)+len(t2names)
+        name_number = len(t1names) + len(t2names)
         if name_number > 15:
             vertical = True
         changed_vertical = True
@@ -60,13 +65,13 @@ def update_plots(state, team1, team2, t1d, t2d):
     team1_groups = group_by_name(team1)
     team2_groups = group_by_name(team2)
 
-    bar_h  = [sum(u.health for u in team1_groups[n]) for n in t1names]
-    bar_d  = [sum(u.power  for u in team1_groups[n]) for n in t1names]
-    bar_n  = [len(team1_groups[n]) for n in t1names]
-    bar_v  = [sum(u.value for u in team1_groups[n]) for n in t1names]
+    bar_h = [sum(u.health for u in team1_groups[n]) for n in t1names]
+    bar_d = [sum(u.power for u in team1_groups[n]) for n in t1names]
+    bar_n = [len(team1_groups[n]) for n in t1names]
+    bar_v = [sum(u.value for u in team1_groups[n]) for n in t1names]
 
     bar_h2 = [sum(u.health for u in team2_groups[n]) for n in t2names]
-    bar_d2 = [sum(u.power  for u in team2_groups[n]) for n in t2names]
+    bar_d2 = [sum(u.power for u in team2_groups[n]) for n in t2names]
     bar_n2 = [len(team2_groups[n]) for n in t2names]
     bar_v2 = [sum(u.value for u in team2_groups[n]) for n in t2names]
 
@@ -90,8 +95,8 @@ def update_plots(state, team1, team2, t1d, t2d):
 
     state["max_health"] = max(state["max_health"], sum(bar_h), sum(bar_h2))
     state["max_damage"] = max(state["max_damage"], sum(bar_d), sum(bar_d2))
-    state["max_units"]  = max(state["max_units"], sum(bar_n), sum(bar_n2))
-    state["max_value"]  = max(state["max_value"], sum(bar_v), sum(bar_v2))
+    state["max_units"] = max(state["max_units"], sum(bar_n), sum(bar_n2))
+    state["max_value"] = max(state["max_value"], sum(bar_v), sum(bar_v2))
 
     # rendering
     plt.clear_data()

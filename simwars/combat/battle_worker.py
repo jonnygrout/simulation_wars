@@ -1,8 +1,10 @@
 import simwars.model.crea_asbly as ca
 import simwars.combat.battlesim as bs
 
+
 def team_remaining_health(team):
     return sum(max(0, getattr(u, "health", 0)) for u in team)
+
 
 def run_one_battle(args):
     team1_dict, team2_dict = args

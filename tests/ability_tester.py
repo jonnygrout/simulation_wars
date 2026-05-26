@@ -18,7 +18,7 @@ TEST_SELECTION = [
     "HighElfSwords",
     "MordorOrcSword",
     "UrukHaiSpear",
-    "WoodElfSwords"
+    "WoodElfSwords",
 ]
 
 unit_balance_offsets = {
@@ -27,7 +27,7 @@ unit_balance_offsets = {
     "MountainDwarfAxe": 72.8,
     "MountainDwarfChariot": 2,
     "UrukHaiSpear": 35.0,
-    "WoodElfSwords": 41
+    "WoodElfSwords": 41,
 }
 
 # -----------------------------------
@@ -87,7 +87,7 @@ for ability in ABILITY_POOL:
         FULL_TEST,
         units,
         baselines,
-        change_dict=unit_balance_offsets
+        change_dict=unit_balance_offsets,
     )
 
     avg_change = round(sum(changes) / len(changes) if changes else 0, 1)

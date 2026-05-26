@@ -1,7 +1,17 @@
 from collections import Counter
 import statistics
+
+
 # sort by display_name
-def stats(winteam:set, winteamf:set, rond:int, table_level:int, perc_level:int, winteamh:int, loseteam:set):
+def stats(
+    winteam: set,
+    winteamf: set,
+    rond: int,
+    table_level: int,
+    perc_level: int,
+    winteamh: int,
+    loseteam: set,
+):
 
     def tracker(team):
         return Counter(x.name for x in team)
@@ -62,7 +72,9 @@ def stats(winteam:set, winteamf:set, rond:int, table_level:int, perc_level:int, 
                 if not dead:
                     dead_units = [x for x in team_full if x.health <= 0]
                     for x in sorted(dead_units, key=lambda w: (w.name, w.kills), reverse=True):
-                        print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}")
+                        print(
+                            f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}"
+                        )
 
             else:
                 header = f"{'Creature':<{maxname}} | Number | Avg Life | Total Kills | Avg Kills | Avg Level"
@@ -76,7 +88,9 @@ def stats(winteam:set, winteamf:set, rond:int, table_level:int, perc_level:int, 
                     avg_kills = round(statistics.fmean(u.kills for u in units), 2)
                     avg_level = round(statistics.fmean(u.level for u in units))
 
-                    print(f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10} | {avg_level}")
+                    print(
+                        f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10} | {avg_level}"
+                    )
 
         high_tables(winteam, winteamf)
         print("")

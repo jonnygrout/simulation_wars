@@ -1,8 +1,9 @@
 from simwars.model.ability_progression import get_synergy_bonus
 from simwars.model.levels import level_up
 
+
 class Monster:
-    def __init__(self, data:dict):
+    def __init__(self, data: dict):
         self.inherits = data["aainherits"]
         self.name = data["name"]
         self.raw_value = data["value"]
@@ -39,7 +40,7 @@ class Monster:
         self.total_kills = 0
         self.synergies = get_synergy_bonus(self)
         if self.xp == 0:
-            for x in range(self.level-1):
+            for x in range(self.level - 1):
                 level_up(self, 1)
 
     def __repr__(self):
@@ -54,8 +55,14 @@ class Monster:
             level_up(self, num_unit)
 
     def xp_to_next(self):
-        return 21*(self.level**2) + 48*self.level + 70 + (self.value/45) + self.abilities.get("cleave", 0)*55
-    
+        return (
+            21 * (self.level**2)
+            + 48 * self.level
+            + 70
+            + (self.value / 45)
+            + self.abilities.get("cleave", 0) * 55
+        )
+
     def to_dict(self):
         return {
             "aainherits": self.inherits,
@@ -80,5 +87,5 @@ class Monster:
             "level": self.level,
             "abilities": self.abilities,
             "display_name": self.display_name,
-            "base_name": self.base_name
+            "base_name": self.base_name,
         }

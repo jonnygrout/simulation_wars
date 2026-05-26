@@ -11,29 +11,41 @@ ability_levels = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44]
 oliphaunt_ability_levels = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38]
 LEVEL_UP_DEFAULTS = {}
 HEROES = [
-  "Húrin Thalion Lord of Dor-lómin",
-  "Túrin Turambar Lord of Dor-Cúarthol",
-  "Beleg Strongbow",
-  "King Fingolfin of the Noldor",
-  "Glorfindel Golden-Flower",
-  "Gil-galad",
-  "Durin the Deathless",
-  "Eorl the Young",
-  "Helm Hammerhand",
-  "Thorin Oakenshield",
-  "Witch-King of Angmar",
-  "Aragorn Telcontar",
-  "Legolas Greenleaf",
-  "King Thranduil of Mirkwood",
-  "Fangorn",
-  "Grond"]
+    "Húrin Thalion Lord of Dor-lómin",
+    "Túrin Turambar Lord of Dor-Cúarthol",
+    "Beleg Strongbow",
+    "King Fingolfin of the Noldor",
+    "Glorfindel Golden-Flower",
+    "Gil-galad",
+    "Durin the Deathless",
+    "Eorl the Young",
+    "Helm Hammerhand",
+    "Thorin Oakenshield",
+    "Witch-King of Angmar",
+    "Aragorn Telcontar",
+    "Legolas Greenleaf",
+    "King Thranduil of Mirkwood",
+    "Fangorn",
+    "Grond",
+]
+
 
 def level_melee_unit(unit):
     level_dict = {"tough": 0, "crowd_control": 0, "damaging": 0}
-    level_function_dict = {"tough": level_tough_melee, "crowd_control": level_crowd_control_melee, "damaging": level_damaging_melee}
-    level_dict["crowd_control"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities])
-    level_dict["tough"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.tough_abilities])
-    level_dict["damaging"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities])
+    level_function_dict = {
+        "tough": level_tough_melee,
+        "crowd_control": level_crowd_control_melee,
+        "damaging": level_damaging_melee,
+    }
+    level_dict["crowd_control"] += sum(
+        [unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities]
+    )
+    level_dict["tough"] += sum(
+        [unit.abilities[x] for x in unit.abilities if x in ap.tough_abilities]
+    )
+    level_dict["damaging"] += sum(
+        [unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities]
+    )
     level_dict["crowd_control"] += len([x for x in ap.crowd_control_factions if x == unit.inherits])
     level_dict["tough"] += len([x for x in ap.tough_factions if x == unit.inherits])
     level_dict["damaging"] += len([x for x in ap.damaging_factions if x == unit.inherits])
@@ -41,25 +53,47 @@ def level_melee_unit(unit):
     best_path = level_function_dict[best_path]
     best_path(unit)
 
+
 def level_ranged_unit(unit):
     level_dict = {"assassin": 0, "crowd_control": 0, "damaging": 0}
-    level_function_dict = {"damaging": level_damaging_ranged, "assassin": level_assassin_ranged, "crowd_control": level_crowd_control_ranged}
-    level_dict["crowd_control"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities])
-    level_dict["assassin"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.assassin_abilities])
-    level_dict["damaging"] += sum([unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities])
-    level_dict["crowd_control"] += 2*len([x for x in ap.crowd_control_factions if x == unit.inherits])
-    level_dict["assassin"] += 2*len([x for x in ap.assassin_factions if x == unit.inherits])
-    level_dict["damaging"] += 2*len([x for x in ap.damaging_factions if x == unit.inherits])
+    level_function_dict = {
+        "damaging": level_damaging_ranged,
+        "assassin": level_assassin_ranged,
+        "crowd_control": level_crowd_control_ranged,
+    }
+    level_dict["crowd_control"] += sum(
+        [unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities]
+    )
+    level_dict["assassin"] += sum(
+        [unit.abilities[x] for x in unit.abilities if x in ap.assassin_abilities]
+    )
+    level_dict["damaging"] += sum(
+        [unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities]
+    )
+    level_dict["crowd_control"] += 2 * len(
+        [x for x in ap.crowd_control_factions if x == unit.inherits]
+    )
+    level_dict["assassin"] += 2 * len([x for x in ap.assassin_factions if x == unit.inherits])
+    level_dict["damaging"] += 2 * len([x for x in ap.damaging_factions if x == unit.inherits])
     best_path = max(level_dict, key=level_dict.get)
     best_path = level_function_dict[best_path]
     best_path(unit)
+
 
 def namer(unit):
     global HEROES
     if "Oliphaunt" in unit.name:
         unit.name = oliphaunt_advancement(unit)
         return
-    prefix = {4: "Veteran", 8: "Epic", 12: "Elite", 16: "Master", 20: "Legendary", 24: "Ancient", 28: "Mythic"}
+    prefix = {
+        4: "Veteran",
+        8: "Epic",
+        12: "Elite",
+        16: "Master",
+        20: "Legendary",
+        24: "Ancient",
+        28: "Mythic",
+    }
 
     if unit.level in prefix:
         unit.display_name = prefix[unit.level] + " " + unit.name
@@ -72,7 +106,12 @@ def namer(unit):
             unit.name = unit.name + input(f"What do you want {unit.display_name}'s sirname to be? ")
             unit.display_name = prefix[unit.level] + " " + unit.name
         if unit.level == 28:
-            unit.display_name = prefix[unit.level] + " " + unit.name + input(f"What do you want {unit.display_name}'s title to be? ")
+            unit.display_name = (
+                prefix[unit.level]
+                + " "
+                + unit.name
+                + input(f"What do you want {unit.display_name}'s title to be? ")
+            )
 
     if unit.level == 20:
         if unit.name not in HEROES:
@@ -91,7 +130,10 @@ def namer(unit):
     if unit.level == 28:
         with open(DATA_DIR / "titles.json", "r") as cre_file:
             titles = json.load(cre_file)
-        unit.display_name = prefix[unit.level] + " " + unit.name + " " + random.choice(titles[unit.base_name])
+        unit.display_name = (
+            prefix[unit.level] + " " + unit.name + " " + random.choice(titles[unit.base_name])
+        )
+
 
 def oliphaunt_advancement(oli):
     oli.is_hero = True
@@ -109,6 +151,7 @@ def oliphaunt_advancement(oli):
         oli.name = "Transcendent Oliphaunt"
     return oli.name
 
+
 def hero_powers(hero) -> bool:
     hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
     for x in hero_abilities:
@@ -118,7 +161,8 @@ def hero_powers(hero) -> bool:
             return True
     return False
 
-def level_up(unit, num_unit:int):
+
+def level_up(unit, num_unit: int):
     global LEVEL_UP_DEFAULTS
     unit.level += 1
 
@@ -136,10 +180,11 @@ def level_up(unit, num_unit:int):
         for x in pickable:
             if x in cant_pick and x not in unit.abilities:
                 del pickable_abilities[x]
-        ability_level = round(max(random.randint(0, 8) + unit.level*3 + unit.value/100, 11))
+        ability_level = round(max(random.randint(0, 8) + unit.level * 3 + unit.value / 100, 11))
         ability_prices = {
-        ability: round(value + 5*(unit.abilities.get(ability, 0)+1), 1)
-        for ability, value in pickable_abilities.items()}
+            ability: round(value + 5 * (unit.abilities.get(ability, 0) + 1), 1)
+            for ability, value in pickable_abilities.items()
+        }
         nono = []
         for x in ability_prices:
             if unit.abilities.get(x, 0) >= 5:
@@ -148,7 +193,7 @@ def level_up(unit, num_unit:int):
             del ability_prices[x]
         can_choose = "focus"
         if unit.value < 200 and num_unit < 3:
-            #Auto choose of the highest level
+            # Auto choose of the highest level
             maxv = 0
             for x in ability_prices:
                 if ability_level >= ability_prices[x] > maxv:
@@ -159,7 +204,7 @@ def level_up(unit, num_unit:int):
                 unit.abilities[can_choose] = 1
                 unit.synergies = get_synergy_bonus(unit)
         else:
-            #custom choose
+            # custom choose
             print(f"{unit.display_name} currently has {unit.abilities}")
             key = (unit.base_name, unit.level)
 
@@ -167,7 +212,6 @@ def level_up(unit, num_unit:int):
             # Existing default
             # -----------------------------
             if key in LEVEL_UP_DEFAULTS:
-
                 ad_abi = LEVEL_UP_DEFAULTS[key]
 
                 print(f"Using saved upgrade: {ad_abi}")
@@ -176,20 +220,14 @@ def level_up(unit, num_unit:int):
             # Manual choose
             # -----------------------------
             else:
-                ad_abi = pick_abilities(
-                    ability_prices,
-                    ability_level,
-                    unit.abilities
-                )
+                ad_abi = pick_abilities(ability_prices, ability_level, unit.abilities)
 
                 # -----------------------------
                 # Ask to save if many exist
                 # -----------------------------
                 if num_unit >= 3:
-
                     save = input(
-                        f"Save {ad_abi} as default for "
-                        f"{unit.base_name} level {unit.level}? (y/n): "
+                        f"Save {ad_abi} as default for {unit.base_name} level {unit.level}? (y/n): "
                     ).lower()
 
                     if save == "y":
@@ -200,7 +238,6 @@ def level_up(unit, num_unit:int):
                 else:
                     unit.abilities[x] = 1
                     unit.synergies = get_synergy_bonus(unit)
-
 
     # 🔥 scaling (tweak later)
     if unit.ranged is False:
@@ -216,6 +253,7 @@ def level_up(unit, num_unit:int):
 # -----------------------------
 # MELEE PATHS
 # -----------------------------
+
 
 def level_crowd_control_melee(unit):
     # Focuses on raw power and health
@@ -277,6 +315,7 @@ def level_damaging_melee(unit):
 # -----------------------------
 # RANGED PATHS
 # -----------------------------
+
 
 def level_crowd_control_ranged(unit):
     # Focuses on damage and attacks

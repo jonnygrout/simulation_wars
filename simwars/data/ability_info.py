@@ -1,5 +1,4 @@
 ABILITY_INFO = {
-
     # -------------------------
     # BURST DAMAGE
     # -------------------------
@@ -11,7 +10,6 @@ ABILITY_INFO = {
     "pierce": "Partially ignores enemy armor.",
     "hunter": "Deals more damage to wounded enemies.",
     "charge": "Deal more damage every couple rounds.",
-
     # -------------------------
     # CONTROL / DEBUFFS
     # -------------------------
@@ -23,7 +21,6 @@ ABILITY_INFO = {
     "cripple": "Reduces enemy power.",
     "armor_break": "Reduces enemy armor.",
     "warcry": "Buffs nearby allies and removes stun.",
-
     # -------------------------
     # TANK / DEFENSE
     # -------------------------
@@ -32,7 +29,6 @@ ABILITY_INFO = {
     "regenerate": "Heals over time.",
     "thorns": "Reflects damage to attackers.",
     "deflect": "Decreases ranged's ability to hit.",
-
     # -------------------------
     # SUSTAIN / SNOWBALL
     # -------------------------
@@ -41,7 +37,6 @@ ABILITY_INFO = {
     "revenge": "Gains power when hit.",
     "soul_harvest": "Heals on kill.",
     "reincarnate": "Revives once at reduced health.",
-
     # -------------------------
     # AOE / CLEAVE
     # -------------------------
@@ -49,13 +44,11 @@ ABILITY_INFO = {
     "splash": "Deals partial damage to nearby enemies.",
     "explode": "On death, damages nearby enemies.",
     "formation_break": "Randomly removes enemy units from larger formation.",
-
     # -------------------------
     # MOBILITY / TEMPO
     # -------------------------
     "chain_attack": "Chance to grant extra attack actions on kill.",
     "disengage": "Leaves frontline when low health.",
-
     # -------------------------
     # SPECIAL / ELITE
     # -------------------------

@@ -30,9 +30,7 @@ BASELINES = [
 TRIALS = 12
 
 # fixed frontline so ranged behaves fairly
-FRONTLINE_SUPPORT = {
-    "MordorOrcSword": 1.5
-}
+FRONTLINE_SUPPORT = {"MordorOrcSword": 1.5}
 
 
 def is_ranged(unit, full, list):
@@ -52,6 +50,7 @@ def is_ranged(unit, full, list):
 # SIMULATION
 # -------------------------
 
+
 def simulate(team1, team2, trials=TRIALS):
     total = 0
 
@@ -67,6 +66,7 @@ def simulate(team1, team2, trials=TRIALS):
 # -------------------------
 # CORE BALANCER (HP BASED)
 # -------------------------
+
 
 def find_equilibrium(unit, raw, full, base_name, base_n):
 
@@ -108,18 +108,12 @@ def find_equilibrium(unit, raw, full, base_name, base_n):
 # VALUE CALCULATION
 # -------------------------
 
+
 def evaluate_unit(raw, unit, full, baselines):
     estimates = []
 
     for base_name, base_n in baselines:
-
-        needed = find_equilibrium(
-            unit,
-            raw,
-            full,
-            base_name,
-            base_n
-        )
+        needed = find_equilibrium(unit, raw, full, base_name, base_n)
 
         base_value = raw[base_name]["value"]
 
@@ -137,7 +131,6 @@ def evaluate_unit(raw, unit, full, baselines):
 # -------------------------
 
 if __name__ == "__main__":
-
     with open(DATA_DIR / "creatures.json", "r") as f:
         raw = json.load(f)
 
@@ -146,7 +139,6 @@ if __name__ == "__main__":
     results = {}
     test = ["Beleg", "LegolasGreenleaf"]
     for unit in raw:
-
         if not is_ranged(unit, full, test):
             continue
 
@@ -155,14 +147,7 @@ if __name__ == "__main__":
         estimates = []
 
         for base_name, base_n in BASELINES:
-
-            needed = find_equilibrium(
-                unit,
-                raw,
-                full,
-                base_name,
-                base_n
-            )
+            needed = find_equilibrium(unit, raw, full, base_name, base_n)
 
             base_value = raw[base_name]["value"]
             value = (base_n / max(needed, 1)) * base_value

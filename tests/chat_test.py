@@ -16,6 +16,7 @@ from simwars.paths import DATA_DIR
 # DATA LOADING HELPERS
 # -------------------------------
 
+
 def resolve_units(selection, raw_dict, full_dict):
     """
     selection can be:
@@ -44,20 +45,23 @@ def resolve_units(selection, raw_dict, full_dict):
 
     return sorted(units)
 
+
 def get_subunits_of(parent_name, raw_dict, full_dict):
     return [
-        k for k, v in raw_dict.items()
+        k
+        for k, v in raw_dict.items()
         if v.get("aainherits") == parent_name
         and full_dict[k].get("final", False)
         and not full_dict[k].get("ranged", False)
-        ]
+    ]
+
 
 # -------------------------------
 # CORE SIMULATION (CLEAN)
 # -------------------------------
 
-def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test):
 
+def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test):
 
     a = ca.teamadd(set(), {unit_a: n_a}, full_base)  # baseline stats
     b = ca.teamadd(set(), {unit_b: max(n_b, 1)}, full_test)  # test stats
@@ -74,6 +78,8 @@ def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test):
 # BALANCE SOLVER (FIXED)
 # -------------------------------
 SIM_CACHE = {}
+
+
 def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_test):
 
     def score(n_b):
@@ -85,14 +91,22 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
         total = 0
         trials = 12
         for i in range(trials):
-            total += simulate_once(unit_a, unit_b, base_n, n_b, seed=i, full_base=full_base, full_test=full_test)
+            total += simulate_once(
+                unit_a,
+                unit_b,
+                base_n,
+                n_b,
+                seed=i,
+                full_base=full_base,
+                full_test=full_test,
+            )
 
             if i >= 2:
                 avg = total / (i + 1)
 
                 if abs(avg) > 0.05:
                     return avg
-                
+
                 if abs(avg) < 0.08:
                     trials = 15
 
@@ -105,11 +119,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
     high = base_n * 10
     high = max(
         10,
-        round(
-            (base_n * full_test[unit_a]["value"])
-            / max(full_test[unit_b]["value"], 1)
-            * 3
-        )
+        round((base_n * full_test[unit_a]["value"]) / max(full_test[unit_b]["value"], 1) * 3),
     )
 
     best = high
@@ -136,6 +146,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 # VALUE ESTIMATION (FIXED)
 # -------------------------------
 
+
 def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
     estimates = []
 
@@ -146,7 +157,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
             base_count,
             raw_base[base_name]["value"],  # 👈 baseline value comes from baseline file
             full_base,
-            full_test
+            full_test,
         )
 
         if needed <= 0:
@@ -162,30 +173,28 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 # MAIN BALANCER
 # -------------------------------
 
+
 def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, change_dict={}):
-    
+
     results = {}
     changes = []
 
     for unit in units:
-
         print(f"Balancing {unit}...", end=" ")
 
-        value = evaluate_unit(
-            raw_base,
-            raw_test,
-            unit,
-            baselines,
-            full_base,
-            full_test
-        )
+        value = evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test)
 
         results[unit] = round(value)
-        #How much value change is there per 100 units of value
-        change = round(((results[unit] - raw_test[unit]['value']) - change_dict.get(unit, 0)) / (raw_test[unit]['value']/100))
+        # How much value change is there per 100 units of value
+        change = round(
+            ((results[unit] - raw_test[unit]["value"]) - change_dict.get(unit, 0))
+            / (raw_test[unit]["value"] / 100)
+        )
         changes.append(change)
 
-        print(f"{results[unit]}   |   {round(results[unit]/100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}")
+        print(
+            f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}"
+        )
 
     return results, changes
 
@@ -207,7 +216,27 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ['BlackNumenorean', 'Dunedain', 'Edain', 'Eldar', 'Ents', 'Eorlingas', 'Goblin', 'Gondorian', 'Haradrim', 'HighElf', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Troll', 'UrukHai', 'VolcanoDwarf', 'Wizard', 'WoodElf']
+    TEST_SELECTION = [
+        "BlackNumenorean",
+        "Dunedain",
+        "Edain",
+        "Eldar",
+        "Ents",
+        "Eorlingas",
+        "Goblin",
+        "Gondorian",
+        "Haradrim",
+        "HighElf",
+        "MordorOrc",
+        "MountainDwarf",
+        "Numenorean",
+        "Ringwraith",
+        "Troll",
+        "UrukHai",
+        "VolcanoDwarf",
+        "Wizard",
+        "WoodElf",
+    ]
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
@@ -217,17 +246,10 @@ if __name__ == "__main__":
         ("HillTroll", 1000),
         ("UrukHaiSpear", 400),
         ("NumenoreanSword", 2000),
-        ("HighElfCaptain", 1200)
+        ("HighElfCaptain", 1200),
     ]
 
-    results, changes = run_balancer(
-        raw_base,
-        raw_test,
-        FULL_BASE,
-        FULL_TEST,
-        units,
-        baselines
-    )
+    results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines)
     # -------------------------------
     # SAVE RESULTS TO JSON
     # -------------------------------
