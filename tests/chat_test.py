@@ -137,7 +137,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
         else:
             high = mid - 1
 
-        best = int(round(mid))
+        best = round(mid)
 
     return best
 
@@ -174,7 +174,9 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 # -------------------------------
 
 
-def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, change_dict={}):
+def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, change_dict=None):
+    if change_dict is None:
+        change_dict = {}
 
     results = {}
     changes = []

@@ -18,10 +18,7 @@ def setup_ability(ctx, ability, unit=False):
 
 def ability_runner(attacker, ctx, dict, defender=False, unit=False):
     for ability in attacker.abilities:
-        if not defender:
-            func = dict.get(ability)
-        else:
-            func = dict.get(f"defender:{ability}")
+        func = dict.get(ability) if not defender else dict.get(f"defender:{ability}")
 
         if func:
             func(ctx)
@@ -402,7 +399,7 @@ def fear(ctx):
 
 @on_hit("crit")
 def crit(ctx):
-    attacker, target, crit_level = setup_ability(ctx, "crit")
+    attacker, _target, crit_level = setup_ability(ctx, "crit")
     crit_damage = 1.35 + crit_level / 5 + attacker.synergies["crit_multiplier_bonus"]
     if random.random() < 0.1 + crit_level / 10:
         ctx.value = int(ctx.value * crit_damage)
@@ -434,7 +431,7 @@ def armor_break(ctx):
 
 @on_hit("slow")
 def slow(ctx):
-    attacker, target, slow_level = setup_ability(ctx, "slow")
+    _attacker, target, slow_level = setup_ability(ctx, "slow")
     target.accuracy = max(0, target.accuracy - slow_level)
 
 
@@ -472,7 +469,7 @@ def splash(ctx):
 
 @on_hit("defender:berserk")
 def berserk(ctx):
-    attacker, target, berserk_level = setup_ability(ctx, "berserk")
+    _attacker, target, berserk_level = setup_ability(ctx, "berserk")
     if random.random() < 0.35 + berserk_level / 7:
         target.attack_counter += (
             1 + round(berserk_level / 4) + target.synergies["berserk_attack_bonus"]
@@ -481,7 +478,7 @@ def berserk(ctx):
 
 @on_hit("defender:block")
 def block(ctx):
-    attacker, target, block_level = setup_ability(ctx, "block")
+    _attacker, target, block_level = setup_ability(ctx, "block")
     if random.random() < 0.15 + block_level / 7 + target.synergies["block_bonus"]:
         ctx.value = int(ctx.value * (0.63 - block_level / 10))
 
@@ -513,7 +510,7 @@ def thorns(ctx):
 
 @on_hit("defender:unyielding")
 def unyielding(ctx):
-    attacker, target, unyielding_level = setup_ability(ctx, "unyielding")
+    _attacker, target, unyielding_level = setup_ability(ctx, "unyielding")
     if ctx.value >= target.health and random.random() < 0.3 + unyielding_level / 7:
         ctx.value = target.health + 1 - unyielding_level * 2
         add_event(
@@ -559,7 +556,7 @@ def assassinate_attack(ctx):
 
 @on_turn_start("necromancy")
 def necromancy(ctx):
-    unit, necromancy_level = setup_ability(ctx, "necromancy", unit=ctx.unit)
+    _unit, necromancy_level = setup_ability(ctx, "necromancy", unit=ctx.unit)
     if random.random() < 0.1 + necromancy_level / 7:
         new_units = ca.teamadd(set(), {"UndeadSlave": 1}, cre_dict)
         ctx.friendly_team.update(new_units)

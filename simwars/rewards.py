@@ -2,7 +2,7 @@ import simwars.model.crea_asbly as ca
 
 
 def reward_xp(player_team, enemy_team):
-    base_xp = int(round(float(ca.test_team(enemy_team)) ** 0.6))
+    base_xp = round(float(ca.test_team(enemy_team)) ** 0.6)
     base_xp = max(base_xp, 5)
 
     for unit in player_team:

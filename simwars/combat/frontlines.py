@@ -102,7 +102,7 @@ def compute_frontlines(team1_front, team2_front, team1, team2, maxi, Chokepoint=
     # --- override rules (small teams break formations) ---
 
     if t2n <= 4:
-        t1_maxi = int(t2n * 7)  # mid of 6–8x
+        t1_maxi = int(t2n * 7)  # mid of 6-8x
     elif t2n < 15:
         t1_maxi = round(t2n * 2.5)
 

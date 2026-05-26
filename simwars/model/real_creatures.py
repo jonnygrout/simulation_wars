@@ -25,9 +25,8 @@ def inherit(creature: str, data: dict[str, dict]) -> dict:
 def tier2_maker(cre_dict: dict[str, dict]) -> list:
     tier2 = set()
     for x in cre_dict:
-        if cre_dict[x]["final"] is True:
-            if cre_dict[x]["aainherits"]:
-                tier2.add(cre_dict[x]["aainherits"])
+        if cre_dict[x]["final"] is True and cre_dict[x]["aainherits"]:
+            tier2.add(cre_dict[x]["aainherits"])
     tier2.discard("HaradrimMumakil")
     return sorted(tier2)
 

@@ -33,8 +33,8 @@ def start_turn(
     if stunned:
         attacker.attacked = True
         attacker.attack_counter = 0
-        return True
-    return False
+        return True, adset, ddset
+    return False, adset, ddset
 
 
 def update_kills(team):
@@ -59,7 +59,7 @@ def damage(attacker, defender) -> int:
     return dam
 
 
-def check_dead(team: set, team_f: set, teamd: set = None, guy=None) -> tuple[set, set]:
+def check_dead(team: set, team_f: set, teamd: set | None = None, guy=None) -> tuple[set, set]:
     if teamd is None:
         teamd = set()
     if guy:
@@ -84,7 +84,7 @@ def attack(
     round_logs,
     rond: int,
     damage_events: list,
-    ranged_size: int = None,
+    ranged_size: int | None = None,
     narrate: bool = False,
 ) -> tuple[int, set, set]:
     randint = random.randint
@@ -204,9 +204,9 @@ def melee_attack(
     t1a = random.choice(valid1)
     t2a = random.choice(valid2)
     if t1a.attacked is False:
-        start_turn(t1a, t1dead, t2dead, t2_f, t1_f, round_logs, rond)
+        _dum, t1dead, t2dead = start_turn(t1a, t1dead, t2dead, t2_f, t1_f, round_logs, rond)
     if t2a.attacked is False:
-        start_turn(t2a, t2dead, t1dead, t1_f, t2_f, round_logs, rond)
+        _dum, t2dead, t1dead = start_turn(t2a, t2dead, t1dead, t1_f, t2_f, round_logs, rond)
     if t1aa:
         t1a = t1aa
     if t2aa:
@@ -219,7 +219,7 @@ def melee_attack(
         t2a.first = True
         t1a.first = False
 
-    for x in range(max(max(t1a.attack_counter, t2a.attack_counter), 1)):
+    for _x in range(max(max(t1a.attack_counter, t2a.attack_counter), 1)):
         if t1a.health <= 0 or t2a.health <= 0:
             break
         if t1a.first is True:
@@ -313,7 +313,8 @@ def ranged_team_attack(
     if not alive:
         return atdead, tdead
     for attacker in arange:
-        if start_turn(attacker, atdead, tdead, dteam, ateam, round_logs, rond):
+        stun, atdead, tdead = start_turn(attacker, atdead, tdead, dteam, ateam, round_logs, rond)
+        if stun:
             continue
         if rond % 4 != 1:
             continue
@@ -363,11 +364,11 @@ def simulate_battle(
     team1: set,
     team2: set,
     narration: bool = False,
-    Champion: bool = None,
+    Champion: bool | None = None,
     stats: bool = True,
     sleep: bool = True,
     xp: int = 0,
-    Chokepoint: int = None,
+    Chokepoint: int | None = None,
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
 
     # the actual battle

@@ -40,7 +40,7 @@ class Monster:
         self.total_kills = 0
         self.synergies = get_synergy_bonus(self)
         if self.xp == 0:
-            for x in range(self.level - 1):
+            for _x in range(self.level - 1):
                 level_up(self, 1)
 
     def __repr__(self):

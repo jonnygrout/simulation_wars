@@ -57,7 +57,7 @@ def team_ui(
 
     def teamadd(team: set, cre_num: dict, full_dict=cre_dict):
         for x in cre_num:
-            for y in range(cre_num[x]):
+            for _y in range(cre_num[x]):
                 team.add(Monster(inherit(x, full_dict)))
         if len([1 for z in team if z.name == "Mumakil"]) >= 2:
             team.add(Monster(inherit("Mumakil_baby", full_dict)))
@@ -101,7 +101,7 @@ def team_ui(
     def add_cretures(cre, num, tot, cur, team):
         team.setdefault(cre, 0)
         val = round(cre_dict[cre]["value"], -1)
-        for x in range(num):
+        for _x in range(num):
             if val + cur <= tot:
                 team[cre] += 1
                 cur += val
@@ -233,8 +233,7 @@ Abilities: {abilities}
             ("1", "buy_one", "Buy 1"),
             ("2", "buy_ten", "Buy 10"),
             ("3", "buy_hundred", "Buy 100"),
-            ("4", "buy_max", "Buy Max"),
-        ]
+            ("4", "buy_max", "Buy Max"),]
         selected = "None"
         selected_node = None
         team = team_to_counts(current_team) if current_team else {}
@@ -566,9 +565,8 @@ Abilities: {abilities}
                 value = data.get(stat, 0)
 
                 # special rule for VALUE
-                if stat == "value":
-                    if value > target:
-                        continue
+                if stat == "value" and value > target:
+                    continue
 
                 diff = abs(value - target)
 

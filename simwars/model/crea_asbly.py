@@ -7,7 +7,7 @@ from simwars.model.battlestats import stats
 
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
     for x in cre_num:
-        for y in range(cre_num[x]):
+        for _y in range(cre_num[x]):
             team.add(Monster(inherit(x, full_dict)))
     if len([1 for z in team if z.name == "Mumakil"]) >= 2:
         team.add(Monster(inherit("Mumakil_baby", full_dict)))
@@ -38,8 +38,8 @@ def battlesetup(
     team1v: int,
     team2: set[Monster],
     team2v: int,
-    allowed: list = None,
-    forbidden: list = None,
+    allowed: list | None = None,
+    forbidden: list | None = None,
     plot: bool = True,
     stat: bool = True,
     sleep: bool = True,
