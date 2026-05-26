@@ -45,9 +45,7 @@ def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=
 
     # elites mostly survive
     for u in elites:
-        if u.is_hero:
-            new_team.add(u)
-        elif u.health > 0 and random.random() < keep_elite_ratio:
+        if u.is_hero or (u.health > 0 and random.random() < keep_elite_ratio):
             new_team.add(u)
 
     # weak units mostly die

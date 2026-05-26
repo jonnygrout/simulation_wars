@@ -33,7 +33,7 @@ def main():
         print("Invalid number.")
         return
 
-    with open(DATA_DIR / INPUT_FILE, "r") as f:
+    with open(DATA_DIR / INPUT_FILE) as f:
         data = json.load(f)
 
     scaled = scale_stat(data, factor, stat)

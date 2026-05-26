@@ -1,7 +1,7 @@
 import json
 from simwars.paths import DATA_DIR
 
-with open(DATA_DIR / "creatures.json", "r") as cre_file:
+with open(DATA_DIR / "creatures.json") as cre_file:
     cre_dict = json.load(cre_file)
 
 

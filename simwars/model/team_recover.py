@@ -5,7 +5,7 @@ import json
 
 def team_recover() -> set[Monster]:
     try:
-        with open(DATA_DIR / "saved_team.json", "r") as f:
+        with open(DATA_DIR / "saved_team.json") as f:
             team_data = json.load(f)
         team = set()
         for unit_data in team_data:

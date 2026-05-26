@@ -115,20 +115,20 @@ def namer(unit):
 
     if unit.level == 20:
         if unit.name not in HEROES:
-            with open(DATA_DIR / "names.json", "r") as cre_file:
+            with open(DATA_DIR / "names.json") as cre_file:
                 names = json.load(cre_file)
             unit.name = random.choice(names[unit.inherits])
             unit.display_name = prefix[unit.level] + " " + unit.name
             input(f"{unit.base_name} has become {unit.display_name}")
 
     if unit.level == 24:
-        with open(DATA_DIR / "sirnames.json", "r") as cre_file:
+        with open(DATA_DIR / "sirnames.json") as cre_file:
             sirnames = json.load(cre_file)
         unit.name = unit.name + " " + random.choice(sirnames[unit.base_name])
         unit.display_name = prefix[unit.level] + " " + unit.name
 
     if unit.level == 28:
-        with open(DATA_DIR / "titles.json", "r") as cre_file:
+        with open(DATA_DIR / "titles.json") as cre_file:
             titles = json.load(cre_file)
         unit.display_name = (
             prefix[unit.level] + " " + unit.name + " " + random.choice(titles[unit.base_name])
@@ -173,7 +173,7 @@ def level_up(unit, num_unit: int):
         if unit.is_hero is True:
             hero_powers(unit)
         pickable = app.ability_values
-        with open(DATA_DIR / "faction_abilities.json", "r") as cre_file:
+        with open(DATA_DIR / "faction_abilities.json") as cre_file:
             cant = json.load(cre_file)
         cant_pick = cant[unit.inherits]
         pickable_abilities = copy.copy(pickable)

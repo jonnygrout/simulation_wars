@@ -105,7 +105,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
     return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
 
 
-with open(DATA_DIR / "gamestages.json", "r") as f:
+with open(DATA_DIR / "gamestages.json") as f:
     gamestages = json.load(f)
 
 # tier 3 regions
