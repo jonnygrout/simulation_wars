@@ -211,14 +211,14 @@ def pierce(ctx):
 
 @on_attack("hunter")
 def hunter_target(ctx):
-    attacker, target, hunter_level = setup_ability(ctx, "hunter")
+    _attacker, target, hunter_level = setup_ability(ctx, "hunter")
     if target.health < target.max_health:
         ctx.value += hunter_level + 1
 
 
 @on_attack("assassinate")
 def assassinate_target(ctx):
-    attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
+    _attacker, _target, assassinate_level = setup_ability(ctx, "assassinate")
     if random.random() < 0.2 + assassinate_level / 7:
         targets = [x for x in ctx.enemy_team if x.health > 0]
         if targets:
@@ -227,21 +227,21 @@ def assassinate_target(ctx):
 
 @on_attack("duelist")
 def duelist_target(ctx):
-    attacker, target, duelist_level = setup_ability(ctx, "duelist")
+    attacker, _target, duelist_level = setup_ability(ctx, "duelist")
     if len(ctx.enemy_team) < 3 + duelist_level * 3:
         ctx.value += 1 + duelist_level + attacker.synergies["duelist_accuracy_bonus"]
 
 
 @on_attack("defender:deflect")
 def deflect(ctx):
-    attacker, target, deflect_level = setup_ability(ctx, "deflect")
+    attacker, _target, deflect_level = setup_ability(ctx, "deflect")
     if attacker.ranged is True:
         ctx.value -= deflect_level
 
 
 @on_kill("soul_harvest")
 def soul_harvest(ctx):
-    attacker, target, soul_harvest_level = setup_ability(ctx, "soul_harvest")
+    attacker, _target, soul_harvest_level = setup_ability(ctx, "soul_harvest")
     attacker.health = min(
         attacker.health + soul_harvest_level + attacker.synergies["kill_heal_bonus"],
         attacker.max_health,
@@ -250,7 +250,7 @@ def soul_harvest(ctx):
 
 @on_kill("defender:reincarnate")
 def reincarnate(ctx):
-    attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate")
+    _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate")
     if target.reincarnated is True:
         return
     ctx.tar_dead.remove(target)
@@ -265,13 +265,11 @@ def reincarnate(ctx):
 
 @on_kill("defender:terror")
 def terror(ctx):
-    attacker, target, terror_level = setup_ability(ctx, "terror")
-    stun_count = 0
-    for x in ctx.friendly_team:
-        stun_count += 1
-        if stun_count == 2 + terror_level * 3 + target.synergies["mass_control_bonus"]:
+    _attacker, target, terror_level = setup_ability(ctx, "terror")
+    for i, unit in enumerate(ctx.friendly_team):
+        if i >= 2 + terror_level * 3 + target.synergies["mass_control_bonus"]:
             break
-        x.stunned_duration = 1 + round(terror_level / 2.5)
+        unit.stunned_duration = 1 + round(terror_level / 2.5)
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -281,7 +279,7 @@ def terror(ctx):
 
 @on_kill("chain_attack")
 def chain_attack(ctx):
-    attacker, target, chain_attack_level = setup_ability(ctx, "chain_attack")
+    attacker, _target, chain_attack_level = setup_ability(ctx, "chain_attack")
     if attacker.chained is False and random.random() < 0.5 + chain_attack_level / 10:
         attacker.attack_counter += 1 + attacker.synergies["chain_target_bonus"]
         if random.random() > 0.1 + chain_attack_level / 8:
@@ -290,20 +288,23 @@ def chain_attack(ctx):
 
 @on_kill("defender:explode")
 def explode(ctx):
-    attacker, target, explode_level = setup_ability(ctx, "explode")
-    hit_count = 0
+    _attacker, target, explode_level = setup_ability(ctx, "explode")
     dam_count = 0
-    for x in ctx.friendly_team:
-        hit_count += 1
-        if hit_count == 3 + explode_level + target.synergies["explosion_radius_bonus"]:
+    damage = 2 + round(explode_level * 1.75, 1)
+    hit_total = 3 + explode_level + target.synergies["explosion_radius_bonus"]
+
+    for i, unit in enumerate(ctx.friendly_team):
+
+        if i >= hit_total:
             break
-        damage = 2 + round(explode_level * 1.75, 1)
-        x.health -= damage
+
+        unit.health -= damage
         dam_count += damage
-        if x.health <= 0:
-            ctx.atk_dead.add(x)
+
+        if unit.health <= 0:
+            ctx.atk_dead.add(unit)
             target.kills += 1
-    if damage > 5:
+    if dam_count > 15:
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -313,7 +314,7 @@ def explode(ctx):
 
 @on_kill("dread")
 def dread(ctx):
-    attacker, target, dread_level = setup_ability(ctx, "dread")
+    attacker, _target, dread_level = setup_ability(ctx, "dread")
     stun_count = 0
     for x in ctx.enemy_team:
         stun_count += 1
@@ -330,7 +331,7 @@ def dread(ctx):
 
 @on_hit("charge")
 def charge(ctx):
-    attacker, target, charge_level = setup_ability(ctx, "charge")
+    _attacker, _target, charge_level = setup_ability(ctx, "charge")
     if ctx.round % 5 == 0 or random.random() < 0.08 + charge_level / 7.5:
         ctx.value *= 1 + charge_level / 5
 
@@ -361,7 +362,7 @@ def lifesteal(ctx):
 
 @on_hit("duelist")
 def duelist_attack(ctx):
-    attacker, target, duelist_level = setup_ability(ctx, "duelist")
+    attacker, _target, duelist_level = setup_ability(ctx, "duelist")
     if len(ctx.enemy_team) < 4 + duelist_level * 2:
         ctx.value *= 1.3 + duelist_level / 5 + attacker.synergies["elite_damage_bonus"]
         add_event(
