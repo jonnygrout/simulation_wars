@@ -34,12 +34,48 @@ ABILITY_SYNERGIES = {
     frozenset(("headhunter", "assassinate")): {"priority_damage_bonus": 0.1},
     frozenset(("hunter", "execute")): {"execute_threshold_bonus": 0.1},
     frozenset(("pierce", "crit")): {"armor_ignore_bonus": 1.5},
+    frozenset(("assassinate", "crit")): {
+        "assassin_crit_bonus": 0.25,
+    },
+    frozenset(("assassinate", "execute")): {
+        "execution_bonus": 0.1,
+    },
+    frozenset(("duelist", "charge")): {
+        "opening_burst_bonus": 0.2,
+    },
+    frozenset(("berserk", "charge")): {
+        "momentum_bonus": 1,
+    },
+    frozenset(("revenge", "unyielding")): {
+        "last_stand_bonus": 2,
+    },
     # -----------------------------
     # CROWD CONTROL
     # -----------------------------
     frozenset(("stun", "fear")): {"control_chance_bonus": 0.08},
     frozenset(("terror", "dread")): {"mass_control_bonus": 0.3},
     frozenset(("slow", "cripple")): {"debuff_stack_bonus": 1},
+    frozenset(("banner", "warcry")): {
+        "command_bonus": 1,
+    },
+    frozenset(("banner", "shieldwall")): {
+        "formation_defense_bonus": 1,
+    },
+    frozenset(("banner", "fortify")): {
+        "discipline_bonus": 1,
+    },
+    frozenset(("fear", "dread")): {
+        "terror_duration_bonus": 1,
+    },
+    frozenset(("formation_break", "terror")): {
+        "rout_bonus": 2,
+    },
+    frozenset(("explode", "terror")): {
+        "death_terror_bonus": 2,
+    },
+    frozenset(("splash", "chain_attack")): {
+        "cascade_bonus": 0.08,
+    },
     # -----------------------------
     # TANK / FRONTLINE
     # -----------------------------
@@ -47,6 +83,18 @@ ABILITY_SYNERGIES = {
     frozenset(("unyielding", "regenerate")): {"survival_heal_bonus": 1.5},
     frozenset(("thorns", "revenge")): {"revenge_power_bonus": 1},
     frozenset(("shieldwall", "warcry")): {"frontline_buff_bonus": 1},
+    frozenset(("fortify", "shieldwall")): {
+        "fortification_bonus": 1,
+    },
+    frozenset(("fortify", "block")): {
+        "fortified_block_bonus": 0.08,
+    },
+    frozenset(("deflect", "shieldwall")): {
+        "anti_ranged_bonus": 0.12,
+    },
+    frozenset(("reincarnate", "regenerate")): {
+        "rebirth_health_bonus": 3,
+    },
     # -----------------------------
     # CLEAVE / AOE
     # -----------------------------

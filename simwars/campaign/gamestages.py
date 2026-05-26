@@ -433,6 +433,7 @@ def Pelenor_Fields(side, team=None):
 def final_battle(team):
     score = 0
     for x in range(20):
+        #x = y+1
         input(f"You are on stage {x + 1} of 20 with a score of {score}, prepare for battle.")
         t2 = teamadd(
             set(),

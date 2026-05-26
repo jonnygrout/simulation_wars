@@ -121,7 +121,7 @@
         "attacks": 3,
         "name": "Túrin Turambar Lord of Dor-Cúarthol",
         "power": 16,
-        "value": 37417,
+        "value": 41417,
         "abilities": {
             "block": 2,
             "focus": 1,
@@ -129,13 +129,14 @@
             "revenge": 2,
             "disengage": 2,
             "execute": 1,
-            "formation_break": 3,
+            "formation_break": 4,
             "reincarnate": 1,
             "shieldwall": 4,
             "charge": 2,
             "stun": 2,
-            "warcry": 4,
-            "banner": 3
+            "warcry": 5,
+            "banner": 4,
+            "dread": 2
         }
     },
     "Dunedain": {
@@ -1172,7 +1173,7 @@
     "NazgulMounted": {
         "aainherits": "Ringwraith",
         "final": true,
-        "name": "Mounted Nazgul",
+        "name": "Mounted Nazgûl",
         "health": 31,
         "power": 12,
         "value": 12383,

@@ -43,12 +43,12 @@ def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=
 
     new_team = set()
 
-    # elites mostly survive
+    # elites mostly transfer
     for u in elites:
         if u.is_hero or (u.health > 0 and random.random() < keep_elite_ratio):
             new_team.add(u)
 
-    # weak units mostly die
+    # weak units mostly leave
     for u in chaff:
         if u.health > 0 and random.random() < keep_chaff_ratio:
             new_team.add(u)
@@ -161,7 +161,10 @@ def campaign():
         )
         if skip.lower() == "y":
             print("Skipping campaign. Starting tests.")
-            gs.final_battle(player_team)
+            try:
+                gs.final_battle(player_team)
+            except Exception:
+                store_team(player_team)
             store_team(player_team)
             return
     else:

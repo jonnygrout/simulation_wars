@@ -6,6 +6,11 @@ from simwars.ui.pick_abilities import pick_abilities
 from simwars.paths import DATA_DIR
 import json
 import copy
+import unicodedata
+
+def remove_accents(text):
+    normalized = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in normalized if not unicodedata.combining(c))
 
 ability_levels = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44]
 oliphaunt_ability_levels = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38]
@@ -119,17 +124,17 @@ def namer(unit):
             )
 
     if unit.level == 20 and unit.name not in HEROES and unit.name not in HEROES:
-        unit.name = random.choice(names[unit.inherits])
+        unit.name = random.choice(names[remove_accents(unit.inherits)])
         unit.display_name = prefix[unit.level] + " " + unit.name
-        input(f"{unit.base_name} has become {unit.display_name}")
+        print(f"{unit.base_name} has become {unit.display_name}")
 
     if unit.level == 24 and unit.name not in HEROES:
-        unit.name = unit.name + " " + random.choice(sirnames[unit.base_name])
+        unit.name = unit.name + " " + random.choice(sirnames[remove_accents(unit.base_name)])
         unit.display_name = prefix[unit.level] + " " + unit.name
 
     if unit.level == 28:
         unit.display_name = (
-            prefix[unit.level] + " " + unit.name + " " + random.choice(titles[unit.base_name])
+            prefix[unit.level] + " " + unit.name + " " + random.choice(titles[remove_accents(unit.base_name)])
         )
 
 
@@ -178,9 +183,9 @@ def level_up(unit, num_unit: int):
         for x in pickable:
             if x in cant_pick and x not in unit.abilities:
                 del pickable_abilities[x]
-        ability_level = round(max(random.randint(0, 8) + unit.level * 3 + unit.value / 100, 11))
+        ability_level = round(max(random.randint(0, 4) + unit.level * 3 + unit.value / 100, 7))
         ability_prices = {
-            ability: round(value + 5 * (unit.abilities.get(ability, 0) + 1), 1)
+            ability: round(value + 3 * (unit.abilities.get(ability, 0)), 1)
             for ability, value in pickable_abilities.items()
         }
         nono = []

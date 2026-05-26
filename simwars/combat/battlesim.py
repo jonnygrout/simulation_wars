@@ -120,7 +120,7 @@ def attack(
             tdamage, adset, ddset = apply_on_hit(
                 attacker,
                 defender,
-                attacker,
+                attacker.power,
                 adset,
                 ddset,
                 enemy_front,

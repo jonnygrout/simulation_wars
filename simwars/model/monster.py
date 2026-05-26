@@ -1,6 +1,10 @@
 from simwars.model.ability_progression import get_synergy_bonus
 from simwars.model.levels import level_up
+import unicodedata
 
+def remove_accents(text):
+    normalized = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in normalized if not unicodedata.combining(c))
 
 class Monster:
     def __init__(self, data: dict):
@@ -87,5 +91,5 @@ class Monster:
             "level": self.level,
             "abilities": self.abilities,
             "display_name": self.display_name,
-            "base_name": self.base_name,
+            "base_name": remove_accents(self.base_name),
         }

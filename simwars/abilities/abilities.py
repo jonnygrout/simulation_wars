@@ -236,7 +236,7 @@ def duelist_target(ctx):
 def deflect(ctx):
     attacker, _target, deflect_level = setup_ability(ctx, "deflect")
     if attacker.ranged is True:
-        ctx.value -= deflect_level
+        ctx.value -= round(deflect_level*attacker.synergies["anti_ranged_bonus"])
 
 
 @on_kill("soul_harvest")
@@ -254,7 +254,7 @@ def reincarnate(ctx):
     if target.reincarnated is True:
         return
     ctx.tar_dead.remove(target)
-    target.health = target.max_health / (6 - reincarnate_level)
+    target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
     target.reincarnated = True
     add_event(
         ctx.round_logs,
@@ -267,9 +267,9 @@ def reincarnate(ctx):
 def terror(ctx):
     _attacker, target, terror_level = setup_ability(ctx, "terror")
     for i, unit in enumerate(ctx.friendly_team):
-        if i >= 2 + terror_level * 3 + target.synergies["mass_control_bonus"]:
+        if i >= 2 + terror_level * 3 + target.synergies["mass_control_bonus"] + target.synergies["death_terror_bonus"]:
             break
-        unit.stunned_duration = 1 + round(terror_level / 2.5)
+        unit.stunned_duration = 1 + round(terror_level / 2.5)+ target.synergies["terror_duration_bonus"]
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -282,7 +282,7 @@ def chain_attack(ctx):
     attacker, _target, chain_attack_level = setup_ability(ctx, "chain_attack")
     if attacker.chained is False and random.random() < 0.5 + chain_attack_level / 10:
         attacker.attack_counter += 1 + attacker.synergies["chain_target_bonus"]
-        if random.random() > 0.1 + chain_attack_level / 8:
+        if random.random() > 0.1 + chain_attack_level / 8 + attacker.synergies["cascade_bonus"]:
             attacker.chained = True
 
 
@@ -291,7 +291,7 @@ def explode(ctx):
     _attacker, target, explode_level = setup_ability(ctx, "explode")
     dam_count = 0
     damage = 2 + round(explode_level * 1.75, 1)
-    hit_total = 3 + explode_level + target.synergies["explosion_radius_bonus"]
+    hit_total = 3 + explode_level + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
 
     for i, unit in enumerate(ctx.friendly_team):
 
@@ -320,7 +320,7 @@ def dread(ctx):
         stun_count += 1
         if stun_count == 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"]:
             break
-        x.stunned_duration = 1 + round(dread_level / 3)
+        x.stunned_duration = 1 + round(dread_level / 3) + attacker.synergies["terror_duration_bonus"]
     if stun_count >= 8:
         add_event(
             ctx.round_logs,
@@ -331,9 +331,9 @@ def dread(ctx):
 
 @on_hit("charge")
 def charge(ctx):
-    _attacker, _target, charge_level = setup_ability(ctx, "charge")
+    attacker, _target, charge_level = setup_ability(ctx, "charge")
     if ctx.round % 5 == 0 or random.random() < 0.08 + charge_level / 7.5:
-        ctx.value *= 1 + charge_level / 5
+        ctx.value *= 1 + charge_level / 5 + attacker.synergies["opening_burst_bonus"] + attacker.synergies["momentum_bonus"]
 
 
 @on_hit("hunter")
@@ -410,7 +410,7 @@ def crit(ctx):
 def execute(ctx):
     attacker, target, execute_level = setup_ability(ctx, "execute")
     execute_damage = ctx.value * (
-        1.1 + execute_level / 8 + attacker.synergies["execute_threshold_bonus"]
+        1.1 + execute_level / 8 + attacker.synergies["execute_threshold_bonus"] + attacker.synergies["execution_bonus"]
     )
     if ctx.value < target.health < execute_damage and random.random() < 0.45 + execute_level / 10:
         ctx.value = min(int(execute_damage), target.health)
@@ -480,7 +480,7 @@ def berserk(ctx):
 @on_hit("defender:block")
 def block(ctx):
     _attacker, target, block_level = setup_ability(ctx, "block")
-    if random.random() < 0.15 + block_level / 7 + target.synergies["block_bonus"]:
+    if random.random() < 0.15 + block_level / 7 + target.synergies["block_bonus"]+ target.synergies["fortified_block_bonus"]:
         ctx.value = int(ctx.value * (0.63 - block_level / 10))
 
 
@@ -513,7 +513,7 @@ def thorns(ctx):
 def unyielding(ctx):
     _attacker, target, unyielding_level = setup_ability(ctx, "unyielding")
     if ctx.value >= target.health and random.random() < 0.3 + unyielding_level / 7:
-        ctx.value = target.health + 1 - unyielding_level * 2
+        ctx.value = target.health + 1 - unyielding_level * 2 + target.synergies["last_stand_bonus"]
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -544,7 +544,7 @@ def assassinate_attack(ctx):
     attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
     if target.value == max([x.value for x in ctx.enemy_team]):
         ctx.value = round(
-            ctx.value * (1 + assassinate_level / 12 + attacker.synergies["priority_damage_bonus"]),
+            ctx.value * (1 + assassinate_level / 12 + attacker.synergies["priority_damage_bonus"]) + attacker.synergies["assassin_crit_bonus"],
             1,
         )
         if ctx.value > target.health:
@@ -607,7 +607,7 @@ def disengage(ctx):
 @on_turn_start("warcry")
 def warcry(ctx):
     unit, warcry_level = setup_ability(ctx, "warcry", unit=ctx.unit)
-    if ctx.round % 4 == 1:
+    if ctx.round % (4-unit.synergies["command_bonus"]) == 1:
         warcry_level = unit.abilities.get("warcry")
         units_affected = 0
         total_units = 3 + warcry_level
@@ -631,17 +631,16 @@ def shieldwall(ctx):
     if ctx.round % 3 == 1:
         shieldwall_level = unit.abilities.get("shieldwall")
         units_affected = 0
-        total_units = 3 + shieldwall_level * 2
+        total_units = 3 + shieldwall_level * 2 + unit.synergies["formation_defense_bonus"]
         for x in ctx.friendly_team:
             units_affected += 1
             if units_affected == total_units or x == unit:
                 break
-            x.armor += 1
+            x.armor += 1 + unit.synergies["fortification_bonus"]
             x.armor = max(
                 min(
                     x.armor,
                     x.max_armor + round(shieldwall_level / 2) + 1,
-                    19 + shieldwall_level,
                 ),
                 x.max_armor,
             )
@@ -672,7 +671,7 @@ def banner(ctx):
             if ally == unit:
                 continue
 
-            ally.accuracy += 1
+            ally.accuracy += 1 + unit.synergies["discipline_bonus"]
             affected += 1
 
             if affected >= 2 + banner_level:
@@ -687,7 +686,7 @@ def formation_break(ctx):
         taken = round(
             min(
                 len(ctx.enemy_team) - (11 - formation_break_level),
-                2 + unit.synergies["formation_panic_bonus"] + formation_break_level * 2,
+                2 + unit.synergies["formation_panic_bonus"] + formation_break_level * 2 + unit.synergies["rout_bonus"],
             )
         )
         if taken > 0:
