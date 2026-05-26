@@ -76,7 +76,7 @@ def attack(attacker, defender, enemy_front:set, friendly_front:set, adset:set, d
     if hit_chance >= defender.armor:
         tdamage = damage(attacker, defender)
         if attacker.abilities or defender.abilities:
-            tdamage, adset, ddset = apply_on_hit(attacker, defender, tdamage, adset, ddset, enemy_front, friendly_front, round_logs, rond)
+            tdamage, adset, ddset = apply_on_hit(attacker, defender, attacker, adset, ddset, enemy_front, friendly_front, round_logs, rond)
         defender.health -= tdamage
         if defender.health <= 0 and defender not in ddset:
             attacker.kills += 1

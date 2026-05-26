@@ -60,11 +60,13 @@ def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=
     healC(new_team)
     return new_team
 
-def spend_gold(player_team, gold, allowed=None, nation=ns.nation, anti_aligned=None):
-    if not allowed:
+def spend_gold(player_team, gold, allowed=None, nation=None, anti_aligned=None):
+    if allowed is None:
         allowed = []
-    if not anti_aligned:
+    if anti_aligned is None:
         anti_aligned = []
+    if nation is None:
+        nation = ns.nation
     print("\n=== SHOP ===")
     print(f"You have {gold} gold.")
     available_tiers = [x for x in tier2 if x not in anti_aligned]

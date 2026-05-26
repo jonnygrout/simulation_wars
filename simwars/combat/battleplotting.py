@@ -53,7 +53,6 @@ def update_plots(state, team1, team2, t1d, t2d):
     t2names = state["t2names"]
     if not changed_vertical:
         name_number = len(t1names)+len(t2names)
-        vertical = False
         if name_number > 15:
             vertical = True
         changed_vertical = True
