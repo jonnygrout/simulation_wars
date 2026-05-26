@@ -6,13 +6,11 @@
 from textual import on
 from textual.app import App
 from textual.containers import Horizontal, Vertical, Container
-from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, Static, RichLog, Select
-from simwars.model.real_creatures import cre_dict, tier2, inherit
+from textual.widgets import Footer, Header, Tree, Input, DataTable, Digits, Label, RichLog, Select
+from simwars.model.real_creatures import cre_dict, inherit
 from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
-import random
-import copy
 
 
 def team_ui(tot_value: int, tier2: list, current_team=None, nation="None") -> tuple[set[Monster], int]:

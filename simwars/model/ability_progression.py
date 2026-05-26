@@ -1,5 +1,3 @@
-from pathlib import Path
-from simwars.paths import DATA_DIR
 from simwars.data.synergies import ABILITY_SYNERGIES
 from collections import defaultdict
 from itertools import combinations

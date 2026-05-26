@@ -1,7 +1,4 @@
 import simwars.model.crea_asbly as crea_asbly
-import simwars.model.real_creatures as rs
-from simwars.paths import DATA_DIR
-import json
 
 t1 = crea_asbly.teamadd(set(), {"MordorOrcSword": 101})
 t2 = crea_asbly.teamadd(set(), {"MordorOrcSword": 101})

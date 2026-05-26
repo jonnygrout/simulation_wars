@@ -1,4 +1,3 @@
-from simwars.model.crea_asbly import teamadd
 from simwars.model.monster import Monster
 from simwars.paths import DATA_DIR
 import json

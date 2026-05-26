@@ -3,14 +3,11 @@
 # ///
 
 
-import math
-from pathlib import Path
-import random
 import json
 import simwars.model.crea_asbly as ca
 import simwars.combat.battlesim as bs
 import os
-from simwars.model.real_creatures import inherit, build_full_cre_dict
+from simwars.model.real_creatures import build_full_cre_dict
 import copy
 from simwars.paths import DATA_DIR
 
@@ -170,12 +167,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
     results = {}
     changes = []
 
-    baseline_set = {b[0] for b in baselines}
-
     for unit in units:
-        # if unit in baseline_set:
-        #     results[unit] = raw_base[unit]["value"]
-        #     continue
 
         print(f"Balancing {unit}...", end=" ")
 

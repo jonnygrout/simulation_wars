@@ -1,5 +1,4 @@
 import simwars.data.abilities_powerfulness as app
-from simwars.data.synergies import ABILITY_SYNERGIES
 import random
 import simwars.model.ability_progression as ap
 from simwars.model.ability_progression import get_synergy_bonus

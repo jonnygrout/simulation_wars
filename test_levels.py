@@ -5,12 +5,9 @@
 import json
 
 import simwars.model.crea_asbly as ca
-import simwars.combat.battlesim as bs
 from simwars.paths import DATA_DIR
 from simwars.ui.team_ui import team_ui
-from simwars.model.real_creatures import cre_dict, tier2
-from simwars.model.levels import level_up
-from simwars.model.team_recover import team_recover
+from simwars.model.real_creatures import tier2
 
 
 # -------------------------

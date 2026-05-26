@@ -2,7 +2,6 @@ import random
 from simwars.combat.battle_narration import add_event
 import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
-from itertools import combinations
 
 def setup_ability(ctx, ability, unit=False):
     attacker = ctx.attacker

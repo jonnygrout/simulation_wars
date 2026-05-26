@@ -239,7 +239,7 @@ def simulate_battle(team1:set, team2:set, narration:bool=False, Champion:bool=No
 
         if team1_melee or team2_melee:
             for x in team1_front|team2_front:
-                if x.attack_counter == 0 and x.attacked == False:
+                if x.attack_counter == 0 and x.attacked is False:
                     input("WHAT!!!")
             while True:
                 t1d, t2d, t1dead, t2dead, exit = melee_attack(team1_front, team2_front, t1d, t2d, t1dead, t2dead, round_logs, rond, damage_events, narration=narration)

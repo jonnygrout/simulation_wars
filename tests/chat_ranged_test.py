@@ -3,8 +3,6 @@
 # ///
 
 import json
-import simwars.model.crea_asbly as ca
-import simwars.combat.battlesim as bs
 from simwars.combat.battle_worker import run_one_battle
 from simwars.paths import DATA_DIR
 from simwars.model.real_creatures import build_full_cre_dict

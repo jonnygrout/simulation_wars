@@ -1,10 +1,8 @@
 import simwars.campaign.gamestages as gs
 from simwars.paths import DATA_DIR
-import simwars.rewards as rewards
 import simwars.model.nations as ns
 from simwars.model.real_creatures import cre_dict, tier2, tier1
 import simwars.model.crea_asbly as ca
-import copy
 import json
 from simwars.model.team_recover import team_recover
 
