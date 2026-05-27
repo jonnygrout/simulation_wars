@@ -6,6 +6,14 @@
         "Morzagar", "Uldorak", "Rhazgûl", "Karandûr", "Zimrathor",
         "Nûmrazor", "Baradûn", "Sakalthor", "Ghazmûr", "Thalakhor"
     ],
+    "BlackBeasts": [
+        "Gorgath", "Mûrak", "Thûlgor", "Zargrûl", "Vorghash",
+        "Skarnok", "Drûzhar", "Malgoroth", "Kharvûl", "Urzgoth",
+        "Grathmok", "Vornash", "Dûmrag", "Thrakzul", "Morgrath",
+        "Ghazrûk", "Skulvash", "Brakthûl", "Nargûloth", "Zûlgrom",
+        "Varkûr", "Thûmgar", "Krothak", "Morzûl", "Ulgroth",
+        "Rhazgarn", "Drogmûr", "Karnûk", "Vorzul", "Grimghash"
+    ],
     "Dunedain": [
         "Aragorn", "Arathorn", "Arador", "Araglas", "Aramir",
         "Arandor", "Arathir", "Araval", "Aragil", "Arandil",

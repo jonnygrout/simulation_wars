@@ -108,7 +108,7 @@ def campaign():
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, _cash = ca.team_ui(round(10000/difficulty), tier2)
+        hero_set, _cash = ca.team_ui(round(10000000/difficulty), tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -128,7 +128,7 @@ def campaign():
     player_team = {hero}
     hero.xp += 100
 
-    gold = round(1000/difficulty)
+    gold = round(10000/difficulty)
     nation = hero.inherits
     if cre_dict[hero.inherits]["aainherits"] in tier1:
         nation = cre_dict[hero.inherits]["aainherits"]

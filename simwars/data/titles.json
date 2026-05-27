@@ -542,5 +542,81 @@
         "Blades of the Greenwood",
         "Swords of the Hidden Realm",
         "Defenders of the Forest Path"
+    ],
+    "Great Eagle": [
+        "Watcher of the High Winds",
+        "Messenger of the West Sky",
+        "Wing of Manwë’s Breath"
+    ],
+    "Elrond Half-elven": [
+        "Lord of Rivendell’s Hidden Vale",
+        "Heir of Elven and Mortal Blood",
+        "Keeper of the Last Homely House"
+    ],
+    "Huorn": [
+        "Awakening Wrath of Fangorn",
+        "Silent Judge of the Forest Deep",
+        "Rooted Memory of Ages Past"
+    ],
+    "Boromir Captain of the White Tower": [
+        "Defender of the White City",
+        "Captain of Gondor’s Last Hope",
+        "Shield of the Steward’s Line"
+    ],
+    "Corsair Reaver": [
+        "Terror of the Southern Seas",
+        "Raider of Burning Coasts",
+        "Plunderer of the Black Waves"
+    ],
+    "Easterling Kataphrakt": [
+        "Thunder of the Eastern Steppe",
+        "Armored Wind of Khand",
+        "Breaker of Western Lines"
+    ],
+    "Haradrim Serpent Guard": [
+        "Venomous Fang of the South",
+        "Keeper of the Sacred Coil",
+        "Watcher of the Sand Serpent"
+    ],
+    "Gothmog Lieutenant of Morgul": [
+        "Lieutenant of the Shadow Host",
+        "Flamebearer of Morgul’s Will",
+        "Hand of the Witch-King’s Wrath"
+    ],
+    "Iron Hills Pikeman": [
+        "Wall of the Iron Hills",
+        "Spearman of the Stone Delve",
+        "Breaker of Charging Hosts"
+    ],
+    "Balrog of Morgoth": [
+        "Flame of Anor’s Bane",
+        "Dread Shadow of the Ancient World",
+        "Lord of Fire and Shadow"
+    ],
+    "Black Guard of Barad-dûr": [
+        "Watchers of the Dark Tower",
+        "Oathkeepers of the Eye",
+        "Silent Blades of Barad-dûr"
+    ],
+    "Angmar Hexer": [
+        "Curse of the Witch Realm",
+        "Binder of Frozen Spirits",
+        "Weaver of Northern Sorcery"
+    ],
+    "Royal Guard of Rohan": [
+        "Shield of the Riddermark",
+        "Guardians of the Horse Lords",
+        "Oathbound Riders of the Green Fields"
+    ],
+    "Isengard Ballista": [
+        "Harbinger of Siege and Ruin",
+        "Breaker of Stone Walls",
+        "Engine of Orthanc’s Wrath"
+    ],
+    "Uruk Hai Pikeman Vanguard": [
+        "First Spear of the Pit Host",
+        "Vanguard of the Iron Uruk",
+        "Wall of Living Spears"
     ]
+
 }

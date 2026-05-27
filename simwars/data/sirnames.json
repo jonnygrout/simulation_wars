@@ -24,12 +24,12 @@
         "Deepbreaker",
         "Cavebreaker"
     ],
-    "Húrin Thalion Lord of Dor-lómin": [
+    "Hurin Thalion Lord of Dor-lomin": [
         "Fatebreaker",
         "Thalionblade",
         "Doomlord"
     ],
-    "Túrin Turambar Lord of Dor-Cúarthol": [
+    "Turin Turambar Lord of Dor-Cuarthol": [
         "Doomblade",
         "Dragonhelm",
         "Fateblade",
@@ -530,5 +530,81 @@
         "Leafblade",
         "Forestblade",
         "Wildblade"
+    ],
+    "Great Eagle": [
+        "Skylord",
+        "Windlord",
+        "Stormwing"
+    ],
+    "Elrond Half-elven": [
+        "Evenstar",
+        "Peredhel",
+        "Starseer"
+    ],
+    "Huorn": [
+        "Rootbound",
+        "Deeproot",
+        "Darkgrove"
+    ],
+    "Boromir Captain of the White Tower": [
+        "Stewardshield",
+        "Whiteguard",
+        "Towerblade"
+    ],
+    "Corsair Reaver": [
+        "Searaider",
+        "Wavecut",
+        "Blackwake"
+    ],
+    "Easterling Kataphrakt": [
+        "Ironcharger",
+        "Suncharger",
+        "Steppebreaker"
+    ],
+    "Haradrim Serpent Guard": [
+        "Venomguard",
+        "Scalewarden",
+        "Duneguard"
+    ],
+    "Gothmog Lieutenant of Morgul": [
+        "Flamewrought",
+        "Morgulwarlord",
+        "Dreadliege"
+    ],
+    "Iron Hills Pikeman": [
+        "Stonepike",
+        "Ironpike",
+        "Deepwarden"
+    ],
+    "Balrog of Morgoth": [
+        "FlameofUdun",
+        "Doomflame",
+        "Shadowfire"
+    ],
+    "Black Guard of Barad-dûr": [
+        "Dreadguard",
+        "Oathbound",
+        "Darksentinel"
+    ],
+    "Angmar Hexer": [
+        "Frostbinder",
+        "Curseweaver",
+        "Nighthex"
+    ],
+    "Royal Guard of Rohan": [
+        "Horseward",
+        "Oathrider",
+        "Kingsguard"
+    ],
+    "Isengard Ballista": [
+        "Siegewrath",
+        "Stonepiercer",
+        "Ironshot"
+    ],
+    "Uruk Hai Pikeman Vanguard": [
+        "Frontspike",
+        "Warspike",
+        "Pitvanguard"
     ]
+
 }
