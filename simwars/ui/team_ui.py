@@ -58,9 +58,9 @@ def team_ui(
     def teamadd(team: set, cre_num: dict, full_dict=cre_dict):
         for x in cre_num:
             for _y in range(cre_num[x]):
-                team.add(Monster(inherit(x, full_dict)))
+                team.add(Monster.from_dict(inherit(x, full_dict)))
         if len([1 for z in team if z.name == "Mumakil"]) >= 2:
-            team.add(Monster(inherit("Mumakil_baby", full_dict)))
+            team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
         return team
 
     def team_to_counts(team_set):
@@ -80,12 +80,12 @@ def team_ui(
 
     def crereturn(cre: str):
         if cre in cre_dict:
-            monster = Monster(inherit(cre, cre_dict))
+            monster = Monster.from_dict(inherit(cre, cre_dict))
             monster.key = cre
             monster.display_name = cre_dict[cre].get("display_name", cre_dict[cre]["name"])
             return monster
         else:
-            monster = Monster(inherit("HighElf", cre_dict))
+            monster = Monster.from_dict(inherit("HighElf", cre_dict))
             monster.key = "HighElf"
             return monster
 
@@ -99,14 +99,37 @@ def team_ui(
         return cre_key
 
     def add_cretures(cre, num, tot, cur, team):
+
         team.setdefault(cre, 0)
+
         val = round(cre_dict[cre]["value"], -1)
-        for _x in range(num):
-            if val + cur <= tot:
-                team[cre] += 1
-                cur += val
-            else:
-                break
+
+        # -------------------
+        # ADDING
+        # -------------------
+        if num > 0:
+
+            for _ in range(num):
+
+                if val + cur <= tot:
+                    team[cre] += 1
+                    cur += val
+                else:
+                    break
+
+        # -------------------
+        # REMOVING
+        # -------------------
+        elif num < 0:
+
+            remove_amount = min(abs(num), team[cre])
+
+            team[cre] -= remove_amount
+            cur -= remove_amount * val
+
+            if team[cre] <= 0:
+                del team[cre]
+
         return cur
 
     def format_abilities(abilities):
@@ -167,7 +190,7 @@ def team_ui(
             # -------------------------
             if kind == "shop":
                 try:
-                    m = Monster(cre_dict[title])
+                    m = Monster.from_dict(cre_dict[title])
                     m.display_name = cre_dict[title].get("display_name", m.name)
                 except KeyError:
                     return "No Stats"
@@ -565,7 +588,7 @@ Abilities: {abilities}
                 value = data.get(stat, 0)
 
                 # special rule for VALUE
-                if stat == "value" and value > target:
+                if stat == "value" and round(value, -1) >= target:
                     continue
 
                 diff = abs(value - target)
@@ -608,7 +631,7 @@ Abilities: {abilities}
             visit(tree.root)
 
         def add_unit(self, key):
-            m = Monster(inherit(key, cre_dict))
+            m = Monster.from_dict(inherit(key, cre_dict))
             m.key = key
             if not m.key:
                 raise ValueError(f"Unit created without valid key: {m}")
@@ -696,6 +719,19 @@ Abilities: {abilities}
 
             for _ in range(actual_added):
                 self.add_unit(cre)
+
+            if actual_added < 0:
+
+                removed = 0
+
+                for unit in self.all_units[:]:
+
+                    if unit.key == cre:
+                        self.all_units.remove(unit)
+                        removed += 1
+
+                        if removed >= abs(actual_added):
+                            break
 
             grouped = group_by_display_name(self.all_units)
 

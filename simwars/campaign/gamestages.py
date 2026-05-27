@@ -16,7 +16,7 @@ def healC(team):
         x.reincarnated = False
 
 
-def run_stage(stage_func, fight_dict, team, gold, reward_fn):
+def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty):
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
@@ -30,13 +30,13 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn):
         team, remaining_enemy = result
 
     # reward
-    reward = roundval(enemy_team, 0.15)
+    reward = roundval(enemy_team, 0.15-((difficulty-1)/30))
 
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)
 
     # NEW: XP reward
-    reward_xp(team, enemy_team)
+    reward_xp(team, enemy_team, 1-((difficulty-1)/8))
 
     return team, gold
 
@@ -77,11 +77,11 @@ def text_assemble(country: str, fights: list, text: list):
 def make_region(name, fights, multipliers=None, forbidden=None):
 
     def make_stage(i):
-        def stage(team, gold, reward_fn):
+        def stage(team, gold, reward_fn, difficulty):
             return run_stage(
                 lambda t: battlesetup(
                     t,
-                    roundval(teamadd(set(), fights[i]), (0.6 - i * 0.05)),
+                    roundval(teamadd(set(), fights[i]), (0.55-((difficulty-1)/10) - i * 0.06)),
                     teamadd(set(), fights[i]),
                     0,
                     forbidden=(list(forbidden) + ns.anti_alignment),
@@ -93,6 +93,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                 team,
                 gold,
                 reward_fn,
+                difficulty
             )
 
         return stage

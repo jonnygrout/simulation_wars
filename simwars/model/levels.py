@@ -12,8 +12,6 @@ def remove_accents(text):
     normalized = unicodedata.normalize("NFKD", text)
     return "".join(c for c in normalized if not unicodedata.combining(c))
 
-ability_levels = [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44]
-oliphaunt_ability_levels = [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38]
 LEVEL_UP_DEFAULTS = {}
 HEROES = [
     "Húrin Thalion Lord of Dor-lómin",
@@ -137,6 +135,11 @@ def namer(unit):
             prefix[unit.level] + " " + unit.name + " " + random.choice(titles[remove_accents(unit.base_name)])
         )
 
+    if unit.level == 35:
+        unit.display_name += (
+            random.choice(titles[remove_accents(unit.base_name)])
+        )
+
 
 def oliphaunt_advancement(oli):
     oli.is_hero = True
@@ -171,8 +174,8 @@ def level_up(unit, num_unit: int):
 
     # 🔥 ability unlocks (RARE but impactful)
     oli = "Oliphaunt" in unit.name
-    ability_gain_levels = oliphaunt_ability_levels if oli else ability_levels
-    if unit.level in ability_gain_levels:
+    ability_gain_levels = unit.level % 3 if oli else unit.level % 4
+    if ability_gain_levels == 0:
         if unit.is_hero is True:
             hero_powers(unit)
         pickable = app.ability_values

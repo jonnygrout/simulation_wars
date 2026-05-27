@@ -9,7 +9,7 @@ def team_recover() -> set[Monster]:
             team_data = json.load(f)
         team = set()
         for unit_data in team_data:
-            team.add(Monster(unit_data))
+            team.add(Monster.from_dict(unit_data))
         return team
     except FileNotFoundError:
         print("No saved team found. Starting with an empty team.")

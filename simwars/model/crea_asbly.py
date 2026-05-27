@@ -8,17 +8,17 @@ from simwars.model.battlestats import stats
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
     for x in cre_num:
         for _y in range(cre_num[x]):
-            team.add(Monster(inherit(x, full_dict)))
+            team.add(Monster.from_dict(inherit(x, full_dict)))
     if len([1 for z in team if z.name == "Mumakil"]) >= 2:
-        team.add(Monster(inherit("Mumakil_baby", full_dict)))
+        team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
     return team
 
 
 def crereturn(cre: str) -> Monster:
     if cre in cre_dict:
-        return Monster(inherit(cre, cre_dict))
+        return Monster.from_dict(inherit(cre, cre_dict))
     else:
-        return Monster(inherit("HighElf", cre_dict))
+        return Monster.from_dict(inherit("HighElf", cre_dict))
 
 
 def test_team(team: set[Monster]) -> Monster:
@@ -62,7 +62,7 @@ def battlesetup(
             len([1 for z in team1 if z.name == "Mumakil"]) >= 2
             and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0
         ):
-            team1.add(Monster(inherit("Mumakil_baby", cre_dict)))
+            team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict)))
     if team2v != 0:
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
         team2 |= new_units

@@ -13,7 +13,8 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
             for ability, value in ability_values.items()
             if value <= remaining and ability not in chosen
         }
-
+        if not available:
+            break
         print("\nAvailable abilities:")
         for ability, value in available.items():
             print(f"{ability:<20} cost: {value:>5}")
@@ -25,14 +26,21 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
         if choice == "synergies":
             print("Reachable synergies:")
             formatted = []
+            missing_sy = {}
             for synergy in missing_synergies(unit_abilities, ABILITY_SYNERGIES):
                 # find owned vs missing
                 owned = next(a for a in synergy if a in unit_abilities)
                 missing = next(a for a in synergy if a not in unit_abilities)
+                if missing in missing_sy:
+                    missing_sy[missing] += 1
+                else:
+                    missing_sy[missing] = 1
                 if missing in available:
                     formatted.append(f"{owned}: {missing}")
             for line in sorted(formatted):
                 print(f"  {line}")
+            if any(True for x in missing_sy if missing_sy[x] > 1):
+                print(f"Most repeated: {max(missing_sy, key=missing_sy.get)}")
             choice = input("Pick an ability (or ? or no or synergies): ")
         if choice == "?":
             print(ABILITY_INFO)

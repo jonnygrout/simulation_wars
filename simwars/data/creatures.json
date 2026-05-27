@@ -420,7 +420,7 @@
         "health": 5,
         "name": "Goblin Fanatic",
         "power": 3,
-        "value": 27,
+        "value": 46,
         "abilities": {
             "explode": 1
         }

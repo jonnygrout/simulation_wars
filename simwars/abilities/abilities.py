@@ -690,7 +690,7 @@ def formation_break(ctx):
             )
         )
         if taken > 0:
-            scared = random.sample(list(ctx.enemy_team), taken)
+            scared = random.sample(list(ctx.enemy_team), min(taken, len(ctx.enemy_team)))
             for x in scared:
                 ctx.enemy_team.remove(x)
             add_event(

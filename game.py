@@ -22,7 +22,7 @@ def healC(team):
         x.reincarnated = False
 
 
-def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
+def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
     """
     Keep strong units, lose weak ones.
     """
@@ -33,10 +33,10 @@ def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=
         return team
 
     # sort by strength (level + value)
-    sorted_units = sorted(team, key=lambda u: u.level * 100 * u.value / 150 + u.value, reverse=True)
+    sorted_units = sorted(team, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
 
     # top 25% are elites
-    elite_ratio = max(0.6 - stage_number * 0.025, 0.05)
+    elite_ratio = max(0.6 - stage_number * (0.025+((difficulty-1)/15)), 0.05-((difficulty-1)/100))
     cutoff = max(1, int(len(sorted_units) * elite_ratio))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
@@ -45,12 +45,12 @@ def carryover_elite(team, stage_number, keep_elite_ratio=0.95, keep_chaff_ratio=
 
     # elites mostly transfer
     for u in elites:
-        if u.is_hero or (u.health > 0 and random.random() < keep_elite_ratio):
+        if u.is_hero or (u.health > 0 and random.random() < keep_elite_ratio-((difficulty-1)/10)):
             new_team.add(u)
 
     # weak units mostly leave
     for u in chaff:
-        if u.health > 0 and random.random() < keep_chaff_ratio:
+        if u.health > 0 and random.random() < keep_chaff_ratio-((difficulty-1)/8):
             new_team.add(u)
     healC(new_team)
     return new_team
@@ -78,10 +78,10 @@ def spend_gold(player_team, gold, allowed=None, nation=None, anti_aligned=None):
     return player_team, gold
 
 
-def heal_army(team):
+def heal_army(team, mul):
     for x in team:
         lost = x.max_health - x.health
-        x.health += round(lost * 0.70)
+        x.health += round(lost * 0.70-mul/8)
         return None
 
 
@@ -104,11 +104,11 @@ def reward_player(player_team, gold, reward):
 
 
 def campaign():
-
+    difficulty = int(input("What difficulty do you want: 1: Easy, 2: Medium, or 3: Hard "))
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, _cash = ca.team_ui(1000000, tier2)
+        hero_set, _cash = ca.team_ui(round(10000/difficulty), tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -123,12 +123,12 @@ def campaign():
         hero.name = new_name
         hero.display_name = new_name
 
-    hero.health += max(round(hero.health * 0.5), 2)
+    hero.health += max(round(hero.health * 0.5-(difficulty/10)), 2)
     hero.max_health = hero.health
     player_team = {hero}
     hero.xp += 100
 
-    gold = 500
+    gold = round(1000/difficulty)
     nation = hero.inherits
     if cre_dict[hero.inherits]["aainherits"] in tier1:
         nation = cre_dict[hero.inherits]["aainherits"]
@@ -143,7 +143,7 @@ def campaign():
     else:
         nation = "None"
 
-    align = input("Choose your alignment: 1: Good, 2: Evil (3: Neutral): ")
+    align = input("Choose your alignment: 1: Good, 2: Evil (3: Neutral) ")
     if align == "1":
         print("You have chosen the path of Good.")
         ns.alignment_buffs("Good")
@@ -186,9 +186,9 @@ def campaign():
                     break
 
                 # THIS is the only line that matters
-                player_team, gold = stage_func(player_team, gold, reward_player)
-                heal_army(player_team)
-            player_team = carryover_elite(player_team, region_id)
+                player_team, gold = stage_func(player_team, gold, reward_player, difficulty)
+                heal_army(player_team, difficulty)
+            player_team = carryover_elite(player_team, region_id, difficulty)
         except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")
             store_team(player_team)
@@ -259,10 +259,9 @@ if play_type == 1:
             # final "you won region" message
             if stage_func is None:
                 break
-            # THIS is the only line that matters
             gold = 0
-            player_team, gold = stage_func(player_team, gold, reward_player)
-            heal_army(player_team)
+            player_team, gold = stage_func(player_team, gold, reward_player, 1)
+            heal_army(player_team, 1)
     if re == 2:
         battle = int(
             input(
