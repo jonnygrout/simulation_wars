@@ -37,12 +37,12 @@ def is_ranged(unit, full, list):
     use = full[unit].get("ranged", False)
     if full[unit].get("final", False) is False:
         use = False
-    # if unit not in list:
-    #     use = False
-    # if full[unit].get("aainherits", False) in list:
-    #     use = True
-    # if unit in list:
-    #     use = True
+    if unit not in list:
+        use = False
+    if full[unit].get("aainherits", False) in list:
+        use = True
+    if unit in list:
+        use = True
     return use
 
 
@@ -137,7 +137,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["Beleg", "LegolasGreenleaf"]
+    test = ["IsengardBallista", "AngmarHexer"]
     for unit in raw:
         if not is_ranged(unit, full, test):
             continue
@@ -171,6 +171,8 @@ if __name__ == "__main__":
 
     for unit, value in results.items():
         raw[unit]["value"] = int(value)
+
+    input("update file? ")
 
     with open(DATA_DIR / "creatures.json", "w") as f:
         json.dump(raw, f, indent=4)

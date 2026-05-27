@@ -95,7 +95,7 @@ def attack(
         return 0, adset, ddset
     if ranged is False:
         # 24 is the max armor
-        hit_chance = randint(-7, 17) + attacker.accuracy
+        hit_chance = randint(-10, 19) + attacker.accuracy
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(
@@ -471,10 +471,10 @@ def simulate_battle(
 
             if not t1dead and not t2dead:
                 no_kills.append(rond)
-            if len(no_kills) > 5 and all(
-                no_kills[i] == no_kills[i - 1] + 1 for i in range(len(no_kills) - 4, len(no_kills))
-            ):
-                print("\nThe battle has reached a stalemate.")
+            # if len(no_kills) > 5 and all(
+            #     no_kills[i] == no_kills[i - 1] + 1 for i in range(len(no_kills) - 4, len(no_kills))
+            # ):
+            #     print("\nThe battle has reached a stalemate.")
 
             team1, team1_front = check_dead(team1, team1_front, t1dead)
             team2, team2_front = check_dead(team2, team2_front, t2dead)

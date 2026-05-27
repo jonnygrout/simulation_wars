@@ -94,7 +94,7 @@
     {"HaradrimSpear":50, "HaradrimBow":25, "HaradrimCaptain":3, "HaradrimMumakil":2, "HaradrimSword":90},
     {"HaradrimSpear":150, "HaradrimCaptain":7, "HaradrimBow":40, "HaradrimMumakil":5, "HaradrimSword":200}
 ],
-"forbidden": ["Haradrim"]},
+"forbidden": ["Southrons"]},
 
 "Goblin town": {
     "stages":

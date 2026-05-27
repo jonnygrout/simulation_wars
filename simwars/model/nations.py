@@ -13,11 +13,12 @@ GOOD = [
 EVIL = [
     "BlackNumenorean",
     "Goblin",
-    "Haradrim",
+    "Southrons",
     "MordorOrc",
     "Ringwraith",
     "Troll",
     "UrukHai",
+    "BlackMonsters"
 ]
 nation = "None"
 alignment = "None"

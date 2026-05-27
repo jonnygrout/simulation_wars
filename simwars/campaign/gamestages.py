@@ -270,7 +270,7 @@ def Dagarlad(side, team=None):
                 "Goblin",
                 "Troll",
                 "BlackNumenorean",
-                "Haradrim",
+                "Southrons",
                 "Ringwraith",
             ],
         )
@@ -342,7 +342,7 @@ def Helms_Deep(side, team=None):
             roundval(t2, 1.0),
             t2,
             0,
-            allowed=["UrukHai", "Troll", "Goblin", "Haradrim"],
+            allowed=["UrukHai", "Troll", "Goblin", "Southrons"],
         )
         if t2:
             input("You have failed, Rohan will be able to fight at the aid of gondor.")
@@ -417,7 +417,7 @@ def Pelenor_Fields(side, team=None):
                 "UrukHai",
                 "Troll",
                 "Goblin",
-                "Haradrim",
+                "Southrons",
                 "BlackNumenorean",
                 "MordorOrc",
                 "Ringwraith",

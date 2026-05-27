@@ -48,9 +48,10 @@ def team_ui(
             "Eorlingas": "#bdb99d",  # faded yellow
             "Troll": "#aaa3bf",  # muted purple
             "Ents": "#919c91",  # earthy green
-            "Haradrim": "#bdb1a0",  # sand tone
+            "Southrons": "#bdb1a0",  # sand tone
             "RingWraith": "#919191",  # grey
             "Wizard": "#93a3ad",
+            "BlackBeasts": "#855454",
         }
 
         return mapping.get(tier2, "#aaaaaa")  # fallback neutral

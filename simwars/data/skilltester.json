@@ -366,15 +366,15 @@
         "name": "Gondorian Swordsman",
         "value": 110
     },
-    "Haradrim": {
+    "Southrons": {
         "aainherits": "Monster",
         "armor": 9,
         "final": false,
         "health": 12,
-        "name": "Haradrim"
+        "name": "Southrons"
     },
     "HaradrimBow": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "accuracy": 2,
         "armor": 6,
         "damage_type": "stab",
@@ -386,7 +386,7 @@
         "value": 220
     },
     "HaradrimCaptain": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "accuracy": 6,
         "armor": 11,
         "attacks": 2,
@@ -401,7 +401,7 @@
         }
     },
     "HaradrimMumakil": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "accuracy": 5,
         "armor": 13,
         "attacks": 2,
@@ -421,7 +421,7 @@
         }
     },
     "HaradrimSpear": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "accuracy": 5,
         "damage_type": "stab",
         "final": true,
@@ -430,7 +430,7 @@
         "value": 138
     },
     "HaradrimSword": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "final": true,
         "name": "Haradrim Swordsman",
         "value": 112

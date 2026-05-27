@@ -154,6 +154,23 @@
         },
         "value": 932
     },
+    "GreatEagle": {
+        "aainherits": "Dunedain",
+        "accuracy": 11,
+        "armor": 10,
+        "attacks": 3,
+        "final": true,
+        "health": 34,
+        "name": "Great Eagle",
+        "power": 14,
+        "value": 2699,
+        "abilities": {
+            "disengage": 3,
+            "hunter": 2,
+            "focus": 1,
+            "formation_break": 1
+        }
+    },
     "Aragorn": {
         "aainherits": "Dunedain",
         "accuracy": 13,
@@ -252,6 +269,26 @@
             "duelist": 1
         }
     },
+    "Elrond": {
+        "aainherits": "Eldar",
+        "accuracy": 13,
+        "armor": 17,
+        "attacks": 4,
+        "final": true,
+        "health": 56,
+        "name": "Elrond Half-elven",
+        "power": 14,
+        "value": 20373,
+        "abilities": {
+            "focus": 2,
+            "warcry": 3,
+            "banner": 4,
+            "shieldwall": 2,
+            "disengage": 2,
+            "reincarnate": 1,
+            "slow": 2
+        }
+    },
     "NoldorBlademaster": {
         "aainherits": "Eldar",
         "accuracy": 11,
@@ -348,6 +385,22 @@
         "name": "Ent",
         "value": 7222
     },
+    "Huorn": {
+        "aainherits": "Ents",
+        "accuracy": 8,
+        "armor": 11,
+        "final": true,
+        "health": 40,
+        "name": "Huorn",
+        "power": 17,
+        "value": 2449,
+        "abilities": {
+            "disengage": 2,
+            "fear": 2,
+            "chain_attack": 2,
+            "regenerate": 1
+        }
+    },
     "EntCaptain": {
         "aainherits": "Ents",
         "armor": 11,
@@ -385,7 +438,7 @@
         "value": 96
     },
     "FellBeast": {
-        "aainherits": "Ringwraith",
+        "aainherits": "BlackBeasts",
         "final": true,
         "name": "Fell Beast",
         "armor": 9,
@@ -447,7 +500,7 @@
         "health": 3,
         "name": "Goblin Archer",
         "ranged": true,
-        "value": 479,
+        "value": 279,
         "armor": 2
     },
     "GoblinCaptain": {
@@ -473,6 +526,25 @@
     "Gondorian": {
         "aainherits": "Westron Man",
         "name": "Gondorians"
+    },
+    "Boromir": {
+        "aainherits": "Gondorian",
+        "accuracy": 11,
+        "armor": 17,
+        "attacks": 3,
+        "final": true,
+        "health": 52,
+        "name": "Boromir Captain of the White Tower",
+        "power": 15,
+        "value": 14598,
+        "abilities": {
+            "warcry": 4,
+            "shieldwall": 2,
+            "block": 2,
+            "revenge": 2,
+            "banner": 2,
+            "fear": 1
+        }
     },
     "Trebuchet": {
         "aainherits": "Gondorian",
@@ -552,15 +624,67 @@
         "name": "Gondorian Swordsman",
         "value": 111
     },
-    "Haradrim": {
+    "Southrons": {
         "aainherits": "Monster",
         "armor": 9,
         "final": false,
         "health": 12,
-        "name": "Haradrim"
+        "name": "Southrons"
+    },
+    "CorsairReaver": {
+        "aainherits": "Southrons",
+        "accuracy": 7,
+        "armor": 8,
+        "attacks": 3,
+        "final": true,
+        "health": 14,
+        "name": "Corsair Reaver",
+        "power": 9,
+        "value": 611,
+        "abilities": {
+            "crit": 2,
+            "disengage": 1,
+            "berserk": 1,
+            "double_strike": 1
+        }
+    },
+    "EasterlingKataphrakt": {
+        "aainherits": "Southrons",
+        "accuracy": 7,
+        "armor": 17,
+        "attacks": 2,
+        "final": true,
+        "health": 32,
+        "name": "Easterling Kataphrakt",
+        "power": 13,
+        "value": 3620,
+        "abilities": {
+            "charge": 2,
+            "fear": 1,
+            "block": 1,
+            "formation_break": 1,
+            "crit": 1
+        }
+    },
+    "HaradrimSerpentGuard": {
+        "aainherits": "Southrons",
+        "accuracy": 8,
+        "armor": 11,
+        "attacks": 2,
+        "final": true,
+        "health": 16,
+        "name": "Haradrim Serpent Guard",
+        "power": 11,
+        "damage_type": "stab",
+        "value": 673,
+        "abilities": {
+            "pierce": 2,
+            "headhunter": 1,
+            "focus": 1
+        }
     },
     "HaradrimBow": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "accuracy": 2,
         "armor": 6,
         "damage_type": "stab",
@@ -572,7 +696,7 @@
         "value": 679
     },
     "HaradrimCaptain": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "accuracy": 6,
         "armor": 11,
         "attacks": 2,
@@ -587,7 +711,7 @@
         }
     },
     "HaradrimMumakil": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "accuracy": 5,
         "armor": 13,
         "attacks": 2,
@@ -607,7 +731,7 @@
         }
     },
     "HaradrimSpear": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "accuracy": 5,
         "damage_type": "stab",
         "final": true,
@@ -616,7 +740,7 @@
         "value": 144
     },
     "HaradrimSword": {
-        "aainherits": "Haradrim",
+        "aainherits": "Southrons",
         "final": true,
         "name": "Haradrim Swordsman",
         "value": 111
@@ -834,6 +958,25 @@
         "final": false,
         "name": "Mordor Orcs"
     },
+    "Gothmog": {
+        "aainherits": "MordorOrc",
+        "accuracy": 9,
+        "armor": 15,
+        "attacks": 3,
+        "final": true,
+        "health": 48,
+        "name": "Gothmog Lieutenant of Morgul",
+        "power": 14,
+        "value": 16822,
+        "abilities": {
+            "warcry": 3,
+            "fear": 2,
+            "formation_break": 2,
+            "berserk": 1,
+            "execute": 2,
+            "banner": 2
+        }
+    },
     "MouthOfSauron": {
         "aainherits": "MordorOrc",
         "accuracy": 10,
@@ -991,6 +1134,22 @@
         "armor": 14,
         "final": false,
         "name": "Mountain Dwarves"
+    },
+    "IronHillsPikeman": {
+        "aainherits": "MountainDwarf",
+        "accuracy": 6,
+        "armor": 19,
+        "final": true,
+        "health": 28,
+        "name": "Iron Hills Pikeman",
+        "power": 9,
+        "damage_type": "stab",
+        "value": 1511,
+        "abilities": {
+            "shieldwall": 3,
+            "block": 3,
+            "unyielding": 1
+        }
     },
     "KhazadHearthguard": {
         "aainherits": "MountainDwarf",
@@ -1280,7 +1439,7 @@
         "health": 33,
         "name": "Witch-King of Angmar",
         "power": 10,
-        "value": 116529,
+        "value": 96529,
         "abilities": {
             "lifesteal": 1,
             "terror": 1,
@@ -1313,11 +1472,105 @@
             "duelist": 1
         }
     },
+    "BlackBeasts": {
+        "aainherits": "Monster",
+        "accuracy": 6,
+        "armor": 12,
+        "attacks": 2,
+        "final": false,
+        "health": 20,
+        "name": "Beasts of Mordor",
+        "power": 10,
+        "abilities": {
+            "fear": 1,
+            "dread": 1,
+            "terror": 1,
+            "revenge": 1,
+            "berserk": 1
+        }
+    },
+    "Balrog": {
+        "aainherits": "BlackBeasts",
+        "accuracy": 14,
+        "armor": 22,
+        "attacks": 6,
+        "damage_type": "fire",
+        "final": true,
+        "health": 180,
+        "name": "Balrog of Morgoth",
+        "power": 34,
+        "value": 1502767,
+        "abilities": {
+            "fear": 5,
+            "terror": 5,
+            "cleave": 5,
+            "splash": 4,
+            "formation_break": 5,
+            "berserk": 3,
+            "reincarnate": 1,
+            "dread": 5,
+            "warcry": 5
+        }
+    },
+    "BlackGuard": {
+        "aainherits": "BlackNumenorean",
+        "accuracy": 10,
+        "armor": 18,
+        "attacks": 2,
+        "final": true,
+        "health": 30,
+        "name": "Black Guard of Barad-dûr",
+        "power": 14,
+        "value": 5035,
+        "abilities": {
+            "fear": 2,
+            "dread": 1,
+            "block": 1,
+            "formation_break": 2
+        }
+    },
+    "AngmarHexer": {
+        "aainherits": "Ringwraith",
+        "accuracy": 9,
+        "armor": 11,
+        "attacks": 2,
+        "final": true,
+        "health": 24,
+        "name": "Angmar Hexer",
+        "power": 9,
+        "damage_type": "necrotic",
+        "ranged": true,
+        "value": 2985,
+        "abilities": {
+            "cripple": 2,
+            "slow": 3,
+            "fear": 2,
+            "dread": 2,
+            "soul_harvest": 1
+        }
+    },
     "Rohirrim": {
         "aainherits": "Eorlingas",
         "final": true,
         "name": "Rohirrim Cavalry",
         "value": 302
+    },
+    "RoyalGuard": {
+        "aainherits": "Eorlingas",
+        "accuracy": 9,
+        "armor": 16,
+        "attacks": 2,
+        "final": true,
+        "health": 28,
+        "name": "Royal Guard of Rohan",
+        "power": 12,
+        "value": 2255,
+        "abilities": {
+            "charge": 2,
+            "block": 2,
+            "unyielding": 1,
+            "stun": 1
+        }
     },
     "RohirrimCaptain": {
         "aainherits": "Eorlingas",
@@ -1528,6 +1781,38 @@
         "health": 13,
         "name": "Uruk Hai",
         "power": 7
+    },
+    "IsengardBallista": {
+        "aainherits": "UrukHai",
+        "accuracy": 5,
+        "armor": 8,
+        "final": true,
+        "health": 26,
+        "name": "Isengard Ballista",
+        "power": 30,
+        "ranged": true,
+        "value": 10759,
+        "abilities": {
+            "pierce": 4,
+            "formation_break": 2,
+            "cripple": 2
+        }
+    },
+    "UrukHaiVangaurd": {
+        "aainherits": "UrukHai",
+        "accuracy": 5,
+        "armor": 13,
+        "final": true,
+        "health": 18,
+        "name": "Uruk Hai Pikeman Vangaurd",
+        "power": 9,
+        "damage_type": "stab",
+        "value": 498,
+        "abilities": {
+            "slow": 1,
+            "block": 1,
+            "formation_break": 1
+        }
     },
     "UrukHaiBerserker": {
         "aainherits": "UrukHai",

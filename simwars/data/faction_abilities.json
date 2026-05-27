@@ -7,7 +7,7 @@
     "Eorlingas": ["reincarnate", "explode", "soul_harvest", "terror", "thorns", "regenerate", "splash", "block"],
     "Goblin": ["shieldwall", "block", "unyielding", "regenerate", "duelist", "headhunter", "assassinate", "focus", "cleave", "reincarnate"],
     "Gondorian": ["explode", "reincarnate", "terror", "dread", "soul_harvest", "berserk", "splash", "cleave"],
-    "Haradrim": ["shieldwall", "block", "regenerate", "reincarnate", "headhunter", "double_strike", "duelist"],
+    "Southrons": ["shieldwall", "block", "regenerate", "reincarnate", "headhunter", "double_strike", "duelist"],
     "HighElf": ["explode", "revenge", "berserk", "terror", "dread", "soul_harvest", "lifesteal", "cleave", "splash"],
     "MordorOrc": ["duelist", "headhunter", "focus", "regenerate", "shieldwall", "disengage", "splash"],
     "MountainDwarf": ["assassinate", "splash", "regenerate", "reincarnage", "soul_harvest"],
