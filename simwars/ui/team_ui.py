@@ -205,7 +205,8 @@ Health: {m.health}
 Accuracy: {m.accuracy}
 Damage: {m.power}
 Attacks: {m.attacks}
-Level: {m.level}
+Ranged: {m.ranged}
+Damage Type: {m.damage_type}
 
 Abilities: {abilities}
 """
@@ -238,6 +239,7 @@ Abilities: {abilities}
             abilities = "\n".join(ability_lines) if ability_lines else "None"
             sample = units[0]
             return f"""Name: {sample.display_name}
+{"Former Name: " + sample.base_name if sample.name != sample.base_name else ""}
 Value: {sample.value}
 Armor: {sample.armor}
 Health: {sample.health}
@@ -433,14 +435,14 @@ Abilities: {abilities}
 
             return f"""Name: {units[0].display_name}
         Count: {count}
-
-        Avg Health: {avg("health"):.1f}
-        Avg Armor: {avg("armor"):.1f}
-        Avg Damage: {avg("power"):.1f}
-        Avg Accuracy: {avg("accuracy"):.1f}
-        Avg Attacks: {avg("attacks"):.1f}
-        Avg Kills: {avg("kills"):.1f}
-        Avg Level: {avg("level"):.1f}
+        {f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
+        {"Avg " if count > 1 else " "}Health: {avg("health"):.1f}
+        {"Avg " if count > 1 else " "}Armor: {avg("armor"):.1f}
+        {"Avg " if count > 1 else " "}Damage: {avg("power"):.1f}
+        {"Avg " if count > 1 else " "}Accuracy: {avg("accuracy"):.1f}
+        {"Avg " if count > 1 else " "}Attacks: {avg("attacks"):.1f}
+        {"Avg " if count > 1 else " "}Kills: {avg("kills"):.1f}
+        {"Avg " if count > 1 else " "}Level: {avg("level"):.1f}
 
         Abilities:
 {abilities_str}

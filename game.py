@@ -22,7 +22,7 @@ def healC(team):
         x.reincarnated = False
 
 
-def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.95, keep_chaff_ratio=0.6):
+def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_chaff_ratio=0.5):
     """
     Keep strong units, lose weak ones.
     """
@@ -36,7 +36,7 @@ def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.95, keep_
     sorted_units = sorted(team, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
 
     # top 25% are elites
-    elite_ratio = max(0.6 - stage_number * (0.025+((difficulty-1)/15)), 0.05-((difficulty-1)/100))
+    elite_ratio = max(0.55 - stage_number * (0.035+((difficulty-1)/15)), 0.04-((difficulty-1)/100))
     cutoff = max(1, int(len(sorted_units) * elite_ratio))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
@@ -50,7 +50,7 @@ def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.95, keep_
 
     # weak units mostly leave
     for u in chaff:
-        if u.health > 0 and random.random() < keep_chaff_ratio-((difficulty-1)/8):
+        if u.health > 0 and random.random() < keep_chaff_ratio-((difficulty-1)/6):
             new_team.add(u)
     healC(new_team)
     return new_team
@@ -89,8 +89,9 @@ def reward_player(player_team, gold, reward):
     print(f"\nYou earned {reward} gold!")
     gold += reward
     upkeep_fee = round(
-        min(sum([x.value for x in player_team]) / 25 + len(player_team) * 0.85, gold)
+        min(sum([x.value for x in player_team]) / 35 + len(player_team) * 0.5, gold)
     )
+    gold -= upkeep_fee
     print(f"You had to pay {upkeep_fee} to maintain your army.")
     print(f"Total gold: {gold}")
 

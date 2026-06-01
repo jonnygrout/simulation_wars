@@ -1144,7 +1144,7 @@
         "name": "Iron Hills Pikeman",
         "power": 9,
         "damage_type": "stab",
-        "value": 2144,
+        "value": 1511,
         "abilities": {
             "shieldwall": 3,
             "block": 3,
@@ -1489,6 +1489,44 @@
             "berserk": 1
         }
     },
+    "DragonOfTheNorth": {
+        "aainherits": "BlackBeasts",
+        "accuracy": 12,
+        "armor": 20,
+        "attacks": 4,
+        "final": true,
+        "health": 140,
+        "name": "Dragon of the North",
+        "power": 28,
+        "damage_type": "fire",
+        "value": 450000,
+        "abilities": {
+            "fear": 4,
+            "terror": 3,
+            "splash": 5,
+            "formation_break": 4,
+            "berserk": 2,
+            "cleave": 3
+        }
+    },
+    "ColdDrake": {
+        "aainherits": "BlackBeasts",
+        "accuracy": 9,
+        "armor": 16,
+        "attacks": 2,
+        "final": true,
+        "health": 55,
+        "name": "Cold Drake",
+        "damage_type": "cold",
+        "power": 17,
+        "value": 12360,
+        "abilities": {
+            "fear": 2,
+            "splash": 2,
+            "formation_break": 2,
+            "slow": 2
+        }
+    },
     "Balrog": {
         "aainherits": "BlackBeasts",
         "accuracy": 14,
@@ -1540,7 +1578,7 @@
         "power": 9,
         "damage_type": "necrotic",
         "ranged": true,
-        "value": 5922,
+        "value": 2985,
         "abilities": {
             "cripple": 2,
             "slow": 3,
@@ -1564,7 +1602,7 @@
         "health": 28,
         "name": "Royal Guard of Rohan",
         "power": 12,
-        "value": 4022,
+        "value": 2255,
         "abilities": {
             "charge": 2,
             "block": 2,
@@ -1736,6 +1774,22 @@
         },
         "value": 96
     },
+    "StoneGiant": {
+        "aainherits": "Troll",
+        "accuracy": 4,
+        "armor": 14,
+        "final": true,
+        "ranged": true,
+        "health": 48,
+        "name": "Olog-hai",
+        "power": 23,
+        "value": 7969,
+        "abilities": {
+            "cleave": 1,
+            "splash": 2,
+            "formation_break": 2
+        }
+    },
     "OlogHai": {
         "aainherits": "Troll",
         "accuracy": 6,
@@ -1791,7 +1845,7 @@
         "name": "Isengard Ballista",
         "power": 30,
         "ranged": true,
-        "value": 22440,
+        "value": 20759,
         "abilities": {
             "pierce": 4,
             "formation_break": 2,
@@ -1807,7 +1861,7 @@
         "name": "Uruk Hai Pikeman Vangaurd",
         "power": 9,
         "damage_type": "stab",
-        "value": 422,
+        "value": 498,
         "abilities": {
             "slow": 1,
             "block": 1,

@@ -365,6 +365,26 @@
         "Crusher of the High Mountains",
         "Lurker of the Rocky Pass"
     ],
+        "Dragon of the North": [
+        "Scourge of the Frozen Wastes",
+        "Tyrant of the Northern Skies",
+        "Flame Beneath the Ice",
+        "Ancient Terror of the North"
+    ],
+
+    "Cold Drake": [
+        "Frostwing the Merciless",
+        "Hunter of the Icebound Peaks",
+        "Breath of Endless Winter",
+        "Talon of the Frozen Wilds"
+    ],
+
+    "Stone Giant": [
+        "Walker of the Mountain Roots",
+        "Breaker of Hills and Fortresses",
+        "Ancient of Living Stone",
+        "Colossus of the High Crags"
+    ],
     "Nazgul": [
         "Servant of the Nine Rings",
         "Shadow of the Dark Lord",

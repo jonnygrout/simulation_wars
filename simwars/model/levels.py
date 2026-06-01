@@ -111,15 +111,16 @@ def namer(unit):
             unit.name = input(f"What do you want {unit.display_name} to be called? ")
             unit.display_name = prefix[unit.level] + " " + unit.name
         if unit.level == 24:
-            unit.name = unit.name + input(f"What do you want {unit.display_name}'s sirname to be? ")
+            unit.name = unit.name + " "+input(f"What do you want {unit.display_name}'s sirname to be? ")
             unit.display_name = prefix[unit.level] + " " + unit.name
         if unit.level == 28:
             unit.display_name = (
                 prefix[unit.level]
                 + " "
-                + unit.name
+                + unit.name + " "
                 + input(f"What do you want {unit.display_name}'s title to be? ")
             )
+        return
 
     if unit.level == 20 and unit.name not in HEROES and unit.name not in HEROES:
         unit.name = random.choice(names[remove_accents(unit.inherits)])

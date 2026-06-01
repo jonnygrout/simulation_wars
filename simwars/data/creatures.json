@@ -6,7 +6,7 @@
         "attacks": 2,
         "final": false,
         "health": 20,
-        "name": "Black Númenóreans",
+        "name": "Black N\u00famen\u00f3reans",
         "power": 11,
         "abilities": {
             "hunter": 1
@@ -18,7 +18,7 @@
         "armor": 12,
         "final": true,
         "health": 18,
-        "name": "Black Númenórean Archer",
+        "name": "Black N\u00famen\u00f3rean Archer",
         "power": 9,
         "ranged": true,
         "value": 1898,
@@ -33,7 +33,7 @@
         "armor": 16,
         "final": true,
         "health": 30,
-        "name": "Black Númenórean Captain",
+        "name": "Black N\u00famen\u00f3rean Captain",
         "power": 13,
         "value": 2972,
         "abilities": {
@@ -48,7 +48,7 @@
         "armor": 18,
         "final": true,
         "health": 26,
-        "name": "Black Númenórean Dread Knight",
+        "name": "Black N\u00famen\u00f3rean Dread Knight",
         "power": 13,
         "value": 2914,
         "abilities": {
@@ -60,7 +60,7 @@
     "BlackNumenoreanSword": {
         "aainherits": "BlackNumenorean",
         "final": true,
-        "name": "Black Númenórean Swordsman",
+        "name": "Black N\u00famen\u00f3rean Swordsman",
         "value": 1292
     },
     "CaveTroll": {
@@ -97,7 +97,7 @@
         "armor": 18,
         "final": true,
         "health": 85,
-        "name": "Húrin Thalion Lord of Dor-lómin",
+        "name": "H\u00farin Thalion Lord of Dor-l\u00f3min",
         "power": 20,
         "value": 27933,
         "abilities": {
@@ -119,7 +119,7 @@
         "final": true,
         "health": 65,
         "attacks": 3,
-        "name": "Túrin Turambar Lord of Dor-Cúarthol",
+        "name": "T\u00farin Turambar Lord of Dor-C\u00faarthol",
         "power": 16,
         "value": 41417,
         "abilities": {
@@ -146,7 +146,7 @@
         "attacks": 2,
         "final": false,
         "health": 13,
-        "name": "Dúnedain",
+        "name": "D\u00fanedain",
         "power": 7,
         "ranged": true,
         "abilities": {
@@ -198,7 +198,7 @@
     "DunedainBow": {
         "aainherits": "Dunedain",
         "final": true,
-        "name": "Dúnedain of Arnor",
+        "name": "D\u00fanedain of Arnor",
         "abilities": {
             "armor_break": 1,
             "stun": 1
@@ -211,7 +211,7 @@
         "armor": 13,
         "final": true,
         "health": 20,
-        "name": "Dúnedain Captain",
+        "name": "D\u00fanedain Captain",
         "power": 11,
         "value": 2123,
         "abilities": {
@@ -227,7 +227,7 @@
         "final": true,
         "health": 17,
         "power": 8,
-        "name": "Dúnedain of Gondor",
+        "name": "D\u00fanedain of Gondor",
         "ranged": false,
         "value": 605,
         "abilities": {
@@ -1326,13 +1326,13 @@
     "Nazgul": {
         "aainherits": "Ringwraith",
         "final": true,
-        "name": "Nazgûl",
+        "name": "Nazg\u00fbl",
         "value": 3890
     },
     "NazgulMounted": {
         "aainherits": "Ringwraith",
         "final": true,
-        "name": "Mounted Nazgûl",
+        "name": "Mounted Nazg\u00fbl",
         "health": 31,
         "power": 12,
         "value": 12383,
@@ -1353,7 +1353,7 @@
         "attacks": 2,
         "final": false,
         "health": 24,
-        "name": "Númenóreans",
+        "name": "N\u00famen\u00f3reans",
         "power": 8,
         "abilities": {
             "block": 1
@@ -1366,7 +1366,7 @@
         "damage_type": "stab",
         "final": true,
         "health": 20,
-        "name": "Númenórean Archer",
+        "name": "N\u00famen\u00f3rean Archer",
         "power": 6,
         "ranged": true,
         "value": 1498,
@@ -1380,7 +1380,7 @@
         "armor": 19,
         "final": true,
         "health": 36,
-        "name": "Númenórean Captain",
+        "name": "N\u00famen\u00f3rean Captain",
         "power": 11,
         "value": 5744,
         "abilities": {
@@ -1395,7 +1395,7 @@
         "armor": 17,
         "final": true,
         "health": 32,
-        "name": "Númenórean Cavalry",
+        "name": "N\u00famen\u00f3rean Cavalry",
         "power": 12,
         "value": 2599,
         "abilities": {
@@ -1408,7 +1408,7 @@
         "accuracy": 9,
         "damage_type": "stab",
         "final": true,
-        "name": "Númenórean Spearman",
+        "name": "N\u00famen\u00f3rean Spearman",
         "power": 9,
         "health": 26,
         "value": 1557,
@@ -1419,7 +1419,7 @@
     "NumenoreanSword": {
         "aainherits": "Numenorean",
         "final": true,
-        "name": "Númenórean Swordsman",
+        "name": "N\u00famen\u00f3rean Swordsman",
         "value": 1249
     },
     "Orc": {
@@ -1489,6 +1489,44 @@
             "berserk": 1
         }
     },
+    "DragonOfTheNorth": {
+        "aainherits": "BlackBeasts",
+        "accuracy": 12,
+        "armor": 20,
+        "attacks": 4,
+        "final": true,
+        "health": 140,
+        "name": "Dragon of the North",
+        "power": 28,
+        "damage_type": "fire",
+        "value": 233752,
+        "abilities": {
+            "fear": 4,
+            "terror": 3,
+            "splash": 5,
+            "formation_break": 4,
+            "berserk": 2,
+            "cleave": 3
+        }
+    },
+    "ColdDrake": {
+        "aainherits": "BlackBeasts",
+        "accuracy": 9,
+        "armor": 16,
+        "attacks": 2,
+        "final": true,
+        "health": 55,
+        "name": "Cold Drake",
+        "damage_type": "cold",
+        "power": 17,
+        "value": 7495,
+        "abilities": {
+            "fear": 2,
+            "splash": 2,
+            "formation_break": 2,
+            "slow": 2
+        }
+    },
     "Balrog": {
         "aainherits": "BlackBeasts",
         "accuracy": 14,
@@ -1519,7 +1557,7 @@
         "attacks": 2,
         "final": true,
         "health": 30,
-        "name": "Black Guard of Barad-dûr",
+        "name": "Black Guard of Barad-d\u00fbr",
         "power": 14,
         "value": 5035,
         "abilities": {
@@ -1736,6 +1774,22 @@
         },
         "value": 96
     },
+    "StoneGiant": {
+        "aainherits": "Troll",
+        "accuracy": 4,
+        "armor": 14,
+        "final": true,
+        "ranged": true,
+        "health": 48,
+        "name": "Olog-hai",
+        "power": 23,
+        "value": 2675,
+        "abilities": {
+            "cleave": 1,
+            "splash": 2,
+            "formation_break": 2
+        }
+    },
     "OlogHai": {
         "aainherits": "Troll",
         "accuracy": 6,
@@ -1791,7 +1845,7 @@
         "name": "Isengard Ballista",
         "power": 30,
         "ranged": true,
-        "value": 10759,
+        "value": 20759,
         "abilities": {
             "pierce": 4,
             "formation_break": 2,

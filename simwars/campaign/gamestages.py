@@ -81,7 +81,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
             return run_stage(
                 lambda t: battlesetup(
                     t,
-                    roundval(teamadd(set(), fights[i]), (0.55-((difficulty-1)/10) - i * 0.06)),
+                    roundval(teamadd(set(), fights[i]), (0.6-((difficulty-1)/10) - i * 0.06)),
                     teamadd(set(), fights[i]),
                     0,
                     forbidden=(list(forbidden) + ns.anti_alignment),

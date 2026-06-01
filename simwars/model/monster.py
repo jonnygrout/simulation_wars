@@ -75,6 +75,8 @@ class Monster:
             for _ in range(self.level - 1):
                 level_up(self, 1)
 
+        self.total_kills = self.kills
+
     @classmethod
     def from_dict(cls, data: dict):
         return cls(
@@ -118,7 +120,7 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            30 * (self.level**2.2)
+            31 * (self.level**2.2)
             + 60 * self.level
             + 120
             + (self.value / 60)
@@ -145,7 +147,7 @@ class Monster:
             "kills": self.kills,
             "resist": self.resist,
             "weak_to": self.weak_to,
-            "xp": self.xp,
+            "xp": 1,
             "level": self.level,
             "abilities": self.abilities,
             "display_name": self.display_name,

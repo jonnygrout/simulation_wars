@@ -637,13 +637,10 @@ def shieldwall(ctx):
             if units_affected == total_units or x == unit:
                 break
             x.armor += 1 + unit.synergies["fortification_bonus"]
-            x.armor = max(
-                min(
+            x.armor = min(
                     x.armor,
-                    x.max_armor + round(shieldwall_level / 2) + 1,
-                ),
-                x.max_armor,
-            )
+                    x.max_armor + round(shieldwall_level / 2) + 2
+                )
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -656,8 +653,8 @@ def fortify(ctx):
     unit, fortify_level = setup_ability(ctx, "fortify", unit=ctx.unit)
 
     if ctx.round % round(9 - fortify_level) == 0:
-        unit.armor += 1 + round(fortify_level / 10)
-    unit.armor = min(unit.armor, 23)
+        unit.armor += 1 + round(fortify_level / 9)
+    unit.armor = min(unit.armor, unit.max_armor+fortify_level+1)
 
 
 @on_turn_start("banner")

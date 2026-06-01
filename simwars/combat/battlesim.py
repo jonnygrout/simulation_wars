@@ -95,7 +95,9 @@ def attack(
         return 0, adset, ddset
     if ranged is False:
         # 24 is the max armor
-        hit_chance = randint(-10, 19) + attacker.accuracy
+        needed_to_hit = defender.armor-attacker.accuracy+1
+        extra_needed = max(needed_to_hit-19, 0)
+        hit_chance = randint(-10-round(extra_needed*1.2), 19+extra_needed) + attacker.accuracy
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(

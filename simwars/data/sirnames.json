@@ -605,6 +605,31 @@
         "Frontspike",
         "Warspike",
         "Pitvanguard"
-    ]
+    ],
+    "Dragon of the North": [
+        "Icefang",
+        "Winterflame",
+        "Frostmaw",
+        "Snowreaver",
+        "Glacierwing",
+        "Coldbreath"
+    ],
 
+    "Cold Drake": [
+        "Frostclaw",
+        "Icehide",
+        "Wintertalon",
+        "Snowfang",
+        "Rimewing",
+        "Coldsnout"
+    ],
+
+    "Stone Giant": [
+        "Rockbreaker",
+        "Stonefist",
+        "Mountainborn",
+        "Graniteheart",
+        "Earthshaker",
+        "Boulderstride"
+    ]
 }
