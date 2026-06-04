@@ -43,7 +43,6 @@ def update_kills(team):
 
 
 def sleep_time(am: int):
-    #was 0.7
     time.sleep(0.85 * (35 / (am + 20)))
 
 
