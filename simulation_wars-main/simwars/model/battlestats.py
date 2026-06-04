@@ -1,0 +1,97 @@
+from collections import Counter
+import statistics
+
+
+# sort by display_name
+def stats(
+    winteam: set,
+    winteamf: set,
+    rond: int,
+    table_level: int,
+    perc_level: int,
+    winteamh: int,
+    loseteam: set,
+):
+
+    def tracker(team):
+        return Counter(x.name for x in team)
+
+    maxname = max(max(len(x.name) for x in winteamf | loseteam), 8)
+
+    # --- BASIC INFO ---
+    if perc_level >= 1:
+        print(f"The winning team still has {len(winteam)} alive out of {len(winteamf)}")
+
+    if perc_level == 2 and winteam:
+        ahm = round(statistics.fmean(x.health for x in winteam))
+        dhm = round(winteamh / len(winteamf))
+        ahs = sum(x.health for x in winteam)
+        ahp = round((1 - (ahs / winteamh)) * 100, 1)
+
+        print(f"Average remaining life: {ahm}")
+        print(f"Starting average life: {dhm}")
+        print(f"Total health lost: {ahp}%")
+
+        print("\nAlive units:")
+        counts = tracker(winteam)
+        for name, count in counts.items():
+            print(f"{name:<{maxname}} : {count}")
+
+        # FIXED: damage dealt calculation
+        total_enemy_health = sum(x.health for x in loseteam)
+        avg_damage = abs(round(total_enemy_health / rond, 1)) if rond > 0 else 0
+        print(f"\nBattle lasted {rond} rounds")
+        print(f"Average damage per round: {avg_damage}")
+
+    # --- SIMPLE TABLE ---
+    if table_level == 1:
+        header = f"{'Creature':<{maxname}} | LvL | Life | Kills"
+        print(header)
+        print("-" * len(header))
+
+        for x in sorted(winteam, key=lambda w: w.name):
+            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}")
+        print("")
+        for x in sorted(loseteam, key=lambda w: w.name):
+            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}")
+
+    # --- ADVANCED TABLE ---
+    if table_level == 2:
+
+        def high_tables(team_alive, team_full, dead=False):
+            counts = tracker(team_full)
+
+            if len(team_full) < 15:
+                header = f"{'Creature':<{maxname}} | LvL | Life | Kills"
+                print(header)
+                print("-" * len(header))
+
+                for x in sorted(team_alive, key=lambda w: (w.name, w.kills), reverse=True):
+                    print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}")
+
+                if not dead:
+                    dead_units = [x for x in team_full if x.health <= 0]
+                    for x in sorted(dead_units, key=lambda w: (w.name, w.kills), reverse=True):
+                        print(
+                            f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills}"
+                        )
+
+            else:
+                header = f"{'Creature':<{maxname}} | Number | Avg Life | Total Kills | Avg Kills | Avg Level"
+                print(header)
+                print("-" * len(header))
+
+                for name in counts:
+                    units = [u for u in team_full if u.name == name]
+                    avg_life = round(statistics.fmean(u.health for u in units), 1)
+                    total_kills = sum(u.kills for u in units)
+                    avg_kills = round(statistics.fmean(u.kills for u in units), 2)
+                    avg_level = round(statistics.fmean(u.level for u in units))
+
+                    print(
+                        f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10} | {avg_level}"
+                    )
+
+        high_tables(winteam, winteamf)
+        print("")
+        high_tables(loseteam, loseteam, dead=True)

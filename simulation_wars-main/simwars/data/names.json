@@ -1,0 +1,161 @@
+{
+    "BlackNumenorean": [
+        "Zimrakhôr", "Arûzagar", "Balkhâd", "Pharuzîr", "Narkadûn",
+        "Mûrazor", "Khôradan", "Zimrubêl", "Adûnakhor", "Zarhokh",
+        "Umbaron", "Thûrimar", "Dûrazgûn", "Kalmanûr", "Azrûbel",
+        "Morzagar", "Uldorak", "Rhazgûl", "Karandûr", "Zimrathor",
+        "Nûmrazor", "Baradûn", "Sakalthor", "Ghazmûr", "Thalakhor"
+    ],
+    "BlackBeasts": [
+        "Gorgath", "Mûrak", "Thûlgor", "Zargrûl", "Vorghash",
+        "Skarnok", "Drûzhar", "Malgoroth", "Kharvûl", "Urzgoth",
+        "Grathmok", "Vornash", "Dûmrag", "Thrakzul", "Morgrath",
+        "Ghazrûk", "Skulvash", "Brakthûl", "Nargûloth", "Zûlgrom",
+        "Varkûr", "Thûmgar", "Krothak", "Morzûl", "Ulgroth",
+        "Rhazgarn", "Drogmûr", "Karnûk", "Vorzul", "Grimghash"
+    ],
+    "Dunedain": [
+        "Aragorn", "Arathorn", "Arador", "Araglas", "Aramir",
+        "Arandor", "Arathir", "Araval", "Aragil", "Arandil",
+        "Aranor", "Aranmir", "Aragondir", "Aravorn",
+
+        "Halbarad", "Rangeril", "Mardil", "Thorvan", "Calenor",
+        "Dunedhel", "Borandir", "Hirgon", "Lanthir", "Rimbor",
+        "Elrion", "Galdorim"
+    ],
+    "Edain": [
+        "Almoynnhv", "Rauyrth", "Ralaterin", "Iyil", "Katikoth", "Akkithgor",
+        "Lhlam", "Vudlh", "Onaim", "Cashel", "Bregor", "Hador",
+        "Baran", "Haleth", "Borlas", "Halmir", "Belegor", "Malduin",
+        "Arandor", "Rían"
+    ],
+    "Eldar": [
+        "Leucamo", "Huion", "Tincono", "Rero", "Yalro", "Leucamo",
+        "Huion", "Tincono", "Rero", "Yalro", "Avahairo", "Aireraumon",
+        "Quácion", "Círano", "Ñandano", "Calion", "Eärwen", "Findariel",
+        "Olwion", "Lindarë", "Táriel", "Elenwë", "Valandil", "Isilmë",
+        "Laurefindë"
+    ],
+    "Ents": [
+        "Fangorn", "Barkroot", "Mossbeard", "Leaflock", "Timberfoot",
+        "Oakmantle", "Deepbranch", "Thornbark", "Rootwalker", "Elmshadow"
+    ],
+    "Eorlingas": [
+        "Éadmod", "Erkenere", "Wídfara", "Déorcanstan", "Holddan", "Fastnere",
+        "Fulmund", "Ceorl", "Fulgrim", "Léonere", "Éadmod", "Erkenere",
+        "Wídfara", "Déorcanstan", "Holddan", "Fastnere", "Fulmund", "Ceorl",
+        "Fulgrim", "Léonere", "Eóred", "Balfred", "Erkenling", "Déordor",
+        "Háhelm", "Gárláf", "Grimmod", "Haleth", "Frumgar", "Déorthain",
+        "Éofor", "Théodric", "Hereward", "Fréalaf", "Éadwine", "Wulfgar",
+        "Leofric", "Éomeric", "Fastred", "Cenwulf"
+    ],
+    "Goblin": [
+        "Snaga", "Grishnak", "Ugluk", "Rukhash", "Skrim",
+        "Gorbak", "Snivrat", "Krug", "Blatnok", "Vrask",
+        "Skrag", "Nugrat", "Skulk", "Zugrat", "Mirkash"
+    ],
+    "Gondorian": [
+        "Beregond", "Borondir", "Damrod", "Angbor", "Mablung",
+        "Hirgon", "Duinhir", "Forlong", "Baranor", "Caladir",
+        "Rimbor", "Halabor", "Londir", "Maradir", "Belorn",
+        "Orondir", "Pelarn", "Sarnor", "Tolmir", "Gondorion",
+        "Meneldor", "Hadorin", "Arador", "Boronel", "Calenor",
+        "Dornir", "Erchirion", "Hirandir", "Lanthir", "Minardor"
+    ],
+    "Southrons": [
+        "Qaaqqid", "Mudnob", "Lafayr", "Iqom", "Taqqid", "Suldob",
+        "Mithi", "Sufoth", "Wamraakr", "Arwoth", "Dibras", "Khidnib",
+        "Duraas", "Ghi'Naan", "Jaatbayth", "Wa'Nab", "Haqayd", "Dushooth",
+        "Ju'Nah", "Maldab", "Ludhor", "Las'Om", "Jas'As", "Sanal",
+        "Ghiqa", "Nuqqih", "Qizoo", "Unnol", "Nuldid", "Wa'Nooh",
+        "Kharûm", "Azrabal", "Suladân", "Mûrakh", "Zahirûn", "Haruzad",
+        "Balkazar", "Rashidûn", "Akhôreb", "Faruzân"
+    ],
+    "HighElf": [
+        "Maldadur", "Ñandellëedil", "Alanil", "Lilta", "Tyav",
+        "Quildëedur", "Airadur", "Tundodur", "Autar", "Lilta",
+        "Hanacoquen", "Lantasírë", "Huinëenil", "Lahta", "Lahta",
+        "Fingor", "Maedril", "Celebrindor", "Finwion", "Galathir",
+        "Ecthelor", "Aredhelion", "Turgalion", "Glorendir", "Curufinor"
+    ],
+    "UrukHai": [
+        "Kruzzu", "Shulfodh", "Mirgod", "Uzzukh", "Kerzur", "Braldar",
+        "Urgorg", "Magbar", "Krorca", "Kizbur", "Grocbath", "Krarbof",
+        "Gugleth", "Kregbigh", "Ugoth", "Afthudh", "Azragh", "Alfokh",
+        "Uglúk", "Vrathog", "Sharnakh", "Grûmash", "Bolgash", "Tarkûl",
+        "Maugrish", "Durgat", "Krûmak", "Gazhrog"
+    ],
+
+    "MordorOrc": [
+        "Meggac", "Sauddif", "Urda", "Auzid", "Ugbot", "Auddoc",
+        "Cizbe", "Kehof", "Aldish", "Uzo", "Ogzush", "Ugbic",
+        "Daldal", "Augzit", "Auggeg", "Aucdef", "Uzgeg", "Ordac",
+        "Lefdad", "Sorco", "Adde", "Gothmog", "Lugrat", "Shagdug",
+        "Burzash", "Krimnakh", "Nazgrol", "Uftak", "Ghashnûl", "Moktar",
+        "Durbag"
+    ],
+    "MountainDwarf": [
+        "Tindon", "Tulbok", "Dandak", "Lulvur", "Kralok", "Kan",
+        "Doil", "Thake", "Dran", "Naine", "Dwinur", "Frurom",
+        "Talren", "Glanum", "Bilvam", "Nona", "Froif", "Let",
+        "Them", "Gam", "Findom", "Nerur", "Brumron", "Mhelvum",
+        "Nomir", "Kake", "Fran", "Thronu", "Throino", "Khife",
+        "Dáin", "Fundar", "Brokk", "Thrainor", "Kazrik", "Durmak",
+        "Barund", "Norin", "Gróin", "Thulgrim"
+    ],
+    "Numenorean": [
+        "Elentir", "Valandur", "Tarondor", "Arbazân", "Tar-Nimruzîr",
+        "Hallacar", "Eärnil", "Sorontil", "Amandil", "Elendur",
+        "Tar-Palantir", "Amandur", "Tar-Calamir", "Meneldur", "Sundor",
+        "Silmarion", "Anardil", "Azrubel", "Isilbor", "Romenor",
+        "Turambarion", "Tar-Adûnmir", "Tar-Belsagar", "Thalador", "Númendil",
+        "Zimrathor", "Karandil", "Elrosion", "Tar-Vandurion", "Mírielor"
+    ],
+    "Ringwraith": [
+        "Khamûl", "Morion", "Ulfast", "Dûmrazor", "Akhôr",
+        "Nargul", "Zarvûn", "Thûrion", "Morzagar", "Adûnkar",
+        "Rhazgûl", "Uldorath", "Khorvath", "Nazgûr", "Vornagul",
+        "Draugmir", "Azhûl", "Skorvath", "Mordain", "Ulzahar",
+        "Thalûr", "Gurthangor", "Balzûr", "Rhovanir", "Dûnkhaz"
+    ],
+    "Troll": [
+        "Grom", "Thrak", "Brugg", "Ogg", "Drûl",
+        "Mograk", "Hurn", "Kragg", "Vorg", "Thûm",
+        "Grond", "Urz", "Blokk", "Thug", "Drok",
+        "Mugr", "Rogg", "Skarn", "Bruk", "Ghash",
+        "Ugguk", "Throm", "Gulg", "Narg", "Drogg"
+    ],
+    "VolcanoDwarf": [
+        "Magrûn", "Khazruk", "Dûmgar", "Vuldrin", "Thorkar",
+        "Brimrak", "Azgalûn", "Gorgrim", "Rhundar", "Kharzûl",
+        "Thrazgûn", "Molgrak", "Zorvak", "Grimthûl", "Durnak",
+        "Kazrûm", "Balgrun", "Varkhûl", "Smolgar", "Thuldrok",
+        "Igrazûl", "Brimzakar", "Kragthar", "Molthur", "Durzûl",
+        "Volkhar", "Ghazrûn", "Thundrak", "Skalgrum", "Rhazgûn"
+    ],
+    "Wizard": [
+        "Coleothe", "Ceoses", "Sollainde", "Énuonë", "Theolsoló", "Conéme",
+        "Teollótë", "Telneso", "Peomen", "Raindon", "Uonénë", "Eöllóm",
+        "Kétiond", "Rimdósó", "Keömut", "Kulsondó", "Neosim", "Meolsin",
+        "Puwór", "Luosithë", "Thiolmét", "Ninmasó", "Rélmair", "Uamand",
+        "Kuomél", "Theöllél", "Theomdil", "Leossith", "Pulnaimo", "Painón",
+        "Mithrandor", "Alatarion", "Mornen", "Pallandor", "Valacar", "Aiwendil",
+        "Thalior", "Curunir", "Eldanor", "Olorandir"
+    ],
+    "WoodElf": [
+        "Tindaer", "Bregolion", "Agaron", "Míriedir", "Awarthon", "Aearomen",
+        "Caenaer", "Taemen", "Gruithedir", "Reviion", "Ladrengil", "Magol",
+        "Ellavor", "Erthor", "Padror", "Thalion", "Legoril", "Tauriel",
+        "Gelmir", "Rúmil", "Haldirion", "Beleglas", "Nimloth", "Faelwen",
+        "Letharion"
+    ],
+    "HaradrimMumakil": [
+        "Ghaurak", "Mûrshûl", "Zarqûl", "Dûmshûl", "Kharzûl",
+        "Thrakûl", "Ghazrûn", "Moktar", "Durbag", "Suldob",
+        "Mithi", "Sufoth", "Wamraakr", "Arwoth", "Dibras",
+        "Khidnib", "Duraas", "Ghi'Naan", "Jaatbayth", "Wa'Nab",
+        "Haqayd", "Dushooth", "Ju'Nah", "Maldab", "Ludhor",
+        "Las'Om", "Jas'As", "Sanal", "Ghiqa", "Nuqqih",
+        "Qizoo", "Unnol", "Nuldid", "Wa'Nooh"
+    ]
+}
