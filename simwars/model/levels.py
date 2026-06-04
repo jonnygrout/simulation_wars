@@ -196,6 +196,8 @@ def level_up(unit, num_unit: int):
         for x in ability_prices:
             if unit.abilities.get(x, 0) >= 5:
                 nono.append(x)
+            if x in ["splash", "cleave"] and unit.abilities.get(x, 0) >= 3:
+                nono.append(x)
         for x in nono:
             del ability_prices[x]
         can_choose = "focus"
@@ -264,16 +266,16 @@ def level_up(unit, num_unit: int):
 
 def level_crowd_control_melee(unit):
     # Focuses on raw power and health
-    unit.max_health += max(round(unit.max_health * 0.12), 2)
+    unit.max_health += min(max(round(unit.max_health * 0.12), 2), 10)
     unit.health = unit.max_health
 
-    unit.power += min(max(round(unit.power * 0.1), 1), 16)
+    unit.power += min(max(round(unit.power * 0.1), 1), 5)
 
     if unit.level % 3 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 23)
+        unit.armor = min(unit.armor, 24)
 
-    if unit.level % 5 == 0:
+    if unit.level % 6 == 0:
         unit.attacks += 1
 
     if unit.level % 4 == 1:
@@ -283,16 +285,16 @@ def level_crowd_control_melee(unit):
 
 def level_tough_melee(unit):
     # Focuses on armor and health
-    unit.max_health += max(round(unit.max_health * 0.15), 2)
+    unit.max_health += min(max(round(unit.max_health * 0.15), 2), 10)
     unit.health = unit.max_health
 
-    unit.power += min(max(round(unit.power * 0.05), 1), 5)
+    unit.power += min(max(round(unit.power * 0.05), 1), 3)
 
     if unit.level % 2 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 25)
+        unit.armor = min(unit.armor, 26)
 
-    if unit.level % 5 == 0:
+    if unit.level % 6 == 0:
         unit.attacks += 1
 
     if unit.level % 4 == 0:
@@ -302,20 +304,20 @@ def level_tough_melee(unit):
 
 def level_damaging_melee(unit):
     # Focuses on accuracy and attacks
-    unit.max_health += max(round(unit.max_health * 0.07), 1)
+    unit.max_health += min(max(round(unit.max_health * 0.07), 1), 7)
     unit.health = unit.max_health
 
-    unit.power += min(max(round(unit.power * 0.1), 1), 6)
+    unit.power += min(max(round(unit.power * 0.1), 1), 5)
 
     if unit.level % 2 == 1:
         unit.accuracy += 1
 
-    if unit.level % 3 == 0:
+    if unit.level % 4 == 0:
         unit.attacks += 1
 
     if unit.level % 4 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 22)
+        unit.armor = min(unit.armor, 24)
     print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
 
 
@@ -326,12 +328,12 @@ def level_damaging_melee(unit):
 
 def level_crowd_control_ranged(unit):
     # Focuses on damage and attacks
-    unit.power += min(max(round(unit.power * 0.1), 1), 6)
+    unit.power += min(max(round(unit.power * 0.1), 1), 5)
 
-    if unit.level % 4 == 0:
+    if unit.level % 5 == 0:
         unit.attacks += 1
 
-    unit.accuracy = max(round(unit.accuracy * 1.05), 1)
+    unit.accuracy = min(max(round(unit.accuracy * 1.05), 1), 2)
 
     if unit.level % 3 == 0:
         unit.max_health += max(round(unit.max_health * 0.06), 1)
@@ -339,15 +341,15 @@ def level_crowd_control_ranged(unit):
 
     if unit.level % 5 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 18)
+        unit.armor = min(unit.armor, 22)
     print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
 
 
 def level_damaging_ranged(unit):
     # Focuses on accuracy and attacks
-    unit.accuracy = max(round(unit.accuracy * 1.1), 1)
+    unit.accuracy += min(max(round(unit.accuracy * 0.1), 1), 2)
 
-    if unit.level % 2 == 0:
+    if unit.level % 3 == 0:
         unit.attacks += 1
 
     if unit.level % 2 == 0:
@@ -359,17 +361,17 @@ def level_damaging_ranged(unit):
 
     if unit.level % 5 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 16)
+        unit.armor = min(unit.armor, 20)
     print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
 
 
 def level_assassin_ranged(unit):
     # Focuses on damage and accuracy
-    unit.accuracy = max(round(unit.accuracy * 1.15), 1)
+    unit.accuracy = min(max(round(unit.accuracy * 1.15), 1), 3)
 
-    unit.power += max(round(unit.power * 0.12), 1)
+    unit.power += min(max(round(unit.power * 0.12), 1), 3)
 
-    if unit.level % 6 == 0:
+    if unit.level % 7 == 0:
         unit.attacks += 1
 
     if unit.level % 4 == 0:
@@ -378,5 +380,5 @@ def level_assassin_ranged(unit):
 
     if unit.level % 6 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 15)
+        unit.armor = min(unit.armor, 20)
     print(f"{unit.display_name} leveled up to {unit.level}! (assassin)")

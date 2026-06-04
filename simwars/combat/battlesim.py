@@ -43,7 +43,8 @@ def update_kills(team):
 
 
 def sleep_time(am: int):
-    time.sleep(0.8 * (35 / (am + 20)))
+    #was 0.7
+    time.sleep(0.85 * (35 / (am + 20)))
 
 
 def damage(attacker, defender) -> int:
@@ -59,7 +60,7 @@ def damage(attacker, defender) -> int:
     return dam
 
 
-def check_dead(team: set, team_f: set, teamd: set | None = None, guy=None) -> tuple[set, set]:
+def check_dead(team: set, team_f: set, teamd=None, guy=None) -> tuple[set, set]:
     if teamd is None:
         teamd = set()
     if guy:
@@ -84,7 +85,7 @@ def attack(
     round_logs,
     rond: int,
     damage_events: list,
-    ranged_size: int | None = None,
+    ranged_size = None,
     narrate: bool = False,
 ) -> tuple[int, set, set]:
     randint = random.randint
@@ -95,9 +96,9 @@ def attack(
         return 0, adset, ddset
     if ranged is False:
         # 24 is the max armor
-        needed_to_hit = defender.armor-attacker.accuracy+1
+        needed_to_hit = defender.armor-attacker.accuracy+2
         extra_needed = max(needed_to_hit-19, 0)
-        hit_chance = randint(-10-round(extra_needed*1.2), 19+extra_needed) + attacker.accuracy
+        hit_chance = randint(-10-round(extra_needed*1.1), 19+extra_needed) + attacker.accuracy
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(
@@ -366,11 +367,11 @@ def simulate_battle(
     team1: set,
     team2: set,
     narration: bool = False,
-    Champion: bool | None = None,
+    Champion = None,
     stats: bool = True,
     sleep: bool = True,
     xp: int = 0,
-    Chokepoint: int | None = None,
+    Chokepoint= None,
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
 
     # the actual battle

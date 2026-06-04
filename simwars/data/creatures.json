@@ -130,7 +130,7 @@
             "disengage": 2,
             "execute": 1,
             "formation_break": 4,
-            "reincarnate": 1,
+            "regenerate": 1,
             "shieldwall": 4,
             "charge": 2,
             "stun": 2,
@@ -367,7 +367,7 @@
         "name": "Beleg Strongbow",
         "ranged": true,
         "power": 15,
-        "value": 7565,
+        "value": 8565,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -473,7 +473,7 @@
         "health": 5,
         "name": "Goblin Fanatic",
         "power": 3,
-        "value": 46,
+        "value": 82,
         "abilities": {
             "explode": 1
         }
@@ -486,7 +486,7 @@
         "health": 9,
         "name": "Goblin Cave Burrower",
         "power": 5,
-        "value": 76,
+        "value": 126,
         "abilities": {
             "formation_break": 1,
             "disengage": 1
@@ -521,7 +521,7 @@
         "aainherits": "Goblin",
         "final": true,
         "name": "Goblin Swordsman",
-        "value": 16
+        "value": 18
     },
     "Gondorian": {
         "aainherits": "Westron Man",
@@ -556,9 +556,9 @@
         "health": 20,
         "name": "Trebuchet",
         "power": 25,
-        "value": 18596,
+        "value": 15506,
         "abilities": {
-            "splash": 4,
+            "splash": 3,
             "formation_break": 2,
             "cripple": 2
         }
@@ -1057,7 +1057,7 @@
         "health": 14,
         "name": "Mordor Orc Drummer",
         "power": 5,
-        "value": 108,
+        "value": 148,
         "abilities": {
             "warcry": 1
         }
@@ -1241,7 +1241,7 @@
         "health": 14,
         "name": "Mountain Dwarf War Horner",
         "power": 7,
-        "value": 330,
+        "value": 360,
         "abilities": {
             "warcry": 2,
             "shieldwall": 1,
@@ -1499,11 +1499,11 @@
         "name": "Dragon of the North",
         "power": 28,
         "damage_type": "fire",
-        "value": 233752,
+        "value": 173752,
         "abilities": {
             "fear": 4,
             "terror": 3,
-            "splash": 5,
+            "splash": 3,
             "formation_break": 4,
             "berserk": 2,
             "cleave": 3
@@ -1531,18 +1531,18 @@
         "aainherits": "BlackBeasts",
         "accuracy": 14,
         "armor": 22,
-        "attacks": 6,
+        "attacks": 4,
         "damage_type": "fire",
         "final": true,
         "health": 180,
         "name": "Balrog of Morgoth",
         "power": 34,
-        "value": 1502767,
+        "value": 531826,
         "abilities": {
             "fear": 5,
             "terror": 5,
-            "cleave": 5,
-            "splash": 4,
+            "cleave": 3,
+            "splash": 3,
             "formation_break": 5,
             "berserk": 3,
             "reincarnate": 1,
@@ -1725,7 +1725,7 @@
         "health": 60,
         "power": 17,
         "name": "Helm Hammerhand",
-        "value": 13875,
+        "value": 14875,
         "abilities": {
             "splash": 2,
             "berserk": 1,
@@ -1781,7 +1781,7 @@
         "final": true,
         "ranged": true,
         "health": 48,
-        "name": "Olog-hai",
+        "name": "Stone Giant",
         "power": 23,
         "value": 2675,
         "abilities": {

@@ -28,7 +28,7 @@ ability_values = {
 "hunter": 22.3,
 "cleave": 72.3,
 "reincarnate": 47.3,
-"explode": 66.5,
+"explode": 22.5,
 "splash": 20.5,
 "regenerate": 41.5,
 "formation_break": 34.0,
