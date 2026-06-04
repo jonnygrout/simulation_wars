@@ -149,6 +149,7 @@
         "name": "D\u00fanedain",
         "power": 7,
         "ranged": true,
+        "damage_type": ["stab"],
         "abilities": {
             "stun": 1
         },
@@ -182,6 +183,7 @@
         "power": 15,
         "value": 10804,
         "ranged": false,
+        "damage_type": ["slash"],
         "abilities": {
             "duelist": 2,
             "warcry": 3,
@@ -230,6 +232,7 @@
         "name": "D\u00fanedain of Gondor",
         "ranged": false,
         "value": 605,
+        "damage_type": ["slash"],
         "abilities": {
             "double_strike": 1,
             "focus": 1
@@ -846,6 +849,7 @@
         "final": true,
         "name": "High Elven Sentinel",
         "power": 10,
+        "damage_type": ["stab"],
         "abilities": {
             "shieldwall": 1,
             "slow": 1,
