@@ -21,9 +21,9 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
 
         print(f"\nRemaining points: {remaining}")
 
-        choice = input("Pick an ability (or ? or no or synergies): ")
+        choice = input("Pick an ability (or ? or no or synergies (s)): ")
 
-        if choice == "synergies":
+        if choice in ["synergies", "s"]:
             print("Reachable synergies:")
             formatted = []
             missing_sy = {}

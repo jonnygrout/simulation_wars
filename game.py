@@ -89,7 +89,7 @@ def reward_player(player_team, gold, reward):
     print(f"\nYou earned {reward} gold!")
     gold += reward
     upkeep_fee = round(
-        min(sum([x.value for x in player_team]) / 35 + len(player_team) * 0.5, gold)
+        min(sum([x.value for x in player_team]) ** 0.3 + len(player_team), gold)
     )
     gold -= upkeep_fee
     print(f"You had to pay {upkeep_fee} to maintain your army.")
@@ -109,7 +109,7 @@ def campaign():
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, _cash = ca.team_ui(round(10000000/difficulty), tier2)
+        hero_set, _cash = ca.team_ui(round(100000/difficulty), tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice

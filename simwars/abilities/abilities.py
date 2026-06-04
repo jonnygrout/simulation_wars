@@ -253,7 +253,10 @@ def reincarnate(ctx):
     _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate")
     if target.reincarnated is True:
         return
-    ctx.tar_dead.remove(target)
+    try:
+        ctx.tar_dead.remove(target)
+    except:
+        print("waaaa")
     target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
     target.reincarnated = True
     add_event(
@@ -291,7 +294,7 @@ def explode(ctx):
     _attacker, target, explode_level = setup_ability(ctx, "explode")
     dam_count = 0
     damage = 2 + round(explode_level * 1.75, 1)
-    hit_total = 3 + explode_level + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
+    hit_total = random.randint(1, 5) + explode_level + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
 
     for i, unit in enumerate(ctx.friendly_team):
 
@@ -346,12 +349,12 @@ def hunter_attack(ctx):
 @on_hit("lifesteal")
 def lifesteal(ctx):
     attacker, target, lifesteal_level = setup_ability(ctx, "lifesteal")
-    if random.random() < 0.4 + lifesteal_level / 10:
-        mul = 0.1 + lifesteal_level / 5 + attacker.synergies["lifesteal_multiplier_bonus"]
+    if random.random() < 0.35 + lifesteal_level / 10:
+        mul = 0.1 + lifesteal_level / 7 + attacker.synergies["lifesteal_multiplier_bonus"]
         heal = int(min(ctx.value, target.health) * mul)
         heal += attacker.synergies["berserk_heal_bonus"]
         attacker.health = min(attacker.max_health, attacker.health + heal)
-        ctx.value -= round(max(heal / (3 + lifesteal_level / 3), 1))
+        ctx.value -= round(max(heal / (3 + lifesteal_level / 2.5), 1))
         if heal >= 10 or attacker.health - heal < 5:
             add_event(
                 ctx.round_logs,

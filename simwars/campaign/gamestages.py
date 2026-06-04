@@ -461,6 +461,7 @@ def final_battle(team):
                 "UrukHaiCrossbow": round(75 * x),
                 "UrukHaiSword": round(200 * x),
                 "UrukHaiWarg": round(100 * x),
+                "Balrog": round(x / 5)
             },
         )
         val = round(test_team(t2) / 10000, -1)
