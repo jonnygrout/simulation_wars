@@ -4,6 +4,7 @@ from simwars.rewards import reward_xp
 import simwars.model.nations as ns
 from simwars.paths import DATA_DIR
 import json
+import simwars.model.real_creatures as rs
 
 
 def healC(team):
@@ -97,7 +98,6 @@ def make_region(name, fights, multipliers=None, forbidden=None):
             )
 
         return stage
-
     stages = [make_stage(i) for i in range(len(fights))]
 
     text = []
@@ -175,6 +175,7 @@ def IsenGuard():
 
 
 def Mirkwood():
+    rs.cre_dict["GoblinFanatic"]["value"] = 20
     return make_region(
         "Mirkwood",
         gamestages["Mirkwood"]["stages"],
