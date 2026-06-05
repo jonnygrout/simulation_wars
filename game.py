@@ -177,6 +177,9 @@ def campaign():
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
+            if region_name == "Mirkwood" and all(True for x in player_team if "Goblin" in x.base_name):
+                ns.goblin_buffs()
+
             region_data = regiondict[region_id]()  # list of (stage_func, text)
 
             for stage_func, text in region_data:

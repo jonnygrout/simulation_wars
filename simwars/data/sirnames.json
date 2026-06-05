@@ -631,5 +631,22 @@
         "Graniteheart",
         "Earthshaker",
         "Boulderstride"
+    ],
+    "GENERIC_SURNAMES": [
+        "Ironfist", "Stoneheart", "Oakenshield", "Wolfbane",
+        "Stormborn", "Dragonslayer", "Firebeard", "Doomhammer",
+        "Blackblade", "Whitecloak", "Goldhelm", "Strongarm",
+        "Swiftarrow", "Ironhide", "Grimward", "Shadowalker",
+        "Thunderfoot", "Battleborn", "Frostbeard", "Steelhand",
+        "Nightstalker", "Earthshaker", "Skullsplitter", "Brightshield",
+        "Longstride", "Flamebearer", "Darkhunter", "Lionheart",
+        "Ravenscar", "Ashenblade", "Winterborn", "Stormcaller",
+        "Silvereye", "Bronzebeard", "Highwind", "Runekeeper",
+        "Dreadhelm", "Hammerfall", "Bloodaxe", "Strongbow",
+        "Deepdelver", "Blackthorn", "Starwatcher", "Fireheart",
+        "Ironwarden", "Frostfang", "Shadowbane", "Greycloak",
+        "Moonblade", "Kingshield", "Dawnspear", "Wildrunner",
+        "Redmane", "Stonebreaker", "Wolfheart", "Brightstar",
+        "Nightwind", "Thunderhammer", "Icewalker", "Sunshield"
     ]
 }

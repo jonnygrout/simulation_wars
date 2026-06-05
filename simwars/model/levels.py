@@ -107,6 +107,7 @@ def namer(unit):
         unit.display_name = prefix[unit.level] + " " + unit.name
 
     if unit.is_hero is True:
+        #Heros get custom names
         if unit.level == 20:
             unit.name = input(f"What do you want {unit.display_name} to be called? ")
             unit.display_name = prefix[unit.level] + " " + unit.name
@@ -123,22 +124,22 @@ def namer(unit):
         return
 
     if unit.level == 20 and unit.name not in HEROES and unit.name not in HEROES:
-        unit.name = random.choice(names[remove_accents(unit.inherits)])
+        unit.name = random.choice(names.get(remove_accents(unit.inherits), names["GENERIC_NAMES"]))
         unit.display_name = prefix[unit.level] + " " + unit.name
         print(f"{unit.base_name} has become {unit.display_name}")
 
     if unit.level == 24 and unit.name not in HEROES:
-        unit.name = unit.name + " " + random.choice(sirnames[remove_accents(unit.base_name)])
+        unit.name = unit.name + " " + random.choice(sirnames.get(remove_accents(unit.base_name), sirnames["GENERIC_NAMES"]))
         unit.display_name = prefix[unit.level] + " " + unit.name
 
     if unit.level == 28:
         unit.display_name = (
-            prefix[unit.level] + " " + unit.name + " " + random.choice(titles[remove_accents(unit.base_name)])
+            prefix[unit.level] + " " + unit.name + " " + random.choice(titles.get(remove_accents(unit.base_name), titles["GENERIC_NAMES"]))
         )
 
     if unit.level == 35:
         unit.display_name += (
-            random.choice(titles[remove_accents(unit.base_name)])
+            random.choice(titles.get(remove_accents(unit.base_name), sirnames["GENERIC_NAMES"]))
         )
 
 

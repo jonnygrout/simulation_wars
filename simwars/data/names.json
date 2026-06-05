@@ -157,5 +157,17 @@
         "Haqayd", "Dushooth", "Ju'Nah", "Maldab", "Ludhor",
         "Las'Om", "Jas'As", "Sanal", "Ghiqa", "Nuqqih",
         "Qizoo", "Unnol", "Nuldid", "Wa'Nooh"
+    ],
+    "GENERIC_NAMES": [
+        "Aradan", "Thalion", "Morgrim", "Eldric", "Valdor",
+        "Borin", "Dainor", "Rhunar", "Kharok", "Galdor",
+        "Targon", "Belric", "Faelar", "Ormund", "Theodan",
+        "Haldir", "Caelum", "Vorath", "Mardoc", "Aerion",
+        "Durak", "Brandir", "Torvald", "Erevan", "Drustan",
+        "Korin", "Aldric", "Vardan", "Roderic", "Malgrim",
+        "Thrain", "Elrohir", "Fingar", "Haradoc", "Gorath",
+        "Bregor", "Caladir", "Voren", "Durnik", "Aelor",
+        "Tauron", "Ragnar", "Balinor", "Cedric", "Isildor",
+        "Maegor", "Arveleg", "Fundin", "Ohtar", "Tarion"
     ]
 }

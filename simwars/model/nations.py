@@ -58,3 +58,7 @@ def alignment_buffs(alignment_new):
             or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in EVIL
         ):
             y["value"] = round(y["value"] * fred[1])
+
+def goblin_buffs():
+    rc.cre_dict["GoblinFanatic"]["value"] = 20
+    return None
