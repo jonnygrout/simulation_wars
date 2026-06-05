@@ -120,12 +120,12 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            34 * (self.level**2.5)
-            + 75 * self.level
-            + 120
+            32 * (self.level**2.5)
+            + 73 * self.level
+            + 100
             + (self.value / 60)
-            + self.abilities.get("cleave", 0) * 60
-            + self.abilities.get("splash", 0) * 60
+            + self.abilities.get("cleave", 0) * 50
+            + self.abilities.get("splash", 0) * 50
         )
 
     def to_dict(self):

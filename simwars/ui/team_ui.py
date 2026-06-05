@@ -601,10 +601,12 @@ Abilities: {abilities}
                     continue
 
                 value = data.get(stat, 0)
+                 # special rule for VALUE
 
-                # special rule for VALUE
-                if stat == "value" and round(value, -1) >= target:
-                    continue
+                if stat == "value":
+                    value = round(value, -1)
+                    if value > target:
+                        continue
 
                 diff = abs(value - target)
 

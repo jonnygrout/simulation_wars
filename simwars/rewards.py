@@ -24,13 +24,13 @@ def grant_battle_xp(team, enemy_team, multiplier):
 
     for unit in team:
         # base XP from kills
-        xp_gain = (unit.kills - unit.total_kills) * 3
+        xp_gain = (unit.kills - unit.total_kills) * 5
 
         # bonus for surviving
         if unit.health > 0:
             xp_gain += 15
             if unit.kills != unit.total_kills:
-                xp_gain += unit.max_health / unit.health * 30
+                xp_gain += unit.max_health / unit.health * 40
 
         # scale slightly by enemy value
         xp_gain += int(sum(e.value for e in enemy_team) / max(1, len(team)) * 0.065 * multiplier)
