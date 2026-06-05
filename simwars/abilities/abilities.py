@@ -4,15 +4,15 @@ import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
 
 
-def setup_ability(ctx, ability, unit=False):
+def setup_ability(ctx, ability, unit=False, defender=False):
     attacker = ctx.attacker
     target = ctx.target
     if unit:
         level = unit.abilities.get(ability, 0)
         return unit, level
     level = attacker.abilities.get(ability, 0)
-    if level == 0:
-        level = target.abilities.get(f"defender:{ability}", 0)
+    if defender:
+        level = target.abilities.get(ability, 0)
     return attacker, target, level
 
 
@@ -234,7 +234,7 @@ def duelist_target(ctx):
 
 @on_attack("defender:deflect")
 def deflect(ctx):
-    attacker, _target, deflect_level = setup_ability(ctx, "deflect")
+    attacker, _target, deflect_level = setup_ability(ctx, "deflect", defender=True)
     if attacker.ranged is True:
         ctx.value -= round(deflect_level*attacker.synergies["anti_ranged_bonus"])
 
@@ -250,7 +250,7 @@ def soul_harvest(ctx):
 
 @on_kill("defender:reincarnate")
 def reincarnate(ctx):
-    _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate")
+    _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate", defender=True)
     if target.reincarnated is True:
         return
     try:
@@ -258,7 +258,8 @@ def reincarnate(ctx):
     except:
         print("waaaa")
     target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
-    target.reincarnated = True
+    if random.random() > 0.15+reincarnate_level/10:
+        target.reincarnated = True
     add_event(
         ctx.round_logs,
         ctx.round,
@@ -268,7 +269,7 @@ def reincarnate(ctx):
 
 @on_kill("defender:terror")
 def terror(ctx):
-    _attacker, target, terror_level = setup_ability(ctx, "terror")
+    _attacker, target, terror_level = setup_ability(ctx, "terror", defender=True)
     for i, unit in enumerate(ctx.friendly_team):
         if i >= 2 + terror_level * 3 + target.synergies["mass_control_bonus"] + target.synergies["death_terror_bonus"]:
             break
@@ -291,7 +292,7 @@ def chain_attack(ctx):
 
 @on_kill("defender:explode")
 def explode(ctx):
-    _attacker, target, explode_level = setup_ability(ctx, "explode")
+    _attacker, target, explode_level = setup_ability(ctx, "explode", defender=True)
     dam_count = 0
     damage = 2 + round(explode_level * 1.75, 1)
     hit_total = random.randint(1, 5) + explode_level + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
@@ -395,7 +396,7 @@ def stun(ctx):
 
 @on_hit("defender:fear")
 def fear(ctx):
-    attacker, target, fear_level = setup_ability(ctx, "fear")
+    attacker, target, fear_level = setup_ability(ctx, "fear", defender=True)
     if random.random() < 0.1 + fear_level / 10 + target.synergies["control_chance_bonus"]:
         attacker.stunned_duration = 1
         ctx.value = round(ctx.value * (0.9 - fear_level / 7.5))
@@ -473,7 +474,7 @@ def splash(ctx):
 
 @on_hit("defender:berserk")
 def berserk(ctx):
-    _attacker, target, berserk_level = setup_ability(ctx, "berserk")
+    _attacker, target, berserk_level = setup_ability(ctx, "berserk", defender=True)
     if random.random() < 0.35 + berserk_level / 7:
         target.attack_counter += (
             1 + round(berserk_level / 4) + target.synergies["berserk_attack_bonus"]
@@ -482,14 +483,14 @@ def berserk(ctx):
 
 @on_hit("defender:block")
 def block(ctx):
-    _attacker, target, block_level = setup_ability(ctx, "block")
+    _attacker, target, block_level = setup_ability(ctx, "block", defender=True)
     if random.random() < 0.15 + block_level / 7 + target.synergies["block_bonus"]+ target.synergies["fortified_block_bonus"]:
         ctx.value = int(ctx.value * (0.63 - block_level / 10))
 
 
 @on_hit("defender:thorns")
 def thorns(ctx):
-    attacker, target, thorns_level = setup_ability(ctx, "thorns")
+    attacker, target, thorns_level = setup_ability(ctx, "thorns", defender=True)
     if attacker.ranged is False:
         attacker.health -= round(ctx.value * thorns_level / 5)
         if attacker.health <= 0:
@@ -514,7 +515,7 @@ def thorns(ctx):
 
 @on_hit("defender:unyielding")
 def unyielding(ctx):
-    _attacker, target, unyielding_level = setup_ability(ctx, "unyielding")
+    _attacker, target, unyielding_level = setup_ability(ctx, "unyielding", defender=True)
     if ctx.value >= target.health and random.random() < 0.3 + unyielding_level / 7:
         ctx.value = target.health + 1 - unyielding_level * 2 + target.synergies["last_stand_bonus"]
         add_event(
@@ -526,7 +527,7 @@ def unyielding(ctx):
 
 @on_hit("defender:revenge")
 def revenge(ctx):
-    attacker, target, revenge_level = setup_ability(ctx, "revenge")
+    attacker, target, revenge_level = setup_ability(ctx, "revenge", defender=True)
     if random.random() < 0.65 + revenge_level / 6:
         target.power += (
             1

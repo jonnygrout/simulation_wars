@@ -23,7 +23,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty):
     enemy_team = teamadd(set(), fight_dict)
 
     # run battle
-    team, remaining_enemy = stage_func(team)
+    team, remaining_enemy, extra_gold, _trash = stage_func(team)
 
     while remaining_enemy:
         input("You have failed, try again.")
@@ -32,6 +32,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty):
 
     # reward
     reward = roundval(enemy_team, 0.15-((difficulty-1)/30))
+    gold += extra_gold
 
     if reward_fn:
         team, gold = reward_fn(team, gold, reward)
@@ -89,12 +90,13 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                     xp=1,
                     narration=True,
                     nation=ns.nation,
+                    want_gold=True
                 ),
                 fights[i],
                 team,
                 gold,
                 reward_fn,
-                difficulty
+                difficulty,
             )
 
         return stage

@@ -47,6 +47,7 @@ def battlesetup(
     immediate_show: bool = False,
     narration: bool = False,
     nation: str = "None",
+    want_gold: bool = False
 ) -> tuple[set[Monster], set[Monster]]:
     global tier2
     available_tiers = list(tier2)
@@ -80,4 +81,6 @@ def battlesetup(
             print("team 2 won!")
             stats(team2, team2f, rond, 2, 2, team2fh, team1f)
             team1 = set()
+    if want_gold:
+        return team1, team2, team1v, team2v
     return team1, team2
