@@ -638,6 +638,56 @@
         "Vanguard of the Iron Uruk",
         "Wall of Living Spears"
     ],
+    "Beorn": [
+    "Skin-changer of the Vales",
+    "Master of Bears",
+    "Guardian of the Anduin",
+    "Wrath of the Wild",
+    "Lord of the Carrock",
+    "Keeper of the Ancient Ways",
+    "Fury of the North",
+    "Protector of Wilderland"
+],
+"Took Warrior": [
+    "Defender of the Shire",
+    "Guardian of the Green Hills",
+    "Champion of Tuckborough",
+    "Keeper of the Hobbit Muster",
+    "Sword of the Tookland",
+    "Protector of the Four Farthings",
+    "The Unexpected Hero",
+    "The Courageous Hobbit"
+],
+"Took Archer": [
+    "Sharpest Eye in the Shire",
+    "Arrow of the Green Fields",
+    "Marksman of Tuckborough",
+    "Hunter of the Woody End",
+    "The Far-Sighted",
+    "Watcher of the Borders",
+    "Defender of the Hedgerows",
+    "The Sure-Handed"
+],
+"Bullroarer Took": [
+    "Hero of Greenfields",
+    "Terror of the Goblin Host",
+    "Greatest of the Tooks",
+    "The Giant Among Hobbits",
+    "Hammer of the Shire",
+    "The Goblin-Breaker",
+    "Champion of Greenfields",
+    "The Roaring Took"
+],
+"Prince Imrahil": [
+    "Prince of Dol Amroth",
+    "Lord of the Swan Knights",
+    "Guardian of Belfalas",
+    "Heir of Númenor's Grace",
+    "Captain of the Silver Host",
+    "Defender of the Southern Fiefs",
+    "Lord of the White Haven",
+    "The Swan Prince"
+],
     "GENERIC_TITLES": [
         "Defender of the Realm",
         "Guardian of Ancient Ways",

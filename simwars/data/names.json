@@ -158,6 +158,16 @@
         "Las'Om", "Jas'As", "Sanal", "Ghiqa", "Nuqqih",
         "Qizoo", "Unnol", "Nuldid", "Wa'Nooh"
     ],
+    "WildBeast": [
+    "Gorak", "Tharn", "Skarn", "Urrok", "Brakka",
+    "Arktar", "Vorik", "Skaldr", "Njorik", "Thrym",
+    "Torg", "Grondar", "Hroth", "Brugar", "Kharn",
+    "Eldrakar", "Vaurgon", "Skathor", "Rhazgul", "Glaurak",
+    "Leofric", "Osric", "Godric", "Hereward", "Cedric",
+    "Brand", "Baldor", "Hengest", "Folca", "Frumgar",
+    "Eryndor", "Galdoril", "Calenor", "Aglaros", "Hathoron",
+    "Maethor", "Rhovanor", "Aerion", "Silivor", "Belethor"
+],
     "GENERIC_NAMES": [
         "Aradan", "Thalion", "Morgrim", "Eldric", "Valdor",
         "Borin", "Dainor", "Rhunar", "Kharok", "Galdor",

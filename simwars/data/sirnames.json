@@ -632,6 +632,56 @@
         "Earthshaker",
         "Boulderstride"
     ],
+    "Beorn": [
+    "Bearclaw",
+    "Oakhide",
+    "Stormfur",
+    "Ironpaw",
+    "Wildheart",
+    "Greymane",
+    "Stonefang",
+    "Earthshaker"
+],
+"Took Warrior": [
+    "Proudfoot",
+    "Brandybuck",
+    "Goodbody",
+    "Greenhand",
+    "Hayward",
+    "Underhill",
+    "Fairbairn",
+    "Whitfoot"
+],
+"Took Archer": [
+    "Longbarrel",
+    "Swiftfoot",
+    "Appleby",
+    "Brushgather",
+    "Goodchild",
+    "Hayward",
+    "Brownlock",
+    "Greenbottle"
+],
+"Bullroarer Took": [
+    "Clubfoot",
+    "Orc-Bane",
+    "Hammerfist",
+    "Thunderfoot",
+    "Ironhead",
+    "Greatstride",
+    "Longarm",
+    "Battleborn"
+],
+"Prince Imrahil": [
+    "Silver Swan",
+    "Star of Belfalas",
+    "Sea-Lord",
+    "Swanhelm",
+    "Brightspear",
+    "Waveborne",
+    "White Mantle",
+    "Silverheart"
+],
     "GENERIC_SURNAMES": [
         "Ironfist", "Stoneheart", "Oakenshield", "Wolfbane",
         "Stormborn", "Dragonslayer", "Firebeard", "Doomhammer",
