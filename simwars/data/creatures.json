@@ -517,8 +517,7 @@
         "value": 244,
         "abilities": {
             "crit": 1,
-            "berserk": 1,
-            "reincarnate": 10
+            "berserk": 1
         }
     },
     "GoblinSword": {

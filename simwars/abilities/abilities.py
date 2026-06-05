@@ -257,7 +257,7 @@ def reincarnate(ctx):
         ctx.tar_dead.remove(target)
     except:
         print("waaaa")
-    target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
+    target.health = target.max_health / (max(6 - reincarnate_level, 1)) + target.synergies["rebirth_health_bonus"]
     if random.random() > 0.15+reincarnate_level/10:
         target.reincarnated = True
     add_event(
