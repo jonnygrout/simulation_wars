@@ -253,10 +253,7 @@ def reincarnate(ctx):
     _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate", defender=True)
     if target.reincarnated is True:
         return
-    try:
-        ctx.tar_dead.remove(target)
-    except:
-        print("waaaa")
+    ctx.tar_dead.remove(target)
     target.health = target.max_health / (max(6 - reincarnate_level, 1)) + target.synergies["rebirth_health_bonus"]
     if random.random() > 0.15+reincarnate_level/10:
         target.reincarnated = True
@@ -265,7 +262,6 @@ def reincarnate(ctx):
         ctx.round,
         f"{target.display_name} reincarnated and came back to life at {target.health} health!!",
     )
-
 
 @on_kill("defender:terror")
 def terror(ctx):
@@ -339,6 +335,12 @@ def charge(ctx):
     if ctx.round % 5 == 0 or random.random() < 0.08 + charge_level / 7.5:
         ctx.value *= 1 + charge_level / 5 + attacker.synergies["opening_burst_bonus"] + attacker.synergies["momentum_bonus"]
 
+@on_hit("self_destruct")
+def self_destruct(ctx):
+    attacker, _target, self_destruct_level = setup_ability(ctx, "self_destruct")
+    attacker.health = 0
+    ctx.atk_dead.add(attacker)
+    ctx.value *= 0.2+self_destruct_level/10
 
 @on_hit("hunter")
 def hunter_attack(ctx):

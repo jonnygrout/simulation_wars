@@ -52,6 +52,7 @@ def team_ui(
             "RingWraith": "#919191",  # grey
             "Wizard": "#93a3ad",
             "BlackBeasts": "#855454",
+            "Hobbits": "#72d673"
         }
 
         return mapping.get(tier2, "#aaaaaa")  # fallback neutral
@@ -268,7 +269,8 @@ Abilities: {abilities}
             ("1", "buy_one", "Buy 1"),
             ("2", "buy_ten", "Buy 10"),
             ("3", "buy_hundred", "Buy 100"),
-            ("4", "buy_max", "Buy Max"),]
+            ("4", "buy_max", "Buy Max"),
+            ("-", "remove_all", "Remove All")]
 
         def on_key(self, event):
             if event.key == "enter":
@@ -313,6 +315,16 @@ Abilities: {abilities}
             self.rem = Digits(value=str(tot_value), id="rem")
 
             super().__init__(driver_class, css_path, watch_css, ansi_color)
+
+        def action_remove_all(self):
+            # must have a selected shop unit
+            if not self.buy_mode or not self.selected_shop_unit:
+                return
+            inp = self.query_one("#buy_input", Input)
+            # autofill the input box
+            have = int(self.purchased_team.get(self.selected_shop_unit, 0))
+            # auto-submit:
+            self.sub(Input.Submitted(input=inp, value=-1*have, validation_result=None))
 
         def action_buy_one(self):
             # must have a selected shop unit

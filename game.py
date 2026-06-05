@@ -89,7 +89,7 @@ def reward_player(player_team, gold, reward):
     print(f"\nYou earned {reward} gold!")
     gold += reward
     upkeep_fee = round(
-        min(sum([x.value for x in player_team]) ** 0.3 + len(player_team), gold)
+        min(sum([x.value for x in player_team]) ** 0.5 + len(player_team)*2, gold)
     )
     gold -= upkeep_fee
     print(f"You had to pay {upkeep_fee} to maintain your army.")

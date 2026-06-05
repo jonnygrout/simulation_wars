@@ -9,6 +9,7 @@ GOOD = [
     "WoodElf",
     "Eldar",
     "Numenorean",
+    "Hobbits"
 ]
 EVIL = [
     "BlackNumenorean",
@@ -18,7 +19,7 @@ EVIL = [
     "Ringwraith",
     "Troll",
     "UrukHai",
-    "BlackMonsters"
+    "BlackBeasts"
 ]
 nation = "None"
 alignment = "None"

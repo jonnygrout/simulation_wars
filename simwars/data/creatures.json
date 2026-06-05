@@ -1,4 +1,95 @@
 {
+    "Meteors": {
+        "aainherits": "Monster",
+        "accuracy": 15,
+        "armor": 20,
+        "attacks": 1,
+        "final": false,
+        "health": 30,
+        "name": "Meteors",
+        "damage_type": "smash",
+        "power": 20,
+        "abilities": {
+            "splash": 8,
+            "self_destruct": 1
+        }
+    },
+    "Meteor": {
+        "aainherits": "Meteors",
+        "value": 834,
+        "name": "Meteor",
+        "final": true
+    },
+    "Hobbits": {
+        "aainherits": "Monster",
+        "accuracy": 3,
+        "armor": 6,
+        "attacks": 1,
+        "final": false,
+        "health": 7,
+        "name": "Hobbits",
+        "power": 4,
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5
+        }
+    },
+    "TookSword": {
+        "aainherits": "Hobbits",
+        "accuracy": 4,
+        "armor": 8,
+        "attacks": 1,
+        "final": true,
+        "health": 10,
+        "name": "Took Warrior",
+        "power": 5,
+        "value": 90,
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5,
+            "stun": 1
+        }
+    },
+    "TookBow": {
+        "aainherits": "Hobbits",
+        "accuracy": 3,
+        "armor": 6,
+        "attacks": 2,
+        "final": true,
+        "health": 8,
+        "name": "Took Yeomen",
+        "power": 4,
+        "ranged": true,
+        "value": 90,
+        "damage_type": "stab",
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5,
+            "stun": 1
+        }
+    },
+    "BandobrasTook": {
+        "aainherits": "Hobbits",
+        "accuracy": 6,
+        "armor": 12,
+        "attacks": 2,
+        "final": true,
+        "health": 18,
+        "name": "Bandobras Bullroarer Took",
+        "power": 10,
+        "ranged": true,
+        "value": 590,
+        "abilities": {
+            "warcry": 1.5,
+            "banner": 1.5,
+            "stun": 1,
+            "charge": 1,
+            "block": 1,
+            "disengage": 1,
+            "fear": 1,
+            "double_strike": 1
+        }
+    },
     "BlackNumenorean": {
         "aainherits": "Monster",
         "accuracy": 9,
@@ -149,7 +240,9 @@
         "name": "D\u00fanedain",
         "power": 7,
         "ranged": true,
-        "damage_type": ["stab"],
+        "damage_type": [
+            "stab"
+        ],
         "abilities": {
             "stun": 1
         },
@@ -183,7 +276,9 @@
         "power": 15,
         "value": 10804,
         "ranged": false,
-        "damage_type": ["slash"],
+        "damage_type": [
+            "slash"
+        ],
         "abilities": {
             "duelist": 2,
             "warcry": 3,
@@ -232,7 +327,9 @@
         "name": "D\u00fanedain of Gondor",
         "ranged": false,
         "value": 605,
-        "damage_type": ["slash"],
+        "damage_type": [
+            "slash"
+        ],
         "abilities": {
             "double_strike": 1,
             "focus": 1
@@ -849,7 +946,9 @@
         "final": true,
         "name": "High Elven Sentinel",
         "power": 10,
-        "damage_type": ["stab"],
+        "damage_type": [
+            "stab"
+        ],
         "abilities": {
             "shieldwall": 1,
             "slow": 1,
