@@ -51,7 +51,6 @@ def build_full_cre_dict(raw_dict: dict[str, dict]) -> dict[str, dict]:
 
     return full
 
-
 cre_dict = build_full_cre_dict(cre_dict)
 all_creatures = [x for x in cre_dict if cre_dict[x]["final"] is True]
 tier2 = tier2_maker(cre_dict)
