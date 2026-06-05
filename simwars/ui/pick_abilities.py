@@ -13,6 +13,7 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
             for ability, value in ability_values.items()
             if value <= remaining and ability not in chosen
         }
+        available = dict(sorted(available.items()))
         if not available:
             break
         print("\nAvailable abilities:")
