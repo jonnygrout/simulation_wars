@@ -101,8 +101,11 @@ def attack(
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(
-            round(-26 + (4 * attacker.accuracy) - (10 * (ranged_size**0.35 - 1))), 10
+            round(-26 + (4.5 * attacker.accuracy) - (10 * (ranged_size**0.35 - 1))), 10
         )
+        #1 accuracy v 9 armor with 25 ranged: 0.192 chance of hit
+        #3 accuracy v 9 armor with 25 ranged: 0.217
+        #6 accuracy v 9 armor with 25 ranged: 0.313
         hit_chance = randint(bottom_chance, 19)
     if attacker.abilities or defender.abilities:
         hit_chance, adset, ddset = apply_on_attack(

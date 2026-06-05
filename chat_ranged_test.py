@@ -13,19 +13,20 @@ from simwars.model.real_creatures import build_full_cre_dict
 
 BASELINES = [
     ("MordorOrcSword", 1500),
-    # ("GondorianSword", 15000),
+    ("GondorianSword", 100),
     ("MountainDwarfAxe", 1300),
-    # ("MordorOrcSword", 12000),
-    # ("HighElfSwords", 7500),
-    # ("HillTroll", 500),
-    # ("MordorOrcSword", 10000),
-    ("NumenoreanSpear", 1000),
-    # ("Rohirrim", 8000),
+    ("MordorOrcSword", 1000),
+    ("HighElfSwords", 750),
+    ("HillTroll", 500),
+    ("MordorOrcSword", 100),
+    ("NumenoreanSpear", 100),
+    ("Rohirrim", 800),
     ("WoodElfSwords", 500),
-    # ("HighElfSwords", 2000),
+    ("HighElfSwords", 20),
     ("GondorianCaptain", 100),
     ("HillTroll", 60),
 ]
+
 
 TRIALS = 12
 
@@ -137,7 +138,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["IsengardBallista", "AngmarHexer"]
+    test = ["TookBow"]
     for unit in raw:
         if not is_ranged(unit, full, test):
             continue

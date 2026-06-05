@@ -43,7 +43,7 @@
         "health": 10,
         "name": "Took Warrior",
         "power": 5,
-        "value": 90,
+        "value": 142,
         "abilities": {
             "warcry": 0.5,
             "banner": 0.5,
@@ -60,7 +60,7 @@
         "name": "Took Yeomen",
         "power": 4,
         "ranged": true,
-        "value": 90,
+        "value": 268,
         "damage_type": "stab",
         "abilities": {
             "warcry": 0.5,
@@ -78,7 +78,7 @@
         "name": "Bandobras Bullroarer Took",
         "power": 10,
         "ranged": true,
-        "value": 590,
+        "value": 327,
         "abilities": {
             "warcry": 1.5,
             "banner": 1.5,
@@ -249,7 +249,7 @@
         "value": 932
     },
     "GreatEagle": {
-        "aainherits": "Dunedain",
+        "aainherits": "WildBeasts",
         "accuracy": 11,
         "armor": 10,
         "attacks": 3,
@@ -663,6 +663,42 @@
             "cripple": 2
         }
     },
+    "WildBeasts": {
+        "aainherits": "Monster",
+        "accuracy": 8,
+        "armor": 8,
+        "final": false,
+        "attacks": 2,
+        "health": 23,
+        "name": "Beasts of the Wild",
+        "power": 12,
+        "ranged": false
+    },
+    "Beorn": {
+        "aainherits": "WildBeasts",
+        "accuracy": 7,
+        "armor": 8,
+        "final": true,
+        "attacks": 2,
+        "health": 42,
+        "name": "Beorn Skinchanger",
+        "power": 19,
+        "abilities": {
+            "armor_break": 1,
+            "berserk": 4,
+            "chain_attack": 1,
+            "charge": 3,
+            "cleave": 1,
+            "crit": 2,
+            "dread": 1,
+            "fear": 2,
+            "regenerate": 1,
+            "formation_break": 3,
+            "revenge": 2,
+            "unyielding": 2
+        },
+        "value": 19404
+    },
     "GondorianBow": {
         "aainherits": "Gondorian",
         "accuracy": 3,
@@ -723,6 +759,26 @@
         "final": true,
         "name": "Gondorian Swordsman",
         "value": 111
+    },
+    "PrinceInrahil": {
+        "aainherits": "Gondorian",
+        "accuracy": 10,
+        "armor": 15,
+        "attacks": 3,
+        "final": true,
+        "health": 26,
+        "name": "Swan Knight of Dol Amroth",
+        "power": 12,
+        "value": 6152,
+        "abilities": {
+            "crit": 1,
+            "stun": 2,
+            "focus": 1,
+            "warcry": 3,
+            "banner": 2,
+            "charge": 3,
+            "block": 3
+        }
     },
     "Southrons": {
         "aainherits": "Monster",

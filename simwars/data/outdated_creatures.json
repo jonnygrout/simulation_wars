@@ -7,17 +7,88 @@
         "final": false,
         "health": 30,
         "name": "Meteors",
+        "damage_type": "smash",
         "power": 20,
         "abilities": {
-            "splash": 4,
+            "splash": 8,
             "self_destruct": 1
         }
     },
     "Meteor": {
         "aainherits": "Meteors",
-        "value": 200,
+        "value": 834,
         "name": "Meteor",
         "final": true
+    },
+    "Hobbits": {
+        "aainherits": "Monster",
+        "accuracy": 3,
+        "armor": 6,
+        "attacks": 1,
+        "final": false,
+        "health": 7,
+        "name": "Hobbits",
+        "power": 4,
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5
+        }
+    },
+    "TookSword": {
+        "aainherits": "Hobbits",
+        "accuracy": 4,
+        "armor": 8,
+        "attacks": 1,
+        "final": true,
+        "health": 10,
+        "name": "Took Warrior",
+        "power": 5,
+        "value": 142,
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5,
+            "stun": 1
+        }
+    },
+    "TookBow": {
+        "aainherits": "Hobbits",
+        "accuracy": 3,
+        "armor": 6,
+        "attacks": 2,
+        "final": true,
+        "health": 8,
+        "name": "Took Yeomen",
+        "power": 4,
+        "ranged": true,
+        "value": 90,
+        "damage_type": "stab",
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5,
+            "stun": 1
+        }
+    },
+    "BandobrasTook": {
+        "aainherits": "Hobbits",
+        "accuracy": 6,
+        "armor": 12,
+        "attacks": 2,
+        "final": true,
+        "health": 18,
+        "name": "Bandobras Bullroarer Took",
+        "power": 10,
+        "ranged": true,
+        "value": 327,
+        "abilities": {
+            "warcry": 1.5,
+            "banner": 1.5,
+            "stun": 1,
+            "charge": 1,
+            "block": 1,
+            "disengage": 1,
+            "fear": 1,
+            "double_strike": 1
+        }
     },
     "BlackNumenorean": {
         "aainherits": "Monster",
@@ -169,14 +240,16 @@
         "name": "D\u00fanedain",
         "power": 7,
         "ranged": true,
-        "damage_type": ["stab"],
+        "damage_type": [
+            "stab"
+        ],
         "abilities": {
             "stun": 1
         },
         "value": 932
     },
     "GreatEagle": {
-        "aainherits": "Dunedain",
+        "aainherits": "WildBeasts",
         "accuracy": 11,
         "armor": 10,
         "attacks": 3,
@@ -203,7 +276,9 @@
         "power": 15,
         "value": 10804,
         "ranged": false,
-        "damage_type": ["slash"],
+        "damage_type": [
+            "slash"
+        ],
         "abilities": {
             "duelist": 2,
             "warcry": 3,
@@ -252,7 +327,9 @@
         "name": "D\u00fanedain of Gondor",
         "ranged": false,
         "value": 605,
-        "damage_type": ["slash"],
+        "damage_type": [
+            "slash"
+        ],
         "abilities": {
             "double_strike": 1,
             "focus": 1
@@ -586,6 +663,42 @@
             "cripple": 2
         }
     },
+    "WildBeasts": {
+        "aainherits": "Monster",
+        "accuracy": 8,
+        "armor": 8,
+        "final": false,
+        "attacks": 2,
+        "health": 23,
+        "name": "Beasts of the Wild",
+        "power": 12,
+        "ranged": false
+    },
+    "Beorn": {
+        "aainherits": "WildBeasts",
+        "accuracy": 7,
+        "armor": 8,
+        "final": true,
+        "attacks": 2,
+        "health": 42,
+        "name": "Beorn Skinchanger",
+        "power": 19,
+        "abilities": {
+            "armor_break": 1,
+            "berserk": 4,
+            "chain_attack": 1,
+            "charge": 3,
+            "cleave": 1,
+            "crit": 2,
+            "dread": 1,
+            "fear": 2,
+            "regenerate": 1,
+            "formation_break": 3,
+            "revenge": 2,
+            "unyielding": 2
+        },
+        "value": 15670
+    },
     "GondorianBow": {
         "aainherits": "Gondorian",
         "accuracy": 3,
@@ -646,6 +759,26 @@
         "final": true,
         "name": "Gondorian Swordsman",
         "value": 111
+    },
+    "PrinceInrahil": {
+        "aainherits": "Gondorian",
+        "accuracy": 10,
+        "armor": 15,
+        "attacks": 3,
+        "final": true,
+        "health": 26,
+        "name": "Swan Knight of Dol Amroth",
+        "power": 12,
+        "value": 5972,
+        "abilities": {
+            "crit": 1,
+            "stun": 2,
+            "focus": 1,
+            "warcry": 3,
+            "banner": 2,
+            "charge": 3,
+            "block": 3
+        }
     },
     "Southrons": {
         "aainherits": "Monster",
@@ -869,7 +1002,9 @@
         "final": true,
         "name": "High Elven Sentinel",
         "power": 10,
-        "damage_type": ["stab"],
+        "damage_type": [
+            "stab"
+        ],
         "abilities": {
             "shieldwall": 1,
             "slow": 1,

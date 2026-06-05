@@ -614,9 +614,8 @@ def disengage(ctx):
 def warcry(ctx):
     unit, warcry_level = setup_ability(ctx, "warcry", unit=ctx.unit)
     if ctx.round % (4-unit.synergies["command_bonus"]) == 1:
-        warcry_level = unit.abilities.get("warcry")
         units_affected = 0
-        total_units = 3 + warcry_level
+        total_units = 3 + round(warcry_level)
         for x in ctx.friendly_team:
             units_affected += 1
             if units_affected == total_units or x == unit:
@@ -677,7 +676,7 @@ def banner(ctx):
             ally.accuracy += 1 + unit.synergies["discipline_bonus"]
             affected += 1
 
-            if affected >= 2 + banner_level:
+            if affected >= 2 + round(banner_level):
                 break
 
 
