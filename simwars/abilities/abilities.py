@@ -618,8 +618,10 @@ def warcry(ctx):
         total_units = 3 + round(warcry_level)
         for x in ctx.friendly_team:
             units_affected += 1
-            if units_affected == total_units or x == unit:
+            if units_affected == total_units:
                 break
+            if x == unit:
+                continue
             x.attack_counter += 1 + unit.synergies["frontline_buff_bonus"]
             if warcry_level >= 2:
                 x.stunned_duration = max(x.stunned_duration - 1, 0)
@@ -639,8 +641,10 @@ def shieldwall(ctx):
         total_units = 3 + shieldwall_level * 2 + unit.synergies["formation_defense_bonus"]
         for x in ctx.friendly_team:
             units_affected += 1
-            if units_affected == total_units or x == unit:
+            if units_affected == total_units:
                 break
+            if x == unit:
+                continue
             x.armor += 1 + unit.synergies["fortification_bonus"]
             x.armor = min(
                     x.armor,
@@ -687,7 +691,7 @@ def formation_break(ctx):
         formation_break_level = unit.abilities.get("formation_break")
         taken = round(
             min(
-                len(ctx.enemy_team) - (11 - formation_break_level),
+                len(ctx.enemy_team) - (10 - formation_break_level),
                 2 + unit.synergies["formation_panic_bonus"] + formation_break_level * 2 + unit.synergies["rout_bonus"],
             )
         )

@@ -183,7 +183,7 @@ def level_up(unit, num_unit: int):
         pickable = app.ability_values
         with open(DATA_DIR / "faction_abilities.json") as cre_file:
             cant = json.load(cre_file)
-        cant_pick = cant[unit.inherits]
+        cant_pick = cant.get(unit.inherits, [])
         pickable_abilities = copy.copy(pickable)
         for x in pickable:
             if x in cant_pick and x not in unit.abilities:

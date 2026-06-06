@@ -760,14 +760,14 @@
         "name": "Gondorian Swordsman",
         "value": 111
     },
-    "PrinceInrahil": {
+    "PrinceImrahil": {
         "aainherits": "Gondorian",
         "accuracy": 10,
         "armor": 15,
         "attacks": 3,
         "final": true,
         "health": 26,
-        "name": "Swan Knight of Dol Amroth",
+        "name": "Prince Imrahil of Dol Amroth",
         "power": 12,
         "value": 6152,
         "abilities": {
