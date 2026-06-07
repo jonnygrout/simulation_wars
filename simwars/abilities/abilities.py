@@ -615,7 +615,7 @@ def warcry(ctx):
     unit, warcry_level = setup_ability(ctx, "warcry", unit=ctx.unit)
     if ctx.round % (4-unit.synergies["command_bonus"]) == 1:
         units_affected = 0
-        total_units = 3 + round(warcry_level)
+        total_units = 2 + round(warcry_level*2)
         for x in ctx.friendly_team:
             units_affected += 1
             if units_affected == total_units:

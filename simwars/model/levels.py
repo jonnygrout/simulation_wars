@@ -197,7 +197,7 @@ def level_up(unit, num_unit: int):
         for x in ability_prices:
             if unit.abilities.get(x, 0) >= 5:
                 nono.append(x)
-            if x in ["splash", "cleave"] and unit.abilities.get(x, 0) >= 3:
+            elif x in ["splash", "cleave"] and unit.abilities.get(x, 0) >= 3:
                 nono.append(x)
         for x in nono:
             ability_prices.pop(x)
