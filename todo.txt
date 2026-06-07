@@ -10,10 +10,6 @@ NARATION
     abilities used (per type (display_name))
 
 Mega-HEROES:
-Hurin
 Elladan and Elrohir
 
-units to be added to names, sirnames, titles:
-all hobbits
-imrahil
-beorn
+evil ring powers (insane and very easy modes): turn powerful units evil, temperary debuffs, loss of gold,...

@@ -5,6 +5,8 @@ from simwars.model.real_creatures import cre_dict, tier2, tier1
 import simwars.model.crea_asbly as ca
 import json
 from simwars.model.team_recover import team_recover
+import random
+from simwars.campaign.ring_powers import ring_powers
 
 
 def store_team(team):
@@ -21,12 +23,10 @@ def healC(team):
         x.power = x.max_power
         x.reincarnated = False
 
-
 def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_chaff_ratio=0.5):
     """
     Keep strong units, lose weak ones.
     """
-    import random
 
     keep_chaff_ratio -= stage_number * 0.025
     if not team:
@@ -105,11 +105,13 @@ def reward_player(player_team, gold, reward):
 
 
 def campaign():
-    difficulty = int(input("What difficulty do you want: 1: Easy, 2: Medium, or 3: Hard "))
+    difficulty = int(input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard "))
+    if difficulty == 0:
+        difficulty = 0.5
     print("\nChoose your HERO:")
 
     while True:
-        hero_set, _cash = ca.team_ui(round(100000/difficulty), tier2)
+        hero_set, _cash = ca.team_ui(round(80000/difficulty), tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -154,6 +156,12 @@ def campaign():
     elif align == "3":
         print("You have chosen neither path.")
 
+    ring = input("Do you want to bring the ring (y/n)? ")
+    if ring == "y":
+        ring = True
+    else:
+        ring = False
+
     team_name = input("Name your army: ")
     if team_name == "saved army":
         player_team = team_recover()
@@ -181,8 +189,13 @@ def campaign():
                 ns.goblin_buffs()
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
-
+            trigger_ring = True
             for stage_func, text in region_data:
+                if (difficulty == 4 or ring) and trigger_ring:
+                    gold = ring_powers(player_team, region_id, gold)
+                    trigger_ring = False
+                else:
+                    trigger_ring = True
                 input(text)
 
                 # final "you won region" message
@@ -257,7 +270,7 @@ if play_type == 1:
             )
         )
         region_data = regiondict[region]()
-        player_team, gold = ca.team_ui(1500 * region, tier2)
+        player_team, gold = ca.team_ui(2000 * region, tier2)
         for stage_func, text in region_data:
             input(text)
             # final "you won region" message

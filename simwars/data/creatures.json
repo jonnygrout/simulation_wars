@@ -8,7 +8,7 @@
         "health": 30,
         "name": "Meteors",
         "damage_type": "smash",
-        "power": 20,
+        "power": 25,
         "abilities": {
             "splash": 8,
             "self_destruct": 1
@@ -16,7 +16,7 @@
     },
     "Meteor": {
         "aainherits": "Meteors",
-        "value": 834,
+        "value": 845,
         "name": "Meteor",
         "final": true
     },
@@ -190,7 +190,7 @@
         "health": 85,
         "name": "H\u00farin Thalion Lord of Dor-l\u00f3min",
         "power": 20,
-        "value": 27933,
+        "value": 29933,
         "abilities": {
             "block": 2,
             "focus": 1,
