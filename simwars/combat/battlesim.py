@@ -36,12 +36,6 @@ def start_turn(
         return True, adset, ddset
     return False, adset, ddset
 
-
-def update_kills(team):
-    for x in team:
-        x.total_kills = x.kills
-
-
 def sleep_time(am: int):
     time.sleep(0.85 * (35 / (am + 20)))
 
@@ -510,9 +504,6 @@ def simulate_battle(
     if xp > 0:
         grant_battle_xp(team1, team2_full, xp)
         grant_battle_xp(team2, team1_full, xp)
-
-    update_kills(team1_full)
-    update_kills(team2_full)
 
     if narration:
         narrative = build_narrative(round_logs, rond)

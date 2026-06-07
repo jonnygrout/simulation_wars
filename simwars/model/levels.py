@@ -200,7 +200,7 @@ def level_up(unit, num_unit: int):
             if x in ["splash", "cleave"] and unit.abilities.get(x, 0) >= 3:
                 nono.append(x)
         for x in nono:
-            del ability_prices[x]
+            ability_prices.pop(x)
         can_choose = "focus"
         if unit.value < 200 and num_unit < 3:
             # Auto choose of the highest level

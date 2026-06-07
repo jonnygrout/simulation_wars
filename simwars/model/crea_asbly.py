@@ -13,6 +13,9 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> s
         team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
     return team
 
+def update_kills(team):
+    for x in team:
+        x.total_kills = x.kills
 
 def crereturn(cre: str) -> Monster:
     if cre in cre_dict:
@@ -81,6 +84,10 @@ def battlesetup(
             print("team 2 won!")
             stats(team2, team2f, rond, 2, 2, team2fh, team1f)
             team1 = set()
+
+        update_kills(team1)
+        update_kills(team2)
+        
     if want_gold:
         return team1, team2, team1v, team2v
     return team1, team2
