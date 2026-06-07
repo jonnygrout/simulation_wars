@@ -38,7 +38,7 @@ with open(DATA_DIR / "sirnames.json") as cre_file:
 with open(DATA_DIR / "titles.json") as cre_file:
     titles = json.load(cre_file)
 
-def level_melee_unit(unit):
+def level_melee_unit(unit, print_text=True):
     level_dict = {"tough": 0, "crowd_control": 0, "damaging": 0}
     level_function_dict = {
         "tough": level_tough_melee,
@@ -59,10 +59,10 @@ def level_melee_unit(unit):
     level_dict["damaging"] += len([x for x in ap.damaging_factions if x == unit.inherits])
     best_path = max(level_dict, key=level_dict.get)
     best_path = level_function_dict[best_path]
-    best_path(unit)
+    best_path(unit, print_text)
 
 
-def level_ranged_unit(unit):
+def level_ranged_unit(unit, print_text=True):
     level_dict = {"assassin": 0, "crowd_control": 0, "damaging": 0}
     level_function_dict = {
         "damaging": level_damaging_ranged,
@@ -85,10 +85,10 @@ def level_ranged_unit(unit):
     level_dict["damaging"] += 2 * len([x for x in ap.damaging_factions if x == unit.inherits])
     best_path = max(level_dict, key=level_dict.get)
     best_path = level_function_dict[best_path]
-    best_path(unit)
+    best_path(unit, print_text)
 
 
-def namer(unit):
+def namer(unit, print_text=True):
     global HEROES
     if "Oliphaunt" in unit.name:
         unit.name = oliphaunt_advancement(unit)
@@ -126,7 +126,8 @@ def namer(unit):
     if unit.level == 20 and unit.name not in HEROES and unit.name not in HEROES:
         unit.name = random.choice(names.get(remove_accents(unit.inherits), names["GENERIC_NAMES"]))
         unit.display_name = prefix[unit.level] + " " + unit.name
-        print(f"{unit.base_name} has become {unit.display_name}")
+        if print_text == True:
+            print(f"{unit.base_name} has become {unit.display_name}")
 
     if unit.level == 24 and unit.name not in HEROES:
         unit.name = unit.name + " " + random.choice(sirnames.get(remove_accents(unit.base_name), sirnames["GENERIC_NAMES"]))
@@ -170,7 +171,7 @@ def hero_powers(hero) -> bool:
     return False
 
 
-def level_up(unit, num_unit: int):
+def level_up(unit, num_unit: int, print_text=True):
     global LEVEL_UP_DEFAULTS
     unit.level += 1
 
@@ -213,7 +214,7 @@ def level_up(unit, num_unit: int):
             else:
                 unit.abilities[can_choose] = 1
                 unit.synergies = get_synergy_bonus(unit)
-        else:
+        elif print_text == True:
             # custom choose
             print(f"{unit.display_name} currently has {unit.abilities}")
             key = (unit.base_name, unit.level)
@@ -251,10 +252,10 @@ def level_up(unit, num_unit: int):
 
     # 🔥 scaling (tweak later)
     if unit.ranged is False:
-        level_melee_unit(unit)
+        level_melee_unit(unit, print_text)
     else:
-        level_ranged_unit(unit)
-    namer(unit)
+        level_ranged_unit(unit, print_text)
+    namer(unit, print_text)
     unit.max_armor = unit.armor
     unit.max_accuracy = unit.accuracy
     unit.max_power = unit.power
@@ -265,7 +266,7 @@ def level_up(unit, num_unit: int):
 # -----------------------------
 
 
-def level_crowd_control_melee(unit):
+def level_crowd_control_melee(unit, print_t):
     # Focuses on raw power and health
     unit.max_health += min(max(round(unit.max_health * 0.1), 2), 10)
     unit.health = unit.max_health
@@ -281,10 +282,12 @@ def level_crowd_control_melee(unit):
 
     if unit.level % 5 == 1:
         unit.accuracy += 1
-    print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
+    
+    if print_t:
+        print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
 
 
-def level_tough_melee(unit):
+def level_tough_melee(unit, print_t):
     # Focuses on armor and health
     unit.max_health += min(max(round(unit.max_health * 0.13), 2), 10)
     unit.health = unit.max_health
@@ -300,10 +303,11 @@ def level_tough_melee(unit):
 
     if unit.level % 5 == 0:
         unit.accuracy += 1
-    print(f"{unit.display_name} leveled up to {unit.level}! (tough)")
+    if print_t:
+        print(f"{unit.display_name} leveled up to {unit.level}! (tough)")
 
 
-def level_damaging_melee(unit):
+def level_damaging_melee(unit, print_t):
     # Focuses on accuracy and attacks
     unit.max_health += min(max(round(unit.max_health * 0.05), 1), 7)
     unit.health = unit.max_health
@@ -319,7 +323,8 @@ def level_damaging_melee(unit):
     if unit.level % 5 == 0:
         unit.armor += 1
         unit.armor = min(unit.armor, 24)
-    print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
+    if print_t:
+        print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
 
 
 # -----------------------------
@@ -327,7 +332,7 @@ def level_damaging_melee(unit):
 # -----------------------------
 
 
-def level_crowd_control_ranged(unit):
+def level_crowd_control_ranged(unit, print_t):
     # Focuses on damage and attacks
     unit.power += min(max(round(unit.power * 0.08), 1), 5)
 
@@ -343,10 +348,11 @@ def level_crowd_control_ranged(unit):
     if unit.level % 6 == 0:
         unit.armor += 1
         unit.armor = min(unit.armor, 22)
-    print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
+    if print_t:
+        print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
 
 
-def level_damaging_ranged(unit):
+def level_damaging_ranged(unit, print_t):
     # Focuses on accuracy and attacks
     unit.accuracy += min(max(round(unit.accuracy * 0.09), 1), 2)
 
@@ -363,10 +369,11 @@ def level_damaging_ranged(unit):
     if unit.level % 6 == 0:
         unit.armor += 1
         unit.armor = min(unit.armor, 20)
-    print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
+    if print_t:
+        print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
 
 
-def level_assassin_ranged(unit):
+def level_assassin_ranged(unit, print_t):
     # Focuses on damage and accuracy
     unit.accuracy += min(max(round(unit.accuracy * 0.1), 1), 3)
 
@@ -382,4 +389,5 @@ def level_assassin_ranged(unit):
     if unit.level % 6 == 0:
         unit.armor += 1
         unit.armor = min(unit.armor, 20)
-    print(f"{unit.display_name} leveled up to {unit.level}! (assassin)")
+    if print_t:
+        print(f"{unit.display_name} leveled up to {unit.level}! (assassin)")

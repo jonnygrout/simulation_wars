@@ -5,6 +5,7 @@ import simwars.model.nations as ns
 from simwars.paths import DATA_DIR
 import json
 import simwars.model.real_creatures as rs
+import simwars.model.levels as ls
 
 
 def healC(team):
@@ -226,17 +227,7 @@ def Dagarlad(side, team=None):
             roundval(t2, 1.22),
             t2,
             0,
-            allowed=[
-                "Dunedain",
-                "Gondorian",
-                "HighElf",
-                "Numenorean",
-                "MountainDwarf",
-                "Ents",
-                "Eorlingas",
-                "WoodElf",
-                "VolcanoDwarf",
-            ],
+            allowed=ns.GOOD,
         )
         if t2:
             input("You have failed, and been defeated by Sauron.")
@@ -267,15 +258,7 @@ def Dagarlad(side, team=None):
             roundval(t2, 0.9),
             t2,
             0,
-            allowed=[
-                "MordorOrc",
-                "UrukHai",
-                "Goblin",
-                "Troll",
-                "BlackNumenorean",
-                "Southrons",
-                "Ringwraith",
-            ],
+            allowed=ns.EVIL,
         )
         if t2:
             input("You have failed and the good guys won!")
@@ -307,14 +290,7 @@ def Helms_Deep(side, team=None):
             roundval(t2, 1.0),
             t2,
             0,
-            allowed=[
-                "Eorlingas",
-                "Numenorean",
-                "MountainDwarf",
-                "HighElf",
-                "WoodElf",
-                "Ents",
-            ],
+            allowed=ns.GOOD,
         )
         if t2:
             input(
@@ -345,7 +321,7 @@ def Helms_Deep(side, team=None):
             roundval(t2, 1.0),
             t2,
             0,
-            allowed=["UrukHai", "Troll", "Goblin", "Southrons"],
+            allowed=ns.EVIL,
         )
         if t2:
             input("You have failed, Rohan will be able to fight at the aid of gondor.")
@@ -384,7 +360,7 @@ def Pelenor_Fields(side, team=None):
             roundval(t2, 1.2),
             t2,
             0,
-            allowed=["Eorlingas", "Numenorean", "Gondorian", "Dunedain", "Ents"],
+            allowed=ns.EVIL,
         )
         if t2:
             input(
@@ -416,15 +392,7 @@ def Pelenor_Fields(side, team=None):
             roundval(t2, 0.8),
             t2,
             0,
-            allowed=[
-                "UrukHai",
-                "Troll",
-                "Goblin",
-                "Southrons",
-                "BlackNumenorean",
-                "MordorOrc",
-                "Ringwraith",
-            ],
+            allowed=ns.EVIL,
         )
         if t2:
             input("You have failed, gondor has defeated barad-dur, and Sauron has lost.")
@@ -464,9 +432,12 @@ def final_battle(team):
                 "UrukHaiCrossbow": round(75 * x),
                 "UrukHaiSword": round(200 * x),
                 "UrukHaiWarg": round(100 * x),
-                "Balrog": round(x / 5)
+                "Balrog": round(x / 10)
             },
         )
+        for _y in range(round(x/5)):
+            for _z in t2:
+                ls.level_up(x, 2, False)
         val = round(test_team(t2) / 10000, -1)
         team, t2 = battlesetup(team, 10, t2, 0, xp=0.5, narration=True)
         healC(team)
