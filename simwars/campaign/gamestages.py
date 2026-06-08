@@ -18,13 +18,36 @@ def healC(team):
         x.reincarnated = False
 
 
-def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty):
+def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, split_army=False):
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
 
-    # run battle
-    team, remaining_enemy, extra_gold, _trash = stage_func(team)
+    if split_army:
+        input("You were taken by surprise while resting, and your army was disorganized, some charging, others hanging back.")
+
+        first_wave = set(random.sample(list(team), round(len(team)/3)))
+        second_wave = {x for x in team if x not in first_wave}
+        first_wave, remaining_enemy, extra_gold, _trash = stage_func(first_wave)
+        second_wave = {x for x in team if x not in first_wave and x.health > 0}
+        if remaining_enemy:
+            input("The rest of your warriors then charge, eager to avenge their fellows.")
+            second_wave, remaining_enemy, extra_gold, _trash = battlesetup(
+                    second_wave,
+                    0,
+                    teamadd(set(), fight_dict),
+                    0,
+                    forbidden=[],
+                    xp=1,
+                    narration=True,
+                    nation=ns.nation,
+                    want_gold=True,
+                    extended_stats=True)
+        team = first_wave | second_wave
+
+    else:
+        # run battle
+        team, remaining_enemy, extra_gold, _trash = stage_func(team)
 
     while remaining_enemy:
         input("You have failed, try again.")
@@ -80,7 +103,8 @@ def text_assemble(country: str, fights: list, text: list):
 def make_region(name, fights, multipliers=None, forbidden=None):
 
     def make_stage(i):
-        def stage(team, gold, reward_fn, difficulty):
+        def stage(team, gold, reward_fn, difficulty, stopped):
+            surprised = False if not stopped else random.random() > .4
             return run_stage(
                 lambda t: battlesetup(
                     t,
@@ -92,13 +116,14 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                     narration=True,
                     nation=ns.nation,
                     want_gold=True,
-                    extended_stats=True
+                    extended_stats=True,
                 ),
                 fights[i],
                 team,
                 gold,
                 reward_fn,
                 difficulty,
+                surprised
             )
 
         return stage

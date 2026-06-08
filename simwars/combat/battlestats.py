@@ -125,12 +125,12 @@ def stats(
 def battle_score(units, total_damage, total_value, total_health):
     units_damage = sum(u.battle_damage for u in units)
     if units_damage < 0:
-        input("I'm Broken. l.126 battlestats.py")
+        input("I'm Broken. l.128 battlestats.py")
     perc_damage = 0 if units_damage == 0 else units_damage/total_damage
-    units_lost_health = sum(max(u.max_health - u.health, 0) for u in units)
+    units_lost_health = sum(u.max_health - max(u.health, 0) for u in units)
     perc_lost_health = 0 if units_lost_health == 0 else units_lost_health/total_health
     if units_lost_health > total_health:
-        input("I'm Broken. l.131 battlestats.py")
+        input("I'm Broken. l.133 battlestats.py")
     units_value = sum(u.value + (u.value/4.5)*u.level for u in units)
     perc_value = units_value/total_value
     battle_score = round((perc_damage * (1-perc_lost_health) / perc_value) * 100)

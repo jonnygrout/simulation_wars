@@ -4,7 +4,7 @@ import simwars.model.nations as ns
 from simwars.model.real_creatures import cre_dict, tier2, tier1
 import simwars.model.crea_asbly as ca
 import json
-from simwars.model.team_recover import team_recover
+from simwars.model.team_functions import team_recover, tribes_tension
 import random
 from simwars.campaign.ring_powers import ring_powers
 
@@ -78,10 +78,10 @@ def spend_gold(player_team, gold, allowed=None, nation=None, anti_aligned=None):
     return player_team, gold
 
 
-def heal_army(team, mul):
+def heal_army(team, dif, bonus=False):
     for x in team:
         lost = x.max_health - x.health
-        x.health += round(lost * 0.70-mul/8)
+        x.health += round(lost * 0.7-dif/8) if not bonus else round(lost * 0.9-dif/8)
         return None
 
 
@@ -130,6 +130,8 @@ def campaign():
     hero.max_health = hero.health
     player_team = {hero}
     hero.xp += 100
+    tension = 1
+    stopped = False
 
     gold = round(10000/difficulty)
     nation = hero.inherits
@@ -190,12 +192,21 @@ def campaign():
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
             trigger_ring = True
+            # running each stage in the region
             for stage_func, text in region_data:
+
+                stop = input("Would you like to stop your army to rest (y/n) ? ")
+                if stop == "y":
+                    stopped = True
+                tension = tension + 0.05 if not stopped else max(tension - 0.1, 0)
+
                 if (difficulty == 4 or ring) and trigger_ring:
                     gold = ring_powers(player_team, region_id, gold)
                     trigger_ring = False
                 else:
                     trigger_ring = True
+
+                # print what creatures you are fighting
                 input(text)
 
                 # final "you won region" message
@@ -203,8 +214,9 @@ def campaign():
                     break
 
                 # THIS is the only line that matters
-                player_team, gold = stage_func(player_team, gold, reward_player, difficulty)
-                heal_army(player_team, difficulty)
+                player_team, gold = stage_func(player_team, gold, reward_player, difficulty, stopped)
+                heal_army(player_team, difficulty, stopped)
+            tribes_tension(player_team, tension)
             player_team = carryover_elite(player_team, region_id, difficulty)
         except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")
