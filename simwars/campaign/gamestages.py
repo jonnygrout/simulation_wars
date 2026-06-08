@@ -91,7 +91,8 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                     xp=1,
                     narration=True,
                     nation=ns.nation,
-                    want_gold=True
+                    want_gold=True,
+                    extended_stats=True
                 ),
                 fights[i],
                 team,

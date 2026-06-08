@@ -94,12 +94,12 @@ def reward_player(player_team, gold, reward):
     gold -= upkeep_fee
     print(f"You had to pay {upkeep_fee} to maintain your army.")
     print(f"Total gold: {gold}")
-
-    spend = input("Spend gold now? (y/n): ")
-    if spend.lower() == "y":
-        player_team, gold = spend_gold(
-            player_team, gold, nation="None", anti_aligned=ns.anti_alignment
-        )
+    if gold > 0:
+        spend = input("Spend gold now? (y/n): ")
+        if spend.lower() == "y":
+            player_team, gold = spend_gold(
+                player_team, gold, nation="None", anti_aligned=ns.anti_alignment
+            )
 
     return player_team, gold
 

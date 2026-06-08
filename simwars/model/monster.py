@@ -45,6 +45,7 @@ class Monster:
     reincarnated: bool = False
     stunned_duration: int = 0
     total_kills: int = 0
+    battle_damage: int = 0
 
     # derived stats
     max_health: float = field(init=False)

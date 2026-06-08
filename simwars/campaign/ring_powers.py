@@ -5,8 +5,7 @@ import time
 enhanced = False
 
 def state(text):
-    print(text)
-    time.sleep(5)
+    input(text)
 
 def ring_powers(team, stage, gold):
     global enhanced
@@ -15,6 +14,9 @@ def ring_powers(team, stage, gold):
     power = powers[ring_power]
     if power == enhance:
         enhanced = True
+    else:
+        enhanced = False
+    gold = int(round(gold))
     gold = power(team, gold)
     if enhanced == True:
         unenhance(team)
@@ -31,13 +33,13 @@ def enhance(team, gold):
 
 def strengthen(team, gold):
     for x in team:
-        x.power += round(x.power * 0.15)
+        x.power += round(x.power * 0.18)
     state("Your army feels the strength of the power of the Ring.")
     return gold
 
 def greed(team, gold):
     gold = 0
-    team.remove(random.choice(team))
+    team.remove(random.choice(list(team)))
     state("One of your army has decided to steal all your money from the corruption of the Ring.")
     return gold
 
@@ -65,7 +67,7 @@ def sicken(team, gold):
     state("The pressence of the Ring is weakening your army, one by one.")
     return gold
 
-def corrupt(team:set, gold):
+def corrupt(team, gold):
     sort_team = sorted(team, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
     corrupt_level = random.randint(len(sort_team)*0.75, len(sort_team)) - 1
     corrupted = sort_team[corrupt_level]

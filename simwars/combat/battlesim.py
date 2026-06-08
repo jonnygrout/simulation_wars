@@ -128,6 +128,7 @@ def attack(
                 rond,
             )
         defender.health -= tdamage
+        attacker.battle_damage += max(min(defender.health, tdamage), 0)
         if defender.health <= 0 and defender not in ddset:
             attacker.kills += 1
             ddset.add(defender)

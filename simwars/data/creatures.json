@@ -787,6 +787,27 @@
         "health": 12,
         "name": "Southrons"
     },
+    "Bard": {
+        "aainherits": "Southrons",
+        "name": "Bard the Bowman",
+        "value": 2000,
+        "final": true,
+        "accuracy": 15,
+        "armor": 10,
+        "attacks": 2,
+        "health": 18,
+        "power": 15,
+        "abilities": {
+            "armor_break": 2,
+            "headhunter": 1,
+            "banner": 2,
+            "chain_attack": 1,
+            "cripple": 1,
+            "crit": 3,
+            "focus": 1,
+            "stun": 2
+        }
+    },
     "CorsairReaver": {
         "aainherits": "Southrons",
         "accuracy": 7,

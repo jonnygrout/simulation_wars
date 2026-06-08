@@ -11,6 +11,7 @@ def stats(
     perc_level: int,
     winteamh: int,
     loseteam: set,
+    very_extended: bool=False
 ):
 
     def tracker(team):
@@ -51,34 +52,52 @@ def stats(
         print("-" * len(header))
 
         for x in sorted(winteam, key=lambda x: (x.kills-x.total_kills), reverse=True):
-            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills}")
+            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}")
         print("")
         for x in sorted(loseteam, key=lambda x: (x.kills-x.total_kills), reverse=True):
-            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills}")
+            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}")
 
     # --- ADVANCED TABLE ---
     if table_level == 2:
 
         def high_tables(team_alive, team_full, dead=False):
             counts = tracker(team_full)
+            unit_printout = []
+
+            if very_extended:
+                total_damage = sum(u.battle_damage for u in team_full)
+                total_value = sum(u.value + (u.value/4.5)*u.level for u in team_full)
+                total_health = sum(x.max_health for x in team_full)
+
 
             if len(team_full) < 15:
                 header = f"{'Creature':<{maxname}} | LvL | Life | Kills | Battle Kills"
+                if very_extended:
+                    header += " | Battle Score"
                 print(header)
                 print("-" * len(header))
 
                 for x in sorted(team_alive, key=lambda x: (x.kills-x.total_kills), reverse=True):
-                    print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills}")
+                    printout = f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}"
+                    if very_extended:
+                        printout += battle_score([x], total_damage, total_value, total_health)
+                    unit_printout.append(printout)
 
                 if not dead:
                     dead_units = [x for x in team_full if x.health <= 0]
                     for x in sorted(dead_units, key=lambda x: (x.kills-x.total_kills), reverse=True):
-                        print(
-                            f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills}"
-                        )
+                        printout = f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}"
+                        if very_extended:
+                            printout += battle_score(list(x), total_damage, total_value, total_health)
+                        unit_printout.append(printout)
+                
+                for x in unit_printout:
+                    print(x)
 
             else:
                 header = f"{'Creature':<{maxname}} | Number | Avg Life | Total Kills | Avg Kills | Battle Kills | Avg Level"
+                if very_extended:
+                    header += " | Battle Score"
                 print(header)
                 print("-" * len(header))
 
@@ -89,11 +108,32 @@ def stats(
                     avg_kills = round(statistics.fmean(u.kills for u in units), 2)
                     avg_level = round(statistics.fmean(u.level for u in units))
                     battle_kills = sum((u.kills-u.total_kills) for u in units)
+                    printout = f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10} | {battle_kills:^12} | {avg_level:^9}"
+                    
+                    if very_extended:
+                        printout += battle_score(units, total_damage, total_value, total_health)
+                    
+                    unit_printout.append(printout)
 
-                    print(
-                        f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10} | {battle_kills:^11} | {avg_level}"
-                    )
+                for line in unit_printout:
+                    print(line)
 
         high_tables(winteam, winteamf)
         print("")
         high_tables(loseteam, loseteam, dead=True)
+
+def battle_score(units, total_damage, total_value, total_health):
+    units_damage = sum(u.battle_damage for u in units)
+    if units_damage < 0:
+        input("I'm Broken. l.126 battlestats.py")
+    perc_damage = 0 if units_damage == 0 else units_damage/total_damage
+    units_lost_health = sum(max(u.max_health - u.health, 0) for u in units)
+    perc_lost_health = 0 if units_lost_health == 0 else units_lost_health/total_health
+    if units_lost_health > total_health:
+        input("I'm Broken. l.131 battlestats.py")
+    units_value = sum(u.value + (u.value/4.5)*u.level for u in units)
+    perc_value = units_value/total_value
+    battle_score = round((perc_damage * (1-perc_lost_health) / perc_value) * 100)
+    if perc_lost_health == 0 and perc_damage != 0:
+        battle_score = "∞?"
+    return f" | {battle_score:^12}"
