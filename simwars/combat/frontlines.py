@@ -98,8 +98,8 @@ def compute_frontlines(team1_front, team2_front, team1, team2, maxi, Chokepoint=
     t2n = len(team2)
 
     # --- base scaling ---
-    t1_maxi = frontnumbers(team1, Chokepoint, for_bonus1) * 0.25 + maxi * 0.75
-    t2_maxi = min(frontnumbers(team2, Chokepoint, for_bonus2) * 0.25 + maxi * 0.75, t1_maxi * 1.6)
+    t1_maxi = frontnumbers(team1, Chokepoint, for_bonus1*for_bonus2) * 0.25 + maxi * 0.75
+    t2_maxi = min(frontnumbers(team2, Chokepoint, for_bonus2*for_bonus1) * 0.25 + maxi * 0.75, t1_maxi * 1.6)
     t1_maxi = min(t1_maxi, t2_maxi * 1.6)
 
     # --- override rules (small teams break formations) ---
@@ -122,8 +122,8 @@ def compute_frontlines(team1_front, team2_front, team1, team2, maxi, Chokepoint=
 
 
 def assemble_fronts(team1, team2, team1_front=None, team2_front=None, Chokepoint=None, for_bonus1=1, for_bonus2=1):
-    team1_n = frontnumbers(team1, Chokepoint, for_bonus1)
-    team2_n = frontnumbers(team2, Chokepoint, for_bonus2)
+    team1_n = frontnumbers(team1, Chokepoint, for_bonus1*for_bonus2)
+    team2_n = frontnumbers(team2, Chokepoint, for_bonus2*for_bonus1)
     ad1 = ad2 = 0
     tot = max(team1_n, team2_n)
     if team1_n > 1.3 * team2_n and team2_n != 0:
