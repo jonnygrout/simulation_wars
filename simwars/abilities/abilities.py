@@ -3,6 +3,10 @@ from simwars.combat.battle_narration import add_event
 import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
 
+def prioritized_targets(front, team):
+    yield from front
+    yield from (u for u in team if u not in front)
+
 def damage_num(attacker, defender, damage) -> int:
     # randomizes damage
     dam = random.randint(int(round(damage * 0.75)), int(round(damage * 1.25)))
@@ -22,11 +26,11 @@ def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, targ
     if target.health <= 0:
         attacker.kills += 1
         if targeting_attackers:
-            ctx.atk_dead.add(target)
+            ctx.friendly_dead.add(target)
         else:
-            ctx.tar_dead.add(target)
+            ctx.enemy_dead.add(target)
         if trigger_kill_abilities:
-            ctx.atk_dead, ctx.tar_dead = apply_on_kill(
+            ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
                 attacker,
                 target,
                 ctx.enemy_team if targeting_attackers else ctx.friendly_team,
@@ -234,7 +238,7 @@ def hunter_target(ctx):
 def assassinate_target(ctx):
     _attacker, _target, assassinate_level = setup_ability(ctx, "assassinate")
     if random.random() < 0.2 + assassinate_level / 7:
-        targets = [x for x in ctx.enemy_team if x.health > 0]
+        targets = [x for x in ctx.enemy_team if x.health > 0] if assassinate_level >= 3 else [x for x in ctx.enemy_front if x.health > 0]
         if targets:
             ctx.target = max(targets, key=lambda u: (u.value * 1.2) / (u.health * u.armor * 0.8))
 
@@ -267,7 +271,7 @@ def reincarnate(ctx):
     _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate", defender=True)
     if target.reincarnated is True:
         return
-    ctx.tar_dead.remove(target)
+    ctx.enemy_dead.remove(target)
     target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
     target.reincarnated = True
     add_event(
@@ -279,8 +283,9 @@ def reincarnate(ctx):
 @on_kill("defender:terror")
 def terror(ctx):
     _attacker, target, terror_level = setup_ability(ctx, "terror")
+    max_targets = 2 + terror_level * 3 + target.synergies["mass_control_bonus"] + target.synergies["death_terror_bonus"]
     for i, unit in enumerate(ctx.friendly_team):
-        if i >= 2 + terror_level * 3 + target.synergies["mass_control_bonus"] + target.synergies["death_terror_bonus"]:
+        if i >= max_targets:
             break
         unit.stunned_duration = 1 + round(terror_level / 2.5)+ target.synergies["terror_duration_bonus"]
         add_event(
@@ -314,7 +319,7 @@ def explode(ctx):
         damage_unit(attacker, unit, damage, ctx, False, True)
 
         if unit.health <= 0:
-            ctx.atk_dead.add(unit)
+            ctx.friendly_dead.add(unit)
             target.kills += 1
     if dam_count > 15:
         add_event(
@@ -327,10 +332,9 @@ def explode(ctx):
 @on_kill("dread")
 def dread(ctx):
     attacker, _target, dread_level = setup_ability(ctx, "dread")
-    stun_count = 0
-    for x in ctx.enemy_team:
-        stun_count += 1
-        if stun_count == 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"]:
+    max_targets = 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"]
+    for i, x in enumerate(prioritized_targets(ctx.enemy_front, ctx.enemy_team)):
+        if i == max_targets:
             break
         x.stunned_duration = 1 + round(dread_level / 6) + attacker.synergies["terror_duration_bonus"]
     if i >= 8:
@@ -351,7 +355,7 @@ def charge(ctx):
 def self_destruct(ctx):
     attacker, _target, self_destruct_level = setup_ability(ctx, "self_destruct")
     attacker.health = 0
-    ctx.atk_dead.add(attacker)
+    ctx.friendly_dead.add(attacker)
     ctx.value *= self_destruct_level/1.8
 
 @on_hit("hunter")
@@ -463,26 +467,13 @@ def cripple(ctx):
 def splash(ctx):
     attacker, target, splash_level = setup_ability(ctx, "splash")
     if random.random() < 0.2 + splash_level / 10:
-        hit_count = 0
-        for enemy in ctx.enemy_team:
-            if hit_count == 1 + splash_level:
+        max_targets = round(splash_level*2)
+        for i, enemy in enumerate(prioritized_targets(ctx.enemy_front, ctx.enemy_team)):
+            if i == max_targets:
                 break
-            if enemy != target and enemy not in ctx.tar_dead and enemy.health > 0:
-                enemy.health -= round(ctx.value * splash_level / 11)
-                if enemy.health <= 0:
-                    attacker.kills += 1
-                    ctx.tar_dead.add(enemy)
-                    ctx.atk_dead, ctx.tar_dead = apply_on_kill(
-                        attacker,
-                        target,
-                        ctx.atk_dead,
-                        ctx.tar_dead,
-                        ctx.enemy_team,
-                        ctx.friendly_team,
-                        ctx.round_logs,
-                        ctx.round,
-                    )
-                hit_count += 1
+            if enemy != target and enemy not in ctx.enemy_dead and enemy.health > 0:
+                damage = max(round(ctx.value * splash_level / 12), 1)
+                damage_unit(attacker, enemy, damage, ctx)
 
 
 @on_hit("defender:berserk")
@@ -509,18 +500,6 @@ def thorns(ctx):
         damage_unit(target, attacker, damage, ctx, targeting_attackers=True)
 
         if attacker.health <= 0:
-            target.kills += 1
-            ctx.atk_dead.add(attacker)
-            ctx.atk_dead, ctx.tar_dead = apply_on_kill(
-                attacker,
-                target,
-                ctx.atk_dead,
-                ctx.tar_dead,
-                ctx.enemy_team,
-                ctx.friendly_team,
-                ctx.round_logs,
-                ctx.round,
-            )
             add_event(
                 ctx.round_logs,
                 ctx.round,
@@ -561,7 +540,7 @@ def revenge(ctx):
 @on_hit("assassinate")
 def assassinate_attack(ctx):
     attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
-    if target.value == max([x.value for x in ctx.enemy_team]):
+    if target.value in [max([x.value for x in ctx.enemy_team]), max([x.value for x in ctx.enemy_front])]:
         ctx.value = round(
             ctx.value * (1 + assassinate_level / 8 + attacker.synergies["priority_damage_bonus"]) + attacker.synergies["assassin_crit_bonus"],
             1,
@@ -607,9 +586,9 @@ def disengage(ctx):
     if (
         unit.health / unit.max_health < 0.3
         and len(ctx.friendly_team) > 11 - disengage_level
-        and unit in ctx.friendly_team
+        and unit in ctx.friendly_front
     ):
-        ctx.friendly_team.remove(unit)
+        ctx.friendly_front.remove(unit)
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -643,7 +622,7 @@ def shieldwall(ctx):
     unit, shieldwall_level = setup_ability(ctx, "shieldwall", unit=ctx.unit)
     if ctx.round % 3 == 1:
         total_units = shieldwall_level * 3 + unit.synergies["formation_defense_bonus"]
-        for i, x in enumerate(ctx.friendly_team):
+        for i, x in enumerate(ctx.friendly_front):
             was = x.armor
             if i == total_units:
                 break
@@ -699,9 +678,9 @@ def formation_break(ctx):
             )
         )
         if taken > 0:
-            scared = random.sample(list(ctx.enemy_team), min(taken, len(ctx.enemy_team)))
+            scared = random.sample(list(prioritized_targets(ctx.enemy_front, ctx.enemy_team)), min(taken, len(ctx.enemy_team)))
             for x in scared:
-                ctx.enemy_team.remove(x)
+                ctx.enemy_front.remove(x)
             add_event(
                 ctx.round_logs,
                 ctx.round,
@@ -711,29 +690,27 @@ def formation_break(ctx):
 
 @on_hit("cleave")
 def cleave(ctx):
-    if not ctx.is_cleave and len(ctx.enemy_team) > 1:
+    if not ctx.is_cleave and len(ctx.enemy_front) > 1:
         attacker, target, cleave_level = setup_ability(ctx, "cleave")
 
         hit_count_limit = round(cleave_level * 1.85 + attacker.synergies["cleave_targets_bonus"])
 
         remaining_damage = attacker.power
         old_killed_count = attacker.kills
-        for target in ctx.enemy_team:
-            if target in ctx.tar_dead or target.health <= 0 or target == ctx.target:
+
+        for i, target in enumerate(ctx.enemy_front):
+            if target in ctx.enemy_dead or target.health <= 0 or target == ctx.target:
                 continue
             if remaining_damage <= 0 or i == hit_count_limit:
                 break
-            ctx.value = random.randint(round(2 + cleave_level * 1.25), 16) + attacker.accuracy
-            ctx.value, ctx.atk_dead, ctx.tar_dead = apply_on_attack(
+            ctx.value = random.randint(round(cleave_level * 1.5), min(16, target.armor)) + attacker.accuracy
+            ctx.value, ctx.friendly_dead, ctx.enemy_dead = apply_on_attack(
                 attacker,
                 target,
                 ctx.value,
-                ctx.friendly_dead,
-                ctx.enemy_dead,
-                ctx.enemy_team,
-                ctx.friendly_team,
-                ctx.round_logs,
-                ctx.round,
+                ctx.atk_team,
+                ctx.tar_team,
+                ctx.battle,
                 is_cleave=True,
             )
             if ctx.value >= target.armor:
@@ -742,32 +719,16 @@ def cleave(ctx):
                     attacker,
                     target,
                     dealt,
-                    ctx.friendly_dead,
-                    ctx.enemy_dead,
-                    ctx.enemy_team,
-                    ctx.friendly_team,
-                    ctx.round_logs,
-                    ctx.round,
+                    ctx.atk_team,
+                    ctx.tar_team,
+                    ctx.battle,
                     is_cleave=True,
                 )
 
                 damage_unit(attacker, target, dealt, ctx)
                 remaining_damage -= dealt
 
-                if target.health <= 0:
-                    attacker.kills += 1
-                    ctx.tar_dead.add(target)
-                    ctx.atk_dead, ctx.tar_dead = apply_on_kill(
-                        attacker,
-                        target,
-                        ctx.atk_dead,
-                        ctx.tar_dead,
-                        ctx.enemy_team,
-                        ctx.friendly_team,
-                        ctx.round_logs,
-                        ctx.round,
-                    )
-                hit_count += 1
+
             else:
                 remaining_damage -= round(remaining_damage / cleave_level*3)
 
@@ -778,4 +739,4 @@ def cleave(ctx):
                 ctx.round,
                 f"{attacker.display_name} cleaved through the front lines, killing {killed} enemies!!",
             )
-        return remaining_damage, ctx.friendly_dead, ctx.enemy_dead
+        return remaining_damage

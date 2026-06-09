@@ -114,11 +114,20 @@ def compute_frontlines(team1, team2, maxi, Chokepoint=None):
     elif t1n < 15:
         t2_maxi = round(t1n * 2.5)
 
-    # --- final application ---
-    team1_front = frontline(team1.units, round(t1_maxi), teamf=team1.frontline, Chokepoint=Chokepoint)
-    team2_front = frontline(team2.units, round(t2_maxi), teamf=team2.frontline, Chokepoint=Chokepoint)
+    # --- override rules (chokepoint) ---
+    if Chokepoint:
+        t1_maxi = min(t1_maxi, Chokepoint)
+        t2_maxi = min(t2_maxi, Chokepoint)
 
-    return team1_front, team2_front
+    # --- formation bonus ---
+    t1_maxi *= team1.formation_bonus*team2.formation_bonus
+    t2_maxi *= team2.formation_bonus*team1.formation_bonus
+
+    # --- final application ---
+    team1.frontline = frontline(team1.units, round(t1_maxi), teamf=team1.frontline, Chokepoint=Chokepoint)
+    team2.frontline = frontline(team2.units, round(t2_maxi), teamf=team2.frontline, Chokepoint=Chokepoint)
+
+    return team1.frontline, team2.frontline
 
 
 def assemble_fronts(team1, team2, Chokepoint=None):
