@@ -2,7 +2,7 @@ from simwars.combat import battlesim
 from simwars.model.real_creatures import cre_dict, tier2, inherit
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
-from simwars.model.battlestats import stats
+from simwars.combat.battlestats import stats
 
 
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
@@ -13,6 +13,10 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> s
         team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
     return team
 
+def update_team(team):
+    for x in team:
+        x.total_kills = x.kills
+        x.battle_damage = 0
 
 def crereturn(cre: str) -> Monster:
     if cre in cre_dict:
@@ -38,8 +42,8 @@ def battlesetup(
     team1v: int,
     team2: set[Monster],
     team2v: int,
-    allowed: list | None = None,
-    forbidden: list | None = None,
+    allowed= None,
+    forbidden = None,
     plot: bool = True,
     stat: bool = True,
     sleep: bool = True,
@@ -47,6 +51,11 @@ def battlesetup(
     immediate_show: bool = False,
     narration: bool = False,
     nation: str = "None",
+    want_gold: bool = False,
+    extended_stats: bool = False,
+    team1_formation_bonus=1,
+    team2_formation_bonus=1,
+    chokepoint=False
 ) -> tuple[set[Monster], set[Monster]]:
     global tier2
     available_tiers = list(tier2)
@@ -67,17 +76,23 @@ def battlesetup(
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
         team2 |= new_units
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
-        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration
+        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formatioin_2_bonus=team2_formation_bonus
     )
     if stat:
         if not immediate_show:
             input("Stats:")
         if team1:
             print("team 1 won!")
-            stats(team1, team1f, rond, 2, 2, team1fh, team2f)
+            stats(team1, team1f, rond, 2, 2, team1fh, team2f) if not extended_stats else stats(team1, team1f, rond, 2, 2, team1fh, team2f, True)
             team2 = set()
         if team2:
             print("team 2 won!")
-            stats(team2, team2f, rond, 2, 2, team2fh, team1f)
+            stats(team2, team2f, rond, 2, 2, team2fh, team1f) if not extended_stats else stats(team2, team2f, rond, 2, 2, team2fh, team1f, True)
             team1 = set()
+
+        update_team(team1)
+        update_team(team2)
+
+    if want_gold:
+        return team1, team2, team1v, team2v
     return team1, team2

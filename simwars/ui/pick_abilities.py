@@ -13,6 +13,7 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
             for ability, value in ability_values.items()
             if value <= remaining and ability not in chosen
         }
+        available = dict(sorted(available.items()))
         if not available:
             break
         print("\nAvailable abilities:")
@@ -21,9 +22,9 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
 
         print(f"\nRemaining points: {remaining}")
 
-        choice = input("Pick an ability (or ? or no or synergies): ")
+        choice = input("Pick an ability (or ? or no or synergies (s)): ")
 
-        if choice == "synergies":
+        if choice in ["synergies", "s"]:
             print("Reachable synergies:")
             formatted = []
             missing_sy = {}

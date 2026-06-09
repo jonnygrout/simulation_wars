@@ -68,14 +68,8 @@ def start_turn(
         return True, adset, ddset
     return False, adset, ddset
 
-
-def update_kills(team):
-    for x in team:
-        x.total_kills = x.kills
-
-
 def sleep_time(am: int):
-    time.sleep(0.8 * (35 / (am + 20)))
+    time.sleep(0.85 * (35 / (am + 20)))
 
 
 def damage(attacker, defender) -> int:
@@ -91,7 +85,7 @@ def damage(attacker, defender) -> int:
     return dam
 
 
-def check_dead(team: set, team_f: set, teamd: set | None = None, guy=None) -> tuple[set, set]:
+def check_dead(team: set, team_f: set, teamd=None, guy=None) -> tuple[set, set]:
     if teamd is None:
         teamd = set()
     if guy:
@@ -116,7 +110,7 @@ def attack(
     round_logs,
     rond: int,
     damage_events: list,
-    ranged_size: int | None = None,
+    ranged_size = None,
     narrate: bool = False,
 ) -> tuple[int, set, set]:
     randint = random.randint
@@ -127,14 +121,17 @@ def attack(
         return 0, adset, ddset
     if ranged is False:
         # 24 is the max armor
-        needed_to_hit = defender.armor-attacker.accuracy+1
+        needed_to_hit = defender.armor-attacker.accuracy+2
         extra_needed = max(needed_to_hit-19, 0)
-        hit_chance = randint(-10-round(extra_needed*1.2), 19+extra_needed) + attacker.accuracy
+        hit_chance = randint(-10-round(extra_needed*1.1), 19+extra_needed) + attacker.accuracy
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(
-            round(-26 + (4 * attacker.accuracy) - (10 * (ranged_size**0.35 - 1))), 10
+            round(-28 + (4.5 * attacker.accuracy) - (8 * (ranged_size**0.4))), 10
         )
+        #1 accuracy v 9 armor with 25 ranged: 0.192 chance of hit
+        #3 accuracy v 9 armor with 25 ranged: 0.217
+        #6 accuracy v 9 armor with 25 ranged: 0.313
         hit_chance = randint(bottom_chance, 19)
     if attacker.abilities or defender.abilities:
         hit_chance, adset, ddset = apply_on_attack(
@@ -162,6 +159,7 @@ def attack(
                 round_logs,
                 rond,
             )
+        attacker.battle_damage += max(min(defender.health, tdamage), 0)
         defender.health -= tdamage
         if defender.health <= 0 and defender not in ddset:
             attacker.kills += 1
@@ -345,7 +343,7 @@ def ranged_team_attack(
         stun, ateam.dead, dteam.dead = start_turn(attacker, ateam, dteam, battle)
         if stun:
             continue
-        if rond % 4 != 1:
+        if battle.round_num % 4 != 1:
             continue
         for _ in range(attacker.attacks):
             if not alive:
@@ -392,11 +390,13 @@ def simulate_battle(
     team_1: set,
     team_2: set,
     narration: bool = False,
-    Champion: bool | None = None,
+    Champion = None,
     stats: bool = True,
     sleep: bool = True,
     xp: int = 0,
-    Chokepoint: int | None = None,
+    Chokepoint= None,
+    formation_1_bonus=1,
+    formatioin_2_bonus=1
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
     
     battle = CombatStatus(
@@ -445,7 +445,7 @@ def simulate_battle(
         t2d = []
         minfront = max(1, min(team1.teamfn(), team2.teamfn()))
         team1.frontline,  team2.frontline = compute_frontlines(
-             team1, team2, minfront, Chokepoint=Chokepoint
+             team1, team2, minfront, Chokepoint, formation_1_bonus, formatioin_2_bonus
         )
         t1fl = team1.teamfn
         t2fl = team1.teamfn
@@ -470,8 +470,8 @@ def simulate_battle(
             team1,  team1.frontline = check_dead(team1,  team1.frontline, t1dead)
             team2,  team2.frontline = check_dead(team2,  team2.frontline, t2dead)
             if len( team1.frontline) < t1fl or len( team2.frontline) < t2fl:
-                 team1.frontline = fix_fronts(team1, minfront, Chokepoint=Chokepoint)
-                 team2.frontline = fix_fronts(team2, minfront, Chokepoint=Chokepoint)
+                 team1.frontline = fix_fronts(team1, minfront, Chokepoint, formation_1_bonus)
+                 team2.frontline = fix_fronts(team2, minfront, Chokepoint, formatioin_2_bonus)
 
         for unit in  team1.frontline |  team2.frontline:
             unit.attack_counter = unit.attacks
@@ -510,9 +510,9 @@ def simulate_battle(
                  team1.frontline,  team2.frontline = assemble_fronts(
                     team1,
                     team2,
-                     team1.frontline= team1.frontline,
-                     team2.frontline= team2.frontline,
                     Chokepoint=Chokepoint,
+                    for_bonus1=formation_1_bonus,
+                    for_bonus2=formatioin_2_bonus
                 )
 
         # checks for winners (team1 or team2 being empty)
@@ -533,9 +533,6 @@ def simulate_battle(
     if xp > 0:
         grant_battle_xp(team1, team2_full, xp)
         grant_battle_xp(team2, team1_full, xp)
-
-    update_kills(team1_full)
-    update_kills(team2_full)
 
     if narration:
         narrative = build_narrative(round_logs, rond)

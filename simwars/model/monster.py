@@ -45,6 +45,7 @@ class Monster:
     reincarnated: bool = False
     stunned_duration: int = 0
     total_kills: int = 0
+    battle_damage: int = 0
 
     # derived stats
     max_health: float = field(init=False)
@@ -120,11 +121,12 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            31 * (self.level**2.2)
-            + 60 * self.level
-            + 120
+            32 * (self.level**2.5)
+            + 73 * self.level
+            + 100
             + (self.value / 60)
             + self.abilities.get("cleave", 0) * 50
+            + self.abilities.get("splash", 0) * 50
         )
 
     def to_dict(self):

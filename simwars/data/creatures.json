@@ -1,4 +1,95 @@
 {
+    "Meteors": {
+        "aainherits": "Monster",
+        "accuracy": 15,
+        "armor": 20,
+        "attacks": 1,
+        "final": false,
+        "health": 30,
+        "name": "Meteors",
+        "damage_type": "smash",
+        "power": 25,
+        "abilities": {
+            "splash": 8,
+            "self_destruct": 1
+        }
+    },
+    "Meteor": {
+        "aainherits": "Meteors",
+        "value": 845,
+        "name": "Meteor",
+        "final": true
+    },
+    "Hobbits": {
+        "aainherits": "Monster",
+        "accuracy": 3,
+        "armor": 6,
+        "attacks": 1,
+        "final": false,
+        "health": 7,
+        "name": "Hobbits",
+        "power": 4,
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5
+        }
+    },
+    "TookSword": {
+        "aainherits": "Hobbits",
+        "accuracy": 4,
+        "armor": 8,
+        "attacks": 1,
+        "final": true,
+        "health": 10,
+        "name": "Took Warrior",
+        "power": 5,
+        "value": 142,
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5,
+            "stun": 1
+        }
+    },
+    "TookBow": {
+        "aainherits": "Hobbits",
+        "accuracy": 3,
+        "armor": 6,
+        "attacks": 2,
+        "final": true,
+        "health": 8,
+        "name": "Took Yeomen",
+        "power": 4,
+        "ranged": true,
+        "value": 268,
+        "damage_type": "stab",
+        "abilities": {
+            "warcry": 0.5,
+            "banner": 0.5,
+            "stun": 1
+        }
+    },
+    "BandobrasTook": {
+        "aainherits": "Hobbits",
+        "accuracy": 6,
+        "armor": 12,
+        "attacks": 2,
+        "final": true,
+        "health": 18,
+        "name": "Bandobras Bullroarer Took",
+        "power": 10,
+        "ranged": true,
+        "value": 327,
+        "abilities": {
+            "warcry": 1.5,
+            "banner": 1.5,
+            "stun": 1,
+            "charge": 1,
+            "block": 1,
+            "disengage": 1,
+            "fear": 1,
+            "double_strike": 1
+        }
+    },
     "BlackNumenorean": {
         "aainherits": "Monster",
         "accuracy": 9,
@@ -99,7 +190,7 @@
         "health": 85,
         "name": "H\u00farin Thalion Lord of Dor-l\u00f3min",
         "power": 20,
-        "value": 27933,
+        "value": 29933,
         "abilities": {
             "block": 2,
             "focus": 1,
@@ -130,7 +221,7 @@
             "disengage": 2,
             "execute": 1,
             "formation_break": 4,
-            "reincarnate": 1,
+            "regenerate": 1,
             "shieldwall": 4,
             "charge": 2,
             "stun": 2,
@@ -149,13 +240,16 @@
         "name": "D\u00fanedain",
         "power": 7,
         "ranged": true,
+        "damage_type": [
+            "stab"
+        ],
         "abilities": {
             "stun": 1
         },
         "value": 932
     },
     "GreatEagle": {
-        "aainherits": "Dunedain",
+        "aainherits": "WildBeasts",
         "accuracy": 11,
         "armor": 10,
         "attacks": 3,
@@ -182,6 +276,9 @@
         "power": 15,
         "value": 10804,
         "ranged": false,
+        "damage_type": [
+            "slash"
+        ],
         "abilities": {
             "duelist": 2,
             "warcry": 3,
@@ -230,6 +327,9 @@
         "name": "D\u00fanedain of Gondor",
         "ranged": false,
         "value": 605,
+        "damage_type": [
+            "slash"
+        ],
         "abilities": {
             "double_strike": 1,
             "focus": 1
@@ -367,7 +467,7 @@
         "name": "Beleg Strongbow",
         "ranged": true,
         "power": 15,
-        "value": 7565,
+        "value": 8565,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -473,7 +573,7 @@
         "health": 5,
         "name": "Goblin Fanatic",
         "power": 3,
-        "value": 46,
+        "value": 82,
         "abilities": {
             "explode": 1
         }
@@ -486,7 +586,7 @@
         "health": 9,
         "name": "Goblin Cave Burrower",
         "power": 5,
-        "value": 76,
+        "value": 126,
         "abilities": {
             "formation_break": 1,
             "disengage": 1
@@ -521,7 +621,7 @@
         "aainherits": "Goblin",
         "final": true,
         "name": "Goblin Swordsman",
-        "value": 16
+        "value": 18
     },
     "Gondorian": {
         "aainherits": "Westron Man",
@@ -556,12 +656,48 @@
         "health": 20,
         "name": "Trebuchet",
         "power": 25,
-        "value": 18596,
+        "value": 15506,
         "abilities": {
-            "splash": 4,
+            "splash": 3,
             "formation_break": 2,
             "cripple": 2
         }
+    },
+    "WildBeasts": {
+        "aainherits": "Monster",
+        "accuracy": 8,
+        "armor": 8,
+        "final": false,
+        "attacks": 2,
+        "health": 23,
+        "name": "Beasts of the Wild",
+        "power": 12,
+        "ranged": false
+    },
+    "Beorn": {
+        "aainherits": "WildBeasts",
+        "accuracy": 7,
+        "armor": 8,
+        "final": true,
+        "attacks": 2,
+        "health": 42,
+        "name": "Beorn Skinchanger",
+        "power": 19,
+        "abilities": {
+            "armor_break": 1,
+            "berserk": 4,
+            "chain_attack": 1,
+            "charge": 3,
+            "cleave": 1,
+            "crit": 2,
+            "dread": 1,
+            "fear": 2,
+            "regenerate": 1,
+            "formation_break": 3,
+            "revenge": 2,
+            "unyielding": 2
+        },
+        "value": 19404
     },
     "GondorianBow": {
         "aainherits": "Gondorian",
@@ -624,12 +760,53 @@
         "name": "Gondorian Swordsman",
         "value": 111
     },
+    "PrinceImrahil": {
+        "aainherits": "Gondorian",
+        "accuracy": 10,
+        "armor": 15,
+        "attacks": 3,
+        "final": true,
+        "health": 26,
+        "name": "Prince Imrahil of Dol Amroth",
+        "power": 12,
+        "value": 6152,
+        "abilities": {
+            "crit": 1,
+            "stun": 2,
+            "focus": 1,
+            "warcry": 3,
+            "banner": 2,
+            "charge": 3,
+            "block": 3
+        }
+    },
     "Southrons": {
         "aainherits": "Monster",
         "armor": 9,
         "final": false,
         "health": 12,
         "name": "Southrons"
+    },
+    "Bard": {
+        "aainherits": "Southrons",
+        "name": "Bard the Bowman",
+        "value": 2000,
+        "final": true,
+        "accuracy": 15,
+        "armor": 10,
+        "attacks": 2,
+        "health": 18,
+        "power": 15,
+        "abilities": {
+            "armor_break": 2,
+            "headhunter": 1,
+            "banner": 2,
+            "chain_attack": 1,
+            "cripple": 1,
+            "crit": 3,
+            "focus": 1,
+            "stun": 2
+        }
     },
     "CorsairReaver": {
         "aainherits": "Southrons",
@@ -846,6 +1023,9 @@
         "final": true,
         "name": "High Elven Sentinel",
         "power": 10,
+        "damage_type": [
+            "stab"
+        ],
         "abilities": {
             "shieldwall": 1,
             "slow": 1,
@@ -1057,7 +1237,7 @@
         "health": 14,
         "name": "Mordor Orc Drummer",
         "power": 5,
-        "value": 108,
+        "value": 148,
         "abilities": {
             "warcry": 1
         }
@@ -1241,7 +1421,7 @@
         "health": 14,
         "name": "Mountain Dwarf War Horner",
         "power": 7,
-        "value": 330,
+        "value": 360,
         "abilities": {
             "warcry": 2,
             "shieldwall": 1,
@@ -1499,11 +1679,11 @@
         "name": "Dragon of the North",
         "power": 28,
         "damage_type": "fire",
-        "value": 233752,
+        "value": 173752,
         "abilities": {
             "fear": 4,
             "terror": 3,
-            "splash": 5,
+            "splash": 3,
             "formation_break": 4,
             "berserk": 2,
             "cleave": 3
@@ -1531,18 +1711,18 @@
         "aainherits": "BlackBeasts",
         "accuracy": 14,
         "armor": 22,
-        "attacks": 6,
+        "attacks": 4,
         "damage_type": "fire",
         "final": true,
         "health": 180,
         "name": "Balrog of Morgoth",
         "power": 34,
-        "value": 1502767,
+        "value": 531826,
         "abilities": {
             "fear": 5,
             "terror": 5,
-            "cleave": 5,
-            "splash": 4,
+            "cleave": 3,
+            "splash": 3,
             "formation_break": 5,
             "berserk": 3,
             "reincarnate": 1,
@@ -1725,7 +1905,7 @@
         "health": 60,
         "power": 17,
         "name": "Helm Hammerhand",
-        "value": 13875,
+        "value": 14875,
         "abilities": {
             "splash": 2,
             "berserk": 1,
@@ -1781,7 +1961,7 @@
         "final": true,
         "ranged": true,
         "health": 48,
-        "name": "Olog-hai",
+        "name": "Stone Giant",
         "power": 23,
         "value": 2675,
         "abilities": {

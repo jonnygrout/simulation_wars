@@ -9,13 +9,9 @@ NARATION
     important deaths
     abilities used (per type (display_name))
 
-Mega-HEROES:
-Hurin
-Elladan and Elrohir
 
-Folders
-break up battle_sim?
-make data in game_stages into json
-campaign as a nation (more forbiddens)
-favored nation (auto open in ui, cost less?)
-Try exept team save (class --> dict)
+THINGS TO ADD
+rest army (more heal, surpirse attacked maybe?)
+inter-species tension (more during resting)
+
+ui for ability picking

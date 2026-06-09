@@ -23,7 +23,7 @@ def init_plot_state(team1, team2):
 
     t1names = {x.name for x in team1}
     t2names = {x.name for x in team2}
-    vertical = True if len(t2names | t2names) >= 16 else False
+    vertical = len(t2names | t2names) >= 16
 
     state = {
         "t1names": t1names,
@@ -85,10 +85,10 @@ def update_plots(state, team1, team2, t1d, t2d):
 
     state["rounds"].append(len(state["rounds"]) + 1)
 
-    state["max_health"] = max(state["max_health"], sum(bar_h), sum(bar_h2))
-    state["max_damage"] = max(state["max_damage"], sum(bar_d), sum(bar_d2))
-    state["max_units"] = max(state["max_units"], sum(bar_n), sum(bar_n2))
-    state["max_value"] = max(state["max_value"], sum(bar_v), sum(bar_v2))
+    state["max_health"] = max(state["max_health"], max(bar_h), max(bar_h2))
+    state["max_damage"] = max(state["max_damage"], max(bar_d), max(bar_d2))
+    state["max_units"] = max(state["max_units"], max(bar_n), max(bar_n2))
+    state["max_value"] = max(state["max_value"], max(bar_v), max(bar_v2))
 
     # rendering
     plt.clear_data()
