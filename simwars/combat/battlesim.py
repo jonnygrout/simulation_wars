@@ -350,7 +350,7 @@ def simulate_battle(
     xp: int = 0,
     Chokepoint= None,
     formation_1_bonus=1,
-    formatioin_2_bonus=1
+    formation_2_bonus=1
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
     
     battle = CombatStatus(

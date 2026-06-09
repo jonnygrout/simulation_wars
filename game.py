@@ -194,7 +194,7 @@ def campaign():
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
-            if region_name == "Mirkwood" and all(True for x in player_team if "Goblin" in x.base_name):
+            if region_name == "Mirkwood" and all(True for x in player_team if "Goblin" in x.base_name or x.is_hero):
                 ns.goblin_buffs()
 
             formation = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(player_team)

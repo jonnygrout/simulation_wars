@@ -127,7 +127,7 @@ def compute_frontlines(team1, team2, maxi, Chokepoint=None):
     team1.frontline = frontline(team1.units, round(t1_maxi), teamf=team1.frontline, Chokepoint=Chokepoint)
     team2.frontline = frontline(team2.units, round(t2_maxi), teamf=team2.frontline, Chokepoint=Chokepoint)
 
-    return team1.frontline, team2.frontline
+    return None
 
 
 def assemble_fronts(team1, team2, Chokepoint=None):
