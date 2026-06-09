@@ -15,3 +15,9 @@ rest army (more heal, surpirse attacked maybe?)
 inter-species tension (more during resting)
 
 ui for ability picking
+
+unit tags
+army synergies
+troop bonuses based on tags
+ordering army (get to pick which units go on frontline first)
+make game army a class

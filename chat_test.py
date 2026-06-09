@@ -115,8 +115,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
         return result
 
     # target: HP difference ≈ 0 (balanced)
-    low = 1
-    high = base_n * 10
+    low = max(round((base_n * full_test[unit_a]["value"]) / max(full_test[unit_b]["value"], 1) / 4), 1)
     high = max(
         10,
         round((base_n * full_test[unit_a]["value"]) / max(full_test[unit_b]["value"], 1) * 3),
@@ -124,7 +123,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(12):
+    for _ in range(10):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -138,13 +137,10 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             high = mid - 1
 
         best = round(mid)
+        if diff == -1.0 and high == 1:
+            break
 
     return best
-
-
-# -------------------------------
-# VALUE ESTIMATION (FIXED)
-# -------------------------------
 
 
 def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
@@ -183,21 +179,32 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
     changes = []
 
     for unit in units:
-        print(f"Balancing {unit}...", end=" ")
+        try:
+            print(f"Balancing {unit}...")
+            if "goblin" in full_test[unit].get("name", "Monster").lower():
+                mod_baselines = {(k, round(v/4)) for k, v in baselines}
+            else:
+                mod_baselines = baselines
+            if full_test[unit].get("value", 100) < 5000:
+                mod_baselines = {(k, round(v/2)) for k, v in baselines}
+            if unit == "Balrog":
+                continue
+            value = evaluate_unit(raw_base, raw_test, unit, mod_baselines, full_base, full_test)
 
-        value = evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test)
+            results[unit] = round(value)
+            # How much value change is there per 100 units of value
+            change = round(
+                ((results[unit] - raw_test[unit]["value"]) - change_dict.get(unit, 0))
+                / (raw_test[unit]["value"] / 100)
+            )
+            changes.append(change)
 
-        results[unit] = round(value)
-        # How much value change is there per 100 units of value
-        change = round(
-            ((results[unit] - raw_test[unit]["value"]) - change_dict.get(unit, 0))
-            / (raw_test[unit]["value"] / 100)
-        )
-        changes.append(change)
-
-        print(
-            f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}"
-        )
+            print(
+                f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}"
+            )
+        except Exception as e:
+            input("Interrupted by user. Saving results...")
+            break
 
     return results, changes
 
@@ -218,19 +225,20 @@ if __name__ == "__main__":
     # --------------------------------
     # CHOOSE WHAT TO TEST
     # --------------------------------
-#add 'Dunedain'
-    TEST_SELECTION = ['BlackBeasts', 'BlackNumenorean', 'Gondorian', 'Edain', 'Eldar', 'Ents', 'Eorlingas', 'Goblin', 'HighElf', 'Hobbits', 'Meteors', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Southrons', 'Troll', 'UrukHai', 'VolcanoDwarf', 'WildBeasts', 'Wizard', 'WoodElf']
+
+    TEST_SELECTION = ['BlackBeasts', 'BlackNumenorean', 'Dunedain','Gondorian', 'Edain', 'Eldar', 'Ents', 'Eorlingas', 'Goblin', 'HighElf', 'Hobbits', 'Meteors', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Southrons', 'Troll', 'UrukHai', 'VolcanoDwarf', 'WildBeasts', 'Wizard', 'WoodElf']
 
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 4000),
-        ("HighElfSwords", 4000),
-        ("MountainDwarfAxe", 4000),
-        ("HillTroll", 2000),
-        ("UrukHaiSpear", 4000),
-        ("NumenoreanSword", 4000),
         ("MordorOrcSword", 3000),
+        ("HighElfSwords", 3000),
+        ("MountainDwarfAxe", 3000),
+        ("HillTroll", 2000),
+        ("UrukHaiSpear", 3000),
+        ("NumenoreanSword", 1000),
+        ("MordorOrcSword", 3000),
+        ("FellBeast", 1200)
     ]
 
     results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines)

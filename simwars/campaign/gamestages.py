@@ -10,12 +10,7 @@ import simwars.model.levels as ls
 
 def healC(team):
     for x in team:
-        lost = x.max_health - x.health
-        x.health += round(lost * 0.3)
-        x.armor = x.max_armor
-        x.accuracy = x.max_accuracy
-        x.power = x.max_power
-        x.reincarnated = False
+        x.reset_stats(0.3)
 
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formation=1, split_army=False):

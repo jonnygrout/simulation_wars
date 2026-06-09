@@ -55,6 +55,7 @@ def frontline(team, maxi, teamf:set|None=None, Chokepoint=None):
 
     # Trim oversized frontline
     if size > maxi:
+        teamf = set(sorted(teamf, key=lambda u: (u.front_first), reverse=True)[:maxi])
         teamf = set(random.sample(tuple(teamf), maxi))
         size = maxi
 
@@ -69,6 +70,7 @@ def frontline(team, maxi, teamf:set|None=None, Chokepoint=None):
     append_melee = melee_pool.append
     append_ranged = ranged_pool.append
 
+    team = set(random.sample(list(team), len(team)))
     for u in team:
         if not u.health or u in teamf:
             continue
@@ -82,13 +84,13 @@ def frontline(team, maxi, teamf:set|None=None, Chokepoint=None):
         if len(melee_pool) <= needed:
             teamf.update(melee_pool)
         else:
-            teamf.update(random.sample(melee_pool, needed))
+            teamf.update(sorted(melee_pool, key=lambda u: u.front_first, reverse=True)[:needed])
 
     elif ranged_pool:
         if len(ranged_pool) <= needed:
             teamf.update(ranged_pool)
         else:
-            teamf.update(random.sample(ranged_pool, needed))
+            teamf.update(sorted(ranged_pool, key=lambda u: u.front_first, reverse=True)[:needed])
 
     return teamf
 
@@ -99,20 +101,20 @@ def compute_frontlines(team1, team2, maxi, Chokepoint=None):
 
     # --- base scaling ---
     t1_maxi = frontnumbers(team1, Chokepoint=Chokepoint) * 0.25 + maxi * 0.75
-    t2_maxi = min(frontnumbers(team2, Chokepoint=Chokepoint) * 0.25 + maxi * 0.75, t1_maxi * 1.6)
-    t1_maxi = min(t1_maxi, t2_maxi * 1.6)
+    t2_maxi = min(frontnumbers(team2, Chokepoint=Chokepoint) * 0.25 + maxi * 0.75, t1_maxi * 1.45)
+    t1_maxi = min(t1_maxi, t2_maxi * 1.45)
 
     # --- override rules (small teams break formations) ---
 
     if t2n <= 4:
-        t1_maxi = int(t2n * 7)  # mid of 6-8x
+        t1_maxi = t2n * 6  # mid of 6-8x
     elif t2n < 15:
-        t1_maxi = round(t2n * 2.5)
+        t1_maxi = t2n * 2
 
     if t1n <= 4:
-        t2_maxi = int(t1n * 7)
+        t2_maxi = t1n * 6
     elif t1n < 15:
-        t2_maxi = round(t1n * 2.5)
+        t2_maxi = t1n * 2
 
     # --- override rules (chokepoint) ---
     if Chokepoint:
@@ -136,17 +138,17 @@ def assemble_fronts(team1, team2, Chokepoint=None):
     ad1 = ad2 = 0
     tot = max(team1_n, team2_n)
     if team1_n > 1.3 * team2_n and team2_n != 0:
-        ad1 = round(team1_n * 0.2)
+        ad1 = team1_n * 0.2
         if team1_n > 5 * team2_n:
-            ad1 = round(team1_n * 2)
+            ad1 = team1_n * 1.8
             if team2_n < 13:
-                ad1 = team2_n * 3
+                ad1 = team2_n * 2.5
     if team2_n > 1.3 * team1_n and team1_n != 0:
-        ad2 = round(team2_n * 0.2)
+        ad2 = team2_n * 0.2
         if team2_n > 5 * team1_n:
-            ad2 = round(team2_n * 2)
+            ad2 = team2_n * 1.8
             if team1_n < 13:
-                ad2 = team1_n * 3
+                ad2 = team1_n * 2.5
     if random.random() > 0.03:
         team1.frontline = frontline(team1.units, round(tot + ad1), teamf=team1.frontline, Chokepoint=Chokepoint)
         team2.frontline = frontline(team2.units, round(tot + ad2), teamf=team2.frontline, Chokepoint=Chokepoint)

@@ -77,17 +77,34 @@ def start_turn(
 def sleep_time(am: int):
     time.sleep(0.85 * (35 / (am + 20)))
 
+def unit_antis(at, de, dam):
+
+    def check(unit, *tags):
+        return any(True for x in tags if x in unit.tags)
+    
+    if check(at, "spearman", "pikeman") and check(de, "heavy cavalry", "light cavalry"):
+        dam *= 1.3
+    if check(at, "archer", "crossbowman") and check(de, "spearman", "pikeman"):
+        dam *= 1.2
+    if check(at, "heavy cavalry") and check(de, "archer", "crossbowman"):
+        dam *= 1.2
+    if check(at, "axeman") and check(de, "spearman", "pikeman"):
+        dam *= 1.2
+    return round(dam)
+    
+
 
 def damage(attacker, defender) -> int:
     # randomizes damage
-    dam = random.randint(int(attacker.power * 0.75), int(attacker.power * 1.25))
+    dam = random.randint(min(round(attacker.power * 0.75), attacker.power-1), max(round(attacker.power * 1.25), attacker.power+1))
     # resistance and vurablility
     if attacker.damage_type in defender.resist:
-        dam = int(dam * 0.6)
+        dam = dam * 0.6
     if attacker.damage_type in defender.weak_to:
-        dam = int(dam * 1.5)
+        dam = dam * 1.5
     if defender.stunned:
         dam *= 1.2
+    dam = unit_antis(attacker, defender, dam)
     return dam
 
 
@@ -98,9 +115,11 @@ def check_dead(team: TeamState, guy=None) -> tuple[set, set]:
     else:
         team.units -= team.dead
         team.frontline -= team.dead
-    if any(x.health <= 0 for x in team.frontline):
-        print("Error: Dead unit in frontline")
-        time.sleep(5)
+    for x in team.frontline:
+        if x.health <= 0:
+            input(
+                f"Dead on frontline: {x.display_name}, Health: {x.health}, Marked dead: {x in team.dead}, In units: {x in team.units}"
+            )
     return None
 
 
@@ -122,9 +141,9 @@ def attack(
         return 0
     if ranged is False:
         # 24 is the max armor
-        needed_to_hit = defender.armor-attacker.accuracy+2
+        needed_to_hit = defender.armor-attacker.accuracy+randint(1, 3)
         extra_needed = max(needed_to_hit-19, 0)
-        hit_chance = randint(-10-round(extra_needed*1.1), 19+extra_needed) + attacker.accuracy
+        hit_chance = randint(-10-round(extra_needed*1.25), 19+extra_needed) + attacker.accuracy
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(

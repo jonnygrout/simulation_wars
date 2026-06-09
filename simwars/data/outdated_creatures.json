@@ -8,7 +8,7 @@
         "health": 30,
         "name": "Meteors",
         "damage_type": "smash",
-        "power": 20,
+        "power": 25,
         "abilities": {
             "splash": 8,
             "self_destruct": 1
@@ -16,7 +16,7 @@
     },
     "Meteor": {
         "aainherits": "Meteors",
-        "value": 834,
+        "value": 845,
         "name": "Meteor",
         "final": true
     },
@@ -60,7 +60,7 @@
         "name": "Took Yeomen",
         "power": 4,
         "ranged": true,
-        "value": 90,
+        "value": 268,
         "damage_type": "stab",
         "abilities": {
             "warcry": 0.5,
@@ -190,7 +190,7 @@
         "health": 85,
         "name": "H\u00farin Thalion Lord of Dor-l\u00f3min",
         "power": 20,
-        "value": 27933,
+        "value": 29933,
         "abilities": {
             "block": 2,
             "focus": 1,
@@ -274,7 +274,7 @@
         "attacks": 3,
         "name": "Aragorn Telcontar",
         "power": 15,
-        "value": 10804,
+        "value": 9421,
         "ranged": false,
         "damage_type": [
             "slash"
@@ -547,7 +547,7 @@
         "power": 10,
         "resist": [],
         "attacks": 1,
-        "value": 1322,
+        "value": 689,
         "abilities": {
             "fear": 2,
             "dread": 1,
@@ -697,7 +697,7 @@
             "revenge": 2,
             "unyielding": 2
         },
-        "value": 15670
+        "value": 19404
     },
     "GondorianBow": {
         "aainherits": "Gondorian",
@@ -760,16 +760,16 @@
         "name": "Gondorian Swordsman",
         "value": 111
     },
-    "PrinceInrahil": {
+    "PrinceImrahil": {
         "aainherits": "Gondorian",
         "accuracy": 10,
         "armor": 15,
         "attacks": 3,
         "final": true,
         "health": 26,
-        "name": "Swan Knight of Dol Amroth",
+        "name": "Prince Imrahil of Dol Amroth",
         "power": 12,
-        "value": 5972,
+        "value": 6152,
         "abilities": {
             "crit": 1,
             "stun": 2,
@@ -786,6 +786,29 @@
         "final": false,
         "health": 12,
         "name": "Southrons"
+    },
+    "Bard": {
+        "aainherits": "Southrons",
+        "name": "Bard the Bowman",
+        "value": 2000,
+        "final": true,
+        "ranged": true,
+        "damage_type": "stab",
+        "accuracy": 15,
+        "armor": 10,
+        "attacks": 2,
+        "health": 18,
+        "power": 15,
+        "abilities": {
+            "armor_break": 2,
+            "headhunter": 1,
+            "banner": 2,
+            "chain_attack": 1,
+            "cripple": 1,
+            "crit": 3,
+            "focus": 1,
+            "stun": 2
+        }
     },
     "CorsairReaver": {
         "aainherits": "Southrons",
@@ -1016,7 +1039,7 @@
         "aainherits": "HighElf",
         "final": true,
         "name": "High Elven Swordsman",
-        "value": 547
+        "value": 468
     },
     "HillTroll": {
         "aainherits": "Troll",
@@ -1024,7 +1047,7 @@
         "final": true,
         "health": 53,
         "name": "Hill Troll",
-        "value": 2553
+        "value": 1201
     },
     "Mumakil_baby": {
         "aainherits": "HaradrimMumakil",
@@ -1061,7 +1084,9 @@
         "weak_to": [],
         "abilities": {},
         "level": 1,
-        "xp": 0
+        "xp": 0,
+        "tags": [],
+        "front_first": 0
     },
     "Wizard": {
         "aainherits": "Monster",
@@ -1234,7 +1259,7 @@
         "aainherits": "MordorOrc",
         "final": true,
         "name": "Mordor Orc Swordsman",
-        "value": 94
+        "value": 111
     },
     "MordorOrcWarg": {
         "aainherits": "MordorOrc",
@@ -1331,7 +1356,7 @@
         "aainherits": "MountainDwarf",
         "final": true,
         "name": "Mountain Dwarven Axeman",
-        "value": 366
+        "value": 315
     },
     "MountainDwarfCaptain": {
         "aainherits": "MountainDwarf",
@@ -1579,7 +1604,7 @@
         "aainherits": "Numenorean",
         "final": true,
         "name": "N\u00famen\u00f3rean Swordsman",
-        "value": 1249
+        "value": 943
     },
     "Orc": {
         "aainherits": "Monster",
@@ -1689,24 +1714,24 @@
     "Balrog": {
         "aainherits": "BlackBeasts",
         "accuracy": 14,
-        "armor": 22,
-        "attacks": 4,
+        "armor": 21,
+        "attacks": 3,
         "damage_type": "fire",
         "final": true,
         "health": 180,
         "name": "Balrog of Morgoth",
-        "power": 34,
-        "value": 531826,
+        "power": 32,
+        "value": 302123,
         "abilities": {
-            "fear": 5,
-            "terror": 5,
+            "fear": 4,
+            "terror": 4,
             "cleave": 3,
             "splash": 3,
             "formation_break": 5,
-            "berserk": 3,
+            "berserk": 2,
             "reincarnate": 1,
-            "dread": 5,
-            "warcry": 5
+            "dread": 4,
+            "warcry": 3
         }
     },
     "BlackGuard": {

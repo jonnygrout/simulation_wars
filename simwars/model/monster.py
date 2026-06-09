@@ -2,12 +2,34 @@ from dataclasses import dataclass, field
 from simwars.model.ability_progression import get_synergy_bonus
 from simwars.model.levels import level_up
 import unicodedata
+from collections import defaultdict
 
+def tagger(unit):
+        if "spear" in unit.base_name.lower():
+            unit.tags.append("spearman")
+        if "sword" in unit.base_name.lower():
+            unit.tags.append("swordsman")
+        if "axe" in unit.base_name.lower():
+            unit.tags.append("axeman")
+        if "pike" in unit.base_name.lower():
+            unit.tags.append("pikeman")
+        if "archer" or "bow" in unit.base_name.lower():
+            unit.tags.append("archer")
+        if "crossbow" in unit.base_name.lower():
+            unit.tags.append("crossbowman")
+        if "cavalry" or "rider" or "horse" in unit.base_name.lower():
+            if unit.ranged:
+                unit.tags.append("light cavalry")
+            else:
+                unit.tags.append("heavy cavalry")
+        if "shield" in unit.base_name.lower():
+            unit.tags.append("shieldbearer")
+        if unit.inherits in ["Troll", "BlackBeasts", "WildBeasts"]:
+            unit.tags.append("beast")
 
 def remove_accents(text):
     normalized = unicodedata.normalize("NFKD", text)
     return "".join(c for c in normalized if not unicodedata.combining(c))
-
 
 @dataclass
 class Monster:
@@ -30,7 +52,10 @@ class Monster:
     weak_to: dict
     xp: int
     level: int
-    abilities: dict
+    base_abilities: dict
+    tags: list
+    temp_abilities: dict = field(default_factory=dict)
+
 
     # optional/default fields
     is_hero: bool = False
@@ -46,14 +71,32 @@ class Monster:
     stunned_duration: int = 0
     total_kills: int = 0
     battle_damage: int = 0
+    front_first: int = 0
+
 
     # derived stats
     max_health: float = field(init=False)
     max_armor: float = field(init=False)
     max_accuracy: float = field(init=False)
     max_power: float = field(init=False)
+    max_attacks: float = field(init=False)
 
     synergies: dict = field(init=False)
+
+
+    @property
+    def abilities(self):
+        merged = defaultdict(float)
+
+        # base abilities
+        for k, v in self.base_abilities.items():
+            merged[k] += v
+
+        # temporary abilities
+        for k, v in self.temp_abilities.items():
+            merged[k] += v
+
+        return dict(merged)
 
     def __post_init__(self):
 
@@ -63,6 +106,7 @@ class Monster:
         self.max_armor = self.armor
         self.max_accuracy = self.accuracy
         self.max_power = self.power
+        self.max_attacks = self.attacks
 
         if not self.display_name:
             self.display_name = self.name
@@ -77,6 +121,7 @@ class Monster:
                 level_up(self, 1)
 
         self.total_kills = self.kills
+        tagger(self)
 
     @classmethod
     def from_dict(cls, data: dict):
@@ -100,10 +145,12 @@ class Monster:
             weak_to=data["weak_to"].copy(),
             xp=data["xp"],
             level=data["level"],
-            abilities=data["abilities"].copy(),
+            base_abilities=data["abilities"].copy(),
             is_hero=data.get("is_hero", False),
             display_name=data.get("display_name", data["name"]),
             base_name=data.get("base_name", data["name"]),
+            tags=data.get("tags", list()).copy(),
+            front_first=data.get("front_first", 0),
         )
 
     def __hash__(self):
@@ -111,6 +158,16 @@ class Monster:
 
     def __repr__(self):
         return self.display_name or self.name
+
+    def reset_stats(self, regain):
+        lost = self.max_health - self.health
+        self.health += round(lost * regain)
+        self.armor = self.max_armor
+        self.accuracy = self.max_accuracy
+        self.attacks = self.max_attacks
+        self.power = self.max_power
+        self.reincarnated = False
+        self.chained = False
 
     def gain_xp(self, amount, num_unit):
         self.xp += amount
@@ -121,13 +178,17 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            32 * (self.level**2.5)
-            + 73 * self.level
+            32 * round(self.level**2.5)
+            + 68 * self.level
             + 100
-            + (self.value / 60)
+            + round(self.value / 75)
             + self.abilities.get("cleave", 0) * 50
             + self.abilities.get("splash", 0) * 50
         )
+
+    @abilities.setter
+    def abilities(self, value):
+        self.base_abilities = value
 
     def to_dict(self):
         return {
@@ -151,7 +212,9 @@ class Monster:
             "weak_to": self.weak_to,
             "xp": 1,
             "level": self.level,
-            "abilities": self.abilities,
+            "abilities": self.base_abilities,
             "display_name": self.display_name,
             "base_name": remove_accents(self.base_name),
+            "tags": self.tags,
+            "front_first": self.front_first,
         }

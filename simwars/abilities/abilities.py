@@ -9,12 +9,15 @@ def prioritized_targets(front, team):
 
 def damage_num(attacker, defender, damage) -> int:
     # randomizes damage
-    dam = random.randint(int(round(damage * 0.75)), int(round(damage * 1.25)))
+    if damage <= 0:
+        return 0
+    damage = round(damage)
+    dam = random.randint(min(round(damage * 0.75), damage-1), max(round(damage * 1.25), damage+1))
     # resistance and vurablility
     if attacker.damage_type in defender.resist:
-        dam = int(dam * 0.6)
+        dam = round(dam * 0.6)
     if attacker.damage_type in defender.weak_to:
-        dam = int(dam * 1.5)
+        dam = round(dam * 1.5)
     if defender.stunned:
         dam *= 1.2
     return dam
@@ -27,18 +30,22 @@ def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, targ
         attacker.kills += 1
         if targeting_attackers:
             ctx.friendly_dead.add(target)
-            ctx.friendly_team.remove(target)
-            ctx.friendly_front.discard(target)
         else:
             ctx.enemy_dead.add(target)
-            ctx.enemy_team.remove(target)
-            ctx.enemy_front.discard(target)
         if trigger_kill_abilities:
+            if targeting_attackers:
+                ctx.enemy_dead, ctx.friendly_dead = apply_on_kill(
+                    attacker,
+                    target,
+                    ctx.tar_team,
+                    ctx.atk_team,
+                    ctx.battle
+                )
             ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
                 attacker,
                 target,
-                ctx.tar_team if targeting_attackers else ctx.atk_team,
-                ctx.atk_team if targeting_attackers else ctx.tar_team,
+                ctx.atk_team,
+                ctx.tar_team,
                 ctx.battle
             )
 
@@ -120,10 +127,10 @@ class CombatContext:
         # value is damage or hit chance, depending on when it is called
         self.friendly_dead = atk_team.dead
         self.enemy_dead = tar_team.dead
-        self.enemy_team = atk_team.units
-        self.friendly_team = tar_team.units
-        self.enemy_front = atk_team.frontline
-        self.friendly_front = tar_team.frontline
+        self.friendly_team = atk_team.units
+        self.enemy_team = tar_team.units
+        self.friendly_front = atk_team.frontline
+        self.enemy_front = tar_team.frontline
         self.round_logs = battle.round_logs
         self.round = battle.round_num
         self.battle = battle
@@ -277,8 +284,6 @@ def reincarnate(ctx):
     if target.reincarnated is True:
         return
     ctx.enemy_dead.remove(target)
-    ctx.enemy_team.add(target)
-    ctx.enemy_front.add(target)
     target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
     target.reincarnated = True
     add_event(
@@ -318,12 +323,12 @@ def explode(ctx):
     damage = 2 + round(explode_level * 2.5, 1)
     hit_total = explode_level*3 + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
 
-    for i, unit in enumerate(ctx.friendly_front.copy()):
+    for i, unit in enumerate(ctx.friendly_front):
 
         if i >= hit_total:
             break
 
-        damage_unit(attacker, unit, damage, ctx, False, True)
+        damage_unit(target, unit, damage, ctx, False, True)
 
         if unit.health <= 0:
             ctx.friendly_dead.add(unit)
@@ -645,7 +650,7 @@ def shieldwall(ctx):
         add_event(
             ctx.round_logs,
             ctx.round,
-            f"{unit.display_name} reinforced {i} of his allies!!",
+            f"{unit.display_name} reinforced {min(total_units, len(ctx.friendly_front))} of his allies!!",
         )
 
 
@@ -712,7 +717,9 @@ def cleave(ctx):
                 continue
             if remaining_damage <= 0 or i == hit_count_limit:
                 break
-            ctx.value = random.randint(round(cleave_level * 1.5), min(16, target.armor)) + attacker.accuracy
+            needed_to_hit = target.armor-attacker.accuracy+1
+            extra_needed = max(needed_to_hit-19, 0)
+            ctx.value = random.randint(-10-round(extra_needed*1.3), 17+extra_needed) + attacker.accuracy
             ctx.value, ctx.friendly_dead, ctx.enemy_dead = apply_on_attack(
                 attacker,
                 target,

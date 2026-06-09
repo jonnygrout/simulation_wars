@@ -3,6 +3,5 @@ import simwars.model.team_functions as tf
 import simwars.model.real_creatures as rc
 
 
-#value = int(input("How much money do you want to be able to spend? "))
-value = 0
-t1, t2 = crea_asbly.battlesetup(crea_asbly.teamadd(set(), {"Aragorn": 5}), value, crea_asbly.teamadd(set(), {"HillTroll": 100}), value, xp=0, sleep=False, immediate_show=True, extended_stats=True)
+value = int(input("How much money do you want to be able to spend? "))
+t1, t2 = crea_asbly.battlesetup(set(), value, set(), value, xp=0, sleep=False, immediate_show=True, extended_stats=True, army_bonuses=True)
