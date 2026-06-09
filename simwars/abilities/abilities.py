@@ -17,8 +17,8 @@ def damage_num(attacker, defender, damage) -> int:
 
 def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, targeting_attackers=False):
     damage = damage_num(attacker, target, damage)
-    target.health -= damage
     attacker.battle_damage += max(min(target.health, damage), 0)
+    target.health -= damage
     if target.health <= 0:
         attacker.kills += 1
         if targeting_attackers:

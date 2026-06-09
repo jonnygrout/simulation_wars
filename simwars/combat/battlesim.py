@@ -127,8 +127,8 @@ def attack(
                 round_logs,
                 rond,
             )
-        defender.health -= tdamage
         attacker.battle_damage += max(min(defender.health, tdamage), 0)
+        defender.health -= tdamage
         if defender.health <= 0 and defender not in ddset:
             attacker.kills += 1
             ddset.add(defender)
@@ -369,6 +369,8 @@ def simulate_battle(
     sleep: bool = True,
     xp: int = 0,
     Chokepoint= None,
+    formation_1_bonus=1,
+    formatioin_2_bonus=1
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
 
     # the actual battle
@@ -376,7 +378,7 @@ def simulate_battle(
     team2_full = frozenset(x for x in team2)
     team1_fullhealth = sum(x.health for x in team1)
     team2_fullhealth = sum(x.health for x in team2)
-    team1_front, team2_front = assemble_fronts(team1, team2, Chokepoint=Chokepoint)
+    team1_front, team2_front = assemble_fronts(team1, team2, Chokepoint=Chokepoint, for_bonus1=formation_1_bonus, for_bonus2=formatioin_2_bonus)
     war = True
     rond = 0
     if stats:
@@ -411,7 +413,7 @@ def simulate_battle(
         t2d = []
         minfront = max(1, min(team1fa, team2fa))
         team1_front, team2_front = compute_frontlines(
-            team1_front, team2_front, team1, team2, minfront, Chokepoint=Chokepoint
+            team1_front, team2_front, team1, team2, minfront, Chokepoint, formation_1_bonus, formatioin_2_bonus
         )
         t1fl = len(team1_front)
         t2fl = len(team2_front)
@@ -442,8 +444,8 @@ def simulate_battle(
             team1, team1_front = check_dead(team1, team1_front, t1dead)
             team2, team2_front = check_dead(team2, team2_front, t2dead)
             if len(team1_front) < t1fl or len(team2_front) < t2fl:
-                team1_front = fix_fronts(team1, team1_front, minfront, Chokepoint=Chokepoint)
-                team2_front = fix_fronts(team2, team2_front, minfront, Chokepoint=Chokepoint)
+                team1_front = fix_fronts(team1, team1_front, minfront, Chokepoint, formation_1_bonus)
+                team2_front = fix_fronts(team2, team2_front, minfront, Chokepoint, formatioin_2_bonus)
 
         for unit in team1_front | team2_front:
             unit.attack_counter = unit.attacks
@@ -485,6 +487,8 @@ def simulate_battle(
                     team1_front=team1_front,
                     team2_front=team2_front,
                     Chokepoint=Chokepoint,
+                    for_bonus1=formation_1_bonus,
+                    for_bonus2=formatioin_2_bonus
                 )
 
         # checks for winners (team1 or team2 being empty)

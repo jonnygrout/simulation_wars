@@ -13,3 +13,5 @@ NARATION
 THINGS TO ADD
 rest army (more heal, surpirse attacked maybe?)
 inter-species tension (more during resting)
+
+ui for ability picking

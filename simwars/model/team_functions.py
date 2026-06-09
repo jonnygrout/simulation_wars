@@ -34,7 +34,7 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
         if x_command >= 3:
             command += round(x_command/3, 2)
     tension_level -= command
-    tension_level = max(tension_level, 0)
+    tension_level = max(round(tension_level), 0)
     hurt = [] if tension_level <= 0 else random.sample(list(team), tension_level)
     offended = [] if round(tension_level/3) <= 0 else random.sample(list(team), round(tension_level/3))
     for x in hurt:
@@ -44,8 +44,36 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     for x in offended:
         team.remove(x)
     if tension_level > 0:
-        input(f"Your armies tension level is {tension_level}. You can decrease it by having fewer numbers of groups in your army (rohirrim, gondorians, mordor orcs,...), having more commanding leaders, and making sure your armies ethics align.")
+        input(f"Your armies tension level is {tension_level}. You can decrease it by having fewer numbers of groups in your army (rohirrim, gondorians, mordor orcs,...), having more commanding leaders, resting your army, and making sure your armies ethics align.")
     if hurt:
         input(f"{hurt} were hurt in fights between groups.")
     if offended:
         input(f"{offended} left your army because of the fights between groups.")
+
+
+def flanking(team):
+    return 1.2
+
+def testudo(team):
+    for x in team:
+        if x.ranged is False and random.random() < 0.93:
+            if "deflect" in x.abilities:
+                x.abilities["deflect"] += 1
+            else:
+                x.abilities["deflect"] = 1
+    return 0.95
+
+def wedge(team):
+    for x in team:
+        if x.ranged is False and random.random() < 0.9:
+            x.power += 1
+    return 0.95
+
+def square(team):
+    for x in team:
+        if random.random() < 0.8:
+            x.armor += 1
+    return 0.8
+
+def regular(team):
+    return 1

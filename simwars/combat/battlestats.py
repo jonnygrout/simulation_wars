@@ -66,7 +66,7 @@ def stats(
 
             if very_extended:
                 total_damage = sum(u.battle_damage for u in team_full)
-                total_value = sum(u.value + (u.value/4.5)*u.level for u in team_full)
+                total_value = sum(round(u.value + (u.value/5)*u.level) for u in team_full)
                 total_health = sum(x.max_health for x in team_full)
 
 
@@ -88,7 +88,7 @@ def stats(
                     for x in sorted(dead_units, key=lambda x: (x.kills-x.total_kills), reverse=True):
                         printout = f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}"
                         if very_extended:
-                            printout += battle_score(list(x), total_damage, total_value, total_health)
+                            printout += battle_score([x], total_damage, total_value, total_health)
                         unit_printout.append(printout)
                 
                 for x in unit_printout:
@@ -123,15 +123,16 @@ def stats(
         high_tables(loseteam, loseteam, dead=True)
 
 def battle_score(units, total_damage, total_value, total_health):
+
     units_damage = sum(u.battle_damage for u in units)
     if units_damage < 0:
         input("I'm Broken. l.128 battlestats.py")
-    perc_damage = 0 if units_damage == 0 else units_damage/total_damage
+    perc_damage = 0 if total_damage == 0 else units_damage/total_damage
     units_lost_health = sum(u.max_health - max(u.health, 0) for u in units)
-    perc_lost_health = 0 if units_lost_health == 0 else units_lost_health/total_health
+    perc_lost_health = 0 if total_health == 0 else units_lost_health/total_health
     if units_lost_health > total_health:
         input("I'm Broken. l.133 battlestats.py")
-    units_value = sum(u.value + (u.value/4.5)*u.level for u in units)
+    units_value = sum(u.value + (u.value/6)*u.level for u in units)
     perc_value = units_value/total_value
     battle_score = round((perc_damage * (1-perc_lost_health) / perc_value) * 100)
     if perc_lost_health == 0 and perc_damage != 0:

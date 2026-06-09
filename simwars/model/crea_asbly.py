@@ -52,7 +52,10 @@ def battlesetup(
     narration: bool = False,
     nation: str = "None",
     want_gold: bool = False,
-    extended_stats: bool = False
+    extended_stats: bool = False,
+    team1_formation_bonus=1,
+    team2_formation_bonus=1,
+    chokepoint=False
 ) -> tuple[set[Monster], set[Monster]]:
     global tier2
     available_tiers = list(tier2)
@@ -73,7 +76,7 @@ def battlesetup(
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
         team2 |= new_units
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
-        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration
+        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formatioin_2_bonus=team2_formation_bonus
     )
     if stat:
         if not immediate_show:

@@ -18,7 +18,7 @@ def healC(team):
         x.reincarnated = False
 
 
-def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, split_army=False):
+def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formation=1, split_army=False):
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
@@ -42,7 +42,8 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, split_a
                     narration=True,
                     nation=ns.nation,
                     want_gold=True,
-                    extended_stats=True)
+                    extended_stats=True,
+                    team1_formation_bonus=formation)
         team = first_wave | second_wave
 
     else:
@@ -52,14 +53,14 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, split_a
     while remaining_enemy:
         input("You have failed, try again.")
         result = stage_func(team)
-        team, remaining_enemy = result
+        team, remaining_enemy, _trash, _trash = result
 
     # reward
     reward = roundval(enemy_team, 0.15-((difficulty-1)/30))
     gold += extra_gold
 
     if reward_fn:
-        team, gold = reward_fn(team, gold, reward)
+        team, gold = reward_fn(team, gold, reward, ns.nation)
 
     # NEW: XP reward
     reward_xp(team, enemy_team, 1-((difficulty-1)/8))
@@ -103,12 +104,12 @@ def text_assemble(country: str, fights: list, text: list):
 def make_region(name, fights, multipliers=None, forbidden=None):
 
     def make_stage(i):
-        def stage(team, gold, reward_fn, difficulty, stopped):
-            surprised = False if not stopped else random.random() > .4
+        def stage(team, gold, reward_fn, difficulty, stopped, formation_bonus=1):
+            surprised = False if not stopped else random.random() > 0.5
             return run_stage(
                 lambda t: battlesetup(
                     t,
-                    roundval(teamadd(set(), fights[i]), (0.6-((difficulty-1)/10) - i * 0.06)),
+                    roundval(teamadd(set(), fights[i]), (0.63-((difficulty-1)/10) - i * 0.06)),
                     teamadd(set(), fights[i]),
                     0,
                     forbidden=(list(forbidden) + ns.anti_alignment),
@@ -117,13 +118,15 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                     nation=ns.nation,
                     want_gold=True,
                     extended_stats=True,
+                    team1_formation_bonus=formation_bonus
                 ),
                 fights[i],
                 team,
                 gold,
                 reward_fn,
                 difficulty,
-                surprised
+                split_army=surprised,
+                formation=formation_bonus
             )
 
         return stage

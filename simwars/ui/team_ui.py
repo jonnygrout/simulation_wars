@@ -264,7 +264,7 @@ Abilities: {abilities}
         cur = Digits(value=str(cur_val), name="Current Value", id="cur")
         rem = Digits(value=str(tot_val - cur_val), name="Remaining Value", id="rem")
         BINDINGS = [
-            ("r", "attack", "Ready to Attack"),
+            ("r", "attack", "Ready to Continue"),
             ("f", "toggle_search", "Search"),
             ("1", "buy_one", "Buy 1"),
             ("2", "buy_ten", "Buy 10"),
