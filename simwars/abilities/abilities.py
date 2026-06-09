@@ -68,12 +68,9 @@ class CombatContext:
         attacker,
         target,
         value,
-        atk_dead,
-        tar_dead,
-        enemy_team,
-        friendly_team,
-        round_logs,
-        rond,
+        atk_team,
+        tar_team,
+        battle,
         is_cleave=False,
         unit=False,
     ):
@@ -82,12 +79,16 @@ class CombatContext:
         self.target = target
         self.value = value
         # value is damage or hit chance, depending on when it is called
-        self.atk_dead = atk_dead
-        self.tar_dead = tar_dead
-        self.enemy_team = enemy_team
-        self.friendly_team = friendly_team
-        self.round_logs = round_logs
-        self.round = rond
+        self.friendly_dead = atk_team.dead
+        self.enemy_dead = tar_team.dead
+        self.enemy_team = atk_team.units
+        self.friendly_team = tar_team.units
+        self.enemy_front = atk_team.frontline
+        self.friendly_front = tar_team.frontline
+        self.round_logs = battle.round_logs
+        self.round = battle.round_num
+        self.atk_team = atk_team
+        self.tar_team = tar_team
         self.is_cleave = is_cleave
         self.unit = unit
 
@@ -96,12 +97,9 @@ def apply_on_hit(
     attacker,
     target,
     adamage,
-    atk_dead,
-    tar_dead,
-    enemy_team,
-    friendly_team,
-    round_logs,
-    rond,
+    atk_team,
+    tar_team,
+    battle,
     is_cleave=False,
 ):
 
@@ -109,30 +107,24 @@ def apply_on_hit(
         attacker,
         target,
         adamage,
-        atk_dead,
-        tar_dead,
-        enemy_team,
-        friendly_team,
-        round_logs,
-        rond,
+        atk_team,
+        tar_team,
+        battle,
         is_cleave,
     )
 
     ability_runner(attacker, ctx, ON_HIT)
     ability_runner(target, ctx, ON_HIT, defender=True)
-    return ctx.value, ctx.atk_dead, ctx.tar_dead
+    return ctx.value, ctx.friendly_dead, ctx.enemy_dead
 
 
 def apply_on_attack(
     attacker,
     target,
     hit_chance,
-    atk_dead,
-    tar_dead,
-    enemy_team,
-    friendly_team,
-    round_logs,
-    rond,
+    atk_team,
+    tar_team,
+    battle,
     is_cleave=False,
 ):
 
@@ -140,32 +132,26 @@ def apply_on_attack(
         attacker,
         target,
         hit_chance,
-        atk_dead,
-        tar_dead,
-        enemy_team,
-        friendly_team,
-        round_logs,
-        rond,
+        atk_team,
+        tar_team,
+        battle,
         is_cleave,
     )
 
     ability_runner(attacker, ctx, ON_ATTACK)
     ability_runner(target, ctx, ON_ATTACK, defender=True)
-    return ctx.value, ctx.atk_dead, ctx.tar_dead
+    return ctx.value, ctx.friendly_dead, ctx.enemy_dead
 
 
-def apply_on_turn_start(unit, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond):
+def apply_on_turn_start(unit, atk_team, tar_team, battle):
 
     ctx = CombatContext(
         None,
         None,
         None,
-        atk_dead,
-        tar_dead,
-        enemy_team,
-        friendly_team,
-        round_logs,
-        rond,
+        atk_team,
+        tar_team,
+        battle,
         None,
         unit=unit,
     )
@@ -179,28 +165,25 @@ def apply_on_turn_start(unit, atk_dead, tar_dead, enemy_team, friendly_team, rou
         stun = True
     else:
         unit.stunned = False
-    return stun, ctx.atk_dead, ctx.tar_dead
+    return stun, ctx.friendly_dead, ctx.enemy_dead
 
 
 def apply_on_kill(
-    attacker, target, atk_dead, tar_dead, enemy_team, friendly_team, round_logs, rond
+    attacker, target, atk_team, tar_team, battle
 ):
 
     ctx = CombatContext(
         attacker,
         target,
         None,
-        atk_dead,
-        tar_dead,
-        enemy_team,
-        friendly_team,
-        round_logs,
-        rond,
+        atk_team,
+        tar_team,
+        battle,
     )
 
     ability_runner(attacker, ctx, ON_KILL)
     ability_runner(target, ctx, ON_KILL, defender=True)
-    return ctx.atk_dead, ctx.tar_dead
+    return ctx.friendly_dead, ctx.enemy_dead
 
 
 @on_attack("pierce")
@@ -220,7 +203,7 @@ def hunter_target(ctx):
 def assassinate_target(ctx):
     _attacker, _target, assassinate_level = setup_ability(ctx, "assassinate")
     if random.random() < 0.2 + assassinate_level / 7:
-        targets = [x for x in ctx.enemy_team if x.health > 0]
+        targets = [x for x in ctx.enemy_team if x.health > 0] if assassinate_level >= 4 else [x for x in ctx.enemy_front if x.health > 0]
         if targets:
             ctx.target = max(targets, key=lambda u: (u.value * 1.2) / (u.health * u.armor * 0.8))
 
@@ -228,7 +211,7 @@ def assassinate_target(ctx):
 @on_attack("duelist")
 def duelist_target(ctx):
     attacker, _target, duelist_level = setup_ability(ctx, "duelist")
-    if len(ctx.enemy_team) < 3 + duelist_level * 3:
+    if len(ctx.enemy_front) < 3 + duelist_level * 3:
         ctx.value += 1 + duelist_level + attacker.synergies["duelist_accuracy_bonus"]
 
 
@@ -253,7 +236,7 @@ def reincarnate(ctx):
     _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate")
     if target.reincarnated is True:
         return
-    ctx.tar_dead.remove(target)
+    ctx.enemy_dead.remove(target)
     target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
     target.reincarnated = True
     add_event(
@@ -266,7 +249,7 @@ def reincarnate(ctx):
 @on_kill("defender:terror")
 def terror(ctx):
     _attacker, target, terror_level = setup_ability(ctx, "terror")
-    for i, unit in enumerate(ctx.friendly_team):
+    for i, unit in enumerate(ctx.friendly_front):
         if i >= 2 + terror_level * 3 + target.synergies["mass_control_bonus"] + target.synergies["death_terror_bonus"]:
             break
         unit.stunned_duration = 1 + round(terror_level / 2.5)+ target.synergies["terror_duration_bonus"]
@@ -293,7 +276,7 @@ def explode(ctx):
     damage = 2 + round(explode_level * 1.75, 1)
     hit_total = 3 + explode_level + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
 
-    for i, unit in enumerate(ctx.friendly_team):
+    for i, unit in enumerate(ctx.friendly_front):
 
         if i >= hit_total:
             break
@@ -302,7 +285,7 @@ def explode(ctx):
         dam_count += damage
 
         if unit.health <= 0:
-            ctx.atk_dead.add(unit)
+            ctx.friendly_dead.add(unit)
             target.kills += 1
     if dam_count > 15:
         add_event(
@@ -316,7 +299,7 @@ def explode(ctx):
 def dread(ctx):
     attacker, _target, dread_level = setup_ability(ctx, "dread")
     stun_count = 0
-    for x in ctx.enemy_team:
+    for x in ctx.enemy_front:
         stun_count += 1
         if stun_count == 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"]:
             break
@@ -363,7 +346,7 @@ def lifesteal(ctx):
 @on_hit("duelist")
 def duelist_attack(ctx):
     attacker, _target, duelist_level = setup_ability(ctx, "duelist")
-    if len(ctx.enemy_team) < 4 + duelist_level * 2:
+    if len(ctx.enemy_front) < 4 + duelist_level * 2:
         ctx.value *= 1.3 + duelist_level / 5 + attacker.synergies["elite_damage_bonus"]
         add_event(
             ctx.round_logs,
@@ -447,23 +430,20 @@ def splash(ctx):
     attacker, target, splash_level = setup_ability(ctx, "splash")
     if random.random() < 0.2 + splash_level / 10:
         hit_count = 0
-        for enemy in ctx.enemy_team:
+        for enemy in ctx.enemy_front:
             if hit_count == 1 + splash_level:
                 break
-            if enemy != target and enemy not in ctx.tar_dead and enemy.health > 0:
+            if enemy != target and enemy not in ctx.enemy_dead and enemy.health > 0:
                 enemy.health -= round(ctx.value * splash_level / 11)
                 if enemy.health <= 0:
                     attacker.kills += 1
-                    ctx.tar_dead.add(enemy)
-                    ctx.atk_dead, ctx.tar_dead = apply_on_kill(
+                    ctx.enemy_dead.add(enemy)
+                    ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
                         attacker,
                         target,
-                        ctx.atk_dead,
-                        ctx.tar_dead,
-                        ctx.enemy_team,
-                        ctx.friendly_team,
-                        ctx.round_logs,
-                        ctx.round,
+                        ctx.atk_team,
+                        ctx.tar_team,
+                        ctx.battle,
                     )
                 hit_count += 1
 
@@ -491,16 +471,13 @@ def thorns(ctx):
         attacker.health -= round(ctx.value * thorns_level / 5)
         if attacker.health <= 0:
             target.kills += 1
-            ctx.atk_dead.add(attacker)
-            ctx.atk_dead, ctx.tar_dead = apply_on_kill(
+            ctx.friendly_dead.add(attacker)
+            ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
                 attacker,
                 target,
-                ctx.atk_dead,
-                ctx.tar_dead,
-                ctx.enemy_team,
-                ctx.friendly_team,
-                ctx.round_logs,
-                ctx.round,
+                ctx.atk_team,
+                ctx.tar_team,
+                ctx.battle
             )
             add_event(
                 ctx.round_logs,
@@ -706,17 +683,17 @@ def cleave(ctx):
         hit_count = 0
         old_killed_count = attacker.kills
         for target in ctx.enemy_team:
-            if target in ctx.tar_dead or target.health <= 0 or target == ctx.target:
+            if target in ctx.enemy_dead or target.health <= 0 or target == ctx.target:
                 continue
             if remaining_damage <= 0 or hit_count == hit_count_limit:
                 break
             ctx.value = random.randint(round(2 + cleave_level * 1.25), 16) + attacker.accuracy
-            ctx.value, ctx.atk_dead, ctx.tar_dead = apply_on_attack(
+            ctx.value, ctx.friendly_dead, ctx.enemy_dead = apply_on_attack(
                 attacker,
                 target,
                 ctx.value,
-                ctx.atk_dead,
-                ctx.tar_dead,
+                ctx.friendly_dead,
+                ctx.enemy_dead,
                 ctx.enemy_team,
                 ctx.friendly_team,
                 ctx.round_logs,
@@ -725,12 +702,12 @@ def cleave(ctx):
             )
             if ctx.value >= target.armor:
                 dealt = min(target.health, remaining_damage)
-                dealt, ctx.atk_dead, ctx.tar_dead = apply_on_hit(
+                dealt, ctx.friendly_dead, ctx.enemy_dead = apply_on_hit(
                     attacker,
                     target,
                     dealt,
-                    ctx.atk_dead,
-                    ctx.tar_dead,
+                    ctx.friendly_dead,
+                    ctx.enemy_dead,
                     ctx.enemy_team,
                     ctx.friendly_team,
                     ctx.round_logs,
@@ -743,12 +720,12 @@ def cleave(ctx):
 
                 if target.health <= 0:
                     attacker.kills += 1
-                    ctx.tar_dead.add(target)
-                    ctx.atk_dead, ctx.tar_dead = apply_on_kill(
+                    ctx.enemy_dead.add(target)
+                    ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
                         attacker,
                         target,
-                        ctx.atk_dead,
-                        ctx.tar_dead,
+                        ctx.friendly_dead,
+                        ctx.enemy_dead,
                         ctx.enemy_team,
                         ctx.friendly_team,
                         ctx.round_logs,
@@ -764,4 +741,4 @@ def cleave(ctx):
                 ctx.round,
                 f"{attacker.display_name} cleaved through the front lines, killing {killed} enemies!!",
             )
-        return remaining_damage, ctx.atk_dead, ctx.tar_dead
+        return remaining_damage, ctx.friendly_dead, ctx.enemy_dead

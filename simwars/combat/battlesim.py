@@ -3,6 +3,8 @@
 # dependencies = ["plotext"]
 # ///
 
+from dataclasses import dataclass, field
+
 from simwars.combat.battleplotting import init_plot_state, update_plots, final_plots
 import time
 import random
@@ -19,16 +21,46 @@ from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_f
 from simwars.rewards import grant_battle_xp
 
 
+@dataclass
+class CombatStatus:
+    round_num: int
+    round_logs: dict
+    damage_events: list
+    narration: bool
+
+@dataclass
+class TeamState:
+    units: set
+    frontline: set
+    dead: set
+    ranged: bool = field(init=False)
+    melee: bool = field(init=False)
+
+    def __init__(self):
+        self.dead = set()
+
+    @property
+    def ranged(self):
+        return any(unit.ranged for unit in self.units)
+    
+    @property
+    def teamfn(self):
+        return len(self.frontline)
+
+    @property
+    def melee(self):
+        return any(not unit.ranged for unit in self.units)
+
 def team_num_to_round_print(team_num: int) -> int:
     x = 4.5 * team_num**0.4198
     return round(1.992 * x**0.522)
 
 
 def start_turn(
-    attacker, atdead: set, tdead: set, dteam: set, ateam: set, round_logs, rond: int
+    attacker, ateam: TeamState, dteam: TeamState, battle: CombatStatus
 ) -> bool:
     stunned, adset, ddset = apply_on_turn_start(
-        attacker, atdead, tdead, dteam, ateam, round_logs, rond
+        attacker, ateam.dead, dteam.dead, dteam, ateam, battle.round_logs, battle.round_num
     )
     if stunned:
         attacker.attacked = True
@@ -300,37 +332,32 @@ def melee_attack(
 
 
 def ranged_team_attack(
-    ateam: set,
-    dteam: set,
+    ateam: TeamState,
+    dteam: TeamState,
+    battle: CombatStatus,
     tdamage: list,
-    atdead: set,
-    tdead: set,
-    round_logs,
-    rond: int,
-    damage_events: list,
-    narration: bool = False,
 ) -> tuple[set, set]:
-    arange = [x for x in ateam if x.ranged is True and x not in atdead]
-    alive = [t for t in dteam if t.health > 0]
+    arange = [x for x in ateam.units if x.ranged is True and x not in ateam.dead]
+    alive = [t for t in dteam.units if t.health > 0]
     if not alive:
-        return atdead, tdead
+        return ateam.dead, dteam.dead
     for attacker in arange:
-        stun, atdead, tdead = start_turn(attacker, atdead, tdead, dteam, ateam, round_logs, rond)
+        stun, ateam.dead, dteam.dead = start_turn(attacker, ateam, dteam, battle)
         if stun:
             continue
         if rond % 4 != 1:
             continue
         for _ in range(attacker.attacks):
             if not alive:
-                return atdead, tdead
+                return ateam.dead, dteam.dead
             target = random.choice(alive)
             result = attack(
                 attacker,
                 target,
                 dteam,
-                ateam,
-                atdead,
-                tdead,
+                ateam.units,
+                ateam.dead,
+                dteam.dead,
                 True,
                 round_logs,
                 rond,
@@ -339,11 +366,11 @@ def ranged_team_attack(
                 narrate=narration,
             )
             tdamage.append(result[0])
-            tdead = result[2]
-            atdead = result[1]
+            dteam.dead = result[2]
+            ateam.dead = result[1]
             if target.health <= 0:
                 alive.remove(target)
-    return atdead, tdead
+    return ateam.dead, dteam.dead
 
 
 damages = [
@@ -360,11 +387,10 @@ damages = [
     "force",
 ]
 
-
 # makes battle simulations for fantesy monsters
 def simulate_battle(
-    team1: set,
-    team2: set,
+    team_1: set,
+    team_2: set,
     narration: bool = False,
     Champion: bool | None = None,
     stats: bool = True,
@@ -372,67 +398,67 @@ def simulate_battle(
     xp: int = 0,
     Chokepoint: int | None = None,
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
+    
+    battle = CombatStatus(
+        round_logs=defaultdict(list),
+        damage_events=[],
+        narration=narration,
+    )
+
+    team1 = TeamState(
+        units=team_1,
+        frontline= team1.frontline,
+        dead=set(),
+    )
+
+    team2 = TeamState(
+        units=team_2,
+        frontline= team2.frontline,
+        dead=set(),
+    )
 
     # the actual battle
-    team1_full = frozenset(x for x in team1)
-    team2_full = frozenset(x for x in team2)
-    team1_fullhealth = sum(x.health for x in team1)
-    team2_fullhealth = sum(x.health for x in team2)
-    team1_front, team2_front = assemble_fronts(team1, team2, Chokepoint=Chokepoint)
+    team1_full = frozenset(x for x in team1.units)
+    team2_full = frozenset(x for x in team2.units)
+    team1_fullhealth = sum(x.health for x in team1.units)
+    team2_fullhealth = sum(x.health for x in team2.units)
+    team1.frontline, team2.frontline = assemble_fronts(team1.units, team2.units, Chokepoint=Chokepoint)
     war = True
     rond = 0
     if stats:
-        plot_state = init_plot_state(team1, team2)
+        plot_state = init_plot_state(team1.units, team2.units)
     t1d = []
     t2d = []
-    t1dead = set()
-    t2dead = set()
-    team1_ranged = False
-    team2_ranged = False
-    team1_melee = False
-    team2_melee = False
-    round_logs = defaultdict(list)
-    damage_events = []
+
+    battle.round_logs = defaultdict(list)
     no_kills = []
-    team1_ranged = any(x.ranged for x in team1)
-    team2_ranged = any(x.ranged for x in team2)
-    team1_melee = any(not x.ranged for x in team1)
-    team2_melee = any(not x.ranged for x in team2)
 
     while war is True:
-        if narration:
-            damage_events = []
-        t1dead = set()
-        t2dead = set()
+        if battle.narration:
+            battle.damage_events = []
+        team1.dead = set()
+        team2.dead = set()
         if stats:
-            update_plots(plot_state, team1, team2, t1d, t2d)
-        rond += 1
-        team1fa = len(team1_front)
-        team2fa = len(team2_front)
+            update_plots(plot_state, team1.units, team2.units, t1d, t2d)
+        battle.round_num += 1
         t1d = []
         t2d = []
-        minfront = max(1, min(team1fa, team2fa))
-        team1_front, team2_front = compute_frontlines(
-            team1_front, team2_front, team1, team2, minfront, Chokepoint=Chokepoint
+        minfront = max(1, min(team1.teamfn(), team2.teamfn()))
+        team1.frontline,  team2.frontline = compute_frontlines(
+             team1, team2, minfront, Chokepoint=Chokepoint
         )
-        t1fl = len(team1_front)
-        t2fl = len(team2_front)
-
-        if rond % 4 == 1 and (team1_ranged or team2_ranged):
+        t1fl = team1.teamfn
+        t2fl = team1.teamfn
+        if rond % 4 == 1 and (team1.ranged or team2.ranged):
             t1dead, t2dead = ranged_team_attack(
                 team1,
-                team2_front,
+                team2,
+                battle,
                 t1d,
-                t1dead,
-                t2dead,
-                round_logs,
-                rond,
-                damage_events,
-                narration=narration,
             )
             t2dead, t1dead = ranged_team_attack(
                 team2,
-                team1_front,
+                 team1.frontline,
                 t2d,
                 t2dead,
                 t1dead,
@@ -441,24 +467,24 @@ def simulate_battle(
                 damage_events,
                 narration=narration,
             )
-            team1, team1_front = check_dead(team1, team1_front, t1dead)
-            team2, team2_front = check_dead(team2, team2_front, t2dead)
-            if len(team1_front) < t1fl or len(team2_front) < t2fl:
-                team1_front = fix_fronts(team1, team1_front, minfront, Chokepoint=Chokepoint)
-                team2_front = fix_fronts(team2, team2_front, minfront, Chokepoint=Chokepoint)
+            team1,  team1.frontline = check_dead(team1,  team1.frontline, t1dead)
+            team2,  team2.frontline = check_dead(team2,  team2.frontline, t2dead)
+            if len( team1.frontline) < t1fl or len( team2.frontline) < t2fl:
+                 team1.frontline = fix_fronts(team1, minfront, Chokepoint=Chokepoint)
+                 team2.frontline = fix_fronts(team2, minfront, Chokepoint=Chokepoint)
 
-        for unit in team1_front | team2_front:
+        for unit in  team1.frontline |  team2.frontline:
             unit.attack_counter = unit.attacks
             unit.attacked = False
 
         if team1_melee or team2_melee:
-            for x in team1_front | team2_front:
+            for x in  team1.frontline |  team2.frontline:
                 if x.attack_counter == 0 and x.attacked is False:
                     input("WHAT!!!")
             while True:
                 t1d, t2d, t1dead, t2dead, exit = melee_attack(
-                    team1_front,
-                    team2_front,
+                     team1.frontline,
+                     team2.frontline,
                     t1d,
                     t2d,
                     t1dead,
@@ -478,14 +504,14 @@ def simulate_battle(
             # ):
             #     print("\nThe battle has reached a stalemate.")
 
-            team1, team1_front = check_dead(team1, team1_front, t1dead)
-            team2, team2_front = check_dead(team2, team2_front, t2dead)
-            if not (team1_front and team2_front):
-                team1_front, team2_front = assemble_fronts(
+            team1,  team1.frontline = check_dead(team1,  team1.frontline, t1dead)
+            team2,  team2.frontline = check_dead(team2,  team2.frontline, t2dead)
+            if not ( team1.frontline and  team2.frontline):
+                 team1.frontline,  team2.frontline = assemble_fronts(
                     team1,
                     team2,
-                    team1_front=team1_front,
-                    team2_front=team2_front,
+                     team1.frontline= team1.frontline,
+                     team2.frontline= team2.frontline,
                     Chokepoint=Chokepoint,
                 )
 

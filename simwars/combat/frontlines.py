@@ -90,13 +90,13 @@ def frontline(team, maxi, teamf=None, Chokepoint=None):
     return teamf
 
 
-def compute_frontlines(team1_front, team2_front, team1, team2, maxi, Chokepoint=None):
-    t1n = len(team1)
-    t2n = len(team2)
+def compute_frontlines(team1, team2, maxi, Chokepoint=None):
+    t1n = team1.teamfn
+    t2n = team2.teamfn
 
     # --- base scaling ---
-    t1_maxi = frontnumbers(team1, Chokepoint=Chokepoint) * 0.25 + maxi * 0.75
-    t2_maxi = min(frontnumbers(team2, Chokepoint=Chokepoint) * 0.25 + maxi * 0.75, t1_maxi * 1.6)
+    t1_maxi = frontnumbers(team1.units, Chokepoint=Chokepoint) * 0.25 + maxi * 0.75
+    t2_maxi = min(frontnumbers(team2.units, Chokepoint=Chokepoint) * 0.25 + maxi * 0.75, t1_maxi * 1.6)
     t1_maxi = min(t1_maxi, t2_maxi * 1.6)
 
     # --- override rules (small teams break formations) ---
@@ -112,15 +112,15 @@ def compute_frontlines(team1_front, team2_front, team1, team2, maxi, Chokepoint=
         t2_maxi = round(t1n * 2.5)
 
     # --- final application ---
-    team1_front = frontline(team1, round(t1_maxi), teamf=team1_front, Chokepoint=Chokepoint)
-    team2_front = frontline(team2, round(t2_maxi), teamf=team2_front, Chokepoint=Chokepoint)
+    team1_front = frontline(team1.units, round(t1_maxi), teamf=team1.frontline, Chokepoint=Chokepoint)
+    team2_front = frontline(team2.units, round(t2_maxi), teamf=team2.frontline, Chokepoint=Chokepoint)
 
     return team1_front, team2_front
 
 
 def assemble_fronts(team1, team2, team1_front=None, team2_front=None, Chokepoint=None):
-    team1_n = frontnumbers(team1)
-    team2_n = frontnumbers(team2)
+    team1_n = frontnumbers(team1.units, Chokepoint=Chokepoint)
+    team2_n = frontnumbers(team2.units, Chokepoint=Chokepoint)
     ad1 = ad2 = 0
     tot = max(team1_n, team2_n)
     if team1_n > 1.3 * team2_n and team2_n != 0:
@@ -136,13 +136,13 @@ def assemble_fronts(team1, team2, team1_front=None, team2_front=None, Chokepoint
             if team1_n < 13:
                 ad2 = team1_n * 3
     if random.random() > 0.03:
-        team1_front = frontline(team1, round(tot + ad1), teamf=team1_front, Chokepoint=Chokepoint)
-        team2_front = frontline(team2, round(tot + ad2), teamf=team2_front, Chokepoint=Chokepoint)
+        team1.frontline = frontline(team1.units, round(tot + ad1), teamf=team1.frontline, Chokepoint=Chokepoint)
+        team2.frontline = frontline(team2.units, round(tot + ad2), teamf=team2.frontline, Chokepoint=Chokepoint)
     else:
-        team1_front = frontline(team1, round(tot + ad1), Chokepoint=Chokepoint)
-        team2_front = frontline(team2, round(tot + ad2), Chokepoint=Chokepoint)
-    return team1_front, team2_front
+        team1.frontline = frontline(team1.units, round(tot + ad1), Chokepoint=Chokepoint)
+        team2.frontline = frontline(team2.units, round(tot + ad2), Chokepoint=Chokepoint)
+    return team1.frontline, team2.frontline
 
 
-def fix_fronts(team, team_front, maxi, Chokepoint=None):
-    return frontline(team, maxi, teamf=team_front, Chokepoint=Chokepoint)
+def fix_fronts(team, maxi, Chokepoint=None):
+    return frontline(team.units, maxi, teamf=team.frontline, Chokepoint=Chokepoint)
