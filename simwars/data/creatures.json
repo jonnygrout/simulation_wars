@@ -274,7 +274,7 @@
         "attacks": 3,
         "name": "Aragorn Telcontar",
         "power": 15,
-        "value": 10804,
+        "value": 11632,
         "ranged": false,
         "damage_type": [
             "slash"
@@ -1709,25 +1709,25 @@
     },
     "Balrog": {
         "aainherits": "BlackBeasts",
-        "accuracy": 14,
-        "armor": 22,
+        "accuracy": 13,
+        "armor": 20,
         "attacks": 4,
         "damage_type": "fire",
         "final": true,
         "health": 180,
         "name": "Balrog of Morgoth",
-        "power": 34,
+        "power": 32,
         "value": 531826,
         "abilities": {
-            "fear": 5,
-            "terror": 5,
+            "fear": 4,
+            "terror": 4,
             "cleave": 3,
             "splash": 3,
             "formation_break": 5,
-            "berserk": 3,
+            "berserk": 2,
             "reincarnate": 1,
-            "dread": 5,
-            "warcry": 5
+            "dread": 4,
+            "warcry": 3
         }
     },
     "BlackGuard": {

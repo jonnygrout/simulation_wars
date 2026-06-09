@@ -100,6 +100,7 @@ def check_dead(team: TeamState, guy=None) -> tuple[set, set]:
         team.frontline -= team.dead
     if any(x.health <= 0 for x in team.frontline):
         print("Error: Dead unit in frontline")
+        time.sleep(5)
     return None
 
 
@@ -371,7 +372,7 @@ def simulate_battle(
         units=team_2,
         frontline= set(),
         dead=set(),
-        formation_bonus=formatioin_2_bonus,
+        formation_bonus=formation_2_bonus,
     )
 
     # the actual battle

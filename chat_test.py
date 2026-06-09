@@ -165,6 +165,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 
         value = (base_count / needed) * raw_base[base_name]["value"]
         estimates.append(value)
+        print(f"  - vs {base_name} → value ≈ {round(value)}")
 
     return sum(estimates) / len(estimates) if estimates else 0
 
@@ -217,19 +218,19 @@ if __name__ == "__main__":
     # --------------------------------
     # CHOOSE WHAT TO TEST
     # --------------------------------
-
-    TEST_SELECTION = ["Beorn", "PrinceInrahil"]
+#add 'Dunedain'
+    TEST_SELECTION = ['BlackBeasts', 'BlackNumenorean', 'Gondorian', 'Edain', 'Eldar', 'Ents', 'Eorlingas', 'Goblin', 'HighElf', 'Hobbits', 'Meteors', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Southrons', 'Troll', 'UrukHai', 'VolcanoDwarf', 'WildBeasts', 'Wizard', 'WoodElf']
 
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 2000),
-        ("HighElfSwords", 2000),
-        ("MountainDwarfAxe", 2000),
-        ("HillTroll", 200),
-        ("UrukHaiSpear", 600),
-        ("NumenoreanSword", 400),
-        ("HighElfCaptain", 400),
+        ("MordorOrcSword", 4000),
+        ("HighElfSwords", 4000),
+        ("MountainDwarfAxe", 4000),
+        ("HillTroll", 2000),
+        ("UrukHaiSpear", 4000),
+        ("NumenoreanSword", 4000),
+        ("MordorOrcSword", 3000),
     ]
 
     results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines)

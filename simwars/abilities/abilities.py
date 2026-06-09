@@ -4,8 +4,8 @@ import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
 
 def prioritized_targets(front, team):
-    yield from front
-    yield from (u for u in team if u not in front)
+    yield from front.copy()
+    yield from (u for u in team.copy() if u not in front.copy())
 
 def damage_num(attacker, defender, damage) -> int:
     # randomizes damage
@@ -27,14 +27,18 @@ def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, targ
         attacker.kills += 1
         if targeting_attackers:
             ctx.friendly_dead.add(target)
+            ctx.friendly_team.remove(target)
+            ctx.friendly_front.discard(target)
         else:
             ctx.enemy_dead.add(target)
+            ctx.enemy_team.remove(target)
+            ctx.enemy_front.discard(target)
         if trigger_kill_abilities:
             ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
                 attacker,
                 target,
-                ctx.enemy_team if targeting_attackers else ctx.friendly_team,
-                ctx.friendly_team if targeting_attackers else ctx.enemy_team,
+                ctx.tar_team if targeting_attackers else ctx.atk_team,
+                ctx.atk_team if targeting_attackers else ctx.tar_team,
                 ctx.battle
             )
 
@@ -122,6 +126,7 @@ class CombatContext:
         self.friendly_front = tar_team.frontline
         self.round_logs = battle.round_logs
         self.round = battle.round_num
+        self.battle = battle
         self.atk_team = atk_team
         self.tar_team = tar_team
         self.is_cleave = is_cleave
@@ -272,6 +277,8 @@ def reincarnate(ctx):
     if target.reincarnated is True:
         return
     ctx.enemy_dead.remove(target)
+    ctx.enemy_team.add(target)
+    ctx.enemy_front.add(target)
     target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
     target.reincarnated = True
     add_event(
@@ -311,7 +318,7 @@ def explode(ctx):
     damage = 2 + round(explode_level * 2.5, 1)
     hit_total = explode_level*3 + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
 
-    for i, unit in enumerate(ctx.friendly_front):
+    for i, unit in enumerate(ctx.friendly_front.copy()):
 
         if i >= hit_total:
             break
@@ -333,15 +340,17 @@ def explode(ctx):
 def dread(ctx):
     attacker, _target, dread_level = setup_ability(ctx, "dread")
     max_targets = 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"]
+    tot_hit = 0
     for i, x in enumerate(prioritized_targets(ctx.enemy_front, ctx.enemy_team)):
         if i == max_targets:
             break
         x.stunned_duration = 1 + round(dread_level / 6) + attacker.synergies["terror_duration_bonus"]
-    if i >= 8:
+        tot_hit = i + 1
+    if tot_hit >= 8:
         add_event(
             ctx.round_logs,
             ctx.round,
-            f"{attacker.display_name} struck dread into {i} enemies hearts!!",
+            f"{attacker.display_name} struck dread into {tot_hit} enemies hearts!!",
         )
 
 
@@ -678,7 +687,7 @@ def formation_break(ctx):
             )
         )
         if taken > 0:
-            scared = random.sample(list(prioritized_targets(ctx.enemy_front, ctx.enemy_team)), min(taken, len(ctx.enemy_team)))
+            scared = random.sample(list(ctx.enemy_front), min(taken, len(ctx.enemy_front)))
             for x in scared:
                 ctx.enemy_front.remove(x)
             add_event(
@@ -698,7 +707,7 @@ def cleave(ctx):
         remaining_damage = attacker.power
         old_killed_count = attacker.kills
 
-        for i, target in enumerate(ctx.enemy_front):
+        for i, target in enumerate(ctx.enemy_front.copy()):
             if target in ctx.enemy_dead or target.health <= 0 or target == ctx.target:
                 continue
             if remaining_damage <= 0 or i == hit_count_limit:
