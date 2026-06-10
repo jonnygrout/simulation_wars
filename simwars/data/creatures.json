@@ -62,7 +62,7 @@
         "name": "Took Yeomen",
         "power": 4,
         "ranged": true,
-        "value": 411,
+        "value": 318,
         "damage_type": "stab",
         "abilities": {
             "warcry": 0.5,
@@ -79,7 +79,7 @@
         "health": 18,
         "name": "Bandobras Bullroarer Took",
         "power": 10,
-        "value": 661,
+        "value": 654,
         "abilities": {
             "warcry": 1.5,
             "banner": 1.5,
@@ -128,12 +128,12 @@
         "health": 30,
         "name": "Black N\u00famen\u00f3rean Captain",
         "power": 13,
-        "value": 1857,
+        "value": 4387,
         "abilities": {
             "hunter": 1,
-            "formation_break": 0.75,
-            "thorns": 0.75,
-            "soul_harvest": 0.5
+            "formation_break": 1,
+            "thorns": 1,
+            "soul_harvest": 1.5
         }
     },
     "BlackNumenoreanDreadKnight": {
@@ -450,7 +450,7 @@
         "name": "King Fingolfin of the Noldor",
         "ranged": false,
         "power": 18,
-        "value": 25359,
+        "value": 24687,
         "abilities": {
             "focus": 1,
             "double_strike": 4,
@@ -1536,7 +1536,7 @@
         "name": "Mounted Nazg\u00fbl",
         "health": 31,
         "power": 12,
-        "value": 3684,
+        "value": 1766,
         "abilities": {
             "lifesteal": 1,
             "fear": 1,
@@ -1544,7 +1544,7 @@
             "headhunter": 0.5,
             "formation_break": 2,
             "focus": 1,
-            "splash": 0.7
+            "splash": 1
         }
     },
     "Numenorean": {
@@ -1856,12 +1856,13 @@
         "health": 14,
         "power": 10,
         "name": "Oathbound Death Rider",
-        "value": 485,
+        "value": 531,
         "abilities": {
             "crit": 1,
             "berserk": 2,
             "revenge": 1,
-            "formation_break": 0.4
+            "formation_break": 0.6,
+            "charge": 1
         }
     },
     "TrollSoulCrusher": {

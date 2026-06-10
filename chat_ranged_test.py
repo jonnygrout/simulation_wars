@@ -38,12 +38,10 @@ def is_ranged(unit, full, list, nono):
     use = full[unit].get("ranged", False)
     if full[unit].get("final", False) is False or unit in nono:
         use = False
-    # if unit not in list:
-    #     use = False
-    # if full[unit].get("aainherits", False) in list:
-    #     use = True
-    # if unit in list:
-    #     use = True
+    if unit not in list:
+        use = False
+    if full[unit].get("aainherits", False) in list or unit in list:
+        use = True
     return use
 
 

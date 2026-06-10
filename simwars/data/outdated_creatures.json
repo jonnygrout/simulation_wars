@@ -131,9 +131,9 @@
         "value": 1857,
         "abilities": {
             "hunter": 1,
-            "formation_break": 0.75,
-            "thorns": 0.75,
-            "soul_harvest": 0.5
+            "formation_break": 1,
+            "thorns": 1,
+            "soul_harvest": 1.5
         }
     },
     "BlackNumenoreanDreadKnight": {
@@ -278,7 +278,7 @@
         "attacks": 3,
         "name": "Aragorn Telcontar",
         "power": 15,
-        "value": 8491,
+        "value": 8277,
         "ranged": false,
         "damage_type": [
             "slash"
@@ -385,7 +385,7 @@
         "health": 56,
         "name": "Elrond Half-elven",
         "power": 14,
-        "value": 11729,
+        "value": 12014,
         "abilities": {
             "focus": 2,
             "warcry": 3,
@@ -1127,7 +1127,7 @@
         "aainherits": "Wizard",
         "final": true,
         "name": "Gandalf",
-        "value": 9001
+        "value": 9665
     },
     "Saruman": {
         "aainherits": "Wizard",
@@ -1544,7 +1544,7 @@
             "headhunter": 0.5,
             "formation_break": 2,
             "focus": 1,
-            "splash": 0.7
+            "splash": 1
         }
     },
     "Numenorean": {
@@ -1861,7 +1861,8 @@
             "crit": 1,
             "berserk": 2,
             "revenge": 1,
-            "formation_break": 0.4
+            "formation_break": 0.6,
+            "charge": 1
         }
     },
     "TrollSoulCrusher": {
