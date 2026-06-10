@@ -187,8 +187,6 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
                 mod_baselines = baselines
             if full_test[unit].get("value", 100) < 5000:
                 mod_baselines = {(k, round(v/2)) for k, v in baselines}
-            if unit == "Balrog":
-                continue
             value = evaluate_unit(raw_base, raw_test, unit, mod_baselines, full_base, full_test)
 
             results[unit] = round(value)
@@ -226,19 +224,19 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["Thranduil", "BandobrasTook"]
+    TEST_SELECTION = ["Gandalf", "Aragorn", "Elrond"]
 
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 3000),
-        ("HighElfSwords", 3000),
-        ("MountainDwarfAxe", 3000),
-        ("HillTroll", 2000),
-        ("UrukHaiSpear", 3000),
-        ("NumenoreanSword", 1000),
-        ("MordorOrcSword", 3000),
-        ("FellBeast", 1200)
+        ("MordorOrcSword", 5000),
+        ("HighElfSwords", 5000),
+        ("MountainDwarfAxe", 5000),
+        ("HillTroll", 5000),
+        ("UrukHaiSpear", 5000),
+        ("NumenoreanSword", 5000),
+        ("MordorOrcSword", 5000),
+        ("FellBeast", 5000)
     ]
 
     results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines)

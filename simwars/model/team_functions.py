@@ -6,7 +6,7 @@ from simwars.model.nations import GOOD, EVIL
 import random
 from collections import Counter
 
-commanding_abilities = ["banner", "shieldwall", "warcry"]
+commanding_abilities = ["banner", "shieldwall", "warcry", "heal_army"]
 
 def team_recover() -> set[Monster]:
     try:

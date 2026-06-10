@@ -35,5 +35,7 @@ ability_values =  {
   "terror": 23.9,
   "thorns": 31.4,
   "unyielding": 31.4,
-  "warcry": 37.8
+  "warcry": 37.8,
+  "heal_army": 45,
+  "heal_elite": 35
 }

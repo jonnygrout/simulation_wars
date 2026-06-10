@@ -278,7 +278,7 @@
         "attacks": 3,
         "name": "Aragorn Telcontar",
         "power": 15,
-        "value": 8491,
+        "value": 8277,
         "ranged": false,
         "damage_type": [
             "slash"
@@ -293,7 +293,8 @@
             "chain_attack": 2,
             "slow": 2,
             "unyielding": 2,
-            "banner": 1
+            "banner": 1,
+            "heal_elite": 1
         }
     },
     "DunedainBow": {
@@ -384,7 +385,7 @@
         "health": 56,
         "name": "Elrond Half-elven",
         "power": 14,
-        "value": 11729,
+        "value": 12014,
         "abilities": {
             "focus": 2,
             "warcry": 3,
@@ -392,7 +393,8 @@
             "shieldwall": 2,
             "disengage": 2,
             "reincarnate": 1,
-            "slow": 2
+            "slow": 2,
+            "heal_elite": 2
         }
     },
     "NoldorBlademaster": {
@@ -1115,7 +1117,8 @@
             "reincarnate": 2,
             "splash": 1,
             "disengage": 1,
-            "slow": 1
+            "slow": 1,
+            "heal_army": 1
         },
         "name": "Wizards",
         "value": 57
@@ -1124,7 +1127,7 @@
         "aainherits": "Wizard",
         "final": true,
         "name": "Gandalf",
-        "value": 9001
+        "value": 9665
     },
     "Saruman": {
         "aainherits": "Wizard",
@@ -1739,15 +1742,14 @@
         "health": 180,
         "name": "Balrog of Morgoth",
         "power": 32,
-        "value": 269796,
+        "value": 716698,
         "abilities": {
             "fear": 4,
-            "terror": 4,
-            "cleave": 3,
+            "terror": 3,
+            "cleave": 2,
             "splash": 3,
             "formation_break": 5,
             "berserk": 2,
-            "reincarnate": 1,
             "dread": 4,
             "warcry": 3
         }

@@ -285,7 +285,8 @@ def reincarnate(ctx):
         return
     ctx.enemy_dead.remove(target)
     target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
-    target.reincarnated = True
+    if random.random() > reincarnate_level/8:
+        target.reincarnated = True
     add_event(
         ctx.round_logs,
         ctx.round,
@@ -586,6 +587,23 @@ def double_strike(ctx):
     if random.random() < double_strike_level / 8 + unit.synergies["extra_attack_chance_bonus"] + unit.synergies["combo_attack_bonus"]:
         unit.attack_counter += 1 + round(double_strike_level / 7)
 
+@on_turn_start("heal_army")
+def heal(ctx):
+    unit, heal_army_level = setup_ability(ctx, "heal_army", unit=ctx.unit)
+    total_units = round(heal_army_level*2)
+    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 500) * (1-(u.health/u.max_health)))):
+        if i >= total_units:
+            break
+        x.health = min(x.max_health, x.health+max(round(heal_army_level*0.8), 1))
+
+@on_turn_start("heal_elite")
+def heal_elite(ctx):
+    unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
+    total_units = max(round(heal_elite_level/8.5), 1)
+    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/u.max_health)))):
+        if i >= total_units:
+            break
+        x.health = min(x.max_health, x.health+round(heal_elite_level*2.5))
 
 @on_turn_start("regenerate")
 def regenerate(ctx):
