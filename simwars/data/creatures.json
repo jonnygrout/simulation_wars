@@ -62,7 +62,7 @@
         "name": "Took Yeomen",
         "power": 4,
         "ranged": true,
-        "value": 239,
+        "value": 411,
         "damage_type": "stab",
         "abilities": {
             "warcry": 0.5,
@@ -79,8 +79,7 @@
         "health": 18,
         "name": "Bandobras Bullroarer Took",
         "power": 10,
-        "ranged": true,
-        "value": 292,
+        "value": 661,
         "abilities": {
             "warcry": 1.5,
             "banner": 1.5,
@@ -115,7 +114,7 @@
         "name": "Black N\u00famen\u00f3rean Archer",
         "power": 9,
         "ranged": true,
-        "value": 1695,
+        "value": 1258,
         "abilities": {
             "pierce": 1,
             "assassinate": 1
@@ -251,7 +250,7 @@
         "abilities": {
             "stun": 1
         },
-        "value": 832
+        "value": 1331
     },
     "GreatEagle": {
         "aainherits": "WildBeasts",
@@ -305,7 +304,7 @@
             "armor_break": 1,
             "stun": 1
         },
-        "value": 1214
+        "value": 930
     },
     "DunedainCaptain": {
         "aainherits": "Dunedain",
@@ -315,7 +314,7 @@
         "health": 20,
         "name": "D\u00fanedain Captain",
         "power": 11,
-        "value": 1896,
+        "value": 1413,
         "abilities": {
             "pierce": 1,
             "stun": 1,
@@ -474,7 +473,7 @@
         "name": "Beleg Strongbow",
         "ranged": true,
         "power": 15,
-        "value": 7649,
+        "value": 5878,
         "abilities": {
             "focus": 1,
             "double_strike": 2,
@@ -608,7 +607,7 @@
         "health": 3,
         "name": "Goblin Archer",
         "ranged": true,
-        "value": 249,
+        "value": 304,
         "armor": 2
     },
     "GoblinCaptain": {
@@ -665,7 +664,7 @@
         "health": 20,
         "name": "Trebuchet",
         "power": 25,
-        "value": 13847,
+        "value": 11090,
         "abilities": {
             "splash": 3,
             "formation_break": 2,
@@ -719,7 +718,7 @@
         "name": "Gondorian Archer",
         "power": 4,
         "ranged": true,
-        "value": 572
+        "value": 450
     },
     "GondorianCitadelGuard": {
         "aainherits": "Gondorian",
@@ -801,7 +800,7 @@
     "Bard": {
         "aainherits": "Southrons",
         "name": "Bard the Bowman",
-        "value": 1786,
+        "value": 1858,
         "final": true,
         "ranged": true,
         "damage_type": "stab",
@@ -883,7 +882,7 @@
         "name": "Haradrim Archer",
         "power": 5,
         "ranged": true,
-        "value": 606
+        "value": 477
     },
     "HaradrimCaptain": {
         "aainherits": "Southrons",
@@ -975,7 +974,7 @@
         "name": "High Elven Archer",
         "power": 8,
         "ranged": true,
-        "value": 1123
+        "value": 850
     },
     "HighElfCaptain": {
         "aainherits": "HighElf",
@@ -1148,7 +1147,7 @@
             "disengage": 1,
             "slow": 1
         },
-        "value": 11930
+        "value": 9258
     },
     "MordorOrc": {
         "aainherits": "Orc",
@@ -1231,7 +1230,7 @@
         "name": "Mordor Orc Archer",
         "power": 4,
         "ranged": true,
-        "value": 593
+        "value": 450
     },
     "MordorOrcCaptain": {
         "aainherits": "MordorOrc",
@@ -1485,7 +1484,7 @@
         "name": "Mountain Dwarf Crossbowman",
         "power": 8,
         "ranged": true,
-        "value": 834
+        "value": 627
     },
     "MountainDwarfShield": {
         "aainherits": "MountainDwarf",
@@ -1569,7 +1568,7 @@
         "name": "N\u00famen\u00f3rean Archer",
         "power": 6,
         "ranged": true,
-        "value": 1338,
+        "value": 979,
         "abilities": {
             "stun": 1
         }
@@ -1781,7 +1780,7 @@
         "power": 9,
         "damage_type": "necrotic",
         "ranged": true,
-        "value": 2666,
+        "value": 1960,
         "abilities": {
             "cripple": 2,
             "slow": 3,
@@ -1840,7 +1839,7 @@
         "power": 7,
         "ranged": true,
         "name": "Royal Horse Archer",
-        "value": 2086,
+        "value": 1514,
         "abilities": {
             "slow": 1,
             "disengage": 1
@@ -1986,7 +1985,7 @@
         "health": 48,
         "name": "Stone Giant",
         "power": 23,
-        "value": 2389,
+        "value": 1749,
         "abilities": {
             "cleave": 1,
             "splash": 2,
@@ -2050,7 +2049,7 @@
         "name": "Isengard Ballista",
         "power": 30,
         "ranged": true,
-        "value": 18538,
+        "value": 15637,
         "abilities": {
             "pierce": 4,
             "formation_break": 2,
@@ -2114,7 +2113,7 @@
         "name": "Uruk Hai Crossbowman",
         "power": 6,
         "ranged": true,
-        "value": 672
+        "value": 520
     },
     "UrukHaiSpear": {
         "aainherits": "UrukHai",
@@ -2172,7 +2171,7 @@
         "name": "Dwarven Flamecaster",
         "power": 12,
         "ranged": true,
-        "value": 1995,
+        "value": 1672,
         "abilities": {
             "splash": 2,
             "fear": 1,
@@ -2231,7 +2230,7 @@
             "pierce": 1
         },
         "ranged": true,
-        "value": 783
+        "value": 1253
     },
     "WoodElfShadowArcher": {
         "aainherits": "WoodElf",
@@ -2247,14 +2246,14 @@
             "hunter": 1
         },
         "ranged": true,
-        "value": 3443
+        "value": 5509
     },
     "WoodElfBow": {
         "aainherits": "WoodElf",
         "damage_type": "stab",
         "final": true,
         "name": "Wood Elven Archer",
-        "value": 1102
+        "value": 867
     },
     "LegolasGreenleaf": {
         "aainherits": "WoodElf",
@@ -2265,7 +2264,7 @@
         "health": 34,
         "name": "Legolas Greenleaf",
         "power": 11,
-        "value": 5826,
+        "value": 4352,
         "abilities": {
             "pierce": 1,
             "chain_attack": 2,
@@ -2284,7 +2283,8 @@
         "health": 28,
         "name": "King Thranduil of Mirkwood",
         "power": 8,
-        "value": 10374,
+        "value": 3457,
+        "ranged": false,
         "abilities": {
             "pierce": 1,
             "chain_attack": 2,
@@ -2302,7 +2302,7 @@
         "health": 14,
         "name": "Wood Elven Captain",
         "power": 9,
-        "value": 2147,
+        "value": 1630,
         "abilities": {
             "pierce": 1,
             "chain_attack": 1,

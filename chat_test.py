@@ -226,7 +226,7 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ['BlackBeasts', 'BlackNumenorean', 'Dunedain','Gondorian', 'Edain', 'Eldar', 'Ents', 'Eorlingas', 'Goblin', 'HighElf', 'Hobbits', 'Meteors', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Southrons', 'Troll', 'UrukHai', 'VolcanoDwarf', 'WildBeasts', 'Wizard', 'WoodElf']
+    TEST_SELECTION = ["Thranduil", "BandobrasTook"]
 
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 

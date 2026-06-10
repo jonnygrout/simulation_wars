@@ -34,9 +34,9 @@ TRIALS = 12
 FRONTLINE_SUPPORT = {"MordorOrcSword": 1.5}
 
 
-def is_ranged(unit, full, list):
+def is_ranged(unit, full, list, nono):
     use = full[unit].get("ranged", False)
-    if full[unit].get("final", False) is False:
+    if full[unit].get("final", False) is False or unit in nono:
         use = False
     # if unit not in list:
     #     use = False
@@ -139,8 +139,26 @@ if __name__ == "__main__":
 
     results = {}
     test = ["TookBow"]
+    balanced_units = [
+    "TookBow",
+    "BandobrasTook",
+    "BlackNumenoreanBow",
+    "DunedainBow",
+    "DunedainCaptain",
+    "Beleg",
+    "GoblinBow",
+    "Trebuchet",
+    "GondorianBow",
+    "Bard",
+    "HaradrimBow",
+    "HighElfBow",
+    "Saruman",
+    "MordorOrcBow",
+    "MountainDwarfCrossbow",
+    "NumenoreanBow",
+]
     for unit in raw:
-        if not is_ranged(unit, full, test):
+        if not is_ranged(unit, full, test, balanced_units):
             continue
 
         print(f"\nBalancing ranged unit: {unit}...")

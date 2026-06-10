@@ -96,7 +96,7 @@ def unit_antis(at, de, dam):
 
 def damage(attacker, defender) -> int:
     # randomizes damage
-    dam = random.randint(min(round(attacker.power * 0.75), attacker.power-1), max(round(attacker.power * 1.25), attacker.power+1))
+    dam = random.randint(min(round(attacker.power * 0.75), round(attacker.power)-1), max(round(attacker.power * 1.25), round(attacker.power)+1))
     # resistance and vurablility
     if attacker.damage_type in defender.resist:
         dam = dam * 0.6
