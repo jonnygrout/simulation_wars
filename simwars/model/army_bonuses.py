@@ -156,7 +156,7 @@ def apply_army_bonuses(army):
         if not all(tag_counts.get(req, 0) >= count for req, count in bonus["requirements"].items()):
             continue
 
-        print(f"You got the {bonus_name} army boost")
+        input(f"You got the {bonus_name} army boost")
 
         # --- pool units by tag ---
         pools = defaultdict(list)

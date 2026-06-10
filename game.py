@@ -8,6 +8,15 @@ from simwars.model.team_functions import team_recover, tribes_tension, flanking,
 import random
 from simwars.campaign.ring_powers import ring_powers
 
+def set_attack_order(team):
+    creatures = {x.name for x in team}
+    for x in creatures:
+        value = input(f"Would you like to make the {x}s attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
+        if value == "":
+            value = 0
+        else:
+            if isinstance(value, int):
+                x.front_first = int(value)
 
 def store_team(team):
     team_dict = [x.to_dict() for x in team]
@@ -29,11 +38,7 @@ def align(default:str="3"):
 
 def healC(team):
     for x in team:
-        x.health = x.max_health
-        x.armor = x.max_armor
-        x.accuracy = x.max_accuracy
-        x.power = x.max_power
-        x.reincarnated = False
+        x.reset_stats(1)
 
 def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_chaff_ratio=0.5):
     """
@@ -194,6 +199,7 @@ def campaign():
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
+            set_attack_order(player_team)
             if region_name == "Mirkwood" and all(True for x in player_team if "Goblin" in x.base_name or x.is_hero):
                 ns.goblin_buffs()
 

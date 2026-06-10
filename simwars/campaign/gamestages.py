@@ -10,7 +10,7 @@ import simwars.model.levels as ls
 
 def healC(team):
     for x in team:
-        x.reset_stats(0.3)
+        x.reset_stats(0.4)
 
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formation=1, split_army=False):
@@ -38,7 +38,8 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
                     nation=ns.nation,
                     want_gold=True,
                     extended_stats=True,
-                    team1_formation_bonus=formation)
+                    team1_formation_bonus=formation,
+                    army_bonuses=True)
         team = first_wave | second_wave
 
     else:
@@ -113,7 +114,9 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                     nation=ns.nation,
                     want_gold=True,
                     extended_stats=True,
-                    team1_formation_bonus=formation_bonus
+                    team1_formation_bonus=formation_bonus,
+                    army_bonuses= i!=0,
+                    total_team_army_bonus= i==0
                 ),
                 fights[i],
                 team,

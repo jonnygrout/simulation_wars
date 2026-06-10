@@ -65,7 +65,8 @@ def battlesetup(
     team2_formation_bonus=1,
     chokepoint=False,
     set_formations=False,
-    army_bonuses=False
+    army_bonuses=False,
+    total_team_army_bonus=False
 ) -> tuple[set[Monster], set[Monster]]:
     global tier2
     available_tiers = list(tier2)
@@ -76,6 +77,8 @@ def battlesetup(
 
     if team1v != 0:
         new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation)
+        if army_bonuses and not total_team_army_bonus:
+            apply_army_bonuses(new_units)
         team1 |= new_units
         if (
             len([1 for z in team1 if z.name == "Mumakil"]) >= 2
@@ -87,13 +90,15 @@ def battlesetup(
     
     if team2v != 0:
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
+        if army_bonuses and not total_team_army_bonus:
+            apply_army_bonuses(new_units)
         team2 |= new_units
         if set_formations:
             team2_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
     
-    if army_bonuses:
+    if total_team_army_bonus:
         apply_army_bonuses(team1)
-    
+        
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
         team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus)
     if stat:

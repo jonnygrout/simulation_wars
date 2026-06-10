@@ -489,8 +489,8 @@ def simulate_battle(
         final_plots(plot_state)
 
     if xp > 0:
-        grant_battle_xp(team1, team2_full, xp)
-        grant_battle_xp(team2, team1_full, xp)
+        grant_battle_xp(team1.units, team2_full, xp)
+        grant_battle_xp(team2.units, team1_full, xp)
 
     if narration:
         narrative = build_narrative(battle.round_logs, battle.round_num)
