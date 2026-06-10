@@ -149,7 +149,7 @@ class Monster:
             is_hero=data.get("is_hero", False),
             display_name=data.get("display_name", data["name"]),
             base_name=data.get("base_name", data["name"]),
-            tags=data.get("tags", list()).copy(),
+            tags=data.get("tags", []).copy(),
             front_first=data.get("front_first", 0),
         )
 

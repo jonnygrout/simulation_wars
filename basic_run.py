@@ -1,6 +1,3 @@
-import simwars.model.crea_asbly as crea_asbly
-import simwars.model.team_functions as tf
-import simwars.model.real_creatures as rc
 import simwars.stat_modifiers.stat_multiplier as sm
 
 # value = int(input("How much money do you want to be able to spend? "))

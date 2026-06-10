@@ -90,7 +90,7 @@ def stats(
                         if very_extended:
                             printout += battle_score([x], total_damage, total_value, total_health)
                         unit_printout.append(printout)
-                
+
                 for x in unit_printout:
                     print(x)
 
@@ -109,10 +109,10 @@ def stats(
                     avg_level = round(statistics.fmean(u.level for u in units))
                     battle_kills = sum((u.kills-u.total_kills) for u in units)
                     printout = f"{name:<{maxname}} | {len(units):^6} | {avg_life:^8} | {total_kills:^11} | {avg_kills:^10} | {battle_kills:^12} | {avg_level:^9}"
-                    
+
                     if very_extended:
                         printout += battle_score(units, total_damage, total_value, total_health)
-                    
+
                     unit_printout.append(printout)
 
                 for line in unit_printout:

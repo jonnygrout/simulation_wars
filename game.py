@@ -4,7 +4,7 @@ import simwars.model.nations as ns
 from simwars.model.real_creatures import cre_dict, tier2, tier1
 import simwars.model.crea_asbly as ca
 import json
-from simwars.model.team_functions import team_recover, tribes_tension, flanking, testudo, wedge, square, regular
+from simwars.model.team_functions import team_recover, tribes_tension, flanking, testudo, wedge, square, regular, formation_explanations
 import random
 from simwars.campaign.ring_powers import ring_powers
 
@@ -171,6 +171,7 @@ def campaign():
         align()
 
     ring = input("Do you want to bring the ring (y/n)? ")
+    ring = True if ring == "y" else False
     if ring == "y":
         ring = True
     else:
@@ -203,7 +204,12 @@ def campaign():
             if region_name == "Mirkwood" and all(True for x in player_team if "Goblin" in x.base_name or x.is_hero):
                 ns.goblin_buffs()
 
-            formation = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(player_team)
+            formation = input("What kind of formation do you want to have: flanking, testudo, wedge, or square (?)? ")
+            if formation == "?":
+                for x in formation_explanations:
+                    print(x)
+                formation = input("What kind of formation do you want to have: flanking, testudo, wedge, or square (?)? ")
+            formation = formation_dict.get(formation, regular)(player_team)
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
             trigger_ring = True

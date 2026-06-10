@@ -37,6 +37,5 @@ if current_unit and matchups:
         "strong against": strong,
     }
 
-from pprint import pprint
 for x, y in results.items():
-    print(f"{x}: {w.strip()}")
+    print(f"{x}: {y.strip()}")

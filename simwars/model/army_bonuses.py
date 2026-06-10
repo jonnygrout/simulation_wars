@@ -1,5 +1,4 @@
 from collections import Counter, defaultdict
-import simwars.model.ability_progression as ap
 import random
 
 def ability_adder(unit, ability, value):
@@ -140,7 +139,7 @@ UNIT_TAGS = [
 ]
 
 
-        
+
         # Battlefield roles
 #  = x.power/6 * x.attacks * x.accuracy/4 * sum([x.abilities[a] for a in x.abilities if a in ap.damaging_abilities]) * sum([x.abilities[a] for a in x.abilities if a in ap.crowd_control_abilities])
 

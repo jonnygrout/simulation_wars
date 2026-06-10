@@ -32,7 +32,7 @@ def frontline(team, maxi, teamf:set|None=None, Chokepoint=None):
         teamf = set()
 
     maxi = round(maxi)
-    
+
     if maxi < 1:
         maxi = 1
 

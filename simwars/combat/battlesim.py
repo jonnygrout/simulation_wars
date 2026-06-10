@@ -34,8 +34,6 @@ class TeamState:
     frontline: set
     dead: set
     formation_bonus: int = 1
-    ranged: bool = field(init=False)
-    melee: bool = field(init=False)
     damages: list = field(default_factory=list)
 
     def __init__(self, units: set, frontline: set, dead: set, formation_bonus: int = 1):
@@ -48,7 +46,7 @@ class TeamState:
     @property
     def ranged(self):
         return any(unit.ranged for unit in self.units)
-    
+
     @property
     def teamfn(self):
         return len(self.frontline)
@@ -81,7 +79,7 @@ def unit_antis(at, de, dam):
 
     def check(unit, *tags):
         return any(True for x in tags if x in unit.tags)
-    
+
     if check(at, "spearman", "pikeman") and check(de, "heavy cavalry", "light cavalry"):
         dam *= 1.3
     if check(at, "archer", "crossbowman") and check(de, "spearman", "pikeman"):
@@ -91,7 +89,7 @@ def unit_antis(at, de, dam):
     if check(at, "axeman") and check(de, "spearman", "pikeman"):
         dam *= 1.2
     return round(dam)
-    
+
 
 
 def damage(attacker, defender) -> int:
@@ -132,7 +130,7 @@ def attack(
     battle: CombatStatus,
     ranged_size: int = 0,
 ) -> tuple[int, set, set]:
-    
+
     randint = random.randint
     attacker.attacked = True
     attacker.attack_counter = max(0, attacker.attack_counter - 1)
@@ -242,9 +240,9 @@ def melee_attack(
     t1a = random.choice(valid1)
     t2a = random.choice(valid2)
     if t1a.attacked is False:
-        _dum, t1dead, t2dead = start_turn(t1a, team1, team2, battle)
+        _dum, t1dead, _t2dead = start_turn(t1a, team1, team2, battle)
     if t2a.attacked is False:
-        _dum, t2dead, t1dead = start_turn(t2a, team2, team1, battle)
+        _dum, t2dead, _t1dead = start_turn(t2a, team2, team1, battle)
     if t1aa:
         t1a = t1aa
     if t2aa:
@@ -372,7 +370,7 @@ def simulate_battle(
     formation_1_bonus=1,
     formation_2_bonus=1
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
-    
+
     battle = CombatStatus(
         round_logs=defaultdict(list),
         damage_events=[],

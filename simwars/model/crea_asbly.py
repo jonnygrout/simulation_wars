@@ -87,7 +87,7 @@ def battlesetup(
             team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict)))
         if set_formations:
             team1_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
-    
+
     if team2v != 0:
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
         if army_bonuses and not total_team_army_bonus:
@@ -95,10 +95,10 @@ def battlesetup(
         team2 |= new_units
         if set_formations:
             team2_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
-    
+
     if total_team_army_bonus:
         apply_army_bonuses(team1)
-        
+
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
         team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus)
     if stat:

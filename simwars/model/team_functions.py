@@ -1,10 +1,9 @@
 from simwars.model.monster import Monster
 from simwars.paths import DATA_DIR
 import json
-from simwars.model.real_creatures import tier2, tier1, cre_dict
+from simwars.model.real_creatures import cre_dict
 from simwars.model.nations import GOOD, EVIL
 import random
-from collections import Counter
 
 commanding_abilities = ["banner", "shieldwall", "warcry", "heal_army"]
 
@@ -25,7 +24,7 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     tier2s = {x.inherits for x in team}
     tension_level += len(tier2s)
     tension_level *= 1.5 if any(True for x in tier2s if x in GOOD) and any(True for x in tier2s if x in EVIL) else 1
-    tension_level *= 1 + 0.18*len(set(cre_dict[x.inherits]["aainherits"] for x in team))
+    tension_level *= 1 + 0.18*len(cre_dict[x.inherits]["aainherits"] for x in team)
     tension_level *= tension_multiplier
     tension_level = random.randint(round(tension_level*0.8), round(tension_level*1.2))
     command = 0
@@ -50,13 +49,15 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     if offended:
         input(f"{offended} left your army because of the fights between groups.")
 
+formation_explanations = {"flanking": "Both armies are forced to engage with more units, leading to a quicker battle.", "testudo": "Units become resistant to ranged attack, slightly smaller front lines.",
+                          "wedge": "Units do more damage, slightly smaller front lines", "square": "Units get an armor boost, and both armies are forced to engage with less units, leading to a longer battle."}
 
 def flanking(team):
     return 1.2
 
 def testudo(team):
     for x in team:
-        if x.ranged is False and random.random() < 0.93:
+        if x.ranged is False and random.random() < 0.9:
             if "deflect" in x.abilities:
                 x.abilities["deflect"] += 1
             else:
@@ -71,7 +72,7 @@ def wedge(team):
 
 def square(team):
     for x in team:
-        if random.random() < 0.8:
+        if random.random() < 0.7:
             x.armor += 1
     return 0.8
 

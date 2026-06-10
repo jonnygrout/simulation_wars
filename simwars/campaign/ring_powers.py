@@ -1,21 +1,17 @@
 import random
 import simwars.model.crea_asbly as ca
-import time
 
 enhanced = False
 
 def ring_powers(team, stage, gold):
     global enhanced
-    if enhanced == True:
+    if enhanced:
         unenhance(team)
     powers = [enhance, strengthen, greed, weaken, dwindle, allure, sicken, corrupt]
     ring_power = random.randint(round(max(stage*1.1-2, 0)), round(min(stage*1.1+2, len(powers))))
     power = powers[ring_power]
-    if power == enhance:
-        enhanced = True
-    else:
-        enhanced = False
-    gold = int(round(gold))
+    enhanced = True if power == enhance else False
+    gold = round(gold)
     gold = power(team, gold)
     return gold
 

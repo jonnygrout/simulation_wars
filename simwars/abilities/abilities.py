@@ -319,7 +319,7 @@ def chain_attack(ctx):
 
 @on_kill("defender:explode")
 def explode(ctx):
-    attacker, target, explode_level = setup_ability(ctx, "explode", defender=True)
+    _attacker, target, explode_level = setup_ability(ctx, "explode", defender=True)
     dam_count = 0
     damage = 2 + round(explode_level * 2.5, 1)
     hit_total = explode_level*3 + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
@@ -419,7 +419,7 @@ def headhunter(ctx):
         ctx.value *= headhunter_level / 1.6 + attacker.synergies["priority_damage_bonus"]
 
 @on_hit("hunter")
-def hunter_target(ctx):
+def hunter_hit(ctx):
     _attacker, target, hunter_level = setup_ability(ctx, "hunter")
     if target.health < target.max_health:
         ctx.value += round(hunter_level*1.6)
@@ -589,7 +589,7 @@ def double_strike(ctx):
 
 @on_turn_start("heal_army")
 def heal(ctx):
-    unit, heal_army_level = setup_ability(ctx, "heal_army", unit=ctx.unit)
+    _unit, heal_army_level = setup_ability(ctx, "heal_army", unit=ctx.unit)
     total_units = round(heal_army_level*2)
     for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 500) * (1-(u.health/u.max_health)))):
         if i >= total_units:
@@ -598,7 +598,7 @@ def heal(ctx):
 
 @on_turn_start("heal_elite")
 def heal_elite(ctx):
-    unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
+    _unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
     total_units = max(round(heal_elite_level/8.5), 1)
     for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/u.max_health)))):
         if i >= total_units:

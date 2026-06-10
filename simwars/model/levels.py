@@ -126,7 +126,7 @@ def namer(unit, print_text=True):
     if unit.level == 20 and unit.name not in HEROES and unit.name not in HEROES:
         unit.name = random.choice(names.get(remove_accents(unit.inherits), names["GENERIC_NAMES"]))
         unit.display_name = prefix[unit.level] + " " + unit.name
-        if print_text == True:
+        if print_text:
             print(f"{unit.base_name} has become {unit.display_name}")
 
     if unit.level == 24 and unit.name not in HEROES:
@@ -196,9 +196,7 @@ def level_up(unit, num_unit: int, print_text=True):
         }
         nono = []
         for x in ability_prices:
-            if unit.abilities.get(x, 0) >= 5:
-                nono.append(x)
-            elif x in ["splash", "cleave"] and unit.abilities.get(x, 0) >= 3:
+            if unit.abilities.get(x, 0) >= 5 or (x in ["splash", "cleave"] and unit.abilities.get(x, 0) >= 3):
                 nono.append(x)
         for x in nono:
             ability_prices.pop(x)
@@ -214,7 +212,7 @@ def level_up(unit, num_unit: int, print_text=True):
             else:
                 unit.abilities[can_choose] = 1
                 unit.synergies = get_synergy_bonus(unit)
-        elif print_text == True:
+        elif print_text:
             # custom choose
             print(f"{unit.display_name} currently has {unit.abilities}")
             key = (unit.base_name, unit.level)
@@ -282,7 +280,7 @@ def level_crowd_control_melee(unit, print_t):
 
     if unit.level % 5 == 1:
         unit.accuracy += 1
-    
+
     if print_t:
         print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
 

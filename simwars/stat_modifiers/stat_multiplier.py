@@ -40,7 +40,7 @@ def main():
     except ValueError:
         print("Invalid number.")
         return
-    
+
     only_ranged = input("Do you want this to only apply to ranged units? ")
     if only_ranged in ["", "n", "no"]:
         only_ranged = False
