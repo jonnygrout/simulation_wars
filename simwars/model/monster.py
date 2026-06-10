@@ -90,11 +90,11 @@ class Monster:
 
         # base abilities
         for k, v in self.base_abilities.items():
-            merged[k] += v
+            merged[k] += round(v)
 
         # temporary abilities
         for k, v in self.temp_abilities.items():
-            merged[k] += v
+            merged[k] += round(v)
 
         return dict(merged)
 

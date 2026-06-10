@@ -21,10 +21,10 @@ def ring_powers(team, stage, gold):
 
 def enhance(team, gold):
     for x in team:
-        if "fear" in x.abilities:
-            x.abilities["fear"] += 1
+        if "fear" in x.temp_abilities:
+            x.temp_abilities["fear"] += 1
         else:
-            x.abilities["fear"] = 1
+            x.temp_abilities["fear"] = 1
     input("Your army has the power of fear with you from the One Ring.")
     return gold
 
@@ -77,6 +77,6 @@ def corrupt(team, gold):
 def unenhance(team):
     for x in team:
         if "fear" in x.abilities:
-            x.abilities["fear"] -= 1
-            if x.abilities["fear"] == 0:
-                del x.abilities["fear"]
+            x.temp_abilities["fear"] -= 1
+            if x.temp_abilities["fear"] == 0:
+                del x.temp_abilities["fear"]

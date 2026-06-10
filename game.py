@@ -210,23 +210,25 @@ def campaign():
             # running each stage in the region
             for stage_func, text in region_data:
 
-                stop = input("Would you like to stop your army to rest (y/n)? ")
-                if stop == "y":
-                    stopped = True
-                tension = tension + 0.05 if not stopped else max(tension - 0.1, 0)
-
-                if (difficulty == 4 or ring) and trigger_ring:
-                    gold = ring_powers(player_team, region_id, gold)
-                    trigger_ring = False
-                else:
-                    trigger_ring = True
-
                 # print what creatures you are fighting
                 input(text)
 
                 # final "you won region" message
                 if stage_func is None:
                     break
+
+                # Ring powers
+                if (difficulty == 4 or ring) and trigger_ring:
+                    gold = ring_powers(player_team, region_id, gold)
+                    trigger_ring = False
+                else:
+                    trigger_ring = True
+
+                # Group tension
+                stop = input("Would you like to stop your army to rest (y/n)? ")
+                if stop == "y":
+                    stopped = True
+                tension = tension + 0.06 if not stopped else max(tension - 0.1, 1)
 
                 # THIS is the only line that matters
                 player_team, gold = stage_func(player_team, gold, reward_player, difficulty, stopped, formation)

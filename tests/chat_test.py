@@ -179,7 +179,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
     changes = []
 
     for unit in units:
-        try:
+        # try:
             print(f"Balancing {unit}...")
             if "goblin" in full_test[unit].get("name", "Monster").lower():
                 mod_baselines = {(k, round(v/4)) for k, v in baselines}
@@ -202,9 +202,9 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
             print(
                 f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}"
             )
-        except Exception as e:
-            input("Interrupted by user. Saving results...")
-            break
+        # except Exception as e:
+            # input("Interrupted by user. Saving results...")
+            # break
 
     return results, changes
 

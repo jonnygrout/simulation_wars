@@ -38,12 +38,12 @@ def is_ranged(unit, full, list):
     use = full[unit].get("ranged", False)
     if full[unit].get("final", False) is False:
         use = False
-    if unit not in list:
-        use = False
-    if full[unit].get("aainherits", False) in list:
-        use = True
-    if unit in list:
-        use = True
+    # if unit not in list:
+    #     use = False
+    # if full[unit].get("aainherits", False) in list:
+    #     use = True
+    # if unit in list:
+    #     use = True
     return use
 
 
@@ -121,7 +121,7 @@ def evaluate_unit(raw, unit, full, baselines):
         if needed <= 0:
             continue
 
-        value = (base_n / needed) * base_value * 1.4
+        value = (base_n / needed) * base_value
         estimates.append(value)
 
     return sum(estimates) / len(estimates) if estimates else 0

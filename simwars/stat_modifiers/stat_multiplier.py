@@ -7,7 +7,7 @@ from simwars.model.real_creatures import cre_dict
 from simwars.paths import DATA_DIR
 
 INPUT_FILE = "creatures.json"
-OUTPUT_FILE = "creatures_scaled.json"
+OUTPUT_FILE = "creatures.json"
 
 
 def scale_stat(data, factor, stat):

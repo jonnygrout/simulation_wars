@@ -243,7 +243,7 @@ def pierce(ctx):
 def hunter_target(ctx):
     _attacker, target, hunter_level = setup_ability(ctx, "hunter")
     if target.health < target.max_health:
-        ctx.value += round(hunter_level*1.3)
+        ctx.value += round(hunter_level*1.9)
 
 
 @on_attack("assassinate")
@@ -417,6 +417,11 @@ def headhunter(ctx):
     if target in head:
         ctx.value *= headhunter_level / 1.6 + attacker.synergies["priority_damage_bonus"]
 
+@on_hit("hunter")
+def hunter_target(ctx):
+    _attacker, target, hunter_level = setup_ability(ctx, "hunter")
+    if target.health < target.max_health:
+        ctx.value += round(hunter_level*1.6)
 
 @on_hit("stun")
 def stun(ctx):

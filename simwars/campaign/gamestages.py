@@ -18,13 +18,12 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
 
-    if split_army:
+    if split_army and len(team) >= 3:
         input("You were taken by surprise while resting, and your army was disorganized, some charging, others hanging back.")
 
         first_wave = set(random.sample(list(team), round(len(team)/3)))
         second_wave = {x for x in team if x not in first_wave}
         first_wave, remaining_enemy, extra_gold, _trash = stage_func(first_wave)
-        second_wave = {x for x in team if x not in first_wave and x.health > 0}
         if remaining_enemy:
             input("The rest of your warriors then charge, eager to avenge their fellows.")
             second_wave, remaining_enemy, extra_gold, _trash = battlesetup(
