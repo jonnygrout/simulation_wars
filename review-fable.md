@@ -1,219 +1,591 @@
-# Code Review — simulation_wars
+# Code Review — simulation_wars (learning edition)
 
-*Reviewed by Claude (Fable 5), 2026-06-11. Scope: whole codebase on branch `review3`, focused on strategic refactorings, simplicity, and best practices.*
+*Reviewed by Claude (Fable 5), 2026-06-11. Scope: whole codebase on branch `review3`.*
 
-This is a fun, ambitious project — a working campaign game with a real-time TUI shop, an extensible ability system with synergies, plotted battle stats, and narration. The decorator-based ability registry (`on_hit`/`on_kill`/...) in `simwars/abilities/abilities.py` is genuinely good design: adding an ability is one decorated function. The review below is organized as (1) the big strategic refactorings, (2) bugs I found while reading — several are crashes or silent no-ops worth fixing first, and (3) smaller cleanups.
+First: this is a genuinely impressive project. A working campaign game with a TUI shop,
+an extensible ability system with synergies, live battle plots, and narration. The
+decorator-based ability registry in `simwars/abilities/abilities.py` (`@on_hit`,
+`@on_kill`, ...) is real software design: adding an ability is one decorated function.
+Keep that.
+
+This review is written as a set of **exercises**, not a list of patches. Each item tells
+you what's wrong and why it matters, gives you a hint (sometimes a tiny demo you can try
+in the Python REPL), and tells you how to check your fix. It does *not* hand you the
+code — figuring out the last step is where the learning is.
+
+**How to work through it:**
+
+1. **Reproduce first.** Before fixing anything, write 3 lines that *show* the bug
+   (a REPL session or a tiny script). If you can't see it broken, you can't see it fixed.
+2. **One fix per commit.** You're already using git — use it. Small commits make it
+   easy to undo a fix that made things worse.
+3. **Verify after.** Re-run your 3-line reproduction and watch it behave correctly.
+
+Difficulty markers: 🟢 = one sitting · 🟡 = an afternoon · 🔴 = a multi-day project, plan it.
 
 ---
 
-## Part 1: Strategic refactorings
+## Part 1: The big design problems (strategic refactorings)
 
-### R1. The `Monster.abilities` property silently swallows writes — fix this first
+These are the items that will make *everything else* easier. Read all of them before
+starting any of them — they overlap.
 
-`monster.py:87-99` makes `abilities` a computed property that returns a **new merged dict** every call. Any code that does `unit.abilities[x] += 1` mutates that temporary dict and the change is **silently thrown away**. I verified this:
+### R1. 🟡 The `abilities` property silently throws away changes
+
+**The bug class:** `monster.py:87-99` defines `abilities` as a `@property` that builds
+and returns a **brand-new dict** every time you read it. So this line, which appears all
+over the codebase:
 
 ```python
-m = crereturn('HighElfSwords')
-m.abilities['crit'] = 3
-print(m.abilities)   # {} — the write vanished
+unit.abilities["crit"] += 1
 ```
 
-This means several core features are currently no-ops:
-
-- **All ability gains from leveling up** — `levels.py:210-214` and `levels.py:244-248` (`unit.abilities[can_choose] += 1`)
-- **Hero powers** — `levels.py:167-169` (`hero.abilities[x] = 1`)
-- **The testudo formation** — `team_functions.py:63-66` (deflect is never actually added)
-
-The `@abilities.setter` (`monster.py:189-191`) makes it worse: `unit.abilities = {...}` writes to `base_abilities`, but `unit.abilities[k] = v` doesn't — two near-identical spellings with opposite outcomes.
-
-**Recommendation:** remove the setter and add one explicit method, then route every mutation through it:
+...modifies the *temporary copy* and then throws it away. Nothing is saved. Try this
+generic demo in a REPL to feel the problem:
 
 ```python
-def add_ability(self, name, levels=1, temporary=False):
-    target = self.temp_abilities if temporary else self.base_abilities
-    target[name] = target.get(name, 0) + levels
-    self.synergies = get_synergy_bonus(self)
-```
-
-This also fixes a subtle inconsistency: today some call sites remember to refresh `synergies` after adding an ability and some don't (e.g. `levels.py:211` bumps a level without recomputing synergies; `army_bonuses.py` ability_adder never recomputes them). Centralizing the mutation makes that impossible to forget. `ability_adder` in `army_bonuses.py:4-8` and the enhance/unenhance pair in `ring_powers.py` then collapse into calls to this method.
-
-### R2. Separate the simulation engine from the terminal I/O
-
-`input()`, `print()`, and `time.sleep()` are woven through the core simulation:
-
-- `battlesim.py:118` — `check_dead` calls `input(...)` as a debug assertion mid-battle
-- `battlesim.py:451` — `input("WHAT!!!")` inside the round loop
-- `battlestats.py:129,134` — `input("I'm Broken. l.128 battlestats.py")`
-- `army_bonuses.py:158` — `input(f"You got the {bonus_name} army boost")` inside bonus application
-- `levels.py` — `input()` prompts inside `level_up`, which is called from inside `attack()` (`battlesim.py:190`) — a battle can stop mid-swing to ask a question
-
-This is the single highest-leverage structural change: make `simulate_battle` a pure function of (teams, config, rng) → result, with zero input/print/sleep. Benefits compound:
-
-- You can run thousands of headless battles for balancing (which `battle_worker.py` and `chat_test.py` clearly want — they already pass `stats=False, sleep=False` and hope nothing prompts).
-- Debug assertions become `assert` or `logging.warning` instead of stalls.
-- The campaign layer (`game.py`, `gamestages.py`) becomes the only place that talks to the player.
-
-A practical pattern: replace the `input(...)` debug traps with a module-level `logger`, and have `simulate_battle` *return* events (you already collect `round_logs` and `damage_events`) and let the caller decide whether to print, sleep, or plot. The plotting calls (`init_plot_state`/`update_plots`) could be a callback parameter (`on_round=None`) rather than baked-in flags.
-
-### R3. Introduce an `Army` class (your todo.txt already wants this)
-
-Campaign state is currently threaded as loose tuples through callbacks: `stage_func(player_team, gold, reward_player, difficulty, stopped, formation)` (`game.py:240`), and `run_stage`/`make_stage` pass six positional args along. Meanwhile `battlesetup` returns either 2 or 4 values depending on `want_gold` (`crea_asbly.py:119-121`) — a return-arity that changes based on a flag is a classic source of unpack bugs.
-
-A small class makes most of this evaporate:
-
-```python
-@dataclass
-class Army:
-    units: set[Monster]
-    gold: int = 0
-    nation: str = "None"
-    formation_bonus: float = 1.0
-    tension: float = 1.0
-
+class Bag:
+    def __init__(self):
+        self._items = {"gold": 5}
     @property
-    def value(self): return sum(u.value for u in self.units)
-    def heal(self, regain): ...
-    def save(self, path): ...
+    def items(self):
+        return dict(self._items)        # builds a NEW dict on every access
+
+b = Bag()
+b.items["gold"] += 100
+print(b.items)            # still {'gold': 5} — where did the 100 go?
+print(b.items is b.items) # False! two reads give two different objects
 ```
 
-Then `store_team`, `healC` (defined twice — `game.py:39` and `gamestages.py:11`, with different regain values!), `test_team`, `heal_army`, and `update_team` become methods, and the stage functions take `(army, difficulty)` and return the mutated army. `TeamState` in `battlesim.py` stays as the battle-scoped wrapper, but could be constructed *from* an Army.
+I confirmed this is live in your game: `crereturn('HighElfSwords').abilities['crit'] = 3`
+changes nothing. Which means these features are currently **doing nothing at all**:
 
-### R4. Stop mutating shared global state, especially `cre_dict`
+- ability gains on level-up — `levels.py:210-214` and `levels.py:244-248`
+- hero powers — `levels.py:167-169`
+- the testudo formation's deflect bonus — `team_functions.py:63-66`
 
-Several systems work by permanently editing the global creature dictionary in place:
+**Why it's tricky:** there IS a setter (`monster.py:189-191`), but it only fires on
+`unit.abilities = whole_new_dict`. `unit.abilities["x"] = 1` calls the *getter* and then
+mutates the copy. Two nearly identical spellings, opposite outcomes — that's a trap you
+set for your future self.
 
-- `nations.py:29-61` — `nation_buffs`/`alignment_buffs` multiply `cre_dict[...]["value"]` in place. Calling them twice compounds the discount; there is no way to undo or re-derive the base values. Note `campaign()` calls `nation_buffs` *and then* `align()` which calls `alignment_buffs` — both stack onto the same shared dict for the rest of the process.
-- `gamestages.py:207` and `nations.py:64` — `Mirkwood()` and `goblin_buffs` hard-set `cre_dict["GoblinFanatic"]["value"] = 20`.
-- Module-level globals as hidden state: `nations.nation`/`alignment`/`anti_alignment`, `ring_powers.enhanced` (`ring_powers.py:4`), `battle_narration.last_kill_index` (`battle_narration.py:4` — never reset between battles, so kill-streak detection is wrong from the second battle on), `levels.LEVEL_UP_DEFAULTS`.
+**The exercise:**
 
-**Recommendation:** keep `cre_dict` immutable after load, and compute price modifiers at point of use:
+1. Decide on ONE official way to change a unit's abilities. Hint: a method on `Monster`,
+   something like `def add_ability(self, name, levels=1, temporary=False):` that writes
+   to `base_abilities` or `temp_abilities` directly.
+2. Notice that some call sites remember to refresh `unit.synergies` after adding an
+   ability and some forget (compare `levels.py:211` with `levels.py:214`). If the method
+   is the only door in, where should the synergy refresh live so it can *never* be
+   forgotten?
+3. Find every mutation site and route it through your method. `grep -rn '\.abilities\['`
+   is your friend. Don't forget `ability_adder` in `army_bonuses.py:4-8` and the
+   enhance/unenhance pair in `ring_powers.py` — should they still exist afterward?
+4. Delete the `@abilities.setter`. If something breaks, that something was part of the
+   problem.
+
+**Verify:** the REPL demo above, but with your `Monster`. Then play a few level-ups and
+confirm the chosen ability actually appears on the unit.
+
+### R2. 🔴 Untangle the game engine from the keyboard and screen
+
+**The smell:** `input()`, `print()`, and `time.sleep()` live *inside* the battle
+simulation, not just around it:
+
+- `battlesim.py:118` — `check_dead` stops the battle with `input(...)` as a debug check
+- `battlesim.py:451` — `input("WHAT!!!")` in the round loop
+- `battlestats.py:129,134` — `input("I'm Broken. l.128 battlestats.py")`
+- `army_bonuses.py:158` — `input(...)` inside bonus application
+- `levels.py` — level-up prompts can fire from inside `attack()` (`battlesim.py:190`),
+  so a battle can freeze mid-swing to ask a question
+
+**Why it matters:** your own balancing scripts (`chat_test.py`, `battle_worker.py`)
+already pass `stats=False, sleep=False` and *hope* nothing prompts. The todo.txt goal
+"predict what stats matter" needs thousands of unattended battles. The test is simple:
+**can you run 100 battles in a `for` loop, walk away, and come back to results?**
+Today, no.
+
+A function that only computes — same inputs, same outputs, no talking to the user, no
+sleeping — is called *pure*, and pure functions are the easiest things in programming to
+test, reuse, and trust.
+
+**Hints, in increasing order of ambition:**
+
+1. The `input(...)` debug traps aren't questions — they're alarms. Python has two
+   purpose-built tools for alarms: `assert` and the `logging` module. Pick per case:
+   should the battle *stop* (assert) or *note it and continue* (logging)?
+2. `simulate_battle` already collects `round_logs` and `damage_events`. What if it just
+   *returned* them, and the **caller** decided whether to print, sleep, or plot? Who is
+   the caller, and what does it already know?
+3. The plotting calls (`init_plot_state`/`update_plots`) are hardwired in. Look up the
+   idea of a *callback*: `simulate_battle(..., on_round=None)` where the campaign passes
+   in a function to call after each round. The engine stops knowing plotext exists.
+4. The level-up prompt firing mid-battle is the hardest one. Idea to explore: during a
+   battle, only *record* that a unit leveled; ask the player about ability choices
+   *after* the battle ends. (Game designers call this "deferring" a decision.)
+
+**Verify:** write the 100-battles loop. When it runs to completion untouched, you're done.
+
+### R3. 🟡 Make an `Army` class (your todo.txt already asks for this)
+
+**The smell:** campaign state travels as loose variables through long chains:
+`stage_func(player_team, gold, reward_player, difficulty, stopped, formation)`
+(`game.py:240`). When data always travels together, it wants to be one object.
+
+There's also a sharp edge hiding here: `battlesetup` returns **2 or 4 values depending
+on a flag** (`want_gold`, `crea_asbly.py:119-121`). Callers must remember which mode
+they called it in or their unpacking silently grabs the wrong things. A function should
+always return the same *shape*.
+
+**The exercise:** design a class that owns what travels together. Questions to answer
+on paper before coding:
+
+- What belongs in it? (units? gold? nation? formation? tension?)
+- Which existing free functions become methods? Candidates: `store_team` (`game.py:21`),
+  `test_team` (`crea_asbly.py:36`), `heal_army` (`game.py:98`), and the two different
+  `healC`s — see R5 for why those two are a warning sign.
+- What's a `@property` vs a stored field? (Hint: can total army value ever get out of
+  sync with the units if you *store* it? What if you *compute* it?)
+
+You already know the pattern — `Monster` is a `@dataclass`, and `TeamState` in
+`battlesim.py` is the same idea at battle scope. This is the campaign-scope sibling.
+
+### R4. 🟡 Stop editing the global creature catalog in place
+
+**The smell:** several features work by permanently modifying `cre_dict` — the shared
+master data — at runtime:
+
+- `nations.py:29-61` — `nation_buffs` / `alignment_buffs` multiply `value` in place
+- `gamestages.py:207` and `nations.py:64` — hardcode `GoblinFanatic` value to 20
+
+**Why it's dangerous — run this:**
 
 ```python
-def unit_cost(key, ctx):   # ctx holds nation, alignment
+price = 100
+price = round(price * 0.9)   # nation discount → 90
+price = round(price * 0.9)   # oops, ran again → 81, and you can't get 100 back
+```
+
+There's no undo. `campaign()` calls `nation_buffs` *and then* `alignment_buffs` — both
+stack onto the same shared dict for the rest of the program. Any balancing script that
+touches nations contaminates every battle after it in the same run.
+
+The same disease in smaller bodies — module-level variables holding game state:
+`nations.nation/alignment/anti_alignment`, `ring_powers.enhanced` (`ring_powers.py:4`),
+`battle_narration.last_kill_index` (`battle_narration.py:4` — never reset between
+battles, see bug #23), `levels.LEVEL_UP_DEFAULTS`.
+
+**The principle:** treat loaded data as *read-only*; compute adjustments at the moment
+you need them. Sketch of the idea (not the whole solution):
+
+```python
+def unit_cost(key, ctx):
+    # ctx knows the player's nation/alignment; cre_dict is never touched
     return round(cre_dict[key]["value"] * ctx.price_multiplier(key), -1)
 ```
 
-A single small `CampaignContext` (or the `Army` class from R3) can own nation/alignment/ring state. This eliminates a whole category of "value drifted because some function ran twice" bugs, and makes `chat_test.py`-style batch experiments trustworthy (right now any test that touches nations contaminates every later test in the same process).
+Where should `ctx` live? Look at R3 — you may already be building its home.
 
-### R5. Deduplicate — the same logic exists in 2-4 places
+**Verify:** call your cost function twice; same answer both times. Then run two
+campaigns in one process (or two battles in a script) and confirm the second isn't
+secretly discounted.
 
-Each of these is one extraction away from disappearing:
+### R5. 🟢→🟡 The same code exists in 2-4 places — and it's already drifting
+
+Every copy of a piece of logic is a place a future fix can *miss*. Your codebase already
+has proof: there are two functions named `healC` — `game.py:39` heals with regain `1`,
+`gamestages.py:11` with regain `0.4`. Same name, different behavior. Did anyone choose
+that on purpose?
+
+The full duplication list — each row is one "extract a shared function" exercise:
 
 | Logic | Copies |
 |---|---|
 | `remove_accents` | `monster.py:30`, `levels.py:11` |
-| `healC` | `game.py:39` (regain 1), `gamestages.py:11` (regain 0.4) — same name, different behavior |
-| `teamadd` + Mumakil-baby rule | `crea_asbly.py:16`, `team_ui.py:60`, plus a third inline copy at `crea_asbly.py:83-88` |
+| `healC` | `game.py:39`, `gamestages.py:11` — **already drifted** |
+| `teamadd` + the Mumakil-baby rule | `crea_asbly.py:16`, `team_ui.py:60`, inline again at `crea_asbly.py:83-88` |
 | `crereturn` | `crea_asbly.py:29`, `team_ui.py:83` |
 | `formation_dict` | `game.py:294`, `crea_asbly.py:9` |
-| Damage randomize/resist/weak/stun logic | `battlesim.py:95-106` (`damage`) and `abilities.py:10-23` (`damage_num`) — already drifted: one rounds resist, the other doesn't |
-| Melee hit-chance roll | `battlesim.py:141-144` and again inside `cleave` (`abilities.py:743-745`) with slightly different constants |
-| The four `action_buy_*` methods | `team_ui.py:329-382` — identical except the cap; parametrize: `def _buy(self, cap)` |
-| Six `level_*_melee/ranged` functions | `levels.py:267-391` — same shape, different constants; see R7 |
-| Ten region functions | `gamestages.py:144-228` — all are `make_region(name, gamestages[name]["stages"], forbidden=...)`; replace with `def region(name): return make_region(name, **gamestages[name])` and the `regiondict` in `game.py` becomes `{1: "Goblin town", ...}` |
-| Elite-sorting key `u.level * 120 * u.value / 150 + u.value` | `game.py:53`, `ring_powers.py:64` |
+| randomize/resist/weak/stun damage math | `battlesim.py:95-106` and `abilities.py:10-23` — **already drifted** (one rounds resistance, the other doesn't — find it) |
+| melee hit-chance roll | `battlesim.py:141-144` and inside `cleave` (`abilities.py:743-745`), slightly different constants — intentional? |
+| four `action_buy_*` methods | `team_ui.py:329-382` — identical except one number. Hint: one method with a parameter, four one-line wrappers |
+| six `level_*_melee/ranged` functions | `levels.py:267-391` — see R7 |
+| ten region functions | `gamestages.py:144-228` — every one is `make_region(name, gamestages[name][...], ...)`. Could a single function taking `name` replace all ten? What happens to `regiondict` in `game.py:274` then? |
+| the elite-sorting formula | `game.py:53`, `ring_powers.py:64` |
 
-The drifted `healC` pair is the cautionary tale: duplication here isn't just verbosity, it's already producing behavior differences nobody chose deliberately.
+**A good habit while extracting:** when two copies differ (the `healC`s, the hit rolls),
+don't silently pick one — decide which behavior is *right*, and write a comment saying
+why, because clearly it was ambiguous enough to fork once already.
 
-### R6. Tame the giant signatures with result/config objects
+### R6. 🟡 Functions with 20 parameters and 7-value returns
 
-- `battlesetup` (`crea_asbly.py:48-70`) takes **20 parameters**, four of which are formation/army-bonus flags added recently. `simulate_battle` returns a 7-tuple that callers unpack as `team1, team2, team1f, rond, team1fh, team2fh, team2f`.
-- Returning a `BattleResult` dataclass (`winner`, `survivors`, `rounds`, `starting_teams`, `starting_health`, ...) makes every call site clearer and lets you add fields without breaking unpacking.
-- Likewise group the battle options: `BattleOptions(narration=..., plots=..., sleep=..., xp=..., chokepoint=..., formations=(1,1))`. Most callers set 2-3 of these; the rest default.
-- Fix `want_gold` changing the return arity (see R3) — always return the same shape.
+`battlesetup` (`crea_asbly.py:48-70`) takes **20 parameters**. `simulate_battle` returns
+a 7-tuple that callers unpack as `team1, team2, team1f, rond, team1fh, team2fh, team2f` —
+quick quiz: without looking, which position is the round count? That's the problem.
 
-### R7. Make the numeric design data, not code
+**The tool:** you already use `@dataclass` for `Monster`. The same tool fixes both ends
+of a function. Generic shape:
 
-A large share of the code is hand-tuned constants embedded in arithmetic (`levels.py` paths, `frontlines.py` scaling, `carryover_elite`, every ability formula). You're clearly iterating on balance (recent commits: "rebalencing units", "balencing, fixing"). Two targeted moves:
+```python
+@dataclass
+class BattleResult:
+    survivors_1: set
+    survivors_2: set
+    rounds: int
+    # ... you decide the rest; name them what they ARE
 
-1. **Level paths as tables.** The six `level_*` functions differ only in growth rates and caps:
-   ```python
-   PATHS = {
-     "tough_melee": dict(hp_pct=0.13, hp_cap=10, pow_pct=0.04, pow_cap=3,
-                         armor_every=2, armor_max=26, attacks_every=7, acc_every=5),
-     ...
-   }
-   ```
-   One `apply_level(unit, PATHS[path])` function replaces ~125 lines, and balance tweaks become data edits — eventually movable into JSON next to `creatures.json`.
+result = simulate_battle(...)
+print(result.rounds)        # impossible to grab the wrong position
+```
 
-2. **Simple abilities as data.** Many ON_HIT abilities are exactly "with chance f(level): multiply or add to ctx.value / debuff a stat" (`crit`, `block`, `slow`, `cripple`, `stun`, `fear`...). A small table of `(trigger_chance, effect)` entries plus a generic runner would shrink `abilities.py` substantially, while complex ones (cleave, splash, reincarnate) stay as functions. Optional — the current registry is fine — but it would pull the balance knobs into one visible place alongside `abilities_powerfulness.py`.
+Do the same thinking for the *inputs*: which of those 20 parameters are really one
+group? (`narration/plots/sleep/xp/chokepoint/formations` all describe "how to run a
+battle"...) And fix `want_gold` while you're in there — see R3 for why a return shape
+should never depend on a flag.
 
-Also: `levels.py:185` re-opens and re-parses `faction_abilities.json` from disk on **every** ability-gaining level-up — load it once at module level like `names.json`.
+### R7. 🟡 Balance numbers are buried inside code
 
-### R8. Project layout and entry points
+You're actively rebalancing (commits: "rebalencing units", "balencing, fixing"), but the
+knobs live inside arithmetic spread across many functions. Two targeted ideas:
 
-- **`game.py` runs the game at import time** (`game.py:303` onward is module-level `input()` calls). Anything that imports it launches the game. Wrap in `def main():` + `if __name__ == "__main__":`, and consider moving it to `simwars/__main__.py` so `python -m simwars` works.
-- **Tests live in `tests/__pycache__/`** — `test_levels.py` and `ability_tester.py` are inside a `__pycache__` directory, which pytest ignores by default and most tools treat as disposable. Move them to `tests/`.
-- `requirements.txt` duplicates `pyproject.toml` dependencies (you have `uv.lock`; drop requirements.txt).
-- `Outdated/` and `simwars/data/outdated_creatures.json` — git history already preserves these; delete.
-- The `# /// script` PEP-723 headers on `battlesim.py`, `team_ui.py`, `battleplotting.py` claim `requires-python = ">=3.9"` while the package requires 3.14, and these files aren't run as standalone scripts anymore — remove the headers.
-- `chat_test.py` / `chat_ranged_test.py` / `basic_run.py` are balancing harnesses at the repo root — a `scripts/` or `tools/` folder would mark them as such. `stat_transferer.py` writes to `skilltester.json` at *import* time; make it a `main()`.
+**1. Level paths as a table.** Look at `level_tough_melee` vs `level_damaging_melee`
+(`levels.py:288-325`). Cover one with your hand and read the other — same skeleton,
+different numbers. When only the *data* differs, separate the data:
 
-### R9. Inject randomness for testability
+```python
+PATHS = {
+    "tough_melee": {"hp_pct": 0.13, "hp_cap": 10, "armor_every": 2, "armor_max": 26, ...},
+    # ... five more rows
+}
+```
 
-Every module calls the global `random` directly, so no battle is reproducible. Thread a single `random.Random` instance through (or set it on `CombatStatus`): `simulate_battle(..., rng=random.Random(seed))`. Then balancing runs become repeatable, flaky-looking behavior becomes debuggable ("seed 1234 reproduces the crash"), and you can write real assertions in tests instead of eyeballing. This pairs with R2 — a pure, seeded engine is the foundation the rest of the wishlist (stat prediction in todo.txt) builds on.
+...and ONE function that applies a row to a unit. Six functions (~125 lines) become one
+function plus a table you can read at a glance — and later move into a JSON file next to
+`creatures.json` if you want.
+
+**2. (Optional, harder)** Many ON_HIT abilities follow one pattern: *with chance f(level),
+multiply or add to something* (`crit`, `block`, `slow`, `cripple`, `stun`, `fear`...).
+Could those become table entries too, keeping only the genuinely complex ones (cleave,
+reincarnate, splash) as functions? Don't force it — the current registry is good — but
+notice how the table would put all the balance knobs on one screen.
+
+**Also, a freebie:** `levels.py:185` re-opens and re-parses `faction_abilities.json`
+from disk on *every* ability-gaining level-up. You already load `names.json` once at
+module level (`levels.py:34`) — do the same here.
+
+### R8. 🟢 Project layout: a handful of quick wins
+
+- **`game.py` starts the game the moment anything imports it** — lines 303+ are
+  top-level `input()` calls. Look up the `if __name__ == "__main__":` idiom and the
+  standard `def main():` wrapper. (Bonus: research `simwars/__main__.py` and what
+  `python -m simwars` does.)
+- **Your tests live inside `tests/__pycache__/`** — `test_levels.py` and
+  `ability_tester.py` are in a folder that Python uses for disposable compiled files and
+  test runners ignore. Move them up one level into `tests/`. Then try `pytest` and see
+  what happens.
+- `requirements.txt` duplicates `pyproject.toml` (and you have `uv.lock`). One source of
+  truth; delete the other.
+- `Outdated/` and `outdated_creatures.json` — git history already remembers everything.
+  Delete with confidence; that's what version control is *for*.
+- The `# /// script` headers atop `battlesim.py`, `team_ui.py`, `battleplotting.py` say
+  `requires-python = ">=3.9"` while the project requires 3.14 — leftovers from when these
+  were standalone scripts. Remove them.
+- `chat_test.py`, `chat_ranged_test.py`, `basic_run.py` are balancing tools, not the
+  game — a `scripts/` or `tools/` folder makes that obvious. Watch out:
+  `stat_transferer.py` *rewrites a JSON file at import time* — same `main()` fix as game.py.
+
+### R9. 🟡 Make battles repeatable: seed the randomness
+
+Every module calls the global `random` directly, so no battle can ever be re-run. When
+something weird happens, it's gone forever.
+
+**The idea:** `random.Random(seed)` creates a *private* random generator. Same seed,
+same sequence, forever:
+
+```python
+import random
+rng = random.Random(42)
+print([rng.randint(1, 6) for _ in range(3)])   # run this twice — identical
+```
+
+The exercise is plumbing: `simulate_battle` accepts an `rng`, stores it somewhere every
+ability and frontline function can reach (hint: they all already receive
+`CombatStatus`...), and everything battle-related calls `rng.randint`/`rng.random`
+instead of `random.randint`/`random.random`.
+
+**Payoff:** "seed 1234 reproduces the crash" turns debugging from luck into procedure,
+and your balancing runs become science instead of anecdotes. Pairs perfectly with R2.
 
 ---
 
 ## Part 2: Bugs found while reading
 
-These are ordered roughly by impact. Several are guaranteed crashes on code paths you'll hit in a normal campaign.
+Real bugs, found by reading the code — several will crash a normal campaign. Treat each
+as an exercise: **reproduce → diagnose → fix → verify**. The hints point at the cause;
+the fix is yours.
 
-### Crashes
+### Crashes (these raise exceptions)
 
-1. **`gamestages.py:466`** — `ls.level_up(x, 2, False)` levels up the *loop index* (an int), not the unit. Should be `_z`. Crashes with `AttributeError` at final-battle stage 4+ (when `round(x/5) >= 1`). Also note this loop calls `level_up` once per unit per iteration but never uses `_z`.
-2. **`team_functions.py:27`** — `len(cre_dict[x.inherits]["aainherits"] for x in team)` calls `len()` on a generator → `TypeError` every time `tribes_tension` runs (end of every region).
-3. **`ring_powers.py:65`** — `random.randint(len(sort_team)*0.75, len(sort_team))` passes a float → raises. Also `randint(..., len(sort_team))` can return `len(sort_team)`, and after `- 1`... but if `corrupt_level` ends up `len-1` it's fine — the float is the crash.
-4. **`ring_powers.py:11`** — at late stages the computed range inverts: stage 10 gives `randint(9, 8)` → `ValueError`; stage 8-9 can yield index 8 into an 8-element list → `IndexError`. Clamp with `min(..., len(powers)-1)` and ensure low ≤ high.
-5. **`ring_powers.py:69`** — `corrupt` passes a single `Monster` as `team2` to `battlesetup`, which expects a set; `simulate_battle` will iterate the Monster. Wrap it: `{corrupted}`.
-6. **`ring_powers.py:73-78`** — `unenhance` checks `"fear" in x.abilities` (merged view) but decrements `x.temp_abilities["fear"]` → `KeyError` for any unit whose fear is a *base* ability.
-7. **`team_functions.py:37-38`** — `random.sample(list(team), tension_level)` raises `ValueError` whenever tension exceeds team size (small army, high tension).
-8. **`abilities.py:639`** — warcry: `ctx.round % (4 - unit.synergies["command_bonus"])` — `command_bonus` can make the modulus 0 or negative; same pattern in `banner` (`8 - banner_level`) and `fortify` (`9 - fortify_level`). Guard the denominators.
-9. **`abilities.py:649`** — warcry references loop variable `i` after the loop; `NameError` if `friendly_team` is empty (and `if i != 0` is also wrong when the loop breaks at i=0).
-10. **`abilities.py:563`** — assassinate: `max([x.value for x in ctx.enemy_front])` → `ValueError` on an empty frontline.
+**B1. 🟢 `gamestages.py:466` — final battle crashes at stage 4+**
+Inside `final_battle`'s nested loops: `ls.level_up(x, 2, False)`. Question: at that
+point, what is `x` and what is `_z`? Add `print(type(x))` just above and run it.
+Then ask: why is the loop variable named `_z` with an underscore, and what does that
+convention *promise* that this code breaks?
 
-### Silent wrong behavior
+**B2. 🟢 `team_functions.py:27` — tension crashes at the end of every region**
+`len(cre_dict[x.inherits]["aainherits"] for x in team)`. REPL demo:
 
-11. **`battlesim.py:166-173`** — in `attack()`, when the defender has any ability, the carefully computed `tdamage` (randomized + resist/weak/stun adjusted) is **discarded** and replaced by `apply_on_hit(..., attacker.power, ...)` — raw power goes in as the damage base. Resistances and weaknesses currently do nothing against ability-holding units. Pass `tdamage` instead of `attacker.power`.
-12. **`game.py:11-19`** — `set_attack_order` iterates a set of *name strings*, checks `isinstance(value, int)` on an `input()` result (always `str`), and sets `front_first` on the string. The whole feature is a no-op. It needs to iterate units matching the chosen name and `int(value)` the input.
-13. **`game.py:98-103`** — `heal_army` has `return None` *inside* the for loop: only one arbitrary unit ever gets healed.
-14. **`game.py:204`** — `all(True for x in player_team if ...)` is always `True` (it's a generator of `True`s). The goblin check should be `all("Goblin" in x.base_name or x.is_hero for x in player_team)`.
-15. **`game.py:173-178`** — `ring = True if ring == "y" else False` followed by `if ring == "y":` — the second check compares a bool to `"y"`, dead code. (Lines 175-178 can be deleted entirely.)
-16. **`battlesim.py:423-424`** — `t1fl = team1.teamfn; t2fl = team1.teamfn` — copy-paste: team2's pre-volley frontline count is read from team1, so the post-volley `fix_fronts` trigger is wrong.
-17. **`crea_asbly.py:97`** — team2's formation is applied to **team1**: `formation_dict.get(...)(team1)` in the team2 branch.
-18. **`crea_asbly.py:79-82`** — when `army_bonuses=True`, `apply_army_bonuses(new_units)` is called on the value returned by `team_ui`, but `team_ui` returns *old team + purchases* (`team_ui.py:824-827`), so "new unit" bonuses re-apply to the whole existing army every shop visit, permanently stacking stats.
-19. **`abilities.py:296-308`** — terror is registered as `defender:terror` (triggers when the *dying* unit has it) but `setup_ability(ctx, "terror")` without `defender=True` reads the terror level from the **attacker**. Same call also stuns `ctx.friendly_team` starting from arbitrary set order. Also compare `dread`/`terror`: both write `stunned_duration` unconditionally — `terror_level` read from the wrong unit is usually 0, so terror as designed almost never scales.
-20. **`abilities.py:323,337`** — explode: `dam_count` is initialized, never incremented, so the narration condition `dam_count > 15` never fires.
-21. **`monster.py:156` + dataclass default `eq`** — `Monster` defines `__hash__ = id(self)` but keeps the dataclass-generated `__eq__`, which compares all fields. Two freshly-spawned identical orcs are `==` but hash differently — that violates the hash/eq contract and makes set/dict behavior subtly undefined. Use `@dataclass(eq=False)` (identity semantics for both) and delete the manual `__hash__`.
-22. **`battle_narration.py:93-96`** — `events.remove(x)` inside `for x in events:` mutates the list being iterated; with multiple `!!` events, some get skipped. Use `events.sort(key=lambda e: "!!" in e)` to achieve "abilities last".
-23. **`battle_narration.py:4,113`** — module-global `last_kill_index` persists across battles; second battle's kill streaks are computed against a stale index (and `damage_events` is rebuilt per round when narration is on, so the index is wrong within a battle too).
-24. **`frontlines.py:24`** — `max(round(melee_num + ranged_num) / 4, 10*team.formation_bonus)`: the `round()` wraps the sum, not the division (parenthesis slip), and the branch returns a float where others return ints.
-25. **`levels.py:126`** — `unit.name not in HEROES and unit.name not in HEROES` — duplicated condition; one was probably meant to check `base_name`.
-26. **`game.py:76-95`** — `spend_gold`'s `allowed` parameter is accepted and ignored; it filters `tier2` by `anti_aligned` but then passes `nation=ns.nation` ignoring its own `nation` parameter.
-27. **`battlesim.py:109-121`** — `check_dead` is annotated `-> tuple[set, set]` but returns `None`; `attack` annotated `-> tuple[int, set, set]` returns `int`; `melee_attack` annotated as a 5-tuple returns `bool`. The annotations actively mislead here — fix or drop them.
-28. **`simulate_battle` can loop forever** — the war only ends when a team is empty. Two all-ranged teams attack only on rounds `% 4 == 1`, and the stalemate detector is commented out (`battlesim.py:463-466`). Worth a max-round cap returning a draw.
+```python
+len(x * 2 for x in [1, 2, 3])   # TypeError — generators have no length
+```
+
+Two-part exercise: (a) make it not crash; (b) harder and more interesting — what was
+this line *trying to count*? Write that down as a comment before you fix it, because
+the fix depends on the intent.
+
+**B3. 🟢 `ring_powers.py:65` — corrupt power crashes**
+`random.randint(len(sort_team)*0.75, len(sort_team))`. What type is
+`len(sort_team)*0.75`? What does `random.randint` require? (Check
+`help(random.randint)` — and while there, meet its cousin that *does* take floats.)
+
+**B4. 🟡 `ring_powers.py:11` — ring powers crash in late regions**
+`ring_power = random.randint(round(max(stage*1.1-2, 0)), round(min(stage*1.1+2, len(powers))))`
+Make a table by hand (or tiny loop) of the low and high values for stage = 1..10.
+Two distinct problems appear: what happens at stage 10 when low > high, and what
+happens when the result equals `len(powers)` and you index `powers[ring_power]`?
+Remember: a list of 8 items has indexes 0-7.
+
+**B5. 🟢 `ring_powers.py:69` — corrupt passes one Monster where a team goes**
+`ca.battlesetup(team, 0, corrupted, 0, ...)` — `corrupted` is a single `Monster`, but
+every other caller passes a *set* of monsters. What happens when downstream code
+iterates over it? One character fixes this — but first predict the symptom, then test
+your prediction.
+
+**B6. 🟢 `ring_powers.py:73-78` — unenhance KeyError**
+The check is `"fear" in x.abilities` (the *merged* base+temp view), but the decrement is
+on `x.temp_abilities["fear"]`. Construct the unit that crashes this: which dict does its
+fear live in? (If you've done R1, ask whether this function should exist at all.)
+
+**B7. 🟢 `team_functions.py:37-38` — small army + high tension crashes**
+`random.sample(list(team), tension_level)` — read the `ValueError` rule in
+`help(random.sample)`, then make tension_level exceed the team size on paper.
+
+**B8. 🟡 `abilities.py:639, 694, 684` — three time bombs with the same shape**
+warcry: `ctx.round % (4 - unit.synergies["command_bonus"])`; banner:
+`% round(8 - banner_level)`; fortify: `% round(9 - fortify_level)`. What does `x % 0`
+do in Python? Now ask, for each: can the subtraction reach zero? (Check what
+`command_bonus` can be in `synergies.py`, and how high ability levels can climb in
+`levels.py:199`.) One of the three is currently impossible — knowing *why* it's
+impossible is part of the exercise.
+
+**B9. 🟢 `abilities.py:649` — warcry's loop variable escapes**
+`if i != 0:` appears *after* the `for i, x in enumerate(...)` loop. Two questions:
+what is `i` if `friendly_team` was empty (try it in a REPL), and is `i != 0` even the
+right check for "did I buff anyone"? Consider counting explicitly.
+
+**B10. 🟢 `abilities.py:563` — assassinate on an empty frontline**
+`max([x.value for x in ctx.enemy_front])` — what does `max([])` raise? When can the
+enemy frontline be empty while an attack is still resolving? (Think: who died this round?)
+
+### Silent wrong behavior (no crash — worse!)
+
+**B11. 🟡 `battlesim.py:164-173` — resistances do nothing against most units**
+This is the most important bug in the game's balance. Follow the value with your finger:
+line 164 computes `tdamage = damage(attacker, defender)` — randomized, with
+resist/weak/stun applied. Two lines later, if anyone has abilities, what's the third
+argument passed to `apply_on_hit`? And what does `apply_on_hit` return as its first
+value? So what happened to `tdamage`? Fix it, then watch a fire-resistant unit actually
+resist fire. (Expect balance to shift after this fix — that's correct behavior returning.)
+
+**B12. 🟢 `game.py:11-19` — the attack-order feature is a complete no-op**
+Three separate mistakes hide in 9 lines. Hunt them with these questions:
+(a) `creatures = {x.name for x in team}` — what's *in* that set, units or strings?
+(b) `value = input(...)` — what type does `input()` always return? So when is
+`isinstance(value, int)` ever true? (c) given (a), what object is `x.front_first = ...`
+being set on? Sketch the corrected flow in comments before rewriting.
+
+**B13. 🟢 `game.py:98-103` — heal_army heals exactly one unit**
+Where exactly does the `return None` sit relative to the `for` loop body? Classic demo:
+
+```python
+def greet_all(names):
+    for n in names:
+        print("hi", n)
+        return            # ← how many greetings happen?
+```
+
+**B14. 🟢 `game.py:204` — the Mirkwood goblin check is always True**
+`all(True for x in player_team if cond)`. Two facts to chew on, in a REPL:
+
+```python
+all(True for x in [1, 2, 3] if x > 100)   # True!  (empty → all() is True)
+all(True for x in [1, 2, 3] if x > 0)     # True   (everything yielded is literally True)
+```
+
+The pattern that actually asks "does every unit satisfy cond?" puts the condition
+*before* the `for`, not in the `if`. Rewrite it.
+
+**B15. 🟢 `game.py:173-178` — the ring question, asked twice**
+`ring = True if ring == "y" else False` and then `if ring == "y":` — after the first
+line, can `ring` ever equal `"y"`? Three of these five lines can simply go. (Style
+bonus: `x == "y"` is already a bool — `True if b else False` is just `b`.)
+
+**B16. 🟢 `battlesim.py:423-424` — copy-paste: team2's count reads team1**
+`t1fl = team1.teamfn` / `t2fl = team1.teamfn`. Spot it? This is why reviewers fear
+copy-paste. Downstream, what decision (lines 440-442) does the wrong number poison?
+
+**B17. 🟢 `crea_asbly.py:97` — team2's formation buffs team1**
+Compare line 89 with line 97 character by character. Same copy-paste family as B16.
+
+**B18. 🟡 `crea_asbly.py:79-82` — army bonuses stack onto the whole army every shop visit**
+The variable is named `new_units`, but look at what `team_ui` actually returns
+(`team_ui.py:824-827`): the *old team plus purchases*. So `apply_army_bonuses(new_units)`
+re-buffs veterans every time you shop, permanently. Decide the intended rule first —
+"bonuses apply once to newly purchased units" vs "recomputed for the whole army" — then
+make the code say that. (The `total_team_army_bonus` flag nearby suggests the author was
+already wrestling with this distinction.)
+
+**B19. 🟡 `abilities.py:296-308` — terror reads the wrong unit's level**
+Terror is registered as `defender:terror` — it fires when the *dying* unit has it. But
+`setup_ability(ctx, "terror")` without `defender=True` reads the level from the
+**attacker**. Compare with how `reincarnate` (`abilities.py:283`) calls `setup_ability`.
+Since attackers rarely have terror, what is `terror_level` almost always, and what does
+that do to `max_targets` and the stun duration math?
+
+**B20. 🟢 `abilities.py:323,337` — explode's narration can never fire**
+`dam_count = 0` ... `if dam_count > 15:`. Search the function for anything that changes
+`dam_count`. What did the author probably *mean* to count?
+
+**B21. 🟡 `monster.py` — Monster equality breaks the rules sets depend on**
+Background you need (worth 10 minutes of reading): Python's rule is *if `a == b` then
+`hash(a)` must equal `hash(b)`* — sets and dicts silently misbehave when it's violated.
+Now the situation: `@dataclass` auto-generates an `__eq__` that compares all fields, and
+`monster.py:156` adds a custom `__hash__` based on `id(self)`. So two freshly spawned
+identical orcs are `==` but hash differently. Experiment to run:
+
+```python
+a = crereturn("MordorOrcSword"); b = crereturn("MordorOrcSword")
+print(a == b, hash(a) == hash(b))   # what do you get? what SHOULD a set do with these?
+```
+
+You want *identity* semantics — each orc is itself, even if its stats match its twin.
+Read the `@dataclass(eq=...)` option in the dataclasses docs; the fix is tiny and lets
+you delete the manual `__hash__` too.
+
+**B22. 🟢 `battle_narration.py:93-96` — removing from a list while looping over it**
+The classic. Demo it:
+
+```python
+nums = [1, 2, 2, 3]
+for n in nums:
+    if n == 2:
+        nums.remove(n)
+print(nums)        # a 2 survives — the loop skipped it
+```
+
+The intent of those lines is "move `!!` events to the end". Python's `sort` with a `key`
+function can express "falses first, trues last" in one line — look up how `sorted`
+treats booleans.
+
+**B23. 🟡 `battle_narration.py:4,113` — leftover state from the last battle**
+`last_kill_index` is a module-level global: it's never reset between battles, and
+`damage_events` restarts every round anyway (`battlesim.py:411`), so the index it
+remembers points into a list that no longer exists. Trace one full battle, then a second
+one, and write down what `damage_events[last_kill_index:]` actually slices each time.
+Then decide where this counter should *live* so each battle starts fresh (hint: a
+freshly-created-per-battle object already exists — you're holding it in `battle`).
+
+**B24. 🟢 `frontlines.py:24` — a parenthesis in the wrong place**
+`max(round(melee_num + ranged_num) / 4, 10*team.formation_bonus)`. Why would anyone
+`round()` a sum of two ints? Compare in a REPL:
+
+```python
+round(7 + 2) / 4    # 2.25
+round((7 + 2) / 4)  # 2
+```
+
+Which did the author mean? (Look at the other branches of the same `if` for a vote.)
+
+**B25. 🟢 `levels.py:126` — a condition checked twice, a different one checked never**
+`unit.name not in HEROES and unit.name not in HEROES` — both sides are identical. Look
+at lines 132-133 for what the second check was probably meant to be.
+
+**B26. 🟢 `game.py:76-95` — parameters accepted, then ignored**
+`spend_gold` takes `allowed` and `nation` but read the body: is `allowed` used anywhere?
+And on line 87, is it `nation` or `ns.nation` being passed on? Unused parameters are
+lies the function tells its callers.
+
+**B27. 🟢 `battlesim.py` — type hints that mislead**
+`check_dead` declares `-> tuple[set, set]` but returns `None`. `attack` declares
+`-> tuple[int, set, set]` but returns an `int`. `melee_attack` declares a 5-tuple,
+returns a bool. A wrong hint is worse than no hint — the reader trusts it and gets
+burned. Audit each: fix the hint or fix the return, but make them agree.
+
+**B28. 🟡 `battlesim.py:409` — battles that can never end**
+The loop only exits when a team is empty. Two all-ranged armies attack only when
+`round_num % 4 == 1`... and the stalemate detector is commented out
+(`battlesim.py:463-466`). Design exercise: pick a guard (max rounds? N rounds with no
+deaths?), decide what the function should *return* in that case, and make every caller
+handle the new outcome. That last part is the real work — search for everyone who
+unpacks the result.
 
 ---
 
-## Part 3: Smaller cleanups
+## Part 3: Smaller style notes (quick, satisfying fixes)
 
-- **Naming:** `crea_asbly` → `creatures` or `assembly`; `healC` → `heal_team`; `fred` (`nations.py:45`) → `value_multipliers`; `hi = Team_Pick(...)` (`team_ui.py:811`) → `app`; `Chokepoint` (parameter) → `chokepoint`; `ability_runner(..., dict, ...)` shadows the builtin `dict` (`abilities.py:65`); `rond` → `round_num`; `tagger`'s body is indented 8 spaces (`monster.py:7`).
-- **`setup_ability`** (`abilities.py:53-62`) returns a 2-tuple or 3-tuple depending on kwargs — split into `get_unit_level(unit, ability)` and let each ability fetch from attacker or target explicitly. Half the ability functions discard one element of the tuple with `_` already.
-- **`TeamState`** (`battlesim.py:31-44`) is a `@dataclass` *and* defines a manual `__init__` that duplicates the fields — delete the `__init__`; `field(default_factory=list)` already handles `damages`.
-- **`team_ui.py:256-273`** — class-level attributes (`team`, `tot`, `cur`, `rem`, `selected`...) are evaluated at class-creation time and then shadowed in `__init__`; delete the class-level versions (ruff flags these as mutable class attrs too).
-- **Dead code:** `battledict` duplicated logic in `game.py:286`; commented-out plot panels (`battleplotting.py:115-123`); `team_num_to_round_print` (`battlesim.py:58`) is unused; `prioritized_targets` copies sets three times per call (`abilities.py:6-8` — `front.copy()` inside the generator is re-evaluated per element); `UNIT_TAGS`'s bottom half (`army_bonuses.py:113-139`) is aspirational and unused.
-- **`tagger`** (`monster.py:7`) lowercases `base_name` eight times; compute `name = unit.base_name.lower()` once, and consider a data-driven `TAG_RULES = [("spear", "spearman"), ...]` list.
-- **`from_dict`/`to_dict`** (`monster.py:126-220`) — the field-by-field mapping is mostly mechanical renames (`aainherits`→`inherits`, `abilities`→`base_abilities`). A small `FIELD_MAP` dict plus dict comprehension halves it, and guarantees the two stay in sync (today `to_dict` hardcodes `"xp": 1` and resets `attacked`, which looks intentional-ish but is undocumented).
-- **Type hints:** `dict[str:int]` (`crea_asbly.py:16`) should be `dict[str, int]`; `test_team` is annotated `-> Monster` but returns an int.
-- **Ruff:** 11 outstanding findings (`ruff check .`), mostly the mutable-class-attribute issue above plus two auto-fixables — worth wiring into a pre-commit hook since you already run ruff by hand (commit "ruff").
+- **Names tell the reader what things are — these don't:** `fred` (`nations.py:45`) holds
+  value multipliers; `hi` (`team_ui.py:811`) is the app; `crea_asbly` is creature
+  assembly; `healC`... heals C? `rond` is a round number. Renaming is the cheapest
+  readability win there is (your editor's rename-symbol does it safely).
+- **`Chokepoint` (parameter) is capitalized like a class** — Python convention:
+  `lowercase_with_underscores` for variables/parameters, `CapWords` for classes. It
+  matters because readers use the capitalization as a *signal*.
+- **`ability_runner(..., dict, ...)`** (`abilities.py:65`) — a parameter named `dict`
+  shadows the builtin. Try calling `dict()` inside that function and watch the confusion.
+- **`setup_ability`** (`abilities.py:53-62`) returns a 2-tuple OR a 3-tuple depending on
+  kwargs — every caller must know which mode it's in (notice how many discard a value
+  with `_`). Two small single-purpose functions beat one shape-shifting one.
+- **`TeamState`** (`battlesim.py:31-44`) is a `@dataclass` that *also* hand-writes
+  `__init__` — the decorator's whole job, done twice. Read about
+  `field(default_factory=list)` (already used in `Monster`!) and delete the manual one.
+- **`team_ui.py:256-273`** — class-level attributes (`team`, `tot`, `cur`, `selected`...)
+  that `__init__` immediately shadows. Ruff flags these too. Learn the difference between
+  class attributes and instance attributes — it bites every Python programmer exactly once.
+- **Dead code rots:** the duplicated `battledict` (`game.py:286`), commented-out plot
+  panels (`battleplotting.py:115-123`), unused `team_num_to_round_print`
+  (`battlesim.py:58`), the unused bottom half of `UNIT_TAGS` (`army_bonuses.py:113-139`).
+  Delete it; git remembers.
+- **`prioritized_targets`** (`abilities.py:6-8`) — `front.copy()` *inside* a generator
+  expression runs again for every element. Copy once, before the loop. (Also ask: why
+  copy at all? What mutation is it defending against?)
+- **`tagger`** (`monster.py:7`) calls `unit.base_name.lower()` eight times — compute it
+  once. Then squint: the whole function is data pretending to be code. A list of
+  `("spear", "spearman")` pairs and one loop would let you add tags without writing ifs.
+  (Its body is also indented 8 spaces — reformat.)
+- **`from_dict`/`to_dict`** (`monster.py:126-220`) are long mechanical mirror images
+  that can drift apart (notice `to_dict` hardcodes `"xp": 1` — bug or intent? Document
+  whichever it is). A shared field-name mapping used by both halves keeps them honest.
+- **Type hints:** `dict[str:int]` (`crea_asbly.py:16`) — that's a *slice*, not a type;
+  the comma form is correct. `test_team` says `-> Monster` but returns a number.
+- **Ruff:** `ruff check .` reports 11 findings, 2 auto-fixable. You already run it by
+  hand (commit "ruff") — look up *pre-commit hooks* to make it automatic.
 
 ---
 
 ## Suggested order of attack
 
-1. **Fix the silent no-ops and crashes** (Part 2, items 1-11 especially) — small diffs, immediate gameplay impact. Item 11 (resistances bypassed) and R1 (ability writes vanish) will noticeably change balance once fixed, so do them before any rebalancing pass.
-2. **R1** (`add_ability`) — small, mechanical, removes a footgun forever.
-3. **R5 dedup + R8 layout** — low-risk deletions that shrink the codebase ~15% and make everything after easier.
-4. **R2 + R9** (pure engine + seeded RNG) — the big one; do it when you next touch the battle loop. It unlocks the todo.txt goals (stat prediction, mass balancing).
-5. **R3/R4/R6** opportunistically as you touch campaign code.
-6. **R7** when balance iteration gets painful.
+1. **Part 2 crashes (B1-B10)** — small, each is a 15-60 minute exercise, immediate payoff.
+2. **B11 and R1** — the two silent balance-breakers (resistances bypassed; ability writes
+   vanishing). Do these *before* any rebalancing pass, because fixing them changes the
+   game's real numbers.
+3. **R5 + R8** — deduplication and layout. Low-risk deletions; the codebase shrinks ~15%
+   and everything afterward gets easier.
+4. **R2 + R9** — pure engine + seeded randomness. The big one; schedule it. It unlocks
+   the todo.txt dream of predicting which stats matter.
+5. **R3 / R4 / R6** — do them opportunistically whenever you're already touching
+   campaign code.
+6. **R7** — when balance tweaking starts to feel painful, that's the signal.
+
+One last meta-tip: nearly every bug in Part 2 would have been caught by a 5-line test.
+Each time you fix one, write the test you wish had existed (in `tests/`, once they've
+escaped `__pycache__`). Future-you will high-five present-you.
