@@ -22,6 +22,8 @@ from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
 
+def smart_round(x):
+    return int(x) if x.is_integer() else x
 
 def team_ui(
     tot_value: int, tier2: list, current_team=None, nation="None", only_purchased=False
@@ -201,11 +203,13 @@ def team_ui(
 
                 return f"""Name: {m.display_name}
 Value: {m.value}
-Armor: {m.armor}
 Health: {m.health}
-Accuracy: {m.accuracy}
+Armor: {m.armor}
 Damage: {m.power}
+Accuracy: {m.accuracy}
 Attacks: {m.attacks}
+{("Weak To: " + m.weak_to) if m.weak_to else ""}
+{("Resistant To: " + m.resist) if m.resist else ""}
 Ranged: {m.ranged}
 Damage Type: {m.damage_type}
 
@@ -241,12 +245,16 @@ Abilities: {abilities}
             sample = units[0]
             return f"""Name: {sample.display_name}
 {"Former Name: " + sample.base_name if sample.name != sample.base_name else ""}
-Value: {sample.value}
-Armor: {sample.armor}
 Health: {sample.health}
-Accuracy: {sample.accuracy}
+Armor: {sample.armor}
 Damage: {sample.power}
+Accuracy: {sample.accuracy}
 Attacks: {sample.attacks}
+{("Weak To: " + sample.weak_to) if sample.weak_to else ""}
+{("Resistant To: " + sample.resist) if sample.resist else ""}
+Ranged: {sample.ranged}
+Damage Type: {sample.damage_type}
+Value: {sample.value}
 Level: {sample.level}
 Kills: {sample.kills}
 
@@ -401,19 +409,8 @@ Abilities: {abilities}
             for u in units:
                 raw = getattr(u, "abilities", {}) or {}
 
-                # old list format support
-                if isinstance(raw, list):
-                    for ability in raw:
-                        ability = str(ability)
-
-                        if ability not in ability_data:
-                            ability_data[ability] = {"count": 0, "total_level": 0}
-
-                        ability_data[ability]["count"] += 1
-                        ability_data[ability]["total_level"] += 1
-
                 # new dict format support
-                elif isinstance(raw, dict):
+                if isinstance(raw, dict):
                     for ability, level in raw.items():
                         ability = str(ability)
 
@@ -421,7 +418,7 @@ Abilities: {abilities}
                             ability_data[ability] = {"count": 0, "total_level": 0}
 
                         ability_data[ability]["count"] += 1
-                        ability_data[ability]["total_level"] += level
+                        ability_data[ability]["total_level"] += smart_round(level)
 
             # -----------------------------------
             # Build ability text
@@ -446,17 +443,21 @@ Abilities: {abilities}
                 abilities_str = "None"
 
             return f"""Name: {units[0].display_name}
-        Count: {count}
-        {f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
-        {"Avg " if count > 1 else " "}Health: {avg("health"):.1f}
-        {"Avg " if count > 1 else " "}Armor: {avg("armor"):.1f}
-        {"Avg " if count > 1 else " "}Damage: {avg("power"):.1f}
-        {"Avg " if count > 1 else " "}Accuracy: {avg("accuracy"):.1f}
-        {"Avg " if count > 1 else " "}Attacks: {avg("attacks"):.1f}
-        {"Avg " if count > 1 else " "}Kills: {avg("kills"):.1f}
-        {"Avg " if count > 1 else " "}Level: {avg("level"):.1f}
+    Count: {count}
+{f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
+{"Avg " if count > 1 else " "}Health: {avg("health"):.1f}
+{"Avg " if count > 1 else " "}Armor: {avg("armor"):.1f}
+{"Avg " if count > 1 else " "}Damage: {avg("power"):.1f}
+{"Avg " if count > 1 else " "}Accuracy: {avg("accuracy"):.1f}
+{"Avg " if count > 1 else " "}Attacks: {avg("attacks"):.1f}
+{("Weak To:" + units[0].weak_to) if units[0].weak_to else ""}
+{("Resistant To:" + units[0].resist) if units[0].resist else ""}
+Ranged: {units[0].ranged}
+Damage Type: {units[0].damage_type}
+{"Avg " if count > 1 else " "}Kills: {avg("kills"):.1f}
+{"Avg " if count > 1 else " "}Level: {avg("level"):.1f}
 
-        Abilities:
+Abilities:
 {abilities_str}
         """
 
