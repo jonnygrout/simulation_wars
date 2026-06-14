@@ -34,7 +34,7 @@ TRIALS = 12
 FRONTLINE_SUPPORT = {"MordorOrcSword": 1.5}
 
 
-def is_ranged(unit, full, list, nono):
+def is_ranged(unit, full, list, nono=[]):
     use = full[unit].get("ranged", False)
     if full[unit].get("final", False) is False or unit in nono:
         use = False
@@ -136,27 +136,10 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["Trebuchet", "IsengardBallista", "GondorianBow", "Bard"]
-    balanced_units = [
-    "TookBow",
-    "BandobrasTook",
-    "BlackNumenoreanBow",
-    "DunedainBow",
-    "DunedainCaptain",
-    "Beleg",
-    "GoblinBow",
-    "Trebuchet",
-    "GondorianBow",
-    "Bard",
-    "HaradrimBow",
-    "HighElfBow",
-    "Saruman",
-    "MordorOrcBow",
-    "MountainDwarfCrossbow",
-    "NumenoreanBow",
-]
+    test = ["AngmarHexer"]
+
     for unit in raw:
-        if not is_ranged(unit, full, test, balanced_units):
+        if not is_ranged(unit, full, test):
             continue
 
         print(f"\nBalancing ranged unit: {unit}...")

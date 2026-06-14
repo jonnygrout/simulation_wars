@@ -462,8 +462,8 @@ def final_battle(team):
             },
         )
         for _y in range(round(x/5)):
-            for _z in t2:
-                ls.level_up(x, 2, False)
+            for z in t2:
+                ls.level_up(z, 2, False)
         val = round(test_team(t2) / 10000, -1)
         team, t2 = battlesetup(team, 10, t2, 0, xp=0.5, narration=True)
         healC(team)

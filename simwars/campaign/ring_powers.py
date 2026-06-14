@@ -8,7 +8,7 @@ def ring_powers(team, stage, gold):
     if enhanced:
         unenhance(team)
     powers = [enhance, strengthen, greed, weaken, dwindle, allure, sicken, corrupt]
-    ring_power = random.randint(round(max(stage*1.1-2, 0)), round(min(stage*1.1+2, len(powers))))
+    ring_power = random.randint(round(min(max(stage*1.1-2, 0), len(powers)-2)), round(min(stage*1.1+2, len(powers)-1)))
     power = powers[ring_power]
     enhanced = True if power == enhance else False
     gold = round(gold)
@@ -62,17 +62,19 @@ def sicken(team, gold):
 
 def corrupt(team, gold):
     sort_team = sorted(team, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
-    corrupt_level = random.randint(len(sort_team)*0.75, len(sort_team)) - 1
+    corrupt_level = random.randint(round(len(sort_team)*0.75), len(sort_team)) - 1
     corrupted = sort_team[corrupt_level]
     input(f"The Ring has fuly corrupted {corrupted.display_name} and he has turned against you.")
     team.remove(corrupted)
-    ca.battlesetup(team, 0, corrupted, 0, plot=True, stat=True, xp=2, narration=True)
+    c_team = set()
+    c_team.add(corrupted)
+    ca.battlesetup(team, 0, c_team, 0, plot=True, stat=True, xp=2, narration=True)
     return gold
 
 
 def unenhance(team):
     for x in team:
-        if "fear" in x.abilities:
+        if "fear" in x.temp_abilities:
             x.temp_abilities["fear"] -= 1
             if x.temp_abilities["fear"] == 0:
                 del x.temp_abilities["fear"]

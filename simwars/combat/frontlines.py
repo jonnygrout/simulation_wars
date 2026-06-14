@@ -21,7 +21,7 @@ def frontnumbers(team, Chokepoint=None):
         num = max(round(ranged_num / 2.5), 15)*team.formation_bonus
 
     else:
-        num = max(round(melee_num + ranged_num) / 4, 10*team.formation_bonus)
+        num = max(round(melee_num + ranged_num) / 4, 10)*team.formation_bonus
     if Chokepoint and num > Chokepoint:
         num = Chokepoint
     return num

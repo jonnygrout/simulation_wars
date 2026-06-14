@@ -106,7 +106,7 @@ def damage(attacker, defender) -> int:
     return dam
 
 
-def check_dead(team: TeamState, guy=None) -> tuple[set, set]:
+def check_dead(team: TeamState, guy=None) -> None:
     if guy:
         team.units.discard(guy)
         team.frontline.discard(guy)
@@ -129,7 +129,7 @@ def attack(
     ranged: bool,
     battle: CombatStatus,
     ranged_size: int = 0,
-) -> tuple[int, set, set]:
+) -> int:
 
     randint = random.randint
     attacker.attacked = True
@@ -166,7 +166,7 @@ def attack(
             tdamage, a_team.dead, d_team.dead = apply_on_hit(
                 attacker,
                 defender,
-                attacker.power,
+                tdamage,
                 a_team,
                 d_team,
                 battle
@@ -215,7 +215,7 @@ def melee_attack(
     battle: CombatStatus,
     t1aa=False,
     t2aa=False,
-) -> tuple[list, list, set, set, False]:
+) -> bool:
     ext = 0
     valid1 = [
         x
@@ -421,7 +421,7 @@ def simulate_battle(
              team1, team2, minfront, Chokepoint
         )
         t1fl = team1.teamfn
-        t2fl = team1.teamfn
+        t2fl = team2.teamfn
         if battle.round_num % 4 == 1 and (team1.ranged or team2.ranged):
             ranged_team_attack(
                 team1,

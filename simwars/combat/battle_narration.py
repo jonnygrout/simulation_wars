@@ -2,7 +2,24 @@ from collections import Counter, defaultdict
 import random
 
 last_kill_index = 0
-
+HEROES = [
+    "Húrin Thalion Lord of Dor-lómin",
+    "Túrin Turambar Lord of Dor-Cúarthol",
+    "Beleg Strongbow",
+    "King Fingolfin of the Noldor",
+    "Glorfindel Golden-Flower",
+    "Gil-galad",
+    "Durin the Deathless",
+    "Eorl the Young",
+    "Helm Hammerhand",
+    "Thorin Oakenshield",
+    "Witch-King of Angmar",
+    "Aragorn Telcontar",
+    "Legolas Greenleaf",
+    "King Thranduil of Mirkwood",
+    "Fangorn",
+    "Grond",
+]
 
 def summarize_round(
     rond: int,
@@ -13,7 +30,7 @@ def summarize_round(
     damage_events: list,
     round_logs,
 ):
-    global last_kill_index
+    global last_kill_index, HEROES
     """
     Creates cinematic narration for a battle round.
 
@@ -90,7 +107,7 @@ def summarize_round(
     # -------------------------------------------------
     # ABILITIES
     # -------------------------------------------------
-    for x in events:
+    for x in events.copy():
         if "!!" in x:
             events.remove(x)
             events.append(x)
@@ -169,7 +186,7 @@ def summarize_round(
     ]
 
     for dead in list(team1_dead) + list(team2_dead):
-        if any(k in dead.display_name for k in important_keywords):
+        if any(k in dead.display_name for k in important_keywords+HEROES):
             killer = None
 
             for e in damage_events:
@@ -245,6 +262,7 @@ def narration_line_count(rounds):
 
 
 def build_narrative(round_logs, total_rounds):
+    global last_kill_index
     """
     Combines many round events into fewer narrative summaries.
     """
@@ -285,6 +303,8 @@ def build_narrative(round_logs, total_rounds):
             final_lines.append(f"Round {start}: {text}")
         else:
             final_lines.append(f"Rounds {start}-{end}: {text}")
+            
+    last_kill_index = 0
 
     return final_lines
 

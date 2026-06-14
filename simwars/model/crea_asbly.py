@@ -76,7 +76,7 @@ def battlesetup(
         available_tiers = [x for x in available_tiers if x not in forbidden]
 
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation)
+        new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation, only_purchased=True)
         if army_bonuses and not total_team_army_bonus:
             apply_army_bonuses(new_units)
         team1 |= new_units
@@ -89,12 +89,12 @@ def battlesetup(
             team1_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
 
     if team2v != 0:
-        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
+        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True)
         if army_bonuses and not total_team_army_bonus:
             apply_army_bonuses(new_units)
         team2 |= new_units
         if set_formations:
-            team2_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
+            team2_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
 
     if total_team_army_bonus:
         apply_army_bonuses(team1)

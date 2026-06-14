@@ -20,11 +20,13 @@ def team_recover() -> set[Monster]:
         return set()
 
 def tribes_tension(team, tension_multiplier) -> set[Monster]:
+    if not team:
+        return None
     tension_level = 0
     tier2s = {x.inherits for x in team}
     tension_level += len(tier2s)
     tension_level *= 1.5 if any(True for x in tier2s if x in GOOD) and any(True for x in tier2s if x in EVIL) else 1
-    tension_level *= 1 + 0.18*len(cre_dict[x.inherits]["aainherits"] for x in team)
+    tension_level *= 1 + 0.18*len([cre_dict[x.inherits]["aainherits"] for x in team if cre_dict[x.inherits].get("aainherits", False)])
     tension_level *= tension_multiplier
     tension_level = random.randint(round(tension_level*0.8), round(tension_level*1.2))
     command = 0
@@ -35,7 +37,7 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     tension_level -= command
     tension_level = max(round(tension_level), 0)
     hurt = [] if tension_level <= 0 else random.sample(list(team), tension_level)
-    offended = [] if round(tension_level/3) <= 0 else random.sample(list(team), round(tension_level/3))
+    offended = [] if round(tension_level/3) <= 0 else random.sample(list(team), min(round(tension_level/3), len(team)))
     for x in hurt:
         x.health = round(x.health*0.7)
         if x.health <= 0:

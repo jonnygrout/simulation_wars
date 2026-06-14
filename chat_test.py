@@ -224,7 +224,7 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["Boromir"]
+    TEST_SELECTION = ['EntCaptain', 'Ent', 'Huorn', 'HaradrimMumakil', 'RingwraithCaptain', 'NazgulMounted', 'Nazgul', 'MorgulKnight', 'MorgulStalker']
 #"BlackGuard", "KhazadHearthguard", "IronHillsPikeman", "Nazgul", "NazgulMounted", "FellBeast", "GreatEagle", "Ent", "Huorn", "EntCaptain", "SwanKnight", "Thranduil"
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 

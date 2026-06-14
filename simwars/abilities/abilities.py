@@ -295,7 +295,7 @@ def reincarnate(ctx):
 
 @on_kill("defender:terror")
 def terror(ctx):
-    _attacker, target, terror_level = setup_ability(ctx, "terror")
+    _attacker, target, terror_level = setup_ability(ctx, "terror", defender=True)
     max_targets = 2 + terror_level * 3 + target.synergies["mass_control_bonus"] + target.synergies["death_terror_bonus"]
     for i, unit in enumerate(ctx.friendly_team):
         if i >= max_targets:
@@ -328,7 +328,7 @@ def explode(ctx):
 
         if i >= hit_total:
             break
-
+        dam_count += 1
         damage_unit(target, unit, damage, ctx, False, True)
 
         if unit.health <= 0:
@@ -560,7 +560,10 @@ def revenge(ctx):
 @on_hit("assassinate")
 def assassinate_attack(ctx):
     attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
-    if target.value in [max([x.value for x in ctx.enemy_team]), max([x.value for x in ctx.enemy_front])]:
+    front_max = max((x.value for x in ctx.enemy_front), default=None)
+    team_max = max((x.value for x in ctx.enemy_team), default=None)
+
+    if target.value == front_max or target.value == team_max:
         ctx.value = round(
             ctx.value * (1 + assassinate_level / 8 + attacker.synergies["priority_damage_bonus"]) + attacker.synergies["assassin_crit_bonus"],
             1,
@@ -636,7 +639,7 @@ def disengage(ctx):
 @on_turn_start("warcry")
 def warcry(ctx):
     unit, warcry_level = setup_ability(ctx, "warcry", unit=ctx.unit)
-    if ctx.round % (4-unit.synergies["command_bonus"]) == 1:
+    if ctx.round % max(4-unit.synergies["command_bonus"], 1) == 1:
         total_units = round(warcry_level*2.2)
         for i, x in enumerate(ctx.friendly_team):
             if i == total_units:
@@ -646,7 +649,7 @@ def warcry(ctx):
             x.attack_counter += 1 + unit.synergies["frontline_buff_bonus"]
             if warcry_level >= 2:
                 x.stunned_duration = max(x.stunned_duration - 1, 0)
-        if i != 0:
+        if total_units != 0:
             add_event(
                 ctx.round_logs,
                 ctx.round,
@@ -681,7 +684,7 @@ def shieldwall(ctx):
 def fortify(ctx):
     unit, fortify_level = setup_ability(ctx, "fortify", unit=ctx.unit)
     was = unit.armor
-    if ctx.round % round(9 - fortify_level) == 0:
+    if ctx.round % max(round(9 - fortify_level), 1) == 0:
         unit.armor += 1 + round(fortify_level / 9.5)
     unit.armor = min(was, unit.max_armor+fortify_level*1.5)
 
@@ -691,7 +694,7 @@ def banner(ctx):
     unit, banner_level = setup_ability(ctx, "banner", unit=ctx.unit)
     total_units = banner_level*3
 
-    if ctx.round % round(8 - banner_level) == 0:
+    if ctx.round % max(round(8 - banner_level), 1) == 0:
 
         for i, ally in enumerate(ctx.friendly_team):
             if ally == unit:

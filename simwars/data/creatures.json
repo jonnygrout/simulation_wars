@@ -2069,7 +2069,7 @@
         "armor": 14,
         "health": 26,
         "abilities": {
-            "lifesteal": 2,
+            "lifesteal": 1.5,
             "armor_break": 2,
             "terror": 1,
             "unyielding": 1,
@@ -2086,7 +2086,8 @@
             "stab",
             "slash",
             "necrotic"
-        ]
+        ],
+        "weak_to": ["fire"]
     },
     "RingwraithCaptain": {
         "aainherits": "Ringwraith",

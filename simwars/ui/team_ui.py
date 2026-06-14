@@ -24,7 +24,7 @@ from collections import Counter
 
 
 def team_ui(
-    tot_value: int, tier2: list, current_team=None, nation="None"
+    tot_value: int, tier2: list, current_team=None, nation="None", only_purchased=False
 ) -> tuple[set[Monster], int]:
 
     def get_faction_color(cre_key):
@@ -823,5 +823,7 @@ Abilities: {abilities}
     # FINAL army = old + new
     final_team = set(current_team) if current_team else set()
     final_team.update(new_units)
+    if only_purchased:
+        return new_units, remaining_gold
 
     return final_team, remaining_gold

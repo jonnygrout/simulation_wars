@@ -31,7 +31,7 @@ def remove_accents(text):
     normalized = unicodedata.normalize("NFKD", text)
     return "".join(c for c in normalized if not unicodedata.combining(c))
 
-@dataclass
+@dataclass(eq=False)
 class Monster:
     inherits: str
     name: str
@@ -98,6 +98,15 @@ class Monster:
 
         return dict(merged)
 
+    def add_ability(self, name, value=1, temporary=False):
+        target = self.temp_abilities if temporary else self._abilities
+        target[name] = target.get(name, 0) + value
+
+        self._refresh_post_ability_change()
+
+    def _refresh_post_ability_change(self):
+        self.synergies = get_synergy_bonus(self.abilities)
+
     def __post_init__(self):
 
         self.value = round(self.value, -1)
@@ -153,9 +162,6 @@ class Monster:
             front_first=data.get("front_first", 0),
         )
 
-    def __hash__(self):
-        return id(self)
-
     def __repr__(self):
         return self.display_name or self.name
 
@@ -185,10 +191,6 @@ class Monster:
             + self.abilities.get("cleave", 0) * 50
             + self.abilities.get("splash", 0) * 50
         )
-
-    @abilities.setter
-    def abilities(self, value):
-        self.base_abilities = value
 
     def to_dict(self):
         return {

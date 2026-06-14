@@ -7,16 +7,15 @@ import json
 from simwars.model.team_functions import team_recover, tribes_tension, flanking, testudo, wedge, square, regular, formation_explanations
 import random
 from simwars.campaign.ring_powers import ring_powers
+from simwars.model.army_bonuses import apply_army_bonuses
 
 def set_attack_order(team):
-    creatures = {x.name for x in team}
-    for x in creatures:
-        value = input(f"Would you like to make the {x}s attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
+    for x in team:
+        value = input(f"Would you like to make the {x.name}s attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
         if value == "":
             value = 0
         else:
-            if isinstance(value, int):
-                x.front_first = int(value)
+            x.front_first = int(value)
 
 def store_team(team):
     team_dict = [x.to_dict() for x in team]
@@ -73,7 +72,7 @@ def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_c
     return new_team
 
 
-def spend_gold(player_team, gold, allowed=None, nation=None, anti_aligned=None):
+def spend_gold(player_team, gold, allowed=None, anti_aligned=None):
     if allowed is None:
         allowed = []
     if anti_aligned is None:
@@ -82,10 +81,11 @@ def spend_gold(player_team, gold, allowed=None, nation=None, anti_aligned=None):
         nation = ns.nation
     print("\n=== SHOP ===")
     print(f"You have {gold} gold.")
-    available_tiers = [x for x in tier2 if x not in anti_aligned]
+    available_tiers = [x for x in tier2 if x not in anti_aligned and x in allowed]
     new_units, remaining_gold = ca.team_ui(
-        gold, available_tiers, current_team=player_team, nation=ns.nation
+        gold, available_tiers, current_team=player_team, nation=ns.nation, only_purchased=True
     )
+    apply_army_bonuses(new_units)
     spent = gold - remaining_gold
     gold = remaining_gold
 
@@ -99,7 +99,7 @@ def heal_army(team, dif, bonus=False):
     for x in team:
         lost = x.max_health - x.health
         x.health += round(lost * 0.7-dif/8) if not bonus else round(lost * 0.9-dif/8)
-        return None
+    return None
 
 
 def reward_player(player_team, gold, reward, nation="None"):
@@ -115,7 +115,7 @@ def reward_player(player_team, gold, reward, nation="None"):
         spend = input("Spend gold now? (y/n): ")
         if spend.lower() == "y":
             player_team, gold = spend_gold(
-                player_team, gold, nation=nation, anti_aligned=ns.anti_alignment
+                player_team, gold, anti_aligned=ns.anti_alignment
             )
 
     return player_team, gold
@@ -172,10 +172,6 @@ def campaign():
 
     ring = input("Do you want to bring the ring (y/n)? ")
     ring = True if ring == "y" else False
-    if ring == "y":
-        ring = True
-    else:
-        ring = False
 
     team_name = input("Name your army: ")
     if team_name == "saved army":
@@ -194,14 +190,14 @@ def campaign():
     else:
         print("\nBuild your starting army:")
         player_team, gold = spend_gold(
-            player_team, gold, tier2, nation=nation, anti_aligned=ns.anti_alignment
+            player_team, gold, tier2, anti_aligned=ns.anti_alignment
         )
 
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
             set_attack_order(player_team)
-            if region_name == "Mirkwood" and all(True for x in player_team if "Goblin" in x.base_name or x.is_hero):
+            if region_name == "Mirkwood" and all(("Goblin" in x.base_name or x.is_hero) for x in player_team):
                 ns.goblin_buffs()
 
             formation = input("What kind of formation do you want to have: flanking, testudo, wedge, or square (?)? ")

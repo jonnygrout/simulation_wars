@@ -123,7 +123,7 @@ def namer(unit, print_text=True):
             )
         return
 
-    if unit.level == 20 and unit.name not in HEROES and unit.name not in HEROES:
+    if unit.level == 20 and unit.name not in HEROES and not unit.is_hero:
         unit.name = random.choice(names.get(remove_accents(unit.inherits), names["GENERIC_NAMES"]))
         unit.display_name = prefix[unit.level] + " " + unit.name
         if print_text:
@@ -208,9 +208,9 @@ def level_up(unit, num_unit: int, print_text=True):
                 if ability_level >= ability_prices[x] > maxv:
                     can_choose = x
             if can_choose in unit.abilities:
-                unit.abilities[can_choose] += 1
+                unit.add_ability(can_choose, 1)
             else:
-                unit.abilities[can_choose] = 1
+                unit.add_ability("crit", 1)
                 unit.synergies = get_synergy_bonus(unit)
         elif print_text:
             # custom choose
