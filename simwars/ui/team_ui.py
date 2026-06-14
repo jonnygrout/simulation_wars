@@ -146,6 +146,9 @@ def team_ui(
         lines = [", ".join(parts[i : i + 2]) for i in range(0, len(parts), 2)]
 
         return "\n".join(lines)
+    
+    def format_resist(resist:list):
+        lines = [", ".join(resist)]
 
     def remove_cretures(cre, team, cur):
         cur -= team[cre] * round(cre_dict[cre]["value"], -1)
@@ -207,9 +210,9 @@ Health: {m.health}
 Armor: {m.armor}
 Damage: {m.power}
 Accuracy: {m.accuracy}
-Attacks: {m.attacks} {("\nWeak To: " + m.weak_to) if m.weak_to else ""} {("\nResistant To: " + m.resist) if m.resist else ""}
+Attacks: {m.attacks} {("\nWeak To: " + ", ".join(m.weak_to)) if m.weak_to else ""} {("\nResistant To: " + ", ".join(m.resist)) if m.resist else ""}
 Ranged: {m.ranged}
-Damage Type: {m.damage_type[0]}
+Damage Type: {m.damage_type}
 
 Abilities: {abilities}
 """
@@ -248,9 +251,9 @@ Health: {sample.health}
 Armor: {sample.armor}
 Damage: {sample.power}
 Accuracy: {sample.accuracy}
-Attacks: {sample.attacks} {("\nWeak To: " + sample.weak_to) if sample.weak_to else ""} {("\nResistant To: " + sample.resist) if sample.resist else ""}
+Attacks: {sample.attacks} {("\nWeak To: " + ", ".join(sample.weak_to)) if sample.weak_to else ""} {("\nResistant To: " + ", ".join(sample.resist)) if sample.resist else ""}
 Ranged: {sample.ranged}
-Damage Type: {sample.damage_type[0]}
+Damage Type: {sample.damage_type}
 
 Level: {sample.level}
 Kills: {sample.kills}
@@ -442,15 +445,15 @@ Abilities: {abilities}
             return f"""Name: {units[0].display_name}
     Count: {count}
 {f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
-{"Avg " if count > 1 else " "}Health: {avg("health"):.1f}
-{"Avg " if count > 1 else " "}Armor: {avg("armor"):.1f}
-{"Avg " if count > 1 else " "}Damage: {avg("power"):.1f}
-{"Avg " if count > 1 else " "}Accuracy: {avg("accuracy"):.1f}
-{"Avg " if count > 1 else " "}Attacks: {avg("attacks"):.1f} {("Weak To:" + units[0].weak_to) if units[0].weak_to else ""} {("Resistant To:" + units[0].resist) if units[0].resist else ""}
+{"Avg " if count > 1 else ""}Health: {avg("health"):.1f}
+{"Avg " if count > 1 else ""}Armor: {avg("armor"):.1f}
+{"Avg " if count > 1 else ""}Damage: {avg("power"):.1f}
+{"Avg " if count > 1 else ""}Accuracy: {avg("accuracy"):.1f}
+{"Avg " if count > 1 else ""}Attacks: {avg("attacks"):.1f} {("\nWeak To:" + ", ".join(units[0].weak_to)) if units[0].weak_to else ""} {("\nResistant To:" + ", ".join(units[0].resist)) if units[0].resist else ""}
 Ranged: {units[0].ranged}
-Damage Type: {units[0].damage_type[0]}
-{"Avg " if count > 1 else " "}Kills: {avg("kills"):.1f}
-{"Avg " if count > 1 else " "}Level: {avg("level"):.1f}
+Damage Type: {units[0].damage_type}
+{"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
+{"Avg " if count > 1 else ""}Level: {avg("level"):.1f}
 
 Abilities:
 {abilities_str}

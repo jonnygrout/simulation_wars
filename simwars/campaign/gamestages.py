@@ -58,7 +58,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
     gold += extra_gold
 
     if reward_fn:
-        team, gold = reward_fn(team, gold, reward, ns.nation, list(set(rs.tier2)-set(forbidden)))
+        team, gold = reward_fn(team, gold, reward, list(set(rs.tier2)-set(forbidden)))
 
     # NEW: XP reward
     reward_xp(team, enemy_team, 1-((difficulty-1)/8))
