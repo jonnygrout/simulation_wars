@@ -10,7 +10,11 @@ from simwars.campaign.ring_powers import ring_powers
 from simwars.model.army_bonuses import apply_army_bonuses
 
 def set_attack_order(team):
+    done = []
     for x in team:
+        if x.name in done:
+            continue
+        done.append(x.name)
         value = input(f"Would you like to make the {x.name}s attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
         if value == "":
             value = 0
@@ -52,7 +56,7 @@ def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_c
     sorted_units = sorted(team, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
 
     # top 25% are elites
-    elite_ratio = max(0.55 - stage_number * (0.035+((difficulty-1)/15)), 0.04-((difficulty-1)/100))
+    elite_ratio = max(0.55 - stage_number * (0.045+((difficulty-1)/15)), 0.04-((difficulty-1)/100))
     cutoff = max(1, int(len(sorted_units) * elite_ratio))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
@@ -77,8 +81,6 @@ def spend_gold(player_team, gold, allowed=None, anti_aligned=None):
         allowed = []
     if anti_aligned is None:
         anti_aligned = []
-    if nation is None:
-        nation = ns.nation
     print("\n=== SHOP ===")
     print(f"You have {gold} gold.")
     available_tiers = [x for x in tier2 if x not in anti_aligned and x in allowed]
@@ -230,12 +232,13 @@ def campaign():
                 stop = input("Would you like to stop your army to rest (y/n)? ")
                 if stop == "y":
                     stopped = True
-                tension = tension + 0.06 if not stopped else max(tension - 0.1, 1)
+                tension = tension + 0.05 if not stopped else max(tension - 0.1, 1)
 
                 # THIS is the only line that matters
                 player_team, gold = stage_func(player_team, gold, reward_player, difficulty, stopped, formation)
                 heal_army(player_team, difficulty, stopped)
-            tribes_tension(player_team, tension)
+                tribes_tension(player_team, tension)
+            tension *= 0.5
             player_team = carryover_elite(player_team, region_id, difficulty)
         except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")

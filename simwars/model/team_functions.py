@@ -26,14 +26,13 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     tier2s = {x.inherits for x in team}
     tension_level += len(tier2s)
     tension_level *= 1.5 if any(True for x in tier2s if x in GOOD) and any(True for x in tier2s if x in EVIL) else 1
-    tension_level *= 1 + 0.18*len([cre_dict[x.inherits]["aainherits"] for x in team if cre_dict[x.inherits].get("aainherits", False)])
+    tension_level *= 1 + 0.15*len([cre_dict[x.inherits]["aainherits"] for x in team if cre_dict[x.inherits].get("aainherits", False)])
     tension_level *= tension_multiplier
     tension_level = random.randint(round(tension_level*0.8), round(tension_level*1.2))
     command = 0
     for x in team:
         x_command = sum(x.abilities.get(y, 0) for y in commanding_abilities)
-        if x_command >= 3:
-            command += round(x_command/3, 2)
+        command += round(x_command/2.5, 2)
     tension_level -= command
     tension_level = max(round(tension_level), 0)
     hurt = [] if tension_level <= 0 else random.sample(list(team), tension_level)
