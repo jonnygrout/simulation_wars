@@ -19,3 +19,5 @@ ui for ability picking
 more unit tags
 ordering army (get to pick which units go on frontline first) ui
 make game army a class
+
+run chat_ranged_test and chat_test

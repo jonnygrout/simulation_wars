@@ -17,7 +17,7 @@ def tagger(unit):
             unit.tags.append("archer")
         if "crossbow" in unit.base_name.lower():
             unit.tags.append("crossbowman")
-        if "cavalry" in unit.base_name.lower() or "rider" in unit.base_name.lower() or "horse" in unit.base_name.lower():
+        if "cavalry" in unit.base_name.lower() or "rider" in unit.base_name.lower() or "horse" in unit.base_name.lower() or "kight" in unit.base_name.lower():
             if unit.ranged:
                 unit.tags.append("light cavalry")
             else:

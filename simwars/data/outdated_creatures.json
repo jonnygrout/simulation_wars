@@ -62,7 +62,7 @@
         "name": "Took Yeomen",
         "power": 4,
         "ranged": true,
-        "value": 411,
+        "value": 318,
         "damage_type": "stab",
         "abilities": {
             "warcry": 0.5,
@@ -79,7 +79,7 @@
         "health": 18,
         "name": "Bandobras Bullroarer Took",
         "power": 10,
-        "value": 661,
+        "value": 654,
         "abilities": {
             "warcry": 1.5,
             "banner": 1.5,
@@ -128,7 +128,7 @@
         "health": 30,
         "name": "Black N\u00famen\u00f3rean Captain",
         "power": 13,
-        "value": 1857,
+        "value": 4387,
         "abilities": {
             "hunter": 1,
             "formation_break": 1,
@@ -261,12 +261,13 @@
         "health": 34,
         "name": "Great Eagle",
         "power": 14,
-        "value": 1682,
+        "value": 2141,
         "abilities": {
             "disengage": 3,
             "hunter": 2,
             "focus": 1,
-            "formation_break": 1
+            "formation_break": 1,
+            "splash": 1
         }
     },
     "Aragorn": {
@@ -450,7 +451,7 @@
         "name": "King Fingolfin of the Noldor",
         "ranged": false,
         "power": 18,
-        "value": 25359,
+        "value": 24687,
         "abilities": {
             "focus": 1,
             "double_strike": 4,
@@ -496,52 +497,53 @@
     "Huorn": {
         "aainherits": "Ents",
         "accuracy": 8,
-        "armor": 11,
+        "armor": 10,
         "final": true,
-        "health": 40,
+        "health": 33,
         "name": "Huorn",
-        "power": 17,
+        "power": 16,
         "value": 1723,
         "abilities": {
-            "disengage": 2,
+            "disengage": 1,
             "fear": 2,
-            "chain_attack": 2,
-            "regenerate": 1
+            "chain_attack": 1,
+            "regenerate": 0.5
         }
     },
     "EntCaptain": {
         "aainherits": "Ents",
-        "armor": 11,
+        "armor": 13,
         "final": true,
-        "health": 51,
+        "health": 58,
         "name": "Fangorn",
         "value": 2745,
-        "power": 21,
+        "power": 25,
         "abilities": {
-            "regenerate": 1,
-            "cleave": 1,
+            "regenerate": 2,
+            "cleave": 2,
             "revenge": 1,
             "cripple": 1,
-            "formation_break": 1,
+            "formation_break": 2,
             "berserk": 1
         }
     },
     "Ents": {
         "aainherits": "Monster",
         "accuracy": 7,
-        "armor": 10,
+        "armor": 11,
         "damage_type": "smash",
         "final": false,
-        "health": 52,
+        "health": 55,
         "name": "Ents",
-        "power": 19,
+        "power": 22,
         "weak_to": [
             "fire"
         ],
         "abilities": {
             "regenerate": 1,
-            "cleave": 1,
-            "berserk": 1
+            "cleave": 1.5,
+            "berserk": 1,
+            "formation_break": 0.8
         },
         "value": 86
     },
@@ -549,19 +551,19 @@
         "aainherits": "BlackBeasts",
         "final": true,
         "name": "Fell Beast",
-        "armor": 9,
+        "armor": 10,
         "accuracy": 8,
-        "health": 32,
-        "power": 10,
-        "resist": [],
+        "health": 36,
+        "power": 11,
         "attacks": 1,
-        "value": 722,
+        "value": 2631,
         "abilities": {
             "fear": 2,
             "dread": 1,
-            "formation_break": 1,
+            "formation_break": 1.5,
             "focus": 1,
-            "splash": 2
+            "splash": 2,
+            "terror": 1
         }
     },
     "Goblin": {
@@ -639,22 +641,22 @@
     },
     "Boromir": {
         "aainherits": "Gondorian",
-        "accuracy": 11,
-        "armor": 17,
-        "attacks": 3,
+        "abilities": {
+            "banner": 2,
+            "block": 2,
+            "fear": 1,
+            "revenge": 1,
+            "shieldwall": 2,
+            "warcry": 3
+        },
+        "accuracy": 10,
+        "armor": 16,
+        "attacks": 2,
         "final": true,
-        "health": 52,
+        "health": 45,
         "name": "Boromir Captain of the White Tower",
         "power": 15,
-        "value": 9235,
-        "abilities": {
-            "warcry": 4,
-            "shieldwall": 2,
-            "block": 2,
-            "revenge": 2,
-            "banner": 2,
-            "fear": 1
-        }
+        "value": 9235
     },
     "Trebuchet": {
         "aainherits": "Gondorian",
@@ -666,10 +668,10 @@
         "health": 20,
         "name": "Trebuchet",
         "power": 25,
-        "value": 11090,
+        "value": 5273,
         "abilities": {
-            "splash": 3,
-            "formation_break": 2,
+            "splash": 2,
+            "formation_break": 1,
             "cripple": 2
         }
     },
@@ -712,7 +714,7 @@
     },
     "GondorianBow": {
         "aainherits": "Gondorian",
-        "accuracy": 3,
+        "accuracy": 2.5,
         "armor": 8,
         "damage_type": "stab",
         "final": true,
@@ -720,7 +722,7 @@
         "name": "Gondorian Archer",
         "power": 4,
         "ranged": true,
-        "value": 450
+        "value": 246
     },
     "GondorianCitadelGuard": {
         "aainherits": "Gondorian",
@@ -802,7 +804,7 @@
     "Bard": {
         "aainherits": "Southrons",
         "name": "Bard the Bowman",
-        "value": 1858,
+        "value": 1617,
         "final": true,
         "ranged": true,
         "damage_type": "stab",
@@ -812,14 +814,16 @@
         "health": 18,
         "power": 15,
         "abilities": {
-            "armor_break": 2,
+            "armor_break": 3,
             "headhunter": 1,
             "banner": 2,
-            "chain_attack": 1,
+            "chain_attack": 2,
             "cripple": 1,
-            "crit": 3,
+            "crit": 4,
             "focus": 1,
-            "stun": 2
+            "stun": 2,
+            "pierce": 3,
+            "slow": 1
         }
     },
     "CorsairReaver": {
@@ -1347,8 +1351,8 @@
         "damage_type": "stab",
         "value": 1230,
         "abilities": {
-            "shieldwall": 3,
-            "block": 3,
+            "shieldwall": 2,
+            "block": 1,
             "unyielding": 1
         }
     },
@@ -1358,15 +1362,15 @@
         "armor": 18,
         "attacks": 2,
         "final": true,
-        "health": 28,
+        "health": 26,
         "name": "Khazad Hearthguard",
         "power": 11,
         "value": 2759,
         "abilities": {
             "shieldwall": 2,
-            "block": 3,
+            "block": 2,
             "revenge": 1,
-            "unyielding": 2
+            "unyielding": 1
         }
     },
     "MountainDwarfAxe": {
@@ -1528,23 +1532,25 @@
         "aainherits": "Ringwraith",
         "final": true,
         "name": "Nazg\u00fbl",
-        "value": 1272
+        "value": 4591
     },
     "NazgulMounted": {
         "aainherits": "Ringwraith",
         "final": true,
         "name": "Mounted Nazg\u00fbl",
-        "health": 31,
-        "power": 12,
-        "value": 3684,
+        "health": 32,
+        "power": 14,
+        "value": 6639,
         "abilities": {
-            "lifesteal": 1,
-            "fear": 1,
+            "lifesteal": 2,
+            "fear": 2,
             "unyielding": 1,
             "headhunter": 0.5,
             "formation_break": 2,
             "focus": 1,
-            "splash": 1
+            "splash": 1.5,
+            "dread": 1,
+            "terror": 2
         }
     },
     "Numenorean": {
@@ -1636,19 +1642,18 @@
     "RingwraithCaptain": {
         "aainherits": "Ringwraith",
         "accuracy": 10,
-        "armor": 13,
-        "attacks": 3,
+        "armor": 11,
         "final": true,
-        "health": 33,
+        "health": 26,
         "name": "Witch-King of Angmar",
-        "power": 10,
-        "value": 300761,
+        "power": 9,
+        "value": 163741,
         "abilities": {
-            "lifesteal": 1,
+            "lifesteal": 2,
             "terror": 1,
-            "fear": 1,
+            "fear": 2,
             "dread": 1,
-            "formation_break": 1
+            "formation_break": 2
         }
     },
     "Ringwraith": {
@@ -1658,9 +1663,9 @@
         "attacks": 2,
         "damage_type": "necrotic",
         "final": false,
-        "health": 22,
+        "health": 26,
         "name": "Ringwraith",
-        "power": 11,
+        "power": 12,
         "resist": [
             "smash",
             "stab",
@@ -1668,11 +1673,13 @@
             "necrotic"
         ],
         "abilities": {
-            "lifesteal": 1,
-            "armor_break": 1,
+            "lifesteal": 2,
+            "armor_break": 2,
             "terror": 1,
             "unyielding": 1,
-            "duelist": 1
+            "duelist": 1,
+            "dread": 0.8,
+            "cripple": 1.5
         },
         "value": 57
     },
@@ -1760,15 +1767,14 @@
         "armor": 18,
         "attacks": 2,
         "final": true,
-        "health": 30,
+        "health": 15,
         "name": "Black Guard of Barad-d\u00fbr",
         "power": 14,
         "value": 4694,
         "abilities": {
             "fear": 2,
             "dread": 1,
-            "block": 1,
-            "formation_break": 2
+            "block": 1
         }
     },
     "AngmarHexer": {
@@ -1856,7 +1862,7 @@
         "health": 14,
         "power": 10,
         "name": "Oathbound Death Rider",
-        "value": 485,
+        "value": 531,
         "abilities": {
             "crit": 1,
             "berserk": 2,
@@ -1884,18 +1890,20 @@
     },
     "SwanKnight": {
         "aainherits": "Gondorian",
-        "accuracy": 5,
+        "accuracy": 6,
         "armor": 13,
         "attacks": 2,
         "final": true,
-        "health": 17,
+        "health": 18,
         "name": "Swan Knight of Dol Amroth",
-        "power": 9,
+        "power": 10,
         "value": 503,
         "abilities": {
             "crit": 1,
-            "stun": 1,
-            "focus": 1
+            "stun": 2,
+            "focus": 1,
+            "charge": 1,
+            "block": 1
         }
     },
     "Eorlingas": {
@@ -2050,12 +2058,11 @@
         "final": true,
         "health": 26,
         "name": "Isengard Ballista",
-        "power": 30,
+        "power": 25,
         "ranged": true,
-        "value": 15637,
+        "value": 8062,
         "abilities": {
-            "pierce": 4,
-            "formation_break": 2,
+            "pierce": 3,
             "cripple": 2
         }
     },
@@ -2279,21 +2286,23 @@
     },
     "Thranduil": {
         "aainherits": "WoodElf",
-        "accuracy": 11,
+        "accuracy": 12,
         "armor": 15,
         "attacks": 3,
         "final": true,
-        "health": 28,
+        "health": 29,
         "name": "King Thranduil of Mirkwood",
-        "power": 8,
-        "value": 3457,
+        "power": 11,
+        "value": 3134,
         "ranged": false,
         "abilities": {
-            "pierce": 1,
-            "chain_attack": 2,
-            "hunter": 1,
+            "pierce": 2,
+            "chain_attack": 4,
+            "hunter": 2,
             "focus": 1,
-            "disengage": 1
+            "disengage": 1,
+            "banner": 2,
+            "block": 2
         }
     },
     "WoodElfCaptain": {

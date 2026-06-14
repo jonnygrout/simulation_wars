@@ -119,7 +119,7 @@ def evaluate_unit(raw, unit, full, baselines):
         if needed <= 0:
             continue
 
-        value = (base_n / needed) * base_value
+        value = (base_n / needed) * base_value * 1.6
         estimates.append(value)
 
     return sum(estimates) / len(estimates) if estimates else 0
@@ -136,7 +136,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["TookBow"]
+    test = ["Trebuchet", "IsengardBallista", "GondorianBow", "Bard"]
     balanced_units = [
     "TookBow",
     "BandobrasTook",
