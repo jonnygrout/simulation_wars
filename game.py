@@ -78,7 +78,7 @@ def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_c
 
 def spend_gold(player_team, gold, allowed=None, anti_aligned=None):
     if allowed is None:
-        allowed = []
+        allowed = tier2
     if anti_aligned is None:
         anti_aligned = []
     print("\n=== SHOP ===")
@@ -104,7 +104,9 @@ def heal_army(team, dif, bonus=False):
     return None
 
 
-def reward_player(player_team, gold, reward, nation="None"):
+def reward_player(player_team, gold, reward, forbidden=None):
+    if forbidden is None:
+        forbidden = []
     print(f"\nYou earned {reward} gold!")
     gold += reward
     upkeep_fee = round(
@@ -117,7 +119,7 @@ def reward_player(player_team, gold, reward, nation="None"):
         spend = input("Spend gold now? (y/n): ")
         if spend.lower() == "y":
             player_team, gold = spend_gold(
-                player_team, gold, anti_aligned=ns.anti_alignment
+                player_team, gold, anti_aligned=ns.anti_alignment, allowed=list(set(tier2)-set(forbidden))
             )
 
     return player_team, gold
@@ -134,7 +136,7 @@ def campaign():
     input("\nChoose a hero to lead your army")
 
     while True:
-        hero_set, _cash = ca.team_ui(round(80000/difficulty), tier2)
+        hero_set, _cash = ca.team_ui(round(15000/difficulty), tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -158,7 +160,7 @@ def campaign():
     tension = 1
     stopped = False
 
-    gold = round(10000/difficulty)
+    gold = round(5000/difficulty)
     nation = hero.inherits
     if cre_dict[hero.inherits]["aainherits"] in tier1:
         nation = cre_dict[hero.inherits]["aainherits"]

@@ -362,7 +362,6 @@ def simulate_battle(
     team_1: set,
     team_2: set,
     narration: bool = False,
-    Champion = None,
     stats: bool = True,
     sleep: bool = True,
     xp: int = 0,

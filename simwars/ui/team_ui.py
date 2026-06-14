@@ -209,7 +209,7 @@ Damage: {m.power}
 Accuracy: {m.accuracy}
 Attacks: {m.attacks} {("\nWeak To: " + m.weak_to) if m.weak_to else ""} {("\nResistant To: " + m.resist) if m.resist else ""}
 Ranged: {m.ranged}
-Damage Type: {m.damage_type}
+Damage Type: {m.damage_type[0]}
 
 Abilities: {abilities}
 """
@@ -250,7 +250,7 @@ Damage: {sample.power}
 Accuracy: {sample.accuracy}
 Attacks: {sample.attacks} {("\nWeak To: " + sample.weak_to) if sample.weak_to else ""} {("\nResistant To: " + sample.resist) if sample.resist else ""}
 Ranged: {sample.ranged}
-Damage Type: {sample.damage_type}
+Damage Type: {sample.damage_type[0]}
 
 Level: {sample.level}
 Kills: {sample.kills}
@@ -448,7 +448,7 @@ Abilities: {abilities}
 {"Avg " if count > 1 else " "}Accuracy: {avg("accuracy"):.1f}
 {"Avg " if count > 1 else " "}Attacks: {avg("attacks"):.1f} {("Weak To:" + units[0].weak_to) if units[0].weak_to else ""} {("Resistant To:" + units[0].resist) if units[0].resist else ""}
 Ranged: {units[0].ranged}
-Damage Type: {units[0].damage_type}
+Damage Type: {units[0].damage_type[0]}
 {"Avg " if count > 1 else " "}Kills: {avg("kills"):.1f}
 {"Avg " if count > 1 else " "}Level: {avg("level"):.1f}
 

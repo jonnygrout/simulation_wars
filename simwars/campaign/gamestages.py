@@ -13,7 +13,9 @@ def healC(team):
         x.reset_stats(0.4)
 
 
-def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formation=1, split_army=False):
+def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formation=1, split_army=False, forbidden=None):
+    if forbidden is None:
+        forbidden = []
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
@@ -39,6 +41,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
                     extended_stats=True,
                     team1_formation_bonus=formation,
                     army_bonuses=True)
+            
         team = first_wave | second_wave
 
     else:
@@ -55,7 +58,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
     gold += extra_gold
 
     if reward_fn:
-        team, gold = reward_fn(team, gold, reward, ns.nation)
+        team, gold = reward_fn(team, gold, reward, ns.nation, list(set(rs.tier2)-set(forbidden)))
 
     # NEW: XP reward
     reward_xp(team, enemy_team, 1-((difficulty-1)/8))
@@ -123,7 +126,8 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                 reward_fn,
                 difficulty,
                 split_army=surprised,
-                formation=formation_bonus
+                formation=formation_bonus,
+                forbidden=list(forbidden) + ns.anti_alignment
             )
 
         return stage
