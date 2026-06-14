@@ -89,7 +89,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 12
+        trials = 9
         for i in range(trials):
             total += simulate_once(
                 unit_a,
@@ -123,7 +123,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(10):
+    for _ in range(8):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -144,9 +144,11 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
 
 def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
+
     estimates = []
 
     for base_name, base_count in baselines:
+        print(f"  - vs {base_name}", end="")
         needed = solve_unit_value(
             base_name,
             unit,
@@ -161,7 +163,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 
         value = (base_count / needed) * raw_base[base_name]["value"]
         estimates.append(value)
-        print(f"  - vs {base_name} → value ≈ {round(value)}")
+        print(f" → value ≈ {round(value)}")
 
     return sum(estimates) / len(estimates) if estimates else 0
 
@@ -224,7 +226,7 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ['EntCaptain', 'Ent', 'Huorn', 'HaradrimMumakil', 'RingwraithCaptain', 'NazgulMounted', 'Nazgul', 'MorgulKnight', 'MorgulStalker']
+    TEST_SELECTION = ['RingwraithCaptain', 'NazgulMounted', 'Nazgul']
 #"BlackGuard", "KhazadHearthguard", "IronHillsPikeman", "Nazgul", "NazgulMounted", "FellBeast", "GreatEagle", "Ent", "Huorn", "EntCaptain", "SwanKnight", "Thranduil"
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
@@ -234,9 +236,9 @@ if __name__ == "__main__":
         ("MountainDwarfAxe", 3000),
         ("HillTroll", 1000),
         ("UrukHaiSpear", 3000),
-        ("NumenoreanSword", 2000),
+        ("NumenoreanSword", 1000),
         ("MordorOrcSword", 2000),
-        ("FellBeast", 2000)
+        ("FellBeast", 1000)
     ]
 
     results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines)

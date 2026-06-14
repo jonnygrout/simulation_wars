@@ -97,7 +97,7 @@ def damage(attacker, defender) -> int:
     dam = random.randint(min(round(attacker.power * 0.75), round(attacker.power)-1), max(round(attacker.power * 1.25), round(attacker.power)+1))
     # resistance and vurablility
     if attacker.damage_type in defender.resist:
-        dam = dam * 0.6
+        dam = dam * 0.7
     if attacker.damage_type in defender.weak_to:
         dam = dam * 1.5
     if defender.stunned:

@@ -345,6 +345,8 @@ def explode(ctx):
 @on_kill("dread")
 def dread(ctx):
     attacker, _target, dread_level = setup_ability(ctx, "dread")
+    if random.random() > dread_level/5:
+        return None
     max_targets = 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"]
     tot_hit = 0
     for i, x in enumerate(prioritized_targets(ctx.enemy_front, ctx.enemy_team)):
@@ -382,12 +384,12 @@ def hunter_attack(ctx):
 @on_hit("lifesteal")
 def lifesteal(ctx):
     attacker, target, lifesteal_level = setup_ability(ctx, "lifesteal")
-    if random.random() < lifesteal_level / 5.5:
-        mul = lifesteal_level / 7 + attacker.synergies["lifesteal_multiplier_bonus"]
+    if random.random() < lifesteal_level / 6.5:
+        mul = lifesteal_level / 8 + attacker.synergies["lifesteal_multiplier_bonus"]
         heal = int(min(ctx.value, target.health) * mul)
         heal += attacker.synergies["berserk_heal_bonus"]
         attacker.health = min(attacker.max_health, attacker.health + heal)
-        ctx.value -= min(min(round(max(heal / (lifesteal_level / 3), 1)), heal*2), ctx.value)
+        ctx.value -= min(min(round(max(heal / (lifesteal_level / 4), 1)), heal*2), ctx.value)
         if heal >= 10 or attacker.health - heal < 5:
             add_event(
                 ctx.round_logs,
@@ -434,9 +436,9 @@ def stun(ctx):
 @on_hit("defender:fear")
 def fear(ctx):
     attacker, target, fear_level = setup_ability(ctx, "fear", defender=True)
-    if random.random() < fear_level / 7 + target.synergies["control_chance_bonus"]:
+    if random.random() < fear_level / 7.5 + target.synergies["control_chance_bonus"]:
         attacker.stunned_duration = 1
-        ctx.value *= 0.9 - fear_level / 7.5
+        ctx.value *= 0.95 - fear_level / 8
 
 
 @on_hit("crit")
