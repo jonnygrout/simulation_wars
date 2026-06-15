@@ -29,18 +29,18 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
         if remaining_enemy:
             input("The rest of your warriors then charge, eager to avenge their fellows.")
             second_wave, remaining_enemy, gold, _trash = battlesetup(
-                    second_wave,
-                    gold,
-                    remaining_enemy,
-                    0,
-                    forbidden=[],
-                    xp=1,
-                    narration=True,
-                    nation=ns.nation,
-                    want_gold=True,
-                    extended_stats=True,
-                    team1_formation_bonus=formation,
-                    army_bonuses=True)
+                second_wave,
+                gold,
+                remaining_enemy,
+                0,
+                forbidden=[],
+                xp=1,
+                narration=True,
+                nation=ns.nation,
+                want_gold=True,
+                extended_stats=True,
+                team1_formation_bonus=formation,
+                total_team_army_bonus=True)
 
             
         team = first_wave | second_wave
@@ -116,8 +116,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                     want_gold=True,
                     extended_stats=True,
                     team1_formation_bonus=formation_bonus,
-                    army_bonuses= i!=0,
-                    total_team_army_bonus= i==0
+                    total_team_army_bonus= True
                 ),
                 fights[i],
                 team,

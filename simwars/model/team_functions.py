@@ -61,10 +61,7 @@ def testudo(team):
     print("Your army now will be resistant to ranged attack.")
     for x in team:
         if x.ranged is False and random.random() < 0.9:
-            if "deflect" in x.temp_abilities:
-                x.temp_abilities["deflect"] += 1
-            else:
-                x.temp_abilities["deflect"] = 1
+            x.add_ability("deflect", 1, temporary=True)
     return 0.95
 
 def wedge(team):

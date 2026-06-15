@@ -57,10 +57,12 @@ class Monster:
     temp_abilities: dict = field(default_factory=dict)
 
 
+
     # optional/default fields
     is_hero: bool = False
     display_name: str = ""
     base_name: str = ""
+    in_block: bool = False
 
     # runtime/combat fields
     attack_counter: int = 0
@@ -100,7 +102,15 @@ class Monster:
 
     def add_ability(self, name, value=1, temporary=False):
         target = self.temp_abilities if temporary else self._abilities
-        target[name] = target.get(name, 0) + value
+
+        if value > 0:
+            target[name] = target.get(name, 0) + value
+        else:
+            if name in target:
+                target[name] = target.get(name, 0) + value
+                if target[name] <= 0:
+                    del target[name]
+
 
         self._refresh_post_ability_change()
 
@@ -184,10 +194,10 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            29 * round(self.level**2.2)
-            + 54 * self.level
+            26 * round(self.level**2)
+            + 53 * self.level
             + 100
-            + round(self.value / 75)
+            + round(self.value / 70)
             + self.abilities.get("cleave", 0) * 50
             + self.abilities.get("splash", 0) * 50
         )

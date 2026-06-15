@@ -1,14 +1,6 @@
 from collections import Counter, defaultdict
 import random
 
-def ability_adder(unit, ability, value):
-    if ability in unit.temp_abilities:
-        unit.temp_abilities[ability] += value
-    else:
-        unit.temp_abilities[ability] = value
-
-# army_bonuses.py
-
 ARMY_BONUSES = {
     "spear block": {
         "requirements": {
@@ -36,7 +28,7 @@ ARMY_BONUSES = {
         "abilities": {
             "shieldwall": 1,
         },
-        "effect frequency": 0.25,
+        "effect frequency": 0.3,
         "ability frequency": 0.05
     },
     "archer_volley": {
@@ -165,14 +157,11 @@ def apply_army_bonuses(army):
                 if tag in unit.tags:
                     pools[tag].append(unit)
 
-        # --- track used units ---
-        used_units = set()
-
         # --- compute number of full formations ---
         num_formations = float("inf")
 
         for req_tag, req_count in bonus["requirements"].items():
-            available = [u for u in pools[req_tag] if u not in used_units]
+            available = [u for u in pools[req_tag] if u.in_block == False]
             num_formations = min(num_formations, len(available) // req_count)
 
         if num_formations == float("inf") or num_formations <= 0:
@@ -188,7 +177,7 @@ def apply_army_bonuses(army):
 
                 available = [
                     u for u in pools[req_tag]
-                    if u not in used_units
+                    if u.in_block == False
                 ]
 
                 selected = available[:req_count]
@@ -196,7 +185,7 @@ def apply_army_bonuses(army):
                 formation.extend(selected)
 
                 for u in selected:
-                    used_units.add(u)
+                    u.in_block = True
 
             # --- apply effects to formation ---
             for unit in formation:
@@ -212,4 +201,4 @@ def apply_army_bonuses(army):
 
                 for ability, level in bonus["abilities"].items():
                     if random.random() < bonus["ability frequency"]:
-                        ability_adder(unit, ability, level)
+                        unit.add_ability(ability, level, temporary=True)

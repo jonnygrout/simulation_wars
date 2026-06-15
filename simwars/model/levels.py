@@ -181,12 +181,11 @@ def level_up(unit, num_unit: int, print_text=True):
     if ability_gain_levels == 0:
         if unit.is_hero is True:
             hero_powers(unit)
-        pickable = app.ability_values
         with open(DATA_DIR / "faction_abilities.json") as cre_file:
             cant = json.load(cre_file)
         cant_pick = cant.get(unit.inherits, [])
-        pickable_abilities = copy.copy(pickable)
-        for x in pickable:
+        pickable_abilities = copy.copy(app.ability_values)
+        for x in app.ability_values:
             if x in cant_pick and x not in unit.abilities:
                 del pickable_abilities[x]
         ability_level = round(max(random.randint(0, 4) + unit.level * 3 + unit.value / 100, 7))
@@ -242,11 +241,7 @@ def level_up(unit, num_unit: int, print_text=True):
                     if save == "y":
                         LEVEL_UP_DEFAULTS[key] = ad_abi
             for x in ad_abi:
-                if x in unit.abilities:
-                    unit.abilities[x] += 1
-                else:
-                    unit.abilities[x] = 1
-                    unit.synergies = get_synergy_bonus(unit)
+                unit.add_ability(x)
 
     # 🔥 scaling (tweak later)
     if unit.ranged is False:

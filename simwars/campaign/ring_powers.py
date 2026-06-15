@@ -82,9 +82,4 @@ def corrupt(team, gold):
 
 def abilifier(team, ability, value):
     for x in team:
-        if ability in x.temp_abilities:
-            x.temp_abilities[ability] += value
-            if x.temp_abilities[ability] == 0:
-                del x.temp_abilities[ability]
-        elif value > 0:
-            x.temp_abilities[ability] = value
+        x.add_ability(ability, value, temporary=True)
