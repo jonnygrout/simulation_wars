@@ -1,26 +1,34 @@
 import random
 import simwars.model.crea_asbly as ca
 
-enhanced = False
+last = None
 
 def ring_powers(team, stage, gold):
-    global enhanced
-    if enhanced:
-        unenhance(team)
-    powers = [enhance, strengthen, greed, weaken, dwindle, allure, sicken, corrupt]
+    global last
+    undoers = [fearify, avenge]
+    if last in undoers:
+        last(team, 0, undo=True)
+    powers = [fearify, strengthen, avenge, greed, weaken, dwindle, allure, sicken, corrupt]
     ring_power = random.randint(round(min(max(stage*1.1-2, 0), len(powers)-2)), round(min(stage*1.1+2, len(powers)-1)))
     power = powers[ring_power]
-    enhanced = True if power == enhance else False
+    last = power
     gold = round(gold)
     gold = power(team, gold)
     return gold
 
-def enhance(team, gold):
-    for x in team:
-        if "fear" in x.temp_abilities:
-            x.temp_abilities["fear"] += 1
-        else:
-            x.temp_abilities["fear"] = 1
+def avenge(team, gold, undo=False):
+    if undo:
+        abilifier(team, "revenge", -1)
+        return None
+    abilifier(team, "revenge", 1)
+    input("Your army has the power of vengence with you from the One Ring.")
+    return gold
+
+def fearify(team, gold, undo=False):
+    if undo:
+        abilifier(team, "fear", -1)
+        return None
+    abilifier(team, "fear", 1)
     input("Your army has the power of fear with you from the One Ring.")
     return gold
 
@@ -72,9 +80,11 @@ def corrupt(team, gold):
     return gold
 
 
-def unenhance(team):
+def abilifier(team, ability, value):
     for x in team:
-        if "fear" in x.temp_abilities:
-            x.temp_abilities["fear"] -= 1
-            if x.temp_abilities["fear"] == 0:
-                del x.temp_abilities["fear"]
+        if ability in x.temp_abilities:
+            x.temp_abilities[ability] += value
+            if x.temp_abilities[ability] == 0:
+                del x.temp_abilities[ability]
+        elif value > 0:
+            x.temp_abilities[ability] = value

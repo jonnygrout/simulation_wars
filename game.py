@@ -43,7 +43,7 @@ def healC(team):
     for x in team:
         x.reset_stats(1)
 
-def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_chaff_ratio=0.5):
+def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_chaff_ratio=0.7):
     """
     Keep strong units, lose weak ones.
     """
@@ -56,7 +56,7 @@ def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_c
     sorted_units = sorted(team, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
 
     # top 25% are elites
-    elite_ratio = max(0.55 - stage_number * (0.045+((difficulty-1)/15)), 0.04-((difficulty-1)/100))
+    elite_ratio = max(0.55 - stage_number * (0.04+((difficulty-1)/17)), 0.04-((difficulty-1)/100))
     cutoff = max(1, int(len(sorted_units) * elite_ratio))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
@@ -110,7 +110,7 @@ def reward_player(player_team, gold, reward, forbidden=None):
     print(f"\nYou earned {reward} gold!")
     gold += reward
     upkeep_fee = round(
-        min(sum([x.value for x in player_team]) ** 0.45 + len(player_team)*1.5, gold)
+        min(sum([x.value for x in player_team]) ** 0.4 + len(player_team)*1.3, gold)
     )
     gold -= upkeep_fee
     print(f"You had to pay {upkeep_fee} to maintain your army.")
@@ -136,7 +136,7 @@ def campaign():
     input("\nChoose a hero to lead your army")
 
     while True:
-        hero_set, _cash = ca.team_ui(round(15000/difficulty), tier2)
+        hero_set, _cash = ca.team_ui(round(50000/difficulty), tier2)
         if len(hero_set) == 1:
             break
         input("Select exactly ONE hero.")  # bigger budget for hero choice
@@ -160,7 +160,7 @@ def campaign():
     tension = 1
     stopped = False
 
-    gold = round(5000/difficulty)
+    gold = round(6000/difficulty)
     nation = hero.inherits
     if cre_dict[hero.inherits]["aainherits"] in tier1:
         nation = cre_dict[hero.inherits]["aainherits"]
@@ -234,7 +234,7 @@ def campaign():
                 stop = input("Would you like to stop your army to rest (y/n)? ")
                 if stop == "y":
                     stopped = True
-                tension = tension + 0.05 if not stopped else max(tension - 0.1, 1)
+                tension = tension + 0.03 if not stopped else max(tension - 0.12, 0)
 
                 # THIS is the only line that matters
                 player_team, gold = stage_func(player_team, gold, reward_player, difficulty, stopped, formation)

@@ -10,7 +10,7 @@ import simwars.model.levels as ls
 
 def healC(team):
     for x in team:
-        x.reset_stats(0.4)
+        x.reset_stats(0.5)
 
 
 def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formation=1, split_army=False, forbidden=None):
@@ -23,15 +23,15 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
     if split_army and len(team) >= 3:
         input("You were taken by surprise while resting, and your army was disorganized, some charging, others hanging back.")
 
-        first_wave = set(random.sample(list(team), round(len(team)/3)))
+        first_wave = set(random.sample(list(team), round(len(team)/3.5)))
         second_wave = {x for x in team if x not in first_wave}
-        first_wave, remaining_enemy, extra_gold, _trash = stage_func(first_wave)
+        first_wave, remaining_enemy, gold, _trash = stage_func(first_wave)
         if remaining_enemy:
             input("The rest of your warriors then charge, eager to avenge their fellows.")
-            second_wave, remaining_enemy, extra_gold, _trash = battlesetup(
+            second_wave, remaining_enemy, gold, _trash = battlesetup(
                     second_wave,
-                    0,
-                    teamadd(set(), fight_dict),
+                    gold,
+                    remaining_enemy,
                     0,
                     forbidden=[],
                     xp=1,
@@ -41,12 +41,13 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
                     extended_stats=True,
                     team1_formation_bonus=formation,
                     army_bonuses=True)
+
             
         team = first_wave | second_wave
 
     else:
         # run battle
-        team, remaining_enemy, extra_gold, _trash = stage_func(team)
+        team, remaining_enemy, gold, _trash = stage_func(team)
 
     while remaining_enemy:
         input("You have failed, try again.")
@@ -54,14 +55,12 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
         team, remaining_enemy, _trash, _trash = result
 
     # reward
-    reward = roundval(enemy_team, 0.15-((difficulty-1)/30))
-    gold += extra_gold
+    reward = roundval(enemy_team, 0.2-((difficulty-1)/30))
 
     if reward_fn:
-        team, gold = reward_fn(team, gold, reward, list(set(rs.tier2)-set(forbidden)))
+        team, gold = reward_fn(team, gold, reward, forbidden)
 
-    # NEW: XP reward
-    reward_xp(team, enemy_team, 1-((difficulty-1)/8))
+    reward_xp(team, enemy_team, 1-((difficulty-1)/10))
 
     return team, gold
 
@@ -107,7 +106,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
             return run_stage(
                 lambda t: battlesetup(
                     t,
-                    roundval(teamadd(set(), fights[i]), (0.63-((difficulty-1)/10) - i * 0.06)),
+                    gold + roundval(teamadd(set(), fights[i]), (0.66-((difficulty-1)/10) - i * 0.06)),
                     teamadd(set(), fights[i]),
                     0,
                     forbidden=(list(forbidden) + ns.anti_alignment),

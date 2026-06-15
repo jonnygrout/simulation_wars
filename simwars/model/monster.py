@@ -5,7 +5,7 @@ import unicodedata
 from collections import defaultdict
 
 def tagger(unit):
-        if "spear" in unit.base_name.lower():
+        if "spear" in unit.base_name.lower() or "sentinel" in unit.base_name.lower():
             unit.tags.append("spearman")
         if "sword" in unit.base_name.lower():
             unit.tags.append("swordsman")
@@ -184,8 +184,8 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            32 * round(self.level**2.5)
-            + 68 * self.level
+            29 * round(self.level**2.2)
+            + 54 * self.level
             + 100
             + round(self.value / 75)
             + self.abilities.get("cleave", 0) * 50
