@@ -165,8 +165,7 @@ def hero_powers(hero) -> bool:
     hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
     for x in hero_abilities:
         if x not in hero.abilities:
-            hero.abilities[x] = 1
-            hero.synergies = get_synergy_bonus(hero)
+            hero.add_ability(x)
             return True
     return False
 
@@ -210,7 +209,6 @@ def level_up(unit, num_unit: int, print_text=True):
                 unit.add_ability(can_choose, 1)
             else:
                 unit.add_ability("crit", 1)
-                unit.synergies = get_synergy_bonus(unit)
         elif print_text:
             # custom choose
             print(f"{unit.display_name} currently has {unit.abilities}")

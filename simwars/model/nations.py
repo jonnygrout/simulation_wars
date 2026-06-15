@@ -61,5 +61,5 @@ def alignment_buffs(alignment_new):
             y["value"] = round(y["value"] * fred[1])
 
 def goblin_buffs():
-    rc.cre_dict["GoblinFanatic"]["value"] = 20
+    rc.cre_dict["GoblinFanatic"]["value"] *= 0.5
     return None

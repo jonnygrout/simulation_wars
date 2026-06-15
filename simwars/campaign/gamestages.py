@@ -33,7 +33,7 @@ def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formati
                 gold,
                 remaining_enemy,
                 0,
-                forbidden=[],
+                forbidden=forbidden,
                 xp=1,
                 narration=True,
                 nation=ns.nation,
@@ -103,13 +103,15 @@ def make_region(name, fights, multipliers=None, forbidden=None):
     def make_stage(i):
         def stage(team, gold, reward_fn, difficulty, stopped, formation_bonus=1):
             surprised = False if not stopped else random.random() > 0.5
+            hero_overide = next((unit.inherits for unit in team if unit.is_hero), None)
+            cant_buy = [x for x in (set(forbidden)|set(ns.anti_alignment)) if x != hero_overide]
             return run_stage(
                 lambda t: battlesetup(
                     t,
-                    gold + roundval(teamadd(set(), fights[i]), (0.66-((difficulty-1)/10) - i * 0.06)),
+                    gold + roundval(teamadd(set(), fights[i]), (0.63-((difficulty-1)/10) - i * 0.08)),
                     teamadd(set(), fights[i]),
                     0,
-                    forbidden=(list(forbidden) + ns.anti_alignment),
+                    forbidden=cant_buy,
                     xp=1,
                     narration=True,
                     nation=ns.nation,
@@ -125,7 +127,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                 difficulty,
                 split_army=surprised,
                 formation=formation_bonus,
-                forbidden=list(forbidden) + ns.anti_alignment
+                forbidden=cant_buy
             )
 
         return stage

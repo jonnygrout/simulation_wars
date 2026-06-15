@@ -10,6 +10,10 @@ from simwars.campaign.ring_powers import ring_powers
 from simwars.model.army_bonuses import apply_army_bonuses
 
 def set_attack_order(team):
+    ify = input("Would you like to order your units attack (y/n)? ")
+    ify = True if ify == "y" else False
+    if not ify:
+        return
     done = []
     for x in team:
         if x.name in done:
@@ -43,12 +47,12 @@ def healC(team):
     for x in team:
         x.reset_stats(1)
 
-def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_chaff_ratio=0.7):
+def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_chaff_ratio=0.5):
     """
     Keep strong units, lose weak ones.
     """
 
-    keep_chaff_ratio -= stage_number * 0.025
+    keep_chaff_ratio -= stage_number * 0.028
     if not team:
         return team
 
@@ -56,7 +60,7 @@ def carryover_elite(team, stage_number, difficulty, keep_elite_ratio=0.9, keep_c
     sorted_units = sorted(team, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
 
     # top 25% are elites
-    elite_ratio = max(0.55 - stage_number * (0.04+((difficulty-1)/17)), 0.04-((difficulty-1)/100))
+    elite_ratio = max(0.50 - stage_number * (0.08+((difficulty-1)/15)), 0.04-((difficulty-1)/100))
     cutoff = max(1, int(len(sorted_units) * elite_ratio))
     elites = set(sorted_units[:cutoff])
     chaff = set(sorted_units[cutoff:])
@@ -87,7 +91,6 @@ def spend_gold(player_team, gold, allowed=None, anti_aligned=None):
     new_units, remaining_gold = ca.team_ui(
         gold, available_tiers, current_team=player_team, nation=ns.nation, only_purchased=True
     )
-    apply_army_bonuses(new_units)
     spent = gold - remaining_gold
     gold = remaining_gold
 
@@ -232,8 +235,7 @@ def campaign():
 
                 # Group tension
                 stop = input("Would you like to stop your army to rest (y/n)? ")
-                if stop == "y":
-                    stopped = True
+                stopped = True if stop == "y" else False
                 tension = tension + 0.03 if not stopped else max(tension - 0.12, 0)
 
                 # THIS is the only line that matters

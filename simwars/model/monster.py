@@ -17,7 +17,7 @@ def tagger(unit):
             unit.tags.append("archer")
         if "crossbow" in unit.base_name.lower():
             unit.tags.append("crossbowman")
-        if "cavalry" in unit.base_name.lower() or "rider" in unit.base_name.lower() or "horse" in unit.base_name.lower() or "kight" in unit.base_name.lower():
+        if "cavalry" in unit.base_name.lower() or "rider" in unit.base_name.lower() or "horse" in unit.base_name.lower() or "kight" in unit.base_name.lower() or "chariot" in unit.base_name.lower():
             if unit.ranged:
                 unit.tags.append("light cavalry")
             else:
@@ -101,7 +101,7 @@ class Monster:
         return dict(merged)
 
     def add_ability(self, name, value=1, temporary=False):
-        target = self.temp_abilities if temporary else self._abilities
+        target = self.temp_abilities if temporary else self.abilities
 
         if value > 0:
             target[name] = target.get(name, 0) + value
@@ -115,7 +115,7 @@ class Monster:
         self._refresh_post_ability_change()
 
     def _refresh_post_ability_change(self):
-        self.synergies = get_synergy_bonus(self.abilities)
+        self.synergies = get_synergy_bonus(self)
 
     def __post_init__(self):
 
@@ -194,10 +194,10 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            26 * round(self.level**2)
-            + 53 * self.level
+            30 * round(self.level**2)
+            + 58 * self.level
             + 100
-            + round(self.value / 70)
+            + round(self.value / 65)
             + self.abilities.get("cleave", 0) * 50
             + self.abilities.get("splash", 0) * 50
         )

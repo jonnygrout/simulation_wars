@@ -1564,7 +1564,7 @@
             "formation_break": 1,
             "disengage": 1
         },
-        "value": 63,
+        "value": 103,
         "accuracy": 4,
         "final": true
     },
@@ -1577,7 +1577,7 @@
         "abilities": {
             "explode": 1
         },
-        "value": 45,
+        "value": 85,
         "accuracy": 3,
         "final": true
     },

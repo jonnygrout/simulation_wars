@@ -25,18 +25,20 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     tension_level = 0
     tier2s = {x.inherits for x in team}
     tension_level += len(tier2s) * 0.9
-    tension_level *= 1.5 if any(True for x in tier2s if x in GOOD) and any(True for x in tier2s if x in EVIL) else 1
-    tension_level *= 1 + 0.08*len([cre_dict[x.inherits]["aainherits"] for x in team if cre_dict[x.inherits].get("aainherits", False)])
+    tension_level *= 1.6 if any(True for x in tier2s if x in GOOD) and any(True for x in tier2s if x in EVIL) else 1
+    tension_level *= 1 + 0.1*(len({cre_dict[x.inherits]["aainherits"] for x in team if cre_dict[x.inherits].get("aainherits", False)})-1)
     tension_level *= tension_multiplier
     tension_level = random.randint(round(tension_level*0.8), round(tension_level*1.2))
     command = 0
+    x_command = 0
     for x in team:
-        x_command = sum(x.abilities.get(y, 0) for y in commanding_abilities)
-        command += round(x_command/2, 2)
+        if any(x for x in x.abilities if x in commanding_abilities):
+            x_command += sum(x.abilities.get(y, 0) for y in commanding_abilities)
+        command += round(x_command/2.5, 2)
     tension_level -= command
     tension_level = max(round(tension_level), 0)
     hurt = [] if tension_level <= 1 else random.sample(list(team), tension_level-1)
-    offended = [] if round(tension_level/4.5) <= 1 else random.sample(list(team), min(round(tension_level/3.5)-1, len(team)))
+    offended = [] if round(tension_level/3.5) <= 1 else random.sample(list(team), min(round(tension_level/3.5)-1, len(team)))
     for x in hurt:
         x.health = round(x.health*0.7)
         if x.health <= 0:
@@ -60,21 +62,21 @@ def flanking(team):
 def testudo(team):
     print("Your army now will be resistant to ranged attack.")
     for x in team:
-        if x.ranged is False and random.random() < 0.9:
+        if x.ranged is False and random.random() < 0.6:
             x.add_ability("deflect", 1, temporary=True)
     return 0.95
 
 def wedge(team):
     print("Your army will have increased power")
     for x in team:
-        if x.ranged is False and random.random() < 0.8:
+        if x.ranged is False and random.random() < 0.5:
             x.power += 1
     return 0.95
 
 def square(team):
     print("Your army is more armored, and will engage with the enemy less.")
     for x in team:
-        if random.random() < 0.7:
+        if random.random() < 0.5:
             x.armor += 1
     return 0.75
 

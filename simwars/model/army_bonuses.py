@@ -2,7 +2,22 @@ from collections import Counter, defaultdict
 import random
 
 ARMY_BONUSES = {
-    "spear block": {
+    "heavy_infantry_phalanx": {
+        "requirements": {
+            "spearman": 10,
+            "shieldbearer": 5,
+        },
+        "targets": ["spearman", "shieldbearer"],
+        "effects": {
+            "armor": 1,
+        },
+        "abilities": {
+            "block": 1,
+        },
+        "effect frequency": 0.3,
+        "ability frequency": 0.1
+    },
+    "spear_block": {
         "requirements": {
             "spearman": 20,
         },
@@ -13,10 +28,10 @@ ARMY_BONUSES = {
         "abilities": {
             "shieldwall": 1,
         },
-        "effect frequency": 0.25,
+        "effect frequency": 0.2,
         "ability frequency": 0.05
     },
-    "pike block": {
+    "pike_block": {
         "requirements": {
             "pikeman": 20,
         },
@@ -28,7 +43,7 @@ ARMY_BONUSES = {
         "abilities": {
             "shieldwall": 1,
         },
-        "effect frequency": 0.3,
+        "effect frequency": 0.2,
         "ability frequency": 0.05
     },
     "archer_volley": {
@@ -42,8 +57,8 @@ ARMY_BONUSES = {
         "abilities": {
             "dread": 1,
         },
-        "effect frequency": 0.15,
-        "ability frequency": 0.1
+        "effect frequency": 0.05,
+        "ability frequency": 0.08
     },
     "crossbowman_volley": {
         "requirements": {
@@ -56,23 +71,8 @@ ARMY_BONUSES = {
         "abilities": {
             "armor_pierce": 1,
         },
-        "effect frequency": 0.4,
+        "effect frequency": 0.3,
         "ability frequency": 0.2
-    },
-    "heavy_infantry_phalanx": {
-        "requirements": {
-            "spearman": 10,
-            "shieldbearer": 5,
-        },
-        "targets": ["spearman", "shieldbearer"],
-        "effects": {
-            "armor": 1,
-        },
-        "abilities": {
-            "block": 1,
-        },
-        "effect frequency": 0.4,
-        "ability frequency": 0.1
     },
     "cavalry_wing": {
         "requirements": {
@@ -85,8 +85,8 @@ ARMY_BONUSES = {
         "abilities": {
             "charge": 1,
         },
-        "effect frequency": 0.25,
-        "ability frequency": 0.3
+        "effect frequency": 0.2,
+        "ability frequency": 0.2
     },
 }
 
@@ -139,15 +139,14 @@ UNIT_TAGS = [
 def apply_army_bonuses(army):
     tag_counts = Counter()
     for unit in army:
-        tag_counts.update(unit.tags)
+        if unit.in_block == False:
+            tag_counts.update(unit.tags)
 
     for bonus_name, bonus in ARMY_BONUSES.items():
 
         # --- check global requirement ---
         if not all(tag_counts.get(req, 0) >= count for req, count in bonus["requirements"].items()):
             continue
-
-        input(f"You got the {bonus_name} army boost")
 
         # --- pool units by tag ---
         pools = defaultdict(list)
@@ -166,6 +165,8 @@ def apply_army_bonuses(army):
 
         if num_formations == float("inf") or num_formations <= 0:
             continue
+
+        input(f"You got {num_formations} {bonus_name.replace("_", " ")}s")
 
         # --- build formations ---
         for _ in range(num_formations):
@@ -189,10 +190,6 @@ def apply_army_bonuses(army):
 
             # --- apply effects to formation ---
             for unit in formation:
-
-                # deterministic effects
-                for stat, value in bonus["effects"].items():
-                    setattr(unit, stat, getattr(unit, stat) + value)
 
                 # frequency-based ability/stats
                 for stat, value in bonus["effects"].items():

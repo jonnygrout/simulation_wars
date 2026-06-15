@@ -18,11 +18,11 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
             break
         print("\nAvailable abilities:")
         for ability, value in available.items():
-            print(f"{ability:<20} cost: {value:>5}")
+            print(f"{ability.replace("_", " "):<20} cost: {value:>5}")
 
         print(f"\nRemaining points: {remaining}")
 
-        choice = input("Pick an ability (or ? or no or synergies (s)): ")
+        choice = input("Pick an ability (or ? or no or synergies (s)): ").replace(" ", "_")
 
         if choice in ["synergies", "s"]:
             print("Reachable synergies:")
