@@ -121,9 +121,9 @@
         "accuracy": 10,
         "final": true
     },
-    "BlackNumenoreanCaptain": {
+    "BlackNumenoreanChampion": {
         "aainherits": "BlackNumenorean",
-        "name": "Black N\u00famen\u00f3rean Captain",
+        "name": "Black N\u00famen\u00f3rean Champion",
         "power": 13,
         "armor": 16,
         "health": 30,
@@ -135,6 +135,22 @@
         },
         "value": 4387,
         "accuracy": 10,
+        "final": true
+    },
+    "BlackNumenoreanCaptain": {
+        "aainherits": "BlackNumenorean",
+        "name": "Black N\u00famen\u00f3rean Captain",
+        "power": 14,
+        "armor": 15,
+        "health": 26,
+        "abilities": {
+            "hunter": 1,
+            "formation_break": 1,
+            "cripple": 1,
+            "warcry": 2,
+            "fear": 1
+        },
+        "value": 4387,
         "final": true
     },
     "BlackNumenoreanDreadKnight": {
@@ -402,7 +418,7 @@
             "slow": 2,
             "unyielding": 2,
             "banner": 1,
-            "heal_elite": 1
+            "heal_elite": 2
         },
         "value": 8277,
         "accuracy": 13,
@@ -412,20 +428,39 @@
         "final": true,
         "ranged": false
     },
+    "DunedainChampion": {
+        "aainherits": "Dunedain",
+        "name": "D\u00fanedain Champion",
+        "power": 12,
+        "armor": 14,
+        "health": 22,
+        "ranged": false,
+        "abilities": {
+            "pierce": 1,
+            "stun": 1,
+            "focus": 1,
+            "assassinate": 1,
+            "chain_attack": 1
+        },
+        "value": 1413,
+        "accuracy": 9,
+        "final": true
+    },
     "DunedainCaptain": {
         "aainherits": "Dunedain",
         "name": "D\u00fanedain Captain",
         "power": 11,
         "armor": 13,
-        "health": 20,
+        "health": 18,
         "abilities": {
             "pierce": 1,
             "stun": 1,
             "focus": 1,
-            "assassinate": 1
+            "banner": 1.5,
+            "slow": 1
         },
-        "value": 1413,
-        "accuracy": 8,
+        "value": 1041,
+        "accuracy": 8.5,
         "final": true
     },
     "DunedainBow": {
@@ -556,7 +591,8 @@
         "health": 15,
         "abilities": {
             "block": 1,
-            "stun": 1
+            "stun": 1,
+            "shieldwall": 1
         },
         "value": 424,
         "accuracy": 7,
@@ -590,9 +626,9 @@
         "value": 119,
         "final": true
     },
-    "NumenoreanCaptain": {
+    "NumenoreanChampion": {
         "aainherits": "Numenorean",
-        "name": "N\u00famen\u00f3rean Captain",
+        "name": "N\u00famen\u00f3rean Champion",
         "power": 11,
         "armor": 19,
         "health": 36,
@@ -601,6 +637,23 @@
             "block": 1,
             "focus": 1,
             "stun": 1
+        },
+        "value": 3080,
+        "accuracy": 11,
+        "final": true
+    },
+    "NumenoreanCaptain": {
+        "aainherits": "Numenorean",
+        "name": "N\u00famen\u00f3rean Captain",
+        "power": 11,
+        "armor": 18,
+        "health": 30,
+        "abilities": {
+            "double_strike": 1,
+            "block": 1,
+            "focus": 1,
+            "banner": 1.5,
+            "warcry": 2
         },
         "value": 3080,
         "accuracy": 11,
@@ -803,17 +856,33 @@
         "accuracy": 8,
         "final": true
     },
-    "MountainDwarfCaptain": {
+    "MountainDwarfChampion": {
         "aainherits": "MountainDwarf",
-        "name": "Mountain Dwarf Captain",
+        "name": "Mountain Dwarf Champion",
         "power": 10,
         "attacks": 2,
         "armor": 17,
         "health": 26,
         "abilities": {
-            "shieldwall": 1,
+            "block": 1,
             "chain_attack": 1,
             "revenge": 1
+        },
+        "value": 1273,
+        "accuracy": 7,
+        "final": true
+    },
+    "MountainDwarfCaptain": {
+        "aainherits": "MountainDwarf",
+        "name": "Mountain Dwarf Captain",
+        "power": 10,
+        "attacks": 2,
+        "armor": 16,
+        "health": 22,
+        "abilities": {
+            "shieldwall": 2.5,
+            "chain_attack": 1,
+            "deflect": 1
         },
         "value": 1273,
         "accuracy": 7,
@@ -916,7 +985,8 @@
         "power": 5,
         "armor": 17,
         "abilities": {
-            "block": 1
+            "block": 1,
+            "deflect": 2
         },
         "value": 254,
         "damage_type": "smash",
@@ -925,6 +995,23 @@
     "VolcanoDwarfCaptain": {
         "aainherits": "VolcanoDwarf",
         "name": "Volcano Dwarven Captain",
+        "power": 13,
+        "armor": 16,
+        "health": 19,
+        "abilities": {
+            "crit": 1,
+            "splash": 1,
+            "warcry": 2,
+            "charge": 1
+        },
+        "value": 2106,
+        "accuracy": 7,
+        "damage_type": "fire",
+        "final": true
+    },
+    "VolcanoDwarfChampion": {
+        "aainherits": "VolcanoDwarf",
+        "name": "Volcano Dwarven Champion",
         "power": 14,
         "attacks": 3,
         "armor": 16,
@@ -1163,6 +1250,22 @@
         "aainherits": "HighElf",
         "name": "High Elven Captain",
         "power": 11,
+        "armor": 14,
+        "health": 22,
+        "abilities": {
+            "double_strike": 1,
+            "banner": 1.5,
+            "warcry": 1.5,
+            "focus": 1
+        },
+        "value": 1781,
+        "accuracy": 9,
+        "final": true
+    },
+    "HighElfChampion": {
+        "aainherits": "HighElf",
+        "name": "High Elven Champion",
+        "power": 11,
         "attacks": 3,
         "armor": 15,
         "health": 25,
@@ -1256,7 +1359,8 @@
         "abilities": {
             "pierce": 2,
             "assassinate": 1,
-            "hunter": 1
+            "hunter": 1,
+            "disengage": 2
         },
         "value": 5509,
         "accuracy": 9,
@@ -1306,6 +1410,23 @@
     "WoodElfCaptain": {
         "aainherits": "WoodElf",
         "name": "Wood Elven Captain",
+        "power": 9,
+        "armor": 12,
+        "health": 12,
+        "abilities": {
+            "pierce": 1,
+            "hunter": 1,
+            "focus": 1,
+            "banner": 2,
+            "disengage": 1
+        },
+        "value": 1005,
+        "accuracy": 9,
+        "final": true
+    },
+    "WoodElfChampion": {
+        "aainherits": "WoodElf",
+        "name": "Wood Elven Champion",
         "power": 9,
         "attacks": 3,
         "armor": 13,
@@ -1370,7 +1491,8 @@
             "revenge": 1,
             "cripple": 1,
             "formation_break": 2,
-            "berserk": 1
+            "berserk": 1,
+            "warcry": 1.5
         },
         "value": 2745,
         "final": true
@@ -1564,7 +1686,7 @@
             "formation_break": 1,
             "disengage": 1
         },
-        "value": 63,
+        "value": 103,
         "accuracy": 4,
         "final": true
     },
@@ -1577,7 +1699,7 @@
         "abilities": {
             "explode": 1
         },
-        "value": 45,
+        "value": 85,
         "accuracy": 3,
         "final": true
     },
@@ -1669,6 +1791,21 @@
     "MordorOrcCaptain": {
         "aainherits": "MordorOrc",
         "name": "Mordor Orc Captain",
+        "power": 8,
+        "armor": 10,
+        "health": 15,
+        "abilities": {
+            "warcry": 0.7,
+            "dread": 0.5,
+            "fear": 1
+        },
+        "value": 245,
+        "accuracy": 5,
+        "final": true
+    },
+    "MordorOrcChampion": {
+        "aainherits": "MordorOrc",
+        "name": "Mordor Orc Champion",
         "power": 9,
         "armor": 10,
         "health": 17,
@@ -1767,11 +1904,26 @@
         "aainherits": "UrukHai",
         "name": "Uruk Hai Captain",
         "power": 9,
+        "armor": 14,
+        "health": 16,
+        "abilities": {
+            "armor_break": 1,
+            "shieldwall": 1.5,
+            "block": 1
+        },
+        "value": 330,
+        "accuracy": 6,
+        "final": true
+    },
+    "UrukHaiChampion": {
+        "aainherits": "UrukHai",
+        "name": "Uruk Hai Champion",
+        "power": 9,
         "attacks": 2,
         "armor": 14,
         "health": 18,
         "abilities": {
-            "block": 1,
+            "thorns": 1.2,
             "hunter": 1,
             "armor_break": 1
         },
@@ -1944,6 +2096,20 @@
     "HaradrimCaptain": {
         "aainherits": "Southrons",
         "name": "Haradrim Captain",
+        "power": 9,
+        "armor": 11,
+        "health": 17,
+        "abilities": {
+            "crit": 1,
+            "warcry": 0.8
+        },
+        "value": 475,
+        "accuracy": 6,
+        "final": true
+    },
+    "HaradrimChampion": {
+        "aainherits": "Southrons",
+        "name": "Haradrim Champion",
         "power": 10,
         "attacks": 2,
         "armor": 11,
@@ -2120,7 +2286,7 @@
             "dread": 0.5,
             "splash": 1
         },
-        "value": 45728,
+        "value": 17669,
         "final": true
     },
     "Nazgul": {
@@ -2278,6 +2444,23 @@
     "RohirrimCaptain": {
         "aainherits": "Eorlingas",
         "name": "Rohirrim Captain",
+        "power": 13,
+        "armor": 13,
+        "health": 18,
+        "abilities": {
+            "warcry": 1,
+            "crit": 1,
+            "charge": 1,
+            "formation_break": 0.8,
+            "disengage": 1
+        },
+        "value": 1066,
+        "accuracy": 8,
+        "final": true
+    },
+    "RohirrimChampion": {
+        "aainherits": "Eorlingas",
+        "name": "Rohirrim Champion",
         "power": 13,
         "attacks": 2,
         "armor": 13,

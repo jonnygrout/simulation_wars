@@ -136,7 +136,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["AngmarHexer"]
+    test = ["DunedainCaptain", "WoodElfCaptain"]
 
     for unit in raw:
         if not is_ranged(unit, full, test):

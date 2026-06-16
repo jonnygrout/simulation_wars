@@ -89,7 +89,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 9
+        trials = 12
         for i in range(trials):
             total += simulate_once(
                 unit_a,
@@ -123,7 +123,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(8):
+    for _ in range(12):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -226,7 +226,8 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ['NazgulMounted']
+    TEST_SELECTION = ['BlackNumenoreanCaptain', 'DunedainChampion', 'GondorianCaptain', 'NumenoreanCaptain', 'MountainDwarfCaptain', 'VolcanoDwarfCaptain'
+                      , 'HighElfCaptain', 'WoodElfCaptain', 'EntCaptain', 'MordorOrcCaptain', 'UrukHaiCaptain', 'HaradrimCaptain', "RohirrimCaptain"]
 #"BlackGuard", "KhazadHearthguard", "IronHillsPikeman", "Nazgul", "NazgulMounted", "FellBeast", "GreatEagle", "Ent", "Huorn", "EntCaptain", "SwanKnight", "Thranduil"
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 

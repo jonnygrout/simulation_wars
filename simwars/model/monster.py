@@ -13,10 +13,10 @@ def tagger(unit):
             unit.tags.append("axeman")
         if "pike" in unit.base_name.lower():
             unit.tags.append("pikeman")
-        if "archer" in unit.base_name.lower() or " bow" in unit.base_name.lower():
-            unit.tags.append("archer")
         if "crossbow" in unit.base_name.lower():
             unit.tags.append("crossbowman")
+        elif unit.ranged == True and "trebuchet" not in unit.base_name.lower() and "balista" not in unit.base_name.lower():
+            unit.tags.append("archer")
         if "cavalry" in unit.base_name.lower() or "rider" in unit.base_name.lower() or "horse" in unit.base_name.lower() or "kight" in unit.base_name.lower() or "chariot" in unit.base_name.lower():
             if unit.ranged:
                 unit.tags.append("light cavalry")
@@ -197,7 +197,7 @@ class Monster:
             30 * round(self.level**2)
             + 58 * self.level
             + 100
-            + round(self.value / 65)
+            + round(self.value / 68)
             + self.abilities.get("cleave", 0) * 50
             + self.abilities.get("splash", 0) * 50
         )
