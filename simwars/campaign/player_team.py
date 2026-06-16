@@ -20,17 +20,19 @@ class PlayerTeam():
     tension_multiplier = 1
     resting = False
     nation = None
-    aligned = None
-    anti_aligned = None
+    aligned = []
+    anti_aligned = []
     ring = False
     formation = None
     name = None
     trigger_ring = True
     keep_elite_ratio=0.9
     keep_chaff_ratio=0.5
+    surprised = False
 
     def __init__(self):
         diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
+        diff = diff if diff != "" else "2"
         self.difficulty = difficulty_dict.get(diff, int(diff))   
 
         self.make_hero(round(50000/self.difficulty))
@@ -63,7 +65,7 @@ class PlayerTeam():
         # pick ONE unit only
         self.hero = next(iter(hero_set))
 
-        self.hero.is_self.hero = True
+        self.hero.is_hero = True
 
         new_name = input(f"Name your hero ({self.hero.name}): ")
         new_name = self.hero.name if new_name == "" else new_name
@@ -92,7 +94,8 @@ class PlayerTeam():
         self.aligned = "1" if self.hero.inherits in ns.GOOD else "2" if self.hero.inherits in ns.EVIL else "3"
         alignment = input("Choose your alignment: 1: Good, 2: Evil, 3: Neutral ")
         alignment = self.aligned if alignment == "" else alignment
-        self.aligned, self.anti_aligned = ns.alignment_buffs("Good") if alignment == "1" else ns.alignment_buffs("Evil") if alignment == "2" else None, None
+        alignment = ns.alignment_buffs("Good") if alignment == "1" else ns.alignment_buffs("Evil") if alignment == "2" else ([], [])
+        self.aligned, self.anti_aligned = alignment[0], alignment[1]
 
     def start_region(self):
         self.set_attack_order()
@@ -115,7 +118,9 @@ class PlayerTeam():
         # Group tension
         stop = input("Would you like to stop your army to rest (y/n)? ")
         self.resting = True if stop == "y" else False
+        self.surprised = False if not self.resting else random.random() > 0.5
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
+        self.tension_multiplier *= 1 + 0.12*region_number if self.ring else 1.1
 
     def end_stage(self):
         self.heal_army()
@@ -193,3 +198,19 @@ class PlayerTeam():
                 self.store_team(self.units)
             self.store_team(self.units)
             sys.exit()
+
+    def reward(self, reward, forbidden=None):
+        if forbidden is None:
+            forbidden = []
+        print(f"\nYou earned {reward} gold!")
+        self.gold += reward
+        upkeep_fee = round(
+            min(sum([x.value for x in self.units]) ** 0.4 + len(self.units)*1.3, self.gold)
+        )
+        self.gold -= upkeep_fee
+        print(f"You had to pay {upkeep_fee} to maintain your army.")
+        print(f"Total gold: {self.gold}")
+        if self.gold > 0:
+            spend = input("Spend gold now? (y/n): ")
+            if spend.lower() == "y":
+                self.spend_gold(list(set(tier2)-set(forbidden)))

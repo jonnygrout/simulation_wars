@@ -6,62 +6,60 @@ from simwars.paths import DATA_DIR
 import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
+from simwars.campaign.player_team import PlayerTeam
 
 def healC(team):
     for x in team:
         x.reset_stats(0.5)
 
 
-def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty, formation=1, split_army=False, forbidden=None):
+def run_stage(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
     if forbidden is None:
         forbidden = []
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
 
-    if split_army and len(team) >= 3:
+    if team.surprised and len(team.units) >= 3:
         input("You were taken by surprise while resting, and your army was disorganized, some charging, others hanging back.")
 
-        first_wave = set(random.sample(list(team), round(len(team)/3.5)))
-        second_wave = {x for x in team if x not in first_wave}
-        first_wave, remaining_enemy, gold, _trash = stage_func(first_wave)
+        first_wave = set(random.sample(list(team.units), round(len(team.units)/3.5)))
+        second_wave = {x for x in team.units if x not in first_wave}
+        first_wave, remaining_enemy, team.gold, _trash = stage_func(first_wave)
         if remaining_enemy:
             input("The rest of your warriors then charge, eager to avenge their fellows.")
-            second_wave, remaining_enemy, gold, _trash = battlesetup(
+            second_wave, remaining_enemy, team.gold, _trash = battlesetup(
                 second_wave,
-                gold,
+                team.gold,
                 remaining_enemy,
                 0,
                 forbidden=forbidden,
                 xp=1,
                 narration=True,
-                nation=ns.nation,
+                nation=team.nation,
                 want_gold=True,
                 extended_stats=True,
-                team1_formation_bonus=formation,
+                team1_formation_bonus=team.formation,
                 total_team_army_bonus=True)
 
             
-        team = first_wave | second_wave
+        team.units = first_wave | second_wave
 
     else:
         # run battle
-        team, remaining_enemy, gold, _trash = stage_func(team)
+        team.units, remaining_enemy, team.gold, _trash = stage_func(team.units)
 
     while remaining_enemy:
         input("You have failed, try again.")
         result = stage_func(team)
-        team, remaining_enemy, _trash, _trash = result
+        team.units, remaining_enemy, team.gold, _trash = result
 
     # reward
-    reward = roundval(enemy_team, 0.2-((difficulty-1)/30))
+    reward = roundval(enemy_team, 0.2-((team.difficulty-1)/30))
 
-    if reward_fn:
-        team, gold = reward_fn(team, gold, reward, forbidden)
+    team.reward(reward, forbidden)
 
-    reward_xp(team, enemy_team, 1-((difficulty-1)/10))
-
-    return team, gold
+    reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10))
 
 
 def roundval(team, mult):
@@ -100,32 +98,27 @@ def text_assemble(country: str, fights: list, text: list):
 def make_region(name, fights, multipliers=None, forbidden=None):
 
     def make_stage(i):
-        def stage(team, gold, reward_fn, difficulty, stopped, formation_bonus=1):
-            surprised = False if not stopped else random.random() > 0.5
-            hero_overide = next((unit.inherits for unit in team if unit.is_hero), None)
-            cant_buy = [x for x in (set(forbidden)|set(ns.anti_alignment)) if x != hero_overide]
+        def stage(team:PlayerTeam):
+            hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
+            cant_buy = [x for x in (set(forbidden)|set(team.anti_aligned)) if x != hero_overide]
+            # tm is defined in run_stage
             return run_stage(
-                lambda t: battlesetup(
-                    t,
-                    gold + roundval(teamadd(set(), fights[i]), (0.63-((difficulty-1)/10) - i * 0.08)),
+                lambda tm: battlesetup(
+                    tm,
+                    team.gold + roundval(teamadd(set(), fights[i]), (0.63-((team.difficulty-1)/10) - i * 0.08)),
                     teamadd(set(), fights[i]),
                     0,
                     forbidden=cant_buy,
                     xp=1,
                     narration=True,
-                    nation=ns.nation,
+                    nation=team.nation,
                     want_gold=True,
                     extended_stats=True,
-                    team1_formation_bonus=formation_bonus,
+                    team1_formation_bonus=team.formation,
                     total_team_army_bonus= True
                 ),
                 fights[i],
                 team,
-                gold,
-                reward_fn,
-                difficulty,
-                split_army=surprised,
-                formation=formation_bonus,
                 forbidden=cant_buy
             )
 

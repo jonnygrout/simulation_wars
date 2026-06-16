@@ -101,7 +101,7 @@ class Monster:
         return dict(merged)
 
     def add_ability(self, name, value=1, temporary=False):
-        target = self.temp_abilities if temporary else self.abilities
+        target = self.temp_abilities if temporary else self.base_abilities
 
         if value > 0:
             target[name] = target.get(name, 0) + value

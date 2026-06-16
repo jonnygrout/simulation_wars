@@ -442,14 +442,22 @@ Abilities: {abilities}
             else:
                 abilities_str = "None"
 
+            regular = next(iter(x for x in cre_dict if cre_dict[x]["name"] == units[0].base_name))
+            def differance(att:str, reg:str=regular):
+                reg = cre_dict.get(reg)
+                if att in reg:
+                    more =  avg(att) - reg.get(att)
+                    perc_gained = round(more / reg.get(att) * 100)
+                    return perc_gained
+
             return f"""Name: {units[0].display_name}
     Count: {count}
 {f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
-{"Avg " if count > 1 else ""}Health: {avg("health"):.1f}
-{"Avg " if count > 1 else ""}Armor: {avg("armor"):.1f}
-{"Avg " if count > 1 else ""}Damage: {avg("power"):.1f}
-{"Avg " if count > 1 else ""}Accuracy: {avg("accuracy"):.1f}
-{"Avg " if count > 1 else ""}Attacks: {avg("attacks"):.1f} {("\nWeak To:" + ", ".join(units[0].weak_to)) if units[0].weak_to else ""} {("\nResistant To:" + ", ".join(units[0].resist)) if units[0].resist else ""}
+{"Avg " if count > 1 else ""}Health: {avg("health"):.1f} {f"(+{differance("health")}%)" if regular else ""}
+{"Avg " if count > 1 else ""}Armor: {avg("armor"):.1f} {f"(+{differance("armor")}%)" if regular else ""}
+{"Avg " if count > 1 else ""}Damage: {avg("power"):.1f} {f"(+{differance("power")}%)" if regular else ""}
+{"Avg " if count > 1 else ""}Accuracy: {avg("accuracy"):.1f} {f"(+{differance("accuracy")}%)" if regular else ""}
+{"Avg " if count > 1 else ""}Attacks: {avg("attacks"):.1f} {f"(+{differance("attacks")}%)" if regular else ""} {("\nWeak To:" + ", ".join(units[0].weak_to)) if units[0].weak_to else ""} {("\nResistant To:" + ", ".join(units[0].resist)) if units[0].resist else ""}
 Ranged: {units[0].ranged}
 Damage Type: {units[0].damage_type}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
