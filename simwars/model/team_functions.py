@@ -7,6 +7,7 @@ import random
 
 commanding_abilities = ["banner", "shieldwall", "warcry", "heal_army"]
 
+
 def team_recover() -> set[Monster]:
     try:
         with open(DATA_DIR / "saved_team.json") as f:
@@ -82,3 +83,10 @@ def square(team):
 
 def regular(team):
     return 1
+
+formation_dict = {
+    "1": flanking,
+    "2": testudo,
+    "3": wedge,
+    "4": square
+}

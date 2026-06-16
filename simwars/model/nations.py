@@ -21,14 +21,10 @@ EVIL = [
     "UrukHai",
     "BlackBeasts"
 ]
-nation = "None"
-alignment = "None"
-anti_alignment = []
 
 
-def nation_buffs(nation_new):
-    global nation
-    nation = nation_new
+
+def nation_buffs(nation):
     for x in rc.cre_dict:
         y = rc.cre_dict[x]
         if (
@@ -38,15 +34,16 @@ def nation_buffs(nation_new):
             y["value"] = round(y["value"] * 0.9)
 
 
-def alignment_buffs(alignment_new):
-    global alignment, anti_alignment
-    alignment = alignment_new
+def alignment_buffs(alignment):
+    print(f"You have chosen the path of {alignment}.")
     if alignment == "Good":
         fred = [0.92, 1.3]
         anti_alignment = EVIL
+        alignment = GOOD
     else:
         fred = [1.3, 0.92]
         anti_alignment = GOOD
+        alignment = EVIL
     for x in rc.cre_dict:
         y = rc.cre_dict[x]
         if (
@@ -59,6 +56,7 @@ def alignment_buffs(alignment_new):
             or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in EVIL
         ):
             y["value"] = round(y["value"] * fred[1])
+    return alignment, anti_alignment
 
 def goblin_buffs():
     rc.cre_dict["GoblinFanatic"]["value"] *= 0.5

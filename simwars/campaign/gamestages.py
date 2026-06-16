@@ -7,7 +7,6 @@ import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
 
-
 def healC(team):
     for x in team:
         x.reset_stats(0.5)
