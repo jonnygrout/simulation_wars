@@ -150,7 +150,7 @@
             "warcry": 2,
             "fear": 1
         },
-        "value": 4387,
+        "value": 2007,
         "final": true
     },
     "BlackNumenoreanDreadKnight": {
@@ -247,7 +247,7 @@
             "formation_break": 2
         },
         "value": 1749,
-        "accuracy": 4,
+        "accuracy": 4.5,
         "final": true,
         "ranged": true
     },
@@ -418,9 +418,9 @@
             "slow": 2,
             "unyielding": 2,
             "banner": 1,
-            "heal_elite": 2
+            "heal_elite": 1.4
         },
-        "value": 8277,
+        "value": 33533,
         "accuracy": 13,
         "damage_type": [
             "slash"
@@ -442,7 +442,7 @@
             "assassinate": 1,
             "chain_attack": 1
         },
-        "value": 1413,
+        "value": 1855,
         "accuracy": 9,
         "final": true
     },
@@ -594,7 +594,7 @@
             "stun": 1,
             "shieldwall": 1
         },
-        "value": 424,
+        "value": 412,
         "accuracy": 7,
         "final": true
     },
@@ -655,7 +655,7 @@
             "banner": 1.5,
             "warcry": 2
         },
-        "value": 3080,
+        "value": 3597,
         "accuracy": 11,
         "final": true
     },
@@ -884,7 +884,7 @@
             "chain_attack": 1,
             "deflect": 1
         },
-        "value": 1273,
+        "value": 975,
         "accuracy": 7,
         "final": true
     },
@@ -1004,7 +1004,7 @@
             "warcry": 2,
             "charge": 1
         },
-        "value": 2106,
+        "value": 1177,
         "accuracy": 7,
         "damage_type": "fire",
         "final": true
@@ -1174,14 +1174,14 @@
         "abilities": {
             "focus": 2,
             "warcry": 3,
-            "banner": 4,
-            "shieldwall": 2,
+            "banner": 3,
+            "shieldwall": 1,
             "disengage": 2,
             "reincarnate": 1,
             "slow": 2,
-            "heal_elite": 2
+            "heal_elite": 1.5
         },
-        "value": 12014,
+        "value": 20774,
         "accuracy": 13,
         "final": true
     },
@@ -1200,9 +1200,10 @@
             "pierce": 2,
             "slow": 1,
             "dread": 2,
-            "duelist": 2
+            "duelist": 2,
+            "heal_elite": 1
         },
-        "value": 5878,
+        "value": 5969,
         "accuracy": 12,
         "final": true,
         "ranged": true
@@ -1258,7 +1259,7 @@
             "warcry": 1.5,
             "focus": 1
         },
-        "value": 1781,
+        "value": 1455,
         "accuracy": 9,
         "final": true
     },
@@ -1420,7 +1421,7 @@
             "banner": 2,
             "disengage": 1
         },
-        "value": 1005,
+        "value": 402,
         "accuracy": 9,
         "final": true
     },
@@ -1494,7 +1495,7 @@
             "berserk": 1,
             "warcry": 1.5
         },
-        "value": 2745,
+        "value": 3768,
         "final": true
     },
     "Ent": {
@@ -1799,7 +1800,7 @@
             "dread": 0.5,
             "fear": 1
         },
-        "value": 245,
+        "value": 212,
         "accuracy": 5,
         "final": true
     },
@@ -1911,7 +1912,7 @@
             "shieldwall": 1.5,
             "block": 1
         },
-        "value": 330,
+        "value": 297,
         "accuracy": 6,
         "final": true
     },
@@ -2103,7 +2104,7 @@
             "crit": 1,
             "warcry": 0.8
         },
-        "value": 475,
+        "value": 265,
         "accuracy": 6,
         "final": true
     },
@@ -2201,7 +2202,7 @@
     "Gandalf": {
         "aainherits": "Wizard",
         "name": "Gandalf",
-        "value": 9665,
+        "value": 40480,
         "final": true
     },
     "Saruman": {
@@ -2454,7 +2455,7 @@
             "formation_break": 0.8,
             "disengage": 1
         },
-        "value": 1066,
+        "value": 451,
         "accuracy": 8,
         "final": true
     },

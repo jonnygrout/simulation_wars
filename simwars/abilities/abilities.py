@@ -600,16 +600,16 @@ def heal(ctx):
     for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 500) * (1-(u.health/u.max_health)))):
         if i >= total_units:
             break
-        x.health = min(x.max_health, round(x.health+max(heal_army_level*0.85+unit.synergies["healing_power_bonus"]), 1))
+        x.health = min(x.max_health, round(x.health+max(heal_army_level*0.85+unit.synergies["healing_power_bonus"], 1)))
 
 @on_turn_start("heal_elite")
 def heal_elite(ctx):
     unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
-    total_units = max(round(heal_elite_level/8.5), 1)
+    total_units = max(round(heal_elite_level/9), 1)
     for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/u.max_health)))):
         if i >= total_units:
             break
-        x.health = min(x.max_health, round(x.health+heal_elite_level*4.5+unit.synergies["healing_power_bonus"]))
+        x.health = min(x.max_health, round(x.health+heal_elite_level*4+unit.synergies["healing_power_bonus"]))
 
 @on_turn_start("regenerate")
 def regenerate(ctx):
