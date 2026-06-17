@@ -2,8 +2,16 @@ from simwars.combat import battlesim
 from simwars.model.real_creatures import cre_dict, tier2, inherit
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
-from simwars.model.battlestats import stats
+from simwars.combat.battlestats import stats
+from simwars.model.team_functions import flanking, testudo, wedge, square, regular
+from simwars.model.army_bonuses import apply_army_bonuses
 
+formation_dict = {
+    "flanking": flanking,
+    "testudo": testudo,
+    "wedge": wedge,
+    "square": square
+}
 
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
     for x in cre_num:
@@ -13,6 +21,10 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> s
         team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
     return team
 
+def update_team(team):
+    for x in team:
+        x.total_kills = x.kills
+        x.battle_damage = 0
 
 def crereturn(cre: str) -> Monster:
     if cre in cre_dict:
@@ -47,6 +59,14 @@ def battlesetup(
     immediate_show: bool = False,
     narration: bool = False,
     nation: str = "None",
+    want_gold: bool = False,
+    extended_stats: bool = False,
+    team1_formation_bonus=1,
+    team2_formation_bonus=1,
+    chokepoint=False,
+    set_formations=False,
+    army_bonuses=False,
+    total_team_army_bonus=False
 ) -> tuple[set[Monster], set[Monster]]:
     global tier2
     available_tiers = list(tier2)
@@ -56,28 +76,46 @@ def battlesetup(
         available_tiers = [x for x in available_tiers if x not in forbidden]
 
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation)
+        new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation, only_purchased=True)
+        if army_bonuses and not total_team_army_bonus:
+            apply_army_bonuses(new_units)
         team1 |= new_units
         if (
             len([1 for z in team1 if z.name == "Mumakil"]) >= 2
             and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0
         ):
             team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict)))
+        if set_formations:
+            team1_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
+
     if team2v != 0:
-        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation)
+        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True)
+        if army_bonuses and not total_team_army_bonus:
+            apply_army_bonuses(new_units)
         team2 |= new_units
+        if set_formations:
+            team2_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
+
+    if total_team_army_bonus:
+        apply_army_bonuses(team1)
+
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
-        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration
-    )
+        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus)
     if stat:
         if not immediate_show:
             input("Stats:")
         if team1:
             print("team 1 won!")
-            stats(team1, team1f, rond, 2, 2, team1fh, team2f)
+            stats(team1, team1f, rond, 2, 2, team1fh, team2f) if not extended_stats else stats(team1, team1f, rond, 2, 2, team1fh, team2f, True)
             team2 = set()
         if team2:
             print("team 2 won!")
-            stats(team2, team2f, rond, 2, 2, team2fh, team1f)
+            stats(team2, team2f, rond, 2, 2, team2fh, team1f) if not extended_stats else stats(team2, team2f, rond, 2, 2, team2fh, team1f, True)
             team1 = set()
+
+        update_team(team1)
+        update_team(team2)
+
+    if want_gold:
+        return team1, team2, team1v, team2v
     return team1, team2

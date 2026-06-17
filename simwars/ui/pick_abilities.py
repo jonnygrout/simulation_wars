@@ -13,15 +13,16 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
             for ability, value in ability_values.items()
             if value <= remaining and ability not in chosen
         }
+        available = dict(sorted(available.items()))
         if not available:
             break
         print("\nAvailable abilities:")
         for ability, value in available.items():
-            print(f"{ability:<20} cost: {value:>5}")
+            print(f"{ability.replace("_", " "):<20} cost: {value:>5}")
 
         print(f"\nRemaining points: {remaining}")
 
-        choice = input("Pick an ability (or ? or no or synergies (s)): ")
+        choice = input("Pick an ability (or ? or no or synergies (s)): ").replace(" ", "_")
 
         if choice in ["synergies", "s"]:
             print("Reachable synergies:")
@@ -36,12 +37,12 @@ def pick_abilities(ability_values, ability_level, unit_abilities):
                 else:
                     missing_sy[missing] = 1
                 if missing in available:
-                    formatted.append(f"{owned}: {missing}")
+                    formatted.append(f"{owned.replace("_", " ")}: {missing.replace("_", " ")}")
             for line in sorted(formatted):
                 print(f"  {line}")
             if any(True for x in missing_sy if missing_sy[x] > 1):
                 print(f"Most repeated: {max(missing_sy, key=missing_sy.get)}")
-            choice = input("Pick an ability (or ? or no or synergies): ")
+            choice = input("Pick an ability (or ? or no): ").replace(" ", "_")
         if choice == "?":
             print(ABILITY_INFO)
             continue

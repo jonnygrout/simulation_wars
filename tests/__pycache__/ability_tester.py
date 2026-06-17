@@ -9,7 +9,10 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # CONFIG
 # -----------------------------------
 
-ABILITY_POOL = ["fortify"]
+ABILITY_POOL = [
+    "hunter"
+]
+
 
 TEST_SELECTION = [
     "MountainDwarfChariot",
@@ -22,12 +25,12 @@ TEST_SELECTION = [
 ]
 
 unit_balance_offsets = {
-    "HighElfSwords": 74,
-    "MordorOrcSword": -1.5,
-    "MountainDwarfAxe": 72.8,
-    "MountainDwarfChariot": 2,
-    "UrukHaiSpear": 35.0,
-    "WoodElfSwords": 41,
+    "HighElfSwords": 0,
+    "MordorOrcSword": 0,
+    "MountainDwarfAxe": 0,
+    "MountainDwarfChariot": 0,
+    "UrukHaiSpear": 0,
+    "WoodElfSwords": 0,
 }
 
 # -----------------------------------
@@ -95,48 +98,6 @@ for ability in ABILITY_POOL:
     ability_results[ability] = avg_change
 
     print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
-
-# for ability in ABILITY_POOL:
-#     print(f"\n===== TESTING ABILITY: {ability} =====")
-
-#     # deep copy so we reset every time
-#     raw_test = copy.deepcopy(raw_test_original)
-
-#     FULL_BASE = build_full_cre_dict(raw_base)
-#     FULL_TEST = build_full_cre_dict(raw_test)
-
-#     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
-
-#     for unit in units:
-#         raw_test[unit]["abilities"] = {ability: 1}
-
-#     # rebuild full dicts each run
-#     FULL_TEST = build_full_cre_dict(raw_test)
-
-#     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
-
-#     baselines = [
-#         ("MordorOrcSword", 800),
-#         ("HighElfSwords", 80),
-#         ("MountainDwarfAxe", 80),
-#         ("HillTroll", 50),
-#         ("UrukHaiSpear", 500),
-#     ]
-
-#     results, changes = run_balancer(
-#         raw_base,
-#         raw_test,
-#         FULL_BASE,
-#         FULL_TEST,
-#         units,
-#         baselines
-#     )
-
-#     avg_change = sum(changes) / len(changes) if changes else 0
-
-#     ability_results[ability] = avg_change
-
-#     print(f"ABILITY {ability} → avg change per 100 value: {avg_change}")
 
 
 # -----------------------------------

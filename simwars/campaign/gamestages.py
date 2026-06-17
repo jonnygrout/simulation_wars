@@ -4,41 +4,62 @@ from simwars.rewards import reward_xp
 import simwars.model.nations as ns
 from simwars.paths import DATA_DIR
 import json
-
+import simwars.model.real_creatures as rs
+import simwars.model.levels as ls
+from simwars.campaign.player_team import PlayerTeam
 
 def healC(team):
     for x in team:
-        lost = x.max_health - x.health
-        x.health += round(lost * 0.3)
-        x.armor = x.max_armor
-        x.accuracy = x.max_accuracy
-        x.power = x.max_power
-        x.reincarnated = False
+        x.reset_stats(0.5)
 
 
-def run_stage(stage_func, fight_dict, team, gold, reward_fn, difficulty):
+def run_stage(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
+    if forbidden is None:
+        forbidden = []
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
 
-    # run battle
-    team, remaining_enemy = stage_func(team)
+    if team.surprised and len(team.units) >= 3:
+        input("You were taken by surprise while resting, and your army was disorganized, some charging, others hanging back.")
+
+        first_wave = set(random.sample(list(team.units), round(len(team.units)/3.5)))
+        second_wave = {x for x in team.units if x not in first_wave}
+        first_wave, remaining_enemy, team.gold, _trash = stage_func(first_wave)
+        if remaining_enemy:
+            input("The rest of your warriors then charge, eager to avenge their fellows.")
+            second_wave, remaining_enemy, team.gold, _trash = battlesetup(
+                second_wave,
+                team.gold,
+                remaining_enemy,
+                0,
+                forbidden=forbidden,
+                xp=1,
+                narration=True,
+                nation=team.nation,
+                want_gold=True,
+                extended_stats=True,
+                team1_formation_bonus=team.formation,
+                total_team_army_bonus=True)
+
+            
+        team.units = first_wave | second_wave
+
+    else:
+        # run battle
+        team.units, remaining_enemy, team.gold, _trash = stage_func(team.units)
 
     while remaining_enemy:
         input("You have failed, try again.")
-        result = stage_func(team)
-        team, remaining_enemy = result
+        result = stage_func(team.units)
+        team.units, remaining_enemy, team.gold, _trash = result
 
     # reward
-    reward = roundval(enemy_team, 0.15-((difficulty-1)/30))
+    reward = roundval(enemy_team, 0.2-((team.difficulty-1)/30))
 
-    if reward_fn:
-        team, gold = reward_fn(team, gold, reward)
+    team.reward(reward, forbidden)
 
-    # NEW: XP reward
-    reward_xp(team, enemy_team, 1-((difficulty-1)/8))
-
-    return team, gold
+    reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10))
 
 
 def roundval(team, mult):
@@ -77,27 +98,31 @@ def text_assemble(country: str, fights: list, text: list):
 def make_region(name, fights, multipliers=None, forbidden=None):
 
     def make_stage(i):
-        def stage(team, gold, reward_fn, difficulty):
+        def stage(team:PlayerTeam):
+            hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
+            cant_buy = [x for x in (set(forbidden)|set(team.anti_aligned)) if x != hero_overide]
+            # tm is defined in run_stage
             return run_stage(
-                lambda t: battlesetup(
-                    t,
-                    roundval(teamadd(set(), fights[i]), (0.6-((difficulty-1)/10) - i * 0.06)),
+                lambda tm: battlesetup(
+                    tm,
+                    team.gold + roundval(teamadd(set(), fights[i]), (0.63-((team.difficulty-1)/10) - i * 0.065)),
                     teamadd(set(), fights[i]),
                     0,
-                    forbidden=(list(forbidden) + ns.anti_alignment),
+                    forbidden=cant_buy,
                     xp=1,
                     narration=True,
-                    nation=ns.nation,
+                    nation=team.nation,
+                    want_gold=True,
+                    extended_stats=True,
+                    team1_formation_bonus=team.formation,
+                    total_team_army_bonus= True
                 ),
                 fights[i],
                 team,
-                gold,
-                reward_fn,
-                difficulty
+                forbidden=cant_buy
             )
 
         return stage
-
     stages = [make_stage(i) for i in range(len(fights))]
 
     text = []
@@ -175,6 +200,7 @@ def IsenGuard():
 
 
 def Mirkwood():
+    rs.cre_dict["GoblinFanatic"]["value"] = 20
     return make_region(
         "Mirkwood",
         gamestages["Mirkwood"]["stages"],
@@ -223,17 +249,7 @@ def Dagarlad(side, team=None):
             roundval(t2, 1.22),
             t2,
             0,
-            allowed=[
-                "Dunedain",
-                "Gondorian",
-                "HighElf",
-                "Numenorean",
-                "MountainDwarf",
-                "Ents",
-                "Eorlingas",
-                "WoodElf",
-                "VolcanoDwarf",
-            ],
+            allowed=ns.GOOD,
         )
         if t2:
             input("You have failed, and been defeated by Sauron.")
@@ -264,15 +280,7 @@ def Dagarlad(side, team=None):
             roundval(t2, 0.9),
             t2,
             0,
-            allowed=[
-                "MordorOrc",
-                "UrukHai",
-                "Goblin",
-                "Troll",
-                "BlackNumenorean",
-                "Southrons",
-                "Ringwraith",
-            ],
+            allowed=ns.EVIL,
         )
         if t2:
             input("You have failed and the good guys won!")
@@ -304,14 +312,7 @@ def Helms_Deep(side, team=None):
             roundval(t2, 1.0),
             t2,
             0,
-            allowed=[
-                "Eorlingas",
-                "Numenorean",
-                "MountainDwarf",
-                "HighElf",
-                "WoodElf",
-                "Ents",
-            ],
+            allowed=ns.GOOD,
         )
         if t2:
             input(
@@ -342,7 +343,7 @@ def Helms_Deep(side, team=None):
             roundval(t2, 1.0),
             t2,
             0,
-            allowed=["UrukHai", "Troll", "Goblin", "Southrons"],
+            allowed=ns.EVIL,
         )
         if t2:
             input("You have failed, Rohan will be able to fight at the aid of gondor.")
@@ -381,7 +382,7 @@ def Pelenor_Fields(side, team=None):
             roundval(t2, 1.2),
             t2,
             0,
-            allowed=["Eorlingas", "Numenorean", "Gondorian", "Dunedain", "Ents"],
+            allowed=ns.EVIL,
         )
         if t2:
             input(
@@ -413,15 +414,7 @@ def Pelenor_Fields(side, team=None):
             roundval(t2, 0.8),
             t2,
             0,
-            allowed=[
-                "UrukHai",
-                "Troll",
-                "Goblin",
-                "Southrons",
-                "BlackNumenorean",
-                "MordorOrc",
-                "Ringwraith",
-            ],
+            allowed=ns.EVIL,
         )
         if t2:
             input("You have failed, gondor has defeated barad-dur, and Sauron has lost.")
@@ -461,9 +454,12 @@ def final_battle(team):
                 "UrukHaiCrossbow": round(75 * x),
                 "UrukHaiSword": round(200 * x),
                 "UrukHaiWarg": round(100 * x),
-                "Balrog": round(x / 5)
+                "Balrog": round(x / 10)
             },
         )
+        for _y in range(round(x/5)):
+            for z in t2:
+                ls.level_up(z, 2, False)
         val = round(test_team(t2) / 10000, -1)
         team, t2 = battlesetup(team, 10, t2, 0, xp=0.5, narration=True)
         healC(team)

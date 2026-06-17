@@ -22,9 +22,11 @@ from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
 
+def smart_round(x):
+    return int(x) if x.is_integer() else x
 
 def team_ui(
-    tot_value: int, tier2: list, current_team=None, nation="None"
+    tot_value: int, tier2: list, current_team=None, nation="None", only_purchased=False
 ) -> tuple[set[Monster], int]:
 
     def get_faction_color(cre_key):
@@ -52,6 +54,7 @@ def team_ui(
             "RingWraith": "#919191",  # grey
             "Wizard": "#93a3ad",
             "BlackBeasts": "#855454",
+            "Hobbits": "#72d673"
         }
 
         return mapping.get(tier2, "#aaaaaa")  # fallback neutral
@@ -137,12 +140,15 @@ def team_ui(
         if not abilities:
             return "None"
 
-        parts = [f"{ability} {level}" for ability, level in abilities.items()]
+        parts = [f"{ability} {smart_round(level)}" for ability, level in abilities.items()]
 
         # group into chunks of 2
         lines = [", ".join(parts[i : i + 2]) for i in range(0, len(parts), 2)]
 
         return "\n".join(lines)
+    
+    def format_resist(resist:list):
+        lines = [", ".join(resist)]
 
     def remove_cretures(cre, team, cur):
         cur -= team[cre] * round(cre_dict[cre]["value"], -1)
@@ -200,11 +206,11 @@ def team_ui(
 
                 return f"""Name: {m.display_name}
 Value: {m.value}
-Armor: {m.armor}
 Health: {m.health}
-Accuracy: {m.accuracy}
+Armor: {m.armor}
 Damage: {m.power}
-Attacks: {m.attacks}
+Accuracy: {m.accuracy}
+Attacks: {m.attacks} {("\nWeak To: " + ", ".join(m.weak_to)) if m.weak_to else ""} {("\nResistant To: " + ", ".join(m.resist)) if m.resist else ""}
 Ranged: {m.ranged}
 Damage Type: {m.damage_type}
 
@@ -226,7 +232,7 @@ Abilities: {abilities}
                 raw = getattr(u, "abilities", {}) or {}
                 for ability, level in raw.items():
                     ability_data[ability] += 1
-                    level_sum[ability] = level_sum.get(ability, 0) + level
+                    level_sum[ability] = level_sum.get(ability, 0) + smart_round(level)
 
             ability_lines = []
 
@@ -241,11 +247,14 @@ Abilities: {abilities}
             return f"""Name: {sample.display_name}
 {"Former Name: " + sample.base_name if sample.name != sample.base_name else ""}
 Value: {sample.value}
-Armor: {sample.armor}
 Health: {sample.health}
-Accuracy: {sample.accuracy}
+Armor: {sample.armor}
 Damage: {sample.power}
-Attacks: {sample.attacks}
+Accuracy: {sample.accuracy}
+Attacks: {sample.attacks} {("\nWeak To: " + ", ".join(sample.weak_to)) if sample.weak_to else ""} {("\nResistant To: " + ", ".join(sample.resist)) if sample.resist else ""}
+Ranged: {sample.ranged}
+Damage Type: {sample.damage_type}
+
 Level: {sample.level}
 Kills: {sample.kills}
 
@@ -263,12 +272,13 @@ Abilities: {abilities}
         cur = Digits(value=str(cur_val), name="Current Value", id="cur")
         rem = Digits(value=str(tot_val - cur_val), name="Remaining Value", id="rem")
         BINDINGS = [
-            ("r", "attack", "Ready to Attack"),
+            ("r", "attack", "Ready to Continue"),
             ("f", "toggle_search", "Search"),
             ("1", "buy_one", "Buy 1"),
             ("2", "buy_ten", "Buy 10"),
             ("3", "buy_hundred", "Buy 100"),
-            ("4", "buy_max", "Buy Max"),]
+            ("4", "buy_max", "Buy Max"),
+            ("-", "remove_all", "Remove All")]
 
         def on_key(self, event):
             if event.key == "enter":
@@ -313,6 +323,16 @@ Abilities: {abilities}
             self.rem = Digits(value=str(tot_value), id="rem")
 
             super().__init__(driver_class, css_path, watch_css, ansi_color)
+
+        def action_remove_all(self):
+            # must have a selected shop unit
+            if not self.buy_mode or not self.selected_shop_unit:
+                return
+            inp = self.query_one("#buy_input", Input)
+            # autofill the input box
+            have = int(self.purchased_team.get(self.selected_shop_unit, 0))
+            # auto-submit:
+            self.sub(Input.Submitted(input=inp, value=-1*have, validation_result=None))
 
         def action_buy_one(self):
             # must have a selected shop unit
@@ -389,19 +409,8 @@ Abilities: {abilities}
             for u in units:
                 raw = getattr(u, "abilities", {}) or {}
 
-                # old list format support
-                if isinstance(raw, list):
-                    for ability in raw:
-                        ability = str(ability)
-
-                        if ability not in ability_data:
-                            ability_data[ability] = {"count": 0, "total_level": 0}
-
-                        ability_data[ability]["count"] += 1
-                        ability_data[ability]["total_level"] += 1
-
                 # new dict format support
-                elif isinstance(raw, dict):
+                if isinstance(raw, dict):
                     for ability, level in raw.items():
                         ability = str(ability)
 
@@ -409,7 +418,7 @@ Abilities: {abilities}
                             ability_data[ability] = {"count": 0, "total_level": 0}
 
                         ability_data[ability]["count"] += 1
-                        ability_data[ability]["total_level"] += level
+                        ability_data[ability]["total_level"] += smart_round(level)
 
             # -----------------------------------
             # Build ability text
@@ -433,18 +442,29 @@ Abilities: {abilities}
             else:
                 abilities_str = "None"
 
-            return f"""Name: {units[0].display_name}
-        Count: {count}
-        {f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
-        {"Avg " if count > 1 else " "}Health: {avg("health"):.1f}
-        {"Avg " if count > 1 else " "}Armor: {avg("armor"):.1f}
-        {"Avg " if count > 1 else " "}Damage: {avg("power"):.1f}
-        {"Avg " if count > 1 else " "}Accuracy: {avg("accuracy"):.1f}
-        {"Avg " if count > 1 else " "}Attacks: {avg("attacks"):.1f}
-        {"Avg " if count > 1 else " "}Kills: {avg("kills"):.1f}
-        {"Avg " if count > 1 else " "}Level: {avg("level"):.1f}
+            regular = next(iter(x for x in cre_dict if cre_dict[x]["name"] == units[0].base_name))
+            def differance(att:str, reg:str=regular):
+                reg = cre_dict.get(reg)
+                if att in reg:
+                    more =  avg(att) - reg.get(att)
+                    perc_gained = round(more / reg.get(att) * 100, 1)
+                    perc_gained = "+"+str(perc_gained)+"%" if perc_gained >= 0 else str(perc_gained)+"%"
+                    return perc_gained
 
-        Abilities:
+            return f"""Name: {units[0].display_name}
+    Count: {count}
+{f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
+{"Avg " if count > 1 else ""}Health: {avg("health"):.1f} {differance("health") if regular else ""}
+{"Avg " if count > 1 else ""}Armor: {avg("armor"):.1f} {differance("armor") if regular else ""}
+{"Avg " if count > 1 else ""}Damage: {avg("power"):.1f} {differance("power") if regular else ""}
+{"Avg " if count > 1 else ""}Accuracy: {avg("accuracy"):.1f} {differance("accuracy") if regular else ""}
+{"Avg " if count > 1 else ""}Attacks: {avg("attacks"):.1f} {differance("attacks") if regular else ""} {("\nWeak To:" + ", ".join(units[0].weak_to)) if units[0].weak_to else ""} {("\nResistant To:" + ", ".join(units[0].resist)) if units[0].resist else ""}
+Ranged: {units[0].ranged}
+Damage Type: {units[0].damage_type}
+{"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
+{"Avg " if count > 1 else ""}Level: {avg("level"):.1f}
+
+Abilities:
 {abilities_str}
         """
 
@@ -589,10 +609,12 @@ Abilities: {abilities}
                     continue
 
                 value = data.get(stat, 0)
+                 # special rule for VALUE
 
-                # special rule for VALUE
-                if stat == "value" and round(value, -1) >= target:
-                    continue
+                if stat == "value":
+                    value = round(value, -1)
+                    if value > target:
+                        continue
 
                 diff = abs(value - target)
 
@@ -809,5 +831,7 @@ Abilities: {abilities}
     # FINAL army = old + new
     final_team = set(current_team) if current_team else set()
     final_team.update(new_units)
+    if only_purchased:
+        return new_units, remaining_gold
 
     return final_team, remaining_gold

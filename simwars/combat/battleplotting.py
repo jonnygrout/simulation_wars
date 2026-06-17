@@ -23,7 +23,7 @@ def init_plot_state(team1, team2):
 
     t1names = {x.name for x in team1}
     t2names = {x.name for x in team2}
-    vertical = True if len(t2names | t2names) >= 16 else False
+    vertical = len(t2names | t2names) >= 16
 
     state = {
         "t1names": t1names,

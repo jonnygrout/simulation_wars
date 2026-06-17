@@ -13,19 +13,20 @@ from simwars.model.real_creatures import build_full_cre_dict
 
 BASELINES = [
     ("MordorOrcSword", 1500),
-    # ("GondorianSword", 15000),
+    ("GondorianSword", 100),
     ("MountainDwarfAxe", 1300),
-    # ("MordorOrcSword", 12000),
-    # ("HighElfSwords", 7500),
-    # ("HillTroll", 500),
-    # ("MordorOrcSword", 10000),
-    ("NumenoreanSpear", 1000),
-    # ("Rohirrim", 8000),
+    ("MordorOrcSword", 1000),
+    ("HighElfSwords", 750),
+    ("HillTroll", 500),
+    ("MordorOrcSword", 100),
+    ("NumenoreanSpear", 100),
+    ("Rohirrim", 800),
     ("WoodElfSwords", 500),
-    # ("HighElfSwords", 2000),
+    ("HighElfSwords", 20),
     ("GondorianCaptain", 100),
     ("HillTroll", 60),
 ]
+
 
 TRIALS = 12
 
@@ -33,15 +34,13 @@ TRIALS = 12
 FRONTLINE_SUPPORT = {"MordorOrcSword": 1.5}
 
 
-def is_ranged(unit, full, list):
+def is_ranged(unit, full, list, nono=[]):
     use = full[unit].get("ranged", False)
-    if full[unit].get("final", False) is False:
+    if full[unit].get("final", False) is False or unit in nono:
         use = False
     if unit not in list:
         use = False
-    if full[unit].get("aainherits", False) in list:
-        use = True
-    if unit in list:
+    if full[unit].get("aainherits", False) in list or unit in list:
         use = True
     return use
 
@@ -120,7 +119,7 @@ def evaluate_unit(raw, unit, full, baselines):
         if needed <= 0:
             continue
 
-        value = (base_n / needed) * base_value * 1.4
+        value = (base_n / needed) * base_value * 1.6
         estimates.append(value)
 
     return sum(estimates) / len(estimates) if estimates else 0
@@ -137,7 +136,8 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["IsengardBallista", "AngmarHexer"]
+    test = ["DunedainCaptain", "WoodElfCaptain"]
+
     for unit in raw:
         if not is_ranged(unit, full, test):
             continue

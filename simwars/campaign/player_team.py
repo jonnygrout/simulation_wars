@@ -1,0 +1,218 @@
+import simwars.campaign.gamestages as gs
+from simwars.paths import DATA_DIR
+import simwars.model.nations as ns
+from simwars.model.real_creatures import cre_dict, tier2, tier1
+import simwars.model.crea_asbly as ca
+import json
+from simwars.model.team_functions import team_recover, tribes_tension, flanking, testudo, wedge, square, regular, formation_explanations, formation_dict
+import random
+from simwars.campaign.ring_powers import ring_powers
+from simwars.model.army_bonuses import apply_army_bonuses
+import sys
+
+difficulty_dict = {"0": 0.5, "": 2}
+
+class PlayerTeam():
+    units = set()
+    gold = 0
+    difficulty = 0
+    hero = 0
+    tension_multiplier = 1
+    resting = False
+    nation = None
+    aligned = []
+    anti_aligned = []
+    ring = False
+    formation = None
+    name = None
+    trigger_ring = True
+    keep_elite_ratio=0.9
+    keep_chaff_ratio=0.5
+    surprised = False
+
+    def __init__(self):
+        diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
+        diff = diff if diff != "" else "2"
+        self.difficulty = difficulty_dict.get(diff, int(diff))   
+
+        self.make_hero(round(50000/self.difficulty))
+
+        self.gold = round(6000/self.difficulty)
+        self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
+        print(f"You have aligned with {self.nation}, and they will fight willingly.")
+        ns.nation_buffs(self.nation)
+        self.align()
+
+        ring = input("Do you want to bring the ring (y/n)? ")
+        self.ring = True if ring == "y" else False
+
+        self.name = input("Name your army: ")
+        if self.name == "saved army":
+            self.saved_army()
+        else:
+            print("\nBuild your starting army:")
+            self.spend_gold()
+
+    def make_hero(self, amount:int):
+        input("\nChoose a hero to lead your army")
+
+        while True:
+            hero_set, _cash = ca.team_ui(amount, tier2)
+            if len(hero_set) == 1:
+                break
+            input("Select exactly ONE hero.")  # bigger budget for hero choice
+
+        # pick ONE unit only
+        self.hero = next(iter(hero_set))
+
+        self.hero.is_hero = True
+
+        new_name = input(f"Name your hero ({self.hero.name}): ")
+        new_name = self.hero.name if new_name == "" else new_name
+        self.hero.name, self.hero.display_name = new_name, new_name
+
+        self.hero.health += max(round(self.hero.health * 0.5-(self.difficulty/10)), 2)
+        self.hero.max_health = self.hero.health
+        self.hero.xp += 100
+
+        self.units = {self.hero}
+
+    def spend_gold(self, allowed:list|None=None):
+        if allowed is None:
+            allowed = tier2
+        print("\n=== SHOP ===")
+        print(f"You have {self.gold} gold.")
+        available_tiers = [x for x in tier2 if x not in self.anti_aligned and x in allowed]
+        self.units, remaining_gold = ca.team_ui(
+            self.gold, available_tiers, current_team=self.units, nation=self.nation
+        )
+
+        print(f"Spent {self.gold - remaining_gold} gold. Remaining: {remaining_gold}")
+        self.gold = remaining_gold
+
+    def align(self):
+        self.aligned = "1" if self.hero.inherits in ns.GOOD else "2" if self.hero.inherits in ns.EVIL else "3"
+        alignment = input("Choose your alignment: 1: Good, 2: Evil, 3: Neutral ")
+        alignment = self.aligned if alignment == "" else alignment
+        alignment = ns.alignment_buffs("Good") if alignment == "1" else ns.alignment_buffs("Evil") if alignment == "2" else ([], [])
+        self.aligned, self.anti_aligned = alignment[0], alignment[1]
+
+    def start_region(self):
+        self.set_attack_order()
+
+        formation = input("What kind of formation do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
+        if formation == "?":
+            for x in formation_explanations:
+                print(x)
+            formation = input("What kind of formation do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
+        self.formation = formation_dict.get(formation, regular)(self.units)
+        self.trigger_ring = True
+        
+    def start_stage(self, region_number:int):
+        if (self.difficulty == 4 or self.ring) and self.trigger_ring:
+            self.gold = ring_powers(self.units, region_number, self.gold)
+            self.trigger_ring = False
+        else:
+            self.trigger_ring = True
+
+        # Group tension
+        stop = input("Would you like to stop your army to rest (y/n)? ")
+        self.resting = True if stop == "y" else False
+        self.surprised = False if not self.resting else random.random() > 0.7
+        self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
+        self.tension_multiplier *= 1 + 0.12*region_number if self.ring else 1.1
+
+    def end_stage(self):
+        self.heal_army()
+        tribes_tension(self.units, self.tension_multiplier)
+
+    def end_region(self, region_number:int):
+        self.tension_multiplier *= 0.7
+
+        keep_chaff = self.keep_chaff_ratio
+        keep_elite = self.keep_elite_ratio
+        keep_chaff -= region_number * 0.035
+
+        # sort by strength (level + value)
+        sorted_units = sorted(self.units, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
+
+        # top 25% are elites
+        elite_ratio = max(0.50 - region_number * (0.08+((self.difficulty-1)/12.5)), 0.04-((self.difficulty-1)/100))
+        cutoff = max(1, int(len(sorted_units) * elite_ratio))
+        elites = set(sorted_units[:cutoff])
+        chaff = set(sorted_units[cutoff:])
+
+        self.units = set()
+
+        # elites mostly transfer
+        for u in elites:
+            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)):
+                self.units.add(u)
+
+        # weak units mostly leave
+        for u in chaff:
+            if u.health > 0 and random.random() < keep_chaff-((self.difficulty-1)/6):
+                self.units.add(u)
+
+        self.gold *= 1.1
+
+        self.heal_army(True)
+
+    def heal_army(self, complete:bool=False):
+        for x in self.units:
+            lost = x.max_health - x.health
+            x.health += round(lost * 0.7-self.difficulty/8) if not self.resting else round(lost * 0.9-self.difficulty/8)
+            if complete:
+                x.reset_stats(1)
+
+    def set_attack_order(self):
+        ify = input("Would you like to order your units attack (y/n)? ")
+        ify = True if ify == "y" else False
+        if not ify:
+            return
+        done = []
+        for x in self.units:
+            if x.name in done:
+                continue
+            done.append(x.name)
+            value = input(f"Would you like to make the {x.name}s attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
+            if value == "":
+                value = 0
+            else:
+                x.front_first = int(value)
+
+    def store_team(self):
+        team_dict = [x.to_dict() for x in self.units]
+        with open(DATA_DIR / "saved_team.json", "w") as f:
+            json.dump(team_dict, f, indent=4)
+
+    def saved_army(self):
+        self.units = team_recover()
+        skip = input(
+            "Saved army loaded. Do you want to skip the campaign and go straight to testing? (y/n): "
+        )
+        skip = True if skip.lower() == "y" else False
+        if skip:
+            print("Skipping campaign. Starting tests.")
+            try:
+                gs.final_battle(self.units)
+            except Exception:
+                self.store_team(self.units)
+            self.store_team(self.units)
+            sys.exit()
+
+    def reward(self, reward, forbidden=None):
+        if forbidden is None:
+            forbidden = []
+        print(f"\nYou earned {reward} gold!")
+        self.gold += reward
+        upkeep_fee = round(
+            min(sum([x.value for x in self.units]) ** 0.4 + len(self.units)*1.3, self.gold)
+        )
+        self.gold -= upkeep_fee
+        print(f"You had to pay {upkeep_fee} to maintain your army.")
+        print(f"Total gold: {self.gold}")
+        if self.gold > 0:
+            spend = input("Spend gold now? (y/n): ")
+            if spend.lower() == "y":
+                self.spend_gold(list(set(tier2)-set(forbidden)))
