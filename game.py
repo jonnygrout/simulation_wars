@@ -121,6 +121,3 @@ if play_type == 1:
         battledict[battle](battle % 2, set())
 if play_type == 2:
     campaign()
-
-if play_type == 3:
-    heros_path()

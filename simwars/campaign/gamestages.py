@@ -8,9 +8,10 @@ import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
 from simwars.campaign.player_team import PlayerTeam
 
-def healC(team):
+def team_regain(team, regain=0.5):
     for x in team:
-        x.reset_stats(0.5)
+        lost = lost = x.max_health - x.health
+        x.health += round(lost * regain)
 
 
 def run_stage(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
@@ -462,7 +463,7 @@ def final_battle(team):
                 ls.level_up(z, 2, False)
         val = round(test_team(t2) / 10000, -1)
         team, t2 = battlesetup(team, 10, t2, 0, xp=0.5, narration=True)
-        healC(team)
+        team_regain(team)
         if t2:
             input(f"you reached stage {x + 1} with a score of {score}.")
             break

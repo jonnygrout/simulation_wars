@@ -1200,9 +1200,10 @@
             "pierce": 2,
             "slow": 1,
             "dread": 2,
-            "duelist": 2
+            "duelist": 2,
+            "heal_elite": 1
         },
-        "value": 5878,
+        "value": 5969,
         "accuracy": 12,
         "final": true,
         "ranged": true

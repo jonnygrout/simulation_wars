@@ -1,5 +1,6 @@
 from collections import Counter, defaultdict
 import random
+from simwars.model.monster import Monster
 
 ARMY_BONUSES = {
     "very_heavy_infantry_phalanx": {
@@ -152,7 +153,7 @@ UNIT_TAGS = [
 #  = x.power/6 * x.attacks * x.accuracy/4 * sum([x.abilities[a] for a in x.abilities if a in ap.damaging_abilities]) * sum([x.abilities[a] for a in x.abilities if a in ap.crowd_control_abilities])
 
 
-def apply_army_bonuses(army):
+def apply_army_bonuses(army:set[Monster], checking_all=False):
     tag_counts = Counter()
     for unit in army:
         if unit.in_block == False:
@@ -182,7 +183,7 @@ def apply_army_bonuses(army):
         if num_formations == float("inf") or num_formations <= 0:
             continue
 
-        input(f"You got {num_formations} {bonus_name.replace("_", " ")}s")
+        input(f"You {"got" if not checking_all else "have"} {num_formations} {bonus_name.replace("_", " ")}s")
 
         # --- build formations ---
         for _ in range(num_formations):
@@ -211,7 +212,9 @@ def apply_army_bonuses(army):
                 for stat, value in bonus["effects"].items():
                     if random.random() < bonus["effect frequency"]:
                         setattr(unit, stat, getattr(unit, stat) + value)
+                        unit.stat_changes["block"][stat] += value
 
                 for ability, level in bonus["abilities"].items():
                     if random.random() < bonus["ability frequency"]:
                         unit.add_ability(ability, level, temporary=True)
+                        unit.ability_changes["block"][ability] += value

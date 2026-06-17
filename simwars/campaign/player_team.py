@@ -99,6 +99,8 @@ class PlayerTeam:
     def start_region(self):
         self.set_attack_order()
 
+        for unit in self.units:
+            unit.delete_bonus_change("formation")
         formation = input("What kind of formation do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
         if formation == "?":
             for x in formation_explanations:
@@ -109,6 +111,8 @@ class PlayerTeam:
 
     def start_stage(self, region_number:int):
         if (self.difficulty == 4 or self.ring) and self.trigger_ring:
+            for unit in self.units:
+                unit.delete_bonus_change("ring")
             self.gold = ring_powers(self.units, region_number, self.gold)
             self.trigger_ring = False
         else:

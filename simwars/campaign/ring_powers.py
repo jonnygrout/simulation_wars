@@ -8,7 +8,7 @@ def ring_powers(team, stage, gold):
     undoers = [fearify, avenge]
     if last in undoers:
         last(team, 0, undo=True)
-    powers = [fearify, strengthen, avenge, greed, weaken, dwindle, allure, sicken, corrupt]
+    powers = [fearify, strengthen, avenge, greed, weaken, dwindle, greed, allure, sicken, corrupt]
     ring_power = random.randint(round(min(max(stage*1.1-2, 0), len(powers)-2)), round(min(stage*1.1+2, len(powers)-1)))
     power = powers[ring_power]
     last = power
@@ -34,6 +34,7 @@ def fearify(team, gold, undo=False):
 
 def strengthen(team, gold):
     for x in team:
+        x.stat_changes["ring"]["power"] += round(x.power * 0.18)
         x.power += round(x.power * 0.18)
     input("Your army feels the strength of the power of the Ring.")
     return gold
@@ -46,26 +47,32 @@ def greed(team, gold):
 
 def weaken(team, gold):
     for x in team:
+        x.stat_changes["ring"]["power"] -= 1
         x.power -= 1
     input("The Ring resists your conquering and your warriors' stikes seem slower.")
     return gold
 
 def dwindle(team, gold):
     for x in team:
-        x.armor -= 1
+        change = random.randint(1, 2)
+        x.stat_changes["ring"]["armor"] -= change
+        x.armor -= change
     input("The Ring reduces your armies ability to defend itself.")
     return gold
 
 def allure(team, gold):
     for x in team:
-        x.accuracy -= 1
+        change = random.randint(1, 2)
+        x.stat_changes["ring"]["accuracy"] -= change
+        x.accuracy -= change
     input("Your army is distracted by the allure of the ring, and not able to focus on the fightning.")
     return gold
 
 def sicken(team, gold):
     for x in team:
+        x.stat_changes["ring"]["health"] -= round(x.health*0.25)
         x.health -= round(x.health*0.25)
-    input("The pressence of the Ring is weakening your army, one by one.")
+    input("The pressence of the Ring is weakening your army and draining thier health.")
     return gold
 
 def corrupt(team, gold):
@@ -83,3 +90,4 @@ def corrupt(team, gold):
 def abilifier(team, ability, value):
     for x in team:
         x.add_ability(ability, value, temporary=True)
+        x.ability_changes["ring"][ability] += value

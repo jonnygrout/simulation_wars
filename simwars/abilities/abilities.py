@@ -2,6 +2,7 @@ import random
 from simwars.combat.battle_narration import add_event
 import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
+from simwars.model.monster import Monster
 
 def prioritized_targets(front, team):
     yield from front.copy()
@@ -111,8 +112,8 @@ def on_turn_start(name):
 class CombatContext:
     def __init__(
         self,
-        attacker,
-        target,
+        attacker:Monster,
+        target:Monster,
         value,
         atk_team,
         tar_team,
@@ -594,21 +595,21 @@ def double_strike(ctx):
 
 @on_turn_start("heal_army")
 def heal(ctx):
-    _unit, heal_army_level = setup_ability(ctx, "heal_army", unit=ctx.unit)
-    total_units = round(heal_army_level*2)
+    unit, heal_army_level = setup_ability(ctx, "heal_army", unit=ctx.unit)
+    total_units = round(heal_army_level*2.5) + unit.synergies["inspire_bonus"]
     for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 500) * (1-(u.health/u.max_health)))):
         if i >= total_units:
             break
-        x.health = min(x.max_health, x.health+max(round(heal_army_level*0.8), 1))
+        x.health = min(x.max_health, round(x.health+max(heal_army_level*0.85+unit.synergies["healing_power_bonus"]), 1))
 
 @on_turn_start("heal_elite")
 def heal_elite(ctx):
-    _unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
+    unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
     total_units = max(round(heal_elite_level/8.5), 1)
     for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/u.max_health)))):
         if i >= total_units:
             break
-        x.health = min(x.max_health, x.health+round(heal_elite_level*2.5))
+        x.health = min(x.max_health, round(x.health+heal_elite_level*4.5+unit.synergies["healing_power_bonus"]))
 
 @on_turn_start("regenerate")
 def regenerate(ctx):
@@ -650,7 +651,7 @@ def warcry(ctx):
                 continue
             x.attack_counter += 1 + unit.synergies["frontline_buff_bonus"]
             if warcry_level >= 2:
-                x.stunned_duration = max(x.stunned_duration - 1, 0)
+                x.stunned_duration = max(x.stunned_duration - (1+unit.synergies["inspire_bonus"]), 0)
         if total_units != 0:
             add_event(
                 ctx.round_logs,

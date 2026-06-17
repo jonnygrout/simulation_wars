@@ -21,10 +21,11 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> s
         team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
     return team
 
-def update_team(team):
+def update_team(team:set[Monster]):
     for x in team:
         x.total_kills = x.kills
         x.battle_damage = 0
+        x.reset_battle_stat_changes()
 
 def crereturn(cre: str) -> Monster:
     if cre in cre_dict:
@@ -77,7 +78,7 @@ def battlesetup(
 
     if team1v != 0:
         new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation, only_purchased=True)
-        if army_bonuses and not total_team_army_bonus:
+        if army_bonuses:
             apply_army_bonuses(new_units)
         team1 |= new_units
         if (
@@ -90,14 +91,17 @@ def battlesetup(
 
     if team2v != 0:
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True)
-        if army_bonuses and not total_team_army_bonus:
+        if army_bonuses:
             apply_army_bonuses(new_units)
         team2 |= new_units
         if set_formations:
             team2_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
 
     if total_team_army_bonus:
-        apply_army_bonuses(team1)
+        for x in team1:
+            x.in_block = False
+            x.delete_bonus_change("block")
+        apply_army_bonuses(team1, checking_all=True)
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
         team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus)

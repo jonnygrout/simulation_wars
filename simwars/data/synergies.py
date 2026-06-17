@@ -58,6 +58,9 @@ ABILITY_SYNERGIES = {
     frozenset(("banner", "warcry")): {
         "command_bonus": 1,
     },
+    frozenset(("heal_army", "warcry")): {
+        "inspire_bonus": 3,
+    },
     frozenset(("banner", "shieldwall")): {
         "formation_defense_bonus": 1,
     },
@@ -109,6 +112,7 @@ ABILITY_SYNERGIES = {
     frozenset(("lifesteal", "berserk")): {"berserk_heal_bonus": 1},
     frozenset(("soul_harvest", "regenerate")): {"kill_heal_bonus": 1},
     frozenset(("revenge", "berserk")): {"rage_scaling_bonus": 0.5},
+    frozenset(("heal_army", "heal_elite")): {"healing_power_bonus": 1.5},
     # -----------------------------
     # ELITE / DUELIST
     # -----------------------------

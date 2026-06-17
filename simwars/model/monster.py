@@ -4,6 +4,15 @@ from simwars.model.levels import level_up
 import unicodedata
 from collections import defaultdict
 
+def make_stat_block():
+    return {
+        "block": defaultdict(float),
+        "ring": defaultdict(float),
+        "formation": defaultdict(float),
+        "item": defaultdict(float),
+        "location": defaultdict(float),
+    }
+
 def tagger(unit):
         if "spear" in unit.base_name.lower() or "sentinel" in unit.base_name.lower():
             unit.tags.append("spearman")
@@ -55,6 +64,10 @@ class Monster:
     base_abilities: dict
     tags: list
     temp_abilities: dict = field(default_factory=dict)
+    stat_changes: dict = field(default_factory=dict)
+    stat_mul_changes: dict = field(default_factory=dict)
+    ability_mul_changes: dict = field(default_factory=dict)
+    ability_changes: dict = field(default_factory=dict)
 
 
 
@@ -74,6 +87,10 @@ class Monster:
     total_kills: int = 0
     battle_damage: int = 0
     front_first: int = 0
+    battle_stat_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
+    battle_stat_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
+    battle_ability_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
+    battle_ability_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
 
 
     # derived stats
@@ -110,9 +127,37 @@ class Monster:
                 target[name] = target.get(name, 0) + value
                 if target[name] <= 0:
                     del target[name]
+        target[name] = round(target[name], 1)
 
 
         self._refresh_post_ability_change()
+
+    def reset_battle_stat(self, max_stat, stat_name, health=False, health_mul=1):
+        self.stat_mul_changes["default"] = {"health": health/self.max_health if health else 1}
+        self.stat_mul_changes["default"]["health"] += health_mul
+        stat = max_stat+sum(x.get(stat_name, 0) for x in self.stat_changes.values())
+        for x in self.stat_mul_changes:
+            if x == stat_name:
+                stat *= self.stat_mul_changes[x]
+        return stat
+
+    def reset_battle_abilities(self):
+        for x in self.temp_abilities:
+            for y in [self.ability_changes[w] for w in self.ability_changes if w == x]:
+                self.add_ability(x, -1*y)
+            for y in [self.ability_mul_changes[w] for w in self.ability_mul_changes if w == x]:
+                self.add_ability(x, 1/y)
+            
+
+    def reset_battle_stat_changes(self):
+        self.armor = self.reset_battle_stat(self.max_armor, "armor")
+        self.power = self.reset_battle_stat(self.max_power, "power")
+        self.accuracy = self.reset_battle_stat(self.max_accuracy, "accuracy")
+        self.attacks = self.reset_battle_stat(self.max_attacks, "attacks")
+        self.health = self.reset_battle_stat(self.max_attacks, "attacks", health=self.health)
+        self.reset_battle_abilities()
+        self.reincarnated = False
+        self.chained = False
 
     def _refresh_post_ability_change(self):
         self.synergies = get_synergy_bonus(self)
@@ -141,6 +186,11 @@ class Monster:
 
         self.total_kills = self.kills
         tagger(self)
+
+        self.ability_changes = make_stat_block()
+        self.ability_mul_changes = make_stat_block()
+        self.stat_changes = make_stat_block()
+        self.stat_mul_changes = make_stat_block()
 
     @classmethod
     def from_dict(cls, data: dict):
@@ -175,6 +225,12 @@ class Monster:
     def __repr__(self):
         return self.display_name or self.name
 
+    def delete_bonus_change(self, bonus):
+        self.ability_changes[bonus] = defaultdict(float)
+        self.ability_mul_changes[bonus] = defaultdict(float)
+        self.stat_changes[bonus] = defaultdict(float)
+        self.stat_mul_changes[bonus] = defaultdict(float)
+
     def reset_stats(self, regain):
         lost = self.max_health - self.health
         self.health += round(lost * regain)
@@ -182,8 +238,7 @@ class Monster:
         self.accuracy = self.max_accuracy
         self.attacks = self.max_attacks
         self.power = self.max_power
-        self.reincarnated = False
-        self.chained = False
+
 
     def gain_xp(self, amount, num_unit):
         self.xp += amount
@@ -197,7 +252,7 @@ class Monster:
             28 * round(self.level**2)
             + 57 * self.level
             + 90
-            + round(self.value / 68)
+            + round(self.value / 64)
             + self.abilities.get("cleave", 0) * 50
             + self.abilities.get("splash", 0) * 50
         )

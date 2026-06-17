@@ -65,12 +65,14 @@ def testudo(team):
     for x in team:
         if x.ranged is False and random.random() < 0.6:
             x.add_ability("deflect", 1, temporary=True)
+            x.ability_changes["formation"]["deflect"] += 1
     return 0.95
 
 def wedge(team):
     print("Your army will have increased power")
     for x in team:
         if x.ranged is False and random.random() < 0.5:
+            x.stat_changes["formation"]["power"] += 1
             x.power += 1
     return 0.95
 
@@ -78,6 +80,7 @@ def square(team):
     print("Your army is more armored, and will engage with the enemy less.")
     for x in team:
         if random.random() < 0.5:
+            x.stat_changes["formation"]["armor"] += 1
             x.armor += 1
     return 0.75
 
