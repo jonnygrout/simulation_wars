@@ -118,7 +118,7 @@ class PlayerTeam():
         # Group tension
         stop = input("Would you like to stop your army to rest (y/n)? ")
         self.resting = True if stop == "y" else False
-        self.surprised = False if not self.resting else random.random() > 0.5
+        self.surprised = False if not self.resting else random.random() > 0.7
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
         self.tension_multiplier *= 1 + 0.12*region_number if self.ring else 1.1
 
@@ -131,13 +131,13 @@ class PlayerTeam():
 
         keep_chaff = self.keep_chaff_ratio
         keep_elite = self.keep_elite_ratio
-        keep_chaff -= region_number * 0.028
+        keep_chaff -= region_number * 0.035
 
         # sort by strength (level + value)
         sorted_units = sorted(self.units, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
 
         # top 25% are elites
-        elite_ratio = max(0.50 - region_number * (0.08+((self.difficulty-1)/15)), 0.04-((self.difficulty-1)/100))
+        elite_ratio = max(0.50 - region_number * (0.08+((self.difficulty-1)/12.5)), 0.04-((self.difficulty-1)/100))
         cutoff = max(1, int(len(sorted_units) * elite_ratio))
         elites = set(sorted_units[:cutoff])
         chaff = set(sorted_units[cutoff:])
@@ -153,6 +153,8 @@ class PlayerTeam():
         for u in chaff:
             if u.health > 0 and random.random() < keep_chaff-((self.difficulty-1)/6):
                 self.units.add(u)
+
+        self.gold *= 1.1
 
         self.heal_army(True)
 

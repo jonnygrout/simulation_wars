@@ -135,12 +135,12 @@ def namer(unit, print_text=True):
 
     if unit.level == 28:
         unit.display_name = (
-            prefix[unit.level] + " " + unit.name + " " + random.choice(titles.get(remove_accents(unit.base_name), titles["GENERIC_NAMES"]))
+            prefix[unit.level] + " " + unit.name + " " + random.choice(titles.get(remove_accents(unit.base_name), titles["GENERIC_SIRNAMES"]))
         )
 
     if unit.level == 35:
         unit.display_name += (
-            random.choice(titles.get(remove_accents(unit.base_name), sirnames["GENERIC_NAMES"]))
+            random.choice(titles.get(remove_accents(unit.base_name), sirnames["GENERIC_TITLES"]))
         )
 
 

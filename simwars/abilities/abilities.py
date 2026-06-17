@@ -321,8 +321,8 @@ def chain_attack(ctx):
 def explode(ctx):
     _attacker, target, explode_level = setup_ability(ctx, "explode", defender=True)
     dam_count = 0
-    damage = 2 + round(explode_level * 2.5, 1)
-    hit_total = explode_level*3 + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
+    damage = 2 + round(explode_level * 2, 1)
+    hit_total = explode_level*2 + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
 
     for i, unit in enumerate(ctx.friendly_front):
 

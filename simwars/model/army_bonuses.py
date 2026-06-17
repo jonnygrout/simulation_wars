@@ -2,6 +2,22 @@ from collections import Counter, defaultdict
 import random
 
 ARMY_BONUSES = {
+    "very_heavy_infantry_phalanx": {
+        "requirements": {
+            "pikeman": 15,
+            "shieldbearer": 10,
+        },
+        "targets": ["pikeman", "shieldbearer"],
+        "effects": {
+            "armor": 1,
+            "power": 1
+        },
+        "abilities": {
+            "block": 1,
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.15
+    },
     "heavy_infantry_phalanx": {
         "requirements": {
             "spearman": 10,

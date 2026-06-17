@@ -194,9 +194,9 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            30 * round(self.level**2)
-            + 58 * self.level
-            + 100
+            28 * round(self.level**2)
+            + 57 * self.level
+            + 90
             + round(self.value / 68)
             + self.abilities.get("cleave", 0) * 50
             + self.abilities.get("splash", 0) * 50

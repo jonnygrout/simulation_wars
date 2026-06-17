@@ -51,7 +51,7 @@ def run_stage(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
 
     while remaining_enemy:
         input("You have failed, try again.")
-        result = stage_func(team)
+        result = stage_func(team.units)
         team.units, remaining_enemy, team.gold, _trash = result
 
     # reward
@@ -105,7 +105,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
             return run_stage(
                 lambda tm: battlesetup(
                     tm,
-                    team.gold + roundval(teamadd(set(), fights[i]), (0.63-((team.difficulty-1)/10) - i * 0.08)),
+                    team.gold + roundval(teamadd(set(), fights[i]), (0.63-((team.difficulty-1)/10) - i * 0.065)),
                     teamadd(set(), fights[i]),
                     0,
                     forbidden=cant_buy,
