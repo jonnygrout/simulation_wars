@@ -42,7 +42,7 @@ def run_stage(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
                 team1_formation_bonus=team.formation,
                 total_team_army_bonus=True)
 
-            
+
         team.units = first_wave | second_wave
 
     else:

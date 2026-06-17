@@ -34,7 +34,9 @@ TRIALS = 12
 FRONTLINE_SUPPORT = {"MordorOrcSword": 1.5}
 
 
-def is_ranged(unit, full, list, nono=[]):
+def is_ranged(unit, full, list, nono=None):
+    if nono is None:
+        nono = []
     use = full[unit].get("ranged", False)
     if full[unit].get("final", False) is False or unit in nono:
         use = False

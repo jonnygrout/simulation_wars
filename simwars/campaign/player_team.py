@@ -4,15 +4,14 @@ import simwars.model.nations as ns
 from simwars.model.real_creatures import cre_dict, tier2, tier1
 import simwars.model.crea_asbly as ca
 import json
-from simwars.model.team_functions import team_recover, tribes_tension, flanking, testudo, wedge, square, regular, formation_explanations, formation_dict
+from simwars.model.team_functions import team_recover, tribes_tension, regular, formation_explanations, formation_dict
 import random
 from simwars.campaign.ring_powers import ring_powers
-from simwars.model.army_bonuses import apply_army_bonuses
 import sys
 
 difficulty_dict = {"0": 0.5, "": 2}
 
-class PlayerTeam():
+class PlayerTeam:
     units = set()
     gold = 0
     difficulty = 0
@@ -33,7 +32,7 @@ class PlayerTeam():
     def __init__(self):
         diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
         diff = diff if diff != "" else "2"
-        self.difficulty = difficulty_dict.get(diff, int(diff))   
+        self.difficulty = difficulty_dict.get(diff, int(diff))
 
         self.make_hero(round(50000/self.difficulty))
 
@@ -107,7 +106,7 @@ class PlayerTeam():
             formation = input("What kind of formation do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
         self.formation = formation_dict.get(formation, regular)(self.units)
         self.trigger_ring = True
-        
+
     def start_stage(self, region_number:int):
         if (self.difficulty == 4 or self.ring) and self.trigger_ring:
             self.gold = ring_powers(self.units, region_number, self.gold)

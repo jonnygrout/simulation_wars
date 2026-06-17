@@ -1,9 +1,5 @@
-import simwars.stat_modifiers.stat_multiplier as sm
-from simwars.model.real_creatures import cre_dict, cre_file
-import simwars.stat_modifiers.json_sorter as js
+from simwars.model.real_creatures import cre_dict
 from simwars.paths import DATA_DIR
-from simwars.model.crea_asbly import battlesetup, teamadd
-from heapq import nlargest
 import json
 
 

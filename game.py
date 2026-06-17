@@ -1,14 +1,10 @@
 import simwars.campaign.gamestages as gs
-from simwars.paths import DATA_DIR
 import simwars.model.nations as ns
-from simwars.model.real_creatures import cre_dict, tier2, tier1
+from simwars.model.real_creatures import tier2
 import simwars.model.crea_asbly as ca
-import json
-from simwars.model.team_functions import team_recover, tribes_tension, flanking, testudo, wedge, square, regular, formation_explanations
-import random
-from simwars.campaign.ring_powers import ring_powers
-from simwars.model.army_bonuses import apply_army_bonuses
+from simwars.model.team_functions import flanking, testudo, wedge, square
 from simwars.campaign.player_team import PlayerTeam
+
 
 def campaign():
     team = PlayerTeam()
@@ -95,7 +91,7 @@ formation_dict = {
 # ordor easyest to hardest: Misty Mountains, Harad, Mirkwood, IsenGuard, Rohan, Gondor, Khazad-dum, Numenor, Gondolin, Mordor
 
 play_type = int(
-    input("What would you like to play? 1: single round, 2: campaign ")
+    input("What would you like to play? 1: single round, 2: campaign, 3: hero path ")
 )
 if play_type == 1:
     re = int(input("What would you like to fight? 1: country, 2: battle "))
@@ -125,3 +121,6 @@ if play_type == 1:
         battledict[battle](battle % 2, set())
 if play_type == 2:
     campaign()
+
+if play_type == 3:
+    heros_path()

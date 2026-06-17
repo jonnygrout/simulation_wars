@@ -146,9 +146,6 @@ def team_ui(
         lines = [", ".join(parts[i : i + 2]) for i in range(0, len(parts), 2)]
 
         return "\n".join(lines)
-    
-    def format_resist(resist:list):
-        lines = [", ".join(resist)]
 
     def remove_cretures(cre, team, cur):
         cur -= team[cre] * round(cre_dict[cre]["value"], -1)

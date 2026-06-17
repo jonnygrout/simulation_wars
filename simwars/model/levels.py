@@ -1,7 +1,6 @@
 import simwars.data.abilities_powerfulness as app
 import random
 import simwars.model.ability_progression as ap
-from simwars.model.ability_progression import get_synergy_bonus
 from simwars.ui.pick_abilities import pick_abilities
 from simwars.paths import DATA_DIR
 import json

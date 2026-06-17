@@ -303,7 +303,7 @@ def build_narrative(round_logs, total_rounds):
             final_lines.append(f"Round {start}: {text}")
         else:
             final_lines.append(f"Rounds {start}-{end}: {text}")
-            
+
     last_kill_index = 0
 
     return final_lines

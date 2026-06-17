@@ -3,7 +3,6 @@ predict what stats matter
 
 initiative
 
-ability levels
 NARATION
     per round
     important deaths
@@ -11,13 +10,9 @@ NARATION
 
 
 THINGS TO ADD
-rest army (more heal, surpirse attacked maybe?)
-inter-species tension (more during resting)
+Items
+Location bonuses
 
 ui for ability picking
 
 more unit tags
-ordering army (get to pick which units go on frontline first) ui
-make game army a class
-
-run chat_ranged_test and chat_test
