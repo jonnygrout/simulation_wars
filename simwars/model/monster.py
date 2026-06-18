@@ -3,6 +3,7 @@ from simwars.model.ability_progression import get_synergy_bonus
 from simwars.model.levels import level_up
 import unicodedata
 from collections import defaultdict
+from simwars.model.real_creatures import cre_dict
 
 CAVALRY = ["cavalry", "rider", "horse", "knight", "chariot"]
 SPEARMAN = ["spear", "sentinel"]
@@ -16,7 +17,9 @@ SHIELD = ["shield"]
 def make_stat_block():
     return {
         "block": defaultdict(float),
-        "ring": defaultdict(float),
+        "The One Ring": defaultdict(float),
+        "Anduril": defaultdict(float),
+        "Nenya": defaultdict(float),
         "formation": defaultdict(float),
         "item": defaultdict(float),
         "location": defaultdict(float),
@@ -80,6 +83,7 @@ class Monster:
     ability_changes: dict = field(default_factory=dict)
     item: str = ""
     xp_multiplier: int = 1
+    top_inherits = str
 
     # optional/default fields
     is_hero: bool = False
@@ -116,6 +120,9 @@ class Monster:
     def __post_init__(self):
 
         self.value = round(self.value, -1)
+        self.top_inherits = cre_dict[self.inherits]["aainherits"] if cre_dict[self.inherits]["aainherits"] != "Monster" else self.inherits
+        if self.top_inherits != self.inherits:
+            self.top_inherits = cre_dict[self.top_inherits]["aainherits"] if cre_dict[self.top_inherits]["aainherits"] != "Monster" else self.top_inherits
 
         self.max_health = self.health
         self.max_armor = self.armor

@@ -4,6 +4,25 @@ from simwars.model.monster import Monster
 
 trigger_one_ring = True
 
+def anduril_buff_user(user: Monster):
+    user.max_accuracy *= 1.10
+    user.max_power *= 1.20
+    user.add_ability("banner", 1)
+    user.add_ability("duelist", 1)
+
+
+def anduril_buff_army(team):
+    for unit in team.units:
+        if unit.top_inherits == "Westron Man":
+            unit.stat_changes["Anduril"]["accuracy"] += 1
+            unit.accuracy += 1
+            unit.stat_changes["Anduril"]["power"] += 1
+            unit.power += 1
+
+
+def anduril_other_powers(team, stage):
+    team.keep_elite_ratio = min(1, team.keep_elite_ratio + 0.05)
+
 def one_ring_buff_user(user):
     user.max_accuracy *= 1.1
     user.max_armor *= 1.15

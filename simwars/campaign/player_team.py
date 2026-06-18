@@ -164,7 +164,7 @@ class PlayerTeam:
 
         keep_chaff = self.keep_chaff_ratio
         keep_elite = self.keep_elite_ratio
-        keep_chaff -= (region_number - 1 if "Nenya" in self.team_items else region_number) * 0.035
+        keep_chaff -= region_number * 0.035
 
         # sort by strength (level + value)
         sorted_units = sorted(self.units, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
