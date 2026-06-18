@@ -4,6 +4,7 @@ from simwars.model.levels import level_up
 import unicodedata
 from collections import defaultdict
 from simwars.model.real_creatures import cre_dict
+from simwars.campaign.items import item_list
 
 CAVALRY = ["cavalry", "rider", "horse", "knight", "chariot"]
 SPEARMAN = ["spear", "sentinel"]
@@ -15,15 +16,15 @@ ARCHER = ["bow", "archer"]
 SHIELD = ["shield"]
 
 def make_stat_block():
-    return {
+    dictionary = {
         "block": defaultdict(float),
-        "The One Ring": defaultdict(float),
-        "Anduril": defaultdict(float),
-        "Nenya": defaultdict(float),
         "formation": defaultdict(float),
         "item": defaultdict(float),
         "location": defaultdict(float),
     }
+    for x in item_list:
+        dictionary[x] = defaultdict(float)
+    return dictionary
 
 def tagger(unit:Monster):
         name = unit.base_name.lower()

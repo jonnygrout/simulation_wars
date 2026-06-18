@@ -664,7 +664,7 @@ def inspire(ctx):
     unit, inspire_level = setup_ability(ctx, "inspire", unit=ctx.unit)
     if ctx.round % max(4-unit.synergies["command_bonus"], 1) == 1:
         total_units = round(inspire_level*2.2)
-        for i, x in enumerate(ctx.friendly_team):
+        for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: u.stunned_duration>0, reverse=True)):
             if i == total_units:
                 break
             if x == unit:

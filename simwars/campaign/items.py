@@ -3,13 +3,63 @@ import simwars.model.crea_asbly as ca
 from simwars.model.monster import Monster
 
 trigger_one_ring = True
+item_list = ["The One Ring", "Nenya", "Anduril", "The Banner of Elendil", "The Dragon-helm of Dor-lomin", "Glamdring"]
+
+def dragon_helm_buff_user(user: Monster):
+    user.max_armor *= 1.20
+    user.max_health *= 1.15
+    user.add_ability("unyielding", 1)
+    user.add_ability("block", 1)
+    user.add_ability("fear", 1.5)
+
+def dragon_helm_buff_army(team):
+    abilifier(team.units, "focus", 0.5)
+
+def dragon_helm_other_powers(team, stage):
+    for unit in team.units:
+        if unit.ranged is False:
+            unit.stat_changes["The Dragon-helm of Dor-lomin"]["armor"] += 1
+            unit.armor += 1
+
+
+def glamdring_buff_user(user: Monster):
+    user.max_accuracy *= 1.15
+    user.max_power *= 1.15
+    user.add_ability("cleave", 1)
+    user.add_ability("fear", 1)
+
+def glamdring_buff_army(team):
+    return None
+
+def glamdring_other_powers(team, stage):
+    for unit in team.units:
+        if "Orc" in unit.tags or "Goblin" in unit.tags:
+            unit.stat_changes["Glamdring"]["accuracy"] += 1
+            unit.accuracy += 1
+
+
+def banner_of_elendil_buff_user(user: Monster):
+    user.add_ability("banner", 2)
+    user.add_ability("warcry", 1)
+    user.add_ability("inspire", 3)
+
+def banner_of_elendil_buff_army(team):
+    if team.surprised:
+        team.surprised = random.random() < 0.2
+
+    for unit in team.units:
+        unit.stat_changes["The Banner of Elendil"]["accuracy"] += 1
+        unit.accuracy += 1
+
+def banner_of_elendil_other_powers(team, stage):
+    team.tension_multiplier *= 0.9
+
 
 def anduril_buff_user(user: Monster):
     user.max_accuracy *= 1.10
     user.max_power *= 1.20
     user.add_ability("banner", 1)
     user.add_ability("duelist", 1)
-
 
 def anduril_buff_army(team):
     for unit in team.units:
@@ -19,9 +69,9 @@ def anduril_buff_army(team):
             unit.stat_changes["Anduril"]["power"] += 1
             unit.power += 1
 
-
 def anduril_other_powers(team, stage):
     team.keep_elite_ratio = min(1, team.keep_elite_ratio + 0.05)
+
 
 def one_ring_buff_user(user):
     user.max_accuracy *= 1.1
@@ -136,5 +186,24 @@ def nenya_other_powers(team, stage):
     team.tension_multiplier *= 0.7
 
 
-functions = {"The One Ring": {"buff_user": one_ring_buff_user, "buff_army": one_ring_buff_army, "other_effects": one_ring_other_powers},
+functions = {"Anduril": {
+        "buff_user": anduril_buff_user,
+        "buff_army": anduril_buff_army,
+        "other_effects": anduril_other_powers,
+    },
+    "The Banner of Elendil": {
+        "buff_user": banner_of_elendil_buff_user,
+        "buff_army": banner_of_elendil_buff_army,
+        "other_effects": banner_of_elendil_other_powers,
+    },
+    "Glamdring": {
+        "buff_user": glamdring_buff_user,
+        "buff_army": glamdring_buff_army,
+        "other_effects": glamdring_other_powers,
+    },
+    "The Dragon-helm of Dor-lomin": {
+        "buff_user": dragon_helm_buff_user,
+        "buff_army": dragon_helm_buff_army,
+        "other_effects": dragon_helm_other_powers,
+    },"The One Ring": {"buff_user": one_ring_buff_user, "buff_army": one_ring_buff_army, "other_effects": one_ring_other_powers},
              "Nenya": {"buff_user": nenya_buff_user, "buff_army": nenya_buff_army, "other_effects": nenya_other_powers}}
