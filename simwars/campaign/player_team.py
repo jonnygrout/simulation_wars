@@ -45,8 +45,10 @@ class PlayerTeam:
         ns.nation_buffs(self.nation)
         self.align()
 
-        ring = input("Do you want to bring the Ring of Power (y/n)? ")
-        self.team_items.append("The One Ring" if ring == "y" else False)
+        ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
+        if ring:
+            self.hero.item = "The One Ring"
+            self.team_items.append("The One Ring")
         if "The One Ring" in self.team_items:
             self.hero.max_accuracy *= 1.1
             self.hero.max_armor *= 1.15
