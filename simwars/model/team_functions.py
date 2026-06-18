@@ -37,7 +37,7 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
             x_command += sum(x.abilities.get(y, 0) for y in commanding_abilities)
         command += round(x_command/2.5, 1)
     tension_level -= command
-    tension_level = max(round(tension_level), 0)
+    tension_level = max(round(tension_level, 1), 0)
     hurt = [] if tension_level <= 1 else random.sample(list(team), tension_level-1)
     offended = [] if round(tension_level/3.5) <= 1 else random.sample(list(team), min(round(tension_level/3.5)-1, len(team)))
     for x in hurt:
@@ -47,7 +47,7 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     for x in offended:
         team.remove(x)
     if tension_level > 0:
-        input(f"Your armies tension level is {tension_level}. You can decrease it by having fewer numbers of groups in your army (rohirrim, gondorians, mordor orcs,...), having more commanding leaders, resting your army, and making sure your armies ethics align.")
+        input(f"Your army's tension level is {tension_level}. You can decrease it by having fewer numbers of groups in your army (rohirrim, gondorians, mordor orcs,...), having more commanding leaders, resting your army, and making sure your armies ethics align.")
     if hurt:
         input(f"{hurt} were hurt in fights between groups.")
     if offended:

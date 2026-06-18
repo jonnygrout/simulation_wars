@@ -1,0 +1,121 @@
+import random
+import simwars.model.crea_asbly as ca
+from simwars.model.monster import Monster
+
+trigger_one_ring = True
+
+def one_ring_buff_user(user):
+    user.max_accuracy *= 1.1
+    user.max_armor *= 1.15
+    user.max_attacks = round(user.max_attacks*1.2)
+    user.max_power *= 1.2
+    user.max_health *= 1.2
+
+def one_ring_other_powers(team, stage):
+    global trigger_one_ring
+    team.tension_multiplier *= 1.1+stage/5
+    if not trigger_one_ring:
+        return None
+    trigger_one_ring = not trigger_one_ring
+    powers = [fearify, avenge, strengthen, greed, weaken, fearify, dwindle, greed, allure, sicken, corrupt]
+    ring_power = random.randint(round(min(max(stage*1.2-2, 0), len(powers)-2)), round(min(stage*1.25+2, len(powers)-1)))
+    power = powers[ring_power]
+    gold = round(gold)
+    gold = power(team, gold)
+
+
+def avenge(team, gold, undo=False):
+    if undo:
+        abilifier(team, "revenge", -1)
+        return None
+    abilifier(team, "revenge", 1)
+    input("Your army has the power of vengence with you from the One Ring.")
+    return gold
+
+def fearify(team, gold, undo=False):
+    if undo:
+        abilifier(team, "fear", -1)
+        return None
+    abilifier(team, "fear", 1)
+    input("Your army has the power of fear with you from the One Ring.")
+    return gold
+
+def strengthen(team, gold):
+    for x in team:
+        x.stat_changes["The One Ring"]["power"] += round(x.power * 0.18)
+        x.power += round(x.power * 0.18)
+    input("Your army feels the strength of the power of the Ring.")
+    return gold
+
+def greed(team, gold):
+    gold = 0
+    team.remove(random.choice(list(team)))
+    input("One of your army has decided to steal all your money from the corruption of the Ring.")
+    return gold
+
+def weaken(team, gold):
+    for x in team:
+        x.stat_changes["The One Ring"]["power"] -= 1
+        x.power -= 1
+    input("The Ring resists your conquering and your warriors' stikes seem slower.")
+    return gold
+
+def dwindle(team, gold):
+    for x in team:
+        change = random.randint(1, 2)
+        x.stat_changes["The One Ring"]["armor"] -= change
+        x.armor -= change
+    input("The Ring reduces your armies ability to defend itself.")
+    return gold
+
+def allure(team, gold):
+    for x in team:
+        change = random.randint(1, 2)
+        x.stat_changes["The One Ring"]["accuracy"] -= change
+        x.accuracy -= change
+    input("Your army is distracted by the allure of the ring, and not able to focus on the fightning.")
+    return gold
+
+def sicken(team, gold):
+    for x in team:
+        x.stat_changes["The One Ring"]["health"] -= round(x.health*0.25)
+        x.health -= round(x.health*0.25)
+    input("The pressence of the Ring is weakening your army and draining thier health.")
+    return gold
+
+def corrupt(team, gold):
+    sort_team = sorted(team, key=lambda u: u.level * 100 * u.value / 180 + u.value, reverse=True)
+    corrupt_level = random.randint(round(len(sort_team)*0.9), len(sort_team)-1) - 1
+    corrupted = sort_team[corrupt_level]
+    input(f"The Ring has fuly corrupted {corrupted.display_name} and he has turned against you.")
+    team.remove(corrupted)
+    c_team = set()
+    c_team.add(corrupted)
+    ca.battlesetup(team, 1, c_team, 0, plot=True, stat=True, xp=2, narration=True)
+    return gold
+
+
+def abilifier(team, ability, value):
+    for x in team:
+        x.add_ability(ability, value, temporary=True)
+        x.ability_changes["The One Ring"][ability] += value
+
+def one_ring_buff_army(army):
+    return None
+
+def nenya_buff_user(user:Monster):
+    user.add_ability("regenerate", 1)
+    user.add_ability("reincarnate", 2)
+    user.add_ability("heal_army", 1)
+    user.resist.append("necrotic")
+
+def nenya_buff_army(team):
+    team.keep_elite_ratio = 1
+    team.keep_chaff_ratio = 0.7
+
+def nenya_other_powers(team, stage):
+    team.tension_multiplier *= 0.7
+
+
+functions = {"The One Ring": {"buff_user": one_ring_buff_user, "buff_army": one_ring_buff_army, "other_effects": one_ring_other_powers},
+             "Nenya": {"buff_user": nenya_buff_user, "buff_army": nenya_buff_army, "other_effects": nenya_other_powers}}

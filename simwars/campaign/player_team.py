@@ -8,6 +8,7 @@ from simwars.model.team_functions import team_recover, tribes_tension, regular, 
 import random
 from simwars.campaign.ring_powers import ring_powers
 import sys
+import simwars.campaign.items as items
 
 difficulty_dict = {"0": 0.5, "": 2}
 
@@ -27,7 +28,19 @@ class PlayerTeam:
     keep_elite_ratio=0.9
     keep_chaff_ratio=0.5
     surprised = False
+    heal_ratio = 0.7
+
+    base_gold = 0
+    base_difficulty = 0
+    base_tension_multiplier = 1
+    base_resting = False
+    base_formation = None
+    base_keep_elite_ratio=0.9
+    base_keep_chaff_ratio=0.5
+    base_surprised = False
+
     team_items:list
+    item_changes = {}
 
     def __init__(self):
         self.team_items = []
@@ -48,14 +61,7 @@ class PlayerTeam:
         ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
         if ring:
             self.hero.item = "The One Ring"
-            self.team_items.append("The One Ring")
-        if "The One Ring" in self.team_items:
-            self.hero.max_accuracy *= 1.1
-            self.hero.max_armor *= 1.15
-            self.hero.max_attacks = round(self.hero.max_attacks*1.2)
-            self.hero.max_power *= 1.2
-            self.hero.max_health *= 1.2
-
+        items.functions[self.hero.item]["buff_user"](self.hero)
 
         self.name = input("Name your army: ")
         if self.name == "saved army":
@@ -63,6 +69,21 @@ class PlayerTeam:
         else:
             print("\nBuild your starting army:")
             self.spend_gold()
+
+    def __post_init__(self):
+        self.base_gold = self.gold
+        self.base_difficulty = self.difficulty
+        self.base_tension_multiplier = self.tension_multiplier
+        self.base_resting = self.resting
+        self.base_formation = self.formation
+        self.base_keep_elite_ratio=self.keep_elite_ratio
+        self.base_keep_chaff_ratio=self.keep_chaff_ratio
+        self.base_surprised = self.surprised
+        self.base_heal_ratio = self.heal_ratio
+
+    @property
+    def team_items(self):
+        return [x.item for x in self.units if x.item != ""]
 
     def make_hero(self, amount:int):
         input("\nChoose a hero to lead your army")
@@ -122,19 +143,17 @@ class PlayerTeam:
         self.trigger_ring = True
 
     def start_stage(self, region_number:int):
-        if (self.difficulty == 4 or "The One Ring" in self.team_items) and self.trigger_ring:
-            for unit in self.units:
-                unit.delete_bonus_change("ring")
-            self.gold = ring_powers(self.units, region_number, self.gold)
-            self.trigger_ring = False
-        else:
-            self.trigger_ring = True
+        if self.team_items:
+            for unit in (x for x in self.units if unit.item != ""):
+                unit.delete_bonus_change(unit.items)
+            for x in self.team_items:
+                items.functions[x]["other_effects"](self, region_number)
 
         # Group tension
         self.resting = input("Would you like to stop your army to rest (y/n)? ") == "y"
         self.surprised = False if not self.resting else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
-        self.tension_multiplier *= 1 + 0.12*region_number if "The One Ring" in self.team_items else 1.1
+        self.tension_multiplier *= 1.1
 
     def end_stage(self):
         self.heal_army()
@@ -144,7 +163,7 @@ class PlayerTeam:
         self.tension_multiplier *= 0.7
 
         keep_chaff = self.keep_chaff_ratio
-        keep_elite = self.keep_elite_ratio if "Nenya" not in self.team_items else 1
+        keep_elite = self.keep_elite_ratio
         keep_chaff -= (region_number - 1 if "Nenya" in self.team_items else region_number) * 0.035
 
         # sort by strength (level + value)
@@ -172,10 +191,15 @@ class PlayerTeam:
 
         self.heal_army(True)
 
+    def add_item(self, item, user):
+        user.item = item
+        items.functions[item]["buff_user"](user)
+        items.functions[item]["buff_army"](self)
+
     def heal_army(self, complete:bool=False):
         for x in self.units:
             lost = x.max_health - x.health
-            x.health += round(lost * 0.7-self.difficulty/8) if not self.resting else round(lost * 0.9-self.difficulty/8)
+            x.health += round(lost * (self.heal_ratio if not self.resting else self.heal_ratio+0.2)-self.difficulty/8)
             if complete:
                 x.reset_stats(1)
 
