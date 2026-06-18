@@ -4,6 +4,15 @@ from simwars.model.levels import level_up
 import unicodedata
 from collections import defaultdict
 
+CAVALRY = ["cavalry", "rider", "horse", "knight", "chariot"]
+SPEARMAN = ["spear", "sentinel"]
+SWORDSMAN = ["sword"]
+AXEMAN = ["axe"]
+PIKEMAN = ["pike"]
+CROSSBOWMAN = ["crossbow"]
+ARCHER = ["bow", "archer"]
+SHIELD = ["shield"]
+
 def make_stat_block():
     return {
         "block": defaultdict(float),
@@ -13,25 +22,26 @@ def make_stat_block():
         "location": defaultdict(float),
     }
 
-def tagger(unit):
-        if "spear" in unit.base_name.lower() or "sentinel" in unit.base_name.lower():
+def tagger(unit:Monster):
+        name = unit.base_name.lower()
+        if any(word in name for word in SPEARMAN):
             unit.tags.append("spearman")
-        if "sword" in unit.base_name.lower():
+        if any(word in name for word in SWORDSMAN):
             unit.tags.append("swordsman")
-        if "axe" in unit.base_name.lower():
+        if any(word in name for word in AXEMAN):
             unit.tags.append("axeman")
-        if "pike" in unit.base_name.lower():
+        if any(word in name for word in PIKEMAN):
             unit.tags.append("pikeman")
-        if "crossbow" in unit.base_name.lower():
+        if any(word in name for word in CROSSBOWMAN):
             unit.tags.append("crossbowman")
-        elif unit.ranged == True and "trebuchet" not in unit.base_name.lower() and "balista" not in unit.base_name.lower():
+        elif any(word in name for word in ARCHER):
             unit.tags.append("archer")
-        if "cavalry" in unit.base_name.lower() or "rider" in unit.base_name.lower() or "horse" in unit.base_name.lower() or "kight" in unit.base_name.lower() or "chariot" in unit.base_name.lower():
+        if any(word in name for word in CAVALRY):
             if unit.ranged:
                 unit.tags.append("light cavalry")
             else:
                 unit.tags.append("heavy cavalry")
-        if "shield" in unit.base_name.lower():
+        if any(word in name for word in SHIELD):
             unit.tags.append("shieldbearer")
         if unit.inherits in ["Troll", "BlackBeasts", "WildBeasts"]:
             unit.tags.append("beast")
@@ -68,8 +78,7 @@ class Monster:
     stat_mul_changes: dict = field(default_factory=dict)
     ability_mul_changes: dict = field(default_factory=dict)
     ability_changes: dict = field(default_factory=dict)
-
-
+    item: str = ""
 
     # optional/default fields
     is_hero: bool = False
@@ -103,65 +112,6 @@ class Monster:
     synergies: dict = field(init=False)
 
 
-    @property
-    def abilities(self):
-        merged = defaultdict(float)
-
-        # base abilities
-        for k, v in self.base_abilities.items():
-            merged[k] += v
-
-        # temporary abilities
-        for k, v in self.temp_abilities.items():
-            merged[k] += v
-
-        return dict(merged)
-
-    def add_ability(self, name, value=1, temporary=False):
-        target = self.temp_abilities if temporary else self.base_abilities
-
-        if value > 0:
-            target[name] = target.get(name, 0) + value
-        else:
-            if name in target:
-                target[name] = target.get(name, 0) + value
-                if target[name] <= 0:
-                    del target[name]
-        target[name] = round(target[name], 1)
-
-
-        self._refresh_post_ability_change()
-
-    def reset_battle_stat(self, max_stat, stat_name, health=False, health_mul=1):
-        self.stat_mul_changes["default"] = {"health": health/self.max_health if health else 1}
-        self.stat_mul_changes["default"]["health"] += health_mul
-        stat = max_stat+sum(x.get(stat_name, 0) for x in self.stat_changes.values())
-        for x in self.stat_mul_changes:
-            if x == stat_name:
-                stat *= self.stat_mul_changes[x]
-        return stat
-
-    def reset_battle_abilities(self):
-        for x in self.temp_abilities:
-            for y in [self.ability_changes[w] for w in self.ability_changes if w == x]:
-                self.add_ability(x, -1*y)
-            for y in [self.ability_mul_changes[w] for w in self.ability_mul_changes if w == x]:
-                self.add_ability(x, 1/y)
-            
-
-    def reset_battle_stat_changes(self):
-        self.armor = self.reset_battle_stat(self.max_armor, "armor")
-        self.power = self.reset_battle_stat(self.max_power, "power")
-        self.accuracy = self.reset_battle_stat(self.max_accuracy, "accuracy")
-        self.attacks = self.reset_battle_stat(self.max_attacks, "attacks")
-        self.health = self.reset_battle_stat(self.max_attacks, "attacks", health=self.health)
-        self.reset_battle_abilities()
-        self.reincarnated = False
-        self.chained = False
-
-    def _refresh_post_ability_change(self):
-        self.synergies = get_synergy_bonus(self)
-
     def __post_init__(self):
 
         self.value = round(self.value, -1)
@@ -192,6 +142,102 @@ class Monster:
         self.stat_changes = make_stat_block()
         self.stat_mul_changes = make_stat_block()
 
+
+# XP section
+    def gain_xp(self, amount, num_unit):
+        self.xp += amount
+
+        while self.xp >= self.xp_to_next():
+            self.xp -= self.xp_to_next()
+            level_up(self, num_unit)
+
+    def xp_to_next(self):
+        return (
+            28 * round(self.level**2)
+            + 57 * self.level
+            + 90
+            + round(self.value / 64)
+            + self.abilities.get("cleave", 0) * 50
+            + self.abilities.get("splash", 0) * 50
+        )
+
+
+# Ability section
+    @property
+    def abilities(self):
+        merged = defaultdict(float)
+
+        # base abilities
+        for k, v in self.base_abilities.items():
+            merged[k] += v
+
+        # temporary abilities
+        for k, v in self.temp_abilities.items():
+            merged[k] += v
+
+        return dict(merged)
+
+    def add_ability(self, name, value=1, temporary=False):
+        target = self.temp_abilities if temporary else self.base_abilities
+
+        if value > 0:
+            target[name] = target.get(name, 0) + value
+        else:
+            if name in target:
+                target[name] = target.get(name, 0) + value
+                if target[name] <= 0:
+                    del target[name]
+        target[name] = round(target[name], 1)
+
+
+        self._refresh_post_ability_change()
+
+    def _refresh_post_ability_change(self):
+        self.synergies = get_synergy_bonus(self)
+
+# Reset section
+    def reset_battle_stat(self, max_stat, stat_name, health=False, health_mul=1):
+        self.stat_mul_changes["default"] = {"health": health/self.max_health if health else 1}
+        self.stat_mul_changes["default"]["health"] += health_mul
+        stat = max_stat+sum(x.get(stat_name, 0) for x in self.stat_changes.values())
+        for x in self.stat_mul_changes:
+            if x == stat_name:
+                stat *= self.stat_mul_changes[x]
+        return stat
+
+    def reset_battle_abilities(self):
+        for x in self.temp_abilities:
+            for y in [self.ability_changes[w] for w in self.ability_changes if w == x]:
+                self.add_ability(x, -1*y)
+            for y in [self.ability_mul_changes[w] for w in self.ability_mul_changes if w == x]:
+                self.add_ability(x, 1/y)
+            
+    def reset_stats(self, regain):
+        lost = self.max_health - self.health
+        self.health += round(lost * regain)
+        self.armor = self.max_armor
+        self.accuracy = self.max_accuracy
+        self.attacks = self.max_attacks
+        self.power = self.max_power
+
+    def reset_battle_stat_changes(self):
+        self.armor = self.reset_battle_stat(self.max_armor, "armor")
+        self.power = self.reset_battle_stat(self.max_power, "power")
+        self.accuracy = self.reset_battle_stat(self.max_accuracy, "accuracy")
+        self.attacks = self.reset_battle_stat(self.max_attacks, "attacks")
+        self.health = self.reset_battle_stat(self.max_attacks, "attacks", health=self.health)
+        self.reset_battle_abilities()
+        self.reincarnated = False
+        self.chained = False
+
+    def delete_bonus_change(self, bonus):
+        self.ability_changes[bonus] = defaultdict(float)
+        self.ability_mul_changes[bonus] = defaultdict(float)
+        self.stat_changes[bonus] = defaultdict(float)
+        self.stat_mul_changes[bonus] = defaultdict(float)
+
+
+# Dictionary section
     @classmethod
     def from_dict(cls, data: dict):
         return cls(
@@ -222,41 +268,6 @@ class Monster:
             front_first=data.get("front_first", 0),
         )
 
-    def __repr__(self):
-        return self.display_name or self.name
-
-    def delete_bonus_change(self, bonus):
-        self.ability_changes[bonus] = defaultdict(float)
-        self.ability_mul_changes[bonus] = defaultdict(float)
-        self.stat_changes[bonus] = defaultdict(float)
-        self.stat_mul_changes[bonus] = defaultdict(float)
-
-    def reset_stats(self, regain):
-        lost = self.max_health - self.health
-        self.health += round(lost * regain)
-        self.armor = self.max_armor
-        self.accuracy = self.max_accuracy
-        self.attacks = self.max_attacks
-        self.power = self.max_power
-
-
-    def gain_xp(self, amount, num_unit):
-        self.xp += amount
-
-        while self.xp >= self.xp_to_next():
-            self.xp -= self.xp_to_next()
-            level_up(self, num_unit)
-
-    def xp_to_next(self):
-        return (
-            28 * round(self.level**2)
-            + 57 * self.level
-            + 90
-            + round(self.value / 64)
-            + self.abilities.get("cleave", 0) * 50
-            + self.abilities.get("splash", 0) * 50
-        )
-
     def to_dict(self):
         return {
             "aainherits": self.inherits,
@@ -285,3 +296,7 @@ class Monster:
             "tags": self.tags,
             "front_first": self.front_first,
         }
+
+# Other section
+    def __repr__(self):
+        return self.display_name or self.name

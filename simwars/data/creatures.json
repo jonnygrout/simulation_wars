@@ -459,6 +459,7 @@
             "banner": 1.5,
             "slow": 1
         },
+        "tags": ["archer"],
         "value": 1041,
         "accuracy": 8.5,
         "final": true
@@ -579,6 +580,7 @@
         },
         "value": 451,
         "accuracy": 6,
+        "tags": ["spearman"],
         "damage_type": "stab",
         "final": true
     },
@@ -853,6 +855,8 @@
             "unyielding": 1
         },
         "value": 2759,
+        "damage_type": "stab",
+        "tags": ["spearman"],
         "accuracy": 8,
         "final": true
     },
@@ -1136,6 +1140,7 @@
         },
         "value": 24687,
         "accuracy": 14,
+        "tags": ["spearman"],
         "final": true,
         "ranged": false
     },
@@ -1205,6 +1210,7 @@
         },
         "value": 5969,
         "accuracy": 12,
+        "tags": ["archer"],
         "final": true,
         "ranged": true
     },
@@ -1244,6 +1250,7 @@
             "focus": 1
         },
         "value": 13563,
+        "tags": ["spearman"],
         "accuracy": 15,
         "final": true
     },
@@ -1385,6 +1392,7 @@
         },
         "value": 4352,
         "accuracy": 14,
+        "tags": ["archer"],
         "final": true
     },
     "Thranduil": {
@@ -1421,6 +1429,7 @@
             "banner": 2,
             "disengage": 1
         },
+        "tags": ["archer"],
         "value": 402,
         "accuracy": 9,
         "final": true
@@ -1440,6 +1449,7 @@
         },
         "value": 1630,
         "accuracy": 9,
+        "tags": ["archer"],
         "final": true
     },
     "WoodElfBow": {
@@ -2091,6 +2101,7 @@
         },
         "value": 476,
         "accuracy": 8,
+        "tags": ["spearman"],
         "damage_type": "stab",
         "final": true
     },
@@ -2364,7 +2375,8 @@
         },
         "value": 1250,
         "accuracy": 6,
-        "final": false
+        "final": false,
+        "tags": ["heavy cavalry"]
     },
     "HelmHammerhand": {
         "aainherits": "Eorlingas",
@@ -2440,7 +2452,8 @@
         "value": 1514,
         "accuracy": 6,
         "final": true,
-        "ranged": true
+        "ranged": true,
+        "tags": []
     },
     "RohirrimCaptain": {
         "aainherits": "Eorlingas",
@@ -2508,7 +2521,8 @@
         "health": 10,
         "value": 95,
         "accuracy": 4,
-        "final": true
+        "final": true,
+        "tags": []
     },
     "Troops": {
         "aainherits": "Monster",

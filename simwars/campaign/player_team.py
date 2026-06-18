@@ -21,13 +21,13 @@ class PlayerTeam:
     nation = None
     aligned = []
     anti_aligned = []
-    ring = False
     formation = None
     name = None
     trigger_ring = True
     keep_elite_ratio=0.9
     keep_chaff_ratio=0.5
     surprised = False
+    team_items = []
 
     def __init__(self):
         diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
@@ -42,8 +42,9 @@ class PlayerTeam:
         ns.nation_buffs(self.nation)
         self.align()
 
-        ring = input("Do you want to bring the ring (y/n)? ")
-        self.ring = True if ring == "y" else False
+        ring = input("Do you want to bring the Ring of Power (y/n)? ")
+        self.team_items.append("The One Ring" if ring == "y" else False)
+
 
         self.name = input("Name your army: ")
         if self.name == "saved army":
@@ -110,7 +111,7 @@ class PlayerTeam:
         self.trigger_ring = True
 
     def start_stage(self, region_number:int):
-        if (self.difficulty == 4 or self.ring) and self.trigger_ring:
+        if (self.difficulty == 4 or "The One Ring" in self.team_items) and self.trigger_ring:
             for unit in self.units:
                 unit.delete_bonus_change("ring")
             self.gold = ring_powers(self.units, region_number, self.gold)
@@ -121,9 +122,9 @@ class PlayerTeam:
         # Group tension
         stop = input("Would you like to stop your army to rest (y/n)? ")
         self.resting = True if stop == "y" else False
-        self.surprised = False if not self.resting else random.random() > 0.7
+        self.surprised = False if not self.resting else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
-        self.tension_multiplier *= 1 + 0.12*region_number if self.ring else 1.1
+        self.tension_multiplier *= 1 + 0.12*region_number if "The One Ring" in self.team_items else 1.1
 
     def end_stage(self):
         self.heal_army()

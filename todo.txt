@@ -12,6 +12,7 @@ NARATION
 THINGS TO ADD
 Items
 Location bonuses
+make items classes or dictionaries
 
 ui for ability picking
 
