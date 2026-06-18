@@ -22,7 +22,7 @@ def sort_unit_dict(d):
             ordered[key] = d[key]
 
     # 2. collect remaining keys
-    remaining = [k for k in d.keys() if k not in ordered]
+    remaining = [k for k in d if k not in ordered]
 
     # 3. sort remaining alphabetically
     for key in sorted(remaining):
@@ -72,7 +72,7 @@ def sort_creatures(creatures):
 
     output = OrderedDict()
 
-    for root, units in groups.items():
+    for _root, units in groups.items():
 
         generics = []
         children_by_parent = defaultdict(list)
@@ -91,7 +91,7 @@ def sort_creatures(creatures):
             output[k] = sort_unit_dict(v)
 
         # STEP 3: sort EACH parent group separately  👇 THIS FIXES YOUR BUG
-        for parent, child_list in children_by_parent.items():
+        for _parent, child_list in children_by_parent.items():
 
             child_list.sort(
                 key=lambda x: x[1].get("value", 0),

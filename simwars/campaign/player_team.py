@@ -12,29 +12,32 @@ import sys
 difficulty_dict = {"0": 0.5, "": 2}
 
 class PlayerTeam:
-    units = set()
+    units:set
     gold = 0
     difficulty = 0
     hero = 0
     tension_multiplier = 1
     resting = False
     nation = None
-    aligned = []
-    anti_aligned = []
+    aligned:list
+    anti_aligned:list
     formation = None
     name = None
     trigger_ring = True
     keep_elite_ratio=0.9
     keep_chaff_ratio=0.5
     surprised = False
-    team_items = []
+    team_items:list
 
     def __init__(self):
+        self.team_items = []
+        self.aligned = []
+        self.anti_aligned = []
         diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
         diff = diff if diff != "" else "2"
         self.difficulty = difficulty_dict.get(diff, int(diff))
 
-        self.make_hero(round(50000/self.difficulty))
+        self.units = {self.make_hero(round(50000/self.difficulty))}
 
         self.gold = round(6000/self.difficulty)
         self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
@@ -44,6 +47,12 @@ class PlayerTeam:
 
         ring = input("Do you want to bring the Ring of Power (y/n)? ")
         self.team_items.append("The One Ring" if ring == "y" else False)
+        if "The One Ring" in self.team_items:
+            self.hero.max_accuracy *= 1.1
+            self.hero.max_armor *= 1.15
+            self.hero.max_attacks = round(self.hero.max_attacks*1.2)
+            self.hero.max_power *= 1.2
+            self.hero.max_health *= 1.2
 
 
         self.name = input("Name your army: ")
@@ -75,7 +84,7 @@ class PlayerTeam:
         self.hero.max_health = self.hero.health
         self.hero.xp += 100
 
-        self.units = {self.hero}
+        return self.hero
 
     def spend_gold(self, allowed:list|None=None):
         if allowed is None:
@@ -120,8 +129,7 @@ class PlayerTeam:
             self.trigger_ring = True
 
         # Group tension
-        stop = input("Would you like to stop your army to rest (y/n)? ")
-        self.resting = True if stop == "y" else False
+        self.resting = input("Would you like to stop your army to rest (y/n)? ") == "y"
         self.surprised = False if not self.resting else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
         self.tension_multiplier *= 1 + 0.12*region_number if "The One Ring" in self.team_items else 1.1
@@ -134,8 +142,8 @@ class PlayerTeam:
         self.tension_multiplier *= 0.7
 
         keep_chaff = self.keep_chaff_ratio
-        keep_elite = self.keep_elite_ratio
-        keep_chaff -= region_number * 0.035
+        keep_elite = self.keep_elite_ratio if "Nenya" not in self.team_items else 1
+        keep_chaff -= (region_number - 1 if "Nenya" in self.team_items else region_number) * 0.035
 
         # sort by strength (level + value)
         sorted_units = sorted(self.units, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
@@ -171,8 +179,7 @@ class PlayerTeam:
 
     def set_attack_order(self):
         ify = input("Would you like to order your units attack (y/n)? ")
-        ify = True if ify == "y" else False
-        if not ify:
+        if ify != "y":
             return
         done = []
         for x in self.units:
@@ -195,8 +202,7 @@ class PlayerTeam:
         skip = input(
             "Saved army loaded. Do you want to skip the campaign and go straight to testing? (y/n): "
         )
-        skip = True if skip.lower() == "y" else False
-        if skip:
+        if skip == "y":
             print("Skipping campaign. Starting tests.")
             try:
                 gs.final_battle(self.units)

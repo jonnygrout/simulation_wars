@@ -123,6 +123,7 @@ version = "0.1.8"
 source = { virtual = "." }
 dependencies = [
     { name = "plotext" },
+    { name = "ruff" },
     { name = "textual" },
 ]
 
@@ -134,6 +135,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "plotext" },
+    { name = "ruff", specifier = ">=0.15.14" },
     { name = "textual", specifier = ">=8.2.7" },
 ]
 

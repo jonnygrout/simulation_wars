@@ -156,7 +156,7 @@ UNIT_TAGS = [
 def apply_army_bonuses(army:set[Monster], checking_all=False):
     tag_counts = Counter()
     for unit in army:
-        if unit.in_block == False:
+        if not unit.in_block:
             tag_counts.update(unit.tags)
 
     for bonus_name, bonus in ARMY_BONUSES.items():
@@ -177,7 +177,7 @@ def apply_army_bonuses(army:set[Monster], checking_all=False):
         num_formations = float("inf")
 
         for req_tag, req_count in bonus["requirements"].items():
-            available = [u for u in pools[req_tag] if u.in_block == False]
+            available = [u for u in pools[req_tag] if not u.in_block]
             num_formations = min(num_formations, len(available) // req_count)
 
         if num_formations == float("inf") or num_formations <= 0:
@@ -195,7 +195,7 @@ def apply_army_bonuses(army:set[Monster], checking_all=False):
 
                 available = [
                     u for u in pools[req_tag]
-                    if u.in_block == False
+                    if not u.in_block
                 ]
 
                 selected = available[:req_count]

@@ -173,6 +173,9 @@ def level_up(unit, num_unit: int, print_text=True):
     global LEVEL_UP_DEFAULTS
     unit.level += 1
 
+    if unit.is_hero:
+        unit.xp_multiplier *= 1.08
+
     # 🔥 ability unlocks (RARE but impactful)
     oli = "Oliphaunt" in unit.name
     ability_gain_levels = unit.level % 3 if oli else unit.level % 4

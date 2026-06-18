@@ -10,10 +10,6 @@ def reward_xp(player_team, enemy_team, mul):
         if unit.health > 0:
             xp_gain = base_xp
 
-            # HERO BONUS
-            if unit.is_hero:
-                xp_gain = int(xp_gain * 1.6)
-
             unit.gain_xp(xp_gain, len([x for x in player_team if x.name == unit.base_name]))
 
 

@@ -268,14 +268,14 @@ Abilities: {abilities}
         tot = Digits(value=str(tot_val), name="Total Value", id="tot")
         cur = Digits(value=str(cur_val), name="Current Value", id="cur")
         rem = Digits(value=str(tot_val - cur_val), name="Remaining Value", id="rem")
-        BINDINGS = [
+        BINDINGS = (
             ("r", "attack", "Ready to Continue"),
             ("f", "toggle_search", "Search"),
             ("1", "buy_one", "Buy 1"),
             ("2", "buy_ten", "Buy 10"),
             ("3", "buy_hundred", "Buy 100"),
             ("4", "buy_max", "Buy Max"),
-            ("-", "remove_all", "Remove All")]
+            ("-", "remove_all", "Remove All"))
 
         def on_key(self, event):
             if event.key == "enter":

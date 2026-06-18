@@ -79,6 +79,7 @@ class Monster:
     ability_mul_changes: dict = field(default_factory=dict)
     ability_changes: dict = field(default_factory=dict)
     item: str = ""
+    xp_multiplier: int = 1
 
     # optional/default fields
     is_hero: bool = False
@@ -145,7 +146,9 @@ class Monster:
 
 # XP section
     def gain_xp(self, amount, num_unit):
-        self.xp += amount
+        self.xp += amount * self.xp_multiplier
+
+
 
         while self.xp >= self.xp_to_next():
             self.xp -= self.xp_to_next()
@@ -211,7 +214,7 @@ class Monster:
                 self.add_ability(x, -1*y)
             for y in [self.ability_mul_changes[w] for w in self.ability_mul_changes if w == x]:
                 self.add_ability(x, 1/y)
-            
+
     def reset_stats(self, regain):
         lost = self.max_health - self.health
         self.health += round(lost * regain)

@@ -659,6 +659,18 @@ def warcry(ctx):
                 f"{unit.display_name} let out an inspiring battle cry to {i} of his allies!!",
             )
 
+@on_turn_start("inspire")
+def inspire(ctx):
+    unit, inspire_level = setup_ability(ctx, "inspire", unit=ctx.unit)
+    if ctx.round % max(4-unit.synergies["command_bonus"], 1) == 1:
+        total_units = round(inspire_level*2.2)
+        for i, x in enumerate(ctx.friendly_team):
+            if i == total_units:
+                break
+            if x == unit:
+                continue
+            x.stunned_duration = max(x.stunned_duration - (1+round(inspire_level/2)+unit.synergies["inspire_bonus"]), 0)
+
 
 @on_turn_start("shieldwall")
 def shieldwall(ctx):

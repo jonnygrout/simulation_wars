@@ -1,6 +1,7 @@
 import re
 
-text = open("asdf.txt").read()
+with open("asdf.txt") as f:
+    text = f.read()
 
 results = {}
 

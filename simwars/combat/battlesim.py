@@ -62,15 +62,13 @@ def team_num_to_round_print(team_num: int) -> int:
 
 def start_turn(
     attacker, ateam: TeamState, dteam: TeamState, battle: CombatStatus
-) -> bool:
+) -> None:
     stunned, ateam.dead, dteam.dead = apply_on_turn_start(
         attacker, ateam, dteam, battle
     )
     if stunned:
         attacker.attacked = True
         attacker.attack_counter = 0
-        return True, ateam.dead, dteam.dead
-    return False, ateam.dead, dteam.dead
 
 def sleep_time(am: int):
     time.sleep(0.85 * (35 / (am + 20)))
@@ -88,13 +86,13 @@ def unit_antis(at, de, dam):
         dam *= 1.2
     if check(at, "axeman") and check(de, "spearman", "pikeman"):
         dam *= 1.2
-    return round(dam)
+    return round(dam, 1)
 
 
 
 def damage(attacker, defender) -> int:
     # randomizes damage
-    dam = random.randint(min(round(attacker.power * 0.75), round(attacker.power)-1), max(round(attacker.power * 1.25), round(attacker.power)+1))
+    dam = random.uniform(min(round(attacker.power * 0.75, 1), round(attacker.power, 1)-1), max(round(attacker.power * 1.25, 1), round(attacker.power, 1)+1))
     # resistance and vurablility
     if attacker.damage_type in defender.resist:
         dam = dam * 0.7
@@ -131,7 +129,8 @@ def attack(
     ranged_size: int = 0,
 ) -> int:
 
-    randint = random.randint
+    def rounded_random(a, b):
+        return round(random.uniform(a, b), 1)
     attacker.attacked = True
     attacker.attack_counter = max(0, attacker.attack_counter - 1)
     tdamage = 0
@@ -139,18 +138,18 @@ def attack(
         return 0
     if ranged is False:
         # 24 is the max armor
-        needed_to_hit = defender.armor-attacker.accuracy+randint(1, 3)
+        needed_to_hit = defender.armor-attacker.accuracy+rounded_random(1, 3)
         extra_needed = round(max(needed_to_hit-19, 0))
-        hit_chance = randint(-10-round(extra_needed*1.25), 19+extra_needed) + attacker.accuracy
+        hit_chance = rounded_random(-10-round(extra_needed*1.25), 19+extra_needed) + attacker.accuracy
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(
-            round(-24 + (4.7 * attacker.accuracy) - (7 * (ranged_size**0.35))), 11
+            round(-24 + (4.7 * attacker.accuracy) - (7 * (ranged_size**0.35)), 1), 11
         )
         #1 accuracy v 9 armor with 25 ranged: 0.192 chance of hit
         #3 accuracy v 9 armor with 25 ranged: 0.217
         #6 accuracy v 9 armor with 25 ranged: 0.313
-        hit_chance = randint(bottom_chance, 19)
+        hit_chance = rounded_random(bottom_chance, 19)
     if attacker.abilities or defender.abilities:
         hit_chance, a_team.dead, d_team.dead = apply_on_attack(
             attacker,
@@ -240,9 +239,9 @@ def melee_attack(
     t1a = random.choice(valid1)
     t2a = random.choice(valid2)
     if t1a.attacked is False:
-        _dum, t1dead, _t2dead = start_turn(t1a, team1, team2, battle)
+        start_turn(t1a, team1, team2, battle)
     if t2a.attacked is False:
-        _dum, t2dead, _t1dead = start_turn(t2a, team2, team1, battle)
+        start_turn(t2a, team2, team1, battle)
     if t1aa:
         t1a = t1aa
     if t2aa:

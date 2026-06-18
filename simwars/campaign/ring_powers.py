@@ -8,8 +8,8 @@ def ring_powers(team, stage, gold):
     undoers = [fearify, avenge]
     if last in undoers:
         last(team, 0, undo=True)
-    powers = [fearify, strengthen, avenge, greed, weaken, dwindle, greed, allure, sicken, corrupt]
-    ring_power = random.randint(round(min(max(stage*1.1-2, 0), len(powers)-2)), round(min(stage*1.1+2, len(powers)-1)))
+    powers = [fearify, avenge, strengthen, greed, weaken, fearify, dwindle, greed, allure, sicken, corrupt]
+    ring_power = random.randint(round(min(max(stage*1.2-2, 0), len(powers)-2)), round(min(stage*1.25+2, len(powers)-1)))
     power = powers[ring_power]
     last = power
     gold = round(gold)
