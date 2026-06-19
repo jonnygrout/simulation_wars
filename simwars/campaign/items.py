@@ -1,11 +1,72 @@
 import random
 import simwars.model.crea_asbly as ca
-from simwars.model.monster import Monster
 
 trigger_one_ring = True
-item_list = ["The One Ring", "Nenya", "Anduril", "The Banner of Elendil", "The Dragon-helm of Dor-lomin", "Glamdring"]
+item_list = ["The One Ring", "Nenya", "Anduril", "The Banner of Elendil", "The Dragon-helm of Dor-lomin", "Glamdring", "The Axe of Durin", "The Morgul Blade"]
 
-def dragon_helm_buff_user(user: Monster):
+def morgul_blade_buff_user(user):
+    user.add_ability("cripple", 2)
+    user.add_ability("armor_break", 2),
+    user.add_ability("slow", 2)
+    user.add_ability("assassinate", 1)
+
+def morgul_blade_buff_army(team):
+    return None
+
+def morgul_blade_other_powers(team, stage):
+    user = next((u for u in team.units if u.item == "The Morgul Blade"), None)
+    if user:
+        user.health = max(1, user.health - 1)
+
+
+
+def horn_of_the_mark_buff_user(user):
+    user.add_ability("warcry", 2)
+
+def horn_of_the_mark_buff_army(team):
+    for unit in team.units:
+        if "heavy cavalry" in unit.tags:
+            unit.ability_changes["Horn of the Mark"]["charge"] += 1
+            unit.add_ability("charge", 1.5)
+
+def horn_of_the_mark_other_powers(team, stage):
+    team.keep_chaff_ratio += 0.05
+
+
+
+def white_tree_buff_user(user):
+    user.add_ability("heal_army", 1.5)
+
+def white_tree_buff_army(team):
+    team.keep_elite_ratio += 0.05
+    team.keep_chaff_ratio += 0.1
+
+def white_tree_other_powers(team, stage):
+    for unit in team.units:
+        unit.health = min(unit.max_health, unit.health + 2)
+
+
+
+def axe_of_durin_buff_user(user):
+    user.max_power *= 1.15
+    user.add_ability("cleave", 1)
+
+def axe_of_durin_buff_army(team):
+    for unit in team.units:
+        if "Dwarf" in unit.tags:
+            unit.stat_changes["The Axe of Durin"]["power"] += 2
+            unit.power += 2
+            unit.stat_changes["The Axe of Durin"]["armor"] += 1
+            unit.armor += 1
+            unit.add_ability("revenge", 1, temporary=True)
+
+
+def axe_of_durin_other_powers(team, stage):
+    return None
+
+
+
+def dragon_helm_buff_user(user):
     user.max_armor *= 1.20
     user.max_health *= 1.15
     user.add_ability("unyielding", 1)
@@ -22,7 +83,8 @@ def dragon_helm_other_powers(team, stage):
             unit.armor += 1
 
 
-def glamdring_buff_user(user: Monster):
+
+def glamdring_buff_user(user):
     user.max_accuracy *= 1.15
     user.max_power *= 1.15
     user.add_ability("cleave", 1)
@@ -38,7 +100,8 @@ def glamdring_other_powers(team, stage):
             unit.accuracy += 1
 
 
-def banner_of_elendil_buff_user(user: Monster):
+
+def banner_of_elendil_buff_user(user):
     user.add_ability("banner", 2)
     user.add_ability("warcry", 1)
     user.add_ability("inspire", 3)
@@ -55,7 +118,8 @@ def banner_of_elendil_other_powers(team, stage):
     team.tension_multiplier *= 0.9
 
 
-def anduril_buff_user(user: Monster):
+
+def anduril_buff_user(user):
     user.max_accuracy *= 1.10
     user.max_power *= 1.20
     user.add_ability("banner", 1)
@@ -73,12 +137,18 @@ def anduril_other_powers(team, stage):
     team.keep_elite_ratio = min(1, team.keep_elite_ratio + 0.05)
 
 
+
 def one_ring_buff_user(user):
     user.max_accuracy *= 1.1
     user.max_armor *= 1.15
     user.max_attacks = round(user.max_attacks*1.2)
     user.max_power *= 1.2
     user.max_health *= 1.2
+    user.accuracy = user.max_accuracy
+    user.armor = user.max_armor
+    user.attacks = user.max_attacks
+    user.power = user.max_power
+    user.health = user.max_health
 
 def one_ring_other_powers(team, stage):
     global trigger_one_ring
@@ -89,9 +159,10 @@ def one_ring_other_powers(team, stage):
     powers = [fearify, avenge, strengthen, greed, weaken, fearify, dwindle, greed, allure, sicken, corrupt]
     ring_power = random.randint(round(min(max(stage*1.2-2, 0), len(powers)-2)), round(min(stage*1.25+2, len(powers)-1)))
     power = powers[ring_power]
-    gold = round(gold)
-    gold = power(team, gold)
+    team.gold = power(team.units, round(team.gold))
 
+def one_ring_buff_army(army):
+    return None
 
 def avenge(team, gold, undo=False):
     if undo:
@@ -169,10 +240,7 @@ def abilifier(team, ability, value):
         x.add_ability(ability, value, temporary=True)
         x.ability_changes["The One Ring"][ability] += value
 
-def one_ring_buff_army(army):
-    return None
-
-def nenya_buff_user(user:Monster):
+def nenya_buff_user(user):
     user.add_ability("regenerate", 1)
     user.add_ability("reincarnate", 2)
     user.add_ability("heal_army", 1)
@@ -205,5 +273,34 @@ functions = {"Anduril": {
         "buff_user": dragon_helm_buff_user,
         "buff_army": dragon_helm_buff_army,
         "other_effects": dragon_helm_other_powers,
-    },"The One Ring": {"buff_user": one_ring_buff_user, "buff_army": one_ring_buff_army, "other_effects": one_ring_other_powers},
-             "Nenya": {"buff_user": nenya_buff_user, "buff_army": nenya_buff_army, "other_effects": nenya_other_powers}}
+    },
+    "The One Ring": {
+        "buff_user": one_ring_buff_user,
+        "buff_army": one_ring_buff_army,
+        "other_effects": one_ring_other_powers
+    },
+    "Nenya": {
+        "buff_user": nenya_buff_user,
+        "buff_army": nenya_buff_army,
+        "other_effects": nenya_other_powers
+    },
+    "The Axe of Durin": {
+        "buff_user": axe_of_durin_buff_user,
+        "buff_army": axe_of_durin_buff_army,
+        "other_effects": axe_of_durin_other_powers,
+    },
+    "The Morgul Blade": {
+        "buff_user": morgul_blade_buff_user,
+        "buff_army": morgul_blade_buff_army,
+        "other_effects": morgul_blade_other_powers,
+    },
+    "Horn of the Mark": {
+        "buff_user": horn_of_the_mark_buff_user,
+        "buff_army": horn_of_the_mark_buff_army,
+        "other_effects": horn_of_the_mark_other_powers,
+    },
+    "White Tree Sapling": {
+        "buff_user": white_tree_buff_user,
+        "buff_army": white_tree_buff_army,
+        "other_effects": white_tree_other_powers,
+    },}

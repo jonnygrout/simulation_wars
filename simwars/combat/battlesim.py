@@ -246,13 +246,21 @@ def melee_attack(
         t1a = t1aa
     if t2aa:
         t2a = t2aa
-    ator = random.randint(1, 100)
-    if ator > 50:
-        t1a.first = True
-        t2a.first = False
+    if t1a.attacks == t2a.attacks:
+        ator = random.randint(1, 100)
+        if ator > 50:
+            t1a.first = True
+            t2a.first = False
+        else:
+            t2a.first = True
+            t1a.first = False
     else:
-        t2a.first = True
-        t1a.first = False
+        if t1a.attacks > t2a.attacks:
+            t1a.first = True
+            t2a.first = False
+        else:
+            t2a.first = True
+            t1a.first = False
 
     for _x in range(max(max(t1a.attack_counter, t2a.attack_counter), 1)):
         if t1a.health <= 0 or t2a.health <= 0:
@@ -319,9 +327,7 @@ def ranged_team_attack(
     if not alive:
         return ateam.dead, dteam.dead
     for attacker in arange:
-        stun, ateam.dead, dteam.dead = start_turn(attacker, ateam, dteam, battle)
-        if stun:
-            continue
+        start_turn(attacker, ateam, dteam, battle)
         if battle.round_num % 4 != 1:
             continue
         for _ in range(attacker.attacks):

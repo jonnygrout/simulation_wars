@@ -38,6 +38,7 @@ class PlayerTeam:
     base_keep_elite_ratio=0.9
     base_keep_chaff_ratio=0.5
     base_surprised = False
+    chokepoint = False
 
     team_items:list
     item_changes = {}
@@ -84,6 +85,10 @@ class PlayerTeam:
     @property
     def team_items(self):
         return [x.item for x in self.units if x.item != ""]
+    
+    @team_items.setter
+    def team_items(self, value):
+        self._team_items = value
 
     def make_hero(self, amount:int):
         input("\nChoose a hero to lead your army")
@@ -144,8 +149,8 @@ class PlayerTeam:
 
     def start_stage(self, region_number:int):
         if self.team_items:
-            for unit in (x for x in self.units if unit.item != ""):
-                unit.delete_bonus_change(unit.items)
+            for unit in (x for x in self.units if x.item != ""):
+                unit.delete_bonus_change(unit.item)
             for x in self.team_items:
                 items.functions[x]["other_effects"](self, region_number)
 
@@ -199,7 +204,7 @@ class PlayerTeam:
     def heal_army(self, complete:bool=False):
         for x in self.units:
             lost = x.max_health - x.health
-            x.health += round(lost * (self.heal_ratio if not self.resting else self.heal_ratio+0.2)-self.difficulty/8)
+            x.health += round(lost * (self.heal_ratio if not self.resting else self.heal_ratio+0.2)-self.difficulty/9)
             if complete:
                 x.reset_stats(1)
 

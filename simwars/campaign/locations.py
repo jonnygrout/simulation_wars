@@ -1,0 +1,18 @@
+def minas_tirith(team):
+    return None
+def helms_deep(team):
+    return None
+def orthanc(team):
+    return None
+def barad_dur(team):
+    return None
+def dol_goldur(team):
+    return None
+def meduseld(team):
+    return None
+def kazad_dum(team):
+    return None
+def rivendel(team):
+    return None
+def black_gate(team):
+    return None

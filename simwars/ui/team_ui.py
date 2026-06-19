@@ -457,7 +457,7 @@ Abilities: {abilities}
 {"Avg " if count > 1 else ""}Accuracy: {avg("accuracy"):.1f} {differance("accuracy") if regular else ""}
 {"Avg " if count > 1 else ""}Attacks: {avg("attacks"):.1f} {differance("attacks") if regular else ""} {("\nWeak To:" + ", ".join(units[0].weak_to)) if units[0].weak_to else ""} {("\nResistant To:" + ", ".join(units[0].resist)) if units[0].resist else ""}
 Ranged: {units[0].ranged}
-Damage Type: {units[0].damage_type}
+Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
 {"Avg " if count > 1 else ""}Level: {avg("level"):.1f}
 

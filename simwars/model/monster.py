@@ -236,7 +236,7 @@ class Monster:
         self.power = self.reset_battle_stat(self.max_power, "power")
         self.accuracy = self.reset_battle_stat(self.max_accuracy, "accuracy")
         self.attacks = self.reset_battle_stat(self.max_attacks, "attacks")
-        self.health = self.reset_battle_stat(self.max_attacks, "attacks", health=self.health)
+        self.health = self.reset_battle_stat(self.max_health, "health", health=self.health)
         self.reset_battle_abilities()
         self.reincarnated = False
         self.chained = False
