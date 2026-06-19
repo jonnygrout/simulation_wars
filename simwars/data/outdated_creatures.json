@@ -1520,7 +1520,7 @@
         "accuracy": 8,
         "final": true
     },
-    "BlackBeasts": {
+    "BlackBeast": {
         "aainherits": "Monster",
         "name": "Beasts of Mordor",
         "power": 10,
@@ -1539,7 +1539,7 @@
         "final": false
     },
     "Balrog": {
-        "aainherits": "BlackBeasts",
+        "aainherits": "BlackBeast",
         "name": "Balrog of Morgoth",
         "power": 32,
         "attacks": 3,
@@ -1561,7 +1561,7 @@
         "final": true
     },
     "DragonOfTheNorth": {
-        "aainherits": "BlackBeasts",
+        "aainherits": "BlackBeast",
         "name": "Dragon of the North",
         "power": 28,
         "attacks": 4,
@@ -1581,7 +1581,7 @@
         "final": true
     },
     "ColdDrake": {
-        "aainherits": "BlackBeasts",
+        "aainherits": "BlackBeast",
         "name": "Cold Drake",
         "power": 17,
         "attacks": 2,
@@ -1599,7 +1599,7 @@
         "final": true
     },
     "FellBeast": {
-        "aainherits": "BlackBeasts",
+        "aainherits": "BlackBeast",
         "name": "Fell Beast",
         "power": 11,
         "attacks": 1,

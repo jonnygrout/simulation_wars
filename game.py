@@ -92,7 +92,7 @@ formation_dict = {
 
 play_type = int(
     input("What would you like to play? 1: single round, 2: campaign, 3: hero path ")
-)
+) 
 if play_type == 1:
     re = int(input("What would you like to fight? 1: country, 2: battle "))
     if re == 1:

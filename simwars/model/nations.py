@@ -19,7 +19,7 @@ EVIL = [
     "Ringwraith",
     "Troll",
     "UrukHai",
-    "BlackBeasts"
+    "BlackBeast"
 ]
 
 

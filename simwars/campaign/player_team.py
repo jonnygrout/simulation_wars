@@ -41,7 +41,7 @@ class PlayerTeam:
     chokepoint = False
 
     team_items:list
-    item_changes = {}
+    location_changes = {}
 
     def __init__(self):
         self.team_items = []

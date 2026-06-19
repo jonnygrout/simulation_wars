@@ -53,7 +53,7 @@ def team_ui(
             "Southrons": "#bdb1a0",  # sand tone
             "RingWraith": "#919191",  # grey
             "Wizard": "#93a3ad",
-            "BlackBeasts": "#855454",
+            "BlackBeast": "#855454",
             "Hobbits": "#72d673"
         }
 

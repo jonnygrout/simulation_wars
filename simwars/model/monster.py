@@ -47,7 +47,7 @@ def tagger(unit:Monster):
                 unit.tags.append("heavy cavalry")
         if any(word in name for word in SHIELD):
             unit.tags.append("shieldbearer")
-        if unit.inherits in ["Troll", "BlackBeasts", "WildBeasts"]:
+        if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"]:
             unit.tags.append("beast")
 
 def remove_accents(text):

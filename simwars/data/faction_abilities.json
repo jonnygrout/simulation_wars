@@ -19,7 +19,7 @@
     "Wizard": [],
     "WoodElf": ["shieldwall", "berserk", "explode", "splash", "unyielding", "terror", "dread", "soul_harvest", "thorns", "reincarnate", "lifesteal"],
     "HaradrimMumakil": [],
-    "BlackBeasts": ["shieldwall", "heal_army", "heal_elite"],
+    "BlackBeast": ["shieldwall", "heal_army", "heal_elite"],
     "WildBeats": ["shieldwall", "heal_army", "heal_elite"],
     "Hobbits": ["explode", "reincarnate", "terror", "dread", "soul_harvest", "berserk", "splash", "cleave", "heal_army", "heal_elite"]
 }
