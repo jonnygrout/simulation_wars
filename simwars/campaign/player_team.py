@@ -29,6 +29,7 @@ class PlayerTeam:
     keep_chaff_ratio=0.5
     surprised = False
     heal_ratio = 0.7
+    type:str
 
     base_gold = 0
     base_difficulty = 0
@@ -43,7 +44,8 @@ class PlayerTeam:
     team_items:list
     location_changes = {}
 
-    def __init__(self):
+    def __init__(self, type):
+        self.type = type
         self.team_items = []
         self.aligned = []
         self.anti_aligned = []
@@ -53,21 +55,23 @@ class PlayerTeam:
 
         self.units = {self.make_hero(round(50000/self.difficulty))}
 
-        self.gold = round(6000/self.difficulty)
+        if type == "campaign":
+            self.gold = round(6000/self.difficulty)
         self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
         print(f"You have aligned with {self.nation}, and they will fight willingly.")
         ns.nation_buffs(self.nation)
         self.align()
 
-        ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
-        if ring:
-            self.hero.item = "The One Ring"
-        items.functions[self.hero.item]["buff_user"](self.hero)
+        if type == "campaign":
+            ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
+            if ring:
+                self.hero.item = "The One Ring"
+                items.functions[self.hero.item]["buff_user"](self.hero)
 
         self.name = input("Name your army: ")
         if self.name == "saved army":
             self.saved_army()
-        else:
+        elif type == "campaign":
             print("\nBuild your starting army:")
             self.spend_gold()
 
@@ -93,11 +97,18 @@ class PlayerTeam:
     def make_hero(self, amount:int):
         input("\nChoose a hero to lead your army")
 
-        while True:
+        while self.type == "campaign":
             hero_set, _cash = ca.team_ui(amount, tier2)
             if len(hero_set) == 1:
                 break
-            input("Select exactly ONE hero.")  # bigger budget for hero choice
+            input("Select exactly ONE hero.")
+
+        if self.type == "hero":
+            heros = ["Aragorn", "Thorin", "Gandalf"]
+            hero = input("Would you like to be 1: Aragorn fighting various monsters in the defense and safty of hobbits" \
+"2: Thorin on his quest to retake Erebor" \
+"3: Gandalf striving to stop Sauron" \
+"")
 
         # pick ONE unit only
         self.hero = next(iter(hero_set))

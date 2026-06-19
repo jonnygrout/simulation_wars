@@ -7,7 +7,7 @@ from simwars.campaign.player_team import PlayerTeam
 
 
 def campaign():
-    team = PlayerTeam()
+    team = PlayerTeam("campaign")
 
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
