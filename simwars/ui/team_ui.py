@@ -21,13 +21,15 @@ from simwars.model.real_creatures import cre_dict, inherit
 from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
+import random
 
 def smart_round(x):
     return int(x) if x.is_integer() else x
 
 def team_ui(
-    tot_value: int, tier2: list, current_team=None, nation="None", only_purchased=False
+    tot_value: int, tier2: list, current_team=None, nation="None", only_purchased=False, new_try=True
 ) -> tuple[set[Monster], int]:
+
 
     def get_faction_color(cre_key):
         tier2 = get_tier2(cre_key)
@@ -449,7 +451,7 @@ Abilities: {abilities}
                     return perc_gained
 
             return f"""Name: {units[0].display_name}
-    Count: {count}
+Count: {count}
 {f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
 {"Avg " if count > 1 else ""}Health: {avg("health"):.1f} {differance("health") if regular else ""}
 {"Avg " if count > 1 else ""}Armor: {avg("armor"):.1f} {differance("armor") if regular else ""}
@@ -461,8 +463,8 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
 {"Avg " if count > 1 else ""}Level: {avg("level"):.1f}
 
-Abilities:
-{abilities_str}
+    Abilities:
+    {abilities_str}
         """
 
         def on_unmount(self):
@@ -606,7 +608,7 @@ Abilities:
                     continue
 
                 value = data.get(stat, 0)
-                 # special rule for VALUE
+                    # special rule for VALUE
 
                 if stat == "value":
                     value = round(value, -1)
@@ -813,22 +815,64 @@ Abilities:
             if kind != "shop":
                 self.query_one("#buy_input", Input).clear()
 
-    hi = Team_Pick(tot_value=tot_value, current_team=current_team)
-    result = hi.run()
+    if not new_try:
 
-    if result is None:
-        # fallback so game doesn't crash
-        return current_team if current_team else set(), tot_value
+        hi = Team_Pick(tot_value=tot_value, current_team=current_team)
+        result = hi.run()
 
-    purchased_dict, remaining_gold = result
+        if result is None:
+            # fallback so game doesn't crash
+            return current_team if current_team else set(), tot_value
 
-    # convert purchased into Monster set
-    new_units = teamadd(set(), purchased_dict, cre_dict)
+        purchased_dict, remaining_gold = result
 
-    # FINAL army = old + new
-    final_team = set(current_team) if current_team else set()
-    final_team.update(new_units)
-    if only_purchased:
-        return new_units, remaining_gold
+        # convert purchased into Monster set
+        new_units = teamadd(set(), purchased_dict, cre_dict)
 
-    return final_team, remaining_gold
+        # FINAL army = old + new
+        final_team = set(current_team) if current_team else set()
+        final_team.update(new_units)
+        if only_purchased:
+            return new_units, remaining_gold
+
+        return final_team, remaining_gold
+    
+    else:
+        possible = {}
+        keys = {}
+        possible_types = random.choices([x for x in cre_dict if cre_dict[x]["final"] is True], k=3)
+        for unit in possible_types:
+            temp_val = random.randint(round(tot_value*0.7), round(tot_value*1.3))
+            number = temp_val//cre_dict[unit]["value"]
+            final_unit = unit
+            while number == 0:
+                final_unit = random.choice([x for x in cre_dict if cre_dict[x]["final"] is True])
+                number = temp_val//cre_dict[final_unit]["value"]
+            possible[final_unit] = number
+        print(f"What unit choice would you like:")
+        for number, (unit, count) in enumerate(possible.items()):
+            print(f"{number+1}: {count} {cre_dict[unit]["name"]}s")
+            keys[number+1] = unit
+        while True:
+            try:
+                choice = int(input("> "))
+                if choice not in [1, 2, 3]:
+                    raise ValueError("Invalid input")
+                break
+            except ValueError:
+                print("Please enter 1, 2, or 3.")
+        choice = keys[int(choice)]
+        new_units = teamadd(set(), {choice: possible[choice]}, cre_dict)
+        remaining_gold = tot_value%cre_dict[choice]["value"]*0.7
+        best = max(
+    possible.items(),
+    key=lambda item: item[1] * cre_dict[item[0]]["value"]
+)
+        input(f"The best option was {best[1]} {cre_dict[best[0]]["name"]}s")
+        
+        final_team = set(current_team) if current_team else set()
+        final_team.update(new_units)
+        if only_purchased:
+            return new_units, remaining_gold
+
+        return final_team, remaining_gold
