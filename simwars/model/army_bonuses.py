@@ -3,6 +3,23 @@ import random
 from simwars.model.monster import Monster
 
 ARMY_BONUSES = {
+    "honor_gaurd": {
+        "requirements": {
+            "hero": 1,
+            "elite": 15,
+        },
+        "targets": ["hero", "elite"],
+        "effects": {
+            "health": 2,
+            "accuracy": 1
+        },
+        "abilities": {
+            "formation_break": 1,
+            "disengage": 1,
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.3,
+    },
     "heroic_charge": {
         "requirements": {
             "hero": 1,
@@ -363,73 +380,6 @@ UNIT_TAGS = [
         # Battlefield roles
 #  = x.power/6 * x.attacks * x.accuracy/4 * sum([x.abilities[a] for a in x.abilities if a in ap.damaging_abilities]) * sum([x.abilities[a] for a in x.abilities if a in ap.crowd_control_abilities])
 
-def apply_army_bonuses(army:set[Monster], checking_all=False):
-    tag_counts = Counter()
-    for unit in army:
-        if not unit.in_block:
-            tag_counts.update(unit.tags)
-
-    for bonus_name, bonus in ARMY_BONUSES.items():
-
-        # --- check global requirement ---
-        if not all(tag_counts.get(req, 0) >= count for req, count in bonus["requirements"].items()):
-            continue
-
-        # --- pool units by tag ---
-        pools = defaultdict(list)
-
-        for unit in army:
-            for tag in bonus["targets"]:
-                if tag in unit.tags:
-                    pools[tag].append(unit)
-
-        # --- compute number of full formations ---
-        num_formations = float("inf")
-
-        for req_tag, req_count in bonus["requirements"].items():
-            available = [u for u in pools[req_tag] if not u.in_block]
-            num_formations = min(num_formations, len(available) // req_count)
-
-        if num_formations == float("inf") or num_formations <= 0:
-            continue
-
-        input(f"You {"got" if not checking_all else "have"} {num_formations} {bonus_name.replace("_", " ")}s")
-
-        # --- build formations ---
-        for _ in range(num_formations):
-
-            formation = []
-
-            # --- pull required units per tag ---
-            for req_tag, req_count in bonus["requirements"].items():
-
-                available = [
-                    u for u in pools[req_tag]
-                    if not u.in_block
-                ]
-
-                selected = available[:req_count]
-
-                formation.extend(selected)
-
-                for u in selected:
-                    u.in_block = True
-
-            # --- apply effects to formation ---
-            for unit in formation:
-
-                # frequency-based ability/stats
-                for stat, value in bonus["effects"].items():
-                    if random.random() < bonus["effect frequency"]:
-                        setattr(unit, stat, getattr(unit, stat) + value)
-                        unit.stat_changes["block"][stat] += value
-
-                for ability, level in bonus["abilities"].items():
-                    if random.random() < bonus["ability frequency"]:
-                        unit.add_ability(ability, level, temporary=True)
-                        unit.ability_changes["block"][ability] += value
-
-
 def tag_counts(units):
     counts = Counter()
     for unit in units:
@@ -600,17 +550,22 @@ def choose_formations(army, checking_all=False):
         try:
             choice = int(input("> "))
         except ValueError:
-            continue
+            while True:
+                print("please enter a number.")
+                choice = input("> ")
+                if isinstance(choice, int):
+                    break
+
+        while not (0 <= choice <= len(choices)):
+            print(f"please enter a whole number 0-{len(choices)}.")
+            choice = int(input("> "))
 
         if choice == 0:
             break
 
-        if not (1 <= choice <= len(choices)):
-            continue
-
         name, max_blocks = choices[choice - 1]
-
-        while max_blocks > 1:
+        ask = max_blocks > 1
+        while ask:
 
             try:
                 amount = int(
@@ -621,7 +576,11 @@ def choose_formations(army, checking_all=False):
                     break
 
             except ValueError:
-                pass
+                print("STOP TRYING TO BREAK MY GAME!!")
+
+        if not ask:
+            amount = 1
+
 
         for _ in range(amount):
 

@@ -63,7 +63,7 @@ class PlayerTeam:
         self.align()
 
         if type == "campaign":
-            self.gold = round(6000/self.difficulty)
+            self.gold = round(60000/self.difficulty)
 
             ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
             if ring:
