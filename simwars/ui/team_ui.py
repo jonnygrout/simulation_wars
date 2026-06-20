@@ -209,7 +209,7 @@ Health: {m.health}
 Armor: {m.armor}
 Damage: {m.power}
 Accuracy: {m.accuracy}
-Attacks: {m.attacks} {("\nWeak To: " + ", ".join(m.weak_to)) if m.weak_to else ""} {("\nResistant To: " + ", ".join(m.resist)) if m.resist else ""}
+Attacks: {m.attacks} {("\nWeak To: " + ", ".join(m.weak_to)) if m.weak_to else ""} {("\nResistant To: " + ", ".join(m.resist)) if m.resist else ""} {("\nTags: " + ", ".join(m.tags)) if m.tags else ""}
 Ranged: {m.ranged}
 Damage Type: {m.damage_type}
 
@@ -250,7 +250,7 @@ Health: {sample.health}
 Armor: {sample.armor}
 Damage: {sample.power}
 Accuracy: {sample.accuracy}
-Attacks: {sample.attacks} {("\nWeak To: " + ", ".join(sample.weak_to)) if sample.weak_to else ""} {("\nResistant To: " + ", ".join(sample.resist)) if sample.resist else ""}
+Attacks: {sample.attacks} {("\nWeak To: " + ", ".join(sample.weak_to)) if sample.weak_to else ""} {("\nResistant To: " + ", ".join(sample.resist)) if sample.resist else ""} {("\nTags: " + ", ".join(sample.tags)) if sample.tags else ""}
 Ranged: {sample.ranged}
 Damage Type: {sample.damage_type}
 
@@ -457,7 +457,7 @@ Count: {count}
 {"Avg " if count > 1 else ""}Armor: {avg("armor"):.1f} {differance("armor") if regular else ""}
 {"Avg " if count > 1 else ""}Damage: {avg("power"):.1f} {differance("power") if regular else ""}
 {"Avg " if count > 1 else ""}Accuracy: {avg("accuracy"):.1f} {differance("accuracy") if regular else ""}
-{"Avg " if count > 1 else ""}Attacks: {avg("attacks"):.1f} {differance("attacks") if regular else ""} {("\nWeak To:" + ", ".join(units[0].weak_to)) if units[0].weak_to else ""} {("\nResistant To:" + ", ".join(units[0].resist)) if units[0].resist else ""}
+{"Avg " if count > 1 else ""}Attacks: {avg("attacks"):.1f} {differance("attacks") if regular else ""} {("\nWeak To:" + ", ".join(units[0].weak_to)) if units[0].weak_to else ""} {("\nResistant To:" + ", ".join(units[0].resist)) if units[0].resist else ""} {("\nTags: " + ", ".join(units[0].tags)) if units[0].tags else ""}
 Ranged: {units[0].ranged}
 Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}

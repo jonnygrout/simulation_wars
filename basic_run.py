@@ -1,13 +1,23 @@
-from simwars.model.real_creatures import cre_dict
+from simwars.model.real_creatures import cre_dict, tier2
 from simwars.paths import DATA_DIR
 import json
-from simwars.model.nations import GOOD, EVIL
-from simwars.model.real_creatures import cre_dict
 
 
 # value = int(input("How much money do you want to be able to spend? "))
 # t1, t2 = battlesetup(set(), value, set(), value, xp=0, sleep=False, immediate_show=True, extended_stats=True, army_bonuses=True)
+prak = {k: v["aainherits"] for k, v in cre_dict.items()}
+for x in prak:
+    print(f"{x}: inherits from {prak[x]}")
 
-good_c = [x for x in cre_dict if cre_dict[x]["final"] is True and cre_dict[x]["aainherits"] not in GOOD+EVIL and x != "Monster"]
-for x in good_c:
-    print(x)
+print(tier2)
+# import json
+# from pathlib import Path
+
+# with open(DATA_DIR / "creatures.json", encoding="utf-8") as f:
+#     raw_creatures = json.load(f)
+
+# sorted_creatures = js.sort_creatures(raw_creatures)
+
+
+# with open(DATA_DIR / "creatures.json", "w", encoding="utf-8") as f:
+#     json.dump(sorted_creatures, f, indent=4, ensure_ascii=False)

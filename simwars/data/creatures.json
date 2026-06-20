@@ -55,7 +55,8 @@
         },
         "value": 654,
         "accuracy": 6,
-        "final": true
+        "final": true,
+        "tags": ["heavy cavalry"]
     },
     "TookBow": {
         "aainherits": "Hobbits",
@@ -472,7 +473,8 @@
             "stun": 1
         },
         "value": 930,
-        "final": true
+        "final": true,
+        "tags": ["archer"]
     },
     "DunedainSword": {
         "aainherits": "Dunedain",
@@ -489,7 +491,8 @@
             "slash"
         ],
         "final": true,
-        "ranged": false
+        "ranged": false,
+        "tags": ["swordsman"]
     },
     "Boromir": {
         "aainherits": "Gondorian",
@@ -946,7 +949,8 @@
         "value": 552,
         "accuracy": 6,
         "damage_type": "smash",
-        "final": true
+        "final": true,
+        "tags": ["axeman"]
     },
     "MountainDwarfDreadnought": {
         "aainherits": "MountainDwarf",
@@ -960,7 +964,8 @@
         },
         "value": 405,
         "damage_type": "smash",
-        "final": true
+        "final": true,
+        "tags": ["shieldbearer"]
     },
     "MountainDwarfAxe": {
         "aainherits": "MountainDwarf",

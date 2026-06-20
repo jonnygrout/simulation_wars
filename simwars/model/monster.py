@@ -5,8 +5,33 @@ import unicodedata
 from collections import defaultdict
 from simwars.model.real_creatures import cre_dict
 from simwars.campaign.items import item_list
-
-CAVALRY = ["cavalry", "rider", "horse", "knight", "chariot"]
+base_units = {
+    "BlackBeast": "BlackBeast",
+    "BlackNumenorean": "BlackNumenoreanSword",
+    "Dunedain": "DunedainBow",
+    "Edain": "Edain",
+    "Eldar": "HighElfSwords",
+    "Ents": "Ent",
+    "Eorlingas": "Rohirrim",
+    "Goblin": "GoblinSword",
+    "Gondorian": "GondorianSword",
+    "HighElf": "HighElfSwords",
+    "Hobbits": "TookSword",
+    "Meteors": "Meteor",
+    "MordorOrc": "MordorOrcSword",
+    "MountainDwarf": "MountainDwarfAxe",
+    "Numenorean": "NumenoreanSword",
+    "Ringwraith": "Nazgul",
+    "Southrons": "HaradrimSword",
+    "Troll": "HillTroll",
+    "UrukHai": "UrukHaiSword",
+    "VolcanoDwarf": "VolcanoDwarfBroadsword",
+    "WildBeasts": "WildBeasts",
+    "Wizard": "Wizard",
+    "WoodElf": "WoodElfBow",
+}
+commanding_abilities = ["banner", "shieldwall", "warcry", "heal_army", "formation_break"]
+CAVALRY = ["cavalry", "rider", "horse", "knight", "chariot", "mounted", "kataphrakt"]
 SPEARMAN = ["spear", "sentinel"]
 SWORDSMAN = ["sword"]
 AXEMAN = ["axe"]
@@ -14,6 +39,28 @@ PIKEMAN = ["pike"]
 CROSSBOWMAN = ["crossbow"]
 ARCHER = ["bow", "archer"]
 SHIELD = ["shield"]
+SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor']
+HEROES = [
+    "Húrin",
+    "Túrin",
+    "Beleg",
+    "Fingolfin",
+    "Glorfindeler",
+    "Gil-galad",
+    "Durin",
+    "Eorl",
+    "Helm",
+    "Thorin",
+    "Witch-King",
+    "Aragorn",
+    "Legolas",
+    "Thranduil",
+    "Fangorn",
+    "Grond",
+    "Elrond",
+    "Boromir",
+    "Imrahil"
+]
 
 def make_stat_block():
     dictionary = {
@@ -29,26 +76,34 @@ def make_stat_block():
 def tagger(unit:Monster):
         name = unit.base_name.lower()
         if any(word in name for word in SPEARMAN):
-            unit.tags.append("spearman")
+            unit.tags.add("spearman")
         if any(word in name for word in SWORDSMAN):
-            unit.tags.append("swordsman")
+            unit.tags.add("swordsman")
         if any(word in name for word in AXEMAN):
-            unit.tags.append("axeman")
+            unit.tags.add("axeman")
         if any(word in name for word in PIKEMAN):
-            unit.tags.append("pikeman")
+            unit.tags.add("pikeman")
         if any(word in name for word in CROSSBOWMAN):
-            unit.tags.append("crossbowman")
+            unit.tags.add("crossbowman")
         elif any(word in name for word in ARCHER):
-            unit.tags.append("archer")
+            unit.tags.add("archer")
         if any(word in name for word in CAVALRY):
             if unit.ranged:
-                unit.tags.append("light cavalry")
+                unit.tags.add("light cavalry")
             else:
-                unit.tags.append("heavy cavalry")
+                unit.tags.add("heavy cavalry")
         if any(word in name for word in SHIELD):
-            unit.tags.append("shieldbearer")
-        if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"]:
-            unit.tags.append("beast")
+            unit.tags.add("shieldbearer")
+        if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"] or "mumakil" in name:
+            unit.tags.add("beast")
+        if any(unit.abilities.get(y, 0) >= 1 for y in unit.abilities if y in commanding_abilities):
+            unit.tags.add("commander")
+        if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons"] and "Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*0.8 if unit.ranged else 1) > cre_dict[base_units[unit.inherits]]["value"]*1.85 and unit.value > 120:
+            unit.tags.add("elite")
+        if unit.is_hero or any(word in name for word in HEROES):
+            unit.tags.add("hero")
+        if any(word in name for word in SIEGE):
+            unit.tags.add("siege")
 
 def remove_accents(text):
     normalized = unicodedata.normalize("NFKD", text)
@@ -76,7 +131,7 @@ class Monster:
     xp: int
     level: int
     base_abilities: dict
-    tags: list
+    tags: set
     temp_abilities: dict = field(default_factory=dict)
     stat_changes: dict = field(default_factory=dict)
     stat_mul_changes: dict = field(default_factory=dict)
@@ -161,6 +216,7 @@ class Monster:
         while self.xp >= self.xp_to_next():
             self.xp -= self.xp_to_next()
             level_up(self, num_unit)
+            tagger(self)
 
     def xp_to_next(self):
         return (
@@ -275,7 +331,7 @@ class Monster:
             is_hero=data.get("is_hero", False),
             display_name=data.get("display_name", data["name"]),
             base_name=data.get("base_name", data["name"]),
-            tags=data.get("tags", []).copy(),
+            tags=set(data.get("tags", []).copy()),
             front_first=data.get("front_first", 0),
         )
 
@@ -304,7 +360,7 @@ class Monster:
             "abilities": self.base_abilities,
             "display_name": self.display_name,
             "base_name": remove_accents(self.base_name),
-            "tags": self.tags,
+            "tags": list(self.tags),
             "front_first": self.front_first,
         }
 
