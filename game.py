@@ -30,6 +30,8 @@ def campaign():
 
                 # THIS is the only line that matters
                 stage_func(team)
+                team.end_stage()
+            team.end_region(region_id, region_items[region_name])
 
         except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")
@@ -61,6 +63,62 @@ region_order = [
     (9, "Gondolin"),
     (10, "Mordor"),
 ]
+region_items = {
+    "Misty Mountains": [
+        "Glamdring",
+        "The One Ring",
+    ],
+
+    "Harad": [
+        # No artifact is strongly tied to Harad.
+        # Consider adding a Haradrim relic later.
+    ],
+
+    "Mirkwood": [
+        "Nenya",
+        "The One Ring",
+    ],
+
+    "IsenGuard": [
+        "Horn of the Mark",  # captured from Rohan
+        "The Morgul Blade",   # servants of Sauron frequently allied with Saruman
+    ],
+
+    "Rohan": [
+        "Horn of the Mark",
+        "The Dragon-helm of Dor-lomin",
+    ],
+
+    "Gondor": [
+        "Anduril",
+        "The Banner of Elendil",
+        "White Tree Sapling",
+        "The Morgul Blade",
+    ],
+
+    "Khazad-dum": [
+        "The Axe of Durin",
+        "Glamdring",
+    ],
+
+    "Numenor": [
+        "Anduril",
+        "The Banner of Elendil",
+        "White Tree Sapling",
+        "Nenya",
+    ],
+
+    "Gondolin": [
+        "Glamdring",
+        "The Dragon-helm of Dor-lomin",
+        "Nenya",
+    ],
+
+    "Mordor": [
+        "The One Ring",
+        "The Morgul Blade",
+    ],
+}
 regiondict = {
     1: gs.Goblin_Town,
     2: gs.Harad,
@@ -91,7 +149,7 @@ formation_dict = {
 # ordor easyest to hardest: Misty Mountains, Harad, Mirkwood, IsenGuard, Rohan, Gondor, Khazad-dum, Numenor, Gondolin, Mordor
 
 play_type = int(
-    input("What would you like to play? 1: single round, 2: campaign, 3: hero path ")
+    input("What would you like to play? 1: single round, 2: campaign ")
 ) 
 if play_type == 1:
     re = int(input("What would you like to fight? 1: country, 2: battle "))

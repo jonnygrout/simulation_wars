@@ -22,6 +22,10 @@ EVIL = [
     "BlackBeast"
 ]
 
+def regular(team, player_team=True):
+    army = team if not player_team else team.units
+    return army
+
 def base_location(team, chokepoint=0, not_units=False, player_team=True):
     if player_team:
         team.chokepoint = chokepoint
@@ -163,7 +167,7 @@ def dol_goldur(team, player_team=True):
     return army
 
 
-def kazad_dum(team, player_team=True):
+def kazadxdum(team, player_team=True):
     base_location(team, 10, False, player_team)
     army = team if not player_team else team.units
     buff_unit(army, ["Dwarf"])
@@ -177,6 +181,8 @@ def kazad_dum(team, player_team=True):
 
 
 def rivendel(team, player_team=True):
+    return None
+def gondolin(team, player_team=True):
     return None
 def black_gate(team, player_team=True):
     return None

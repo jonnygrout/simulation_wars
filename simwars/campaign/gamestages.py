@@ -7,7 +7,7 @@ import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
 from simwars.campaign.player_team import PlayerTeam
-from simwars.campaign.locations import helms_deep, minas_tirith
+from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazadxdum, gondolin, regular
 
 def team_regain(team, regain=0.5):
     for x in team:
@@ -98,9 +98,13 @@ def text_assemble(country: str, fights: list, text: list):
 
 
 def make_region(name, fights, multipliers=None, forbidden=None):
-
+    location_dict = {"IsenGuard": orthanc, "Gondor": minas_tirith, "Khazad-dum": kazadxdum, "Gondolin": gondolin, "Mordor": barad_dur}
     def make_stage(i):
         def stage(team:PlayerTeam):
+            enemy_team = teamadd(set(), fights[i])
+            if i == len(fights)-1 and name in location_dict:
+                enemy_team = location_dict[name](enemy_team, False)
+                input(f"You are fighting {name} at their stronghold of {str(location_dict[name]).replace("_", "").replace("x", "-").capitalize()}")
             hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
             cant_buy = [x for x in (set(forbidden)|set(team.anti_aligned)) if x != hero_overide]
             # tm is defined in run_stage
@@ -473,7 +477,7 @@ def Pelenor_Fields(side, team=None):
 }
         )
         team, t2 = battlesetup(
-            helms_deep(team, False),
+            minas_tirith(team, False),
             roundval(t2, 1.2),
             t2,
             0,
@@ -531,7 +535,7 @@ def Pelenor_Fields(side, team=None):
         team, t2 = battlesetup(
             team,
             roundval(t2, 0.8),
-            helms_deep(t2, False),
+            minas_tirith(t2, False),
             0,
             allowed=ns.EVIL,
         )
