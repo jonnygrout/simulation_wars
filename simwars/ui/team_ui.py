@@ -840,20 +840,30 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
     else:
         possible = {}
         keys = {}
+        havnt = {x: v for x, v in cre_dict.items() if cre_dict[x]["final"] == True and x != "Monster"}
         possible_types = random.choices([x for x in cre_dict if cre_dict[x]["final"] is True], k=3)
         for unit in possible_types:
             temp_val = random.randint(round(tot_value*0.7), round(tot_value*1.3))
-            number = temp_val//cre_dict[unit]["value"]
+            number = 0
             final_unit = unit
-            while number == 0:
-                final_unit = random.choice([x for x in cre_dict if cre_dict[x]["final"] is True])
-                number = temp_val//cre_dict[final_unit]["value"]
+            while number == 0 and havnt:
+                number = temp_val//havnt[final_unit]["value"]
+                if number == 0:
+                    del havnt[final_unit]
+                else:
+                    break
+                final_unit = random.choice([x for x in havnt if havnt[x]["final"] is True])
+
+
+            if not havnt:
+                print("The game ran out of choices for you. This means you are official broke.")
+
             possible[final_unit] = number
         print(f"What unit choice would you like:")
         for number, (unit, count) in enumerate(possible.items()):
-            print(f"{number+1}: {count} {cre_dict[unit]["name"]}s")
+            print(f"{number+1}: {count} {havnt[unit]["name"]}s")
             keys[number+1] = unit
-        while True:
+        while havnt:
             try:
                 choice = int(input("> "))
                 if choice not in [1, 2, 3]:
@@ -863,7 +873,6 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 print("Please enter 1, 2, or 3.")
         choice = keys[int(choice)]
         new_units = teamadd(set(), {choice: possible[choice]}, cre_dict)
-        remaining_gold = tot_value%cre_dict[choice]["value"]*0.7
         best = max(
     possible.items(),
     key=lambda item: item[1] * cre_dict[item[0]]["value"]
@@ -872,7 +881,13 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
         
         final_team = set(current_team) if current_team else set()
         final_team.update(new_units)
-        if only_purchased:
-            return new_units, remaining_gold
 
-        return final_team, remaining_gold
+        see = input("Would you like to see your army (y/n)? ")
+        if see == "y":
+            hi = Team_Pick(tot_value=0, current_team=final_team)
+            result = hi.run()
+
+        if only_purchased:
+            return new_units, 0
+
+        return final_team, 0

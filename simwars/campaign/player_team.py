@@ -53,7 +53,7 @@ class PlayerTeam:
         diff = diff if diff != "" else "2"
         self.difficulty = difficulty_dict.get(diff, int(diff))
 
-        self.units = {self.make_hero(round(50000/self.difficulty))}
+        self.units = {self.make_hero(round(30000/self.difficulty))}
 
         if type == "campaign":
             self.gold = round(6000/self.difficulty)

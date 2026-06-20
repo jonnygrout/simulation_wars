@@ -7,6 +7,7 @@ import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
 from simwars.campaign.player_team import PlayerTeam
+from simwars.campaign.locations import helms_deep, minas_tirith
 
 def team_regain(team, regain=0.5):
     for x in team:
@@ -235,16 +236,35 @@ def Dagarlad(side, team=None):
         input("You will fight against the forces of Sauron.")
         t2 = teamadd(
             set(),
-            {
-                "UrukHaiSpear": 500,
-                "RingwraithCaptain": 1,
-                "MordorOrcCaptain": 100,
-                "MordorOrcBow": 500,
-                "NazgulMounted": 9,
-                "MountainTroll": 200,
-                "MordorOrcSword": 10000,
-                "MordorOrcWarg": 400,
-            },
+            # Battle of Dagorlad (Sauron's army)
+{
+    "MorannonOrc": 20000,
+    "MordorOrcSword": 15000,
+    "MordorOrcSpear": 12000,
+    "MordorOrcBow": 6000,
+
+    "BlackGuard": 1500,
+    "BlackNumenoreanSword": 1000,
+    "BlackNumenoreanBow": 600,
+    "BlackNumenoreanCaptain": 50,
+    "BlackNumenoreanChampion": 20,
+    "BlackNumenoreanDreadKnight": 150,
+
+    "MountainTroll": 500,
+    "HillTroll": 300,
+    "CaveTroll": 200,
+    "TrollCaptain": 20,
+
+    "FellBeast": 12,
+    "Nazgul": 9,
+    "RingwraithCaptain": 1,
+
+    "MordorOrcCaptain": 300,
+    "MordorOrcChampion": 150,
+    "MordorOrcDrummer": 200,
+
+    "StoneGiant": 25,
+}
         )
         team, t2 = battlesetup(
             team,
@@ -266,16 +286,27 @@ def Dagarlad(side, team=None):
         t2 = teamadd(
             set(),
             {
-                "NumenoreanCavalry": 40,
-                "HighElfBow": 100,
-                "HighElfCaptain": 10,
-                "HighElfSwords": 1000,
-                "WoodElfBow": 200,
-                "NumenoreanSpear": 500,
-                "NumenoreanCaptain": 10,
-                "GondorianSpear": 5000,
-                "GondorianCaptain": 50,
-            },
+    "Gil-galad": 1,
+    "Elrond": 1,
+    "Glorfindel": 1,
+
+    "HighElfChampion": 30,
+    "HighElfCaptain": 120,
+    "HighElfSentinel": 1200,
+    "HighElfBladeDancer": 600,
+    "HighElfBow": 5000,
+    "HighElfSpear": 9000,
+    "HighElfSwords": 14000,
+    "HighElfCavalry": 800,
+
+    "NumenoreanChampion": 25,
+    "NumenoreanCaptain": 100,
+    "NumenoreanBow": 3500,
+    "NumenoreanSpear": 10000,
+    "NumenoreanSword": 12000,
+    "NumenoreanCavalry": 1500,
+    "GreatEagle": 2
+}
         )
         team, t2 = battlesetup(
             team,
@@ -300,17 +331,33 @@ def Helms_Deep(side, team=None):
         )
         t2 = teamadd(
             set(),
-            {
-                "UrukHaiSpear": 2000,
-                "UrukHaiCaptain": 100,
-                "UrukHaiCrossbow": 150,
-                "UrukHaiSword": 2000,
-                "UrukHaiWarg": 200,
-                "HillTroll": 100,
-            },
+            # Battle of Helm's Deep (Isengard)
+{
+    "UrukHaiSword": 4200,
+    "UrukHaiSpear": 3000,
+    "UrukHaiCrossbow": 1500,
+    "UrukHaiVangaurd": 700,
+    "UrukHaiBerserker": 300,
+    "UrukHaiChampion": 120,
+    "UrukHaiCaptain": 40,
+
+    "UrukHaiWarg": 250,
+
+    "GoblinSword": 1200,
+    "GoblinBow": 500,
+    "GoblinFanatic": 250,
+    "GoblinCaptain": 20,
+
+    "IsengardBallista": 12,
+
+    "HillTroll": 60,
+    "MountainTroll": 40,
+    "TrollCaptain": 4,
+    "Saruman": 1
+}
         )
         team, t2 = battlesetup(
-            team,
+            helms_deep(team, False),
             roundval(t2, 1.0),
             t2,
             0,
@@ -331,19 +378,30 @@ def Helms_Deep(side, team=None):
         t2 = teamadd(
             set(),
             {
-                "Rohirrim": 4500,
-                "NumenoreanCaptain": 6,
-                "MountainDwarfCaptain": 6,
-                "HighElfSwords": 100,
-                "HighElfBow": 20,
-                "WoodElfCaptain": 6,
-                "Ent": 50,
-            },
+            "Aragorn": 1,
+            "LegolasGreenleaf": 1,
+            "HelmHammerhand": 1,
+
+            "RohirrimChampion": 30,
+            "RohirrimCaptain": 20,
+            "RoyalGuard": 250,
+
+            "Rohirrim": 1800,
+            "RoyalHorseArcher": 250,
+
+            "WestfoldMilitia": 1200,
+            "Gandalf": 1,
+
+            "DunedainCaptain": 4,
+            "DunedainChampion": 2,
+            "DunedainSword": 120,
+            "DunedainBow": 80,
+            "Huorn": 300}
         )
         team, t2 = battlesetup(
             team,
             roundval(t2, 1.0),
-            t2,
+            helms_deep(t2, False),
             0,
             allowed=ns.EVIL,
         )
@@ -365,22 +423,57 @@ def Pelenor_Fields(side, team=None):
         )
         t2 = teamadd(
             set(),
-            {
-                "HaradrimCaptain": 50,
-                "RingwraithCaptain": 1,
-                "Nazgul": 9,
-                "MordorOrcSword": 7000,
-                "MordorOrcCaptain": 100,
-                "MordorOrcBow": 100,
-                "MountainTroll": 75,
-                "HaradrimMumakil": 20,
-                "HaradrimSword": 4000,
-                "BlackNumenoreanSword": 100,
-                "BlackNumenoreanCaptain": 5,
-            },
+            # Battle of the Pelennor Fields (Mordor coalition)
+{
+    "MorannonOrc": 14000,
+    "MordorOrcSword": 12000,
+    "MordorOrcSpear": 9000,
+    "MordorOrcBow": 5000,
+
+    "MordorOrcCaptain": 220,
+    "MordorOrcChampion": 120,
+    "MordorOrcDrummer": 150,
+
+    "BlackGuard": 1200,
+    "BlackNumenoreanSword": 800,
+    "BlackNumenoreanBow": 400,
+    "BlackNumenoreanCaptain": 40,
+    "BlackNumenoreanChampion": 15,
+    "BlackNumenoreanDreadKnight": 120,
+
+    "MorgulKnight": 600,
+    "MorgulStalker": 400,
+    "AngmarHexer": 80,
+
+    "HaradrimSword": 5000,
+    "HaradrimSpear": 4500,
+    "HaradrimBow": 2500,
+    "HaradrimSerpentGuard": 1200,
+    "HaradrimChampion": 120,
+    "HaradrimCaptain": 60,
+    "HaradrimMumakil": 18,
+
+    "EasterlingKataphrakt": 1800,
+
+    "CorsairReaver": 3500,
+
+    "MountainTroll": 250,
+    "CaveTroll": 150,
+    "OlogHai": 80,
+    "TrollCaptain": 12,
+    "TrollSoulCrusher": 20,
+
+    "NazgulMounted": 8,
+    "Nazgul": 1,
+    "RingwraithCaptain": 1,
+
+    "Gothmog": 1,
+    "MouthOfSauron": 1,
+    "Grond": 1,
+}
         )
         team, t2 = battlesetup(
-            team,
+            helms_deep(team, False),
             roundval(t2, 1.2),
             t2,
             0,
@@ -399,22 +492,46 @@ def Pelenor_Fields(side, team=None):
         t2 = teamadd(
             set(),
             {
-                "WoodElfCaptain": 10,
-                "DunedainCaptain": 10,
-                "DunedainSword": 200,
-                "MountainDwarfCaptain": 10,
-                "NumenoreanCaptain": 20,
-                "Rohirrim": 3500,
-                "RohirrimCaptain": 35,
-                "GondorianCaptain": 50,
-                "GondorianBow": 100,
-                "GondorianSword": 5000,
-            },
+    "Aragorn": 1,
+    "Boromir": 1,
+    "PrinceImrahil": 1,
+    "LegolasGreenleaf": 1,
+
+    "GondorianCaptain": 60,
+    "GondorianCitadelGuard": 500,
+    "GondorianBow": 1800,
+    "GondorianSpear": 4500,
+    "GondorianSword": 5000,
+    "Trebuchet": 25,
+
+    "SwanKnight": 600,
+
+    "RohirrimCaptain": 50,
+    "RohirrimChampion": 40,
+    "RoyalGuard": 300,
+    "RoyalHorseArcher": 300,
+    "Rohirrim": 5500,
+    "Gandalf"
+
+    "DunedainCaptain": 12,
+    "DunedainChampion": 6,
+    "DunedainBow": 350,
+    "DunedainSword": 300,
+    "GreatEagle": 20,
+    "MountainDwarfChampion": 2,
+"MountainDwarfCaptain": 6,
+"MountainDwarfIronbreaker": 150,
+"MountainDwarfShield": 300,
+"MountainDwarfAxe": 300,
+"MountainDwarfCrossbow": 150,
+"IronHillsPikeman": 150,
+"MountainDwarfWarHorner": 6,
+}
         )
         team, t2 = battlesetup(
             team,
             roundval(t2, 0.8),
-            t2,
+            helms_deep(t2, False),
             0,
             allowed=ns.EVIL,
         )
