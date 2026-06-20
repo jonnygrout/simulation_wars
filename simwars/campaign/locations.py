@@ -46,16 +46,16 @@ def base_location(team, chokepoint=0, not_units=False, player_team=True):
 def buff_unit(team, type):
     for unit in team:
         if unit.inherits in type or unit.top_inherits in type:
-            if random.random() < 0.2:
+            if random.random() < 0.25:
                 unit.armor += 1
                 unit.stat_changes["location"]["armor"] += 1
-            if random.random() < 0.2:
+            if random.random() < 0.25:
                 unit.power += 1
                 unit.stat_changes["location"]["power"] += 1
-            if random.random() < 0.2:
+            if random.random() < 0.25:
                 unit.accuracy += 1
                 unit.stat_changes["location"]["accuracy"] += 1
-            if random.random() < 0.2:
+            if random.random() < 0.25:
                 unit.health += 1
                 unit.stat_changes["location"]["health"] += 1
 
@@ -73,6 +73,7 @@ def minas_tirith(team, player_team=True):
         if random.random() < 0.08:
             unit.add_ability("inspire", 1)
             unit.ability_changes["location"]["inspire"] += 1
+    return army
 
 def helms_deep(team, player_team=True):
     
@@ -98,6 +99,8 @@ def helms_deep(team, player_team=True):
         if random.random() < 0.08:
             unit.add_ability("warcry", 1)
             unit.ability_changes["location"]["warcry"] += 1
+    return army
+
 
 def orthanc(team, player_team=True):
     base_location(team, 15, True, player_team)
@@ -116,6 +119,8 @@ def orthanc(team, player_team=True):
         if random.random() < 0.05:
             unit.add_ability("explode", 1.5)
             unit.ability_changes["location"]["explode"] += 1.5
+    return army
+
 
 def barad_dur(team, player_team=True):
     base_location(team, 15, True, player_team)
@@ -137,6 +142,8 @@ def barad_dur(team, player_team=True):
         if random.random() < 0.05:
             unit.add_ability("fear", 1)
             unit.ability_changes["location"]["fear"] += 1
+    return army
+
 
 def dol_goldur(team, player_team=True):
     base_location(team, 30, True, player_team)
@@ -153,6 +160,8 @@ def dol_goldur(team, player_team=True):
         if random.random() < 0.05:
             unit.add_ability("fear", 1)
             unit.ability_changes["location"]["fear"] += 1
+    return army
+
 
 def kazad_dum(team, player_team=True):
     base_location(team, 10, False, player_team)
@@ -164,6 +173,9 @@ def kazad_dum(team, player_team=True):
         if random.random() < 0.35:
             unit.add_ability("block", 0.6)
             unit.ability_changes["location"]["block"] += 0.6
+    return army
+
+
 def rivendel(team, player_team=True):
     return None
 def black_gate(team, player_team=True):

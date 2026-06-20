@@ -9,6 +9,7 @@ import random
 from simwars.campaign.ring_powers import ring_powers
 import sys
 import simwars.campaign.items as items
+from simwars.campaign.locations import minas_tirith
 
 difficulty_dict = {"0": 0.5, "": 2}
 
@@ -56,7 +57,7 @@ class PlayerTeam:
         self.units = {self.make_hero(round(30000/self.difficulty))}
 
         if type == "campaign":
-            self.gold = round(6000/self.difficulty)
+            self.gold = round(15000/self.difficulty)
         self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
         print(f"You have aligned with {self.nation}, and they will fight willingly.")
         ns.nation_buffs(self.nation)
@@ -132,7 +133,7 @@ class PlayerTeam:
         print(f"You have {self.gold} gold.")
         available_tiers = [x for x in tier2 if x not in self.anti_aligned and x in allowed]
         self.units, remaining_gold = ca.team_ui(
-            self.gold, available_tiers, current_team=self.units, nation=self.nation
+            self.gold, available_tiers, current_team=self.units, nation=self.nation, new_try=False
         )
 
         print(f"Spent {self.gold - remaining_gold} gold. Remaining: {remaining_gold}")
@@ -157,6 +158,7 @@ class PlayerTeam:
             formation = input("What kind of formation do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
         self.formation = formation_dict.get(formation, regular)(self.units)
         self.trigger_ring = True
+        self.units = minas_tirith(self)
 
     def start_stage(self, region_number:int):
         if self.team_items:

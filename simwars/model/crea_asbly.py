@@ -5,6 +5,8 @@ from simwars.ui.team_ui import team_ui
 from simwars.combat.battlestats import stats
 from simwars.model.team_functions import flanking, testudo, wedge, square, regular
 from simwars.model.army_bonuses import apply_army_bonuses
+from simwars.paths import DATA_DIR
+import json
 
 formation_dict = {
     "flanking": flanking,
@@ -77,7 +79,7 @@ def battlesetup(
         available_tiers = [x for x in available_tiers if x not in forbidden]
 
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation, only_purchased=True)
+        new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation, only_purchased=True, new_try=False)
         if army_bonuses:
             apply_army_bonuses(new_units)
         team1 |= new_units
@@ -90,7 +92,7 @@ def battlesetup(
             team1_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
 
     if team2v != 0:
-        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True)
+        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True, new_try=False)
         if army_bonuses:
             apply_army_bonuses(new_units)
         team2 |= new_units
@@ -103,6 +105,10 @@ def battlesetup(
             x.delete_bonus_change("block")
         apply_army_bonuses(team1, checking_all=True)
 
+    team_ui(1, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False)
+    team_dict = [x.to_dict() for x in team1]
+    with open(DATA_DIR / "saved_team.json", "w") as f:
+        json.dump(team_dict, f, indent=4)
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
         team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus)
     if stat:
