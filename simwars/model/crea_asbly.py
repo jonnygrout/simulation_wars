@@ -4,7 +4,7 @@ from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.combat.battlestats import stats
 from simwars.model.team_functions import flanking, testudo, wedge, square, regular
-from simwars.model.army_bonuses import apply_army_bonuses, choose_formations
+from simwars.model.army_bonuses import choose_formations
 from simwars.paths import DATA_DIR
 import json
 

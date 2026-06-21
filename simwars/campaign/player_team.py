@@ -63,7 +63,7 @@ class PlayerTeam:
         self.align()
 
         if type == "campaign":
-            self.gold = round(60000/self.difficulty)
+            self.gold = round(6000/self.difficulty)
 
             ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
             if ring:
@@ -167,7 +167,7 @@ class PlayerTeam:
 
         self.heal_army(True)
 
-        if random.random() < 0.1+region_number/10:
+        if random.random() < 1+region_number/10 and possible_items: #0.1 not 1
             item = random.choice(possible_items)
             input(f"You will recive {item}")
             names = {x.name for x in self.units}
@@ -234,6 +234,7 @@ class PlayerTeam:
         upkeep_fee = round(
             min(sum([x.value for x in self.units]) ** 0.4 + len(self.units)*1.3, self.gold))
         self.gold -= upkeep_fee
+        self.gold = round(self.gold*2, -1)/2
         print(f"You had to pay {upkeep_fee} to maintain your army.")
         print(f"Total gold: {self.gold}")
         if self.gold > 0:

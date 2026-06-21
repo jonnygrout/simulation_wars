@@ -422,6 +422,7 @@ def build_formation(remaining: set[Monster], formation_name: str):
     )
 
     remaining = list(remaining)
+    return search(requirements, remaining, [])
 
 def search(requirements, available_units, chosen):
 

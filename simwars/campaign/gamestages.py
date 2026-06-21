@@ -32,7 +32,7 @@ def run_stage(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
             input("The rest of your warriors then charge, eager to avenge their fellows.")
             second_wave, remaining_enemy, team.gold, _trash = battlesetup(
                 second_wave,
-                team.gold,
+                round(team.gold),
                 remaining_enemy,
                 0,
                 forbidden=forbidden,

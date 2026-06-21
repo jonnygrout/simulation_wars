@@ -90,7 +90,8 @@
         },
         "value": 97,
         "accuracy": 4,
-        "final": true
+        "final": true,
+        "tags": ["swordsman"]
     },
     "BlackNumenorean": {
         "aainherits": "Monster",
@@ -1722,7 +1723,7 @@
     "GoblinSword": {
         "aainherits": "Goblin",
         "name": "Goblin Swordsman",
-        "value": 13,
+        "value": 18,
         "final": true
     },
     "Gothmog": {
