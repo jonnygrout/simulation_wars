@@ -39,7 +39,7 @@ PIKEMAN = ["pike"]
 CROSSBOWMAN = ["crossbow"]
 ARCHER = ["bow", "archer"]
 SHIELD = ["shield"]
-SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor']
+SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor', "stone"]
 HEROES = [
     "Húrin",
     "Túrin",
@@ -98,7 +98,7 @@ def tagger(unit:Monster):
             unit.tags.add("beast")
         if any(unit.abilities.get(y, 0) >= 1 for y in unit.abilities if y in commanding_abilities):
             unit.tags.add("commander")
-        if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits)]["value"]*1.85) and unit.value > 120:
+        if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits, "Monster")]["value"]*1.85) and unit.value > 120:
             unit.tags.add("elite")
         if unit.is_hero or any(word in name for word in HEROES):
             unit.tags.add("hero")

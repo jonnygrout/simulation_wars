@@ -182,7 +182,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
 
     for unit in units:
         # try:
-            print(f"Balancing {unit}...")
+            print(f"Balancing {unit} ...")
             if "goblin" in full_test[unit].get("name", "Monster").lower():
                 mod_baselines = {(k, round(v/4)) for k, v in baselines}
             else:
@@ -226,19 +226,19 @@ if __name__ == "__main__":
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["Aragorn"]
+    TEST_SELECTION = ["BlackNumenoreanAxe", "NumenoreanShield"]
 #"BlackGuard", "KhazadHearthguard", "IronHillsPikeman", "Nazgul", "NazgulMounted", "FellBeast", "GreatEagle", "Ent", "Huorn", "EntCaptain", "SwanKnight", "Thranduil"
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
         ("MordorOrcSword", 3000),
-        ("HighElfSwords", 3000),
-        ("MountainDwarfAxe", 3000),
-        ("HillTroll", 1000),
-        ("UrukHaiSpear", 3000),
-        ("NumenoreanSword", 1000),
-        ("MordorOrcSword", 2000),
-        ("FellBeast", 1000)
+        ("HighElfSwords", 1500),
+        ("MountainDwarfAxe", 1500),
+        ("HillTroll", 800),
+        ("UrukHaiSpear", 1800),
+        ("NumenoreanSword", 800),
+        ("MordorOrcSword", 1800),
+        ("EasterlingKataphrakt", 1500)
     ]
 
     results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines)
@@ -256,10 +256,10 @@ if __name__ == "__main__":
         if unit in updated:
             updated[unit]["value"] = int(value)
 
-    os.rename(DATA_DIR / "creatures.json", DATA_DIR / "outdated_creatures.json")
+    # os.rename(DATA_DIR / "creatures.json", DATA_DIR / "outdated_creatures.json")
 
-    with open(DATA_DIR / output_file, "w") as f:
-        json.dump(updated, f, indent=4)
+    # with open(DATA_DIR / output_file, "w") as f:
+    #     json.dump(updated, f, indent=4)
 
     print(f"Saved to {output_file}")
 

@@ -84,8 +84,8 @@ def unit_antis(at, de, dam):
         dam *= 1.2
     if check(at, "heavy cavalry") and check(de, "archer", "crossbowman"):
         dam *= 1.2
-    if check(at, "axeman") and check(de, "spearman", "pikeman"):
-        dam *= 1.2
+    if check(at, "axeman") and check(de, "spearman", "swordsman"):
+        dam *= 1.1
     return round(dam, 1)
 
 

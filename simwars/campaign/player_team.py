@@ -103,17 +103,16 @@ class PlayerTeam:
 # Stage functions
 
     def start_stage(self, region_number:int):
-        if self.team_items:
-            for unit in (x for x in self.units if x.item != ""):
-                unit.delete_bonus_change(unit.item)
-            for x in self.team_items:
-                items.functions[x]["other_effects"](self, region_number)
+        for item in self.team_items:
+            for unit in self.units:
+                unit.delete_bonus_change(item)
+            items.functions[item]["other_effects"](self, region_number)
+            items.functions[item]["buff_army"](self)
 
         # Group tension
         self.resting = input("Would you like to stop your army to rest (y/n)? ") == "y"
         self.surprised = False if not self.resting else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
-        self.tension_multiplier *= 1.1
 
     def end_stage(self):
         self.heal_army()
@@ -167,12 +166,12 @@ class PlayerTeam:
 
         self.heal_army(True)
 
-        if random.random() < 1+region_number/10 and possible_items: #0.1 not 1
-            item = random.choice(possible_items)
+        if random.random() < 0.1+region_number/10 and possible_items:
+            item = random.choice(possible_items-self.team_items)
             input(f"You will recive {item}")
             names = {x.name for x in self.units}
             while True:
-                unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}")
+                unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
                 try:
                     unit = next(iter(x for x in self.units if x.name == unit and x.item == ""))
                     break
@@ -188,6 +187,7 @@ class PlayerTeam:
         if allowed is None:
             allowed = tier2
         print("\n=== SHOP ===")
+        self.gold = round(self.gold)
         print(f"You have {self.gold} gold.")
         available_tiers = [x for x in tier2 if x not in self.anti_aligned and x in allowed]
         self.units, remaining_gold = ca.team_ui(

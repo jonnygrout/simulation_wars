@@ -23,7 +23,7 @@ ARMY_BONUSES = {
     "heroic_charge": {
         "requirements": {
             "hero": 1,
-            "heavy cavalry": 20,
+            "heavy cavalry": 15,
         },
         "targets": ["heavy cavalry"],
         "effects": {
@@ -54,17 +54,17 @@ ARMY_BONUSES = {
     "pike_and_shot": {
         "requirements": {
             "pikeman": 15,
-            "crossbowman": 15,
+            "crossbowman": 10,
         },
         "targets": ["pikeman", "crossbowman"],
         "effects": {
             "accuracy": 1,
-            "power": 1.2
+            "power": 1.5
         },
         "abilities": {
             "armor_pierce": 1,
         },
-        "effect frequency": 0.25,
+        "effect frequency": 0.3,
         "ability frequency": 0.15,
     },
     "very_heavy_infantry_phalanx": {
@@ -80,7 +80,7 @@ ARMY_BONUSES = {
         "abilities": {
             "block": 1,
         },
-        "effect frequency": 0.5,
+        "effect frequency": 0.4,
         "ability frequency": 0.15
     },
     "siege_train": {
@@ -114,7 +114,7 @@ ARMY_BONUSES = {
     },
     "shield_wall": {
         "requirements": {
-            "shieldbearer": 20,
+            "shieldbearer": 10,
             "swordsman": 15,
         },
         "targets": ["shieldbearer", "swordsman"],
@@ -172,7 +172,7 @@ ARMY_BONUSES = {
     },
     "axe_wedge": {
         "requirements": {
-            "axeman": 20,
+            "axeman": 15,
             "commander": 2,
         },
         "targets": ["axeman"],
@@ -189,7 +189,7 @@ ARMY_BONUSES = {
     "shieldbreaker_line": {
         "requirements": {
             "axeman": 15,
-            "spearman": 15,
+            "spearman": 10,
         },
         "targets": ["axeman", "spearman"],
         "effects": {
@@ -206,7 +206,7 @@ ARMY_BONUSES = {
         "requirements": {
             "axeman": 15,
             "shieldbearer": 15,
-            "elite": 10,
+            "elite": 5,
         },
         "targets": ["axeman", "shieldbearer", "elite"],
         "effects": {
@@ -222,7 +222,7 @@ ARMY_BONUSES = {
     },
     "battle_line": {
         "requirements": {
-            "spearman": 15,
+            "spearman": 10,
             "swordsman": 15,
         },
         "targets": ["spearman", "swordsman"],
@@ -236,7 +236,7 @@ ARMY_BONUSES = {
     },
     "beast_stampede": {
         "requirements": {
-            "beast": 20,
+            "beast": 15,
         },
         "targets": ["beast"],
         "effects": {
@@ -277,9 +277,9 @@ ARMY_BONUSES = {
         "effect frequency": 0.2,
         "ability frequency": 0.05
     },
-    "archer_volley": {
+    "archer_block": {
         "requirements": {
-            "archer": 25,
+            "archer": 20,
         },
         "targets": ["archer"],
         "effects": {
@@ -291,9 +291,9 @@ ARMY_BONUSES = {
         "effect frequency": 0.05,
         "ability frequency": 0.08
     },
-    "crossbowman_volley": {
+    "crossbowman_block": {
         "requirements": {
-            "crossbowman": 25,
+            "crossbowman": 20,
         },
         "targets": ["crossbowman"],
         "effects": {
@@ -321,7 +321,7 @@ ARMY_BONUSES = {
     },
     "axe_block": {
         "requirements": {
-            "axeman": 20,
+            "axeman": 15,
         },
         "targets": ["axeman"],
         "effects": {
@@ -331,7 +331,7 @@ ARMY_BONUSES = {
             "armor_break": 1,
         },
         "effect frequency": 0.2,
-        "ability frequency": 0.08
+        "ability frequency": 0.1
     },
 }
 
@@ -387,22 +387,33 @@ def tag_counts(units):
     return counts
 
 
-def available_formations(remaining):
-    counts = tag_counts(remaining)
+def available_formations(remaining: set[Monster]):
+    """
+    Returns [(formation_name, max_blocks)].
+
+    max_blocks is computed by repeatedly building formations, so it is
+    guaranteed to be achievable.
+    """
 
     available = []
 
-    for name, bonus in ARMY_BONUSES.items():
+    for name in ARMY_BONUSES:
 
-        if all(counts[tag] >= req
-               for tag, req in bonus["requirements"].items()):
+        temp_remaining = set(remaining)
+        max_blocks = 0
 
-            # maximum number of copies possible
-            max_blocks = min(
-                counts[tag] // req
-                for tag, req in bonus["requirements"].items()
-            )
+        while True:
 
+            formation = build_formation(temp_remaining, name)
+
+            if formation is None:
+                break
+
+            max_blocks += 1
+
+            temp_remaining -= set(formation)
+
+        if max_blocks:
             available.append((name, max_blocks))
 
     return available
@@ -506,7 +517,7 @@ def apply_formation(formation, formation_name):
 def choose_formations(army, checking_all=False):
 
     remaining = {x for x in army if x.in_block == False} if not checking_all else set(army)
-
+    
     while True:
 
         counts = tag_counts(remaining)

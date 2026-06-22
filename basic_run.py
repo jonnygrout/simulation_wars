@@ -5,9 +5,9 @@ import json
 
 # value = int(input("How much money do you want to be able to spend? "))
 # t1, t2 = battlesetup(set(), value, set(), value, xp=0, sleep=False, immediate_show=True, extended_stats=True, army_bonuses=True)
-prak = {k: v["aainherits"] for k, v in cre_dict.items()}
-for x in prak:
-    print(f"{x}: inherits from {prak[x]}")
+# prak = {k: v["aainherits"] for k, v in cre_dict.items()}
+# for x in prak:
+#     print(f"{x}: inherits from {prak[x]}")
 
 print(tier2)
 # import json

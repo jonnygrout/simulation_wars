@@ -60,10 +60,24 @@ def axe_of_durin_buff_army(team):
             unit.armor += 1
             unit.add_ability("revenge", 1, temporary=True)
 
-
 def axe_of_durin_other_powers(team, stage):
     return None
 
+
+
+def black_serpent_standard_buff_user(user):
+    user.add_ability("dread", 2)
+    user.add_ability("banner", 1)
+    user.max_power *= 1.1
+
+def black_serpent_standard_buff_army(team):
+    for unit in team.units:
+        unit.power += 1
+        unit.stat_changes["Black Serpent Standard"]["power"] += 1
+        unit.add_ability("fear", 1, temporary=True)
+
+def black_serpent_standard_other_powers(team, stage):
+    team.tension_multiplier *= 1.15
 
 
 def dragon_helm_buff_user(user):
@@ -303,4 +317,9 @@ functions = {"Anduril": {
         "buff_user": white_tree_buff_user,
         "buff_army": white_tree_buff_army,
         "other_effects": white_tree_other_powers,
-    },}
+    },
+    "Black Serpent Standard": {
+        "buff_user": black_serpent_standard_buff_user,
+        "buff_army": black_serpent_standard_buff_army,
+        "other_effects": black_serpent_standard_other_powers,
+    }}
