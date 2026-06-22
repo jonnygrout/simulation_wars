@@ -581,7 +581,8 @@
         },
         "value": 4064,
         "accuracy": 10,
-        "final": true
+        "final": true,
+        "tags": ["heavy cavalry"]
     },
     "SwanKnight": {
         "aainherits": "Gondorian",

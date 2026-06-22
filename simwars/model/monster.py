@@ -221,7 +221,7 @@ class Monster:
     def xp_to_next(self):
         return (
             28 * round(self.level**2)
-            + 57 * self.level
+            + 60 * self.level
             + 90
             + round(self.value / 64)
             + self.abilities.get("cleave", 0) * 50
@@ -247,14 +247,17 @@ class Monster:
     def add_ability(self, name, value=1, temporary=False):
         target = self.temp_abilities if temporary else self.base_abilities
 
-        if value > 0:
+        if value >= 0:
             target[name] = target.get(name, 0) + value
+            target[name] = round(target[name], 1)
         else:
             if name in target:
                 target[name] = target.get(name, 0) + value
                 if target[name] <= 0:
                     del target[name]
-        target[name] = round(target[name], 1)
+                else:
+                    target[name] = round(target[name], 1)
+        
 
 
         self._refresh_post_ability_change()
@@ -274,10 +277,14 @@ class Monster:
 
     def reset_battle_abilities(self):
         for x in self.temp_abilities:
-            for y in [self.ability_changes[w] for w in self.ability_changes if w == x]:
-                self.add_ability(x, -1*y)
-            for y in [self.ability_mul_changes[w] for w in self.ability_mul_changes if w == x]:
-                self.add_ability(x, 1/y)
+            for change_source, changes in self.ability_changes.items():
+                for ability, change in changes.items():
+                    self.add_ability(ability, -1*change)
+
+            for change_source, changes in self.ability_mul_changes.items():
+                for ability, change in changes.items():
+                    self.add_ability(ability, 1/change)
+
 
     def reset_stats(self, regain):
         lost = self.max_health - self.health

@@ -69,8 +69,8 @@ ARMY_BONUSES = {
     },
     "very_heavy_infantry_phalanx": {
         "requirements": {
-            "pikeman": 15,
-            "shieldbearer": 10,
+            "pikeman": 20,
+            "shieldbearer": 15,
         },
         "targets": ["pikeman", "shieldbearer"],
         "effects": {
@@ -80,7 +80,7 @@ ARMY_BONUSES = {
         "abilities": {
             "block": 1,
         },
-        "effect frequency": 0.4,
+        "effect frequency": 0.3,
         "ability frequency": 0.15
     },
     "siege_train": {
@@ -99,8 +99,8 @@ ARMY_BONUSES = {
     },
     "heavy_infantry_phalanx": {
         "requirements": {
-            "spearman": 10,
-            "shieldbearer": 5,
+            "spearman": 15,
+            "shieldbearer": 10,
         },
         "targets": ["spearman", "shieldbearer"],
         "effects": {
@@ -517,7 +517,7 @@ def apply_formation(formation, formation_name):
 def choose_formations(army, checking_all=False):
 
     remaining = {x for x in army if x.in_block == False} if not checking_all else set(army)
-    
+
     while True:
 
         counts = tag_counts(remaining)
