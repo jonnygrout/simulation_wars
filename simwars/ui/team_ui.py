@@ -26,6 +26,9 @@ import random
 def smart_round(x):
     return int(x) if x.is_integer() else x
 
+def checker(attribute, name):
+    return (f"\n{name}: " + ", ".join(attribute)) if attribute else ""
+
 def team_ui(
     tot_value: int, tier2: list, current_team=None, nation="None", only_purchased=False, new_try=True
 ) -> tuple[set[Monster], int]:
@@ -202,19 +205,22 @@ def team_ui(
                     return "No Stats"
 
                 abilities = format_abilities(getattr(m, "abilities", {}))
-
+                
                 return f"""Name: {m.display_name}
 Value: {m.value}
 Health: {m.health}
 Armor: {m.armor}
-Damage: {m.power}
+Power: {m.power}
 Accuracy: {m.accuracy}
-Attacks: {m.attacks} {("\nWeak To: " + ", ".join(m.weak_to)) if m.weak_to else ""} {("\nResistant To: " + ", ".join(m.resist)) if m.resist else ""} {("\nTags: " + ", ".join(m.tags)) if m.tags else ""}
+Attacks: {m.attacks} {checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")} {checker(m.tags, "Tags")}
 Ranged: {m.ranged}
 Damage Type: {m.damage_type}
 
 Abilities: {abilities}
 """
+# Offensive Score: {round((m.power/6)*(m.accuracy/4)*(m.attacks), 1)}
+# Defensive Score: {round((m.health/11)*(m.accuracy/9.5)*(1.2 if any(x for x in ["stab", "slash", "smash"] if x in m.resist) else 1)*(0.7 if any(x for x in ["stab", "slash", "smash"] if x in m.weak_to) else 1), 1)}
+# """
 
             # -------------------------
             # OWNED VIEW (instances)
@@ -250,7 +256,7 @@ Health: {sample.health}
 Armor: {sample.armor}
 Damage: {sample.power}
 Accuracy: {sample.accuracy}
-Attacks: {sample.attacks} {("\nWeak To: " + ", ".join(sample.weak_to)) if sample.weak_to else ""} {("\nResistant To: " + ", ".join(sample.resist)) if sample.resist else ""} {("\nTags: " + ", ".join(sample.tags)) if sample.tags else ""}
+Attacks: {sample.attacks} {checker(sample.weak_to, "Weak To")} {checker(sample.resist, "Resistant To")} {checker(sample.tags, "Tags")}
 Ranged: {sample.ranged}
 Damage Type: {sample.damage_type}
 
@@ -449,22 +455,23 @@ Abilities: {abilities}
                     perc_gained = round(more / reg.get(att) * 100, 1)
                     perc_gained = "+"+str(perc_gained)+"%" if perc_gained >= 0 else str(perc_gained)+"%"
                     return perc_gained
-
+            def averager_and_differencer(stat:str):
+                return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
             return f"""Name: {units[0].display_name}
 Count: {count}
 {f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
-{"Avg " if count > 1 else ""}Health: {avg("health"):.1f} {differance("health") if regular else ""}
-{"Avg " if count > 1 else ""}Armor: {avg("armor"):.1f} {differance("armor") if regular else ""}
-{"Avg " if count > 1 else ""}Damage: {avg("power"):.1f} {differance("power") if regular else ""}
-{"Avg " if count > 1 else ""}Accuracy: {avg("accuracy"):.1f} {differance("accuracy") if regular else ""}
-{"Avg " if count > 1 else ""}Attacks: {avg("attacks"):.1f} {differance("attacks") if regular else ""} {("\nWeak To:" + ", ".join(units[0].weak_to)) if units[0].weak_to else ""} {("\nResistant To:" + ", ".join(units[0].resist)) if units[0].resist else ""} {("\nTags: " + ", ".join(units[0].tags)) if units[0].tags else ""}
+{averager_and_differencer("health")}
+{averager_and_differencer("armor")}
+{averager_and_differencer("power")}
+{averager_and_differencer("accuracy")}
+{averager_and_differencer("attacks")} {checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")} {checker(units[0].tags, "Tags")}
 Ranged: {units[0].ranged}
 Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
 {"Avg " if count > 1 else ""}Level: {avg("level"):.1f}
 
     Abilities:
-    {abilities_str}
+{abilities_str}
         """
 
         def on_unmount(self):

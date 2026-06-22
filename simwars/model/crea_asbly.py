@@ -100,9 +100,6 @@ def battlesetup(
             team2_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
 
     if total_team_army_bonus:
-        for x in team1:
-            x.in_block = False
-            x.delete_bonus_change("block")
         choose_formations(team1, checking_all=True)
 
 

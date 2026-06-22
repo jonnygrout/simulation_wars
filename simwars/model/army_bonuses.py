@@ -262,6 +262,18 @@ ARMY_BONUSES = {
         "effect frequency": 0.2,
         "ability frequency": 0.05
     },
+    "sword_block": {
+        "requirements": {
+            "swordman": 20,
+        },
+        "targets": ["swordman"],
+        "effects": {
+            "health": 1,
+        },
+        "abilities": {},
+        "effect frequency": 0.1,
+        "ability frequency": 0
+    },
     "pike_block": {
         "requirements": {
             "pikeman": 20,
@@ -542,8 +554,10 @@ def choose_formations(army, checking_all=False):
         if not choices:
             break
 
-        if choose == False and not input("Would you like to rearange your army's formations(y/n)? ") == "y":
-            break
+        if choose == False:
+            choose = input("Would you like to rearange your current army's formations (y/n)? ") == "y"
+            if not choose:
+                break
 
         for x in army:
             x.in_block = False

@@ -9,7 +9,8 @@ GOOD = [
     "WoodElf",
     "Eldar",
     "Numenorean",
-    "Hobbits"
+    "Hobbits",
+    "Edain"
 ]
 EVIL = [
     "BlackNumenorean",

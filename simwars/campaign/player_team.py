@@ -36,7 +36,7 @@ class PlayerTeam:
     base_resting = False
     base_formation = None
     base_keep_elite_ratio=0.9
-    base_keep_chaff_ratio=0.5
+    base_keep_chaff_ratio=0.4
     base_surprised = False
     chokepoint = False
 
@@ -139,13 +139,13 @@ class PlayerTeam:
 
         keep_chaff = self.keep_chaff_ratio
         keep_elite = self.keep_elite_ratio
-        keep_chaff -= region_number * 0.035
+        keep_chaff -= region_number * 0.038
 
         # sort by strength (level + value)
         sorted_units = sorted(self.units, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
 
         # top 25% are elites
-        elite_ratio = max(0.50 - region_number * (0.08+((self.difficulty-1)/12.5)), 0.04-((self.difficulty-1)/100))
+        elite_ratio = max(0.45 - region_number * (0.08+((self.difficulty-1)/12.5)), 0.04-((self.difficulty-1)/100))
         cutoff = max(1, int(len(sorted_units) * elite_ratio))
         elites = set(sorted_units[:cutoff])
         chaff = set(sorted_units[cutoff:])
@@ -162,7 +162,7 @@ class PlayerTeam:
             if u.health > 0 and random.random() < keep_chaff-((self.difficulty-1)/6):
                 self.units.add(u)
 
-        self.gold *= 1.1
+        self.gold *= 1.2
 
         self.heal_army(True)
 

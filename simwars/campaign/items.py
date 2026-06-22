@@ -2,7 +2,8 @@ import random
 import simwars.model.crea_asbly as ca
 
 trigger_one_ring = True
-item_list = ["The One Ring", "Nenya", "Anduril", "The Banner of Elendil", "The Dragon-helm of Dor-lomin", "Glamdring", "The Axe of Durin", "The Morgul Blade"]
+item_list = ["The One Ring", "Nenya", "Anduril", "The Banner of Elendil", "The Dragon-helm of Dor-lomin", "Glamdring", "The Axe of Durin", "The Morgul Blade", "Horn of the Mark", "White Tree Sapling", "Black Serpent Standard"]
+
 
 def morgul_blade_buff_user(user):
     user.add_ability("cripple", 2)
