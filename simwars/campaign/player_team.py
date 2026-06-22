@@ -126,11 +126,11 @@ class PlayerTeam:
 
         for unit in self.units:
             unit.delete_bonus_change("formation")
-        formation = input("What kind of formation do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
+        formation = input("What kind of army arrangement do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
         if formation == "?":
             for x in formation_explanations:
                 print(x)
-            formation = input("What kind of formation do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
+            formation = input("What kind of army arrangement do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
         self.formation = formation_dict.get(formation, regular)(self.units)
         self.trigger_ring = True
 
@@ -167,7 +167,7 @@ class PlayerTeam:
         self.heal_army(True)
 
         if random.random() < 0.1+region_number/10 and possible_items:
-            item = random.choice(possible_items-self.team_items)
+            item = random.choice([x for x in possible_items if x not in self.team_items])
             input(f"You will recive {item}")
             names = {x.name for x in self.units}
             while True:
@@ -234,7 +234,7 @@ class PlayerTeam:
         upkeep_fee = round(
             min(sum([x.value for x in self.units]) ** 0.4 + len(self.units)*1.3, self.gold))
         self.gold -= upkeep_fee
-        self.gold = round(self.gold*2, -1)/2
+        self.gold = round(round(self.gold*2, -1)/2)
         print(f"You had to pay {upkeep_fee} to maintain your army.")
         print(f"Total gold: {self.gold}")
         if self.gold > 0:

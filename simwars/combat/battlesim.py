@@ -330,7 +330,7 @@ def ranged_team_attack(
         start_turn(attacker, ateam, dteam, battle)
         if battle.round_num % 4 != 1:
             continue
-        for _ in range(attacker.attacks):
+        for _ in range(round(attacker.attacks)):
             if not alive:
                 return ateam.dead, dteam.dead
             target = random.choice(alive)
@@ -446,7 +446,7 @@ def simulate_battle(
                  team2.frontline = fix_fronts(team2, minfront, Chokepoint)
 
         for unit in  team1.frontline |  team2.frontline:
-            unit.attack_counter = unit.attacks
+            unit.attack_counter = round(unit.attacks)
             unit.attacked = False
 
         if team1.melee or team2.melee:

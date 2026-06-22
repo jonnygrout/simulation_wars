@@ -46,7 +46,7 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
             team.remove(x)
     for x in offended:
         team.remove(x)
-    if tension_level > 0:
+    if tension_level >= 1:
         input(f"Your army's tension level is {tension_level}. You can decrease it by having fewer numbers of groups in your army (rohirrim, gondorians, mordor orcs,...), having more commanding leaders, resting your army, and making sure your armies ethics align.")
     if hurt:
         input(f"{hurt} were hurt in fights between groups.")

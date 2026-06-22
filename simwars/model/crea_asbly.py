@@ -89,7 +89,7 @@ def battlesetup(
         ):
             team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict)))
         if set_formations:
-            team1_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
+            team1_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
 
     if team2v != 0:
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True, new_try=False)
@@ -97,13 +97,15 @@ def battlesetup(
             choose_formations(new_units)
         team2 |= new_units
         if set_formations:
-            team2_formation_bonus = formation_dict.get(input("What kind of formation do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
+            team2_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
 
     if total_team_army_bonus:
-        for x in team1:
-            x.in_block = False
-            x.delete_bonus_change("block")
-        choose_formations(team1, checking_all=True)
+        choose = input("Would you like to rearange your army's formations(y/n)? ") == "y"
+        if choose:
+            for x in team1:
+                x.in_block = False
+                x.delete_bonus_change("block")
+            choose_formations(team1, checking_all=True)
 
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(

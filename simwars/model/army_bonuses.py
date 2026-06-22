@@ -517,7 +517,7 @@ def apply_formation(formation, formation_name):
 def choose_formations(army, checking_all=False):
 
     remaining = {x for x in army if x.in_block == False} if not checking_all else set(army)
-
+    choose = False
     while True:
 
         counts = tag_counts(remaining)
@@ -540,6 +540,9 @@ def choose_formations(army, checking_all=False):
         choices = available_formations(remaining)
 
         if not choices:
+            break
+
+        if choose == False and not input("Would you like to rearange your army's formations(y/n)? ") == "y":
             break
 
         print("\nAvailable formations:\n")
