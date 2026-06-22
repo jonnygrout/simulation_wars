@@ -128,7 +128,7 @@ class PlayerTeam:
             unit.delete_bonus_change("formation")
         formation = input("What kind of army arrangement do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
         if formation == "?":
-            for x in formation_explanations:
+            for x in formation_explanations.values():
                 print(x)
             formation = input("What kind of army arrangement do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
         self.formation = formation_dict.get(formation, regular)(self.units)

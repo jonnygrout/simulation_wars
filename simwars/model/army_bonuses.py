@@ -545,6 +545,10 @@ def choose_formations(army, checking_all=False):
         if choose == False and not input("Would you like to rearange your army's formations(y/n)? ") == "y":
             break
 
+        for x in army:
+            x.in_block = False
+            x.delete_bonus_change("block")
+
         print("\nAvailable formations:\n")
 
         for i, (name, max_blocks) in enumerate(choices, 1):

@@ -1,43 +1,12 @@
 [
     {
-        "aainherits": "Numenorean",
-        "name": "N\u00famen\u00f3rean Swordsman",
-        "value": 750,
-        "armor": 17,
-        "health": 27,
-        "accuracy": 8,
-        "power": 9,
-        "attacks": 2,
-        "ranged": false,
-        "attack_counter": 0,
-        "attacked": false,
-        "champion": false,
-        "damage_type": "slash",
-        "is_hero": false,
-        "final": true,
-        "kills": 7,
-        "resist": [],
-        "weak_to": [],
-        "xp": 1,
-        "level": 2,
-        "abilities": {
-            "block": 1
-        },
-        "display_name": "N\u00famen\u00f3rean Swordsman",
-        "base_name": "Numenorean Swordsman",
-        "tags": [
-            "swordsman"
-        ],
-        "front_first": 0
-    },
-    {
         "aainherits": "Gondorian",
         "name": "Boromir",
         "value": 5540,
-        "armor": 19.4,
-        "health": 90.39999999999999,
-        "accuracy": 11.0,
-        "power": 19.0,
+        "armor": 26,
+        "health": 210.39999999999998,
+        "accuracy": 23.0,
+        "power": 40.0,
         "attacks": 2,
         "ranged": false,
         "attack_counter": 0,
@@ -46,93 +15,33 @@
         "damage_type": "slash",
         "is_hero": true,
         "final": true,
-        "kills": 14,
+        "kills": 443,
         "resist": [],
         "weak_to": [],
         "xp": 1,
-        "level": 2,
+        "level": 14,
         "abilities": {
             "banner": 2,
             "block": 2,
+            "fear": 1,
             "revenge": 1,
             "shieldwall": 2,
-            "warcry": 3
+            "warcry": 3,
+            "focus": 1,
+            "fortify": 2,
+            "chain_attack": 1,
+            "disengage": 1,
+            "lifesteal": 2,
+            "duelist": 1,
+            "formation_break": 1
         },
-        "display_name": "Boromir",
+        "display_name": "Elite Boromir",
         "base_name": "Boromir Captain of the White Tower",
         "tags": [
             "elite",
-            "hero",
-            "commander"
+            "commander",
+            "hero"
         ],
         "front_first": 1
-    },
-    {
-        "aainherits": "Dunedain",
-        "name": "D\u00fanedain Champion",
-        "value": 1540,
-        "armor": 14,
-        "health": 24,
-        "accuracy": 11,
-        "power": 14,
-        "attacks": 2,
-        "ranged": false,
-        "attack_counter": 0,
-        "attacked": false,
-        "champion": false,
-        "damage_type": [
-            "stab"
-        ],
-        "is_hero": false,
-        "final": true,
-        "kills": 29,
-        "resist": [],
-        "weak_to": [],
-        "xp": 1,
-        "level": 3,
-        "abilities": {
-            "pierce": 1,
-            "stun": 1,
-            "focus": 1,
-            "assassinate": 1,
-            "chain_attack": 1
-        },
-        "display_name": "D\u00fanedain Champion",
-        "base_name": "Dunedain Champion",
-        "tags": [
-            "elite"
-        ],
-        "front_first": 0
-    },
-    {
-        "aainherits": "Numenorean",
-        "name": "N\u00famen\u00f3rean Swordsman",
-        "value": 750,
-        "armor": 17,
-        "health": 27,
-        "accuracy": 8,
-        "power": 9,
-        "attacks": 2,
-        "ranged": false,
-        "attack_counter": 0,
-        "attacked": false,
-        "champion": false,
-        "damage_type": "slash",
-        "is_hero": false,
-        "final": true,
-        "kills": 7,
-        "resist": [],
-        "weak_to": [],
-        "xp": 1,
-        "level": 2,
-        "abilities": {
-            "block": 1
-        },
-        "display_name": "N\u00famen\u00f3rean Swordsman",
-        "base_name": "Numenorean Swordsman",
-        "tags": [
-            "swordsman"
-        ],
-        "front_first": 0
     }
 ]
