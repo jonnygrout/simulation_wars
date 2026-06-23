@@ -954,18 +954,24 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
         possible = {}
         keys = {}
         havnt = {x: v for x, v in cre_dict.items() if cre_dict[x]["final"] is True and x != "Monster"}
-        possible_types = random.choices([x for x in cre_dict if cre_dict[x]["final"] is True], k=3)
+        possible_types = random.choices([x for x in havnt], k=3)
         for unit in possible_types:
             temp_val = random.randint(round(tot_value*0.55), round(tot_value*1.45))
             number = 0
             final_unit = unit
             while number == 0 and havnt:
                 number = temp_val//havnt[final_unit]["value"]
+                # If you are at least 75% of the way to the next unit, you get it.
+                if temp_val - number*havnt[final_unit]["value"] >= 0.75*havnt[final_unit]["value"]:
+                    number += 1
                 if number == 0:
                     del havnt[final_unit]
                 else:
                     break
-                final_unit = random.choice([x for x in havnt if havnt[x]["final"] is True])
+                if not havnt:
+                    print("The game ran out of choices for you. This means you are official broke.")
+                    return None
+                final_unit = random.choice([x for x in havnt])
 
 
             if not havnt:

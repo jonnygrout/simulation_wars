@@ -1,15 +1,47 @@
 from simwars.campaign.player_team import PlayerTeam
 from simwars.ui.team_ui import team_ui
-from simwars.model.real_creatures import tier2
+from simwars.model.real_creatures import tier2, cre_dict
 from simwars.model.crea_asbly import battlesetup, teamadd
+from math import floor
+
+
+
+
+def build_evil_team(total_value):
+    team_dict = {}
+    default_add = "MordorOrcSword"
+    evil_perc_dict = {"MordorOrcSword":0.25,
+                      "MordorOrcSpear":0.1,
+                      "MountainTroll":0.15,
+                      "GoblinFanatic":0.05,
+                      "Grond":0.05,
+                      "MordorOrcBow":0.15,
+                      "MordorOrcWarg":0.1,
+                      "MordorOrcCaptain":0.075,
+                      "MorannonOrc":0.075}
+    for creature, percent in evil_perc_dict.items():
+        spend = floor(total_value*percent)
+        number = spend//cre_dict[creature]["value"]
+        team_dict[creature] = number
+        total_value -= number*cre_dict[creature]["value"]
+
+    if total_value >= cre_dict[default_add]["value"]:
+        number = total_value//cre_dict[default_add]["value"]
+        if default_add in team_dict:
+            team_dict[default_add] += number
+        else:
+            team_dict[default_add] = number
+
+    return team_dict
+
 
 team = PlayerTeam("campaign", set_army=False, give_ring=False, set_hero=False, set_nation=False)
 team.units, _trash = team_ui(5000, tier2, set())
 total_cash = 5000
-for x in range(2):
+for x in range(5):
     print("")
     team.units, _trash = team_ui((x+1)*10000, tier2, team.units)
     total_cash += (x+1)*10000
 
-orcs = total_cash//100
-battlesetup(team.units, 1, teamadd(set(), {"MordorOrcSword": orcs}), 1, narration=True, extended_stats=True, total_team_army_bonus=True)
+enemy_value = total_cash * (1+(team.difficulty/7-1/7))
+battlesetup(team.units, 1, teamadd(set(), build_evil_team(total_cash)), 0, narration=True, extended_stats=True, total_team_army_bonus=True)
