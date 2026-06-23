@@ -23,6 +23,13 @@ from rich.text import Text
 from collections import Counter
 import random
 
+def plural(name:str):
+    if "man" in name:
+        name = name.replace("man", "men")
+    else:
+        name = name + "s"
+    return name
+
 def smart_round(x):
     return int(x) if x.is_integer() else x
 
@@ -34,35 +41,87 @@ def team_ui(
 ) -> tuple[set[Monster], int]:
 
 
-    def get_faction_color(cre_key):
-        tier2 = get_tier2(cre_key)
+    def get_faction_color(cre_key, tier2=False, tint=1):
+        tier2 = cre_key if tier2 else get_tier2(cre_key)
 
         # 🎨 Muted palette (not neon, not harsh)
         mapping = {
-            "Edain": "#8381b8",  # light grey
-            "Eldar": "#79a09c",  # light grey
-            "HighElf": "#99baba",  # soft teal
-            "WoodElf": "#869386",  # muted green
-            "Goblin": "#97a373",  # dirty green
-            "MordorOrc": "#9e8a8a",  # muted red
-            "UrukHai": "#876c6c",  # darker red
-            "MountainDwarf": "#bfb395",  # dull gold
-            "VolcanoDwarf": "#9e8677",  # burnt orange
-            "Gondorian": "#a9aeba",  # soft blue
-            "Numenorean": "#848ca1",  # deeper blue
-            "Dunedain": "#8fa5ba",  # pale steel blue
-            "BlackNumenorean": "#636a7a",
-            "Eorlingas": "#bdb99d",  # faded yellow
-            "Troll": "#aaa3bf",  # muted purple
-            "Ents": "#919c91",  # earthy green
-            "Southrons": "#bdb1a0",  # sand tone
-            "RingWraith": "#919191",  # grey
-            "Wizard": "#93a3ad",
-            "BlackBeast": "#855454",
-            "Hobbits": "#72d673"
+            "Edain": "#767bb8",            # muted lavender-blue
+            "Eldar": "#6f999f",            # muted sea blue
+            "HighElf": "#8eb9b9",          # pale teal
+            "WoodElf": "#779077",          # forest green
+            "Goblin": "#9cab6f",           # moss green
+            "MordorOrc": "#9c8282",        # dusty red
+            "UrukHai": "#866767",          # dark maroon
+            "MountainDwarf": "#b6a986",    # aged bronze
+            "VolcanoDwarf": "#967763",     # volcanic brown
+            "Gondorian": "#a5aec4",        # steel blue
+            "Numenorean": "#8893b1",       # royal blue
+            "Dunedain": "#829db5",         # weathered blue
+            "BlackNumenorean": "#5f6572",  # dark slate
+            "Eorlingas": "#cdc89b",        # wheat gold
+            "Troll": "#aaa3bf",            # muted violet
+            "Ents": "#718b71",             # ancient oak green
+            "Southrons": "#cbbaa2",        # desert sand
+            "RingWraith": "#7A7979",       # ash gray
+            "Wizard": "#98afbc",           # misty blue
+            "BlackBeast": "#965B5B",       # dried blood red
+            "Hobbits": "#72d673",          # fresh meadow green
+            "HaradrimMumakil": "#bdb1a0",  # sun-bleached tan
         }
 
-        return mapping.get(tier2, "#aaaaaa")  # fallback neutral
+        faded_faction_colors = {
+            "Edain": "#8E8FA1",
+            "Eldar": "#8B979A",
+            "HighElf": "#9AAEAE",
+            "WoodElf": "#8E9A8E",
+            "Goblin": "#9DA28F",
+            "MordorOrc": "#9C8F8F",
+            "UrukHai": "#8F7F7F",
+            "MountainDwarf": "#A89F8E",
+            "VolcanoDwarf": "#927E73",
+            "Gondorian": "#9EA3B1",
+            "Numenorean": "#8E95A7",
+            "Dunedain": "#8A9AA7",
+            "BlackNumenorean": "#777C86",
+            "Eorlingas": "#B5B09B",
+            "Troll": "#9E98A8",
+            "Ents": "#7F8D7F",
+            "Southrons": "#B0A89B",
+            "RingWraith": "#7E7D7D",
+            "Wizard": "#93A0A8",
+            "BlackBeast": "#8F7373",
+            "Hobbits": "#86B886",
+            "HaradrimMumakil": "#AFA89C",
+        }
+
+        emphasized_faction_colors = {
+            "Edain": "#64699C",
+            "Eldar": "#5E8287",
+            "HighElf": "#799D9D",
+            "WoodElf": "#657A65",
+            "Goblin": "#85915E",
+            "MordorOrc": "#856E6E",
+            "UrukHai": "#725858",
+            "MountainDwarf": "#9B9072",
+            "VolcanoDwarf": "#806554",
+            "Gondorian": "#8C94A7",
+            "Numenorean": "#747D96",
+            "Dunedain": "#6F859A",
+            "BlackNumenorean": "#515661",
+            "Eorlingas": "#AEA884",
+            "Troll": "#918BA2",
+            "Ents": "#607660",
+            "Southrons": "#AC9E8A",
+            "RingWraith": "#686767",
+            "Wizard": "#8195A0",
+            "BlackBeast": "#804D4D",
+            "Hobbits": "#61B662",
+            "HaradrimMumakil": "#A19688",
+        }
+        tint_dict = {0:faded_faction_colors, 1:mapping, 2:emphasized_faction_colors}
+
+        return tint_dict[tint].get(tier2, "#aaaaaa")  # fallback neutral
 
     def teamadd(team: set, cre_num: dict, full_dict=cre_dict):
         for x in cre_num:
@@ -100,12 +159,12 @@ def team_ui(
 
     def get_tier2(cre_key):
         cur = cre_dict.get(cre_key)
-        while cur and cur.get("aainherits"):
+        if cur and cur.get("aainherits"):
             parent = cur["aainherits"]
             if parent not in cre_dict:
                 return parent
             cur = cre_dict[parent]
-        return cre_key
+        return parent
 
     def add_cretures(cre, num, tot, cur, team):
 
@@ -457,9 +516,7 @@ Abilities: {abilities}
                     return perc_gained
             def averager_and_differencer(stat:str):
                 return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
-            return f"""Name: {units[0].display_name}
-Count: {count}
-{f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
+            return f"""{f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
 {averager_and_differencer("health")}
 {averager_and_differencer("armor")}
 {averager_and_differencer("power")}
@@ -507,17 +564,17 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                     Troops = Tree("Troops", id="Troops")
                     nation_race = []
                     for x in tier2:
-                        color = get_faction_color(x)
+                        color = get_faction_color(x, tier2=True)
 
                         # 🔹 Tier 2 header (bold + tinted)
-                        race = Troops.root.add(Text(x, style=f"bold {color}"))
+                        race = Troops.root.add(Text(cre_dict[x]["name"], style=f"bold {color}"))
                         race.data = ("tier2", x)
                         if x == nation or cre_dict[x].get("aainherits") == nation:
                             nation_race.append(race)
 
                         # 🔹 All children of that tier
                         for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x]:
-                            unit_color = get_faction_color(y)
+                            unit_color = get_faction_color(y, tint=0)
 
                             display = cre_dict[y].get("display_name", cre_dict[y]["name"])
 
@@ -560,7 +617,9 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                     te.add_column("Number")
                     grouped = group_by_display_name(self.all_units)
                     for name, units in grouped.items():
-                        te.add_row(name, f"x{len(units)}", key=(f"owned_group::{name}"))
+                        real_name = next(iter(cre for cre in cre_dict if cre_dict[cre]["name"] == units[0].base_name))
+                        color = get_faction_color(real_name, tint=0)
+                        te.add_row(Text(name, style=color), f"x{len(units)}", key=(f"owned_group::{name}"))
                     yield te
             with Container(id="search_panel", classes="hidden"):
                 yield Select(
@@ -648,7 +707,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                     if kind == "shop":
                         affordable = is_affordable(value, remaining)
 
-                        color = get_faction_color(value)
+                        color = get_faction_color(value, tint=0)
                         display = cre_dict[value].get("display_name", cre_dict[value]["name"])
 
                         style = color if affordable else f"{color} dim"
@@ -679,7 +738,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
         def search_stat_changed(self):
             self.run_search()
 
-        @on(DataTable.RowSelected)
+        @on(DataTable.RowSelected, "#army_table")
         def table_select(self, event: DataTable.RowSelected):
             if not event.row_key:
                 return
@@ -700,6 +759,15 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             panel = self.query_one("#stats_panel", RichLog)
             panel.clear()
             panel.write(self.group_stats(units))
+
+            color = get_faction_color(units[0].key)
+            panel.border_title = f"{len(units)} {plural(units[0].display_name) if len(units) > 1 else units[0].display_name}"
+            panel.styles.border_title_color = color
+            panel.styles.border_left = ("heavy", color)
+            panel.styles.border_right = ("heavy", color)
+            panel.styles.border_top = ("heavy", color)
+            panel.styles.border_bottom = ("heavy", color)
+
             self.call_after_refresh(panel.scroll_home, animate=False)
 
             # 🔥 disable buying when selecting owned
@@ -767,7 +835,13 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             grouped = group_by_display_name(self.all_units)
 
             for name, units in grouped.items():
-                teamtable.add_row(name, f"x{len(units)}", key=(f"owned_group::{name}"))
+                color = get_faction_color(units[0].key, tint=0)
+
+                teamtable.add_row(
+                    Text(name, style=color),
+                    f"x{len(units)}",
+                    key=f"owned_group::{name}",
+                )
 
             self.cur.update(str(self.cur_val))
             self.rem.update(str(self.tot_val - self.cur_val))
@@ -790,10 +864,21 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             kind, value = data
 
             if kind == "shop":
+                
                 self.buy_mode = True
                 self.selected_shop_unit = value
                 panel.clear()
                 panel.write(self.stats(value, kind="shop"))
+
+                panel = self.query_one("#stats_panel", RichLog)
+                color = get_faction_color(value)
+                panel.border_title = cre_dict[value].get("display_name", cre_dict[value]["name"])
+                panel.styles.border_title_color = color
+                panel.styles.border_left = ("heavy", color)
+                panel.styles.border_right = ("heavy", color)
+                panel.styles.border_top = ("heavy", color)
+                panel.styles.border_bottom = ("heavy", color)
+
                 self.call_after_refresh(panel.scroll_home, animate=False)
                 inp = self.query_one("#buy_input", Input)
                 inp.clear()
@@ -803,16 +888,37 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 self.selected_shop_unit = None
                 grouped = group_by_display_name(self.all_units)
                 units = grouped.get(value, [])
+
                 panel.clear()
                 panel.write(self.group_stats(units))
+
+                if units:
+                    color = get_faction_color(units[0].key)
+                    panel.border_title = units[0].display_name
+                    panel.styles.border_title_color = color
+                    panel.styles.border_left = ("heavy", color)
+                    panel.styles.border_right = ("heavy", color)
+                    panel.styles.border_top = ("heavy", color)
+                    panel.styles.border_bottom = ("heavy", color)
+
                 self.call_after_refresh(panel.scroll_home, animate=False)
 
             elif kind == "tier2":
                 # ✅ SAFE: clicking faction header
                 self.buy_mode = False
                 self.selected_shop_unit = None
+
                 panel.clear()
                 panel.write(f"[b]{value}[/b]\n\nSelect a unit below.")
+
+                color = get_faction_color(value, True, tint=2)
+                panel.border_title = value
+                panel.styles.border_title_color = color
+                panel.styles.border_left = ("heavy", color)
+                panel.styles.border_right = ("heavy", color)
+                panel.styles.border_top = ("heavy", color)
+                panel.styles.border_bottom = ("heavy", color)
+
                 self.call_after_refresh(panel.scroll_home, animate=False)
 
             else:
@@ -847,10 +953,10 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
     else:
         possible = {}
         keys = {}
-        havnt = {x: v for x, v in cre_dict.items() if cre_dict[x]["final"] == True and x != "Monster"}
+        havnt = {x: v for x, v in cre_dict.items() if cre_dict[x]["final"] is True and x != "Monster"}
         possible_types = random.choices([x for x in cre_dict if cre_dict[x]["final"] is True], k=3)
         for unit in possible_types:
-            temp_val = random.randint(round(tot_value*0.7), round(tot_value*1.3))
+            temp_val = random.randint(round(tot_value*0.55), round(tot_value*1.45))
             number = 0
             final_unit = unit
             while number == 0 and havnt:
@@ -868,7 +974,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             possible[final_unit] = number
         print(f"What unit choice would you like:")
         for number, (unit, count) in enumerate(possible.items()):
-            print(f"{number+1}: {count} {havnt[unit]["name"]}s")
+            print(f"{number+1}: {count} {plural(havnt[unit]["name"])}")
             keys[number+1] = unit
         while havnt:
             try:
@@ -884,7 +990,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
     possible.items(),
     key=lambda item: item[1] * cre_dict[item[0]]["value"]
 )
-        input(f"The best option was {best[1]} {cre_dict[best[0]]["name"]}s")
+        input(f"The best option was {best[1]} {plural(cre_dict[best[0]]["name"])}")
         
         final_team = set(current_team) if current_team else set()
         final_team.update(new_units)

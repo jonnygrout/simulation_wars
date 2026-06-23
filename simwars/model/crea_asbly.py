@@ -23,6 +23,13 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> s
         team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
     return team
 
+def plural(name:str):
+    if "man" in name:
+        name = name.replace("man", "men")
+    else:
+        name = name + "s"
+    return name
+
 def update_team(team:set[Monster]):
     for x in team:
         x.total_kills = x.kills

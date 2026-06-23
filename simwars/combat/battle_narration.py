@@ -1,6 +1,12 @@
 from collections import Counter, defaultdict
 import random
 
+def plural(name:str):
+    if "man" in name:
+        name = name.replace("man", "men")
+    else:
+        name = name + "s"
+    return name
 last_kill_index = 0
 HEROES = [
     "Húrin Thalion Lord of Dor-lómin",
@@ -76,11 +82,11 @@ def summarize_round(
 
     for name, count in t1_losses.items():
         if count >= 5:
-            events.append(f"{count} {name}s are cut down in brutal fighting.")
+            events.append(f"{count} {plural(name)} are cut down in brutal fighting.")
 
     for name, count in t2_losses.items():
         if count >= 5:
-            events.append(f"{count} {name}s fall beneath the assault.")
+            events.append(f"{count} {plural(name)} fall beneath the assault.")
 
     # -------------------------------------------------
     # ARCHER VOLLEYS
@@ -97,9 +103,9 @@ def summarize_round(
     for unit_name, kills in ranged_kills.items():
         if kills >= 4:
             text_options = [
-                f"The {unit_name}s unleash a deadly volley, killing {kills} enemies.",
-                f"A rain of arrows from the {unit_name}s tears through enemy ranks.",
-                f"The {unit_name}s darken the skies with arrows.",
+                f"The {plural(unit_name)} unleash a deadly volley, killing {kills} enemies.",
+                f"A rain of arrows from the {plural(unit_name)} tears through enemy ranks.",
+                f"The {plural(unit_name)} darken the skies with arrows.",
             ]
 
             events.append(random.choice(text_options))

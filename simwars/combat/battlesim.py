@@ -71,7 +71,7 @@ def start_turn(
         attacker.attack_counter = 0
 
 def sleep_time(am: int):
-    time.sleep(0.85 * (35 / (am + 20)))
+    time.sleep(0.92 * (35 / (am + 20)))
 
 def unit_antis(at, de, dam):
 
@@ -144,7 +144,7 @@ def attack(
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(
-            round(-24 + (4.7 * attacker.accuracy) - (7 * (ranged_size**0.35)), 1), 11
+            round(-20 + (4.8 * attacker.accuracy) - (8.5 * (ranged_size**0.375)), 1), 11
         )
         #1 accuracy v 9 armor with 25 ranged: 0.192 chance of hit
         #3 accuracy v 9 armor with 25 ranged: 0.217

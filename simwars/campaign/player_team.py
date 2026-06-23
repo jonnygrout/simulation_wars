@@ -2,7 +2,7 @@ from simwars.campaign.gamestages import final_battle
 from simwars.paths import DATA_DIR
 from simwars.model.nations import nation_buffs, alignment_buffs, GOOD, EVIL
 from simwars.model.real_creatures import cre_dict, tier2, tier1
-from simwars.model.crea_asbly import crereturn
+from simwars.model.crea_asbly import crereturn, plural
 from simwars.ui.team_ui import team_ui
 import json
 from simwars.model.team_functions import team_recover, tribes_tension, regular, formation_explanations, formation_dict
@@ -224,7 +224,7 @@ class PlayerTeam:
             if x.name in done:
                 continue
             done.append(x.name)
-            value = input(f"Would you like to make the {x.name}s attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
+            value = input(f"Would you like to make the {plural(x.name)} attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
             x.front_first = 0 if not value else int(value)
 
 
