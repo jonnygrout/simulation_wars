@@ -6,8 +6,7 @@ from simwars.paths import DATA_DIR
 import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
-from simwars.campaign.player_team import PlayerTeam
-from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazadxdum, gondolin, regular
+from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin, regular
 
 def team_regain(team, regain=0.5):
     for x in team:
@@ -15,7 +14,7 @@ def team_regain(team, regain=0.5):
         x.health += round(lost * regain)
 
 
-def run_stage(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
+def run_stage(stage_func, fight_dict, team, forbidden=None):
     if forbidden is None:
         forbidden = []
 
@@ -98,13 +97,14 @@ def text_assemble(country: str, fights: list, text: list):
 
 
 def make_region(name, fights, multipliers=None, forbidden=None):
-    location_dict = {"IsenGuard": orthanc, "Gondor": minas_tirith, "Khazad-dum": kazadxdum, "Gondolin": gondolin, "Mordor": barad_dur}
+    location_dict = {"IsenGuard": orthanc, "Gondor": minas_tirith, "Khazad-dum": kazad_dum, "Gondolin": gondolin, "Mordor": barad_dur}
+    stronghold_dict = {"IsenGuard": "Orthanc", "Gondor": "Minas Tirith", "Khazad-dum": "Kazad-Dum", "Gondolin": "Gondolin", "Mordor": "Barad-Dur"}
     def make_stage(i):
-        def stage(team:PlayerTeam):
+        def stage(team):
             enemy_team = teamadd(set(), fights[i])
             if i == len(fights)-1 and name in location_dict:
                 enemy_team = location_dict[name](enemy_team, False)
-                input(f"You are fighting {name} at their stronghold of {str(location_dict[name]).replace("_", "").replace("x", "-").capitalize()}")
+                input(f"You are fighting {name} at their stronghold of {str(stronghold_dict[name])}")
             hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
             cant_buy = [x for x in (set(forbidden)|set(team.anti_aligned)) if x != hero_overide]
             # tm is defined in run_stage

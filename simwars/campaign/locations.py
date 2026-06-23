@@ -168,7 +168,7 @@ def dol_goldur(team, player_team=True):
     return army
 
 
-def kazadxdum(team, player_team=True):
+def kazad_dum(team, player_team=True):
     base_location(team, 10, False, player_team)
     army = team if not player_team else team.units
     buff_unit(army, ["Dwarf"])

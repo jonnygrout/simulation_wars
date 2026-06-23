@@ -1,13 +1,14 @@
-import simwars.campaign.gamestages as gs
+from simwars.campaign.gamestages import final_battle
 from simwars.paths import DATA_DIR
-import simwars.model.nations as ns
+from simwars.model.nations import nation_buffs, alignment_buffs, GOOD, EVIL
 from simwars.model.real_creatures import cre_dict, tier2, tier1
-import simwars.model.crea_asbly as ca
+from simwars.model.crea_asbly import crereturn
+from simwars.ui.team_ui import team_ui
 import json
 from simwars.model.team_functions import team_recover, tribes_tension, regular, formation_explanations, formation_dict
 import random
 import sys
-import simwars.campaign.items as items
+from simwars.campaign.items import item_functions
 
 difficulty_dict = {"0": 0.5, "": 2}
 
@@ -46,35 +47,40 @@ class PlayerTeam:
 
 # Init functions
 
-    def __init__(self, type):
+    def __init__(self, type, set_difficulty=True, set_hero=True, set_nation=True, set_army=True, give_ring=True):
         self.type = type
         self.team_items = []
         self.aligned = []
         self.anti_aligned = []
-        diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
-        diff = diff if diff != "" else "2"
-        self.difficulty = difficulty_dict.get(diff, int(diff))
+        if set_difficulty:
+            diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
+            diff = diff if diff else "2"
+            self.difficulty = difficulty_dict.get(diff, int(diff))
 
-        self.units = {self.make_hero(round(35000/(self.difficulty*0.7)))}
-        self.hero.xp_multiplier -= 1-self.difficulty/10
+        if set_hero:
+            self.units = {self.make_hero(round(35000/(self.difficulty*0.7)))}
+            self.hero.xp_multiplier -= self.difficulty/8 - 2/8
 
-        self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
-        print(f"You have aligned with {self.nation}, and they will fight willingly.")
-        ns.nation_buffs(self.nation)
-        self.align()
+        if set_nation:
+            self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
+            print(f"You have aligned with {self.nation}, and they will fight willingly.")
+            nation_buffs(self.nation)
+            self.align()
 
         if type == "campaign":
-            self.gold = round(6000/self.difficulty)
+            if set_army:
+                self.gold = round(6000/self.difficulty)
 
-            ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
-            if ring:
-                self.hero.item = "The One Ring"
-                self.add_item("The One Ring", self.hero)
+            if give_ring:
+                ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
+                if ring:
+                    self.hero.item = "The One Ring"
+                    self.add_item("The One Ring", self.hero)
 
         self.name = input("Name your army: ")
         if self.name == "saved army":
             self.saved_army()
-        elif type == "campaign":
+        elif type == "campaign" and set_army:
             print("\nBuild your starting army:")
             self.spend_gold()
 
@@ -94,7 +100,7 @@ class PlayerTeam:
 
     @property
     def team_items(self):
-        return [x.item for x in self.units if x.item != ""]
+        return [x.item for x in self.units if x.item]
     
     @team_items.setter
     def team_items(self, value):
@@ -107,8 +113,8 @@ class PlayerTeam:
         for item in self.team_items:
             for unit in self.units:
                 unit.delete_bonus_change(item)
-            items.functions[item]["other_effects"](self, region_number)
-            items.functions[item]["buff_army"](self)
+            item_functions[item]["other_effects"](self, region_number)
+            item_functions[item]["buff_army"](self)
 
         # Group tension
         self.resting = input("Would you like to stop your army to rest (y/n)? ") == "y"
@@ -129,9 +135,9 @@ class PlayerTeam:
             unit.delete_bonus_change("formation")
         formation = input("What kind of army arrangement do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
         if formation == "?":
-            for x in formation_explanations.values():
-                print(x)
-            formation = input("What kind of army arrangement do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square (?)? ")
+            for form, expl in formation_explanations.items():
+                print(f"{form}: {expl}")
+            formation = input("What kind of army arrangement do you want to have: 1: flanking, 2: testudo, 3: wedge, or 4: square? ")
         self.formation = formation_dict.get(formation, regular)(self.units)
         self.trigger_ring = True
 
@@ -166,7 +172,7 @@ class PlayerTeam:
 
         for x in self.units:
             if x.xp_multiplier == 1:
-                x.xp_multiplier -= 1-self.difficulty/10
+                x.xp_multiplier -= self.difficulty/8 - 2/8
 
         self.gold *= 1.2
 
@@ -179,7 +185,7 @@ class PlayerTeam:
             while True:
                 unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
                 try:
-                    unit = next(iter(x for x in self.units if x.name == unit and x.item == ""))
+                    unit = next(iter(x for x in self.units if x.name == unit and not x.item))
                     break
                 except StopIteration:
                     print("Please type in a valid unit.")
@@ -196,7 +202,7 @@ class PlayerTeam:
         self.gold = round(self.gold)
         print(f"You have {self.gold} gold.")
         available_tiers = [x for x in tier2 if x not in self.anti_aligned and x in allowed]
-        self.units, remaining_gold = ca.team_ui(
+        self.units, remaining_gold = team_ui(
             self.gold, available_tiers, current_team=self.units, nation=self.nation, new_try=False
         )
         print(f"Spent {self.gold - remaining_gold} gold. Remaining: {remaining_gold}")
@@ -219,18 +225,15 @@ class PlayerTeam:
                 continue
             done.append(x.name)
             value = input(f"Would you like to make the {x.name}s attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
-            if value == "":
-                value = 0
-            else:
-                x.front_first = int(value)
+            x.front_first = 0 if not value else int(value)
 
 
 # Stuff functions
 
     def add_item(self, item, user):
         user.item = item
-        items.functions[item]["buff_user"](user)
-        items.functions[item]["buff_army"](self)
+        item_functions[item]["buff_user"](user)
+        item_functions[item]["buff_army"](self)
 
     def reward(self, reward, forbidden=None):
         if forbidden is None:
@@ -255,7 +258,7 @@ class PlayerTeam:
         input("\nChoose a hero to lead your army")
 
         while self.type == "campaign":
-            hero_set, _cash = ca.team_ui(amount, tier2, new_try=False)
+            hero_set, _cash = team_ui(amount, tier2, new_try=False)
             if len(hero_set) == 1:
                 break
             input("Select exactly ONE hero.")
@@ -264,8 +267,11 @@ class PlayerTeam:
             heros = ["Aragorn", "Thorin", "Gandalf"]
             hero = input("Would you like to be 1: Aragorn fighting various monsters in the defense and safty of hobbits" \
 "2: Thorin on his quest to retake Erebor" \
-"3: Gandalf striving to stop Sauron" \
+"3: Gandalf striving to stop Sauron (with the fellowship)" \
 "")
+            hero = 3 if not hero else heros[hero-1]
+            self.hero = crereturn(hero)
+
 
         # pick ONE unit only
         self.hero = next(iter(hero_set))
@@ -273,7 +279,7 @@ class PlayerTeam:
         self.hero.is_hero = True
 
         new_name = input(f"Name your hero ({self.hero.name}): ")
-        new_name = self.hero.name if new_name == "" else new_name
+        new_name = self.hero.name if not new_name else new_name
         self.hero.name, self.hero.display_name = new_name, new_name
 
         self.hero.health += max(round(self.hero.health * 0.5-(self.difficulty/10)), 2)
@@ -285,10 +291,10 @@ class PlayerTeam:
 
 
     def align(self):
-        self.aligned = "1" if self.hero.inherits in ns.GOOD else "2" if self.hero.inherits in ns.EVIL else "3"
+        self.aligned = "1" if self.hero.inherits in GOOD else "2" if self.hero.inherits in EVIL else "3"
         alignment = input("Choose your alignment: 1: Good, 2: Evil, 3: Neutral ")
-        alignment = self.aligned if alignment == "" else alignment
-        alignment = ns.alignment_buffs("Good") if alignment == "1" else ns.alignment_buffs("Evil") if alignment == "2" else ([], [])
+        alignment = self.aligned if not alignment else alignment
+        alignment = alignment_buffs("Good") if alignment == "1" else alignment_buffs("Evil") if alignment == "2" else ([], [])
         self.aligned, self.anti_aligned = alignment[0], alignment[1]
 
 
@@ -307,7 +313,7 @@ class PlayerTeam:
         if skip == "y":
             print("Skipping campaign. Starting tests.")
             try:
-                gs.final_battle(self.units)
+                final_battle(self.units)
             except Exception:
                 self.store_team(self.units)
             self.store_team(self.units)

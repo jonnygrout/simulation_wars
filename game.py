@@ -149,7 +149,7 @@ formation_dict = {
 # ordor easyest to hardest: Misty Mountains, Harad, Mirkwood, IsenGuard, Rohan, Gondor, Khazad-dum, Numenor, Gondolin, Mordor
 
 play_type = input("What would you like to play? 1: single round, 2: campaign ")
-play_type = 2 if play_type == "" else int(play_type)
+play_type = 2 if not play_type else int(play_type)
 if play_type == 1:
     re = int(input("What would you like to fight? 1: country, 2: battle "))
     if re == 1:

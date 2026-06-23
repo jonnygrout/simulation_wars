@@ -269,7 +269,7 @@ def nenya_other_powers(team, stage):
     team.tension_multiplier *= 0.6
 
 
-functions = {"Anduril": {
+item_functions = {"Anduril": {
         "buff_user": anduril_buff_user,
         "buff_army": anduril_buff_army,
         "other_effects": anduril_other_powers,
