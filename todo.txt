@@ -3,15 +3,8 @@ predict what stats matter
 
 initiative
 
-NARATION
-    per round
-    important deaths
-    abilities used (per type (display_name))
-
 
 THINGS TO ADD
-Location bonuses
-make items classes or dictionaries
 
 ui for ability picking
 

@@ -56,6 +56,7 @@ class PlayerTeam:
         self.difficulty = difficulty_dict.get(diff, int(diff))
 
         self.units = {self.make_hero(round(35000/(self.difficulty*0.7)))}
+        self.hero.xp_multiplier -= 1-self.difficulty/10
 
         self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
         print(f"You have aligned with {self.nation}, and they will fight willingly.")
@@ -135,7 +136,8 @@ class PlayerTeam:
         self.trigger_ring = True
 
     def end_region(self, region_number:int, possible_items:list):
-        self.tension_multiplier *= 0.7
+        
+        self.tension_multiplier *= 0.5
 
         keep_chaff = self.keep_chaff_ratio
         keep_elite = self.keep_elite_ratio
@@ -161,6 +163,10 @@ class PlayerTeam:
         for u in chaff:
             if u.health > 0 and random.random() < keep_chaff-((self.difficulty-1)/6):
                 self.units.add(u)
+
+        for x in self.units:
+            if x.xp_multiplier == 1:
+                x.xp_multiplier -= 1-self.difficulty/10
 
         self.gold *= 1.2
 

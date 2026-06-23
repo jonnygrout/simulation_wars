@@ -11,7 +11,6 @@ OUTPUT_FILE = "creatures.json"
 
 
 def scale_stat(data, factor, stat, ranged=False):
-    global cre_dict
     """
     Multiply every creature's armor by factor
     """

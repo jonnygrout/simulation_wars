@@ -71,7 +71,6 @@ def battlesetup(
     army_bonuses=False,
     total_team_army_bonus=False
 ) -> tuple[set[Monster], set[Monster]]:
-    global tier2
     available_tiers = list(tier2)
     if allowed:
         available_tiers = list(allowed)
