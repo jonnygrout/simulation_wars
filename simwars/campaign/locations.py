@@ -66,7 +66,7 @@ def buff_unit(team, type):
 
 
 def minas_tirith(team, player_team=True):
-    base_location(team, 20, player_team)
+    base_location(team, 20, player_team=player_team)
     
     if player_team:
         team.tension_multiplier *= 0.7

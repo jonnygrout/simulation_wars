@@ -167,7 +167,7 @@ def one_ring_buff_user(user):
 
 def one_ring_other_powers(team, stage):
     global trigger_one_ring
-    team.tension_multiplier *= 1.1+stage/5
+    team.tension_multiplier *= 1.1+stage/11
     if not trigger_one_ring:
         return None
     trigger_one_ring = not trigger_one_ring
@@ -266,7 +266,7 @@ def nenya_buff_army(team):
     team.keep_chaff_ratio = 0.7
 
 def nenya_other_powers(team, stage):
-    team.tension_multiplier *= 0.7
+    team.tension_multiplier *= 0.6
 
 
 functions = {"Anduril": {

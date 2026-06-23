@@ -55,7 +55,7 @@ class PlayerTeam:
         diff = diff if diff != "" else "2"
         self.difficulty = difficulty_dict.get(diff, int(diff))
 
-        self.units = {self.make_hero(round(30000/self.difficulty))}
+        self.units = {self.make_hero(round(35000/(self.difficulty*0.7)))}
 
         self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
         print(f"You have aligned with {self.nation}, and they will fight willingly.")
