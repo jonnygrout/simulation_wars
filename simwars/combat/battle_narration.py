@@ -7,6 +7,7 @@ def plural(name:str):
     else:
         name = name + "s"
     return name
+
 last_kill_index = 0
 HEROES = [
     "Húrin Thalion Lord of Dor-lómin",

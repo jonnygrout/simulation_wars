@@ -1,5 +1,7 @@
 from simwars.model.real_creatures import cre_dict, tier2
 from simwars.paths import DATA_DIR
+from simwars.model.crea_asbly import teamadd
+from simwars.ui.formation_ui import DeploymentScreen
 import json
 
 
@@ -9,7 +11,6 @@ import json
 # for x in prak:
 #     print(f"{x}: inherits from {prak[x]}")
 
-print(tier2)
 # import json
 # from pathlib import Path
 
@@ -21,3 +22,14 @@ print(tier2)
 
 # with open(DATA_DIR / "creatures.json", "w", encoding="utf-8") as f:
 #     json.dump(sorted_creatures, f, indent=4, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    from textual.app import App
+
+    class SimApp(App):
+        def on_mount(self):
+            army = teamadd(set(), {"MordorOrcSpear": 105, "MorannonOrc": 32})
+            self.push_screen(DeploymentScreen(army, None, None))
+
+    SimApp().run()

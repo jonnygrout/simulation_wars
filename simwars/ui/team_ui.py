@@ -15,8 +15,7 @@ from textual.widgets import (
     Digits,
     Label,
     RichLog,
-    Select,
-)
+    Select,)
 from simwars.model.real_creatures import cre_dict, inherit
 from simwars.model.monster import Monster
 from rich.text import Text
@@ -46,6 +45,8 @@ def team_ui(
 
         # 🎨 Muted palette (not neon, not harsh)
         mapping = {
+            "WildBeast": "#7F7052",         # earthy hide brown
+            "Meteor": "#C46E3B",            # molten orange
             "Edain": "#767bb8",            # muted lavender-blue
             "Eldar": "#6f999f",            # muted sea blue
             "HighElf": "#8eb9b9",          # pale teal
@@ -71,6 +72,8 @@ def team_ui(
         }
 
         faded_faction_colors = {
+            "WildBeast": "#8A8478",         # faded dusty brown
+            "Meteor": "#A08474",            # faded ember
             "Edain": "#8E8FA1",
             "Eldar": "#8B979A",
             "HighElf": "#9AAEAE",
@@ -96,6 +99,8 @@ def team_ui(
         }
 
         emphasized_faction_colors = {
+            "WildBeast": "#6C5F46",         # emphasized dark hide
+            "Meteor": "#A75D32",            # emphasized molten orange
             "Edain": "#64699C",
             "Eldar": "#5E8287",
             "HighElf": "#799D9D",

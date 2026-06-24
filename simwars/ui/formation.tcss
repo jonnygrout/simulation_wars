@@ -1,0 +1,44 @@
+#main {
+    height: 1fr;
+}
+
+.panel {
+    border: round $primary;
+    width: 1fr;
+    height: 1fr;
+}
+
+#formations {
+    width: 32%;
+}
+
+#details {
+    width: 36%;
+}
+
+#deployment {
+    width: 32%;
+}
+
+.title {
+    text-style: bold;
+    margin: 0 1;
+}
+
+#formation_buttons,
+#deployment_buttons {
+    height: auto;
+    padding: 1;
+}
+
+Button {
+    width: 1fr;
+}
+
+ListView {
+    height: 1fr;
+}
+
+RichLog {
+    height: 1fr;
+}
