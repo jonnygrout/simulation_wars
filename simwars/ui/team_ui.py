@@ -964,7 +964,9 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             temp_val = random.randint(round(tot_value*0.55), round(tot_value*1.45))
             number = 0
             final_unit = unit
+            first = True
             while number == 0 and havnt:
+                final_unit = unit if first == True else random.choice([x for x in havnt])
                 number = temp_val//havnt[final_unit]["value"]
                 # If you are at least 75% of the way to the next unit, you get it.
                 if temp_val - number*havnt[final_unit]["value"] >= 0.75*havnt[final_unit]["value"]:
@@ -976,7 +978,8 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 if not havnt:
                     print("The game ran out of choices for you. This means you are official broke.")
                     return None
-                final_unit = random.choice([x for x in havnt])
+                first = False
+                
 
 
             if not havnt:

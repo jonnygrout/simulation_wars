@@ -1,13 +1,20 @@
+/* Overall layout */
 #main {
     height: 1fr;
+    background: #0f1117;
 }
 
+/* Main panels */
 .panel {
-    border: round $primary;
     width: 1fr;
     height: 1fr;
+
+    background: #161a22;
+    border: solid #3a3f4b;
+    padding: 1;
 }
 
+/* Panel sizing */
 #formations {
     width: 32%;
 }
@@ -20,25 +27,69 @@
     width: 32%;
 }
 
+/* Section titles */
 .title {
+    color: #ffffff;
     text-style: bold;
-    margin: 0 1;
+    margin: 0 1 1 1;
 }
 
+/* Button containers */
 #formation_buttons,
 #deployment_buttons {
     height: auto;
     padding: 1;
+    border-top: solid #2a2f3a;
 }
 
+/* Buttons */
 Button {
     width: 1fr;
+    margin: 0 0 1 0;
+
+    background: #1f2933;
+    color: #e6e6e6;
+    border: solid #3a3f4b;
 }
 
+Button:hover {
+    background: #2d3748;
+}
+
+Button:focus {
+    border: solid #5aa9ff;
+}
+
+Button.-active {
+    background: #3b82f6;
+    color: #ffffff;
+}
+
+/* Lists */
 ListView {
     height: 1fr;
+
+    background: #161a22;
+    border: solid #3a3f4b;
 }
 
+ListView > .list-view--cursor {
+    background: #2d3748;
+    color: #ffffff;
+    text-style: bold;
+}
+
+/* Rich log / details panel */
 RichLog {
     height: 1fr;
+
+    background: #161a22;
+    border: solid #3a3f4b;
+    padding: 1;
+    color: #e6e6e6;
+}
+
+/* Labels */
+Label {
+    color: #9ca3af;
 }

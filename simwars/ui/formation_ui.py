@@ -97,9 +97,7 @@ class DeploymentScreen(Screen):
         self.heroes = heroes or []
         self.state = campaign_state
         self.resolved_units: list[Monster] = []
-        self.deployment: list[DeploymentGroup] = []
-
-        self.remaining: list[DeploymentGroup] = []
+        self.order: list[DeploymentGroup] = []
 
         groups = {}
 
@@ -108,7 +106,7 @@ class DeploymentScreen(Screen):
             groups.setdefault(tag, []).append(unit)
 
         for tag, units in groups.items():
-            self.remaining.append(
+            self.order.append(
                 DeploymentGroup(
                     name=tag,
                     kind="free_group",
@@ -122,7 +120,7 @@ class DeploymentScreen(Screen):
         self.refresh_deployment()
 
     def build_rows(self):
-        return self.deployment + self.remaining
+        return self.order
     
     def remaining_units(self) -> list[Monster]:
         units = []
@@ -276,6 +274,13 @@ class DeploymentScreen(Screen):
         result = self.resolve_battle_order()
         self.dismiss(result)
 
+    @property
+    def deployment(self):
+        return [g for g in self.order if g.kind == "formation"]
+
+    @property
+    def remaining(self):
+        return [g for g in self.order if g.kind == "free_group"]
 
     def apply_row_order(self, rows):
 
@@ -340,6 +345,7 @@ class DeploymentScreen(Screen):
                 )
 
         self.remaining = new_remaining
+        self.order.remove(group)
 
         self.refresh_formations()
         self.refresh_deployment()
@@ -387,8 +393,13 @@ class DeploymentScreen(Screen):
                 name=choice.name,
                 kind="formation",
                 units=formation,
-            )
-        )
+            ))
+        self.order.append(
+            DeploymentGroup(
+                name=choice.name,
+                kind="formation",
+                units=formation,
+            ))
 
         self.refresh_formations()
         self.refresh_deployment()
