@@ -3,6 +3,7 @@ import random
 from simwars.model.monster import Monster
 from dataclasses import dataclass
 from typing import Optional
+from textual.app import App
 
 ARMY_BONUSES = {
     "honor_gaurd": {
@@ -399,8 +400,6 @@ def tag_counts(units):
     for unit in units:
         counts.update(unit.tags)
     return counts
-
-
 
 
 @dataclass

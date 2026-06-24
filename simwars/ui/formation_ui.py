@@ -3,7 +3,22 @@ from simwars.model.monster import Monster
 from simwars.model.army_bonuses_copy import ARMY_BONUSES, apply_formation, available_formations, build_formation
 from textual.widgets import ListItem, Label
 from collections import Counter
-from simwars.model.crea_asbly import teamadd
+from textual.app import App
+
+class SimApp(App):
+    army:set = {}
+
+    def __init__(self, army, driver_class = None, css_path = None, watch_css = False, ansi_color = None):
+        super().__init__(driver_class, css_path, watch_css, ansi_color)
+        self.army = army
+
+    def on_mount(self):
+        heros = [x for x in self.army if "hero" in x.tags or x.is_hero]
+        self.push_screen(DeploymentScreen(self.army, heros, None))
+
+def set_formations_ui(army=set, order=True, keep_formations=True):
+    tom = SimApp(army)
+    tom.run()
 
 def plural(name:str):
     if "man" in name:
