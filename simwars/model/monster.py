@@ -146,6 +146,7 @@ class Monster:
     display_name: str = ""
     base_name: str = ""
     in_block: bool = False
+    formation_id: tuple = (None, None)
 
     # runtime/combat fields
     attack_counter: int = 0

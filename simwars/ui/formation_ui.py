@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from simwars.model.monster import Monster
-from simwars.model.army_bonuses_copy import ARMY_BONUSES, build_formation, apply_formation, available_formations
+from simwars.model.army_bonuses_copy import ARMY_BONUSES, apply_formation, available_formations, build_formation
 from textual.widgets import ListItem, Label
 from collections import Counter
 from simwars.model.crea_asbly import teamadd
@@ -56,11 +56,11 @@ def unit_priority(unit):
 
 class DeploymentScreen(Screen):
     BINDINGS = [
-        ("p", "move_up", "Move Up"),
-        ("n", "move_down", "Move Down"),
+        ("w", "move_up", "Move Up"),
+        ("s", "move_down", "Move Down"),
         ("enter", "battle", "Start Battle"),
-        ("d", "delete_selected", "Delete Formation"),
-        ("c", "create_selected", "Create Formation"),
+        ("-", "delete_selected", "Delete Formation"),
+        ("=", "create_selected", "Create Formation"),
     ]
     CSS_PATH = "formation.tcss"
 
@@ -100,6 +100,12 @@ class DeploymentScreen(Screen):
         self.order: list[DeploymentGroup] = []
 
         groups = {}
+
+        for formation_name, formation_id in {unit.formation_id for unit in army}:
+            if not formation_name or not formation_id:
+                continue
+            formation_group = DeploymentGroup(formation_name, "formation", [x for x in army if x.formation_id == (formation_name, formation_id)])
+            self.order.append(formation_group)
 
         for unit in army:
             tag = min(unit.tags, key=lambda t: TAG_PRIORITY.get(t, 99))
@@ -220,12 +226,12 @@ class DeploymentScreen(Screen):
         for tag, amount in bonus["requirements"].items():
             panel.write(f"  {amount} {plural(tag)}")
 
-        panel.write("\nEffects:")
+        panel.write(f"\nEffects ({bonus["effect frequency"]*100}%):")
 
         for stat, value in bonus["effects"].items():
             panel.write(f"  +{value} {stat}")
 
-        panel.write("\nAbilities:")
+        panel.write(f"\nAbilities ({bonus["ability frequency"]*100}%):")
 
         for ability, level in bonus["abilities"].items():
             panel.write(f"  {ability} {level}")
@@ -273,6 +279,8 @@ class DeploymentScreen(Screen):
     def action_battle(self):
         result = self.resolve_battle_order()
         self.dismiss(result)
+        self.app.exit()
+
 
     @property
     def deployment(self):
@@ -283,21 +291,7 @@ class DeploymentScreen(Screen):
         return [g for g in self.order if g.kind == "free_group"]
 
     def apply_row_order(self, rows):
-
-        new_deployment = []
-        new_remaining = []
-
-        for group in rows:
-
-            if group.kind == "formation":
-                new_deployment.append(group)
-
-            elif group.kind == "free_group":
-                new_remaining.append(group)
-
-        self.deployment = new_deployment
-        self.remaining = new_remaining
-
+        self.order = rows
         self.refresh_deployment()
 
     def action_delete_selected(self):
@@ -309,8 +303,7 @@ class DeploymentScreen(Screen):
         if group.kind != "formation":
             return
 
-        # remove from deployment
-        self.deployment = [g for g in self.deployment if g is not group]
+        
 
         # rebuild remaining cleanly
         restored_units = group.units
@@ -324,28 +317,21 @@ class DeploymentScreen(Screen):
             tag = min(u.tags, key=lambda t: TAG_PRIORITY.get(t, 99))
             tag_groups.setdefault(tag, []).append(u)
 
-        new_remaining = self.remaining.copy()
+        self.order.remove(group)
 
         for tag, units in tag_groups.items():
-            found = False
-
-            for g in new_remaining:
-                if g.name == tag:
+            for g in self.order:
+                if g.kind == "free_group" and g.name == tag:
                     g.units.extend(units)
-                    found = True
                     break
-
-            if not found:
-                new_remaining.append(
+            else:
+                self.order.append(
                     DeploymentGroup(
                         name=tag,
                         kind="free_group",
                         units=units,
                     )
                 )
-
-        self.remaining = new_remaining
-        self.order.remove(group)
 
         self.refresh_formations()
         self.refresh_deployment()
@@ -367,39 +353,27 @@ class DeploymentScreen(Screen):
 
         apply_formation(formation, choice.name)
 
-        new_remaining = []
+        # remove used units from each free group
+        for group in self.order:
+            if group.kind != "free_group":
+                continue
 
-        for group in self.remaining:
-            filtered = [u for u in group.units if u not in formation]
+            group.units = [u for u in group.units if u not in formation]
 
-            if filtered:
-                new_remaining.append(
-                    DeploymentGroup(
-                        name=group.name,
-                        kind="free_group",
-                        units=filtered,
-                    )
-                )
-
-        self.remaining = new_remaining
-
-        self.remaining = [
-            g for g in self.remaining
-            if len(g.units) > 0
+        # remove empty groups
+        self.order = [
+            g for g in self.order
+            if g.kind != "free_group" or g.units
         ]
 
-        self.deployment.append(
-            DeploymentGroup(
-                name=choice.name,
-                kind="formation",
-                units=formation,
-            ))
+        # add the formation
         self.order.append(
             DeploymentGroup(
                 name=choice.name,
                 kind="formation",
                 units=formation,
-            ))
+            )
+        )
 
         self.refresh_formations()
         self.refresh_deployment()
@@ -429,12 +403,7 @@ class DeploymentScreen(Screen):
 
         units = []
 
-        units = []
-
-        for group in self.deployment:
-            units.extend(group.units)
-
-        for group in self.remaining:
+        for group in self.order:
             units.extend(group.units)
 
         for group in self.remaining:

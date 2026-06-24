@@ -391,7 +391,7 @@ UNIT_TAGS = [
 
         # Battlefield roles
 #  = x.power/6 * x.attacks * x.accuracy/4 * sum([x.abilities[a] for a in x.abilities if a in ap.damaging_abilities]) * sum([x.abilities[a] for a in x.abilities if a in ap.crowd_control_abilities])
-
+last_id = 0
 def tag_counts(units):
     counts = Counter()
     for unit in units:
@@ -507,12 +507,14 @@ def search(requirements, available_units, chosen):
 
 
 def apply_formation(formation, formation_name):
-
+    global last_id
+    id = last_id + 1
     bonus = ARMY_BONUSES[formation_name]
 
     for unit in formation:
 
         unit.in_block = True
+        unit.formation_id = (formation_name, id)
 
         for stat, value in bonus["effects"].items():
 
@@ -561,6 +563,7 @@ def choose_formations(army, checking_all=False):
 
         for x in army:
             x.in_block = False
+            x.formation_id = (None, None)
             x.delete_bonus_change("block")
 
         print("\nAvailable formations:\n")

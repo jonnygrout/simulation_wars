@@ -14,7 +14,7 @@ import json
 # import json
 # from pathlib import Path
 
-# with open(DATA_DIR / "creatures.json", encoding="utf-8") as f:
+# with open(DATA_DIR / "creatures.json", encoding="utf-8") as f:c
 #     raw_creatures = json.load(f)
 
 # sorted_creatures = js.sort_creatures(raw_creatures)
@@ -31,5 +31,7 @@ if __name__ == "__main__":
         def on_mount(self):
             army = teamadd(set(), {"MordorOrcSpear": 105, "MorannonOrc": 32})
             self.push_screen(DeploymentScreen(army, None, None))
+            
+
 
     SimApp().run()
