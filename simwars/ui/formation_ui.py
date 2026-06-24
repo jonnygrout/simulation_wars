@@ -147,19 +147,6 @@ class DeploymentScreen(Screen):
                     id="formation_list"
                 )
 
-                with Horizontal(id="formation_buttons"):
-                    yield Button(
-                        "Create",
-                        id="create_formation",
-                        variant="success",
-                    )
-
-                    yield Button(
-                        "Delete",
-                        id="delete_formation",
-                        variant="error",
-                    )
-
             #
             # CENTER
             #
