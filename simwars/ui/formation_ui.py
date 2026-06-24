@@ -116,24 +116,26 @@ class DeploymentScreen(Screen):
 
         groups = {}
 
-        for formation_name, formation_id in {unit.formation_id for unit in army}:
-            if not formation_name or not formation_id:
-                continue
-            formation_group = DeploymentGroup(formation_name, "formation", [x for x in army if x.formation_id == (formation_name, formation_id)])
-            self.order.append(formation_group)
-
         for unit in army:
-            tag = min(unit.tags, key=lambda t: TAG_PRIORITY.get(t, 99))
-            groups.setdefault(tag, []).append(unit)
 
-        for tag, units in groups.items():
+            if unit.is_hero or unit in self.heroes:
+                group_name = f"{unit.display_name}"
+                group_kind = "hero"
+            else:
+                group_name = min(unit.tags, key=lambda t: TAG_PRIORITY.get(t, 99))
+                group_kind = "free_group"
+
+            groups.setdefault((group_kind, group_name), []).append(unit)
+
+        for (kind, name), units in groups.items():
             self.order.append(
                 DeploymentGroup(
-                    name=tag,
-                    kind="free_group",
+                    name=name,
+                    kind=kind,
                     units=units,
                 )
             )
+
 
     def on_mount(self):
         self.set_focus(None)
@@ -303,7 +305,7 @@ class DeploymentScreen(Screen):
 
     @property
     def remaining(self):
-        return [g for g in self.order if g.kind == "free_group"]
+        return [g for g in self.order if g.kind != "formation"]
 
     def apply_row_order(self, rows):
         self.order = rows
@@ -360,28 +362,34 @@ class DeploymentScreen(Screen):
 
         choice = item.data
 
-        # use actual formation (single block creation)
+        # 1. build formation first (NO mutation yet)
         formation = build_formation(self.remaining_units(), choice.name)
 
         if formation is None:
             return
 
+        # 2. apply formation effects (safe now)
         apply_formation(formation, choice.name)
 
-        # remove used units from each free group
+        # 3. REMOVE units from ALL groups (single unified pass)
+        new_order = []
+
         for group in self.order:
-            if group.kind != "free_group":
+
+            # remove units that are now in formation
+            filtered = [u for u in group.units if u not in formation]
+
+            # skip empty groups
+            if not filtered:
                 continue
 
-            group.units = [u for u in group.units if u not in formation]
+            group.units = filtered
 
-        # remove empty groups
-        self.order = [
-            g for g in self.order
-            if g.kind != "free_group" or g.units
-        ]
+            new_order.append(group)
 
-        # add the formation
+        self.order = new_order
+
+        # 4. add formation group
         self.order.append(
             DeploymentGroup(
                 name=choice.name,
@@ -390,25 +398,38 @@ class DeploymentScreen(Screen):
             )
         )
 
+        # 5. refresh UI
         self.refresh_formations()
         self.refresh_deployment()
+
 
     def refresh_deployment(self):
 
         listview = self.query_one("#deployment_list", ListView)
+        current = listview.highlighted_child
+        current_group = getattr(current, "group", None) if current else None
         listview.clear()
 
-        for group in self.build_rows():
+        new_index = None
 
+        for i, group in enumerate(self.build_rows()):
             if group.kind == "formation":
                 text = f"🛡 {group.name.replace('_',' ').title()} ({len(group.units)})"
-            else:
+            elif group.kind == "free_group":
                 text = f"• {group.name.replace('_',' ').title()} ({len(group.units)})"
+            elif group.kind == "hero":
+                text = f"⭐ {group.name.replace('_',' ').title()} ({len(group.units)})"
 
             item = ListItem(Label(text))
             item.group = group
 
             listview.append(item)
+
+            if group == current_group:
+                new_index = i
+
+            if new_index is not None:
+                listview.index = new_index
 
     def resolve_battle_order(self):
         """
@@ -443,8 +464,3 @@ class DeploymentScreen(Screen):
             u.front_first = int(unit_priority(u) * 1000) + i  # or custom spacing like i * 10
 
         return units
-
-if __name__ == "__main__":
-    army = teamadd(set(), {"MordorOrcSpear": 50})
-    hi = DeploymentScreen(army, None, None)
-    hi.run()

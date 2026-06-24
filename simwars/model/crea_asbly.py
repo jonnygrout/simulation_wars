@@ -109,7 +109,7 @@ def battlesetup(
             team2_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
 
     if total_team_army_bonus:
-        choose_formations(team1, checking_all=True)
+        # choose_formations(team1, checking_all=True)
         set_formations_ui(team1)
 
 

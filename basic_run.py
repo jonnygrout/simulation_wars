@@ -29,8 +29,8 @@ if __name__ == "__main__":
 
     class SimApp(App):
         def on_mount(self):
-            army = teamadd(set(), {"MordorOrcSpear": 105, "MorannonOrc": 32})
-            self.push_screen(DeploymentScreen(army, None, None))
+            army = teamadd(set(), {"Aragorn": 1, "UrukHaiWarg": 20})
+            self.push_screen(DeploymentScreen(army, [x for x in army if "hero" in x.tags], None))
             
 
 
