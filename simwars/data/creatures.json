@@ -2364,6 +2364,28 @@
         "name": "base test",
         "final": true
     },
+    "Base2Test": {
+        "aainherits": "Base",
+        "value": 93,
+        "accuracy": 3,
+        "armor": 11,
+        "attacks": 1,
+        "power": 4,
+        "health": 15,
+        "name": "base test",
+        "final": true
+    },
+    "Base3Test": {
+        "aainherits": "Base",
+        "value": 332,
+        "accuracy": 8,
+        "armor": 7,
+        "attacks": 3,
+        "power": 8,
+        "health": 9,
+        "name": "base test",
+        "final": true
+    },
     "BaseWeak": {
         "aainherits": "Base",
         "value": 36,

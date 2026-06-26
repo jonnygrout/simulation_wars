@@ -2364,6 +2364,28 @@
         "name": "base test",
         "final": true
     },
+    "Base2Test": {
+        "aainherits": "Base",
+        "value": 93,
+        "accuracy": 3,
+        "armor": 11,
+        "attacks": 1,
+        "power": 4,
+        "health": 15,
+        "name": "base test",
+        "final": true
+    },
+    "Base3Test": {
+        "aainherits": "Base",
+        "value": 129,
+        "accuracy": 8,
+        "armor": 7,
+        "attacks": 3,
+        "power": 8,
+        "health": 9,
+        "name": "base test",
+        "final": true
+    },
     "BaseWeak": {
         "aainherits": "Base",
         "value": 36,
@@ -2377,7 +2399,7 @@
     },
     "BaseStrong": {
         "aainherits": "Base",
-        "value": 598,
+        "value": 601,
         "accuracy": 6.5,
         "armor": 13.5,
         "attacks": 2,
@@ -2388,7 +2410,7 @@
     },
     "BaseElite": {
         "aainherits": "Base",
-        "value": 3231,
+        "value": 3248,
         "accuracy": 9,
         "armor": 17.5,
         "attacks": 2.5,
@@ -2399,7 +2421,7 @@
     },
     "BaseGreat": {
         "aainherits": "Base",
-        "value": 30921,
+        "value": 30277,
         "accuracy": 11.5,
         "armor": 21,
         "attacks": 3,
@@ -2410,7 +2432,7 @@
     },
     "BaseLegendary": {
         "aainherits": "Base",
-        "value": 66187,
+        "value": 675577,
         "accuracy": 14.5,
         "armor": 23.5,
         "attacks": 3.5,

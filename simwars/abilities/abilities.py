@@ -42,13 +42,14 @@ def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, targ
                     ctx.atk_team,
                     ctx.battle
                 )
-            ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
-                attacker,
-                target,
-                ctx.atk_team,
-                ctx.tar_team,
-                ctx.battle
-            )
+            else:
+                ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
+                    attacker,
+                    target,
+                    ctx.atk_team,
+                    ctx.tar_team,
+                    ctx.battle
+                )
 
 
 def setup_ability(ctx, ability, unit=False, defender=False):
@@ -284,8 +285,12 @@ def reincarnate(ctx:CombatContext):
     _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate", defender=True)
     if target.reincarnated is True:
         return
-    ctx.enemy_dead.remove(target)
-    target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
+    if target not in ctx.enemy_dead:
+        print(f"Reincarnate is broken {target}")
+        input(ctx.enemy_front, ctx.friendly_front)
+    else:
+        ctx.enemy_dead.remove(target)
+        target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
     if random.random() > reincarnate_level/8:
         target.reincarnated = True
     add_event(
@@ -332,9 +337,6 @@ def explode(ctx:CombatContext):
         dam_count += 1
         damage_unit(target, unit, damage, ctx, False, True)
 
-        if unit.health <= 0:
-            ctx.friendly_dead.add(unit)
-            target.kills += 1
     if dam_count > 15:
         add_event(
             ctx.round_logs,

@@ -1,6 +1,6 @@
 import pandas as pd
 import random
-from chat_test import balence, simulate_once
+from tests.chat_test import balence, simulate_once
 from simwars.model.real_creatures import cre_dict
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
@@ -38,22 +38,14 @@ def estimate_unit_value(unit_a, unit_b, full_base, full_test):
     surv_a = sum(max(0, u.health) for u in r1)
     surv_b = sum(max(0, u.health) for u in r2)
 
-    surv_score = surv_b / (surv_a + surv_b + 1e-9)
-
-    # --- COMBINED MODEL ---
-    damage_weight = 0.6
-    survival_weight = 0.4
-
-    score = (
-        damage_weight * dmg_score +
-        survival_weight * surv_score
-    )
+    tot_a = sum(max(0, u.max_health) for u in r1)
+    tot_b = sum(max(0, u.max_health) for u in r2)
 
     return {
-    "damage_a": damage_a,
-    "survival_a": surv_a,
-    "damage_b": damage_b,
-    "survival_b": surv_b
+    "damage_a": damage_a/dmg_total,
+    "survival_a": surv_a/tot_a,
+    "damage_b": damage_b/dmg_total,
+    "survival_b": surv_b/tot_b
 }
 
 def run_one_sample(seed):
@@ -85,9 +77,12 @@ def run_one_sample(seed):
         unit_stats = cre_dict[unit_name]
         opponent = unit_b if is_a else unit_a
 
-        opp_stats = cre_dict[opponent]
-
         row = {}
+
+        enemy_team = random.choices(names, k=6)
+
+        opp_stats = extract_team_stats(enemy_team, cre_dict)
+
 
         # features
         for s in STATS:
@@ -183,7 +178,7 @@ def build_dataset(cre_dict, n_samples=3000):
     return pd.DataFrame(data)
 
 
-df = build_dataset_parallel(n_samples=5000, n_jobs=-1)
+df = build_dataset_parallel(n_samples=50000, n_jobs=-1)
 
 features = STATS + [f"opp_{s}" for s in STATS]
 
@@ -218,12 +213,14 @@ feature_names = X.columns
 
 
 for i, name in enumerate(["damage", "survival"]):
+    X_test_scaled = model.named_steps["standardscaler"].transform(X_test)
+
     r = permutation_importance(
         models[i],
-        X_test,
+        X_test_scaled,
         y_test.iloc[:, i],
         n_repeats=10,
-        random_state=0
+        random_state=0,
     )
 
     print(f"\n=== {name.upper()} PERM IMPORTANCE ===")

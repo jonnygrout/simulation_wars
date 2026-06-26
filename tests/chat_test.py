@@ -74,12 +74,15 @@ def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test, extended
     if extended_return:
         damage_a = round(sum(getattr(u, "battle_damage", 0) for u in r1))
         damage_b = round(sum(getattr(u, "battle_damage", 0) for u in r2))
+        dam_tot = damage_a + damage_b
+        hp1m = round(sum(max(0, u.max_health) for u in r1))
+        hp2m = round(sum(max(0, u.max_health) for u in r2))
 
         return {
-            "damage_a": damage_a,
-            "damage_b": damage_b,
-            "survival_a": hp1,
-            "survival_b": hp2,
+            "damage_a": damage_a/dam_tot,
+            "damage_b": damage_b/dam_tot,
+            "survival_a": hp1/hp1m,
+            "survival_b": hp2/hp2m,
         }
 
     return (hp1 - hp2) / max(hp1 + hp2, 1)

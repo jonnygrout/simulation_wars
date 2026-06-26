@@ -2,8 +2,22 @@ import random
 import simwars.model.crea_asbly as ca
 
 trigger_one_ring = True
-item_list = ["The One Ring", "Nenya", "Anduril", "The Banner of Elendil", "The Dragon-helm of Dor-lomin", "Glamdring", "The Axe of Durin", "The Morgul Blade", "Horn of the Mark", "White Tree Sapling", "Black Serpent Standard"]
+ITEM_PREFIXES = {
+    "The One Ring": "one_ring",
+    "Nenya": "nenya",
+    "Anduril": "anduril",
+    "The Banner of Elendil": "banner_of_elendil",
+    "The Dragon-helm of Dor-lomin": "dragon_helm",
+    "Glamdring": "glamdring",
+    "The Axe of Durin": "axe_of_durin",
+    "The Morgul Blade": "morgul_blade",
+    "Horn of the Mark": "horn_of_the_mark",
+    "White Tree Sapling": "white_tree",
+    "Black Serpent Standard": "black_serpent_standard",
+}
+item_list = [x for x in ITEM_PREFIXES]
 
+# buff_user and buff_army are called at the time you get the item, buff_army is also called at the start of each stage, along with other_powers
 
 def morgul_blade_buff_user(user):
     user.add_ability("cripple", 2)
@@ -27,7 +41,7 @@ def horn_of_the_mark_buff_user(user):
 def horn_of_the_mark_buff_army(team):
     for unit in team.units:
         if "heavy cavalry" in unit.tags:
-            unit.ability_changes["Horn of the Mark"]["charge"] += 1
+            unit.ability_changes["Horn of the Mark"]["charge"] += 1.5
             unit.add_ability("charge", 1.5)
 
 def horn_of_the_mark_other_powers(team, stage):
@@ -60,9 +74,7 @@ def axe_of_durin_buff_army(team):
             unit.stat_changes["The Axe of Durin"]["armor"] += 1
             unit.armor += 1
             unit.add_ability("revenge", 1, temporary=True)
-
-def axe_of_durin_other_powers(team, stage):
-    return None
+            unit.ability_changes["The Axe of Durin"]["revenge"] += 1
 
 
 
@@ -76,9 +88,11 @@ def black_serpent_standard_buff_army(team):
         unit.power += 1
         unit.stat_changes["Black Serpent Standard"]["power"] += 1
         unit.add_ability("fear", 1, temporary=True)
+        unit.ability_changes["The Axe of Durin"]["fear"] += 1
 
 def black_serpent_standard_other_powers(team, stage):
     team.tension_multiplier *= 1.15
+
 
 
 def dragon_helm_buff_user(user):
@@ -89,7 +103,7 @@ def dragon_helm_buff_user(user):
     user.add_ability("fear", 1.5)
 
 def dragon_helm_buff_army(team):
-    abilifier(team.units, "focus", 0.5)
+    abilifier(team.units, "focus", 0.5, "The Dragon-helm of Dor-lomin")
 
 def dragon_helm_other_powers(team, stage):
     for unit in team.units:
@@ -105,14 +119,14 @@ def glamdring_buff_user(user):
     user.add_ability("cleave", 1)
     user.add_ability("fear", 1)
 
-def glamdring_buff_army(team):
-    return None
-
 def glamdring_other_powers(team, stage):
     for unit in team.units:
-        if "Orc" in unit.tags or "Goblin" in unit.tags:
+        if unit.top_inherits in ["Elf", "Wizard"]:
             unit.stat_changes["Glamdring"]["accuracy"] += 1
             unit.accuracy += 1
+            if random.random() < 0.2:
+                unit.ability_changes["Glamdring"]["dread"] += 1
+                unit.add_ability("dread", temperary=True)
 
 
 
@@ -130,7 +144,7 @@ def banner_of_elendil_buff_army(team):
         unit.accuracy += 1
 
 def banner_of_elendil_other_powers(team, stage):
-    team.tension_multiplier *= 0.9
+    team.tension_multiplier *= 0.8
 
 
 
@@ -176,8 +190,7 @@ def one_ring_other_powers(team, stage):
     power = powers[ring_power]
     team.gold = power(team.units, round(team.gold))
 
-def one_ring_buff_army(army):
-    return None
+
 
 def avenge(team, gold, undo=False):
     if undo:
@@ -250,15 +263,16 @@ def corrupt(team, gold):
     return gold
 
 
-def abilifier(team, ability, value):
+def abilifier(team, ability, value, orgin="The One Ring"):
     for x in team:
         x.add_ability(ability, value, temporary=True)
-        x.ability_changes["The One Ring"][ability] += value
+        x.ability_changes[orgin][ability] += value
 
 def nenya_buff_user(user):
     user.add_ability("regenerate", 1)
     user.add_ability("reincarnate", 2)
     user.add_ability("heal_army", 1)
+    user.add_ability("inspire", 2)
     user.resist.append("necrotic")
 
 def nenya_buff_army(team):
@@ -268,59 +282,18 @@ def nenya_buff_army(team):
 def nenya_other_powers(team, stage):
     team.tension_multiplier *= 0.6
 
+def none_buff_user(user):
+    pass
+def none_buff_army(team):
+    pass
+def none_other_powers(team, stage):
+    pass
 
-item_functions = {"Anduril": {
-        "buff_user": anduril_buff_user,
-        "buff_army": anduril_buff_army,
-        "other_effects": anduril_other_powers,
-    },
-    "The Banner of Elendil": {
-        "buff_user": banner_of_elendil_buff_user,
-        "buff_army": banner_of_elendil_buff_army,
-        "other_effects": banner_of_elendil_other_powers,
-    },
-    "Glamdring": {
-        "buff_user": glamdring_buff_user,
-        "buff_army": glamdring_buff_army,
-        "other_effects": glamdring_other_powers,
-    },
-    "The Dragon-helm of Dor-lomin": {
-        "buff_user": dragon_helm_buff_user,
-        "buff_army": dragon_helm_buff_army,
-        "other_effects": dragon_helm_other_powers,
-    },
-    "The One Ring": {
-        "buff_user": one_ring_buff_user,
-        "buff_army": one_ring_buff_army,
-        "other_effects": one_ring_other_powers
-    },
-    "Nenya": {
-        "buff_user": nenya_buff_user,
-        "buff_army": nenya_buff_army,
-        "other_effects": nenya_other_powers
-    },
-    "The Axe of Durin": {
-        "buff_user": axe_of_durin_buff_user,
-        "buff_army": axe_of_durin_buff_army,
-        "other_effects": axe_of_durin_other_powers,
-    },
-    "The Morgul Blade": {
-        "buff_user": morgul_blade_buff_user,
-        "buff_army": morgul_blade_buff_army,
-        "other_effects": morgul_blade_other_powers,
-    },
-    "Horn of the Mark": {
-        "buff_user": horn_of_the_mark_buff_user,
-        "buff_army": horn_of_the_mark_buff_army,
-        "other_effects": horn_of_the_mark_other_powers,
-    },
-    "White Tree Sapling": {
-        "buff_user": white_tree_buff_user,
-        "buff_army": white_tree_buff_army,
-        "other_effects": white_tree_other_powers,
-    },
-    "Black Serpent Standard": {
-        "buff_user": black_serpent_standard_buff_user,
-        "buff_army": black_serpent_standard_buff_army,
-        "other_effects": black_serpent_standard_other_powers,
-    }}
+item_functions = {
+    item: {
+        "buff_user": globals().get(f"{prefix}_buff_user", none_buff_user),
+        "buff_army": globals().get(f"{prefix}_buff_army", none_buff_army),
+        "other_powers": globals().get(f"{prefix}_other_powers", none_other_powers),
+    }
+    for item, prefix in ITEM_PREFIXES.items()
+}

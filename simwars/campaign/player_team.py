@@ -30,6 +30,7 @@ class PlayerTeam:
     surprised = False
     heal_ratio = 0.7
     type:str
+    forbidden:list
 
     base_gold = 0
     base_difficulty = 0
@@ -52,6 +53,7 @@ class PlayerTeam:
         self.team_items = []
         self.aligned = []
         self.anti_aligned = []
+        self.forbidden = []
         if set_difficulty:
             diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
             diff = diff if diff else "2"
@@ -113,7 +115,7 @@ class PlayerTeam:
         for item in self.team_items:
             for unit in self.units:
                 unit.delete_bonus_change(item)
-            item_functions[item]["other_effects"](self, region_number)
+            item_functions[item]["other_powers"](self, region_number)
             item_functions[item]["buff_army"](self)
 
         # Group tension
@@ -128,8 +130,8 @@ class PlayerTeam:
 
 # Region functions
 
-    def start_region(self):
-        self.set_attack_order()
+    def start_region(self, forbidden):
+        self.forbidden = forbidden
 
         for unit in self.units:
             unit.delete_bonus_change("formation")
@@ -236,7 +238,7 @@ class PlayerTeam:
         item_functions[item]["buff_user"](user)
         item_functions[item]["buff_army"](self)
 
-    def reward(self, reward, forbidden=None):
+    def reward(self, reward, forbidden=None, spend=True):
         if forbidden is None:
             forbidden = []
         print(f"\nYou earned {reward} gold!")
@@ -247,7 +249,7 @@ class PlayerTeam:
         self.gold = round(round(self.gold*2, -1)/2)
         print(f"You had to pay {upkeep_fee} to maintain your army.")
         print(f"Total gold: {self.gold}")
-        if self.gold > 0:
+        if self.gold > 0 and spend:
             spend = input("Spend gold now? (y/n): ")
             if spend.lower() == "y":
                 self.spend_gold(list(set(tier2)-set(forbidden)))

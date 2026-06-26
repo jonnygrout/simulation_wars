@@ -96,7 +96,7 @@ def text_assemble(country: str, fights: list, text: list):
     text.append(f"Wonderful, you have conquered {country}.")
 
 
-def make_region(name, fights, multipliers=None, forbidden=None):
+def make_region(name, fights, multipliers=None):
     location_dict = {"IsenGuard": orthanc, "Gondor": minas_tirith, "Khazad-dum": kazad_dum, "Gondolin": gondolin, "Mordor": barad_dur}
     stronghold_dict = {"IsenGuard": "Orthanc", "Gondor": "Minas Tirith", "Khazad-dum": "Kazad-Dum", "Gondolin": "Gondolin", "Mordor": "Barad-Dur"}
     def make_stage(i):
@@ -106,7 +106,7 @@ def make_region(name, fights, multipliers=None, forbidden=None):
                 enemy_team = location_dict[name](enemy_team, False)
                 input(f"You are fighting {name} at their stronghold of {str(stronghold_dict[name])}")
             hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
-            cant_buy = [x for x in (set(forbidden)|set(team.anti_aligned)) if x != hero_overide]
+            cant_buy = [x for x in (set(team.forbidden)|set(team.anti_aligned)) if x != hero_overide]
             # tm is defined in run_stage
             return run_stage(
                 lambda tm: battlesetup(
@@ -149,7 +149,6 @@ def Mordor():
     return make_region(
         "Mordor",
         gamestages["Mordor"]["stages"],
-        forbidden=gamestages["Mordor"]["forbidden"],
     )
 
 
@@ -157,7 +156,6 @@ def Gondolin():
     return make_region(
         "Gondolin",
         gamestages["Gondolin"]["stages"],
-        forbidden=gamestages["Gondolin"]["forbidden"],
     )
 
 
@@ -165,7 +163,6 @@ def Numenor():
     return make_region(
         "Numenor",
         gamestages["Numenor"]["stages"],
-        forbidden=gamestages["Numenor"]["forbidden"],
     )
 
 
@@ -173,7 +170,6 @@ def Khazad_dum():
     return make_region(
         "Khazad-dum",
         gamestages["Khazad-dum"]["stages"],
-        forbidden=gamestages["Khazad-dum"]["forbidden"],
     )
 
 
@@ -184,7 +180,6 @@ def Gondor():
     return make_region(
         "Gondor",
         gamestages["Gondor"]["stages"],
-        forbidden=gamestages["Gondor"]["forbidden"],
     )
 
 
@@ -192,7 +187,6 @@ def Rohan():
     return make_region(
         "Rohan",
         gamestages["Rohan"]["stages"],
-        forbidden=gamestages["Rohan"]["forbidden"],
     )
 
 
@@ -200,7 +194,6 @@ def IsenGuard():
     return make_region(
         "IsenGuard",
         gamestages["IsenGuard"]["stages"],
-        forbidden=gamestages["IsenGuard"]["forbidden"],
     )
 
 
@@ -212,7 +205,6 @@ def Mirkwood():
     return make_region(
         "Mirkwood",
         gamestages["Mirkwood"]["stages"],
-        forbidden=gamestages["Mirkwood"]["forbidden"],
     )
 
 
@@ -220,7 +212,6 @@ def Harad():
     return make_region(
         "Harad",
         gamestages["Harad"]["stages"],
-        forbidden=gamestages["Harad"]["forbidden"],
     )
 
 
@@ -228,7 +219,6 @@ def Goblin_Town():
     return make_region(
         "Goblin town",
         gamestages["Goblin town"]["stages"],
-        forbidden=gamestages["Goblin town"]["forbidden"],
     )
 
 
