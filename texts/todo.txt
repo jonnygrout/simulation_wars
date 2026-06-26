@@ -16,3 +16,6 @@ defend a fortress
 random expeditions (cave, city, camp, ...)
 arena (build 2 armies with equal value)
 Monster Hunt
+
+Add temperary effect items: potions, boosts,...
+Add non-relic items: better armor,...

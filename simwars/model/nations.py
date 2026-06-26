@@ -21,6 +21,7 @@ EVIL = [
     "UrukHai",
     "BlackBeast"
 ]
+NEUTRAL = [x for x in rc.tier2 if x not in EVIL+GOOD]
 
 
 

@@ -217,19 +217,6 @@ class PlayerTeam:
             if complete:
                 x.reset_stats(1)
 
-    def set_attack_order(self):
-        # ify = input("Would you like to order your units attack (y/n)? ")
-        # if ify != "y":
-        #     return
-        # done = []
-        # for x in self.units:
-        #     if x.name in done:
-        #         continue
-        #     done.append(x.name)
-        #     value = input(f"Would you like to make the {plural(x.name)} attack earlier (enter a number 0-4 based on how early you want them to attack)? ")
-        #     x.front_first = 0 if not value else int(value)
-        return None
-
 
 # Stuff functions
 

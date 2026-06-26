@@ -19,6 +19,8 @@ item_list = [x for x in ITEM_PREFIXES]
 
 # buff_user and buff_army are called at the time you get the item, buff_army is also called at the start of each stage, along with other_powers
 
+
+
 def morgul_blade_buff_user(user):
     user.add_ability("cripple", 2)
     user.add_ability("armor_break", 2),

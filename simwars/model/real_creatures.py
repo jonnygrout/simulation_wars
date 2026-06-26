@@ -28,6 +28,7 @@ def tier2_maker(cre_dict: dict[str, dict]) -> list:
         if cre_dict[x]["final"] is True and cre_dict[x]["aainherits"]:
             tier2.add(cre_dict[x]["aainherits"])
     tier2.discard("HaradrimMumakil")
+    tier2.discard("Base")
     return sorted(tier2)
 
 
