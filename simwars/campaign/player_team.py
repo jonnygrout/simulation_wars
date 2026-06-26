@@ -15,7 +15,7 @@ difficulty_dict = {"0": 0.5, "": 2}
 class PlayerTeam:
     units:set
     gold = 0
-    difficulty = 0
+    difficulty = 2
     hero = 0
     tension_multiplier = 1
     resting = False
@@ -69,7 +69,7 @@ class PlayerTeam:
 
         if type == "campaign":
             if set_army:
-                self.gold = round(600000/self.difficulty) #6000
+                self.gold = round(6000/self.difficulty)
 
             if give_ring:
                 ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"

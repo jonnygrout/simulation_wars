@@ -582,7 +582,9 @@
         "value": 4064,
         "accuracy": 10,
         "final": true,
-        "tags": ["heavy cavalry"]
+        "tags": [
+            "heavy cavalry"
+        ]
     },
     "SwanKnight": {
         "aainherits": "Gondorian",
@@ -2339,6 +2341,83 @@
         "tags": [],
         "weak_to": [],
         "xp": 0
+    },
+    "Base": {
+        "aainherits": "Monster",
+        "value": 100,
+        "accuracy": 4,
+        "armor": 9.5,
+        "attacks": 1,
+        "power": 6,
+        "health": 11,
+        "name": "base test",
+        "final": false
+    },
+    "BaseTest": {
+        "aainherits": "Base",
+        "value": 106,
+        "accuracy": 4,
+        "armor": 9.5,
+        "attacks": 1,
+        "power": 6,
+        "health": 11,
+        "name": "base test",
+        "final": true
+    },
+    "BaseWeak": {
+        "aainherits": "Base",
+        "value": 36,
+        "accuracy": 2.5,
+        "armor": 6,
+        "attacks": 1,
+        "power": 3.5,
+        "health": 6.5,
+        "name": "base weak test",
+        "final": true
+    },
+    "BaseStrong": {
+        "aainherits": "Base",
+        "value": 601,
+        "accuracy": 6.5,
+        "armor": 13.5,
+        "attacks": 2,
+        "power": 9,
+        "health": 17,
+        "name": "base weak test",
+        "final": true
+    },
+    "BaseElite": {
+        "aainherits": "Base",
+        "value": 3248,
+        "accuracy": 9,
+        "armor": 17.5,
+        "attacks": 2.5,
+        "power": 13,
+        "health": 30.5,
+        "name": "base elite test",
+        "final": true
+    },
+    "BaseGreat": {
+        "aainherits": "Base",
+        "value": 30277,
+        "accuracy": 11.5,
+        "armor": 21,
+        "attacks": 3,
+        "power": 19,
+        "health": 47.5,
+        "name": "base great test",
+        "final": true
+    },
+    "BaseLegendary": {
+        "aainherits": "Base",
+        "value": 675577,
+        "accuracy": 14.5,
+        "armor": 23.5,
+        "attacks": 3.5,
+        "power": 24,
+        "health": 68.5,
+        "name": "base legendary test",
+        "final": true
     },
     "Wizard": {
         "aainherits": "Monster",

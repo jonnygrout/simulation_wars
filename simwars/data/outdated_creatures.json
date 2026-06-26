@@ -55,7 +55,10 @@
         },
         "value": 654,
         "accuracy": 6,
-        "final": true
+        "final": true,
+        "tags": [
+            "heavy cavalry"
+        ]
     },
     "TookBow": {
         "aainherits": "Hobbits",
@@ -89,7 +92,10 @@
         },
         "value": 97,
         "accuracy": 4,
-        "final": true
+        "final": true,
+        "tags": [
+            "swordsman"
+        ]
     },
     "BlackNumenorean": {
         "aainherits": "Monster",
@@ -104,6 +110,22 @@
         "value": 57,
         "accuracy": 9,
         "final": false
+    },
+    "BlackNumenoreanAxe": {
+        "aainherits": "BlackNumenorean",
+        "name": "Black N\u00famen\u00f3rean Axeman",
+        "power": 12.5,
+        "attacks": 2,
+        "armor": 13,
+        "health": 23,
+        "abilities": {
+            "hunter": 1,
+            "armor_break": 1,
+            "crit": 1
+        },
+        "value": 810,
+        "accuracy": 9,
+        "final": true
     },
     "BlackGuard": {
         "aainherits": "BlackNumenorean",
@@ -233,6 +255,9 @@
         },
         "value": 2516,
         "accuracy": 6,
+        "tags": [
+            "axeman"
+        ],
         "final": true
     },
     "StoneGiant": {
@@ -258,6 +283,9 @@
         "armor": 15,
         "value": 1518,
         "accuracy": 6,
+        "tags": [
+            "axeman"
+        ],
         "final": true
     },
     "CaveTroll": {
@@ -420,7 +448,7 @@
             "banner": 1,
             "heal_elite": 1.4
         },
-        "value": 33533,
+        "value": 29000,
         "accuracy": 13,
         "damage_type": [
             "slash"
@@ -459,6 +487,9 @@
             "banner": 1.5,
             "slow": 1
         },
+        "tags": [
+            "archer"
+        ],
         "value": 1041,
         "accuracy": 8.5,
         "final": true
@@ -471,7 +502,10 @@
             "stun": 1
         },
         "value": 930,
-        "final": true
+        "final": true,
+        "tags": [
+            "archer"
+        ]
     },
     "DunedainSword": {
         "aainherits": "Dunedain",
@@ -488,7 +522,10 @@
             "slash"
         ],
         "final": true,
-        "ranged": false
+        "ranged": false,
+        "tags": [
+            "swordsman"
+        ]
     },
     "Boromir": {
         "aainherits": "Gondorian",
@@ -544,7 +581,10 @@
         },
         "value": 4064,
         "accuracy": 10,
-        "final": true
+        "final": true,
+        "tags": [
+            "heavy cavalry"
+        ]
     },
     "SwanKnight": {
         "aainherits": "Gondorian",
@@ -579,6 +619,9 @@
         },
         "value": 451,
         "accuracy": 6,
+        "tags": [
+            "spearman"
+        ],
         "damage_type": "stab",
         "final": true
     },
@@ -624,6 +667,15 @@
         "aainherits": "Gondorian",
         "name": "Gondorian Swordsman",
         "value": 119,
+        "final": true
+    },
+    "GondorianShield": {
+        "aainherits": "Gondorian",
+        "name": "Gondorian Shieldman",
+        "power": 4,
+        "accuracy": 5,
+        "armor": 11.5,
+        "value": 89,
         "final": true
     },
     "NumenoreanChampion": {
@@ -683,6 +735,21 @@
         "value": 1167,
         "accuracy": 9,
         "damage_type": "stab",
+        "final": true
+    },
+    "NumenoreanShield": {
+        "aainherits": "Numenorean",
+        "name": "N\u00famen\u00f3rean Shieldman",
+        "power": 7.5,
+        "armor": 18.5,
+        "health": 24,
+        "abilities": {
+            "block": 2,
+            "deflect": 1,
+            "focus": 1
+        },
+        "value": 810,
+        "accuracy": 8,
         "final": true
     },
     "NumenoreanBow": {
@@ -853,6 +920,10 @@
             "unyielding": 1
         },
         "value": 2759,
+        "damage_type": "stab",
+        "tags": [
+            "spearman"
+        ],
         "accuracy": 8,
         "final": true
     },
@@ -942,7 +1013,10 @@
         "value": 552,
         "accuracy": 6,
         "damage_type": "smash",
-        "final": true
+        "final": true,
+        "tags": [
+            "axeman"
+        ]
     },
     "MountainDwarfDreadnought": {
         "aainherits": "MountainDwarf",
@@ -956,7 +1030,10 @@
         },
         "value": 405,
         "damage_type": "smash",
-        "final": true
+        "final": true,
+        "tags": [
+            "shieldbearer"
+        ]
     },
     "MountainDwarfAxe": {
         "aainherits": "MountainDwarf",
@@ -1006,6 +1083,9 @@
         },
         "value": 1177,
         "accuracy": 7,
+        "tags": [
+            "axeman"
+        ],
         "damage_type": "fire",
         "final": true
     },
@@ -1024,6 +1104,9 @@
         },
         "value": 2106,
         "accuracy": 7,
+        "tags": [
+            "axeman"
+        ],
         "damage_type": "fire",
         "final": true
     },
@@ -1055,6 +1138,9 @@
             "explode": 3
         },
         "value": 844,
+        "tags": [
+            "axeman"
+        ],
         "damage_type": "fire",
         "final": true
     },
@@ -1136,6 +1222,9 @@
         },
         "value": 24687,
         "accuracy": 14,
+        "tags": [
+            "spearman"
+        ],
         "final": true,
         "ranged": false
     },
@@ -1205,6 +1294,9 @@
         },
         "value": 5969,
         "accuracy": 12,
+        "tags": [
+            "archer"
+        ],
         "final": true,
         "ranged": true
     },
@@ -1244,6 +1336,9 @@
             "focus": 1
         },
         "value": 13563,
+        "tags": [
+            "spearman"
+        ],
         "accuracy": 15,
         "final": true
     },
@@ -1385,6 +1480,9 @@
         },
         "value": 4352,
         "accuracy": 14,
+        "tags": [
+            "archer"
+        ],
         "final": true
     },
     "Thranduil": {
@@ -1421,6 +1519,9 @@
             "banner": 2,
             "disengage": 1
         },
+        "tags": [
+            "archer"
+        ],
         "value": 402,
         "accuracy": 9,
         "final": true
@@ -1440,6 +1541,9 @@
         },
         "value": 1630,
         "accuracy": 9,
+        "tags": [
+            "archer"
+        ],
         "final": true
     },
     "WoodElfBow": {
@@ -1687,7 +1791,7 @@
             "formation_break": 1,
             "disengage": 1
         },
-        "value": 103,
+        "value": 113,
         "accuracy": 4,
         "final": true
     },
@@ -1700,14 +1804,14 @@
         "abilities": {
             "explode": 1
         },
-        "value": 85,
+        "value": 105,
         "accuracy": 3,
         "final": true
     },
     "GoblinSword": {
         "aainherits": "Goblin",
         "name": "Goblin Swordsman",
-        "value": 13,
+        "value": 18,
         "final": true
     },
     "Gothmog": {
@@ -1874,6 +1978,16 @@
         "final": true,
         "ranged": true
     },
+    "UrukHaiShield": {
+        "aainherits": "UrukHai",
+        "name": "Uruk Hai Shieldman",
+        "power": 5.5,
+        "armor": 12,
+        "health": 14,
+        "value": 119,
+        "accuracy": 4,
+        "final": true
+    },
     "UrukHaiWarg": {
         "aainherits": "UrukHai",
         "name": "Uruk Hai Warg Rider",
@@ -1930,6 +2044,9 @@
         },
         "value": 330,
         "accuracy": 6,
+        "tags": [
+            "axeman"
+        ],
         "final": true
     },
     "UrukHaiBerserker": {
@@ -1939,6 +2056,9 @@
         "attacks": 2,
         "armor": 9,
         "health": 15,
+        "tags": [
+            "axeman"
+        ],
         "abilities": {
             "berserk": 1,
             "crit": 1
@@ -1984,6 +2104,48 @@
         "health": 12,
         "value": 57,
         "final": false
+    },
+    "RhunAxe": {
+        "aainherits": "Southrons",
+        "name": "Rh\u00fbn Axeman",
+        "accuracy": 5,
+        "armor": 13.5,
+        "power": 9.5,
+        "health": 15,
+        "value": 202,
+        "abilities": {
+            "armor_break": 1.5,
+            "chain_attack": 1
+        },
+        "final": true
+    },
+    "RhunShield": {
+        "aainherits": "Southrons",
+        "name": "Rh\u00fbn Shieldman",
+        "accuracy": 5,
+        "armor": 15,
+        "power": 7,
+        "health": 18,
+        "value": 228,
+        "abilities": {
+            "thorns": 1.5
+        },
+        "final": true
+    },
+    "RhunCrossbow": {
+        "aainherits": "Southrons",
+        "name": "Rh\u00fbn Crossbowman",
+        "accuracy": 5,
+        "armor": 13,
+        "power": 9,
+        "health": 13,
+        "value": 283,
+        "abilities": {
+            "armor_break": 1.5,
+            "pierce": 1,
+            "headhunter": 1
+        },
+        "final": true
     },
     "HaradrimMumakil": {
         "aainherits": "Southrons",
@@ -2091,6 +2253,9 @@
         },
         "value": 476,
         "accuracy": 8,
+        "tags": [
+            "spearman"
+        ],
         "damage_type": "stab",
         "final": true
     },
@@ -2176,6 +2341,83 @@
         "tags": [],
         "weak_to": [],
         "xp": 0
+    },
+    "Base": {
+        "aainherits": "Monster",
+        "value": 100,
+        "accuracy": 4,
+        "armor": 9.5,
+        "attacks": 1,
+        "power": 6,
+        "health": 11,
+        "name": "base test",
+        "final": false
+    },
+    "BaseTest": {
+        "aainherits": "Base",
+        "value": 106,
+        "accuracy": 4,
+        "armor": 9.5,
+        "attacks": 1,
+        "power": 6,
+        "health": 11,
+        "name": "base test",
+        "final": true
+    },
+    "BaseWeak": {
+        "aainherits": "Base",
+        "value": 36,
+        "accuracy": 2.5,
+        "armor": 6,
+        "attacks": 1,
+        "power": 3.5,
+        "health": 6.5,
+        "name": "base weak test",
+        "final": true
+    },
+    "BaseStrong": {
+        "aainherits": "Base",
+        "value": 598,
+        "accuracy": 6.5,
+        "armor": 13.5,
+        "attacks": 2,
+        "power": 9,
+        "health": 17,
+        "name": "base weak test",
+        "final": true
+    },
+    "BaseElite": {
+        "aainherits": "Base",
+        "value": 3231,
+        "accuracy": 9,
+        "armor": 17.5,
+        "attacks": 2.5,
+        "power": 13,
+        "health": 30.5,
+        "name": "base elite test",
+        "final": true
+    },
+    "BaseGreat": {
+        "aainherits": "Base",
+        "value": 30921,
+        "accuracy": 11.5,
+        "armor": 21,
+        "attacks": 3,
+        "power": 19,
+        "health": 47.5,
+        "name": "base great test",
+        "final": true
+    },
+    "BaseLegendary": {
+        "aainherits": "Base",
+        "value": 66187,
+        "accuracy": 14.5,
+        "armor": 23.5,
+        "attacks": 3.5,
+        "power": 24,
+        "health": 68.5,
+        "name": "base legendary test",
+        "final": true
     },
     "Wizard": {
         "aainherits": "Monster",
@@ -2332,6 +2574,9 @@
         "value": 1428,
         "accuracy": 8,
         "final": true,
+        "tags": [
+            "axeman"
+        ],
         "resist": [
             "stab"
         ]
@@ -2364,7 +2609,10 @@
         },
         "value": 1250,
         "accuracy": 6,
-        "final": false
+        "final": false,
+        "tags": [
+            "heavy cavalry"
+        ]
     },
     "HelmHammerhand": {
         "aainherits": "Eorlingas",
@@ -2440,7 +2688,8 @@
         "value": 1514,
         "accuracy": 6,
         "final": true,
-        "ranged": true
+        "ranged": true,
+        "tags": []
     },
     "RohirrimCaptain": {
         "aainherits": "Eorlingas",
@@ -2492,6 +2741,9 @@
         },
         "value": 531,
         "accuracy": 8,
+        "tags": [
+            "axeman"
+        ],
         "final": true
     },
     "Rohirrim": {
@@ -2508,7 +2760,8 @@
         "health": 10,
         "value": 95,
         "accuracy": 4,
-        "final": true
+        "final": true,
+        "tags": []
     },
     "Troops": {
         "aainherits": "Monster",

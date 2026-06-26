@@ -15,5 +15,4 @@ Hero's path (including fellowship)
 defend a fortress
 random expeditions (cave, city, camp, ...)
 arena (build 2 armies with equal value)
-draft mode: gain 1 of 3 units, or so
 Monster Hunt

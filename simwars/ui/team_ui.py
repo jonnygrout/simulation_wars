@@ -16,7 +16,7 @@ from textual.widgets import (
     Label,
     RichLog,
     Select,)
-from simwars.model.real_creatures import cre_dict, inherit
+from simwars.model.real_creatures import cre_dict, inherit, tier2
 from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
@@ -36,7 +36,7 @@ def checker(attribute, name):
     return (f"\n{name}: " + ", ".join(attribute)) if attribute else ""
 
 def team_ui(
-    tot_value: int, tier2: list, current_team=None, nation="None", only_purchased=False, new_try=True
+    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True
 ) -> tuple[set[Monster], int]:
 
 

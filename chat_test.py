@@ -61,15 +61,26 @@ def get_subunits_of(parent_name, raw_dict, full_dict):
 # -------------------------------
 
 
-def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test):
+def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test, extended_return=False):
 
     a = ca.teamadd(set(), {unit_a: n_a}, full_base)  # baseline stats
     b = ca.teamadd(set(), {unit_b: max(n_b, 1)}, full_test)  # test stats
 
-    r1, r2, *_ = bs.simulate_battle(a, b, stats=False, sleep=False, xp=0)
+    _t, _t, r1, _t, _t, _t, r2, = bs.simulate_battle(a, b, stats=False, sleep=False, xp=0)
 
-    hp1 = sum(max(0, u.health) for u in r1)
-    hp2 = sum(max(0, u.health) for u in r2)
+    hp1 = round(sum(max(0, u.health) for u in r1))
+    hp2 = round(sum(max(0, u.health) for u in r2))
+
+    if extended_return:
+        damage_a = round(sum(getattr(u, "battle_damage", 0) for u in r1))
+        damage_b = round(sum(getattr(u, "battle_damage", 0) for u in r2))
+
+        return {
+            "damage_a": damage_a,
+            "damage_b": damage_b,
+            "survival_a": hp1,
+            "survival_b": hp2,
+        }
 
     return (hp1 - hp2) / max(hp1 + hp2, 1)
 
@@ -89,7 +100,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 12
+        trials = 10
         for i in range(trials):
             total += simulate_once(
                 unit_a,
@@ -123,7 +134,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(12):
+    for _ in range(10):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -148,7 +159,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
     estimates = []
 
     for base_name, base_count in baselines:
-        print(f"  - vs {base_name}", end="")
+        # print(f"  - vs {base_name}", end="")
         needed = solve_unit_value(
             base_name,
             unit,
@@ -163,7 +174,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 
         value = (base_count / needed) * raw_base[base_name]["value"]
         estimates.append(value)
-        print(f" → value ≈ {round(value)}")
+        # print(f" → value ≈ {round(value)}")
 
     return sum(estimates) / len(estimates) if estimates else 0
 
@@ -173,7 +184,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 # -------------------------------
 
 
-def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, change_dict=None):
+def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, change_dict=None, no_print=False):
     if change_dict is None:
         change_dict = {}
 
@@ -182,7 +193,8 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
 
     for unit in units:
         # try:
-            print(f"Balancing {unit} ...")
+            if not no_print:
+                print(f"Balancing {unit} ...")
             if "goblin" in full_test[unit].get("name", "Monster").lower():
                 mod_baselines = {(k, round(v/4)) for k, v in baselines}
             else:
@@ -199,9 +211,10 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
             )
             changes.append(change)
 
-            print(
-                f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}"
-            )
+            if not no_print:
+                print(
+                    f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}"
+                )
         # except Exception as e:
             # input("Interrupted by user. Saving results...")
             # break
@@ -212,41 +225,41 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
 # -------------------------------
 # ENTRY POINT
 # -------------------------------
-if __name__ == "__main__":
+def balence(creatures, save=True, full_base=None, full_test=None, no_print=False):
     with open(DATA_DIR / "creatures.json") as f:
         raw_base = json.load(f)
 
     with open(DATA_DIR / "creatures.json") as f:
         raw_test = json.load(f)
 
-    FULL_BASE = build_full_cre_dict(raw_base)
-    FULL_TEST = build_full_cre_dict(raw_test)
+    FULL_BASE = full_base if full_base else build_full_cre_dict(raw_base)
+    FULL_TEST = full_test if full_test else build_full_cre_dict(raw_test)
 
     # --------------------------------
     # CHOOSE WHAT TO TEST
     # --------------------------------
 
-    TEST_SELECTION = ["BlackNumenoreanAxe", "NumenoreanShield"]
+    TEST_SELECTION = creatures
     
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
         ("MordorOrcSword", 3000),
-        ("HighElfSwords", 1500),
+        # ("HighElfSwords", 1500),
         ("MountainDwarfAxe", 1500),
         ("HillTroll", 800),
         ("UrukHaiSpear", 1800),
         ("NumenoreanSword", 800),
         ("MordorOrcSword", 1800),
-        ("EasterlingKataphrakt", 1500)
+        # ("EasterlingKataphrakt", 1500)
     ]
 
-    results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines)
+    results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print)
     # -------------------------------
     # SAVE RESULTS TO JSON
     # -------------------------------
 
-    r = input("Ready to update file? ")
+    # r = input("Ready to update file? ")
 
     output_file = "creatures.json"
 
@@ -256,11 +269,18 @@ if __name__ == "__main__":
         if unit in updated:
             updated[unit]["value"] = int(value)
 
-    # os.rename(DATA_DIR / "creatures.json", DATA_DIR / "outdated_creatures.json")
+    if save:
 
-    # with open(DATA_DIR / output_file, "w") as f:
-    #     json.dump(updated, f, indent=4)
+        os.rename(DATA_DIR / "creatures.json", DATA_DIR / "outdated_creatures.json")
 
-    print(f"Saved to {output_file}")
+        with open(DATA_DIR / output_file, "w") as f:
+            json.dump(updated, f, indent=4)
+
+        print(f"Saved to {output_file}")
+
+    return results
 
     # print((sum(changes)/len(changes))-2.75)
+
+if __name__ == "__main__":
+    balence(["BaseWeak", "BaseTest", "BaseStrong", "BaseElite", "BaseGreat", "BaseLegendary"])
