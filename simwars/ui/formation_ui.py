@@ -57,7 +57,7 @@ TAG_PRIORITY = {
 }
 
 def unit_priority(unit):
-    tags = [TAG_PRIORITY.get(t) for t in unit.tags if t in TAG_PRIORITY]
+    tags = [TAG_PRIORITY.get(t, 99) for t in unit.tags]
 
     if not tags:
         base = 99
@@ -122,7 +122,10 @@ class DeploymentScreen(Screen):
                 group_name = f"{unit.display_name}"
                 group_kind = "hero"
             else:
-                group_name = min(unit.tags, key=lambda t: TAG_PRIORITY.get(t, 99))
+                try:
+                    group_name = min(unit.tags, key=lambda t: TAG_PRIORITY.get(t, 99))
+                except ValueError:
+                    group_name = "unknown"
                 group_kind = "free_group"
 
             groups.setdefault((group_kind, group_name), []).append(unit)

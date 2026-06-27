@@ -77,7 +77,6 @@ def shop(team:PlayerTeam, forbidden):
     """
     team.spend_gold([x for x in tier2 if x not in forbidden])
 
-    pass
 
 
 def relic(team:PlayerTeam, region_number, possible_items):

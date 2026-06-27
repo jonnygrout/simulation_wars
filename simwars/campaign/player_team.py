@@ -26,7 +26,7 @@ class PlayerTeam:
     name = None
     trigger_ring = True
     keep_elite_ratio=0.9
-    keep_chaff_ratio=0.5
+    keep_chaff_ratio=0.45
     surprised = False
     heal_ratio = 0.7
     type:str
@@ -38,7 +38,7 @@ class PlayerTeam:
     base_resting = False
     base_formation = None
     base_keep_elite_ratio=0.9
-    base_keep_chaff_ratio=0.4
+    base_keep_chaff_ratio=0.45
     base_surprised = False
     chokepoint = False
 
@@ -145,11 +145,11 @@ class PlayerTeam:
 
     def end_region(self, region_number:int, possible_items:list):
         
-        self.tension_multiplier *= 0.5
+        self.tension_multiplier *= 0.8
 
         keep_chaff = self.keep_chaff_ratio
         keep_elite = self.keep_elite_ratio
-        keep_chaff -= region_number * 0.038
+        keep_chaff -= region_number * 0.04
 
         # sort by strength (level + value)
         sorted_units = sorted(self.units, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
@@ -164,26 +164,26 @@ class PlayerTeam:
 
         # elites mostly transfer
         for u in elites:
-            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)):
+            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)) or u.item:
                 self.units.add(u)
 
         # weak units mostly leave
         for u in chaff:
-            if u.health > 0 and random.random() < keep_chaff-((self.difficulty-1)/6):
+            if u.health > 0 and random.random() < keep_chaff-((self.difficulty-1)/6) or u.item:
                 self.units.add(u)
 
         for x in self.units:
             if x.xp_multiplier == 1:
                 x.xp_multiplier -= self.difficulty/8 - 2/8
 
-        self.gold *= 1.2
+        self.gold *= 1.3
 
         self.heal_army(True)
 
         if random.random() < 0.1+region_number/10 and possible_items:
             item = random.choice([x for x in possible_items if x not in self.team_items])
             input(f"You will recive {item}")
-            names = {x.name for x in self.units}
+            names = {x.name for x in self.units if not x.item}
             while True:
                 unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
                 try:

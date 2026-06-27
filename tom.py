@@ -6,12 +6,13 @@ import json
 from tests.chat_test import balence
 import random
 import math
+from simwars.campaign.gamestages import gamestages
 
-tops = {k: [] for k in tier2}
-for inherit in tier2:
-    units = [x for x in cre_dict if cre_dict[x]["aainherits"] == inherit]
-    tops[inherit].append(sorted(units, key=lambda unit: cre_dict[unit]["value"], reverse=True)[0])
-    if len(units)>1:
-        tops[inherit].append(sorted(units, key=lambda unit: cre_dict[unit]["value"], reverse=True)[1])
-
-print(tops)
+all_used = {
+    unit
+    for game in gamestages.values()
+    for stage in game["stages"]
+    for unit in stage
+}
+not_used = [x for x in cre_dict if cre_dict[x]["final"] is True and cre_dict[x]["aainherits"] not in [False, "Base"] and x not in all_used]
+print(not_used)

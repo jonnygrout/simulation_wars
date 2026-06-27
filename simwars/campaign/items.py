@@ -128,7 +128,7 @@ def glamdring_other_powers(team, stage):
             unit.accuracy += 1
             if random.random() < 0.2:
                 unit.ability_changes["Glamdring"]["dread"] += 1
-                unit.add_ability("dread", temperary=True)
+                unit.add_ability("dread", temporary=True)
 
 
 

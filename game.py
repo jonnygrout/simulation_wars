@@ -52,7 +52,7 @@ def campaign():
 
 
 region_order = [
-    (1, "Misty Mountains"),
+    (1, "Goblin town"),
     (2, "Harad"),
     (3, "Mirkwood"),
     (4, "IsenGuard"),
@@ -64,14 +64,13 @@ region_order = [
     (10, "Mordor"),
 ]
 region_items = {
-    "Misty Mountains": [
+    "Goblin town": [
         "Glamdring",
         "The One Ring",
     ],
 
     "Harad": [
-        # No artifact is strongly tied to Harad.
-        # Consider adding a Haradrim relic later.
+        "Black Serpent Standard"
     ],
 
     "Mirkwood": [

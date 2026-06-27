@@ -741,14 +741,14 @@
         "aainherits": "Numenorean",
         "name": "N\u00famen\u00f3rean Shieldman",
         "power": 7.5,
-        "armor": 18.5,
+        "armor": 18.3,
         "health": 24,
         "abilities": {
             "block": 2,
             "deflect": 1,
             "focus": 1
         },
-        "value": 810,
+        "value": 880,
         "accuracy": 8,
         "final": true
     },
@@ -2783,7 +2783,7 @@
         "value": 95,
         "accuracy": 4,
         "final": true,
-        "tags": []
+        "tags": ["swordsman"]
     },
     "Troops": {
         "aainherits": "Monster",

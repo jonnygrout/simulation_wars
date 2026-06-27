@@ -121,8 +121,7 @@ def make_region(name, fights, multipliers=None):
                     want_gold=True,
                     extended_stats=True,
                     team1_formation_bonus=team.formation,
-                    total_team_army_bonus= i == 0,
-                    army_bonuses= i != 0,
+                    total_team_army_bonus = True,
                     chokepoint=team.chokepoint
                 ),
                 fights[i],
