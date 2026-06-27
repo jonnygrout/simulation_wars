@@ -184,7 +184,7 @@ class PlayerTeam:
             item = random.choice([x for x in possible_items if x not in self.team_items])
             input(f"You will recive {item}")
             names = {x.name for x in self.units if not x.item}
-            while True:
+            while names:
                 unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
                 try:
                     unit = next(iter(x for x in self.units if x.name == unit and not x.item))

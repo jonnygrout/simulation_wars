@@ -33,7 +33,7 @@ base_units = {
 commanding_abilities = ["banner", "shieldwall", "warcry", "heal_army", "formation_break"]
 CAVALRY = ["cavalry", "rider", "horse", "knight", "chariot", "mounted", "kataphrakt"]
 SPEARMAN = ["spear", "sentinel"]
-SWORDSMAN = ["sword"]
+SWORDSMAN = ["sword", "blade"]
 AXEMAN = ["axe"]
 PIKEMAN = ["pike"]
 CROSSBOWMAN = ["crossbow"]
@@ -221,12 +221,12 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            25 * round(self.level**2)
-            + 65 * self.level
-            + 90
+            20 * round(self.level**2)
+            + 57 * self.level
+            + 80
             + round(self.value / 64)
-            + self.abilities.get("cleave", 0) * 50
-            + self.abilities.get("splash", 0) * 50
+            + self.abilities.get("cleave", 0) * 40
+            + self.abilities.get("splash", 0) * 40
         )
 
 

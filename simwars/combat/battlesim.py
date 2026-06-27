@@ -71,7 +71,7 @@ def start_turn(
         attacker.attack_counter = 0
 
 def sleep_time(am: int):
-    time.sleep((35 / (am + 20)))
+    time.sleep((40 / (am + 15)))
 
 def unit_antis(at, de, dam):
 

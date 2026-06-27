@@ -220,16 +220,41 @@ class DeploymentScreen(Screen):
 
     def on_list_view_highlighted(self, event: ListView.Highlighted):
 
-        item = event.item
-        if item is None:
+        if event.item is None:
             return
 
-        choice = getattr(item, "data", None)
-        if choice is None:
-            return
+        if event.list_view.id == "formation_list":
+            choice = getattr(event.item, "data", None)
+            if choice:
+                self.show_formation(choice)
 
-        self.show_formation(choice)
+        elif event.list_view.id == "deployment_list":
+            group = getattr(event.item, "group", None)
+            if group:
+                self.show_deployment_group(group)
 
+    def show_deployment_group(self, group: DeploymentGroup):
+        panel = self.query_one("#details_panel", RichLog)
+
+        panel.clear()
+
+        panel.write(f"[b]{group.name.replace('_',' ').title()}[/b]\n")
+        panel.write(f"Type: {group.kind}")
+        if group.kind == "formation":
+            bonus = ARMY_BONUSES[group.name]
+            panel.write("\nEffects:")
+            for stat, value in bonus["effects"].items():
+                panel.write(f"  +{value} {stat}")
+
+            panel.write("\nAbilities:")
+            for ability, level in bonus["abilities"].items():
+                panel.write(f"  {ability} {level}")
+        panel.write(f"Units: {len(group.units)}\n")
+
+        counts = Counter(u.display_name for u in group.units)
+
+        for name, amount in sorted(counts.items()):
+            panel.write(f"  {amount} {plural(name)}")
 
     def show_formation(self, choice):
 
@@ -388,12 +413,12 @@ class DeploymentScreen(Screen):
 
             group.units = filtered
 
-            new_order.append(group)
+            new_order.insert(0, group)
 
         self.order = new_order
 
         # 4. add formation group
-        self.order.append(
+        self.order.insert(0, 
             DeploymentGroup(
                 name=choice.name,
                 kind="formation",

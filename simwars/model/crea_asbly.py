@@ -43,10 +43,16 @@ def crereturn(cre: str) -> Monster:
         return Monster.from_dict(inherit("HighElf", cre_dict))
 
 
-def test_team(team: set[Monster]) -> Monster:
+def test_team(team: set[Monster]) -> int:
     tval = 0
     for x in team:
         tval += x.value
+    return tval
+
+def test_dict_team(team: dict) -> int:
+    tval = 0
+    for x in team:
+        tval += cre_dict.get(x)["value"]*team[x]
     return tval
 
 
