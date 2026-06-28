@@ -16,7 +16,7 @@ from simwars.model.real_creatures import tier2
 
 TOTAL_VALUE = 1000000000000
 
-ENEMY_ARMY = {"MordorOrcSword": 0}
+ENEMY_ARMY = {"MordorOrcSword": 1}
 
 
 # -------------------------
@@ -94,7 +94,7 @@ if __name__ == "__main__":
     # TEAM UI
     # -------------------------
 
-    player_team, remaining = team_ui(tot_value=TOTAL_VALUE, tier2=tier2, current_team=None)
+    player_team, remaining = team_ui(tot_value=TOTAL_VALUE, tier2=tier2, current_team=None, new_try=False)
 
     if not player_team:
         print("No army selected.")
@@ -135,7 +135,7 @@ if __name__ == "__main__":
 
     show = input("Do you want to see your units? (y/n) ")
     if show == "y":
-        team_ui(tot_value=0, tier2=tier2, current_team=result[0])
+        team_ui(tot_value=0, tier2=tier2, current_team=result[0], new_try=False)
 
     team_dict = [x.to_dict() for x in player_team]
     with open(DATA_DIR / "saved_team.json", "w") as f:

@@ -305,6 +305,6 @@ class PlayerTeam:
             try:
                 final_battle(self.units)
             except Exception:
-                self.store_team(self.units)
+                self.store_team(set(self.units))
             self.store_team(self.units)
             sys.exit()

@@ -129,12 +129,12 @@ def namer(unit, print_text=True):
             print(f"{unit.base_name} has become {unit.display_name}")
 
     if unit.level == 24 and unit.name not in HEROES:
-        unit.name = unit.name + " " + random.choice(sirnames.get(remove_accents(unit.base_name), sirnames["GENERIC_NAMES"]))
+        unit.name = unit.name + " " + random.choice(sirnames.get(remove_accents(unit.base_name), sirnames["GENERIC_SURNAMES"]))
         unit.display_name = prefix[unit.level] + " " + unit.name
 
     if unit.level == 28:
         unit.display_name = (
-            prefix[unit.level] + " " + unit.name + " " + random.choice(titles.get(remove_accents(unit.base_name), titles["GENERIC_SIRNAMES"]))
+            prefix[unit.level] + " " + unit.name + " " + random.choice(titles.get(remove_accents(unit.base_name), titles["GENERIC_TITLES"]))
         )
 
     if unit.level == 35:
@@ -252,6 +252,7 @@ def level_up(unit, num_unit: int, print_text=True):
     unit.max_armor = unit.armor
     unit.max_accuracy = unit.accuracy
     unit.max_power = unit.power
+    unit.max_attacks = unit.attacks
 
 
 # -----------------------------
