@@ -71,7 +71,7 @@ def start_turn(
         attacker.attack_counter = 0
 
 def sleep_time(am: int):
-    time.sleep((40 / (am + 15)))
+    time.sleep((55 / (am + 15)))
 
 def unit_antis(at, de, dam):
 
@@ -483,7 +483,7 @@ def simulate_battle(
             war = False
 
         if sleep:
-            sleep_time(max(len(team1_full), len(team2_full)))
+            sleep_time(max(len(team1_full), len(team2_full))**0.8)
 
         summarize_round(battle.round_num, team1.units, team2.units, team1.dead, team2.dead, battle.damage_events, battle.round_logs)
 

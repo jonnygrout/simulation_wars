@@ -254,7 +254,7 @@ def assassinate_target(ctx:CombatContext):
     if random.random() < 0.2 + assassinate_level / 7:
         targets = [x for x in ctx.enemy_team if x.health > 0] if assassinate_level >= 3 else [x for x in ctx.enemy_front if x.health > 0]
         if targets:
-            ctx.target = max(targets, key=lambda u: (u.value * 1.2) / (u.health * u.armor * 0.8))
+            ctx.target = max(targets, key=lambda u: (u.value * 1.2) / (u.health * max(u.armor, 1) * 0.8))
 
 
 @on_attack("duelist")

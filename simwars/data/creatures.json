@@ -380,6 +380,31 @@
         "accuracy": 8,
         "final": false
     },
+    "Tuor": {
+        "aainherits": "Edain",
+        "name": "Tuor Lord of the House of the Wing",
+        "power": 13,
+        "attacks": 4,
+        "armor": 16,
+        "health": 53,
+        "abilities": {
+            "disengage": 2,
+            "formation_break": 2,
+            "double_strike": 3,
+            "chain_attack": 3,
+            "heal_elite": 1,
+            "inspire": 1,
+            "duelist": 2,
+            "stun": 1,
+            "focus": 2,
+            "warcry": 1,
+            "banner": 2,
+            "block": 1
+        },
+        "value": 38406,
+        "accuracy": 14,
+        "final": true
+    },
     "Turin": {
         "aainherits": "Edain",
         "name": "T\u00farin Turambar Lord of Dor-C\u00faarthol",
@@ -1180,15 +1205,18 @@
         "aainherits": "Elf",
         "name": "Eldar",
         "power": 10,
-        "armor": 15,
-        "health": 18,
+        "attacks": 3,
+        "armor": 14,
+        "health": 20,
         "abilities": {
+            "double_strike": 4,
+            "duelist": 2,
             "focus": 1,
-            "double_strike": 2,
-            "duelist": 1
+            "disengage": 1,
+            "stun": 1
         },
-        "value": 1072,
-        "accuracy": 8,
+        "value": 1477,
+        "accuracy": 11,
         "final": false
     },
     "HighElf": {
@@ -1199,6 +1227,168 @@
         "health": 16,
         "value": 57,
         "final": false
+    },
+    "HouseOfTheHammer": {
+        "aainherits": "Eldar",
+        "name": "Hammerman of the House of the Hammer",
+        "power": 12,
+        "attacks": 3,
+        "armor": 15,
+        "health": 21,
+        "abilities": {
+            "stun": 1,
+            "double_strike": 2,
+            "formation_break": 1,
+            "block": 2,
+            "shieldwall": 1
+        },
+        "value": 2718,
+        "damage_type": [
+            "smash"
+        ],
+        "tags": [
+            "axeman"
+        ],
+        "accuracy": 10,
+        "final": true
+    },
+    "Rog": {
+        "aainherits": "Eldar",
+        "name": "Rog, Lord of the House of the Hammer",
+        "power": 16,
+        "attacks": 4,
+        "armor": 17,
+        "health": 56,
+        "abilities": {
+            "stun": 2,
+            "double_strike": 3,
+            "formation_break": 3,
+            "warcry": 2,
+            "block": 2,
+            "shieldwall": 2,
+            "banner": 2
+        },
+        "value": 29921,
+        "accuracy": 11,
+        "damage_type": [
+            "smash"
+        ],
+        "tags": [
+            "axeman"
+        ],
+        "final": true
+    },
+    "HouseOfTheFountain": {
+        "aainherits": "Eldar",
+        "name": "Guard of the House of the Fountain",
+        "power": 11,
+        "attacks": 3,
+        "armor": 15,
+        "health": 22,
+        "abilities": {
+            "block": 1,
+            "focus": 1,
+            "slow": 1,
+            "inspire": 2,
+            "double_strike": 1.5,
+            "warcry": 1.5
+        },
+        "value": 2591,
+        "accuracy": 11,
+        "damage_type": "stab",
+        "tags": [
+            "spearman"
+        ],
+        "final": true
+    },
+    "Ecthelion": {
+        "aainherits": "Eldar",
+        "name": "Ecthelion, Lord of the House of the Fountain",
+        "power": 15,
+        "attacks": 4,
+        "armor": 17,
+        "health": 62,
+        "abilities": {
+            "shieldwall": 2,
+            "block": 2,
+            "focus": 2,
+            "slow": 2,
+            "double_strike": 2,
+            "duelist": 2.5,
+            "reincarnate": 1,
+            "formation_break": 2,
+            "warcry": 2,
+            "banner": 2
+        },
+        "value": 39109,
+        "accuracy": 13,
+        "damage_type": "stab",
+        "tags": [
+            "spearman"
+        ],
+        "final": true
+    },
+    "HouseOfTheSwallow": {
+        "aainherits": "Eldar",
+        "name": "Archer of the House of the Swallow",
+        "power": 10,
+        "attacks": 3,
+        "armor": 12,
+        "health": 15,
+        "abilities": {
+            "pierce": 2,
+            "hunter": 1,
+            "focus": 1,
+            "disengage": 1,
+            "double_strike": 1
+        },
+        "value": 1434,
+        "accuracy": 13,
+        "ranged": true,
+        "final": true
+    },
+    "Duilin": {
+        "aainherits": "Eldar",
+        "name": "Duilin, Lord of the House of the Swallow",
+        "power": 13,
+        "attacks": 4,
+        "armor": 16,
+        "health": 42,
+        "abilities": {
+            "pierce": 4,
+            "hunter": 2,
+            "focus": 2,
+            "chain_attack": 2,
+            "disengage": 2,
+            "banner": 2.5,
+            "reincarnate": 1
+        },
+        "value": 6314,
+        "accuracy": 14,
+        "ranged": true,
+        "final": true
+    },
+    "HouseOfTheWing": {
+        "aainherits": "Eldar",
+        "name": "Warrior of the House of the Wing",
+        "power": 12,
+        "attacks": 2,
+        "armor": 15,
+        "health": 24,
+        "abilities": {
+            "disengage": 2,
+            "focus": 1,
+            "formation_break": 1.5,
+            "shieldwall": 0.3,
+            "double_strike": 2,
+            "chain_attack": 1
+        },
+        "value": 2218,
+        "tags": [
+            "swordsman"
+        ],
+        "accuracy": 11.5,
+        "final": true
     },
     "Fingolfin": {
         "aainherits": "Eldar",
@@ -1303,19 +1493,6 @@
     "NoldorBlademaster": {
         "aainherits": "Eldar",
         "name": "Noldorin Blademaster",
-        "power": 10,
-        "attacks": 3,
-        "armor": 14,
-        "health": 20,
-        "abilities": {
-            "double_strike": 4,
-            "duelist": 2,
-            "focus": 1,
-            "disengage": 1,
-            "stun": 1
-        },
-        "value": 1477,
-        "accuracy": 11,
         "final": true
     },
     "Gil-galad": {
@@ -1645,22 +1822,21 @@
     "Balrog": {
         "aainherits": "BlackBeast",
         "name": "Balrog of Morgoth",
-        "power": 32,
-        "attacks": 3,
-        "armor": 21,
-        "health": 180,
+        "power": 19,
+        "attacks": 2,
+        "armor": 16,
+        "health": 70,
         "abilities": {
-            "fear": 4,
-            "terror": 3,
+            "fear": 3,
+            "terror": 2,
             "cleave": 2,
-            "splash": 3,
-            "formation_break": 5,
+            "splash": 1,
+            "formation_break": 4,
             "berserk": 2,
-            "dread": 4,
-            "warcry": 3
+            "dread": 3
         },
-        "value": 716698,
-        "accuracy": 14,
+        "value": 162449,
+        "accuracy": 10,
         "damage_type": "fire",
         "final": true
     },
@@ -2783,7 +2959,9 @@
         "value": 95,
         "accuracy": 4,
         "final": true,
-        "tags": ["swordsman"]
+        "tags": [
+            "swordsman"
+        ]
     },
     "Troops": {
         "aainherits": "Monster",

@@ -103,7 +103,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 10
+        trials = 13
         for i in range(trials):
             total += simulate_once(
                 unit_a,
@@ -122,7 +122,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
                     return avg
 
                 if abs(avg) < 0.08:
-                    trials = 15
+                    trials = 18
 
         result = total / trials
         SIM_CACHE[key] = result
@@ -137,7 +137,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(10):
+    for _ in range(13):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -248,13 +248,13 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
 
     baselines = [
         ("MordorOrcSword", 3000),
-        # ("HighElfSwords", 1500),
+        ("HighElfSwords", 1500),
         ("MountainDwarfAxe", 1500),
         ("HillTroll", 800),
         ("UrukHaiSpear", 1800),
         ("NumenoreanSword", 800),
         ("MordorOrcSword", 1800),
-        # ("EasterlingKataphrakt", 1500)
+        ("EasterlingKataphrakt", 1500)
     ]
 
     results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print)
@@ -286,4 +286,4 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     # print((sum(changes)/len(changes))-2.75)
 
 if __name__ == "__main__":
-    balence(["BaseWeak", "BaseTest", "BaseStrong", "BaseElite", "BaseGreat", "BaseLegendary"])
+    balence(["Tuor", "Balrog"])
