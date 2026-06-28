@@ -9,6 +9,11 @@
         "Bearer of the Dark Oath",
         "Commander of the Forsaken"
     ],
+    "Black Numenorean Champion": [
+        "Warden of the Black Host",
+        "Bearer of the Dark Oath",
+        "Champion of the Forsaken"
+    ],
     "Black Numenorean Dread Knight": [
         "Knight of Eternal Dread",
         "Breaker of Mortal Will",
@@ -28,7 +33,7 @@
     "Hurin Thalion Lord of Dor-lomin": [
         "Lord of Steadfast Will",
         "Breaker of Morgoth’s Curse",
-        "Last Stand of Dor-lómin"
+        "Last Stand of Dor-lomin"
     ],
     "Turin Turambar Lord of Dor-Cuarthol": [
         "Wielder of Doom’s Fate",
@@ -55,6 +60,11 @@
     "Dunedain Captain": [
         "Warden of the North Rangers",
         "Captain of the Hidden Path",
+        "Oathkeeper of Arnor"
+    ],
+    "Dunedain Champion": [
+        "Warden of the North Rangers",
+        "Champion of the Hidden Path",
         "Oathkeeper of Arnor"
     ],
     "Dunedain of Arnor": [
@@ -100,7 +110,7 @@
     "Fell Beast": [
         "Wing of the Dark Lord",
         "Terror of the Skies",
-        "Shadow of the Nazgûl"
+        "Shadow of the Nazgul"
     ],
     "Goblin Fanatic": [
         "Bearer of Burning Rage",
@@ -167,6 +177,11 @@
         "Master of the Desert Host",
         "Commander of the Black Sands"
     ],
+    "Haradrim Champion": [
+        "Warlord of the Southern Hosts",
+        "Master of the Desert Host",
+        "Commander of the Black Sands"
+    ],
     "Mumakil": [
         "Beast of the Endless War",
         "Titan of the Desert Front",
@@ -195,6 +210,11 @@
         "Hunter of Twilight Paths"
     ],
     "High Elven Captain": [
+        "Warden of the Elven Host",
+        "Commander of the Silver Army",
+        "Shield of the Eldar"
+    ],
+    "High Elven Champion": [
         "Warden of the Elven Host",
         "Commander of the Silver Army",
         "Shield of the Eldar"
@@ -274,6 +294,11 @@
         "Captain of Mordor’s Legions",
         "Warlord of the Ash Fields"
     ],
+    "Mordor Orc Champion": [
+        "Leader of the Black Host",
+        "Champion of Mordor’s Legions",
+        "Warlord of the Ash Fields"
+    ],
     "Mordor Orc Drummer": [
         "Beater of War Rhythms",
         "Caller of the Black March",
@@ -307,7 +332,7 @@
     ],
     "Khazad Hearthguard": [
         "Warden of the Stone Halls",
-        "Shield of Khazad-dûm",
+        "Shield of Khazad-dum",
         "Oathbound of the Deep Forge"
     ],
     "Mountain Dwarven Axeman": [
@@ -317,6 +342,11 @@
     ],
     "Mountain Dwarf Captain": [
         "Captain of the Iron Host",
+        "Warden of the Mountain Holds",
+        "Oathkeeper of the Deep Kin"
+    ],
+    "Mountain Dwarf Champion": [
+        "Champion of the Iron Host",
         "Warden of the Mountain Holds",
         "Oathkeeper of the Deep Kin"
     ],
@@ -348,7 +378,7 @@
     "Mountain Dwarf Crossbowman": [
         "Arrow of the Deep Forge",
         "Watcher of the Mountain Pass",
-        "Silent Shot of Khazad-dûm"
+        "Silent Shot of Khazad-dum"
     ],
     "Mountain Dwarf Shieldman": [
         "Wall of Stone and Steel",
@@ -405,6 +435,11 @@
         "Warden of Western Shores",
         "Lord of the Sea-kings"
     ],
+    "Numenorean Champion": [
+        "Champion of the Faithful",
+        "Warden of Western Shores",
+        "Lord of the Sea-kings"
+    ],
     "Numenorean Cavalry": [
         "Riders of the Western Host",
         "Storm of Numenor",
@@ -433,6 +468,12 @@
     ],
     "Rohirrim Captain": [
         "Captain of the Riddermark",
+        "Leader of the Horse Hosts",
+        "Warden of the Green Fields",
+        "Rider of the Storm"
+    ],
+    "Rohirrim Champion": [
+        "Champion of the Riddermark",
         "Leader of the Horse Hosts",
         "Warden of the Green Fields",
         "Rider of the Storm"
@@ -493,6 +534,11 @@
         "Warlord of Isengard",
         "Breaker of Enemy Lines"
     ],
+    "Uruk Hai Champion": [
+        "Champion of the Uruk Host",
+        "Warlord of Isengard",
+        "Breaker of Enemy Lines"
+    ],
     "Uruk Hai Crossbowman": [
         "Bolt of Isengard",
         "Silent Killer of Helm’s Deep",
@@ -533,6 +579,11 @@
         "Warden of the Burning Forge",
         "Commander of the Molten Kin"
     ],
+    "Volcano Dwarven Champion": [
+        "Champion of the Lava Host",
+        "Warden of the Burning Forge",
+        "Commander of the Molten Kin"
+    ],
     "Wood Elven Shadow Archer": [
         "Bearer of the Black Arrow",
         "Stalker of the Hidden Glades",
@@ -555,6 +606,11 @@
     ],
     "Wood Elven Captain": [
         "Captain of the Woodland Guard",
+        "Warden of the Green Host",
+        "Protector of the Deep Forest"
+    ],
+    "Wood Elven Champion": [
+        "Champion of the Woodland Guard",
         "Warden of the Green Host",
         "Protector of the Deep Forest"
     ],
@@ -613,10 +669,10 @@
         "Dread Shadow of the Ancient World",
         "Lord of Fire and Shadow"
     ],
-    "Black Guard of Barad-dûr": [
+    "Black Guard of Barad-dur": [
         "Watchers of the Dark Tower",
         "Oathkeepers of the Eye",
-        "Silent Blades of Barad-dûr"
+        "Silent Blades of Barad-dur"
     ],
     "Angmar Hexer": [
         "Curse of the Witch Realm",
@@ -658,7 +714,7 @@
     "The Unexpected Hero",
     "The Courageous Hobbit"
 ],
-"Took Archer": [
+"Took Yeomen": [
     "Sharpest Eye in the Shire",
     "Arrow of the Green Fields",
     "Marksman of Tuckborough",
@@ -668,7 +724,7 @@
     "Defender of the Hedgerows",
     "The Sure-Handed"
 ],
-"Bullroarer Took": [
+"Bandobras Bullroarer Took": [
     "Hero of Greenfields",
     "Terror of the Goblin Host",
     "Greatest of the Tooks",
@@ -678,80 +734,251 @@
     "Champion of Greenfields",
     "The Roaring Took"
 ],
-"Prince Imrahil": [
+"Prince Imrahil of Dol Amroth": [
     "Prince of Dol Amroth",
     "Lord of the Swan Knights",
     "Guardian of Belfalas",
-    "Heir of Númenor's Grace",
+    "Heir of Numenor's Grace",
     "Captain of the Silver Host",
     "Defender of the Southern Fiefs",
     "Lord of the White Haven",
     "The Swan Prince"
 ],
-"Bard": [
+"Bard the Bowman": [
     "King of Dale",
-    "Slayer of Smoug"
+    "Slayer of Smoug",
+    "Hope of the Lake-men"
 ],
-    "GENERIC_TITLES": [
-        "Defender of the Realm",
-        "Guardian of Ancient Ways",
-        "Keeper of Forgotten Oaths",
-        "Warden of the North",
-        "Champion of the Free Peoples",
-        "Bearer of the Last Hope",
-        "Hammer of the Enemy",
-        "Shield of the Innocent",
-        "Sword of the West",
-        "Watcher of the Wilds",
-        "Protector of the Weak",
-        "Scourge of Dark Legions",
-        "Breaker of Sieges",
-        "Conqueror of a Hundred Battles",
-        "Hero of the Elder Days",
-        "Master of the Battlefield",
-        "Lord of Unyielding Courage",
-        "Guardian of the Mountain Pass",
-        "Voice of the Warhorn",
-        "Keeper of the Golden Banner",
-        "Hunter of Monstrous Things",
-        "Terror of the Enemy Host",
-        "Champion of the High King",
-        "Warden of the Hidden Vale",
-        "Bearer of the Ancient Standard",
-        "Lord of the Iron Hills",
-        "Sentinel of the Last Fortress",
-        "Protector of the White City",
-        "Master of Steel and Stone",
-        "Guardian of the King's Road",
-        "Lord of the High Peaks",
-        "Warden of the Deep Places",
-        "Slayer of Giants",
-        "Vanquisher of Dragons",
-        "Keeper of Sacred Trusts",
-        "Master of a Thousand Victories",
-        "Breaker of Dark Sorceries",
-        "Shield Against the Shadow",
-        "Harbinger of Triumph",
-        "Champion of Forgotten Kingdoms",
-        "Lord of the Endless March",
-        "Guardian of the Northern Frontier",
-        "The Unbroken",
-        "The Fearless",
-        "The Resolute",
-        "The Ever-Vigilant",
-        "The Indomitable",
-        "The Lion of Battle",
-        "The Last Bastion",
-        "The Storm of War",
-        "The Ancient Guardian",
-        "The Undying Hero",
-        "The Iron Warden",
-        "The Mountain King",
-        "The Eternal Watcher",
-        "The Flame of Hope",
-        "The Last Defender",
-        "The Banner Unfallen",
-        "The Sword Unbroken",
-        "The Shield Unyielding"
-    ]
+"Black Numenorean Axeman": [
+    "Executioner of the Dark Tower",
+    "Cleaver of the Faithful",
+    "The Black Reaver",
+    "Bearer of the Cruel Axe",
+    "Terror of the West",
+    "Servant of the Nameless Lord",
+    "The Doom-Hewn",
+    "Slayer Beneath the Shadow"
+],
+"Tuor Lord of the House of the Wing": [
+    "Bearer of Ulmo's Message",
+    "Father of Eärendil",
+    "Lord of the Wing",
+    "The Sea-Chosen",
+    "Hope of Gondolin",
+    "The Doom-Bearer",
+    "Friend of the Vala",
+    "The Last Messenger"
+],
+"Gondorian Shieldman": [
+    "Wall of Minas Tirith",
+    "Guardian of the White City",
+    "Shield of Gondor",
+    "Defender of the Rammas",
+    "The Unbroken Wall",
+    "Watcher of the Seventh Gate",
+    "Protector of the Realm",
+    "Bearer of the White Tree"
+],
+"Numenorean Shieldman": [
+    "Guardian of Westernesse",
+    "Shield of the Sea-Kings",
+    "Faithful of Elendil",
+    "Keeper of the Ancient Oath",
+    "The Sea-Wall",
+    "Protector of Numenor",
+    "Warden of the Faithful",
+    "The King's Shield"
+],
+"The Watcher in the Water": [
+    "Terror Beneath the Lake",
+    "Keeper of the West-gate",
+    "The Nameless Horror",
+    "The Many-Tentacled",
+    "Lurker of the Depths",
+    "The Ancient Hunger",
+    "Shadow Beneath the Water",
+    "Devourer of the Unwary"
+],
+"Beorn Skinchanger": [
+    "Master of Bears",
+    "Guardian of the Carrock",
+    "The Skinchanger",
+    "Friend of the Wild",
+    "Wrath of the Anduin",
+    "The Honey-Eater",
+    "Protector of the Vales",
+    "The Great Bear"
+],
+"Hammerman of the House of the Hammer": [
+    "Breaker of Iron",
+    "Champion of the Hammer",
+    "Guardian of the Deep Halls",
+    "The Mountain's Strength",
+    "Forged in Fire",
+    "The Stone-Handed",
+    "Defender of Gondolin",
+    "The Iron Hammer"
+],
+"Rog Lord of the House of the Hammer": [
+    "Lord of the Hammer",
+    "Greatest Smith of Gondolin",
+    "The Iron Champion",
+    "Breaker of Dragons",
+    "Master of the Forge",
+    "The Mountain Lord",
+    "Hammer of the Hidden City",
+    "The Unbent"
+],
+"Guard of the House of the Fountain": [
+    "Guardian of the King's Fountain",
+    "Keeper of the Silver Waters",
+    "Shield of Turgon",
+    "Defender of Gondolin",
+    "The Bright Shield",
+    "Sentinel of the Fountain",
+    "Protector of the White Courts",
+    "The Fountain Guard"
+],
+"Ecthelion Lord of the House of the Fountain": [
+    "Slayer of Gothmog",
+    "Lord of the Fountain",
+    "Brightest of Gondolin",
+    "Champion of Turgon",
+    "The Silver Helm",
+    "Guardian of the White King",
+    "The Fountain Lord",
+    "The Dragon's Bane"
+],
+"Archer of the House of the Swallow": [
+    "Swift Arrow of Gondolin",
+    "The Sky-Hunter",
+    "Watcher of the Northern Plain",
+    "Defender of the Hidden City",
+    "The Wind's Arrow",
+    "Marksman of the Swallow",
+    "The Feathered Bow",
+    "Arrow of Turgon"
+],
+"Duilin Lord of the House of the Swallow": [
+    "Lord of the Swallow",
+    "Greatest Archer of Gondolin",
+    "Master of the Longbow",
+    "The Swift Feather",
+    "Captain of the Swallows",
+    "Arrow of the Hidden City",
+    "The Wind-Lord",
+    "Hunter of Dragons"
+],
+"Warrior of the House of the Wing": [
+    "Guardian of the High Walls",
+    "Warrior of Tuor",
+    "Defender of Gondolin",
+    "The Sky-Blade",
+    "Champion of the Wing",
+    "Protector of the Hidden City",
+    "The Winged Warrior",
+    "The High Sentinel"
+],
+"Uruk Hai Shieldman": [
+    "Wall of Isengard",
+    "Shield of the White Hand",
+    "The Iron Wall",
+    "Guardian of Orthanc",
+    "Breaker of Men",
+    "The Grim Defender",
+    "Bearer of the White Hand",
+    "The Black Shield"
+],
+"Rhun Axeman": [
+    "Reaver of the East",
+    "Champion of Rhun",
+    "The Bronze Axe",
+    "The Eastern Reaper",
+    "Slayer of the West",
+    "The Desert Storm",
+    "The Blood Axe",
+    "The Red Cleaver"
+],
+"Rhun Shieldman": [
+    "Guardian of Rhun",
+    "Shield of the East",
+    "Protector of the Wainriders",
+    "The Bronze Wall",
+    "The Eastern Guard",
+    "Keeper of the Caravan",
+    "Defender of the Inland Sea",
+    "The Red Shield"
+],
+"Rhun Crossbowman": [
+    "Marksman of the East",
+    "The Red Bolt",
+    "Hunter of the Plains",
+    "The Far Shooter",
+    "Death from Afar",
+    "Keeper of the Caravan Roads",
+    "The Bronze Bolt",
+    "The Eastern Eye"
+],
+"GENERIC_TITLES": [
+    "Defender of the Realm",
+    "Guardian of Ancient Ways",
+    "Keeper of Forgotten Oaths",
+    "Warden of the North",
+    "Champion of the Free Peoples",
+    "Bearer of the Last Hope",
+    "Hammer of the Enemy",
+    "Shield of the Innocent",
+    "Sword of the West",
+    "Watcher of the Wilds",
+    "Protector of the Weak",
+    "Scourge of Dark Legions",
+    "Breaker of Sieges",
+    "Conqueror of a Hundred Battles",
+    "Hero of the Elder Days",
+    "Master of the Battlefield",
+    "Lord of Unyielding Courage",
+    "Guardian of the Mountain Pass",
+    "Voice of the Warhorn",
+    "Keeper of the Golden Banner",
+    "Hunter of Monstrous Things",
+    "Terror of the Enemy Host",
+    "Champion of the High King",
+    "Warden of the Hidden Vale",
+    "Bearer of the Ancient Standard",
+    "Lord of the Iron Hills",
+    "Sentinel of the Last Fortress",
+    "Protector of the White City",
+    "Master of Steel and Stone",
+    "Guardian of the King's Road",
+    "Lord of the High Peaks",
+    "Warden of the Deep Places",
+    "Slayer of Giants",
+    "Vanquisher of Dragons",
+    "Keeper of Sacred Trusts",
+    "Master of a Thousand Victories",
+    "Breaker of Dark Sorceries",
+    "Shield Against the Shadow",
+    "Harbinger of Triumph",
+    "Champion of Forgotten Kingdoms",
+    "Lord of the Endless March",
+    "Guardian of the Northern Frontier",
+    "The Unbroken",
+    "The Fearless",
+    "The Resolute",
+    "The Ever-Vigilant",
+    "The Indomitable",
+    "The Lion of Battle",
+    "The Last Bastion",
+    "The Storm of War",
+    "The Ancient Guardian",
+    "The Undying Hero",
+    "The Iron Warden",
+    "The Mountain King",
+    "The Eternal Watcher",
+    "The Flame of Hope",
+    "The Last Defender",
+    "The Banner Unfallen",
+    "The Sword Unbroken",
+    "The Shield Unyielding"
+]
 }

@@ -330,7 +330,7 @@ def Helms_Deep(side, team=None):
     "UrukHaiSword": 4200,
     "UrukHaiSpear": 3000,
     "UrukHaiCrossbow": 1500,
-    "UrukHaiVangaurd": 700,
+    "UrukHaiVanguard": 700,
     "UrukHaiBerserker": 300,
     "UrukHaiChampion": 120,
     "UrukHaiCaptain": 40,

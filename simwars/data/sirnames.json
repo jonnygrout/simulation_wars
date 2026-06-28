@@ -9,6 +9,11 @@
         "Dreadwarden",
         "Blacklord"
     ],
+    "Black Numenorean Champion": [
+        "Oathwarden",
+        "Dreadwarden",
+        "Blacklord"
+    ],
     "Black Numenorean Dread Knight": [
         "Doomblade",
         "Terrorblade",
@@ -49,6 +54,11 @@
         "Stalkerbow"
     ],
     "Dunedain Captain": [
+        "Northwarden",
+        "Rangerwarden",
+        "Watchwarden"
+    ],
+    "Dunedain Champion": [
         "Northwarden",
         "Rangerwarden",
         "Watchwarden"
@@ -158,6 +168,11 @@
         "Sunlord",
         "Warlord"
     ],
+    "Haradrim Champion": [
+        "Sandlord",
+        "Sunlord",
+        "Warlord"
+    ],
     "Mumakil": [
         "Colossusbreaker",
         "Sandbreaker",
@@ -184,6 +199,11 @@
         "Moonbow"
     ],
     "High Elven Captain": [
+        "Starwarden",
+        "Silverwarden",
+        "Lightwarden"
+    ],
+    "High Elven Champion": [
         "Starwarden",
         "Silverwarden",
         "Lightwarden"
@@ -265,6 +285,11 @@
         "Grimlord",
         "Ironwarden"
     ],
+    "Mordor Orc Champion": [
+        "Warboss",
+        "Grimlord",
+        "Ironwarden"
+    ],
     "Mordor Orc Drummer": [
         "Wardrum",
         "Battlecaller",
@@ -306,6 +331,11 @@
         "Iron Kin"
     ],
     "Mountain Dwarf Captain": [
+        "Stonewarden",
+        "Ironwarden",
+        "Khazadlord"
+    ],
+    "Mountain Dwarf Champion": [
         "Stonewarden",
         "Ironwarden",
         "Khazadlord"
@@ -375,6 +405,11 @@
         "Royalwarden",
         "Seawarden"
     ],
+    "Numenorean Champion": [
+        "Oathwarden",
+        "Royalwarden",
+        "Seawarden"
+    ],
     "Numenorean Cavalry": [
         "Oathrider",
         "Searider",
@@ -401,6 +436,11 @@
         "Steedkin"
     ],
     "Rohirrim Captain": [
+        "Riderlord",
+        "Horsewarden",
+        "Stormrider"
+    ],
+    "Rohirrim Champion": [
         "Riderlord",
         "Horsewarden",
         "Stormrider"
@@ -461,6 +501,11 @@
         "Warwarden",
         "Ironwarden"
     ],
+    "Uruk Hai Champion": [
+        "Uruklord",
+        "Warwarden",
+        "Ironwarden"
+    ],
     "Uruk Hai Crossbowman": [
         "Siegebow",
         "Ironbow",
@@ -501,6 +546,11 @@
         "Ashwarden",
         "Magmawarden"
     ],
+    "Volcano Dwarven Champion": [
+        "Emberwarden",
+        "Ashwarden",
+        "Magmawarden"
+    ],
     "Wood Elven Shadow Archer": [
         "Darkbow",
         "Moonbow",
@@ -522,6 +572,11 @@
         "Wildking"
     ],
     "Wood Elven Captain": [
+        "Forestwarden",
+        "Leafwarden",
+        "Wildwarden"
+    ],
+    "Wood Elven Champion": [
         "Forestwarden",
         "Leafwarden",
         "Wildwarden"
@@ -581,7 +636,7 @@
         "Doomflame",
         "Shadowfire"
     ],
-    "Black Guard of Barad-dûr": [
+    "Black Guard of Barad-dur": [
         "Dreadguard",
         "Oathbound",
         "Darksentinel"
@@ -632,7 +687,7 @@
         "Earthshaker",
         "Boulderstride"
     ],
-    "Beorn": [
+    "Beorn Skinchanger": [
     "Bearclaw",
     "Oakhide",
     "Stormfur",
@@ -652,7 +707,7 @@
     "Fairbairn",
     "Whitfoot"
 ],
-"Took Archer": [
+"Took Yeomen": [
     "Longbarrel",
     "Swiftfoot",
     "Appleby",
@@ -662,7 +717,7 @@
     "Brownlock",
     "Greenbottle"
 ],
-"Bullroarer Took": [
+"Bandobras Bullroarer Took": [
     "Clubfoot",
     "Orc-Bane",
     "Hammerfist",
@@ -672,7 +727,7 @@
     "Longarm",
     "Battleborn"
 ],
-"Prince Imrahil": [
+"Prince Imrahil of Dol Amroth": [
     "Silver Swan",
     "Star of Belfalas",
     "Sea-Lord",
@@ -682,9 +737,89 @@
     "White Mantle",
     "Silverheart"
 ],
-"Bard": [
+"Bard the Bowman": [
     "Dragonslayer",
     "Blackarrow"
+],
+"Black Numenorean Axeman": [
+    "Doomcleaver",
+    "Blackaxe",
+    "Ironhewer"
+],
+"Tuor Lord of the House of the Wing": [
+    "Seahelm",
+    "Foebane",
+    "Starborn"
+],
+"Gondorian Shieldman": [
+    "Stonewall",
+    "Shieldbearer",
+    "Whitewall"
+],
+"Numenorean Shieldman": [
+    "Seawarden",
+    "Waveguard",
+    "Faithshield"
+],
+"The Watcher in the Water": [
+    "Deepmaw",
+    "Blackdepth",
+    "Tentaclash"
+],
+"Hammerman of the House of the Hammer": [
+    "Stonehammer",
+    "Ironmaul",
+    "Deephammer"
+],
+"Rog Lord of the House of the Hammer": [
+    "Hammerlord",
+    "Ironfist",
+    "Stonebreaker"
+],
+"Guard of the House of the Fountain": [
+    "Silverguard",
+    "Fountainwarden",
+    "Brightshield"
+],
+"Ecthelion Lord of the House of the Fountain": [
+    "Silverhelm",
+    "Fountainlord",
+    "Brightspear"
+],
+"Archer of the House of the Swallow": [
+    "Swiftflight",
+    "Skyshot",
+    "Windfeather"
+],
+"Duilin Lord of the House of the Swallow": [
+    "Swallowwing",
+    "Skyhunter",
+    "Windarrow"
+],
+"Warrior of the House of the Wing": [
+    "Wingblade",
+    "Skywarden",
+    "Windrunner"
+],
+"Uruk Hai Shieldman": [
+    "Ironhide",
+    "Skullshield",
+    "Grimwall"
+],
+"Rhun Axeman": [
+    "Redaxe",
+    "Bronzecleaver",
+    "Eastcleaver"
+],
+"Rhun Shieldman": [
+    "Redshield",
+    "Bronzewall",
+    "Eastwarden"
+],
+"Rhun Crossbowman": [
+    "Farshot",
+    "Redbolt",
+    "Easteye"
 ],
     "GENERIC_SURNAMES": [
         "Ironfist", "Stoneheart", "Oakenshield", "Wolfbane",

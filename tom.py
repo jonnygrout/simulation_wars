@@ -7,7 +7,12 @@ from chat_test import balence
 import random
 import math
 from simwars.campaign.gamestages import gamestages
+import unicodedata
 
+with open(DATA_DIR / "sirnames.json") as cre_file:
+    sirnames = json.load(cre_file)
+with open(DATA_DIR / "titles.json") as cre_file:
+    titles = json.load(cre_file)
 all_used = {
     unit
     for game in gamestages.values()
@@ -26,8 +31,21 @@ region_order = [
     (9, "Gondolin"),
     (10, "Mordor"),
 ]
+def remove_accents(text):
+    normalized = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in normalized if not unicodedata.combining(c))
 not_used = [x for x in cre_dict if cre_dict[x]["final"] is True and cre_dict[x]["aainherits"] not in [False, "Base"] and x not in all_used]
-for numb, region in region_order:
-    game = gamestages[region]
-    for stage_number, stage in enumerate(game["stages"]):
-        print(f"{region} stage {stage_number+1}: {test_dict_team(stage)}")
+# for numb, region in region_order:
+#     game = gamestages[region]
+#     for stage_number, stage in enumerate(game["stages"]):
+#         print(f"{region} stage {stage_number+1}: {test_dict_team(stage)}")
+no_titles = [remove_accents(cre_dict[x]["name"]) for x in cre_dict if remove_accents(cre_dict[x]["name"]) not in titles and cre_dict[x]["final"]]
+no_sirnames = [remove_accents(cre_dict[x]["name"]) for x in cre_dict if remove_accents(cre_dict[x]["name"]) not in sirnames and cre_dict[x]["final"]]
+def remove_extra(lst):
+    return [x for x in lst if not (any(True for word in ["base", "monster", "meteor"] if word in x.lower()))]
+no_titles = remove_extra(no_titles)
+no_sirnames = remove_extra(no_sirnames)
+print("Missing Titles:", end="")
+print(no_titles)
+print("\n\nMissing Sirnames:", end="")
+print(no_sirnames)

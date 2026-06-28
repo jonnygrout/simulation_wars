@@ -401,7 +401,7 @@
             "banner": 2,
             "block": 1
         },
-        "value": 32495,
+        "value": 38406,
         "accuracy": 14,
         "final": true
     },
@@ -809,6 +809,24 @@
         "accuracy": 8,
         "final": false,
         "ranged": false
+    },
+    "WactcherOfTheWaters": {
+        "aainherits": "WildBeasts",
+        "name": "The Watcher in the Water",
+        "power": 11,
+        "attacks": 6,
+        "armor": 8,
+        "health": 42,
+        "abilities": {
+            "assassinate": 1,
+            "berserk": 2,
+            "cripple": 1,
+            "fear": 1,
+            "stun": 2
+        },
+        "value": 9012,
+        "accuracy": 7,
+        "final": true
     },
     "Beorn": {
         "aainherits": "WildBeasts",
@@ -1243,14 +1261,18 @@
             "shieldwall": 1
         },
         "value": 2718,
-        "damage_type": ["smash"],
-        "tags": ["axeman"],
+        "damage_type": [
+            "smash"
+        ],
+        "tags": [
+            "axeman"
+        ],
         "accuracy": 10,
         "final": true
     },
     "Rog": {
         "aainherits": "Eldar",
-        "name": "Rog, Lord of the House of the Hammer",
+        "name": "Rog Lord of the House of the Hammer",
         "power": 16,
         "attacks": 4,
         "armor": 17,
@@ -1266,8 +1288,12 @@
         },
         "value": 29921,
         "accuracy": 11,
-        "damage_type": ["smash"],
-        "tags": ["axeman"],
+        "damage_type": [
+            "smash"
+        ],
+        "tags": [
+            "axeman"
+        ],
         "final": true
     },
     "HouseOfTheFountain": {
@@ -1288,12 +1314,14 @@
         "value": 2591,
         "accuracy": 11,
         "damage_type": "stab",
-        "tags": ["spearman"],
+        "tags": [
+            "spearman"
+        ],
         "final": true
     },
     "Ecthelion": {
         "aainherits": "Eldar",
-        "name": "Ecthelion, Lord of the House of the Fountain",
+        "name": "Ecthelion Lord of the House of the Fountain",
         "power": 15,
         "attacks": 4,
         "armor": 17,
@@ -1313,7 +1341,9 @@
         "value": 39109,
         "accuracy": 13,
         "damage_type": "stab",
-        "tags": ["spearman"],
+        "tags": [
+            "spearman"
+        ],
         "final": true
     },
     "HouseOfTheSwallow": {
@@ -1337,7 +1367,7 @@
     },
     "Duilin": {
         "aainherits": "Eldar",
-        "name": "Duilin, Lord of the House of the Swallow",
+        "name": "Duilin Lord of the House of the Swallow",
         "power": 13,
         "attacks": 4,
         "armor": 16,
@@ -1372,7 +1402,9 @@
             "chain_attack": 1
         },
         "value": 2218,
-        "tags": ["swordsman"],
+        "tags": [
+            "swordsman"
+        ],
         "accuracy": 11.5,
         "final": true
     },
@@ -1821,7 +1853,7 @@
             "berserk": 2,
             "dread": 3
         },
-        "value": 209838,
+        "value": 162449,
         "accuracy": 10,
         "damage_type": "fire",
         "final": true
@@ -2229,9 +2261,9 @@
         "accuracy": 5,
         "final": true
     },
-    "UrukHaiVangaurd": {
+    "UrukHaiVanguard": {
         "aainherits": "UrukHai",
-        "name": "Uruk Hai Pikeman Vangaurd",
+        "name": "Uruk Hai Pikeman Vanguard",
         "power": 9,
         "armor": 13,
         "health": 18,

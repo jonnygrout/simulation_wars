@@ -810,6 +810,24 @@
         "final": false,
         "ranged": false
     },
+    "WactcherOfTheWaters": {
+        "aainherits": "WildBeasts",
+        "name": "The Watcher in the Water",
+        "power": 11,
+        "attacks": 6,
+        "armor": 8,
+        "health": 42,
+        "abilities": {
+            "assassinate": 1,
+            "berserk": 2,
+            "cripple": 1,
+            "fear": 1,
+            "stun": 2
+        },
+        "value": 3281,
+        "accuracy": 7,
+        "final": true
+    },
     "Beorn": {
         "aainherits": "WildBeasts",
         "name": "Beorn Skinchanger",
@@ -1254,7 +1272,7 @@
     },
     "Rog": {
         "aainherits": "Eldar",
-        "name": "Rog, Lord of the House of the Hammer",
+        "name": "Rog Lord of the House of the Hammer",
         "power": 16,
         "attacks": 4,
         "armor": 17,
@@ -1303,7 +1321,7 @@
     },
     "Ecthelion": {
         "aainherits": "Eldar",
-        "name": "Ecthelion, Lord of the House of the Fountain",
+        "name": "Ecthelion Lord of the House of the Fountain",
         "power": 15,
         "attacks": 4,
         "armor": 17,
@@ -1349,7 +1367,7 @@
     },
     "Duilin": {
         "aainherits": "Eldar",
-        "name": "Duilin, Lord of the House of the Swallow",
+        "name": "Duilin Lord of the House of the Swallow",
         "power": 13,
         "attacks": 4,
         "armor": 16,
@@ -2243,9 +2261,9 @@
         "accuracy": 5,
         "final": true
     },
-    "UrukHaiVangaurd": {
+    "UrukHaiVanguard": {
         "aainherits": "UrukHai",
-        "name": "Uruk Hai Pikeman Vangaurd",
+        "name": "Uruk Hai Pikeman Vanguard",
         "power": 9,
         "armor": 13,
         "health": 18,

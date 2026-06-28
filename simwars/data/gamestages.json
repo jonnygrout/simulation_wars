@@ -95,8 +95,8 @@
     "stages":
 [
     {"UrukHaiShield":20, "UrukHaiSpear":25, "UrukHaiSword":15},
-    {"UrukHaiSpear":35, "UrukHaiCrossbow":15, "UrukHaiShield":50, "UrukHaiWarg":15, "UrukHaiBerserker":10, "UrukHaiVangaurd": 10, "UrukHaiSword":40},
-    {"OlogHai":5, "UrukHaiSpear":50, "UrukHaiSword":110, "UrukHaiCaptain":5, "UrukHaiCrossbow":25, "UrukHaiWarg":25, "UrukHaiBerserker":30, "Saruman":1, "UrukHaiChampion": 5, "UrukHaiVangaurd": 25, "IsengardBallista": 2},
+    {"UrukHaiSpear":35, "UrukHaiCrossbow":15, "UrukHaiShield":50, "UrukHaiWarg":15, "UrukHaiBerserker":10, "UrukHaiVanguard": 10, "UrukHaiSword":40},
+    {"OlogHai":5, "UrukHaiSpear":50, "UrukHaiSword":110, "UrukHaiCaptain":5, "UrukHaiCrossbow":25, "UrukHaiWarg":25, "UrukHaiBerserker":30, "Saruman":1, "UrukHaiChampion": 5, "UrukHaiVanguard": 25, "IsengardBallista": 2},
     {
     "UrukHaiCaptain":20,
     "UrukHaiShield":250,
@@ -107,7 +107,7 @@
     "OlogHai":20,
     "Saruman":2,
     "UrukHaiChampion":15,
-    "UrukHaiVangaurd":120,
+    "UrukHaiVanguard":120,
     "IsengardBallista":15
     }
 ],
