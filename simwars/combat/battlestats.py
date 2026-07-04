@@ -121,6 +121,7 @@ def stats(
         high_tables(winteam, winteamf)
         print("")
         high_tables(loseteam, loseteam, dead=True)
+        print("")
 
 def battle_score(units, total_damage, total_value, total_health):
 

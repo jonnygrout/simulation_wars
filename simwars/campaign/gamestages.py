@@ -20,6 +20,8 @@ def run_stage(stage_func, fight_dict, team, forbidden=None):
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
+    reward = roundval(enemy_team, 0.2-((team.difficulty-1)/30))
+    amount = reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10), return_number=True)
 
     if team.surprised and len(team.units) >= 3:
         input("You were taken by surprise while resting, and your army was disorganized, some charging, others hanging back.")
@@ -56,11 +58,13 @@ def run_stage(stage_func, fight_dict, team, forbidden=None):
         team.units, remaining_enemy, team.gold, _trash = result
 
     # reward
-    reward = roundval(enemy_team, 0.2-((team.difficulty-1)/30))
-
+    
+    for unit in team.units:
+        if unit.health > 0:
+            unit.gain_xp(amount, len([x for x in team.units if x.name == unit.base_name]))
     team.reward(reward, forbidden)
 
-    reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10))
+    
 
 
 def roundval(team, mult):

@@ -12,7 +12,7 @@ from simwars.model.nations import GOOD, EVIL, NEUTRAL
 powerful_aligned_units = {'BlackBeast': ['Balrog', 'DragonOfTheNorth'], 'BlackNumenorean': ['BlackGuard', 'BlackNumenoreanChampion'], 'Dunedain': ['Aragorn', 'DunedainChampion'], 'Edain': ['Turin', 'Hurin'], 'Eldar': ['Fingolfin', 'Elrond'], 'Ents': ['EntCaptain', 'Ent'], 'Eorlingas': ['HelmHammerhand', 'Eorl'], 'Goblin': ['GoblinBow', 'GoblinCaptain'], 'Gondorian': ['Boromir', 'Trebuchet'], 'HighElf': ['Gil-galad', 'HighElfChampion'], 'Hobbits': ['BandobrasTook', 'TookBow'], 'Meteors': ['Meteor'], 'MordorOrc': ['Gothmog', 'Grond'], 'MountainDwarf': ['Durin', 'ThorinOakenshield'], 'Numenorean': ['NumenoreanCaptain', 'NumenoreanChampion'], 'Ringwraith': ['RingwraithCaptain', 'NazgulMounted'], 'Southrons': ['HaradrimMumakil', 'EasterlingKataphrakt'], 'Troll': ['TrollCaptain', 'OlogHai'], 'UrukHai': ['IsengardBallista', 'UrukHaiWarg'], 'VolcanoDwarf': ['VolcanoDwarfChampion', 'DwarvenFlamecaster'], 'WildBeasts': ['Beorn', 'GreatEagle'], 'Wizard': ['Gandalf', 'Saruman'], 'WoodElf': ['WoodElfShadowArcher', 'LegolasGreenleaf']}
 buffs_dict = {"Buff Armor": 1000, "Sharpen Weapons": 1000}
 
-def battle(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
+def battle(stage_func, fight_dict, team:PlayerTeam):
     """
     - Generate an enemy army.
     - Run the battle.
@@ -20,11 +20,11 @@ def battle(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
     - Gain normal XP.
     - Increase tension.
     """
-    if forbidden is None:
-        forbidden = []
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
+    reward = roundval(enemy_team, 0.2-((team.difficulty-1)/30))
+    amount = reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10), return_number=True)
 
     if team.surprised and len(team.units) >= 3:
         input("You were taken by surprise while resting, and your army was disorganized, some charging, others hanging back.")
@@ -39,7 +39,7 @@ def battle(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
                 round(team.gold),
                 remaining_enemy,
                 0,
-                forbidden=forbidden,
+                forbidden=team.forbidden,
                 xp=1,
                 narration=True,
                 nation=team.nation,
@@ -61,21 +61,21 @@ def battle(stage_func, fight_dict, team:PlayerTeam, forbidden=None):
         team.units, remaining_enemy, team.gold, _trash = result
 
     # reward
-    reward = roundval(enemy_team, 0.2-((team.difficulty-1)/30))
+    
 
-    team.reward(reward, forbidden, spend=False)
+    team.reward(reward, team.forbidden, spend=False)
+    for unit in team.units:
+        if unit.health > 0:
+            unit.gain_xp(amount, len([x for x in team.units if x.name == unit.base_name]))
 
-    reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10))
 
-
-
-def shop(team:PlayerTeam, forbidden):
+def shop(team:PlayerTeam):
     """
     - Recruit new units.
     - Upgrade existing units.
     - Buy consumables.
     """
-    team.spend_gold([x for x in tier2 if x not in forbidden])
+    team.spend_gold([x for x in tier2 if x not in team.forbidden])
 
 
 
@@ -94,7 +94,7 @@ def relic(team:PlayerTeam, region_number, possible_items):
             team.add_item(item, unit)
 
 
-def boss(player, boss_unit):
+def boss(team, boss_unit):
     """
     - Fight a legendary enemy.
     - Enemy has elite followers.
@@ -102,7 +102,28 @@ def boss(player, boss_unit):
     - Rare relic possible.
     - Large gold reward.
     """
-    pass
+    team.units, boss_unit, team.gold, _trash = battlesetup(
+            team.units,
+            0,
+            boss_unit,
+            0,
+            forbidden=team.forbidden,
+            xp=2,
+            narration=True,
+            nation=team.nation,
+            want_gold=True,
+            extended_stats=True,
+            team1_formation_bonus=team.formation,
+            total_team_army_bonus=True)
+    
+    if team.units:
+
+        # reward
+        reward = roundval(boss_unit, 0.2-((team.difficulty-1)/30))
+
+        team.reward(reward, team.forbidden, spend=False)
+
+        reward_xp(team.units, boss_unit, 1-((team.difficulty-1)/10))
 
 
 def rest_stop(team:PlayerTeam):

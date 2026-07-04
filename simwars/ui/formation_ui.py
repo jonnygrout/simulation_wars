@@ -214,11 +214,8 @@ class DeploymentScreen(Screen):
             item.data = choice
             listview.append(item)
 
-        # ✅ IMPORTANT: auto-highlight first item
-        if listview.children:
-            listview.index = 0
 
-    def on_list_view_highlighted(self, event: ListView.Highlighted):
+    def on_list_view_selected(self, event: ListView.Selected):
 
         if event.item is None:
             return
@@ -449,6 +446,8 @@ class DeploymentScreen(Screen):
                 text = f"⭐ {group.name.replace('_',' ').title()} ({len(group.units)})"
 
             item = ListItem(Label(text))
+            item.disabled = False
+            item.can_focus = True
             item.group = group
 
             listview.append(item)

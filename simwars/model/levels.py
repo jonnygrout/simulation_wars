@@ -1,11 +1,11 @@
 import simwars.data.abilities_powerfulness as app
 import random
 import simwars.model.ability_progression as ap
-from simwars.ui.pick_abilities import pick_abilities
 from simwars.paths import DATA_DIR
 import json
 import copy
 import unicodedata
+from simwars.ui.abilities_ui import AbilityPicker
 
 def remove_accents(text):
     normalized = unicodedata.normalize("NFKD", text)
@@ -89,6 +89,7 @@ def level_ranged_unit(unit, print_text=True):
 
 def namer(unit, print_text=True):
     global HEROES
+    base_name = remove_accents(unit.base_name)
     if "Oliphaunt" in unit.name:
         unit.name = oliphaunt_advancement(unit)
         return
@@ -129,17 +130,17 @@ def namer(unit, print_text=True):
             print(f"{unit.base_name} has become {unit.display_name}")
 
     if unit.level == 24 and unit.name not in HEROES:
-        unit.name = unit.name + " " + random.choice(sirnames.get(remove_accents(unit.base_name), sirnames["GENERIC_SURNAMES"]))
+        unit.name = unit.name + " " + random.choice(sirnames.get(base_name, sirnames["GENERIC_SURNAMES"]))
         unit.display_name = prefix[unit.level] + " " + unit.name
 
     if unit.level == 28:
         unit.display_name = (
-            prefix[unit.level] + " " + unit.name + " " + random.choice(titles.get(remove_accents(unit.base_name), titles["GENERIC_TITLES"]))
+            prefix[unit.level] + " " + unit.name + " " + random.choice(titles.get(base_name, titles["GENERIC_TITLES"]))
         )
 
     if unit.level == 35:
         unit.display_name += (
-            random.choice(titles.get(remove_accents(unit.base_name), sirnames["GENERIC_TITLES"]))
+            random.choice(titles.get(base_name, titles["GENERIC_TITLES"]))
         )
 
 
@@ -201,7 +202,7 @@ def level_up(unit, num_unit: int, print_text=True):
         for x in nono:
             ability_prices.pop(x)
         can_choose = "focus"
-        if unit.value < 200 and num_unit < 3:
+        if unit.value < 200 and num_unit < 3 and not print_text:
             # Auto choose of the highest level
             maxv = 0
             for x in ability_prices:
@@ -228,19 +229,17 @@ def level_up(unit, num_unit: int, print_text=True):
             # Manual choose
             # -----------------------------
             else:
-                ad_abi = pick_abilities(ability_prices, ability_level, unit.abilities)
+                ad_abi = AbilityPicker(
+                    new_ability_values=ability_prices,
+                    ability_level=ability_level,
+                    unit=unit
+                )
+                ad_abi.run()
 
-                # -----------------------------
-                # Ask to save if many exist
-                # -----------------------------
-                if num_unit >= 3:
-                    save = input(
-                        f"Save {ad_abi} as default for {unit.base_name} level {unit.level}? (y/n): "
-                    ).lower()
+                if ad_abi.make_default:
+                    LEVEL_UP_DEFAULTS[key] = ad_abi.abilities
 
-                    if save == "y":
-                        LEVEL_UP_DEFAULTS[key] = ad_abi
-            for x in ad_abi:
+            for x in ad_abi.abilities:
                 unit.add_ability(x)
 
     # 🔥 scaling (tweak later)

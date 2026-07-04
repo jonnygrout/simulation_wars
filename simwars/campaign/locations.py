@@ -41,7 +41,10 @@ def base_location(team, chokepoint=0, not_units=False, player_team=True):
         if unit.ranged:
             unit.power *= 1.25
             unit.stat_mul_changes["location"]["power"] += 1.25
-        if random.random() < 0.2:
+        if unit.ranged:
+            unit.accuracy *= 1.25
+            unit.stat_mul_changes["location"]["accuracy"] += 1.25
+        if random.random() < 0.4:
             unit.add_ability("deflect", 1)
             unit.ability_changes["location"]["deflect"] += 1
         if random.random() < 0.08:
@@ -53,16 +56,16 @@ def buff_unit(team, type):
         if unit.inherits in type or unit.top_inherits in type:
             if random.random() < 0.25:
                 unit.armor += 1
-                unit.stat_changes["location"]["armor"] += 1
+                unit.stat_changes["location"]["armor"] += random.randint(1, 2)
             if random.random() < 0.25:
                 unit.power += 1
-                unit.stat_changes["location"]["power"] += 1
+                unit.stat_changes["location"]["power"] += random.randint(1, 2)
             if random.random() < 0.25:
                 unit.accuracy += 1
-                unit.stat_changes["location"]["accuracy"] += 1
+                unit.stat_changes["location"]["accuracy"] += random.randint(1, 2)
             if random.random() < 0.25:
                 unit.health += 1
-                unit.stat_changes["location"]["health"] += 1
+                unit.stat_changes["location"]["health"] += random.randint(1, 4)
 
 
 def minas_tirith(team, player_team=True):

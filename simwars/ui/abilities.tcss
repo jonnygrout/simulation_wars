@@ -1,0 +1,145 @@
+/* Overall screen */
+Screen {
+    layout: vertical;
+    background: #0f1117;
+    color: #e6e6e6;
+}
+
+/* Header */
+Header {
+    background: #1f2933;
+    color: #ffffff;
+    text-style: bold;
+}
+
+/* Main layout */
+Horizontal {
+    height: 1fr;
+}
+
+Vertical {
+    padding: 1 2;
+}
+
+/* Remaining points */
+#remaining {
+    height: 1;
+    margin: 0 2;
+    color: #7dd3fc;
+    text-style: bold;
+}
+
+/* Ability list */
+#abilities {
+    width: 60;
+    height: 1fr;
+    border: solid #3a3f4b;
+    background: #161a22;
+}
+
+/* Selection list */
+SelectionList {
+    height: 1fr;
+    border: solid #3a3f4b;
+    background: #161a22;
+}
+
+SelectionList > .selection-list--highlight {
+    background: #2d3748;
+    color: #ffffff;
+    text-style: bold;
+}
+
+SelectionList > .selection-list--selected {
+    color: #7dd3fc;
+}
+
+SelectionList > .selection-list--disabled {
+    color: #666666;
+}
+
+/* Right information panel */
+#info {
+    height: 1fr;
+    border: heavy gray;
+    background: #161a22;
+    padding: 1 2;
+    overflow-y: auto;
+}
+
+/* Synergy panel */
+#synergies {
+    margin-top: 1;
+    height: 10;
+    border: solid #3a3f4b;
+    background: #161a22;
+    padding: 1;
+    color: #9ad27a;
+    overflow-y: auto;
+}
+
+/* Checkbox */
+Checkbox {
+    margin: 1 2;
+}
+
+/* Bottom button row */
+#buttons {
+    dock: bottom;
+    height: 3;
+    align: center middle;
+}
+
+/* Buttons */
+Button {
+    margin: 0 1;
+    min-width: 18;
+}
+
+Button.-primary {
+    background: #2b6cb0;
+    color: white;
+}
+
+Button.-primary:hover {
+    background: #3b82f6;
+}
+
+Button.-success {
+    background: #2f855a;
+    color: white;
+}
+
+Button.-success:hover {
+    background: #38a169;
+}
+
+Button.-warning {
+    background: #975a16;
+    color: white;
+}
+
+Button.-error {
+    background: #9b2c2c;
+    color: white;
+}
+
+Button:focus {
+    border: heavy #5aa9ff;
+}
+
+/* Labels */
+Label {
+    color: #9ca3af;
+}
+
+Static {
+    color: #d1d5db;
+}
+
+/* Notifications */
+Notification {
+    background: #3b1f1f;
+    color: #ffb4b4;
+    border: solid #ff6b6b;
+}

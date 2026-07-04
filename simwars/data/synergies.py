@@ -1,11 +1,14 @@
-def missing_synergies(unit_abilities, synergies):
+def missing_synergies(unit_abilities, synergies)-> list[list[str]]:
     """
     Returns synergies where the unit has EXACTLY ONE
     of the required abilities.
 
     """
 
-    owned = set(unit_abilities.keys())
+    try:
+        owned = set(unit_abilities.keys())
+    except AttributeError:
+        owned = set(unit_abilities)
 
     result = []
 

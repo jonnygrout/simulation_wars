@@ -94,7 +94,6 @@ def battlesetup(
         new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation, only_purchased=True, new_try=False)
         team1 |= new_units
         if army_bonuses:
-            # choose_formations(new_units)
             set_formations_ui(team1)
         if (
             len([1 for z in team1 if z.name == "Mumakil"]) >= 2
@@ -108,14 +107,13 @@ def battlesetup(
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True, new_try=False)
         team2 |= new_units
         if army_bonuses:
-            # choose_formations(new_units)
             set_formations_ui(team2)
         if set_formations:
             team2_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
 
     if total_team_army_bonus:
-        # choose_formations(team1, checking_all=True)
         set_formations_ui(team1)
+        input("")
 
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(

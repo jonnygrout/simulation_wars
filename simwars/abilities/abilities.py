@@ -693,7 +693,7 @@ def shieldwall(ctx:CombatContext):
         add_event(
             ctx.round_logs,
             ctx.round,
-            f"{unit.display_name} reinforced {min(total_units, len(ctx.friendly_front))} of his allies!!",
+            f"{unit.display_name} reinforced {round(min(total_units, len(ctx.friendly_front)))} of his allies!!",
         )
 
 

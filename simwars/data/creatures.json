@@ -339,9 +339,7 @@
         },
         "value": 1331,
         "accuracy": 6,
-        "damage_type": [
-            "stab"
-        ],
+        "damage_type": "stab",
         "final": false,
         "ranged": true
     },
@@ -475,9 +473,7 @@
         },
         "value": 29000,
         "accuracy": 13,
-        "damage_type": [
-            "slash"
-        ],
+        "damage_type": "slash",
         "final": true,
         "ranged": false
     },
@@ -543,9 +539,7 @@
             "focus": 1
         },
         "value": 469,
-        "damage_type": [
-            "slash"
-        ],
+        "damage_type": "slash",
         "final": true,
         "ranged": false,
         "tags": [
@@ -1261,9 +1255,7 @@
             "shieldwall": 1
         },
         "value": 2718,
-        "damage_type": [
-            "smash"
-        ],
+        "damage_type": "smash",
         "tags": [
             "axeman"
         ],
@@ -1288,9 +1280,7 @@
         },
         "value": 29921,
         "accuracy": 11,
-        "damage_type": [
-            "smash"
-        ],
+        "damage_type": "smash",
         "tags": [
             "axeman"
         ],
@@ -1605,9 +1595,7 @@
             "focus": 1
         },
         "value": 624,
-        "damage_type": [
-            "stab"
-        ],
+        "damage_type": "stab",
         "final": true
     },
     "HighElfSpear": {

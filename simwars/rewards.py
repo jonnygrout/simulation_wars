@@ -1,13 +1,15 @@
 import simwars.model.crea_asbly as ca
 
 
-def reward_xp(player_team, enemy_team, mul):
+def reward_xp(player_team, enemy_team, mul, return_number=False):
     base_xp = round(float(ca.test_team(enemy_team)) ** 0.5)
     base_xp *= mul
     base_xp = max(base_xp, 3)
 
     for unit in player_team:
         if unit.health > 0:
+            if return_number:
+                return base_xp
             xp_gain = base_xp
 
             unit.gain_xp(xp_gain, len([x for x in player_team if x.name == unit.base_name]))

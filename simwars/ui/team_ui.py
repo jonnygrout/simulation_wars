@@ -21,6 +21,44 @@ from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
 import random
+import colorsys
+
+def emphasize(color, value=0.15, saturation=0.2):
+    r, g, b = hex_to_rgb(color)
+
+    h, s, v = colorsys.rgb_to_hsv(r/255, g/255, b/255)
+
+    s = min(1.0, s * (1 + saturation))
+    v = max(0.0, v * (1 - value))
+
+    r, g, b = colorsys.hsv_to_rgb(h, s, v)
+
+    return rgb_to_hex((
+        int(r * 255),
+        int(g * 255),
+        int(b * 255),
+    ))
+
+def clamp(x):
+    return max(0, min(255, int(x)))
+
+def hex_to_rgb(color):
+    color = color.lstrip("#")
+    return tuple(int(color[i:i+2], 16) for i in (0, 2, 4))
+
+def rgb_to_hex(rgb):
+    return "#{:02X}{:02X}{:02X}".format(*rgb)
+
+def fade_to_gray(color, amount=0.35):
+    r, g, b = hex_to_rgb(color)
+
+    gray = (r + g + b) / 3
+
+    r = clamp(r * (1 - amount) + gray * amount)
+    g = clamp(g * (1 - amount) + gray * amount)
+    b = clamp(b * (1 - amount) + gray * amount)
+
+    return rgb_to_hex((r, g, b))
 
 def plural(name:str):
     if "man" in name:
@@ -44,9 +82,9 @@ def team_ui(
         tier2 = cre_key if tier2 else get_tier2(cre_key)
 
         # 🎨 Muted palette (not neon, not harsh)
-        mapping = {
-            "WildBeast": "#7F7052",         # earthy hide brown
-            "Meteor": "#C46E3B",            # molten orange
+        FACTION_COLORS = {
+            "WildBeasts": "#7F7052",         # earthy hide brown
+            "Meteors": "#C46E3B",            # molten orange
             "Edain": "#767bb8",            # muted lavender-blue
             "Eldar": "#6f999f",            # muted sea blue
             "HighElf": "#8eb9b9",          # pale teal
@@ -71,60 +109,69 @@ def team_ui(
             "HaradrimMumakil": "#bdb1a0",  # sun-bleached tan
         }
 
-        faded_faction_colors = {
-            "WildBeast": "#8A8478",         # faded dusty brown
-            "Meteor": "#A08474",            # faded ember
-            "Edain": "#8E8FA1",
-            "Eldar": "#8B979A",
-            "HighElf": "#9AAEAE",
-            "WoodElf": "#8E9A8E",
-            "Goblin": "#9DA28F",
-            "MordorOrc": "#9C8F8F",
-            "UrukHai": "#8F7F7F",
-            "MountainDwarf": "#A89F8E",
-            "VolcanoDwarf": "#927E73",
-            "Gondorian": "#9EA3B1",
-            "Numenorean": "#8E95A7",
-            "Dunedain": "#8A9AA7",
-            "BlackNumenorean": "#777C86",
-            "Eorlingas": "#B5B09B",
-            "Troll": "#9E98A8",
-            "Ents": "#7F8D7F",
-            "Southrons": "#B0A89B",
-            "RingWraith": "#7E7D7D",
-            "Wizard": "#93A0A8",
-            "BlackBeast": "#8F7373",
-            "Hobbits": "#86B886",
-            "HaradrimMumakil": "#AFA89C",
+        # faded_faction_colors = {
+        #     "WildBeast": "#8A8478",         # faded dusty brown
+        #     "Meteor": "#A08474",            # faded ember
+        #     "Edain": "#8E8FA1",
+        #     "Eldar": "#8B979A",
+        #     "HighElf": "#9AAEAE",
+        #     "WoodElf": "#8E9A8E",
+        #     "Goblin": "#9DA28F",
+        #     "MordorOrc": "#9C8F8F",
+        #     "UrukHai": "#8F7F7F",
+        #     "MountainDwarf": "#A89F8E",
+        #     "VolcanoDwarf": "#927E73",
+        #     "Gondorian": "#9EA3B1",
+        #     "Numenorean": "#8E95A7",
+        #     "Dunedain": "#8A9AA7",
+        #     "BlackNumenorean": "#777C86",
+        #     "Eorlingas": "#B5B09B",
+        #     "Troll": "#9E98A8",
+        #     "Ents": "#7F8D7F",
+        #     "Southrons": "#B0A89B",
+        #     "RingWraith": "#7E7D7D",
+        #     "Wizard": "#93A0A8",
+        #     "BlackBeast": "#8F7373",
+        #     "Hobbits": "#86B886",
+        #     "HaradrimMumakil": "#AFA89C",
+        # }
+
+        # emphasized_faction_colors = {
+        #     "WildBeast": "#6C5F46",         # emphasized dark hide
+        #     "Meteor": "#A75D32",            # emphasized molten orange
+        #     "Edain": "#64699C",
+        #     "Eldar": "#5E8287",
+        #     "HighElf": "#799D9D",
+        #     "WoodElf": "#657A65",
+        #     "Goblin": "#85915E",
+        #     "MordorOrc": "#856E6E",
+        #     "UrukHai": "#725858",
+        #     "MountainDwarf": "#9B9072",
+        #     "VolcanoDwarf": "#806554",
+        #     "Gondorian": "#8C94A7",
+        #     "Numenorean": "#747D96",
+        #     "Dunedain": "#6F859A",
+        #     "BlackNumenorean": "#515661",
+        #     "Eorlingas": "#AEA884",
+        #     "Troll": "#918BA2",
+        #     "Ents": "#607660",
+        #     "Southrons": "#AC9E8A",
+        #     "RingWraith": "#686767",
+        #     "Wizard": "#8195A0",
+        #     "BlackBeast": "#804D4D",
+        #     "Hobbits": "#61B662",
+        #     "HaradrimMumakil": "#A19688",
+        # }
+        FADED_FACTION_COLORS = {
+            k: fade_to_gray(v, amount=0.4)
+            for k, v in FACTION_COLORS.items()
         }
 
-        emphasized_faction_colors = {
-            "WildBeast": "#6C5F46",         # emphasized dark hide
-            "Meteor": "#A75D32",            # emphasized molten orange
-            "Edain": "#64699C",
-            "Eldar": "#5E8287",
-            "HighElf": "#799D9D",
-            "WoodElf": "#657A65",
-            "Goblin": "#85915E",
-            "MordorOrc": "#856E6E",
-            "UrukHai": "#725858",
-            "MountainDwarf": "#9B9072",
-            "VolcanoDwarf": "#806554",
-            "Gondorian": "#8C94A7",
-            "Numenorean": "#747D96",
-            "Dunedain": "#6F859A",
-            "BlackNumenorean": "#515661",
-            "Eorlingas": "#AEA884",
-            "Troll": "#918BA2",
-            "Ents": "#607660",
-            "Southrons": "#AC9E8A",
-            "RingWraith": "#686767",
-            "Wizard": "#8195A0",
-            "BlackBeast": "#804D4D",
-            "Hobbits": "#61B662",
-            "HaradrimMumakil": "#A19688",
+        EMPHASIZED_FACTION_COLORS = {
+            k: emphasize(v)
+            for k, v in FACTION_COLORS.items()
         }
-        tint_dict = {0:faded_faction_colors, 1:mapping, 2:emphasized_faction_colors}
+        tint_dict = {0:FADED_FACTION_COLORS, 1:FACTION_COLORS, 2:EMPHASIZED_FACTION_COLORS}
 
         return tint_dict[tint].get(tier2, "#aaaaaa")  # fallback neutral
 
