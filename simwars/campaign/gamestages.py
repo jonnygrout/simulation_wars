@@ -37,7 +37,7 @@ def run_stage(stage_func, fight_dict, team, forbidden=None):
                 remaining_enemy,
                 0,
                 forbidden=forbidden,
-                xp=1,
+                xp=1.5,
                 narration=True,
                 nation=team.nation,
                 want_gold=True,
@@ -62,6 +62,7 @@ def run_stage(stage_func, fight_dict, team, forbidden=None):
     for unit in team.units:
         if unit.health > 0:
             unit.gain_xp(amount, len([x for x in team.units if x.name == unit.base_name]))
+            
     team.reward(reward, forbidden)
 
     

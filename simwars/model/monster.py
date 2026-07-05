@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+import random
 from simwars.model.ability_progression import get_synergy_bonus
 from simwars.model.levels import level_up
 import unicodedata
@@ -37,7 +38,7 @@ SWORDSMAN = ["sword", "blade"]
 AXEMAN = ["axe"]
 PIKEMAN = ["pike"]
 CROSSBOWMAN = ["crossbow"]
-ARCHER = ["bow", "archer"]
+ARCHER = ["bow", "archer", "yeoman"]
 SHIELD = ["shield"]
 SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor', "stone"]
 HEROES = [
@@ -175,7 +176,10 @@ class Monster:
 
 
     def __post_init__(self):
-
+        self.health = round(random.uniform(self.health*0.9, self.health*1.1))
+        self.xp_multiplier = random.uniform(0.8, 1.2)
+        if random.random() < 0.03:
+            self.xp_multiplier  = random.uniform(2, 4.5)
         self.value = round(self.value, -1)
         self.top_inherits = cre_dict[self.inherits]["aainherits"] if cre_dict[self.inherits]["aainherits"] != "Monster" else self.inherits
         if self.top_inherits != self.inherits:

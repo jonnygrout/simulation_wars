@@ -62,3 +62,12 @@ def alignment_buffs(alignment):
 def goblin_buffs():
     rc.cre_dict["GoblinFanatic"]["value"] *= 0.5
     return None
+
+def buff_past(parents):
+    for x in rc.cre_dict:
+        y = rc.cre_dict[x]
+        if (
+            y["aainherits"] in parents
+            or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in parents
+        ):
+            y["value"] = round(y["value"] * 0.95)

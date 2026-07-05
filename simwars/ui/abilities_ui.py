@@ -4,10 +4,22 @@ from textual.screen import ModalScreen
 from textual.widgets import Button, Checkbox, Header, Label, Static, SelectionList
 from textual.containers import Horizontal, Vertical
 from textual import on
+from textual.app import App
 
 from simwars.data.ability_info import ABILITY_INFO
 from simwars.data.synergies import ABILITY_SYNERGIES, missing_synergies
 from collections import defaultdict
+
+def format_abilities(abilities):
+    if not abilities:
+        return "None"
+
+    parts = [f"{ability} {smart_round(level)}" for ability, level in abilities.items()]
+
+    # group into chunks of 2
+    lines = [", ".join(parts[i : i + 2]) for i in range(0, len(parts), 2)]
+
+    return "\n".join(lines)
 
 def smart_round(value):
     if value % 1 == 0:
@@ -35,7 +47,7 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
 
     def compose(self):
 
-        yield Header()
+        yield Header(show_clock=False, id="header")
 
         yield Label(f"Remaining: {self.remaining}", id="remaining")
 
@@ -58,11 +70,15 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
             )
 
             with Vertical():
+                yield Label(f"Choose Abilities for {self.unit_name}", id="name")
                 yield Label("Ability Description", classes="tier2")
                 yield Static(id="info")
 
                 yield Label("Reachable Synergies", classes="tier2")
                 yield Static(id="synergies")
+
+                yield Label("Current Abilities", classes="tier2")
+                yield Static(id="current_abilities")
 
                 yield Label("Abilities with Most Synergies", classes="tier2")
                 yield Static(id="most_synergies")
@@ -88,26 +104,19 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
                 and cost > remaining
             )
 
+        self.query_one("#current_abilities", Static).update(
+                format_abilities(self.unit_abilities_levels))
+
         selection.refresh()
         self.update_synergies()
 
     @on(Button.Pressed)
-    def pressed(self, event):
+    def pressed(self):
 
-        if event.button.id == "confirm":
-
-            self.dismiss(
-                (
-                    self.selected,
-                    self.query_one("#default", Checkbox).value,
-                )
-            )
-
-        elif event.button.id == "cancel":
-            self.dismiss({
-    "abilities": self.selected,
-    "make_default": self.query_one("#default", Checkbox).value,
-})
+        self.dismiss({
+        "abilities": self.selected,
+        "make_default": self.query_one("#default", Checkbox).value,
+        })
 
     @on(SelectionList.SelectedChanged)
     def ability_changed(self, event):
@@ -225,25 +234,23 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
         )
 
 
-from textual.app import App
-
-# ... AbilityPickerScreen ...
-
 
 class AbilityPicker(App):
     abilities = []
     make_default = False
+    
     def __init__(self, new_ability_values, ability_level, unit):
         super().__init__()
         self.ability_values = new_ability_values
         self.ability_level = ability_level
         self.unit = unit
+
     def on_mount(self):
         self.push_screen(
             AbilityPickerScreen(
                 ability_values=self.ability_values,
                 ability_level=self.ability_level,
-                unit_abilities=self.unit.abilities,
+                unit_abilities=self.unit.base_abilities,
                 unit_name=self.unit.display_name
             ),
             callback=self.abilities_chosen,
@@ -252,3 +259,4 @@ class AbilityPicker(App):
     def abilities_chosen(self, result):
         self.abilities = result["abilities"]
         self.make_default = result["make_default"]
+        self.exit()

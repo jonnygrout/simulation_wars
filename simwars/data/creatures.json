@@ -62,7 +62,7 @@
     },
     "TookBow": {
         "aainherits": "Hobbits",
-        "name": "Took Yeomen",
+        "name": "Took Yeoman",
         "power": 4,
         "attacks": 2,
         "armor": 6,
@@ -694,7 +694,7 @@
         "power": 4,
         "accuracy": 5,
         "armor": 11.5,
-        "value": 89,
+        "value": 96,
         "final": true
     },
     "NumenoreanChampion": {
@@ -767,7 +767,7 @@
             "deflect": 1,
             "focus": 1
         },
-        "value": 880,
+        "value": 895,
         "accuracy": 8,
         "final": true
     },
@@ -1102,7 +1102,7 @@
             "block": 1,
             "deflect": 2
         },
-        "value": 254,
+        "value": 268,
         "damage_type": "smash",
         "final": true
     },
@@ -2166,7 +2166,7 @@
         "power": 5.5,
         "armor": 12,
         "health": 14,
-        "value": 119,
+        "value": 128,
         "accuracy": 4,
         "final": true
     },
@@ -2308,7 +2308,7 @@
         "armor": 15,
         "power": 7,
         "health": 18,
-        "value": 228,
+        "value": 232,
         "abilities": {
             "thorns": 1.5
         },

@@ -113,7 +113,6 @@ def battlesetup(
 
     if total_team_army_bonus:
         set_formations_ui(team1)
-        input("")
 
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(

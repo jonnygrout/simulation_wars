@@ -31,7 +31,7 @@ def campaign():
                 # THIS is the only line that matters
                 stage_func(team)
                 team.end_stage()
-            team.end_region(region_id, region_items[region_name])
+            team.end_region(region_id, region_items[region_name], gs.gamestages[region_name]["forbidden"])
 
         except Exception as e:
             print("An error occurred during the campaign. Ending campaign.")
@@ -63,6 +63,7 @@ region_order = [
     (9, "Gondolin"),
     (10, "Mordor"),
 ]
+
 region_items = {
     "Goblin town": [
         "Glamdring",

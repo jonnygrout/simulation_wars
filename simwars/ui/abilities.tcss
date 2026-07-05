@@ -29,6 +29,13 @@ Vertical {
     text-style: bold;
 }
 
+#name {
+    height: 1;
+    margin: 0 2;
+    color: #7dd3fc;
+    text-style: bold;
+}
+
 /* Ability list */
 #abilities {
     width: 60;
@@ -70,11 +77,21 @@ SelectionList > .selection-list--disabled {
 /* Synergy panel */
 #synergies {
     margin-top: 1;
-    height: 10;
+    height: 5;
     border: solid #3a3f4b;
     background: #161a22;
     padding: 1;
     color: #9ad27a;
+    overflow-y: auto;
+}
+
+/* Current abilities */
+#current_abilities {
+    margin-top: 1;
+    height: 10;
+    border: solid #3a3f4b;
+    background: #161a22;
+    padding: 1;
     overflow-y: auto;
 }
 

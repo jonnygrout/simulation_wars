@@ -1,6 +1,6 @@
 from simwars.campaign.gamestages import final_battle
 from simwars.paths import DATA_DIR
-from simwars.model.nations import nation_buffs, alignment_buffs, GOOD, EVIL
+from simwars.model.nations import nation_buffs, alignment_buffs, GOOD, EVIL, buff_past
 from simwars.model.real_creatures import cre_dict, tier2, tier1
 from simwars.model.crea_asbly import crereturn, plural
 from simwars.ui.team_ui import team_ui
@@ -143,7 +143,7 @@ class PlayerTeam:
         self.formation = formation_dict.get(formation, regular)(self.units)
         self.trigger_ring = True
 
-    def end_region(self, region_number:int, possible_items:list):
+    def end_region(self, region_number:int, possible_items:list, beaten:list):
         
         self.tension_multiplier *= 0.8
 
@@ -164,12 +164,15 @@ class PlayerTeam:
 
         # elites mostly transfer
         for u in elites:
-            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)) or u.item:
+            # 0.1 for every 450 value and for every 8 levels, auto-transfer for being a hero or for having an item
+            keeping_bonus = u.value/4500 + u.level/8
+            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)+keeping_bonus) or u.item:
                 self.units.add(u)
 
         # weak units mostly leave
         for u in chaff:
-            if u.health > 0 and random.random() < keep_chaff-((self.difficulty-1)/6) or u.item:
+            keeping_bonus = u.value/4500 + u.level/8
+            if u.is_hero or random.random() < keep_chaff-((self.difficulty-1)/6)+keeping_bonus or u.item:
                 self.units.add(u)
 
         for x in self.units:
@@ -192,6 +195,8 @@ class PlayerTeam:
                 except StopIteration:
                     print("Please type in a valid unit.")
             self.add_item(item, unit)
+
+        buff_past(beaten)
 
 
 

@@ -225,6 +225,9 @@ def level_up(unit, num_unit: int, print_text=True):
 
                 print(f"Using saved upgrade: {ad_abi}")
 
+                for x in ad_abi:
+                    unit.add_ability(x)
+
             # -----------------------------
             # Manual choose
             # -----------------------------
@@ -239,8 +242,9 @@ def level_up(unit, num_unit: int, print_text=True):
                 if ad_abi.make_default:
                     LEVEL_UP_DEFAULTS[key] = ad_abi.abilities
 
-            for x in ad_abi.abilities:
-                unit.add_ability(x)
+                for x in ad_abi.abilities:
+                    unit.add_ability(x)
+
 
     # 🔥 scaling (tweak later)
     if unit.ranged is False:
