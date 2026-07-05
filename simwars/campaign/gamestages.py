@@ -116,7 +116,7 @@ def make_region(name, fights, multipliers=None):
             return run_stage(
                 lambda tm: battlesetup(
                     tm,
-                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.68-((team.difficulty-1)/10) - i * 0.065))),
+                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.7-((team.difficulty-1)/10) - i * 0.065))),
                     enemy_team,
                     0,
                     forbidden=cant_buy,

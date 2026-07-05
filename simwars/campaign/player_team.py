@@ -38,7 +38,7 @@ class PlayerTeam:
     base_resting = False
     base_formation = None
     base_keep_elite_ratio=0.9
-    base_keep_chaff_ratio=0.45
+    base_keep_chaff_ratio=0.65
     base_surprised = False
     chokepoint = False
 

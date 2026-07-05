@@ -6,8 +6,6 @@ initiative
 
 THINGS TO ADD
 
-ui for ability picking
-
 more unit tags
 
 alt campaigns:
@@ -17,5 +15,8 @@ random expeditions (cave, city, camp, ...)
 arena (build 2 armies with equal value)
 Monster Hunt
 
-Add temperary effect items: potions, boosts,...
-Add non-relic items: better armor,...
+commander army bonuses
+custom titles (earned) with bonuses
+faction reputation/upgrades
+unit random traits
+different battle objectives

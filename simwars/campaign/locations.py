@@ -186,7 +186,36 @@ def kazad_dum(team, player_team=True):
 
 def rivendel(team, player_team=True):
     return None
+
 def gondolin(team, player_team=True):
-    return None
+    base_location(team, 20, player_team=player_team)
+    
+    if player_team:
+        team.tension_multiplier *= 0.5
+        team.heal_ratio += 0.25
+        team.location_changes = {"chokepoint": 20, "tension_multiplier": 0.5, "heal_ratio": 0.25}
+
+    army = team if not player_team else team.units
+    buff_unit(army, ["Elf", "Edain"])
+
+    for unit in army:
+        if random.random() < 0.1:
+            unit.add_ability("inspire", 1)
+            unit.ability_changes["location"]["inspire"] += 1
+        if random.random() < 0.1:
+            unit.add_ability("banner", 1)
+            unit.ability_changes["location"]["banner"] += 1
+        if random.random() < 0.5:
+            unit.add_ability("deflect", 1)
+            unit.ability_changes["location"]["deflect"] += 1
+        if random.random() < 0.5:
+            unit.accuracy *= 1.5
+            unit.stat_mul_changes["location"]["accuracy"] += 1.5
+        if random.random() < 0.5:
+            unit.armor *= 1.5
+            unit.stat_mul_changes["location"]["armor"] += 1.5
+
+    return army
+
 def black_gate(team, player_team=True):
     return None

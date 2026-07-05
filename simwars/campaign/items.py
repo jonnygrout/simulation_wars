@@ -90,7 +90,7 @@ def black_serpent_standard_buff_army(team):
         unit.power += 1
         unit.stat_changes["Black Serpent Standard"]["power"] += 1
         unit.add_ability("fear", 1, temporary=True)
-        unit.ability_changes["The Axe of Durin"]["fear"] += 1
+        unit.ability_changes["Black Serpent Standard"]["fear"] += 1
 
 def black_serpent_standard_other_powers(team, stage):
     team.tension_multiplier *= 1.15
