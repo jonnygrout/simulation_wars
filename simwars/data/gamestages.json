@@ -91,7 +91,7 @@
 "forbidden": ["Eorlingas", "Ents"]},
 
 
-"IsenGuard": {
+"Isengard": {
     "stages":
 [
     {"UrukHaiShield":20, "UrukHaiSpear":25, "UrukHaiSword":15},

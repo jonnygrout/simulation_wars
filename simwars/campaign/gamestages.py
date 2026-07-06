@@ -102,8 +102,8 @@ def text_assemble(country: str, fights: list, text: list):
 
 
 def make_region(name, fights, multipliers=None):
-    location_dict = {"IsenGuard": orthanc, "Gondor": minas_tirith, "Khazad-dum": kazad_dum, "Gondolin": gondolin, "Mordor": barad_dur}
-    stronghold_dict = {"IsenGuard": "Orthanc", "Gondor": "Minas Tirith", "Khazad-dum": "Kazad-Dum", "Gondolin": "Gondolin", "Mordor": "Barad-Dur"}
+    location_dict = {"Isengard": orthanc, "Gondor": minas_tirith, "Khazad-dum": kazad_dum, "Gondolin": gondolin, "Mordor": barad_dur}
+    stronghold_dict = {"Isengard": "Orthanc", "Gondor": "Minas Tirith", "Khazad-dum": "Kazad-Dum", "Gondolin": "Gondolin", "Mordor": "Barad-Dur"}
     def make_stage(i):
         def stage(team):
             enemy_team = teamadd(set(), fights[i])
@@ -194,10 +194,10 @@ def Rohan():
     )
 
 
-def IsenGuard():
+def Isengard():
     return make_region(
-        "IsenGuard",
-        gamestages["IsenGuard"]["stages"],
+        "Isengard",
+        gamestages["Isengard"]["stages"],
     )
 
 

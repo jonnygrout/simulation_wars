@@ -26,7 +26,7 @@ class PlayerTeam:
     name = None
     trigger_ring = True
     keep_elite_ratio=0.9
-    keep_chaff_ratio=0.45
+    keep_chaff_ratio=0.35
     surprised = False
     heal_ratio = 0.7
     type:str
@@ -38,7 +38,7 @@ class PlayerTeam:
     base_resting = False
     base_formation = None
     base_keep_elite_ratio=0.9
-    base_keep_chaff_ratio=0.65
+    base_keep_chaff_ratio=0.35
     base_surprised = False
     chokepoint = False
 
@@ -149,13 +149,13 @@ class PlayerTeam:
 
         keep_chaff = self.keep_chaff_ratio
         keep_elite = self.keep_elite_ratio
-        keep_chaff -= region_number * 0.04
+        keep_chaff -= region_number * 0.065
 
         # sort by strength (level + value)
         sorted_units = sorted(self.units, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
 
         # top 25% are elites
-        elite_ratio = max(0.45 - region_number * (0.08+((self.difficulty-1)/12.5)), 0.04-((self.difficulty-1)/100))
+        elite_ratio = max(0.45 - region_number * (0.1+((self.difficulty-1)/10)), 0.04-((self.difficulty-1)/70))
         cutoff = max(1, int(len(sorted_units) * elite_ratio))
         elites = set(sorted_units[:cutoff])
         chaff = set(sorted_units[cutoff:])
@@ -164,20 +164,19 @@ class PlayerTeam:
 
         # elites mostly transfer
         for u in elites:
-            # 0.1 for every 450 value and for every 8 levels, auto-transfer for being a hero or for having an item
-            keeping_bonus = u.value/4500 + u.level/8
+            # 0.1 for every 500 value and for every 8 levels, auto-transfer for being a hero or for having an item
+            keeping_bonus = u.value/5000 + u.level/8
             if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)+keeping_bonus) or u.item:
                 self.units.add(u)
 
         # weak units mostly leave
         for u in chaff:
-            keeping_bonus = u.value/4500 + u.level/8
+            keeping_bonus = u.value/5000 + u.level/8
             if u.is_hero or random.random() < keep_chaff-((self.difficulty-1)/6)+keeping_bonus or u.item:
                 self.units.add(u)
 
         for x in self.units:
-            if x.xp_multiplier == 1:
-                x.xp_multiplier -= self.difficulty/8 - 2/8
+            x.xp_multiplier -= self.difficulty/10 - 2/10
 
         self.gold *= 1.3
 

@@ -39,6 +39,11 @@ def stats(
         for name, count in counts.items():
             print(f"{name:<{maxname}} : {count}")
 
+        print("\nDead units:")
+        counts = tracker([x for x in winteamf if x.health <= 0])
+        for name, count in counts.items():
+            print(f"{name:<{maxname}} : {count}")
+
         # FIXED: damage dealt calculation
         total_enemy_health = sum(x.health for x in loseteam)
         avg_damage = abs(round(total_enemy_health / rond, 1)) if rond > 0 else 0

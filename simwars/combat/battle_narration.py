@@ -26,6 +26,9 @@ HEROES = [
     "King Thranduil of Mirkwood",
     "Fangorn",
     "Grond",
+    "Rog Lord of the House of the Hammer",
+    "Ecthelion Lord of the House of the Fountain",
+    "Duilin Lord of the House of the Swallow"
 ]
 
 def summarize_round(

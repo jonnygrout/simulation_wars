@@ -62,7 +62,7 @@
     },
     "TookBow": {
         "aainherits": "Hobbits",
-        "name": "Took Yeomen",
+        "name": "Took Yeoman",
         "power": 4,
         "attacks": 2,
         "armor": 6,
@@ -339,9 +339,7 @@
         },
         "value": 1331,
         "accuracy": 6,
-        "damage_type": [
-            "stab"
-        ],
+        "damage_type": "stab",
         "final": false,
         "ranged": true
     },
@@ -475,9 +473,7 @@
         },
         "value": 29000,
         "accuracy": 13,
-        "damage_type": [
-            "slash"
-        ],
+        "damage_type": "slash",
         "final": true,
         "ranged": false
     },
@@ -543,9 +539,7 @@
             "focus": 1
         },
         "value": 469,
-        "damage_type": [
-            "slash"
-        ],
+        "damage_type": "slash",
         "final": true,
         "ranged": false,
         "tags": [
@@ -697,10 +691,10 @@
     "GondorianShield": {
         "aainherits": "Gondorian",
         "name": "Gondorian Shieldman",
-        "power": 4,
+        "power": 3.5,
         "accuracy": 5,
         "armor": 11.5,
-        "value": 89,
+        "value": 96,
         "final": true
     },
     "NumenoreanChampion": {
@@ -765,7 +759,7 @@
     "NumenoreanShield": {
         "aainherits": "Numenorean",
         "name": "N\u00famen\u00f3rean Shieldman",
-        "power": 7.5,
+        "power": 7,
         "armor": 18.3,
         "health": 24,
         "abilities": {
@@ -773,7 +767,7 @@
             "deflect": 1,
             "focus": 1
         },
-        "value": 880,
+        "value": 895,
         "accuracy": 8,
         "final": true
     },
@@ -824,7 +818,7 @@
             "fear": 1,
             "stun": 2
         },
-        "value": 9012,
+        "value": 3281,
         "accuracy": 7,
         "final": true
     },
@@ -1102,13 +1096,13 @@
     "MountainDwarfShield": {
         "aainherits": "MountainDwarf",
         "name": "Mountain Dwarf Shieldman",
-        "power": 5,
+        "power": 4.5,
         "armor": 17,
         "abilities": {
             "block": 1,
             "deflect": 2
         },
-        "value": 254,
+        "value": 268,
         "damage_type": "smash",
         "final": true
     },
@@ -1261,9 +1255,7 @@
             "shieldwall": 1
         },
         "value": 2718,
-        "damage_type": [
-            "smash"
-        ],
+        "damage_type": "smash",
         "tags": [
             "axeman"
         ],
@@ -1288,9 +1280,7 @@
         },
         "value": 29921,
         "accuracy": 11,
-        "damage_type": [
-            "smash"
-        ],
+        "damage_type": "smash",
         "tags": [
             "axeman"
         ],
@@ -1605,9 +1595,7 @@
             "focus": 1
         },
         "value": 624,
-        "damage_type": [
-            "stab"
-        ],
+        "damage_type": "stab",
         "final": true
     },
     "HighElfSpear": {
@@ -2175,10 +2163,10 @@
     "UrukHaiShield": {
         "aainherits": "UrukHai",
         "name": "Uruk Hai Shieldman",
-        "power": 5.5,
+        "power": 5,
         "armor": 12,
         "health": 14,
-        "value": 119,
+        "value": 128,
         "accuracy": 4,
         "final": true
     },
@@ -2318,9 +2306,9 @@
         "name": "Rh\u00fbn Shieldman",
         "accuracy": 5,
         "armor": 15,
-        "power": 7,
+        "power": 6.5,
         "health": 18,
-        "value": 228,
+        "value": 232,
         "abilities": {
             "thorns": 1.5
         },

@@ -60,7 +60,10 @@ HEROES = [
     "Grond",
     "Elrond",
     "Boromir",
-    "Imrahil"
+    "Imrahil",
+    "Rog",
+    "Ecthelion",
+    "Duilin",
 ]
 
 def make_stat_block():
@@ -141,6 +144,8 @@ class Monster:
     item: str = ""
     xp_multiplier: int = 1
     top_inherits = str
+    templete_unit: bool = False
+    player_controlled: bool = True
 
     # optional/default fields
     is_hero: bool = False
@@ -176,10 +181,17 @@ class Monster:
 
 
     def __post_init__(self):
-        self.health = round(random.uniform(self.health*0.9, self.health*1.1))
-        self.xp_multiplier = random.uniform(0.8, 1.2)
-        if random.random() < 0.03:
-            self.xp_multiplier  = random.uniform(2, 4.5)
+        if not self.templete_unit:
+            self.health = round(random.uniform(self.health*0.9, self.health*1.1))
+        if self.player_controlled:
+            self.armor = round(random.uniform(self.armor*0.9, self.armor*1.1), 1)
+            self.accuracy = round(random.uniform(self.accuracy*0.9, self.accuracy*1.1), 1)
+            self.power = round(random.uniform(self.power*0.9, self.power*1.1), 1)
+            self.attacks = max(1, round(random.uniform(self.attacks*0.9, self.attacks*1.1)))
+            self.xp_multiplier = random.uniform(0.8, 1.2)
+            if random.random() < 0.03:
+                self.xp_multiplier = random.uniform(2, 4.5)
+                self.display_name += " The Masterful"
         self.value = round(self.value, -1)
         self.top_inherits = cre_dict[self.inherits]["aainherits"] if cre_dict[self.inherits]["aainherits"] != "Monster" else self.inherits
         if self.top_inherits != self.inherits:
@@ -225,7 +237,7 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            20 * round(self.level**2)
+            25 * round(self.level**2)
             + 57 * self.level
             + 80
             + round(self.value / 64)

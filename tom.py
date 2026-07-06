@@ -3,7 +3,7 @@ from simwars.paths import DATA_DIR
 from simwars.model.crea_asbly import teamadd, battlesetup, test_dict_team
 from simwars.ui.formation_ui import DeploymentScreen
 import json
-from tests.chat_test import balence
+from chat_test import balence
 import random
 import math
 from simwars.campaign.gamestages import gamestages
@@ -23,7 +23,7 @@ region_order = [
     (1, "Goblin town"),
     (2, "Harad"),
     (3, "Mirkwood"),
-    (4, "IsenGuard"),
+    (4, "Isengard"),
     (5, "Rohan"),
     (6, "Gondor"),
     (7, "Khazad-dum"),

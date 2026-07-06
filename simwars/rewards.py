@@ -2,7 +2,7 @@ import simwars.model.crea_asbly as ca
 
 
 def reward_xp(player_team, enemy_team, mul, return_number=False):
-    base_xp = round(float(ca.test_team(enemy_team)) ** 0.35)
+    base_xp = round(float(ca.test_team(enemy_team)) ** 0.32)
     base_xp *= mul
     base_xp = max(base_xp, 5)
 
@@ -22,16 +22,16 @@ def grant_battle_xp(team, enemy_team, multiplier):
 
     for unit in team:
         # base XP from kills
-        xp_gain = (unit.kills - unit.total_kills) * 5
+        xp_gain = (unit.kills - unit.total_kills) * 4
 
         # bonus for surviving
         if unit.health > 0:
-            xp_gain += 15
+            xp_gain += 10
             if unit.kills != unit.total_kills:
-                xp_gain += unit.max_health / unit.health * 40
+                xp_gain += unit.max_health / unit.health * 35
 
         if unit.in_block:
-            xp_gain += 10
+            xp_gain += 8
 
         # scale slightly by enemy value
         xp_gain += int(sum(e.value for e in enemy_team) / max(1, len(team)) * 0.065 * multiplier)

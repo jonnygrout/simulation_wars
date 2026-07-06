@@ -634,6 +634,7 @@ def disengage(ctx:CombatContext):
         and unit in ctx.friendly_front
     ):
         ctx.friendly_front.remove(unit)
+        unit.front_first = 0
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -738,6 +739,7 @@ def formation_break(ctx:CombatContext):
             scared = random.sample(list(ctx.enemy_front), min(taken, len(ctx.enemy_front)))
             for x in scared:
                 ctx.enemy_front.remove(x)
+                x.front_first -= 1.5
             add_event(
                 ctx.round_logs,
                 ctx.round,

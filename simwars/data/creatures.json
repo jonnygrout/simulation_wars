@@ -691,10 +691,10 @@
     "GondorianShield": {
         "aainherits": "Gondorian",
         "name": "Gondorian Shieldman",
-        "power": 4,
+        "power": 3.5,
         "accuracy": 5,
         "armor": 11.5,
-        "value": 96,
+        "value": 81,
         "final": true
     },
     "NumenoreanChampion": {
@@ -759,7 +759,7 @@
     "NumenoreanShield": {
         "aainherits": "Numenorean",
         "name": "N\u00famen\u00f3rean Shieldman",
-        "power": 7.5,
+        "power": 7,
         "armor": 18.3,
         "health": 24,
         "abilities": {
@@ -767,7 +767,7 @@
             "deflect": 1,
             "focus": 1
         },
-        "value": 895,
+        "value": 1610,
         "accuracy": 8,
         "final": true
     },
@@ -1096,13 +1096,13 @@
     "MountainDwarfShield": {
         "aainherits": "MountainDwarf",
         "name": "Mountain Dwarf Shieldman",
-        "power": 5,
+        "power": 4.5,
         "armor": 17,
         "abilities": {
             "block": 1,
             "deflect": 2
         },
-        "value": 268,
+        "value": 270,
         "damage_type": "smash",
         "final": true
     },
@@ -1350,7 +1350,7 @@
             "disengage": 1,
             "double_strike": 1
         },
-        "value": 1434,
+        "value": 2651,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1371,7 +1371,7 @@
             "banner": 2.5,
             "reincarnate": 1
         },
-        "value": 6314,
+        "value": 9471,
         "accuracy": 14,
         "ranged": true,
         "final": true
@@ -1490,7 +1490,7 @@
             "duelist": 2,
             "heal_elite": 1
         },
-        "value": 5969,
+        "value": 8954,
         "accuracy": 12,
         "tags": [
             "archer"
@@ -2163,10 +2163,10 @@
     "UrukHaiShield": {
         "aainherits": "UrukHai",
         "name": "Uruk Hai Shieldman",
-        "power": 5.5,
+        "power": 5,
         "armor": 12,
         "health": 14,
-        "value": 128,
+        "value": 121,
         "accuracy": 4,
         "final": true
     },
@@ -2306,9 +2306,9 @@
         "name": "Rh\u00fbn Shieldman",
         "accuracy": 5,
         "armor": 15,
-        "power": 7,
+        "power": 6.5,
         "health": 18,
-        "value": 232,
+        "value": 345,
         "abilities": {
             "thorns": 1.5
         },

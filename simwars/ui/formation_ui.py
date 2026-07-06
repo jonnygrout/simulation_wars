@@ -73,9 +73,12 @@ class DeploymentScreen(Screen):
     BINDINGS = [
         ("w", "move_up", "Move Up"),
         ("s", "move_down", "Move Down"),
+        ("W", "move_up_full", "Move Up Full"),
+        ("S", "move_down_full", "Move Down Full"),
         ("enter", "battle", "Start Battle"),
         ("-", "delete_selected", "Delete Formation"),
         ("=", "create_selected", "Create Formation"),
+        ("a", "create_all", "Create All Selected")
     ]
     CSS_PATH = "formation.tcss"
 
@@ -301,6 +304,22 @@ class DeploymentScreen(Screen):
 
         self.apply_row_order(rows)
 
+    def action_move_up_full(self):
+        item = self.query_one("#deployment_list").highlighted_child
+        if not item:
+            return
+
+        group = item.group
+        rows = self.build_rows()
+
+        i = rows.index(group)
+        if i <= 0:
+            return
+
+        rows.insert(0, rows.pop(i))
+
+        self.apply_row_order(rows)
+
 
     def action_move_down(self):
         item = self.query_one("#deployment_list").highlighted_child
@@ -315,6 +334,22 @@ class DeploymentScreen(Screen):
             return
 
         rows[i + 1], rows[i] = rows[i], rows[i + 1]
+
+        self.apply_row_order(rows)
+
+    def action_move_down_full(self):
+        item = self.query_one("#deployment_list").highlighted_child
+        if not item:
+            return
+
+        group = item.group
+        rows = self.build_rows()
+
+        i = rows.index(group)
+        if i >= len(rows) - 1:
+            return
+
+        rows.append(rows.pop(i))
 
         self.apply_row_order(rows)
 
@@ -387,6 +422,13 @@ class DeploymentScreen(Screen):
 
         choice = item.data
 
+        self.make_formation(choice)
+
+        # 5. refresh UI
+        self.refresh_formations()
+        self.refresh_deployment()
+
+    def make_formation(self, choice):
         # 1. build formation first (NO mutation yet)
         formation = build_formation(self.remaining_units(), choice.name)
 
@@ -423,10 +465,19 @@ class DeploymentScreen(Screen):
             )
         )
 
+    def action_create_all(self):
+        listview = self.query_one("#formation_list", ListView)
+        item = listview.highlighted_child
+        if item is None:
+            return
+
+        choice = item.data
+
+        for x in range(choice.max_blocks):
+            self.make_formation(choice)
         # 5. refresh UI
         self.refresh_formations()
         self.refresh_deployment()
-
 
     def refresh_deployment(self):
 

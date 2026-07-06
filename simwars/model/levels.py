@@ -29,6 +29,9 @@ HEROES = [
     "King Thranduil of Mirkwood",
     "Fangorn",
     "Grond",
+    "Rog Lord of the House of the Hammer",
+    "Ecthelion Lord of the House of the Fountain",
+    "Duilin Lord of the House of the Swallow"
 ]
 with open(DATA_DIR / "names.json") as cre_file:
     names = json.load(cre_file)

@@ -198,17 +198,6 @@ def team_ui(
                         break
         return counts
 
-    def crereturn(cre: str):
-        if cre in cre_dict:
-            monster = Monster.from_dict(inherit(cre, cre_dict))
-            monster.key = cre
-            monster.display_name = cre_dict[cre].get("display_name", cre_dict[cre]["name"])
-            return monster
-        else:
-            monster = Monster.from_dict(inherit("HighElf", cre_dict))
-            monster.key = "HighElf"
-            return monster
-
     def get_tier2(cre_key):
         cur = cre_dict.get(cre_key)
         if cur and cur.get("aainherits"):
@@ -310,7 +299,7 @@ def team_ui(
             # -------------------------
             if kind == "shop":
                 try:
-                    m = Monster.from_dict(cre_dict[title])
+                    m = Monster.from_dict(cre_dict[title], template_unit=True)
                     m.display_name = cre_dict[title].get("display_name", m.name)
                 except KeyError:
                     return "No Stats"

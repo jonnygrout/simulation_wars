@@ -55,7 +55,7 @@ region_order = [
     (1, "Goblin town"),
     (2, "Harad"),
     (3, "Mirkwood"),
-    (4, "IsenGuard"),
+    (4, "Isengard"),
     (5, "Rohan"),
     (6, "Gondor"),
     (7, "Khazad-dum"),
@@ -79,7 +79,7 @@ region_items = {
         "The One Ring",
     ],
 
-    "IsenGuard": [
+    "Isengard": [
         "Horn of the Mark",  # captured from Rohan
         "The Morgul Blade",   # servants of Sauron frequently allied with Saruman
     ],
@@ -123,7 +123,7 @@ regiondict = {
     1: gs.Goblin_Town,
     2: gs.Harad,
     3: gs.Mirkwood,
-    4: gs.IsenGuard,
+    4: gs.Isengard,
     5: gs.Rohan,
     6: gs.Gondor,
     7: gs.Khazad_dum,
@@ -146,7 +146,7 @@ formation_dict = {
     "square": square
 }
 
-# ordor easyest to hardest: Misty Mountains, Harad, Mirkwood, IsenGuard, Rohan, Gondor, Khazad-dum, Numenor, Gondolin, Mordor
+# ordor easyest to hardest: Misty Mountains, Harad, Mirkwood, Isengard, Rohan, Gondor, Khazad-dum, Numenor, Gondolin, Mordor
 
 play_type = input("What would you like to play? 1: single round, 2: campaign ")
 play_type = 2 if not play_type else int(play_type)
@@ -155,7 +155,7 @@ if play_type == 1:
     if re == 1:
         region = int(
             input(
-                "Would you like to play? 1: Goblin Town, 2: Harad, 3: Mirkwood, 4: IsenGuard, 5: Rohan, 6: Gondor, 7: Khazad-dum, 8: Numenor, 9: Gondolin, 10: Mordor "
+                "Would you like to play? 1: Goblin Town, 2: Harad, 3: Mirkwood, 4: Isengard, 5: Rohan, 6: Gondor, 7: Khazad-dum, 8: Numenor, 9: Gondolin, 10: Mordor "
             )
         )
         team = PlayerTeam()
