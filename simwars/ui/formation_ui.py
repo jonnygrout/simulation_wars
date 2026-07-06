@@ -82,34 +82,6 @@ class DeploymentScreen(Screen):
     ]
     CSS_PATH = "formation.tcss"
 
-    def resolve_battle_order(self):
-
-        units = []
-
-        # deployed units
-        for group in self.deployment:
-            units.extend(group.units)
-
-        # remaining units (IMPORTANT)
-        units.extend(self.remaining)
-
-        # safety: remove duplicates (important if shared refs happen)
-        units = list(set(units))
-
-        units.sort(
-            key=lambda u: (
-                unit_priority(u),
-                -u.health,
-                -u.power,
-            )
-        )
-
-        for i, u in enumerate(units):
-            u.front_first = i * 10
-
-        self.resolved_units = units
-        return units
-
     def __init__(self, army, heroes=None, campaign_state=None):
         super().__init__()
         self.heroes = heroes or []
@@ -511,34 +483,44 @@ class DeploymentScreen(Screen):
 
     def resolve_battle_order(self):
         """
-        Flattens deployment groups into a final ordered list of units
-        and assigns front_first values.
+        Flattens deployment groups into the final battle order.
+        Formation order is preserved, while loose units are sorted
+        within their own group.
         """
 
-        units = []
-
-        for group in self.order:
-            units.extend(group.units)
-
+        # Mark units
         for group in self.remaining:
             for u in group.units:
                 u.in_block = False
 
-        for g in self.deployment:
-            for u in g.units:
+        for group in self.deployment:
+            for u in group.units:
                 u.in_block = True
 
-        # 2. sort (YOU decide rule — example below)
-        units.sort(
-            key=lambda u: (
-                unit_priority(u),
-                -u.health,
-                -u.power,
-            )
-        )
+        units = []
 
-        # 3. assign front_first (can be ANY int)
+        # Build the final list in deployment order
+        for group in self.order:
+
+            if group.kind == "formation":
+                # Keep formation exactly as built
+                units.extend(group.units)
+
+            else:
+                # Sort only the loose units in this group
+                ordered = sorted(
+                    group.units,
+                    key=lambda u: (
+                        unit_priority(u),
+                        -u.health,
+                        -u.power,
+                    ),
+                )
+
+                units.extend(ordered)
+
+        # Assign battle positions
         for i, u in enumerate(units):
-            u.front_first = int(unit_priority(u) * 1000) + i  # or custom spacing like i * 10
+            u.front_first = i
 
         return units

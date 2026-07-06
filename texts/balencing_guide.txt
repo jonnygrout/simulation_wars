@@ -1,0 +1,5 @@
+Creatures leveling to much: monster.py, reward.py
+Levels being to powerful: levels.py
+Teams getting to much money: gamestages.py
+Easily conquoring later nations, but not earlier ones because of stacking army: player_team.py
+Ranged units dominating: battlesim.py (or increase price)

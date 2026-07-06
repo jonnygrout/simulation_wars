@@ -144,7 +144,7 @@ class Monster:
     item: str = ""
     xp_multiplier: int = 1
     top_inherits = str
-    templete_unit: bool = False
+    template_unit: bool = False
     player_controlled: bool = True
 
     # optional/default fields
@@ -181,7 +181,7 @@ class Monster:
 
 
     def __post_init__(self):
-        if not self.templete_unit:
+        if not self.template_unit:
             self.health = round(random.uniform(self.health*0.9, self.health*1.1))
         if self.player_controlled:
             self.armor = round(random.uniform(self.armor*0.9, self.armor*1.1), 1)
@@ -237,12 +237,13 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            25 * round(self.level**2)
-            + 57 * self.level
-            + 80
-            + round(self.value / 64)
-            + self.abilities.get("cleave", 0) * 40
-            + self.abilities.get("splash", 0) * 40
+            30 * round(self.level**2) # higher values decrease high level units
+            + 60 * self.level # higher values decrease high and low level units
+            + 70 # higher values decrease low level units
+            + round(self.value / 75) # higher values increase high value units' levels
+
+            + self.abilities.get("cleave", 0) * 25 # these two are for stopping low level unit farming
+            + self.abilities.get("splash", 0) * 25
         )
 
 
@@ -330,7 +331,7 @@ class Monster:
 
 # Dictionary section
     @classmethod
-    def from_dict(cls, data: dict):
+    def from_dict(cls, data: dict, template_unit=False, player_controlled=True):
         return cls(
             inherits=data["aainherits"],
             name=data["name"],
@@ -357,6 +358,8 @@ class Monster:
             base_name=data.get("base_name", data["name"]),
             tags=set(data.get("tags", []).copy()),
             front_first=data.get("front_first", 0),
+            template_unit=template_unit,
+            player_controlled=player_controlled,
         )
 
     def to_dict(self):
@@ -386,6 +389,8 @@ class Monster:
             "base_name": remove_accents(self.base_name),
             "tags": list(self.tags),
             "front_first": self.front_first,
+            "template_unit": self.template_unit,
+            "player_controlled": self.player_controlled,
         }
 
 # Other section

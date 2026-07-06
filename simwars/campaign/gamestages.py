@@ -112,11 +112,13 @@ def make_region(name, fights, multipliers=None):
                 input(f"You are fighting {name} at their stronghold of {str(stronghold_dict[name])}")
             hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
             cant_buy = [x for x in (set(team.forbidden)|set(team.anti_aligned)) if x != hero_overide]
+            enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.2
+            enemy_multiplier = min(1.0, enemy_multiplier)
             # tm is defined in run_stage
             return run_stage(
                 lambda tm: battlesetup(
                     tm,
-                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.7-((team.difficulty-1)/10) - i * 0.065))),
+                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.7-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
                     enemy_team,
                     0,
                     forbidden=cant_buy,

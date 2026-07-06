@@ -14,7 +14,7 @@ def campaign():
         try:
             team.start_region(gs.gamestages[region_name]["forbidden"])
 
-            if region_name == "Mirkwood" and all(("Goblin" in x.base_name or x.is_hero) for x in team.units):
+            if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):
                 ns.goblin_buffs()
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
