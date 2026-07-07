@@ -107,8 +107,10 @@ def make_region(name, fights, multipliers=None):
     def make_stage(i):
         def stage(team):
             enemy_team = teamadd(set(), fights[i])
+            ambushed, chokepoint = 0, False
             if i == len(fights)-1 and name in location_dict:
                 enemy_team, chokepoint = location_dict[name](enemy_team, False)
+                ambushed = 1
                 input(f"You are fighting {name} at their stronghold of {str(stronghold_dict[name])}")
             hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
             cant_buy = [x for x in (set(team.forbidden)|set(team.anti_aligned)) if x != hero_overide]
@@ -129,7 +131,8 @@ def make_region(name, fights, multipliers=None):
                     extended_stats=True,
                     team1_formation_bonus=team.formation,
                     total_team_army_bonus = True,
-                    chokepoint=chokepoint
+                    chokepoint=chokepoint,
+                    team1_ambushed=ambushed
                 ),
                 fights[i],
                 team,

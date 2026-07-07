@@ -3,9 +3,8 @@ predict what stats matter
 
 initiative
 
-
 THINGS TO ADD
-
+ranged and melee units
 more unit tags
 
 alt campaigns:

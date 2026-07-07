@@ -172,10 +172,14 @@ def kazad_dum(team, player_team=True) -> tuple[set, int]:
 
 
 def rivendel(team, player_team=True) -> tuple[set, int]:
-    return None
+    chokepoint = 25
+    base_location(team, chokepoint, player_team=player_team)
+    army = team if not player_team else team.units
+    buff_unit(army, ["Elf"])
+    return army, chokepoint
 
 def gondolin(team, player_team=True) -> tuple[set, int]:
-    chokepoint = 20
+    chokepoint = 15
     base_location(team, chokepoint, player_team=player_team)
 
     if player_team:
@@ -190,20 +194,38 @@ def gondolin(team, player_team=True) -> tuple[set, int]:
         if random.random() < 0.1:
             unit.add_ability("inspire", 1)
             unit.ability_changes["location"]["inspire"] += 1
-        if random.random() < 0.1:
+        if random.random() < 0.2:
             unit.add_ability("banner", 1)
             unit.ability_changes["location"]["banner"] += 1
-        if random.random() < 0.5:
+        if random.random() < 0.6:
             unit.add_ability("deflect", 1.5)
             unit.ability_changes["location"]["deflect"] += 1
-        if random.random() < 0.5:
+        if random.random() < 0.6:
             unit.accuracy *= 1.5
             unit.stat_mul_changes["location"]["accuracy"] += 1.5
         if random.random() < 0.5:
             unit.armor *= 1.5
             unit.stat_mul_changes["location"]["armor"] += 1.5
+        if random.random() < 0.05:
+            unit.attacks += 1
+            unit.stat_changes["location"]["attacks"] += 1
 
     return army, chokepoint
 
 def black_gate(team, player_team=True) -> tuple[set, int]:
-    return None
+    chokepoint = 30
+    base_location(team, chokepoint, True, player_team)
+    army = team if not player_team else team.units
+    buff_unit(army, ["Ringwraith", "Orc"])
+
+    for unit in army:
+        if "cavalry" in unit.tags:
+            unit.power *= 0.9
+            unit.stat_mul_changes["location"]["power"] += 0.9
+        if unit.ranged:
+            unit.power *= 1.15
+            unit.stat_mul_changes["location"]["power"] += 1.15
+        if random.random() < 0.05:
+            unit.add_ability("fear", 1)
+            unit.ability_changes["location"]["fear"] += 1
+    return army, chokepoint

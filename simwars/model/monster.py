@@ -124,6 +124,11 @@ class Monster:
     accuracy: float
     power: float
     attacks: int
+    skirmish_accuracy: float
+    skirmish_power: float
+    skirmish_attacks: float
+    skirmisher: bool
+    range: bool
     ranged: bool
     attacked: bool
     champion: bool
@@ -143,7 +148,7 @@ class Monster:
     ability_changes: dict = field(default_factory=dict)
     item: str = ""
     xp_multiplier: int = 1
-    top_inherits = str
+    top_inherits: str = ""
     template_unit: bool = False
     player_controlled: bool = True
 
@@ -346,6 +351,11 @@ class Monster:
             attacked=data["attacked"],
             champion=data["champion"],
             damage_type=data["damage_type"],
+            skirmish_accuracy=data["skirmish_accuracy"],
+            skirmish_power=data["skirmish_power"],
+            skirmish_attacks=data["skirmish_attacks"],
+            skirmisher=data["skirmisher"],
+            range=data["range"],
             final=data["final"],
             kills=data["kills"],
             resist=data["resist"].copy(),

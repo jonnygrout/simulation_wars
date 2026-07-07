@@ -82,7 +82,9 @@ def battlesetup(
     chokepoint=False,
     set_formations=False,
     army_bonuses=False,
-    total_team_army_bonus=False
+    total_team_army_bonus=False,
+    team1_ambushed=0,
+    team2_ambushed=0
 ) -> tuple[set[Monster], set[Monster]]:
     available_tiers = list(tier2)
     if allowed:
@@ -116,7 +118,8 @@ def battlesetup(
 
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
-        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus)
+        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus,
+        team_1_ambushed=team1_ambushed, team_2_ambushed=team2_ambushed)
     if stat:
         if not immediate_show:
             input("Stats:")

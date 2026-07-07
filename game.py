@@ -158,10 +158,11 @@ if play_type == 1:
                 "Would you like to play? 1: Goblin Town, 2: Harad, 3: Mirkwood, 4: Isengard, 5: Rohan, 6: Gondor, 7: Khazad-dum, 8: Numenor, 9: Gondolin, 10: Mordor "
             )
         )
-        team = PlayerTeam()
-        team.start_region()
+        team = PlayerTeam("campaign", set_army=False, give_ring=False)
+        team.start_region(gs.gamestages[next(x[1] for x in region_order if x[0] == region)]["forbidden"])
         region_data = regiondict[region]()
-        team.units, gold = ca.team_ui(2200 * region, tier2, team.units, team.nation)
+        # starting money is not balenced
+        team.units, gold = ca.team_ui(80000 * region, tier2, team.units, team.nation)
         for stage_func, text in region_data:
             if stage_func is None:
                 break

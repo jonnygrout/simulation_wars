@@ -34,13 +34,15 @@ class TeamState:
     frontline: set
     dead: set
     formation_bonus: int = 1
+    ambushed: int = 0
     damages: list = field(default_factory=list)
 
-    def __init__(self, units: set, frontline: set, dead: set, formation_bonus: int = 1):
+    def __init__(self, units: set, frontline: set, dead: set, formation_bonus: int = 1, ambushed: int = 0):
         self.units = units
         self.frontline = frontline
         self.dead = dead
         self.formation_bonus = formation_bonus
+        self.ambushed = ambushed
         self.damages = []
 
     @property
@@ -372,7 +374,9 @@ def simulate_battle(
     xp: int = 0,
     Chokepoint= None,
     formation_1_bonus=1,
-    formation_2_bonus=1
+    formation_2_bonus=1,
+    team_1_ambushed: int = 0,
+    team_2_ambushed: int = 0,
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
 
     battle = CombatStatus(
@@ -387,6 +391,7 @@ def simulate_battle(
         frontline= set(),
         dead=set(),
         formation_bonus=formation_1_bonus,
+        ambushed=team_1_ambushed
     )
 
     team2 = TeamState(
@@ -394,6 +399,7 @@ def simulate_battle(
         frontline= set(),
         dead=set(),
         formation_bonus=formation_2_bonus,
+        ambushed=team_2_ambushed
     )
 
     # the actual battle
@@ -427,17 +433,19 @@ def simulate_battle(
         t1fl = team1.teamfn
         t2fl = team2.teamfn
         if battle.round_num % 4 == 1 and (team1.ranged or team2.ranged):
-            ranged_team_attack(
-                team1,
-                team2,
-                battle,
-            )
+            if battle.round_num > team1.ambushed:
+                ranged_team_attack(
+                    team1,
+                    team2,
+                    battle,
+                )
 
-            ranged_team_attack(
-                team2,
-                team1,
-                battle,
-            )
+            if battle.round_num > team2.ambushed:
+                ranged_team_attack(
+                    team2,
+                    team1,
+                    battle,
+                )
 
             check_dead(team1)
             check_dead(team2)
@@ -453,7 +461,7 @@ def simulate_battle(
             for x in  team1.frontline |  team2.frontline:
                 if x.attack_counter == 0 and x.attacked is False:
                     input("WHAT!!!")
-            while True:
+            while battle.round_num > max(team1.ambushed, team2.ambushed):
                 exit = melee_attack(
                     team1,
                     team2,

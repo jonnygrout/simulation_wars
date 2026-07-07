@@ -2522,7 +2522,12 @@
         "speed": 0,
         "tags": [],
         "weak_to": [],
-        "xp": 0
+        "xp": 0,
+        "skirmish_accuracy": 0,
+        "skirmish_power": 0,
+        "skirmish_attacks": 0,
+        "skirmisher": false,
+        "range": 0
     },
     "Base": {
         "aainherits": "Monster",
