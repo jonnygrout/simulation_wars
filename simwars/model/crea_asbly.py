@@ -70,7 +70,7 @@ def battlesetup(
     forbidden = None,
     plot: bool = True,
     stat: bool = True,
-    sleep: bool = True,
+    sleep: int = 1,
     xp: int = 0,
     immediate_show: bool = False,
     narration: bool = False,

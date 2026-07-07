@@ -3,7 +3,7 @@ from simwars.paths import DATA_DIR
 from simwars.model.crea_asbly import teamadd, battlesetup, test_dict_team
 from simwars.ui.formation_ui import DeploymentScreen
 import json
-from chat_test import balence
+from tests.chat_test import balence
 import random
 import math
 from simwars.campaign.gamestages import gamestages
@@ -13,6 +13,8 @@ with open(DATA_DIR / "sirnames.json") as cre_file:
     sirnames = json.load(cre_file)
 with open(DATA_DIR / "titles.json") as cre_file:
     titles = json.load(cre_file)
+with open(DATA_DIR / "names.json") as cre_file:
+    names = json.load(cre_file)
 all_used = {
     unit
     for game in gamestages.values()
@@ -41,11 +43,14 @@ not_used = [x for x in cre_dict if cre_dict[x]["final"] is True and cre_dict[x][
 #         print(f"{region} stage {stage_number+1}: {test_dict_team(stage)}")
 no_titles = [remove_accents(cre_dict[x]["name"]) for x in cre_dict if remove_accents(cre_dict[x]["name"]) not in titles and cre_dict[x]["final"]]
 no_sirnames = [remove_accents(cre_dict[x]["name"]) for x in cre_dict if remove_accents(cre_dict[x]["name"]) not in sirnames and cre_dict[x]["final"]]
+no_names = [x for x in tier2 if x not in names]
 def remove_extra(lst):
     return [x for x in lst if not (any(True for word in ["base", "monster", "meteor"] if word in x.lower()))]
 no_titles = remove_extra(no_titles)
 no_sirnames = remove_extra(no_sirnames)
+no_names = remove_extra(no_names)
 print("Missing Titles:", end="")
 print(no_titles)
 print("\n\nMissing Sirnames:", end="")
 print(no_sirnames)
+print("\n\nMissing Names:", end="")

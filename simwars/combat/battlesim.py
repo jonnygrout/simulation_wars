@@ -70,8 +70,8 @@ def start_turn(
         attacker.attacked = True
         attacker.attack_counter = 0
 
-def sleep_time(am: int):
-    time.sleep((55 / (am + 15)))
+def sleep_time(am: int, multiplier: int = 1) -> None:
+    time.sleep((55 / (am + 15)) * multiplier)
 
 def unit_antis(at, de, dam):
 
@@ -368,7 +368,7 @@ def simulate_battle(
     team_2: set,
     narration: bool = False,
     stats: bool = True,
-    sleep: bool = True,
+    sleep: int = 1,
     xp: int = 0,
     Chokepoint= None,
     formation_1_bonus=1,
@@ -464,10 +464,6 @@ def simulate_battle(
 
             if not team1.dead and not team2.dead:
                 no_kills.append(battle.round_num)
-            # if len(no_kills) > 5 and all(
-            #     no_kills[i] == no_kills[i - 1] + 1 for i in range(len(no_kills) - 4, len(no_kills))
-            # ):
-            #     print("\nThe battle has reached a stalemate.")
 
             check_dead(team1)
             check_dead(team2)
@@ -483,7 +479,7 @@ def simulate_battle(
             war = False
 
         if sleep:
-            sleep_time(max(len(team1_full), len(team2_full))**0.8)
+            sleep_time(max(len(team1_full), len(team2_full))**0.8, sleep)
 
         summarize_round(battle.round_num, team1.units, team2.units, team1.dead, team2.dead, battle.damage_events, battle.round_logs)
 

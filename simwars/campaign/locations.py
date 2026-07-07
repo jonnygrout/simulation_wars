@@ -1,27 +1,5 @@
 import random
-
-GOOD = [
-    "Dunedain",
-    "Gondorian",
-    "Rohirrim",
-    "Eorlingas",
-    "HighElf",
-    "WoodElf",
-    "Eldar",
-    "Numenorean",
-    "Hobbits",
-    "Edain"
-]
-EVIL = [
-    "BlackNumenorean",
-    "Goblin",
-    "Southrons",
-    "MordorOrc",
-    "Ringwraith",
-    "Troll",
-    "UrukHai",
-    "BlackBeast"
-]
+from simwars.model.nations import GOOD, EVIL
 
 def regular(team, player_team=True):
     army = team if not player_team else team.units
@@ -44,7 +22,7 @@ def base_location(team, chokepoint=0, not_units=False, player_team=True):
         if unit.ranged:
             unit.accuracy *= 1.25
             unit.stat_mul_changes["location"]["accuracy"] += 1.25
-        if random.random() < 0.4:
+        if random.random() < 0.5:
             unit.add_ability("deflect", 1)
             unit.ability_changes["location"]["deflect"] += 1
         if random.random() < 0.08:
@@ -54,22 +32,27 @@ def base_location(team, chokepoint=0, not_units=False, player_team=True):
 def buff_unit(team, type):
     for unit in team:
         if unit.inherits in type or unit.top_inherits in type:
-            if random.random() < 0.25:
-                unit.armor += 1
-                unit.stat_changes["location"]["armor"] += random.randint(1, 2)
-            if random.random() < 0.25:
-                unit.power += 1
-                unit.stat_changes["location"]["power"] += random.randint(1, 2)
-            if random.random() < 0.25:
-                unit.accuracy += 1
-                unit.stat_changes["location"]["accuracy"] += random.randint(1, 2)
-            if random.random() < 0.25:
-                unit.health += 1
-                unit.stat_changes["location"]["health"] += random.randint(1, 4)
+            if random.random() < 0.4:
+                add = random.randint(1, 2)
+                unit.armor += add
+                unit.stat_changes["location"]["armor"] += add
+            if random.random() < 0.3:
+                add = random.randint(1, 2)
+                unit.power += add
+                unit.stat_changes["location"]["power"] += add
+            if random.random() < 0.3:
+                add = random.randint(1, 2)
+                unit.accuracy += add
+                unit.stat_changes["location"]["accuracy"] += add
+            if random.random() < 0.3:
+                add = random.randint(1, 4)
+                unit.health += add
+                unit.stat_changes["location"]["health"] += add
 
 
-def minas_tirith(team, player_team=True):
-    base_location(team, 20, player_team=player_team)
+def minas_tirith(team, player_team=True) -> tuple[set, int]:
+    chokepoint = 20
+    base_location(team, chokepoint, player_team=player_team)
     
     if player_team:
         team.tension_multiplier *= 0.7
@@ -81,12 +64,12 @@ def minas_tirith(team, player_team=True):
         if random.random() < 0.08:
             unit.add_ability("inspire", 1)
             unit.ability_changes["location"]["inspire"] += 1
-    return army
+    return army, chokepoint
 
-def helms_deep(team, player_team=True):
-    
+def helms_deep(team, player_team=True) -> tuple[set, int]:
+    chokepoint = 25
     if player_team:
-        team.chokepoint = 25
+        team.chokepoint = chokepoint
         team.surprised = False
         team.location_changes = {"chokepoint": 25}
     army = team if not player_team else team.units
@@ -98,7 +81,7 @@ def helms_deep(team, player_team=True):
         if unit.ranged:
             unit.power *= 1.25
             unit.stat_mul_changes["location"]["power"] += 1.25
-        if random.random() < 0.2:
+        if random.random() < 0.35:
             unit.add_ability("deflect", 1)
             unit.ability_changes["location"]["deflect"] += 1
         if random.random() < 0.08:
@@ -107,11 +90,12 @@ def helms_deep(team, player_team=True):
         if random.random() < 0.08:
             unit.add_ability("warcry", 1)
             unit.ability_changes["location"]["warcry"] += 1
-    return army
+    return army, chokepoint
 
 
-def orthanc(team, player_team=True):
-    base_location(team, 15, True, player_team)
+def orthanc(team, player_team=True) -> tuple[set, int]:
+    chokepoint = 15
+    base_location(team, chokepoint, player_team=player_team)
     army = team if not player_team else team.units
     buff_unit(army, ["Uruk Hai", "Troll", "BlackBeast"])
 
@@ -127,11 +111,12 @@ def orthanc(team, player_team=True):
         if random.random() < 0.05:
             unit.add_ability("explode", 1.5)
             unit.ability_changes["location"]["explode"] += 1.5
-    return army
+    return army, chokepoint
 
 
-def barad_dur(team, player_team=True):
-    base_location(team, 15, True, player_team)
+def barad_dur(team, player_team=True) -> tuple[set, int]:
+    chokepoint = 15
+    base_location(team, chokepoint, True, player_team)
     army = team if not player_team else team.units
     buff_unit(army, EVIL)
 
@@ -150,11 +135,12 @@ def barad_dur(team, player_team=True):
         if random.random() < 0.05:
             unit.add_ability("fear", 1)
             unit.ability_changes["location"]["fear"] += 1
-    return army
+    return army, chokepoint
 
 
-def dol_goldur(team, player_team=True):
-    base_location(team, 30, True, player_team)
+def dol_goldur(team, player_team=True) -> tuple[set, int]:
+    chokepoint = 30
+    base_location(team, chokepoint, True, player_team)
     army = team if not player_team else team.units
     buff_unit(army, ["Ringwraith", "Orc"])
 
@@ -168,11 +154,12 @@ def dol_goldur(team, player_team=True):
         if random.random() < 0.05:
             unit.add_ability("fear", 1)
             unit.ability_changes["location"]["fear"] += 1
-    return army
+    return army, chokepoint
 
 
-def kazad_dum(team, player_team=True):
-    base_location(team, 10, False, player_team)
+def kazad_dum(team, player_team=True) -> tuple[set, int]:
+    chokepoint = 10
+    base_location(team, chokepoint, False, player_team)
     army = team if not player_team else team.units
     buff_unit(army, ["Dwarf"])
     if player_team:
@@ -181,15 +168,16 @@ def kazad_dum(team, player_team=True):
         if random.random() < 0.35:
             unit.add_ability("block", 0.6)
             unit.ability_changes["location"]["block"] += 0.6
-    return army
+    return army, chokepoint
 
 
-def rivendel(team, player_team=True):
+def rivendel(team, player_team=True) -> tuple[set, int]:
     return None
 
-def gondolin(team, player_team=True):
-    base_location(team, 20, player_team=player_team)
-    
+def gondolin(team, player_team=True) -> tuple[set, int]:
+    chokepoint = 20
+    base_location(team, chokepoint, player_team=player_team)
+
     if player_team:
         team.tension_multiplier *= 0.5
         team.heal_ratio += 0.25
@@ -206,7 +194,7 @@ def gondolin(team, player_team=True):
             unit.add_ability("banner", 1)
             unit.ability_changes["location"]["banner"] += 1
         if random.random() < 0.5:
-            unit.add_ability("deflect", 1)
+            unit.add_ability("deflect", 1.5)
             unit.ability_changes["location"]["deflect"] += 1
         if random.random() < 0.5:
             unit.accuracy *= 1.5
@@ -215,7 +203,7 @@ def gondolin(team, player_team=True):
             unit.armor *= 1.5
             unit.stat_mul_changes["location"]["armor"] += 1.5
 
-    return army
+    return army, chokepoint
 
-def black_gate(team, player_team=True):
+def black_gate(team, player_team=True) -> tuple[set, int]:
     return None
