@@ -70,3 +70,5 @@ ABILITY_INFO = {
     "duelist": "Excels when facing a small number of enemies.",
     "focus": "Immune to stun effects.",
 }
+
+ALL_ABILITIES = {}

@@ -261,7 +261,7 @@ def Dagarlad(side, team=None):
 
     "FellBeast": 12,
     "Nazgul": 9,
-    "RingwraithCaptain": 1,
+    "Witch-King": 1,
 
     "MordorOrcCaptain": 300,
     "MordorOrcChampion": 150,
@@ -383,8 +383,8 @@ def Helms_Deep(side, team=None):
             set(),
             {
             "Aragorn": 1,
-            "LegolasGreenleaf": 1,
-            "HelmHammerhand": 1,
+            "Legolas": 1,
+            "Helm": 1,
 
             "RohirrimChampion": 30,
             "RohirrimCaptain": 20,
@@ -469,7 +469,7 @@ def Pelenor_Fields(side, team=None):
 
     "NazgulMounted": 8,
     "Nazgul": 1,
-    "RingwraithCaptain": 1,
+    "Witch-King": 1,
 
     "Gothmog": 1,
     "MouthOfSauron": 1,
@@ -498,8 +498,8 @@ def Pelenor_Fields(side, team=None):
             {
     "Aragorn": 1,
     "Boromir": 1,
-    "PrinceImrahil": 1,
-    "LegolasGreenleaf": 1,
+    "Imrahil": 1,
+    "Legolas": 1,
 
     "GondorianCaptain": 60,
     "GondorianCitadelGuard": 500,
@@ -569,7 +569,7 @@ def final_battle(team):
                 "BlackNumenoreanCaptain": round(x),
                 "BlackNumenoreanSword": round(100 * x),
                 "BlackNumenoreanBow": round(x * 5),
-                "RingwraithCaptain": round(x / 2),
+                "Witch-King": round(x / 2),
                 "HaradrimMumakil": round(x),
                 "HillTroll": round(x * 10),
                 "UrukHaiCaptain": round(20 * x),

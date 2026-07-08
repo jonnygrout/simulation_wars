@@ -202,7 +202,7 @@ def team_ui(
     def format_abilities(abilities):
         if not abilities:
             return "None"
-
+        
         parts = [f"{ability} {smart_round(level)}" for ability, level in abilities.items()]
 
         # group into chunks of 2
@@ -262,7 +262,7 @@ def team_ui(
                 except KeyError:
                     return "No Stats"
 
-                abilities = format_abilities(getattr(m, "abilities", {}))
+                abilities = format_abilities({name: level for name, level in m.abilities if not any(True for word in m.name.split() if word in name)})
 
                 return f"""Name: {m.display_name}
 Value: {m.value}
@@ -475,6 +475,8 @@ Abilities: {abilities}
                 # new dict format support
                 if isinstance(raw, dict):
                     for ability, level in raw.items():
+                        if any(True for word in u.name.split() if word in ability):
+                            continue
                         ability = str(ability)
 
                         if ability not in ability_data:
@@ -497,8 +499,11 @@ Abilities: {abilities}
 
                 for ability, data in sorted_abilities:
                     avg_level = data["total_level"] / data["count"]
+                    if len(units) == 1:
+                        ability_lines.append(f"{ability} {avg_level:.1f}")
 
-                    ability_lines.append(f"{ability} (Units: {data['count']}, Lv: {avg_level:.1f})")
+                    else:
+                        ability_lines.append(f"{ability} (Units: {data['count']}, Lv: {avg_level:.1f})")
 
                 abilities_str = "\n".join(ability_lines)
 

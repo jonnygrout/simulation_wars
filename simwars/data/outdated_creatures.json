@@ -37,7 +37,7 @@
         "accuracy": 3,
         "final": false
     },
-    "BandobrasTook": {
+    "Bandobras": {
         "aainherits": "Hobbits",
         "name": "Bandobras Bullroarer Took",
         "power": 10,
@@ -597,7 +597,7 @@
         "final": true,
         "ranged": true
     },
-    "PrinceImrahil": {
+    "Imrahil": {
         "aainherits": "Gondorian",
         "name": "Prince Imrahil of Dol Amroth",
         "power": 12,
@@ -949,7 +949,7 @@
         "damage_type": "smash",
         "final": true
     },
-    "ThorinOakenshield": {
+    "Thorin": {
         "aainherits": "MountainDwarf",
         "name": "Thorin Oakenshield",
         "power": 12,
@@ -1692,7 +1692,7 @@
         "final": false,
         "ranged": true
     },
-    "LegolasGreenleaf": {
+    "Legolas": {
         "aainherits": "WoodElf",
         "name": "Legolas Greenleaf",
         "power": 12,
@@ -1819,7 +1819,7 @@
             "fire"
         ]
     },
-    "EntCaptain": {
+    "Fangorn": {
         "aainherits": "Ents",
         "name": "Fangorn",
         "power": 25,
@@ -2786,7 +2786,7 @@
             "fire"
         ]
     },
-    "RingwraithCaptain": {
+    "Witch-King": {
         "aainherits": "Ringwraith",
         "name": "Witch-King of Angmar",
         "power": 9,
@@ -2906,7 +2906,7 @@
             "heavy cavalry"
         ]
     },
-    "HelmHammerhand": {
+    "Helm": {
         "aainherits": "Eorlingas",
         "name": "Helm Hammerhand",
         "power": 17,

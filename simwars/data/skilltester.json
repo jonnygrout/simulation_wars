@@ -174,7 +174,7 @@
         "name": "Ent",
         "value": 3432
     },
-    "EntCaptain": {
+    "Fangorn": {
         "aainherits": "Ents",
         "armor": 11,
         "final": true,
@@ -778,7 +778,7 @@
             "formation_break": 4
         }
     },
-    "ThorinOakenshield": {
+    "Thorin": {
         "aainherits": "MountainDwarf",
         "accuracy": 11,
         "armor": 18,
@@ -996,7 +996,7 @@
         "health": 12,
         "name": "Orcs"
     },
-    "RingwraithCaptain": {
+    "Witch-King": {
         "aainherits": "Ringwraith",
         "accuracy": 11,
         "armor": 16,
@@ -1141,7 +1141,7 @@
             "crit": 1
         }
     },
-    "HelmHammerhand": {
+    "Helm": {
         "aainherits": "Eorlingas",
         "accuracy": 10,
         "armor": 17,
@@ -1378,7 +1378,7 @@
         "name": "Wood Elven Archer",
         "value": 340
     },
-    "LegolasGreenleaf": {
+    "Legolas": {
         "aainherits": "WoodElf",
         "armor": 14,
         "accuracy": 14,

@@ -6,6 +6,8 @@ import unicodedata
 from collections import defaultdict
 from simwars.model.real_creatures import cre_dict
 from simwars.campaign.items import item_list
+from simwars.data.ability_info import ALL_ABILITIES
+
 base_units = {
     "BlackBeast": "BlackBeast",
     "BlackNumenorean": "BlackNumenoreanSword",
@@ -141,6 +143,7 @@ class Monster:
     level: int
     range: int
     base_abilities: dict
+    unique_abilities: dict
     tags: set
     temp_abilities: dict = field(default_factory=dict)
     stat_changes: dict = field(default_factory=dict)
@@ -195,11 +198,11 @@ class Monster:
         if not self.template_unit:
             self.health = round(random.uniform(self.health*0.9, self.health*1.1))
         if self.player_controlled:
-            self.armor = round(random.uniform(self.armor*0.9, self.armor*1.1), 1)
-            self.accuracy = round(random.uniform(self.accuracy*0.9, self.accuracy*1.1), 1)
-            self.power = round(random.uniform(self.power*0.9, self.power*1.1), 1)
-            self.attacks = max(1, round(random.uniform(self.attacks*0.9, self.attacks*1.1)))
-            self.speed = round(random.uniform(self.power*0.93, self.power*1.07), 2)
+            self.armor = round(random.uniform(self.armor*0.95, self.armor*1.05), 1)
+            self.accuracy = round(random.uniform(self.accuracy*0.95, self.accuracy*1.05), 1)
+            self.power = round(random.uniform(self.power*0.95, self.power*1.05), 1)
+            self.attacks = max(1, round(random.uniform(self.attacks*0.95, self.attacks*1.05)))
+            self.speed = round(random.uniform(self.power*0.97, self.power*1.03), 2)
             self.xp_multiplier = random.uniform(0.8, 1.2)
             if random.random() < 0.03:
                 self.xp_multiplier = random.uniform(2, 4.5)
@@ -273,6 +276,10 @@ class Monster:
 
         # temporary abilities
         for k, v in self.temp_abilities.items():
+            merged[k] += v
+
+        # unique abilities
+        for k, v in self.unique_abilities.items():
             merged[k] += v
 
         return dict(merged)
@@ -374,6 +381,7 @@ class Monster:
             level=data["level"],
             attacked=False,
             base_abilities=data["abilities"].copy(),
+            unique_abilities={ability_name: 1 for ability_name in ALL_ABILITIES if any(True for word in data["name"].split() if word in ability_name)},
             is_hero=data.get("is_hero", False),
             display_name=data.get("display_name", data["name"]),
             base_name=data.get("base_name", data["name"]),

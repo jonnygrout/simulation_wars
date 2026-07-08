@@ -3,6 +3,7 @@ from simwars.combat.battle_narration import add_event
 import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
 from simwars.model.monster import Monster
+import simwars.data.ability_info as ai
 
 # These abilities activate before a round if the unit is in the frontlines or not
 ALWAYS_ACTIVATE = []
@@ -81,42 +82,46 @@ ON_KILL = {}
 ON_TURN_START = {}
 
 
+def register_ability(name, trigger):
+    ai.ALL_ABILITIES.setdefault(name, []).append(trigger)
+
+
 def on_attack(name):
     def decorator(func):
         ON_ATTACK[name] = func
+        register_ability(name, "attack")
         return func
-
     return decorator
 
 
 def on_hit(name):
     def decorator(func):
         ON_HIT[name] = func
+        register_ability(name, "hit")
         return func
-
     return decorator
 
 
 def on_kill(name):
     def decorator(func):
         ON_KILL[name] = func
+        register_ability(name, "kill")
         return func
-
     return decorator
 
 
 def on_turn_start(name):
     def decorator(func):
         ON_TURN_START[name] = func
+        register_ability(name, "turn_start")
         return func
-
     return decorator
 
 def on_round_start(name):
     def decorator(func):
         ON_TURN_START[name] = func
+        register_ability(name, "turn_start")
         return func
-
     return decorator
 
 
@@ -827,3 +832,19 @@ def cleave(ctx:CombatContext):
                 f"{attacker.display_name} cleaved through the front lines, killing {killed} enemies!!",
             )
         return remaining_damage
+
+def get_all_abilities():
+    abilities = set()
+
+    abilities.update(ON_ATTACK.keys())
+    abilities.update(ON_HIT.keys())
+    abilities.update(ON_KILL.keys())
+    abilities.update(ON_TURN_START.keys())
+
+    # remove defender versions if you don't want them as separate abilities
+    abilities = {
+        x.replace("defender:", "")
+        for x in abilities
+    }
+
+    return sorted(abilities)
