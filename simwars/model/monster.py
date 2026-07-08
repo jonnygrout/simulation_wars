@@ -129,6 +129,7 @@ class Monster:
     skirmish_attacks: float
     skirmisher: bool
     ranged: bool
+    speed: int
     attacked: bool
     champion: bool
     damage_type: str
@@ -138,6 +139,7 @@ class Monster:
     weak_to: dict
     xp: int
     level: int
+    range: int
     base_abilities: dict
     tags: set
     temp_abilities: dict = field(default_factory=dict)
@@ -157,7 +159,7 @@ class Monster:
     base_name: str = ""
     in_block: bool = False
     formation_id: tuple = (None, None)
-    range: int = 0
+
 
     # runtime/combat fields
     attack_counter: int = 0
@@ -197,6 +199,7 @@ class Monster:
             self.accuracy = round(random.uniform(self.accuracy*0.9, self.accuracy*1.1), 1)
             self.power = round(random.uniform(self.power*0.9, self.power*1.1), 1)
             self.attacks = max(1, round(random.uniform(self.attacks*0.9, self.attacks*1.1)))
+            self.speed = round(random.uniform(self.power*0.93, self.power*1.07), 2)
             self.xp_multiplier = random.uniform(0.8, 1.2)
             if random.random() < 0.03:
                 self.xp_multiplier = random.uniform(2, 4.5)
@@ -233,7 +236,7 @@ class Monster:
         self.stat_mul_changes = make_stat_block()
 
         if self.ranged and self.range == 0:
-            self.range = 1
+            self.range = 2
 
 
 # XP section
@@ -287,7 +290,7 @@ class Monster:
                     del target[name]
                 else:
                     target[name] = round(target[name], 1)
-        
+
 
 
         self._refresh_post_ability_change()
@@ -355,8 +358,8 @@ class Monster:
             power=data["power"],
             attacks=data["attacks"],
             ranged=data["ranged"],
-            attacked=data["attacked"],
             champion=data["champion"],
+            speed=data["speed"],
             damage_type=data["damage_type"],
             skirmish_accuracy=data["skirmish_accuracy"],
             skirmish_power=data["skirmish_power"],
@@ -369,6 +372,7 @@ class Monster:
             weak_to=data["weak_to"].copy(),
             xp=data["xp"],
             level=data["level"],
+            attacked=False,
             base_abilities=data["abilities"].copy(),
             is_hero=data.get("is_hero", False),
             display_name=data.get("display_name", data["name"]),
@@ -408,6 +412,7 @@ class Monster:
             "front_first": self.front_first,
             "template_unit": self.template_unit,
             "player_controlled": self.player_controlled,
+            "speed": self.speed
         }
 
 # Other section

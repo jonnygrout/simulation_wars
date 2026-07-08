@@ -1,11 +1,6 @@
 from simwars.model.real_creatures import cre_dict, tier2
 from simwars.paths import DATA_DIR
-from simwars.model.crea_asbly import teamadd, battlesetup, test_dict_team
-from simwars.ui.formation_ui import DeploymentScreen
 import json
-from chat_test import balence
-import random
-import math
 from simwars.campaign.gamestages import gamestages
 import unicodedata
 

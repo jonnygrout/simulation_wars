@@ -1,13 +1,12 @@
 from simwars.model.crea_asbly import teamadd, battlesetup, crereturn
-from simwars.ui.formation_ui import set_formations_ui
 from simwars.ui.team_ui import team_ui
 import random
 from simwars.campaign.gamestages import roundval
 from simwars.rewards import reward_xp
 from simwars.campaign.player_team import PlayerTeam
 from simwars.model.real_creatures import tier2
-from simwars.campaign.items import item_functions, item_list
-from simwars.model.nations import GOOD, EVIL, NEUTRAL
+from simwars.campaign.items import item_list
+from simwars.model.nations import NEUTRAL
 
 powerful_aligned_units = {'BlackBeast': ['Balrog', 'DragonOfTheNorth'], 'BlackNumenorean': ['BlackGuard', 'BlackNumenoreanChampion'], 'Dunedain': ['Aragorn', 'DunedainChampion'], 'Edain': ['Turin', 'Hurin'], 'Eldar': ['Fingolfin', 'Elrond'], 'Ents': ['EntCaptain', 'Ent'], 'Eorlingas': ['HelmHammerhand', 'Eorl'], 'Goblin': ['GoblinBow', 'GoblinCaptain'], 'Gondorian': ['Boromir', 'Trebuchet'], 'HighElf': ['Gil-galad', 'HighElfChampion'], 'Hobbits': ['BandobrasTook', 'TookBow'], 'Meteors': ['Meteor'], 'MordorOrc': ['Gothmog', 'Grond'], 'MountainDwarf': ['Durin', 'ThorinOakenshield'], 'Numenorean': ['NumenoreanCaptain', 'NumenoreanChampion'], 'Ringwraith': ['RingwraithCaptain', 'NazgulMounted'], 'Southrons': ['HaradrimMumakil', 'EasterlingKataphrakt'], 'Troll': ['TrollCaptain', 'OlogHai'], 'UrukHai': ['IsengardBallista', 'UrukHaiWarg'], 'VolcanoDwarf': ['VolcanoDwarfChampion', 'DwarvenFlamecaster'], 'WildBeasts': ['Beorn', 'GreatEagle'], 'Wizard': ['Gandalf', 'Saruman'], 'WoodElf': ['WoodElfShadowArcher', 'LegolasGreenleaf']}
 buffs_dict = {"Buff Armor": 1000, "Sharpen Weapons": 1000}
@@ -61,7 +60,7 @@ def battle(stage_func, fight_dict, team:PlayerTeam):
         team.units, remaining_enemy, team.gold, _trash = result
 
     # reward
-    
+
 
     team.reward(reward, team.forbidden, spend=False)
     for unit in team.units:
@@ -115,7 +114,7 @@ def boss(team, boss_unit):
             extended_stats=True,
             team1_formation_bonus=team.formation,
             total_team_army_bonus=True)
-    
+
     if team.units:
 
         # reward

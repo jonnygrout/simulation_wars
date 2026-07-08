@@ -1,4 +1,3 @@
-from typing import Counter
 
 from textual.screen import ModalScreen
 from textual.widgets import Button, Checkbox, Header, Label, Static, SelectionList
@@ -26,7 +25,7 @@ def smart_round(value):
         return int(value)
     else:
         return round(value, 1)
-    
+
 class AbilityPickerScreen(ModalScreen[list[str]]):
     CSS_PATH = "abilities.tcss"
     def __init__(
@@ -238,7 +237,7 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
 class AbilityPicker(App):
     abilities = []
     make_default = False
-    
+
     def __init__(self, new_ability_values, ability_level, unit):
         super().__init__()
         self.ability_values = new_ability_values

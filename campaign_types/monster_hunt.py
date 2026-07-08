@@ -1,7 +1,6 @@
 from simwars.campaign.player_team import PlayerTeam
 from simwars.model.crea_asbly import battlesetup, teamadd
 from simwars.ui.team_ui import team_ui
-from simwars.ui.formation_ui import set_formations_ui
 from math import floor
 from simwars.model.real_creatures import cre_dict
 

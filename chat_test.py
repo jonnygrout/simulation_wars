@@ -218,7 +218,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
                 print(
                     f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - full_test[unit]['value'] - change_dict.get(unit, 0))}"
                 )
-        except Exception as e:
+        except Exception:
             input("Interrupted by user. Saving results...")
             break
 
@@ -243,7 +243,7 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     # --------------------------------
 
     TEST_SELECTION = creatures
-    
+
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
@@ -289,4 +289,4 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     # print((sum(changes)/len(changes))-2.75)
 
 if __name__ == "__main__":
-    balence(['BlackBeast', 'BlackNumenorean', 'Dunedain', 'Edain', 'Eldar', 'Ents', 'Eorlingas', 'Gondorian','HighElf', 'Hobbits', 'Meteors', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Southrons', 'Troll', 'UrukHai', 'VolcanoDwarf', 'WildBeasts', 'Wizard', 'WoodElf'])
+    balence(["Aragorn", "DunedainChampion", "DunedainSword", "WoodElfSwords"])

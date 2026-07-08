@@ -40,7 +40,7 @@ def is_ranged(unit, full, list, nono=None):
     use = full[unit].get("ranged", False)
     if full[unit].get("final", False) is False or unit in nono:
         use = False
-    if unit not in list:
+    if list != [] and unit not in list:
         use = False
     if full[unit].get("aainherits", False) in list or unit in list:
         use = True
@@ -69,7 +69,7 @@ def simulate(team1, team2, trials=TRIALS):
 # -------------------------
 
 
-def find_equilibrium(unit, raw, full, base_name, base_n):
+def find_equilibrium(unit, full, base_name, base_n):
 
     def score(n_ranged):
         team_ranged = {unit: int(n_ranged)}
@@ -83,7 +83,7 @@ def find_equilibrium(unit, raw, full, base_name, base_n):
         return simulate(team_base, team_ranged)
 
     low = 1
-    expected_ratio = raw[base_name]["value"] / max(full[unit]["value"], 1)
+    expected_ratio = full[base_name]["value"] / max(full[unit]["value"], 1)
     high = int(base_n * expected_ratio * 3)
 
     best = high
@@ -110,18 +110,18 @@ def find_equilibrium(unit, raw, full, base_name, base_n):
 # -------------------------
 
 
-def evaluate_unit(raw, unit, full, baselines):
+def evaluate_unit(unit, full, baselines):
     estimates = []
 
     for base_name, base_n in baselines:
-        needed = find_equilibrium(unit, raw, full, base_name, base_n)
+        needed = find_equilibrium(unit, full, base_name, base_n)
 
-        base_value = raw[base_name]["value"]
+        base_value = full[base_name]["value"]
 
         if needed <= 0:
             continue
 
-        value = (base_n / needed) * base_value * 1.6
+        value = (base_n / needed) * base_value * 2
         estimates.append(value)
 
     return sum(estimates) / len(estimates) if estimates else 0
@@ -138,9 +138,9 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["Duilin", "HouseOfTheSwallow"]
+    test = []
 
-    for unit in raw:
+    for unit in full:
         if not is_ranged(unit, full, test):
             continue
 
@@ -149,9 +149,9 @@ if __name__ == "__main__":
         estimates = []
 
         for base_name, base_n in BASELINES:
-            needed = find_equilibrium(unit, raw, full, base_name, base_n)
+            needed = find_equilibrium(unit, full, base_name, base_n)
 
-            base_value = raw[base_name]["value"]
+            base_value = full[base_name]["value"]
             value = (base_n / max(needed, 1)) * base_value
             if full[unit]["ranged"] is True:
                 value *= 1.35

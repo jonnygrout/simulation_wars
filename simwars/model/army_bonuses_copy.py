@@ -1,9 +1,7 @@
-from collections import Counter, defaultdict
+from collections import Counter
 import random
 from simwars.model.monster import Monster
 from dataclasses import dataclass
-from typing import Optional
-from textual.app import App
 
 ARMY_BONUSES = {
     "honor_gaurd": {
@@ -406,9 +404,9 @@ def tag_counts(units):
 class FormationChoice:
     name: str
     max_blocks: int = 0
-    preview: Optional[list["Monster"]] = None
+    preview: list[Monster] | None = None
 
-def available_formations(remaining: set["Monster"]):
+def available_formations(remaining: set[Monster]):
     available = []
 
     for name in ARMY_BONUSES:

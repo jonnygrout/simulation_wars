@@ -5,10 +5,8 @@ from simwars.model.real_creatures import cre_dict
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from joblib import Parallel, delayed
-from sklearn.linear_model import LinearRegression
-from sklearn.preprocessing import PolynomialFeatures
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.linear_model import Ridge
 from sklearn.multioutput import MultiOutputRegressor
 from sklearn.inspection import permutation_importance
 
@@ -118,7 +116,7 @@ def build_dataset_parallel(n_samples=1000, n_jobs=-1):
 STATS = ["accuracy", "armor", "attacks", "power", "health"]
 
 def extract_team_stats(team, cre_dict, exclude=None):
-    stats = {s: 0 for s in STATS}
+    stats = dict.fromkeys(STATS, 0)
 
     for name in team:
         if name == exclude:
@@ -150,7 +148,7 @@ def build_dataset(cre_dict, n_samples=3000):
         )
 
 
-    
+
 
         # 🔥 IMPORTANT CHANGE HERE
         for unit_name, unit_value in result.items():

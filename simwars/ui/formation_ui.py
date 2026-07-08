@@ -40,10 +40,8 @@ from textual.containers import Horizontal, Vertical
 from textual.widgets import (
     Header,
     Footer,
-    Label,
     ListView,
     RichLog,
-    Button,
 )
 TAG_PRIORITY = {
     "siege": 5,
@@ -122,7 +120,7 @@ class DeploymentScreen(Screen):
 
     def build_rows(self):
         return self.order
-    
+
     def remaining_units(self) -> list[Monster]:
         units = []
 
@@ -352,7 +350,7 @@ class DeploymentScreen(Screen):
         if group.kind != "formation":
             return
 
-        
+
 
         # rebuild remaining cleanly
         restored_units = group.units
@@ -429,7 +427,7 @@ class DeploymentScreen(Screen):
         self.order = new_order
 
         # 4. add formation group
-        self.order.insert(0, 
+        self.order.insert(0,
             DeploymentGroup(
                 name=choice.name,
                 kind="formation",

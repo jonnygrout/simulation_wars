@@ -1,5 +1,5 @@
 import random
-from simwars.model.nations import GOOD, EVIL
+from simwars.model.nations import EVIL
 
 def regular(team, player_team=True):
     army = team if not player_team else team.units
@@ -53,7 +53,7 @@ def buff_unit(team, type):
 def minas_tirith(team, player_team=True) -> tuple[set, int]:
     chokepoint = 20
     base_location(team, chokepoint, player_team=player_team)
-    
+
     if player_team:
         team.tension_multiplier *= 0.7
         team.heal_ratio += 0.15

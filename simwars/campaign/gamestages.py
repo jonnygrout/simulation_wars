@@ -6,7 +6,7 @@ from simwars.paths import DATA_DIR
 import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
-from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin, regular
+from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin
 
 def team_regain(team, regain=0.5):
     for x in team:
@@ -58,14 +58,14 @@ def run_stage(stage_func, fight_dict, team, forbidden=None):
         team.units, remaining_enemy, team.gold, _trash = result
 
     # reward
-    
+
     for unit in team.units:
         if unit.health > 0:
             unit.gain_xp(amount, len([x for x in team.units if x.name == unit.base_name]))
-            
+
     team.reward(reward, forbidden)
 
-    
+
 
 
 def roundval(team, mult):
@@ -111,7 +111,7 @@ def make_region(name, fights, multipliers=None):
             if i == len(fights)-1 and name in location_dict:
                 enemy_team, chokepoint = location_dict[name](enemy_team, False)
                 ambushed = 1
-                input(f"You are fighting {name} at their stronghold of {str(stronghold_dict[name])}")
+                input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]!s}")
             hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
             cant_buy = [x for x in (set(team.forbidden)|set(team.anti_aligned)) if x != hero_overide]
             enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.2

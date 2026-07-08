@@ -4,8 +4,6 @@ from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.combat.battlestats import stats
 from simwars.model.team_functions import flanking, testudo, wedge, square, regular
-from simwars.paths import DATA_DIR
-import json
 from simwars.ui.formation_ui import set_formations_ui
 
 formation_dict = {

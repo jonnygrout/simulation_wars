@@ -4,7 +4,7 @@ predict what stats matter
 initiative
 
 THINGS TO ADD
-ranged and melee units
+skirmisher units
 more unit tags
 
 alt campaigns:
@@ -19,6 +19,3 @@ custom titles (earned) with bonuses
 faction reputation/upgrades
 unit random traits
 different battle objectives
-
-add range (rounds until you can engage with them. movement speed?)
-attack ratios

@@ -2,7 +2,7 @@ from simwars.campaign.gamestages import final_battle
 from simwars.paths import DATA_DIR
 from simwars.model.nations import nation_buffs, alignment_buffs, GOOD, EVIL, buff_past
 from simwars.model.real_creatures import cre_dict, tier2, tier1
-from simwars.model.crea_asbly import crereturn, plural
+from simwars.model.crea_asbly import crereturn
 from simwars.ui.team_ui import team_ui
 import json
 from simwars.model.team_functions import team_recover, tribes_tension, regular, formation_explanations, formation_dict
@@ -103,7 +103,7 @@ class PlayerTeam:
     @property
     def team_items(self):
         return [x.item for x in self.units if x.item]
-    
+
     @team_items.setter
     def team_items(self, value):
         self._team_items = value
@@ -144,7 +144,7 @@ class PlayerTeam:
         self.trigger_ring = True
 
     def end_region(self, region_number:int, possible_items:list, beaten:list):
-        
+
         self.tension_multiplier *= 0.8
 
         keep_chaff = self.keep_chaff_ratio

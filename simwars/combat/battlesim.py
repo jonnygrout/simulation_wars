@@ -28,14 +28,17 @@ class CombatStatus:
     damage_events: list
     narration: bool
 
+
 @dataclass
 class TeamState:
     units: set
     frontline: set
     dead: set
+    only_ranged: bool
     formation_bonus: int = 1
     ambushed: int = 0
     damages: list = field(default_factory=list)
+    chasing: bool = False
 
     def __init__(self, units: set, frontline: set, dead: set, formation_bonus: int = 1, ambushed: int = 0):
         self.units = units
@@ -44,6 +47,7 @@ class TeamState:
         self.formation_bonus = formation_bonus
         self.ambushed = ambushed
         self.damages = []
+        self.only_ranged = bool(self.melee and self.ranged)
 
     @property
     def ranged(self):
@@ -219,7 +223,7 @@ def melee_attack(
     specific_unit_1=False,
     specific_unit_2=False,
 ) -> None:
-    
+
     # Choosing units to fight
 
     ext = 0
@@ -272,6 +276,13 @@ def melee_attack(
         if not ((not unit_1.ranged and unit_1.attack_counter) or (not unit_2.ranged and unit_2.attack_counter)):
             break
 
+        # Checking if they are in range (melee vs. ranged)
+        if unit_1.ranged and not unit_2.ranged:
+            if unit_2.towards_ranged < unit_1.range:
+                break
+            if unit_1.towards_ranged < unit_2.range:
+                break
+
         # Loading next attacks
         unit_1.attack_readiness += unit_1.attack_ratio
         unit_2.attack_readiness += unit_2.attack_ratio
@@ -287,7 +298,7 @@ def melee_attack(
                     battle
                 )
 
-                
+
         if unit_2.attack_readiness - unit_2.has_attacked >= 0.5: # If you can attack this demi-round
             if not unit_2.ranged and unit_2.attack_counter and unit_2.health > 0: # If you are melee and have attacks left and are alive
                 attack(
@@ -397,6 +408,7 @@ def simulate_battle(
 
     battle.round_logs = defaultdict(list)
     no_kills = []
+    chasing = False
 
     while war is True:
         if battle.narration:
@@ -444,6 +456,12 @@ def simulate_battle(
             for x in  team1.frontline |  team2.frontline:
                 if x.attack_counter == 0 and x.attacked is False:
                     input("WHAT!!!")
+
+            if team1.only_ranged and team2.melee:
+                team2.chasing = True
+            if team2.only_ranged and team1.melee:
+                team1.chasing = True
+
             while battle.round_num > max(team1.ambushed, team2.ambushed):
                 exit = melee_attack(
                     team1,
@@ -458,6 +476,14 @@ def simulate_battle(
 
             check_dead(team1)
             check_dead(team2)
+
+            if team1.chasing:
+                for unit in [x for x in team1.units if not x.ranged]:
+                    unit.towards_ranged += unit.speed
+            elif team2.chasing:
+                for unit in [x for x in team2.units if not x.ranged]:
+                    unit.towards_ranged += unit.speed
+
             if not ( team1.frontline and  team2.frontline):
                 assemble_fronts(
                     team1,

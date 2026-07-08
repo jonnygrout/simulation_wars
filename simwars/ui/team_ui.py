@@ -16,12 +16,14 @@ from textual.widgets import (
     Label,
     RichLog,
     Select,)
-from simwars.model.real_creatures import cre_dict, inherit, tier2
+from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions
 from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
 import random
 import colorsys
+import textwrap
+
 
 def emphasize(color, value=0.15, saturation=0.2):
     r, g, b = hex_to_rgb(color)
@@ -305,7 +307,7 @@ def team_ui(
                     return "No Stats"
 
                 abilities = format_abilities(getattr(m, "abilities", {}))
-                
+
                 return f"""Name: {m.display_name}
 Value: {m.value}
 Health: {m.health}
@@ -905,7 +907,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             kind, value = data
 
             if kind == "shop":
-                
+
                 self.buy_mode = True
                 self.selected_shop_unit = value
                 panel.clear()
@@ -950,7 +952,12 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 self.selected_shop_unit = None
 
                 panel.clear()
-                panel.write(f"[b]{value}[/b]\n\nSelect a unit below.")
+
+                width = max(10, panel.size.width - 2)   # subtract a little for borders/padding
+
+                panel.clear()
+                panel.write(textwrap.fill(tier2_descriptions[value], width=width))
+
 
                 color = get_faction_color(value, True, tint=2)
                 panel.border_title = value
@@ -990,7 +997,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             return new_units, remaining_gold
 
         return final_team, remaining_gold
-    
+
     else:
         possible = {}
         keys = {}
@@ -1015,14 +1022,14 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                     print("The game ran out of choices for you. This means you are official broke.")
                     return None
                 first = False
-                
+
 
 
             if not havnt:
                 print("The game ran out of choices for you. This means you are official broke.")
 
             possible[final_unit] = number
-        print(f"What unit choice would you like:")
+        print("What unit choice would you like:")
         for number, (unit, count) in enumerate(possible.items()):
             print(f"{number+1}: {count} {plural(havnt[unit]["name"])}")
             keys[number+1] = unit
@@ -1041,7 +1048,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
     key=lambda item: item[1] * cre_dict[item[0]]["value"]
 )
         input(f"The best option was {best[1]} {plural(cre_dict[best[0]]["name"])}")
-        
+
         final_team = set(current_team) if current_team else set()
         final_team.update(new_units)
 

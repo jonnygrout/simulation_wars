@@ -58,3 +58,122 @@ tier2 = tier2_maker(cre_dict)
 tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
 if __name__ == "__main__":
     print(tier2)
+
+tier2_descriptions =  {
+    "BlackBeast": (
+        "Dark and monstrous creatures bred or corrupted by evil. Black Beasts are "
+        "powerful shock units with immense strength, high health, and terrifying presence."
+    ),
+
+    "BlackNumenorean": (
+        "The fallen descendants of Númenor who serve the Dark Lord. Black Númenóreans "
+        "are heavily damaging elite warriors that excel in assassination."
+    ),
+
+    "Dunedain": (
+        "The Rangers descended from the faithful Númenóreans. Dúnedain are highly "
+        "skilled fighters with exceptional accuracy, versatility, and heroic champions "
+        "such as Aragorn. They focus on crippling monsters and ranged warfare."
+    ),
+
+    "Edain": (
+        "The noble race of Men who first allied with the Elves during the First Age. "
+        "The Edain field courageous heroes and balanced warriors with strong offensive power."
+    ),
+
+    "Eldar": (
+        "The greatest of the Elves who journeyed to Valinor. The Eldar possess legendary "
+        "skill, speed, and wisdom, relying on elite warriors and devastating heroes."
+    ),
+
+    "Ents": (
+        "Ancient tree shepherds that protect the forests. Ents are slow-moving giants "
+        "with enormous durability, crushing attacks, and incredible staying power."
+    ),
+
+    "Eorlingas": (
+        "The horse-lords of Rohan. The Eorlingas specialize in elite cavalry charges, "
+        "mobility, and coordinated assaults led by fearless riders."
+    ),
+
+    "Goblin": (
+        "Small but numerous creatures dwelling beneath the mountains. Goblins rely on "
+        "overwhelming numbers, cheap troops, and relentless attacks."
+    ),
+
+    "Gondorian": (
+        "The soldiers of Gondor, the greatest kingdom of Men in the Third Age. "
+        "Gondorians field disciplined infantry, skilled archers, and dependable troops."
+    ),
+
+    "HighElf": (
+        "The noble High Elves of Middle-earth, including the Elves of "
+        "Rivendell. They are graceful yet deadly, emphasizing speed, and "
+        "high damage through elite warriors."
+    ),
+
+    "Hobbits": (
+        "Peaceful folk of the Shire who rarely seek battle. Hobbits are generally weak "
+        "fighters but can surprise enemies with bravery, stealth, and remarkable heroes."
+    ),
+
+    "Meteors": (
+        "Meteors wield explosive magical power and devastating area"
+        " damage while remaining rare and expensive units."
+    ),
+
+    "MordorOrc": (
+        "The countless Orcs of Mordor. Individually weak but dangerous in great numbers, "
+        "they overwhelm enemies through quantity, brutal aggression, and fear"
+    ),
+
+    "MountainDwarf": (
+        "The sturdy Dwarves of the great mountain halls. They boast exceptional armor, "
+        "endurance, and powerful melee combat backed by disciplined formations."
+    ),
+
+    "Numenorean": (
+        "The faithful descendants of Númenor. Númenóreans are among the finest warriors "
+        "of Men, combining excellent training, resilience, and strong all-around combat ability."
+    ),
+
+    "Ringwraith": (
+        "The Nazgûl, enslaved servants of the One Ring. Ringwraiths spread fear across "
+        "the battlefield while combining deadly lifesteal with dark supernatural powers."
+    ),
+
+    "Southrons": (
+        "The warriors of Harad and the southern kingdoms. Southrons field diverse armies "
+        "including spearmen, archers, cavalry, and mighty war beasts."
+    ),
+
+    "Troll": (
+        "Massive creatures of overwhelming strength. Trolls excel at smashing enemy "
+        "formations with immense health, armor, and devastating melee attacks."
+    ),
+
+    "UrukHai": (
+        "The elite Orcs bred by Saruman and Mordor. Uruk-hai are stronger, tougher, "
+        "and better disciplined than ordinary Orcs, making them formidable assault troops."
+    ),
+
+    "VolcanoDwarf": (
+        "Dwarves who forge their weapons in the heat of volcanic mountains. Volcano "
+        "Dwarves combine heavy armor with fiery weapons and exceptional craftsmanship."
+    ),
+
+    "WildBeasts": (
+        "Savage animals and untamed monsters from the wilderness. Wild Beasts rely on "
+        "speed, ferocity, and powerful natural attacks rather than discipline."
+    ),
+
+    "Wizard": (
+        "The Istari, powerful beings sent to aid the peoples of Middle-earth. Wizards "
+        "support allies with potent magic while wielding formidable offensive abilities."
+    ),
+
+    "WoodElf": (
+        "The woodland Elves of forests such as Mirkwood and Lórien. Wood Elves excel at "
+        "archery, agility, accuracy, and assassination."
+    ),
+}

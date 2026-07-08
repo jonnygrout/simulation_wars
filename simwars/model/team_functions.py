@@ -1,7 +1,6 @@
 from simwars.model.monster import Monster
 from simwars.paths import DATA_DIR
 import json
-from simwars.model.real_creatures import cre_dict
 from simwars.model.nations import GOOD, EVIL
 import random
 
