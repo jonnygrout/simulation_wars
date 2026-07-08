@@ -16,6 +16,8 @@ from simwars.abilities.abilities import (
     apply_on_turn_start,
     apply_on_attack,
     apply_on_kill,
+    apply_on_round_start,
+    ALWAYS_ACTIVATE
 )
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
 from simwars.rewards import grant_battle_xp
@@ -408,7 +410,6 @@ def simulate_battle(
 
     battle.round_logs = defaultdict(list)
     no_kills = []
-    chasing = False
 
     while war is True:
         if battle.narration:
@@ -426,6 +427,14 @@ def simulate_battle(
         )
         t1fl = team1.teamfn
         t2fl = team2.teamfn
+
+        if any(ability for ability in [unit.abilities for unit in team1.units] if ability in ALWAYS_ACTIVATE):
+            for x in [unit for unit in team1.units if any(ability for ability in unit.abilities if ability in ALWAYS_ACTIVATE)]:
+                apply_on_round_start(x, team1, team2, battle)
+        if any(ability for ability in [unit.abilities for unit in team2.units] if ability in ALWAYS_ACTIVATE):
+            for x in [unit for unit in team2.units if any(ability for ability in unit.abilities if ability in ALWAYS_ACTIVATE)]:
+                apply_on_round_start(x, team2, team1, battle)
+                
         if battle.round_num % 4 == 1 and (team1.ranged or team2.ranged):
             if battle.round_num > team1.ambushed:
                 ranged_team_attack(

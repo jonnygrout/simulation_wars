@@ -4,6 +4,9 @@ import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
 from simwars.model.monster import Monster
 
+# These abilities activate before a round if the unit is in the frontlines or not
+ALWAYS_ACTIVATE = []
+
 def prioritized_targets(front, team):
     yield from front.copy()
     yield from (u for u in team.copy() if u not in front.copy())
@@ -103,6 +106,13 @@ def on_kill(name):
 
 
 def on_turn_start(name):
+    def decorator(func):
+        ON_TURN_START[name] = func
+        return func
+
+    return decorator
+
+def on_round_start(name):
     def decorator(func):
         ON_TURN_START[name] = func
         return func
@@ -216,6 +226,22 @@ def apply_on_turn_start(unit, atk_team, tar_team, battle):
         unit.stunned = False
     return stun, ctx.friendly_dead, ctx.enemy_dead
 
+
+def apply_on_round_start(unit, atk_team, tar_team, battle):
+
+    ctx = CombatContext(
+        None,
+        None,
+        None,
+        atk_team,
+        tar_team,
+        battle,
+        None,
+        unit=unit,
+    )
+
+    ability_runner(unit, ctx, ON_TURN_START, unit=True)
+    return None
 
 def apply_on_kill(
     attacker, target, atk_team, tar_team, battle

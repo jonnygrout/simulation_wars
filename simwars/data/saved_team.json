@@ -1,0 +1,34 @@
+[
+    {
+        "aainherits": "Gondorian",
+        "name": "Gondorian Spearman",
+        "value": 100,
+        "armor": 11.1,
+        "health": 14,
+        "accuracy": 5.4,
+        "power": 9.2,
+        "attacks": 1,
+        "ranged": false,
+        "attack_counter": 0,
+        "attacked": false,
+        "champion": false,
+        "damage_type": "stab",
+        "is_hero": false,
+        "final": true,
+        "kills": 8,
+        "resist": [],
+        "weak_to": [],
+        "xp": 1,
+        "level": 3,
+        "abilities": {},
+        "display_name": "Gondorian Spearman",
+        "base_name": "Gondorian Spearman",
+        "tags": [
+            "spearman"
+        ],
+        "front_first": 6.5,
+        "template_unit": false,
+        "player_controlled": true,
+        "speed": 7.49
+    }
+]

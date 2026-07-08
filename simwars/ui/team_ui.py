@@ -25,13 +25,13 @@ import colorsys
 import textwrap
 
 
-def emphasize(color, value=0.15, saturation=0.2):
+def emphasize(color, amount=0.15, saturation=0.2):
     r, g, b = hex_to_rgb(color)
 
     h, s, v = colorsys.rgb_to_hsv(r/255, g/255, b/255)
 
-    s = min(1.0, s * (1 + saturation))
-    v = max(0.0, v * (1 - value))
+    s = min(1.0, s * (1 + saturation * amount))
+    v = min(1.0, v * (1 + amount))
 
     r, g, b = colorsys.hsv_to_rgb(h, s, v)
 
@@ -73,7 +73,10 @@ def smart_round(x):
     return int(x) if x.is_integer() else x
 
 def checker(attribute, name):
-    return (f"\n{name}: " + ", ".join(attribute)) if attribute else ""
+    if isinstance(attribute, list) or isinstance(attribute, set) or isinstance(attribute, dict):
+        return (f"\n{name}: " + ", ".join(attribute)) if attribute else ""
+    else:
+        return f"\n{name}: " + str(attribute) if attribute else ""
 
 def team_ui(
     tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True
@@ -111,66 +114,19 @@ def team_ui(
             "HaradrimMumakil": "#bdb1a0",  # sun-bleached tan
         }
 
-        # faded_faction_colors = {
-        #     "WildBeast": "#8A8478",         # faded dusty brown
-        #     "Meteor": "#A08474",            # faded ember
-        #     "Edain": "#8E8FA1",
-        #     "Eldar": "#8B979A",
-        #     "HighElf": "#9AAEAE",
-        #     "WoodElf": "#8E9A8E",
-        #     "Goblin": "#9DA28F",
-        #     "MordorOrc": "#9C8F8F",
-        #     "UrukHai": "#8F7F7F",
-        #     "MountainDwarf": "#A89F8E",
-        #     "VolcanoDwarf": "#927E73",
-        #     "Gondorian": "#9EA3B1",
-        #     "Numenorean": "#8E95A7",
-        #     "Dunedain": "#8A9AA7",
-        #     "BlackNumenorean": "#777C86",
-        #     "Eorlingas": "#B5B09B",
-        #     "Troll": "#9E98A8",
-        #     "Ents": "#7F8D7F",
-        #     "Southrons": "#B0A89B",
-        #     "RingWraith": "#7E7D7D",
-        #     "Wizard": "#93A0A8",
-        #     "BlackBeast": "#8F7373",
-        #     "Hobbits": "#86B886",
-        #     "HaradrimMumakil": "#AFA89C",
-        # }
-
-        # emphasized_faction_colors = {
-        #     "WildBeast": "#6C5F46",         # emphasized dark hide
-        #     "Meteor": "#A75D32",            # emphasized molten orange
-        #     "Edain": "#64699C",
-        #     "Eldar": "#5E8287",
-        #     "HighElf": "#799D9D",
-        #     "WoodElf": "#657A65",
-        #     "Goblin": "#85915E",
-        #     "MordorOrc": "#856E6E",
-        #     "UrukHai": "#725858",
-        #     "MountainDwarf": "#9B9072",
-        #     "VolcanoDwarf": "#806554",
-        #     "Gondorian": "#8C94A7",
-        #     "Numenorean": "#747D96",
-        #     "Dunedain": "#6F859A",
-        #     "BlackNumenorean": "#515661",
-        #     "Eorlingas": "#AEA884",
-        #     "Troll": "#918BA2",
-        #     "Ents": "#607660",
-        #     "Southrons": "#AC9E8A",
-        #     "RingWraith": "#686767",
-        #     "Wizard": "#8195A0",
-        #     "BlackBeast": "#804D4D",
-        #     "Hobbits": "#61B662",
-        #     "HaradrimMumakil": "#A19688",
-        # }
+        
         FADED_FACTION_COLORS = {
-            k: fade_to_gray(v, amount=0.4)
+            k: emphasize(v, amount=0.1, saturation=0)
+            for k, v in FACTION_COLORS.items()
+        }
+        
+        FACTION_COLORS = {
+            k: emphasize(v, amount=0.2, saturation=0.1)
             for k, v in FACTION_COLORS.items()
         }
 
         EMPHASIZED_FACTION_COLORS = {
-            k: emphasize(v)
+            k: emphasize(v, amount=0.3, saturation=0.3)
             for k, v in FACTION_COLORS.items()
         }
         tint_dict = {0:FADED_FACTION_COLORS, 1:FACTION_COLORS, 2:EMPHASIZED_FACTION_COLORS}
@@ -301,7 +257,7 @@ def team_ui(
             # -------------------------
             if kind == "shop":
                 try:
-                    m = Monster.from_dict(cre_dict[title], template_unit=True)
+                    m = Monster.from_dict(cre_dict[title], template_unit=True, player_controlled=False)
                     m.display_name = cre_dict[title].get("display_name", m.name)
                 except KeyError:
                     return "No Stats"
@@ -315,7 +271,7 @@ Armor: {m.armor}
 Power: {m.power}
 Accuracy: {m.accuracy}
 Attacks: {m.attacks} {checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")} {checker(m.tags, "Tags")}
-Ranged: {m.ranged}
+Ranged: {m.ranged} {checker(m.range, "Range")}
 Damage Type: {m.damage_type}
 
 Abilities: {abilities}
@@ -359,7 +315,7 @@ Armor: {sample.armor}
 Damage: {sample.power}
 Accuracy: {sample.accuracy}
 Attacks: {sample.attacks} {checker(sample.weak_to, "Weak To")} {checker(sample.resist, "Resistant To")} {checker(sample.tags, "Tags")}
-Ranged: {sample.ranged}
+Ranged: {sample.ranged} {checker(sample.range, "Range")}
 Damage Type: {sample.damage_type}
 
 Level: {sample.level}
