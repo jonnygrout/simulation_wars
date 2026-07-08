@@ -34,6 +34,7 @@ def update_team(team:set[Monster]):
     for x in team:
         x.total_kills = x.kills
         x.battle_damage = 0
+        x.towards_ranged = 0
         x.reset_battle_stat_changes()
 
 def crereturn(cre: str) -> Monster:

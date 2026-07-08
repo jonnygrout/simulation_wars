@@ -19,3 +19,6 @@ custom titles (earned) with bonuses
 faction reputation/upgrades
 unit random traits
 different battle objectives
+
+add range (rounds until you can engage with them. movement speed?)
+attack ratios

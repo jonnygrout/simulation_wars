@@ -694,7 +694,7 @@
         "power": 3.5,
         "accuracy": 5,
         "armor": 11.5,
-        "value": 96,
+        "value": 81,
         "final": true
     },
     "NumenoreanChampion": {
@@ -767,7 +767,7 @@
             "deflect": 1,
             "focus": 1
         },
-        "value": 895,
+        "value": 1610,
         "accuracy": 8,
         "final": true
     },
@@ -1102,7 +1102,7 @@
             "block": 1,
             "deflect": 2
         },
-        "value": 268,
+        "value": 270,
         "damage_type": "smash",
         "final": true
     },
@@ -1350,7 +1350,7 @@
             "disengage": 1,
             "double_strike": 1
         },
-        "value": 1434,
+        "value": 2651,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1371,7 +1371,7 @@
             "banner": 2.5,
             "reincarnate": 1
         },
-        "value": 6314,
+        "value": 9471,
         "accuracy": 14,
         "ranged": true,
         "final": true
@@ -1418,7 +1418,7 @@
             "warcry": 3,
             "deflect": 2
         },
-        "value": 24687,
+        "value": 77911,
         "accuracy": 14,
         "tags": [
             "spearman"
@@ -1490,7 +1490,7 @@
             "duelist": 2,
             "heal_elite": 1
         },
-        "value": 5969,
+        "value": 8954,
         "accuracy": 12,
         "tags": [
             "archer"
@@ -2166,7 +2166,7 @@
         "power": 5,
         "armor": 12,
         "health": 14,
-        "value": 128,
+        "value": 121,
         "accuracy": 4,
         "final": true
     },
@@ -2308,7 +2308,7 @@
         "armor": 15,
         "power": 6.5,
         "health": 18,
-        "value": 232,
+        "value": 345,
         "abilities": {
             "thorns": 1.5
         },
@@ -2522,7 +2522,12 @@
         "speed": 0,
         "tags": [],
         "weak_to": [],
-        "xp": 0
+        "xp": 0,
+        "skirmish_accuracy": 0,
+        "skirmish_power": 0,
+        "skirmish_attacks": 0,
+        "skirmisher": false,
+        "range": 0
     },
     "Base": {
         "aainherits": "Monster",

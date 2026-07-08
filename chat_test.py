@@ -195,7 +195,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
     changes = []
 
     for unit in units:
-        # try:
+        try:
             if not no_print:
                 print(f"Balancing {unit} ...")
             if "goblin" in full_test[unit].get("name", "Monster").lower():
@@ -209,18 +209,18 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
             results[unit] = round(value)
             # How much value change is there per 100 units of value
             change = round(
-                ((results[unit] - raw_test[unit]["value"]) - change_dict.get(unit, 0))
-                / (raw_test[unit]["value"] / 100)
+                ((results[unit] - full_test[unit]["value"]) - change_dict.get(unit, 0))
+                / (full_test[unit]["value"] / 100)
             )
             changes.append(change)
 
             if not no_print:
                 print(
-                    f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - raw_test[unit]['value'] - change_dict.get(unit, 0))}"
+                    f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - full_test[unit]['value'] - change_dict.get(unit, 0))}"
                 )
-        # except Exception as e:
-            # input("Interrupted by user. Saving results...")
-            # break
+        except Exception as e:
+            input("Interrupted by user. Saving results...")
+            break
 
     return results, changes
 
@@ -256,21 +256,24 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
         ("MordorOrcSword", 1800),
         ("EasterlingKataphrakt", 1500)
     ]
+    try:
+        results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print)
+        # -------------------------------
+        # SAVE RESULTS TO JSON
+        # -------------------------------
 
-    results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print)
-    # -------------------------------
-    # SAVE RESULTS TO JSON
-    # -------------------------------
+        r = input("Ready to update file? ")
 
-    # r = input("Ready to update file? ")
+        output_file = "creatures.json"
 
-    output_file = "creatures.json"
+        updated = copy.deepcopy(raw_base)
 
-    updated = copy.deepcopy(raw_base)
+        for unit, value in results.items():
+            if unit in updated:
+                updated[unit]["value"] = int(value)
 
-    for unit, value in results.items():
-        if unit in updated:
-            updated[unit]["value"] = int(value)
+    except:
+        pass
 
     if save:
 
@@ -286,4 +289,4 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     # print((sum(changes)/len(changes))-2.75)
 
 if __name__ == "__main__":
-    balence(["UrukHaiShield", "RhunShield", "GondorianShield", "NumenoreanShield", "MountainDwarfShield"])
+    balence(['BlackBeast', 'BlackNumenorean', 'Dunedain', 'Edain', 'Eldar', 'Ents', 'Eorlingas', 'Gondorian','HighElf', 'Hobbits', 'Meteors', 'MordorOrc', 'MountainDwarf', 'Numenorean', 'Ringwraith', 'Southrons', 'Troll', 'UrukHai', 'VolcanoDwarf', 'WildBeasts', 'Wizard', 'WoodElf'])

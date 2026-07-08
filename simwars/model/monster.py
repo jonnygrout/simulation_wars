@@ -128,7 +128,6 @@ class Monster:
     skirmish_power: float
     skirmish_attacks: float
     skirmisher: bool
-    range: bool
     ranged: bool
     attacked: bool
     champion: bool
@@ -158,9 +157,13 @@ class Monster:
     base_name: str = ""
     in_block: bool = False
     formation_id: tuple = (None, None)
+    range: int = 0
 
     # runtime/combat fields
     attack_counter: int = 0
+    attack_readiness: int = 0
+    attack_ratio: int = 1
+    has_attacked: int = 0
     stunned: bool = False
     chained: bool = False
     first: bool = False
@@ -169,6 +172,7 @@ class Monster:
     total_kills: int = 0
     battle_damage: int = 0
     front_first: int = 0
+    towards_ranged:int = 0
     battle_stat_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
     battle_stat_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
     battle_ability_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
@@ -227,6 +231,9 @@ class Monster:
         self.ability_mul_changes = make_stat_block()
         self.stat_changes = make_stat_block()
         self.stat_mul_changes = make_stat_block()
+
+        if self.ranged and self.range == 0:
+            self.range = 1
 
 
 # XP section

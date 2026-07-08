@@ -129,15 +129,16 @@ def attack(
     ranged: bool,
     battle: CombatStatus,
     ranged_size: int = 0,
-) -> int:
+) -> None:
 
     def rounded_random(a, b):
         return round(random.uniform(a, b), 1)
     attacker.attacked = True
     attacker.attack_counter = max(0, attacker.attack_counter - 1)
+    attacker.has_attacked += 1
     tdamage = 0
     if defender.health <= 0:
-        return 0
+        return None
     if ranged is False:
         # 24 is the max armor
         needed_to_hit = defender.armor-attacker.accuracy+rounded_random(1, 3)
@@ -175,6 +176,7 @@ def attack(
 
         attacker.battle_damage += max(min(defender.health, tdamage), 0)
         defender.health -= tdamage
+        a_team.damages.append(tdamage)
 
         if defender.health <= 0 and defender not in d_team.dead:
             attacker.kills += 1
@@ -207,16 +209,19 @@ def attack(
                 }
             )
 
-    return tdamage
+    return None
 
 
 def melee_attack(
     team1: TeamState,
     team2: TeamState,
     battle: CombatStatus,
-    t1aa=False,
-    t2aa=False,
-) -> bool:
+    specific_unit_1=False,
+    specific_unit_2=False,
+) -> None:
+    
+    # Choosing units to fight
+
     ext = 0
     valid1 = [
         x
@@ -238,84 +243,61 @@ def melee_attack(
     if not valid1 or not valid2 or ext == 2:
         return True
 
-    t1a = random.choice(valid1)
-    t2a = random.choice(valid2)
-    if t1a.attacked is False:
-        start_turn(t1a, team1, team2, battle)
-    if t2a.attacked is False:
-        start_turn(t2a, team2, team1, battle)
-    if t1aa:
-        t1a = t1aa
-    if t2aa:
-        t2a = t2aa
-    if t1a.attacks == t2a.attacks:
-        ator = random.randint(1, 100)
-        if ator > 50:
-            t1a.first = True
-            t2a.first = False
-        else:
-            t2a.first = True
-            t1a.first = False
-    else:
-        if t1a.attacks > t2a.attacks:
-            t1a.first = True
-            t2a.first = False
-        else:
-            t2a.first = True
-            t1a.first = False
+    unit_1 = random.choice(valid1)
+    unit_2 = random.choice(valid2)
 
-    for _x in range(max(max(t1a.attack_counter, t2a.attack_counter), 1)):
-        if t1a.health <= 0 or t2a.health <= 0:
+    # Specific units
+    if specific_unit_1:
+        unit_1 = specific_unit_1
+    if specific_unit_2:
+        unit_2 = specific_unit_2
+
+    # Starting units' turns
+
+    if unit_1.attacked is False:
+        start_turn(unit_1, team1, team2, battle)
+    if unit_2.attacked is False:
+        start_turn(unit_2, team2, team1, battle)
+
+    # setting attack ratios
+    unit_1.attack_ratio = round(unit_1.attacks / max(unit_1.attacks, unit_2.attacks), 2)
+    unit_2.attack_ratio = round(unit_2.attacks / max(unit_1.attacks, unit_2.attacks), 2)
+
+    while True:
+        # Checking if they are both still alive
+        if unit_1.health <= 0 or unit_2.health <= 0:
             break
-        if t1a.first is True:
-            if t1a.ranged is False and t1a.attack_counter:
-                # t1a attacks
-                result = attack(
-                    t1a,
-                    t2a,
-                    team1,
-                    team2,
-                    False,
-                    battle
-                )
-                team1.damages.append(result)
-            if t2a.ranged is False and t2a.health > 0 and t2a.attack_counter:
-                result = attack(
-                    t2a,
-                    t1a,
-                    team2,
-                    team1,
-                    False,
-                    battle
-                )
-                team2.damages.append(result)
-        elif t2a.ranged is False and t2a.attack_counter != 0:
-            # t2a attacks
-            result = attack(
-                t2a,
-                t1a,
-                team2,
-                team1,
-                False,
-                battle
-            )
-            team2.damages.append(result)
 
-        if (
-            t1a.ranged is False
-            and t1a.health > 0
-            and t1a.attack_counter != 0
-            and t1a.first is False
-        ):
-            result = attack(
-                t1a,
-                t2a,
-                team1,
-                team2,
-                False,
-                battle
-            )
-            team1.damages.append(result)
+        # Checking if either has attacks left
+        if not ((not unit_1.ranged and unit_1.attack_counter) or (not unit_2.ranged and unit_2.attack_counter)):
+            break
+
+        # Loading next attacks
+        unit_1.attack_readiness += unit_1.attack_ratio
+        unit_2.attack_readiness += unit_2.attack_ratio
+
+        if unit_1.attack_readiness - unit_1.has_attacked >= 0.5: # If you can attack this demi-round
+            if not unit_1.ranged and unit_1.attack_counter: # If you are melee and have attacks left
+                attack(
+                    unit_1,
+                    unit_2,
+                    team1,
+                    team2,
+                    False,
+                    battle
+                )
+
+                
+        if unit_2.attack_readiness - unit_2.has_attacked >= 0.5: # If you can attack this demi-round
+            if not unit_2.ranged and unit_2.attack_counter and unit_2.health > 0: # If you are melee and have attacks left and are alive
+                attack(
+                    unit_2,
+                    unit_1,
+                    team2,
+                    team1,
+                    False,
+                    battle
+                )
     return False
 
 
@@ -456,6 +438,7 @@ def simulate_battle(
         for unit in  team1.frontline |  team2.frontline:
             unit.attack_counter = round(unit.attacks)
             unit.attacked = False
+            unit.has_attacked = 0
 
         if team1.melee or team2.melee:
             for x in  team1.frontline |  team2.frontline:
