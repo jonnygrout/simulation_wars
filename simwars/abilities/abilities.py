@@ -5,9 +5,6 @@ from simwars.model.real_creatures import cre_dict
 from simwars.model.monster import Monster
 import simwars.data.ability_info as ai
 
-# These abilities activate before a round if the unit is in the frontlines or not
-ALWAYS_ACTIVATE = []
-
 def prioritized_targets(front, team):
     yield from front.copy()
     yield from (u for u in team.copy() if u not in front.copy())
@@ -80,6 +77,7 @@ ON_ATTACK = {}
 ON_HIT = {}
 ON_KILL = {}
 ON_TURN_START = {}
+ON_ROUND_START = {}
 
 
 def register_ability(name, trigger):
@@ -119,8 +117,8 @@ def on_turn_start(name):
 
 def on_round_start(name):
     def decorator(func):
-        ON_TURN_START[name] = func
-        register_ability(name, "turn_start")
+        ON_ROUND_START[name] = func
+        register_ability(name, "round_start")
         return func
     return decorator
 
@@ -848,3 +846,43 @@ def get_all_abilities():
     }
 
     return sorted(abilities)
+
+@on_hit("blank")
+def blank(ctx:CombatContext):
+    attacker, target, blank_level = setup_ability(ctx, "blank")
+
+@on_hit("defender:blank")
+def blank(ctx:CombatContext):
+    attacker, target, blank_level = setup_ability(ctx, "blank", defender=True)
+
+@on_turn_start("blank")
+def blank(ctx:CombatContext):
+    unit, blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
+
+@on_hit("Aragorn_anduril")
+def Aragorn_anduril(ctx:CombatContext):
+    aragorn, target, anduril_level = setup_ability(ctx, "Aragorn_anduril")
+    if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
+        ctx.value += anduril_level
+
+@on_turn_start("Aragorn_stand_westron_men")
+def Aragorn_stand_westron_men(ctx:CombatContext):
+    unit, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
+    for x in Aragorn_stand_westron_men_level:
+        if len(x for x in ctx.friendly_team if not x.ranged) > len(ctx.friendly_front):
+            ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
+
+@on_kill("Aragorn_battle_inspire")
+def Aragorn_battle_inspire(ctx:CombatContext):
+    aragorn, target, Aragorn_battle_inspire_level = setup_ability(ctx, "Aragorn_battle_inspire")
+    inspir = [x for x in ctx.friendly_team if x.stunned]
+    for x in Aragorn_battle_inspire_level:
+        if inspir:
+            unit = inspir[0]
+            unit.stunned_duration -= 1
+            if unit.stunned_duration == 0:
+                inspir.pop(0)
+
+@on_round_start("blank")
+def blank(ctx:CombatContext):
+    unit, blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
