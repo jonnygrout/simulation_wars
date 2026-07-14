@@ -79,7 +79,7 @@ def make_stat_block():
         dictionary[x] = defaultdict(float)
     return dictionary
 
-def tagger(unit:Monster):
+def tagger(unit):
         name = unit.base_name.lower()
         if any(word in name for word in SPEARMAN):
             unit.tags.add("spearman")

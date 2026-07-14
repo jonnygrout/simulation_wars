@@ -262,7 +262,7 @@ def team_ui(
                 except KeyError:
                     return "No Stats"
 
-                abilities = format_abilities({name: level for name, level in m.abilities if not any(True for word in m.name.split() if word in name)})
+                abilities = format_abilities({name: level for name, level in m.abilities.items() if not any(True for word in m.name.split() if word in name)})
 
                 return f"""Name: {m.display_name}
 Value: {m.value}

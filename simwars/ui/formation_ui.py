@@ -496,7 +496,7 @@ class DeploymentScreen(Screen):
                 u.in_block = True
 
         units = []
-
+        self.order.reverse()
         # Build the final list in deployment order
         for group in self.order:
 
