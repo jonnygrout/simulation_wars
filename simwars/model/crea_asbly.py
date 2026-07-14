@@ -1,5 +1,5 @@
 from simwars.combat import battlesim
-from simwars.model.real_creatures import cre_dict, tier2, inherit
+from simwars.model.real_creatures import cre_dict, tier2, inherit, tier1
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.combat.battlestats import stats
@@ -65,8 +65,8 @@ def battlesetup(
     team1v: int,
     team2: set[Monster],
     team2v: int,
-    allowed= None,
-    forbidden = None,
+    allowed:list= None,
+    forbidden:list = None,
     plot: bool = True,
     stat: bool = True,
     sleep: int = 1,
@@ -92,6 +92,13 @@ def battlesetup(
 
     available_tiers = list(tier2)
     if allowed:
+
+        for x in allowed.copy():
+            if x in tier1:
+                children = [cre for cre in cre_dict if cre_dict[cre]["aainherits"] == x]
+                allowed.extend(children)
+                allowed.remove(x)
+                
         available_tiers = list(allowed)
     if forbidden:
         available_tiers = [x for x in available_tiers if x not in forbidden]

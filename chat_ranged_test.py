@@ -13,12 +13,12 @@ from simwars.model.real_creatures import build_full_cre_dict
 
 BASELINES = [
     ("MordorOrcSword", 1500),
-    ("GondorianSword", 100),
+    ("GondorianSword", 1000),
     ("MountainDwarfAxe", 1300),
     ("MordorOrcSword", 1000),
     ("HighElfSwords", 750),
     ("HillTroll", 500),
-    ("MordorOrcSword", 100),
+    ("MordorOrcSword", 10000),
     ("NumenoreanSpear", 100),
     ("Rohirrim", 800),
     ("WoodElfSwords", 500),
@@ -31,7 +31,7 @@ BASELINES = [
 TRIALS = 12
 
 # fixed frontline so ranged behaves fairly
-FRONTLINE_SUPPORT = {"MordorOrcSword": 1.5}
+FRONTLINE_SUPPORT = {"GondorianSword": 10}
 
 
 def is_ranged(unit, full, list, nono=None):
@@ -78,13 +78,13 @@ def find_equilibrium(unit, full, base_name, base_n):
         # add same support symmetry
         for m, ratio in FRONTLINE_SUPPORT.items():
             team_ranged[m] = int(n_ranged * ratio)
-            team_base[m] = int(base_n * ratio)
+            team_base[m] = team_base.get(m, 0) + int(n_ranged * ratio)
 
         return simulate(team_base, team_ranged)
 
     low = 1
     expected_ratio = full[base_name]["value"] / max(full[unit]["value"], 1)
-    high = int(base_n * expected_ratio * 3)
+    high = int(base_n * expected_ratio * 4)
 
     best = high
 
@@ -94,14 +94,17 @@ def find_equilibrium(unit, full, base_name, base_n):
 
         best = mid
 
-        if abs(diff) < 0.001:
+        if abs(diff) < 0.0003:
             return mid
 
+        change_amount = max(round((diff*10**3.5*-1)/15), 1)
         if diff > 0:
-            low = mid + 1
+            low = min(mid + change_amount, high)
         else:
-            high = mid - 1
-
+            high = max(mid - change_amount, low)
+            if high == low:
+                base_n *= 2
+                high = 4
     return best
 
 
@@ -120,8 +123,9 @@ def evaluate_unit(unit, full, baselines):
 
         if needed <= 0:
             continue
-
-        value = (base_n / needed) * base_value * 2
+        ranged = full[base_name]["ranged"]
+        mul = 2 if ranged else 1
+        value = (base_n / needed) * base_value * mul
         estimates.append(value)
 
     return sum(estimates) / len(estimates) if estimates else 0
@@ -138,9 +142,10 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = []
+    test = ["Aragorn", "Eorl", "Boromir", "Gandalf"]
 
     for unit in full:
+
         if not is_ranged(unit, full, test):
             continue
 
@@ -149,6 +154,12 @@ if __name__ == "__main__":
         estimates = []
 
         for base_name, base_n in BASELINES:
+            if not full[unit]["ranged"] and full[unit]["value"] > 200:
+                base_n = round(base_n*2.5)
+            if not full[unit]["ranged"] and full[unit]["value"] > 2000:
+                base_n = round(base_n*2)
+            if not full[unit]["ranged"] and full[unit]["value"] > 20000:
+                base_n = round(base_n*2)
             needed = find_equilibrium(unit, full, base_name, base_n)
 
             base_value = full[base_name]["value"]

@@ -476,11 +476,11 @@
             "disengage": 1,
             "chain_attack": 2,
             "slow": 2,
-            "unyielding": 2,
+            "unyielding": 1,
             "banner": 1,
             "heal_elite": 1.4
         },
-        "value": 44315,
+        "value": 21406,
         "accuracy": 13,
         "speed": 1.4,
         "damage_type": "slash",
@@ -573,7 +573,7 @@
             "shieldwall": 2,
             "warcry": 3
         },
-        "value": 4689,
+        "value": 4352,
         "speed": 1.3,
         "accuracy": 10,
         "final": true
@@ -2726,7 +2726,7 @@
     "Gandalf": {
         "aainherits": "Wizard",
         "name": "Gandalf",
-        "value": 33283,
+        "value": 13033,
         "final": true
     },
     "Saruman": {
@@ -2946,7 +2946,7 @@
             "formation_break": 2,
             "charge": 3
         },
-        "value": 19901,
+        "value": 17032,
         "accuracy": 13,
         "final": true
     },

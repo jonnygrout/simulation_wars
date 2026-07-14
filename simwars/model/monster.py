@@ -142,9 +142,12 @@ class Monster:
     xp: int
     level: int
     range: int
+    # Base abilities are upgraded, given, and modified and re-modified
     base_abilities: dict
+    # Unique abilities are ones that come with the character and level with the unit
     unique_abilities: dict
     tags: set
+    # Temperary abilities are reset every battle
     temp_abilities: dict = field(default_factory=dict)
     stat_changes: dict = field(default_factory=dict)
     stat_mul_changes: dict = field(default_factory=dict)
@@ -255,7 +258,7 @@ class Monster:
 
     def xp_to_next(self):
         return (
-            30 * round(self.level**2) # higher values decrease high level units
+            27 * round(self.level**2) # higher values decrease high level units
             + 60 * self.level # higher values decrease high and low level units
             + 90 # higher values decrease low level units
             + round(self.value / 75) # higher values increase high value units' levels
@@ -345,10 +348,25 @@ class Monster:
         self.chained = False
 
     def delete_bonus_change(self, bonus):
-        self.ability_changes[bonus] = defaultdict(float)
-        self.ability_mul_changes[bonus] = defaultdict(float)
-        self.stat_changes[bonus] = defaultdict(float)
-        self.stat_mul_changes[bonus] = defaultdict(float)
+
+        # undo flat stat bonuses
+        for stat, amount in self.stat_changes[bonus].items():
+            setattr(self, stat, getattr(self, stat) - amount)
+
+        # undo flat ability bonuses
+        for ability, amount in self.ability_changes[bonus].items():
+            self.temp_abilities[ability] -= amount
+            if self.temp_abilities[ability] <= 0:
+                del self.temp_abilities[ability]
+
+        # TODO: undo multipliers too
+        for ability, amount in self.ability_mul_changes[bonus].items():
+            self.temp_abilities[ability] *= 1-amount
+
+        self.stat_changes[bonus].clear()
+        self.ability_changes[bonus].clear()
+        self.stat_mul_changes[bonus].clear()
+        self.ability_mul_changes[bonus].clear()
 
 
 # Dictionary section
@@ -371,11 +389,11 @@ class Monster:
             champion=data["champion"],
             speed=data["speed"],
             damage_type=data["damage_type"],
-            skirmish_accuracy=data["skirmish_accuracy"],
-            skirmish_power=data["skirmish_power"],
-            skirmish_attacks=data["skirmish_attacks"],
-            skirmisher=data["skirmisher"],
-            range=data["range"],
+            skirmish_accuracy=data.get("skirmish_accuracy", 0),
+            skirmish_power=data.get("skirmish_power", 0),
+            skirmish_attacks=data.get("skirmish_attacks", 0),
+            skirmisher=data.get("skirmisher", 0),
+            range=data.get("range", 0),
             final=data["final"],
             kills=data["kills"],
             resist=data["resist"].copy(),
@@ -392,12 +410,14 @@ class Monster:
             front_first=data.get("front_first", 0),
             template_unit=template_unit,
             player_controlled=player_controlled,
+            item=data.get("item", None)
         )
 
     def to_dict(self):
         return {
             "aainherits": self.inherits,
             "name": self.name,
+            "base_name": self.base_name,
             "value": self.value,
             "armor": self.max_armor,
             "health": self.max_health,
@@ -418,12 +438,13 @@ class Monster:
             "level": self.level,
             "abilities": self.base_abilities,
             "display_name": self.display_name,
-            "base_name": remove_accents(self.base_name),
             "tags": list(self.tags),
             "front_first": self.front_first,
             "template_unit": self.template_unit,
             "player_controlled": self.player_controlled,
-            "speed": self.speed
+            "speed": self.speed,
+            "range": self.range,
+            "item": self.item
         }
 
 # Other section

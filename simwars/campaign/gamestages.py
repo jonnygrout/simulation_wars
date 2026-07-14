@@ -491,7 +491,7 @@ def Pelenor_Fields(side, team=None):
             roundval(t2, 1.2),
             t2,
             0,
-            allowed=ns.EVIL,
+            allowed=["Westron Man", "Wizard", "MountainDwarf"],
             team1_army_bonus=True,
             team1_formation_bonus=True,
             team1_fortress = lambda t: minas_tirith(t, False)
@@ -513,6 +513,8 @@ def Pelenor_Fields(side, team=None):
     "Boromir": 1,
     "Imrahil": 1,
     "Legolas": 1,
+    "Gandalf": 1,
+
 
     "GondorianCaptain": 60,
     "GondorianCitadelGuard": 500,
@@ -528,7 +530,6 @@ def Pelenor_Fields(side, team=None):
     "RoyalGuard": 300,
     "RoyalHorseArcher": 300,
     "Rohirrim": 5500,
-    "Gandalf"
 
     "DunedainCaptain": 12,
     "DunedainChampion": 6,

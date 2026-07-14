@@ -193,7 +193,9 @@ class PlayerTeam:
                     break
                 except StopIteration:
                     print("Please type in a valid unit.")
-            self.add_item(item, unit)
+                    break
+            if unit:
+                self.add_item(item, unit)
 
         buff_past(beaten)
 

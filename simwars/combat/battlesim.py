@@ -376,7 +376,17 @@ def simulate_battle(
     team_1_ambushed: int = 0,
     team_2_ambushed: int = 0,
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
-
+    if not team_1 or not team_2:
+        print("There was no contest\n")
+        return (
+        team_1,
+        team_2,
+        team_1,
+        0,
+        sum(x.health for x in team_1),
+        sum(x.health for x in team_2),
+        team_2,
+    )
     battle = CombatStatus(
         round_logs=defaultdict(list),
         damage_events=[],

@@ -477,7 +477,7 @@ class DeploymentScreen(Screen):
 
         new_index = None
 
-        for i, group in enumerate(self.build_rows()):
+        for i, group in enumerate(reversed(self.build_rows())):
             if group.kind == "formation":
                 text = f"🛡 {group.name.replace('_',' ').title()} ({len(group.units)})"
             elif group.kind == "free_group":

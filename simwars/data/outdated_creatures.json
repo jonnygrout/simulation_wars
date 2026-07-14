@@ -476,11 +476,11 @@
             "disengage": 1,
             "chain_attack": 2,
             "slow": 2,
-            "unyielding": 2,
+            "unyielding": 1,
             "banner": 1,
             "heal_elite": 1.4
         },
-        "value": 24772,
+        "value": 24315,
         "accuracy": 13,
         "speed": 1.4,
         "damage_type": "slash",
@@ -502,7 +502,7 @@
             "assassinate": 1,
             "chain_attack": 1
         },
-        "value": 857,
+        "value": 1275,
         "accuracy": 9,
         "final": true
     },
@@ -550,7 +550,7 @@
             "double_strike": 1,
             "focus": 1
         },
-        "value": 352,
+        "value": 388,
         "damage_type": "slash",
         "final": true,
         "ranged": false,
@@ -1793,7 +1793,7 @@
         "power": 8,
         "armor": 12,
         "health": 14,
-        "value": 337,
+        "value": 369,
         "accuracy": 8,
         "final": true,
         "ranged": false

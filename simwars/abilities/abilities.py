@@ -624,21 +624,25 @@ def double_strike(ctx:CombatContext):
     if random.random() < double_strike_level / 8 + unit.synergies["extra_attack_chance_bonus"] + unit.synergies["combo_attack_bonus"]:
         unit.attack_counter += 1 + round(double_strike_level / 7)
 
-@on_turn_start("heal_army")
-def heal(ctx:CombatContext):
+@on_round_start("heal_army")
+def heal_army(ctx:CombatContext):
     unit, heal_army_level = setup_ability(ctx, "heal_army", unit=ctx.unit)
-    total_units = round(heal_army_level*2.5) + unit.synergies["inspire_bonus"]
-    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 500) * (1-(u.health/u.max_health)))):
+    total_units = round(heal_army_level*2) + unit.synergies["inspire_bonus"]
+    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 500) * (1-(u.health/u.max_health)), reverse=True)):
         if i >= total_units:
             break
-        x.health = min(x.max_health, round(x.health+max(heal_army_level*0.85+unit.synergies["healing_power_bonus"], 1)))
+        if x == unit:
+            break
+        x.health = min(x.max_health, round(x.health+max(heal_army_level*0.8+unit.synergies["healing_power_bonus"], 1)))
 
-@on_turn_start("heal_elite")
+@on_round_start("heal_elite")
 def heal_elite(ctx:CombatContext):
     unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
     total_units = max(round(heal_elite_level/9), 1)
-    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/u.max_health)))):
+    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/u.max_health)), reverse=True)):
         if i >= total_units:
+            break
+        if x == unit:
             break
         x.health = min(x.max_health, round(x.health+heal_elite_level*4+unit.synergies["healing_power_bonus"]))
 
@@ -868,20 +872,23 @@ def Aragorn_anduril(ctx:CombatContext):
 @on_turn_start("Aragorn_stand_westron_men")
 def Aragorn_stand_westron_men(ctx:CombatContext):
     aragorn, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
+    called = 0
     for x in range(round(Aragorn_stand_westron_men_level*1.6)):
         if len([x for x in ctx.friendly_team if not x.ranged]) > len(ctx.friendly_front):
             ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{aragorn.display_name} called {round(Aragorn_stand_westron_men_level*1.6)} men to battle!!",
-            )
+            called += 1
+    if called:
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{aragorn.display_name} called {called} men to battle!!",
+                )
 
 @on_kill("Aragorn_battle_inspire")
 def Aragorn_battle_inspire(ctx:CombatContext):
     aragorn, target, Aragorn_battle_inspire_level = setup_ability(ctx, "Aragorn_battle_inspire")
     inspir = [x for x in ctx.friendly_team if x.stunned]
-    for x in range(Aragorn_battle_inspire_level*2):
+    for x in range(round(Aragorn_battle_inspire_level*2)):
         if inspir:
             unit = inspir[0]
             unit.stunned_duration -= 1
@@ -895,9 +902,9 @@ def Aragorn_westron_king(ctx:CombatContext):
     for unit in ctx.friendly_team:
         if count >= Aragorn_westron_king_level*2.5:
             break
-        if unit.top_inherits == "Westron Man":
+        if unit.top_inherits == "Westron Man" and unit != aragorn:
             if unit.health != unit.max_health:
-                unit.health = max(unit.max_health, unit.health + 1)
+                unit.health = min(unit.max_health, unit.health + 1)
             else:
                 unit.accuracy += 1
             count += 1

@@ -45,10 +45,12 @@ def stats(
             print(f"{name:<{maxname}} : {count}")
 
         # FIXED: damage dealt calculation
-        total_enemy_health = sum(x.health for x in loseteam)
-        avg_damage = abs(round(total_enemy_health / rond, 1)) if rond > 0 else 0
         print(f"\nBattle lasted {rond} rounds")
-        print(f"Average damage per round: {avg_damage}")
+
+        if rond != 0:
+            total_enemy_health = sum(x.health for x in loseteam)
+            avg_damage = abs(round(total_enemy_health / rond, 1)) if rond > 0 else 0
+            print(f"Average damage per round: {avg_damage}")
 
     # --- SIMPLE TABLE ---
     if table_level == 1:
