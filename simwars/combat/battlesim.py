@@ -428,11 +428,11 @@ def simulate_battle(
         t1fl = team1.teamfn
         t2fl = team2.teamfn
 
-        if any(ability for ability in [unit.abilities for unit in team1.units] if ability in ON_ROUND_START.keys()):
-            for x in [unit for unit in team1.units if any(ability for ability in unit.abilities if ability in ON_ROUND_START.keys())]:
+        if any(ability for ability in [unit.abilities for unit in team1.units] if ability in list(ON_ROUND_START.keys())):
+            for x in [unit for unit in team1.units if any(ability for ability in unit.abilities if ability in list(ON_ROUND_START.keys()))]:
                 apply_on_round_start(x, team1, team2, battle)
-        if any(ability for ability in [unit.abilities for unit in team2.units] if ability in ON_ROUND_START.keys()):
-            for x in [unit for unit in team2.units if any(ability for ability in unit.abilities if ability in ON_ROUND_START.keys())]:
+        if any(ability for ability in [unit.abilities for unit in team2.units] if ability in list(ON_ROUND_START.keys())):
+            for x in [unit for unit in team2.units if any(ability for ability in unit.abilities if ability in list(ON_ROUND_START.keys()))]:
                 apply_on_round_start(x, team2, team1, battle)
 
         if battle.round_num % 4 == 1 and (team1.ranged or team2.ranged):

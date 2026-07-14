@@ -867,22 +867,97 @@ def Aragorn_anduril(ctx:CombatContext):
 
 @on_turn_start("Aragorn_stand_westron_men")
 def Aragorn_stand_westron_men(ctx:CombatContext):
-    unit, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
-    for x in Aragorn_stand_westron_men_level:
+    aragorn, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
+    for x in range(round(Aragorn_stand_westron_men_level*1.6)):
         if len(x for x in ctx.friendly_team if not x.ranged) > len(ctx.friendly_front):
             ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{aragorn.display_name} called {round(Aragorn_stand_westron_men_level*1.6)} men to battle!!",
+            )
 
 @on_kill("Aragorn_battle_inspire")
 def Aragorn_battle_inspire(ctx:CombatContext):
     aragorn, target, Aragorn_battle_inspire_level = setup_ability(ctx, "Aragorn_battle_inspire")
     inspir = [x for x in ctx.friendly_team if x.stunned]
-    for x in Aragorn_battle_inspire_level:
+    for x in range(Aragorn_battle_inspire_level*2):
         if inspir:
             unit = inspir[0]
             unit.stunned_duration -= 1
             if unit.stunned_duration == 0:
                 inspir.pop(0)
 
-@on_round_start("blank")
-def blank(ctx:CombatContext):
-    unit, blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
+@on_round_start("Aragorn_westron_king")
+def Aragorn_westron_king(ctx:CombatContext):
+    aragorn, Aragorn_westron_king_level = setup_ability(ctx, "Aragorn_westron_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Aragorn_westron_king_level*2.5:
+            break
+        if unit.top_inherits == "Westron Man":
+            if unit.health != unit.max_health:
+                unit.health = max(unit.max_health, unit.health + 1)
+            else:
+                unit.accuracy += 1
+            count += 1
+
+@on_turn_start("Eorl_rohan_king")
+def Eorl_rohan_king(ctx:CombatContext):
+    eorl, Eorl_rohan_king_level = setup_ability(ctx, "Eorl_rohan_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Eorl_rohan_king_level*3.5:
+            break
+        if unit.top_inherits == "Eorlingas":
+            unit.attack_counter += random.randint(1, max(Eorl_rohan_king_level, 2))
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{eorl.display_name} charged with {round(Eorl_rohan_king_level*3.5)} men!!",
+            )
+
+@on_turn_start("Boromir_last_stand")
+def Boromir_last_stand(ctx:CombatContext):
+    boromir, Boromir_last_stand_level = setup_ability(ctx, "Boromir_last_stand", unit=ctx.unit)
+    if boromir.health < round(boromir.max_health/10):
+        boromir.power += Boromir_last_stand_level
+        boromir.accuracy += 1
+        if Boromir_last_stand_level > 2:
+            boromir.attacks += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{boromir.display_name} takes a last stand!!",
+            )
+
+@on_turn_start("Boromir_gondor_horn")
+def Boromir_gondor_horn(ctx:CombatContext):
+    boromir, Boromir_gondor_horn_level = setup_ability(ctx, "Boromir_gondor_horn", unit=ctx.unit)
+    if ctx.round % 4 == 0:
+        for x in range(round(Boromir_gondor_horn_level*1)):
+            if len(x for x in ctx.friendly_team if not x.ranged) > len(ctx.friendly_front):
+                ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
+        taken = round(
+                    min(
+                        len(ctx.enemy_team) - (10 - Boromir_gondor_horn_level),
+                        round(Boromir_gondor_horn_level * 1.5),
+                    )
+                )
+        if taken > 0:
+            scared = random.sample(list(ctx.enemy_front), min(taken, len(ctx.enemy_front)))
+            for x in scared:
+                ctx.enemy_front.remove(x)
+                x.front_first -= 1
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{boromir.display_name} blows the Horn of Gondor!!",
+                )
+        
+@on_hit("Gandalf_glamdring")
+def Gandalf_glamdring(ctx:CombatContext):
+    gandalf, target, Gandalf_glamdring_level = setup_ability(ctx, "Gandalf_glamdring")
+    if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
+        ctx.value += Gandalf_glamdring_level

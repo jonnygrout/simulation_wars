@@ -962,7 +962,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
     else:
         possible = {}
         keys = {}
-        havnt = {x: v for x, v in cre_dict.items() if cre_dict[x]["final"] is True and x != "Monster"}
+        havnt = {x: v for x, v in cre_dict.items() if cre_dict[x]["final"] is True and x != "Monster" and "Test" not in x}
         possible_types = random.choices([x for x in havnt], k=3)
         for unit in possible_types:
             temp_val = random.randint(round(tot_value*0.55), round(tot_value*1.45))

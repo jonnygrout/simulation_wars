@@ -354,6 +354,9 @@ class Monster:
 # Dictionary section
     @classmethod
     def from_dict(cls, data: dict, template_unit=False, player_controlled=True):
+        top_inherits = cre_dict[data["aainherits"]]["aainherits"] if cre_dict[data["aainherits"]]["aainherits"] != "Monster" else data["aainherits"]
+        if top_inherits != data["aainherits"]:
+            top_inherits = cre_dict[top_inherits]["aainherits"] if cre_dict[top_inherits]["aainherits"] != "Monster" else top_inherits
         return cls(
             inherits=data["aainherits"],
             name=data["name"],
@@ -381,7 +384,7 @@ class Monster:
             level=data["level"],
             attacked=False,
             base_abilities=data["abilities"].copy(),
-            unique_abilities={ability_name: 1 for ability_name in ALL_ABILITIES if any(True for word in data["name"].split() if word in ability_name)},
+            unique_abilities={ability_name: 1 for ability_name in ALL_ABILITIES if any(True for word in data["name"].split() if word in ability_name) or data["aainherits"] in ability_name or top_inherits in ability_name},
             is_hero=data.get("is_hero", False),
             display_name=data.get("display_name", data["name"]),
             base_name=data.get("base_name", data["name"]),
