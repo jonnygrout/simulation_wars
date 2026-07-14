@@ -61,7 +61,10 @@ class TeamState:
 
     @property
     def melee(self):
-        return any(not unit.ranged for unit in self.units)
+        try:
+            return any(not unit.ranged for unit in self.units)
+        except AttributeError as Error:
+            input(x for x in self.units if isinstance(x, set))
 
 def team_num_to_round_print(team_num: int) -> int:
     x = 4.5 * team_num**0.4198

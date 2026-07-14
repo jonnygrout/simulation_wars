@@ -8,7 +8,7 @@ import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
 from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin
 
-def team_regain(team, regain=0.5):
+def team_regain(team, regain=0.4):
     for x in team:
         lost = lost = x.max_health - x.health
         x.health += round(lost * regain)
@@ -120,7 +120,7 @@ def make_region(name, fights, multipliers=None):
             return run_stage(
                 lambda tm: battlesetup(
                     tm,
-                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.7-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
+                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.65-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
                     enemy_team,
                     0,
                     forbidden=cant_buy,
@@ -276,6 +276,8 @@ def Dagarlad(side, team=None):
             t2,
             0,
             allowed=ns.GOOD,
+            team1_army_bonus=True,
+            team1_formation_bonus=True
         )
         if t2:
             input("You have failed, and been defeated by Sauron.")
@@ -318,6 +320,8 @@ def Dagarlad(side, team=None):
             t2,
             0,
             allowed=ns.EVIL,
+            team1_army_bonus=True,
+            team1_formation_bonus=True
         )
         if t2:
             input("You have failed and the good guys won!")
@@ -361,11 +365,14 @@ def Helms_Deep(side, team=None):
 }
         )
         team, t2 = battlesetup(
-            helms_deep(team, False),
+            team,
             roundval(t2, 1.0),
             t2,
             0,
             allowed=ns.GOOD,
+            team1_army_bonus=True,
+            team1_formation_bonus=True,
+            team1_fortress=lambda team: helms_deep(team, False)
         )
         if t2:
             input(
@@ -405,9 +412,12 @@ def Helms_Deep(side, team=None):
         team, t2 = battlesetup(
             team,
             roundval(t2, 1.0),
-            helms_deep(t2, False),
+            t2,
             0,
             allowed=ns.EVIL,
+            team1_army_bonus=True,
+            team1_formation_bonus=True,
+            team2_fortress=lambda team: helms_deep(team, False)
         )
         if t2:
             input("You have failed, Rohan will be able to fight at the aid of gondor.")
@@ -477,11 +487,14 @@ def Pelenor_Fields(side, team=None):
 }
         )
         team, t2 = battlesetup(
-            minas_tirith(team, False),
+            team,
             roundval(t2, 1.2),
             t2,
             0,
             allowed=ns.EVIL,
+            team1_army_bonus=True,
+            team1_formation_bonus=True,
+            team1_fortress = lambda t: minas_tirith(t, False)
         )
         if t2:
             input(
@@ -535,9 +548,12 @@ def Pelenor_Fields(side, team=None):
         team, t2 = battlesetup(
             team,
             roundval(t2, 0.8),
-            minas_tirith(t2, False),
+            t2,
             0,
             allowed=ns.EVIL,
+            team1_army_bonus=True,
+            team1_formation_bonus=True,
+            team2_fortress= lambda team: minas_tirith(team, False)
         )
         if t2:
             input("You have failed, gondor has defeated barad-dur, and Sauron has lost.")
@@ -550,7 +566,6 @@ def Pelenor_Fields(side, team=None):
 def final_battle(team):
     score = 0
     for x in range(20):
-        #x = y+1
         input(f"You are on stage {x + 1} of 20 with a score of {score}, prepare for battle.")
         t2 = teamadd(
             set(),

@@ -869,7 +869,7 @@ def Aragorn_anduril(ctx:CombatContext):
 def Aragorn_stand_westron_men(ctx:CombatContext):
     aragorn, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
     for x in range(round(Aragorn_stand_westron_men_level*1.6)):
-        if len(x for x in ctx.friendly_team if not x.ranged) > len(ctx.friendly_front):
+        if len([x for x in ctx.friendly_team if not x.ranged]) > len(ctx.friendly_front):
             ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
     add_event(
                 ctx.round_logs,
@@ -926,18 +926,18 @@ def Boromir_last_stand(ctx:CombatContext):
         boromir.accuracy += 1
         if Boromir_last_stand_level > 2:
             boromir.attacks += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{boromir.display_name} takes a last stand!!",
-            )
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{boromir.display_name} takes a last stand!!",
+                )
 
 @on_turn_start("Boromir_gondor_horn")
 def Boromir_gondor_horn(ctx:CombatContext):
     boromir, Boromir_gondor_horn_level = setup_ability(ctx, "Boromir_gondor_horn", unit=ctx.unit)
     if ctx.round % 4 == 0:
         for x in range(round(Boromir_gondor_horn_level*1)):
-            if len(x for x in ctx.friendly_team if not x.ranged) > len(ctx.friendly_front):
+            if len([x for x in ctx.friendly_team if not x.ranged]) > len(ctx.friendly_front):
                 ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
         taken = round(
                     min(

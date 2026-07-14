@@ -257,7 +257,7 @@ class Monster:
         return (
             30 * round(self.level**2) # higher values decrease high level units
             + 60 * self.level # higher values decrease high and low level units
-            + 70 # higher values decrease low level units
+            + 90 # higher values decrease low level units
             + round(self.value / 75) # higher values increase high value units' levels
 
             + self.abilities.get("cleave", 0) * 25 # these two are for stopping low level unit farming

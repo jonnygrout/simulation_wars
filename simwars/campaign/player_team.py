@@ -28,7 +28,7 @@ class PlayerTeam:
     keep_elite_ratio=0.9
     keep_chaff_ratio=0.35
     surprised = False
-    heal_ratio = 0.7
+    heal_ratio = 0.5
     type:str
     forbidden:list
 
@@ -217,7 +217,7 @@ class PlayerTeam:
     def heal_army(self, complete:bool=False):
         for x in self.units:
             lost = x.max_health - x.health
-            x.health += round(lost * (self.heal_ratio if not self.resting else self.heal_ratio+0.2)-self.difficulty/9)
+            x.health += round(lost * (self.heal_ratio if not self.resting else self.heal_ratio+0.2)-self.difficulty/8)
             if complete:
                 x.reset_stats(1)
 

@@ -6,7 +6,6 @@ from collections import Counter
 from textual.app import App
 
 class SimApp(App):
-    army:set = {}
 
     def __init__(self, army, driver_class = None, css_path = None, watch_css = False, ansi_color = None):
         super().__init__(driver_class, css_path, watch_css, ansi_color)
@@ -14,11 +13,32 @@ class SimApp(App):
 
     def on_mount(self):
         heros = [x for x in self.army if "hero" in x.tags or x.is_hero]
-        self.push_screen(DeploymentScreen(self.army, heros, None))
 
-def set_formations_ui(army=set, order=True, keep_formations=True):
-    tom = SimApp(army)
-    tom.run()
+        self.push_screen(
+            DeploymentScreen(self.army, heros, None),
+            callback=self.finish
+        )
+
+    def finish(self, result):
+        self.army = result
+        self.exit(result)
+
+def set_formations_ui(army=None, order=True, keep_formations=True):
+    if army is None:
+        army = set()
+
+    app = SimApp(army)
+    army = app.run()
+
+    flattened = set()
+
+    for x in army:
+        if isinstance(x, set):
+            flattened.update(x)
+        else:
+            flattened.add(x)
+
+    return flattened
 
 def plural(name:str):
     if "man" in name:
@@ -324,9 +344,8 @@ class DeploymentScreen(Screen):
         self.apply_row_order(rows)
 
     def action_battle(self):
-        result = self.resolve_battle_order()
-        self.dismiss(result)
-        self.app.exit()
+        result = set(self.resolve_battle_order())
+        self.app.exit(result)
 
 
     @property
@@ -476,8 +495,8 @@ class DeploymentScreen(Screen):
             if group == current_group:
                 new_index = i
 
-            if new_index is not None:
-                listview.index = new_index
+        if new_index is not None:
+            listview.index = new_index
 
     def resolve_battle_order(self):
         """
@@ -496,9 +515,8 @@ class DeploymentScreen(Screen):
                 u.in_block = True
 
         units = []
-        self.order.reverse()
         # Build the final list in deployment order
-        for group in self.order:
+        for group in reversed(self.order):
 
             if group.kind == "formation":
                 # Keep formation exactly as built
