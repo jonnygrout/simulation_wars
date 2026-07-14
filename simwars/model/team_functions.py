@@ -67,7 +67,7 @@ def testudo(team):
     print("Your army now will be resistant to ranged attack.")
     for x in team:
         if x.ranged is False and random.random() < 0.6:
-            x.add_ability("deflect", 1, temporary=True)
+            x.add_ability("deflect", 1)
             x.ability_changes["formation"]["deflect"] += 1
     return 0.95
 

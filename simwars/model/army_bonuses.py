@@ -1,6 +1,7 @@
 from collections import Counter
 import random
 from simwars.model.monster import Monster
+from dataclasses import dataclass
 
 ARMY_BONUSES = {
     "honor_gaurd": {
@@ -388,10 +389,10 @@ UNIT_TAGS = [
 ]
 
 
-
+last_id = 0
         # Battlefield roles
 #  = x.power/6 * x.attacks * x.accuracy/4 * sum([x.abilities[a] for a in x.abilities if a in ap.damaging_abilities]) * sum([x.abilities[a] for a in x.abilities if a in ap.crowd_control_abilities])
-last_id = 0
+
 def tag_counts(units):
     counts = Counter()
     for unit in units:
@@ -399,34 +400,40 @@ def tag_counts(units):
     return counts
 
 
+@dataclass
+class FormationChoice:
+    name: str
+    max_blocks: int = 0
+    preview: list[Monster] | None = None
+
 def available_formations(remaining: set[Monster]):
-    """
-    Returns [(formation_name, max_blocks)].
-
-    max_blocks is computed by repeatedly building formations, so it is
-    guaranteed to be achievable.
-    """
-
     available = []
 
     for name in ARMY_BONUSES:
 
         temp_remaining = set(remaining)
-        max_blocks = 0
+
+        formation = FormationChoice(
+            name=name,
+            max_blocks=0,
+            preview=None
+        )
 
         while True:
+            formation_units = build_formation(temp_remaining, name)
 
-            formation = build_formation(temp_remaining, name)
-
-            if formation is None:
+            if formation_units is None:
                 break
 
-            max_blocks += 1
+            formation.max_blocks += 1
 
-            temp_remaining -= set(formation)
+            if formation.preview is None:
+                formation.preview = formation_units
 
-        if max_blocks:
-            available.append((name, max_blocks))
+            temp_remaining -= set(formation_units)
+
+        if formation.max_blocks > 0:
+            available.append(formation)
 
     return available
 
@@ -525,14 +532,22 @@ def apply_formation(formation, formation_name):
         for ability, level in bonus["abilities"].items():
 
             if random.random() < bonus["ability frequency"]:
-                unit.add_ability(ability, level, temporary=True)
+                unit.add_ability(ability, level)
                 unit.ability_changes["block"][ability] += level
 
 def choose_formations(army, checking_all=False):
 
-    remaining = {x for x in army if x.in_block == False} if not checking_all else set(army)
+    remaining = {x for x in army if not x.in_block} if not checking_all else set(army)
+
     choose = False
+
     while True:
+
+        # ✅ CACHE ONCE PER LOOP
+        choices = available_formations(remaining)
+
+        if not choices:
+            break
 
         counts = tag_counts(remaining)
 
@@ -540,8 +555,8 @@ def choose_formations(army, checking_all=False):
 
         used_tags = sorted({
             tag
-            for name, _ in available_formations(remaining)
-            for tag in ARMY_BONUSES[name]["requirements"]
+            for f in choices
+            for tag in ARMY_BONUSES[f.name]["requirements"]
         })
 
         print(
@@ -551,16 +566,15 @@ def choose_formations(army, checking_all=False):
             )
         )
 
-        choices = available_formations(remaining)
+        if not choose:
+            choose = input(
+                "Would you like to rearrange your current army's formations (y/n)? "
+            ) == "y"
 
-        if not choices:
-            break
-
-        if choose == False:
-            choose = input("Would you like to rearange your current army's formations (y/n)? ") == "y"
             if not choose:
                 break
 
+        # reset block state
         for x in army:
             x.in_block = False
             x.formation_id = (None, None)
@@ -568,7 +582,10 @@ def choose_formations(army, checking_all=False):
 
         print("\nAvailable formations:\n")
 
-        for i, (name, max_blocks) in enumerate(choices, 1):
+        for i, formation in enumerate(choices, 1):
+
+            name = formation.name
+            max_blocks = formation.max_blocks
 
             reqs = ", ".join(
                 f"{amount} {tag}"
@@ -577,8 +594,7 @@ def choose_formations(army, checking_all=False):
 
             print(
                 f"{i}. {name.replace('_',' ').title()} "
-                f"(x{max_blocks})"
-                f" [{reqs}]"
+                f"(x{max_blocks}) [{reqs}]"
             )
 
         print("0. Done")
@@ -586,23 +602,24 @@ def choose_formations(army, checking_all=False):
         try:
             choice = int(input("> "))
         except ValueError:
-            while True:
-                print("please enter a number.")
-                choice = input("> ")
-                if isinstance(choice, int):
-                    break
+            print("please enter a number.")
+            continue
 
-        while not (0 <= choice <= len(choices)):
+        if not (0 <= choice <= len(choices)):
             print(f"please enter a whole number 0-{len(choices)}.")
-            choice = int(input("> "))
+            continue
 
         if choice == 0:
             break
 
-        name, max_blocks = choices[choice - 1]
-        ask = max_blocks > 1
-        while ask:
+        formation_choice = choices[choice - 1]
 
+        name = formation_choice.name
+        max_blocks = formation_choice.max_blocks
+
+        ask = max_blocks > 1
+
+        while ask:
             try:
                 amount = int(
                     input(f"How many {name.replace('_',' ')} formations? (1-{max_blocks}) ")
@@ -616,7 +633,6 @@ def choose_formations(army, checking_all=False):
 
         if not ask:
             amount = 1
-
 
         for _ in range(amount):
 

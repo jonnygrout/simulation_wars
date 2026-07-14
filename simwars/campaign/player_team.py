@@ -218,10 +218,9 @@ class PlayerTeam:
 
     def heal_army(self, complete:bool=False):
         for x in self.units:
-            lost = x.max_health - x.health
-            x.health += round(lost * (self.heal_ratio if not self.resting else self.heal_ratio+0.2)-self.difficulty/8)
+            x.reset_battle_stat_changes((self.heal_ratio if not self.resting else self.heal_ratio+0.2)-self.difficulty/8)
             if complete:
-                x.reset_stats(1)
+                x.reset_battle_stat_changes(1, complete=True)
 
 
 # Stuff functions

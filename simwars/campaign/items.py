@@ -75,7 +75,7 @@ def axe_of_durin_buff_army(team):
             unit.power += 2
             unit.stat_changes["The Axe of Durin"]["armor"] += 1
             unit.armor += 1
-            unit.add_ability("revenge", 1, temporary=True)
+            unit.add_ability("revenge", 1)
             unit.ability_changes["The Axe of Durin"]["revenge"] += 1
 
 
@@ -89,7 +89,7 @@ def black_serpent_standard_buff_army(team):
     for unit in team.units:
         unit.power += 1
         unit.stat_changes["Black Serpent Standard"]["power"] += 1
-        unit.add_ability("fear", 1, temporary=True)
+        unit.add_ability("fear", 1)
         unit.ability_changes["Black Serpent Standard"]["fear"] += 1
 
 def black_serpent_standard_other_powers(team, stage):
@@ -128,7 +128,7 @@ def glamdring_other_powers(team, stage):
             unit.accuracy += 1
             if random.random() < 0.2:
                 unit.ability_changes["Glamdring"]["dread"] += 1
-                unit.add_ability("dread", temporary=True)
+                unit.add_ability("dread")
 
 
 
@@ -198,7 +198,7 @@ def avenge(team, gold, undo=False):
     if undo:
         abilifier(team, "revenge", -1)
         return None
-    abilifier(team, "revenge", 1)
+    abilifier(team, "revenge", 1, temperary=True)
     input("Your army has the power of vengence with you from the One Ring.")
     return gold
 
@@ -206,7 +206,7 @@ def fearify(team, gold, undo=False):
     if undo:
         abilifier(team, "fear", -1)
         return None
-    abilifier(team, "fear", 1)
+    abilifier(team, "fear", 1, temperary=True)
     input("Your army has the power of fear with you from the One Ring.")
     return gold
 
@@ -265,9 +265,9 @@ def corrupt(team, gold):
     return gold
 
 
-def abilifier(team, ability, value, orgin="The One Ring"):
+def abilifier(team, ability, value, orgin="The One Ring", temperary=False):
     for x in team:
-        x.add_ability(ability, value, temporary=True)
+        x.add_ability(ability, value, temporary=temperary)
         x.ability_changes[orgin][ability] += value
 
 def nenya_buff_user(user):

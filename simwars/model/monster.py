@@ -318,34 +318,25 @@ class Monster:
                 stat *= self.stat_mul_changes[x]
         return stat
 
-    def reset_battle_abilities(self):
-        for x in self.temp_abilities:
-            for change_source, changes in self.ability_changes.items():
-                for ability, change in changes.items():
-                    self.add_ability(ability, -1*change)
-
-            for change_source, changes in self.ability_mul_changes.items():
-                for ability, change in changes.items():
-                    self.add_ability(ability, 1/change)
-
-
-    def reset_stats(self, regain):
-        lost = self.max_health - self.health
-        self.health += round(lost * regain)
-        self.armor = self.max_armor
-        self.accuracy = self.max_accuracy
-        self.attacks = self.max_attacks
-        self.power = self.max_power
-
-    def reset_battle_stat_changes(self):
+    def reset_battle_stat_changes(self, regain, complete=False):
         self.armor = self.reset_battle_stat(self.max_armor, "armor")
         self.power = self.reset_battle_stat(self.max_power, "power")
         self.accuracy = self.reset_battle_stat(self.max_accuracy, "accuracy")
         self.attacks = self.reset_battle_stat(self.max_attacks, "attacks")
+
+        lost = self.max_health - self.health
+        self.health += round(lost * regain)
+
         self.health = self.reset_battle_stat(self.max_health, "health", health=self.health)
-        self.reset_battle_abilities()
-        self.reincarnated = False
+        self.temp_abilities = {}
         self.chained = False
+        self.total_kills = self.kills
+        self.battle_damage = 0
+        self.towards_ranged = 0
+        if complete:
+            self.reincarnated = False
+        
+
 
     def delete_bonus_change(self, bonus):
 
@@ -353,20 +344,25 @@ class Monster:
         for stat, amount in self.stat_changes[bonus].items():
             setattr(self, stat, getattr(self, stat) - amount)
 
+        for stat, mul_amount in self.stat_mul_changes[bonus].items():
+            setattr(self, stat, getattr(self, stat) * 1-mul_amount)
+
         # undo flat ability bonuses
         for ability, amount in self.ability_changes[bonus].items():
-            self.temp_abilities[ability] -= amount
-            if self.temp_abilities[ability] <= 0:
-                del self.temp_abilities[ability]
+            self.abilities[ability] -= amount
+            if self.abilities[ability] <= 0:
+                del self.abilities[ability]
 
-        # TODO: undo multipliers too
-        for ability, amount in self.ability_mul_changes[bonus].items():
-            self.temp_abilities[ability] *= 1-amount
+        for ability, mul_amount in self.ability_mul_changes[bonus].items():
+            self.abilities[ability] *= 1-mul_amount
+            self.abilities[ability] = round(self.abilities[ability], 1)
+            if self.abilities[ability] <= 0:
+                del self.abilities[ability]
 
-        self.stat_changes[bonus].clear()
-        self.ability_changes[bonus].clear()
-        self.stat_mul_changes[bonus].clear()
-        self.ability_mul_changes[bonus].clear()
+        self.stat_changes[bonus] = 0
+        self.ability_changes[bonus] = 0
+        self.stat_mul_changes[bonus] = 0
+        self.ability_mul_changes[bonus] = 0
 
 
 # Dictionary section
