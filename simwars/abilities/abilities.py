@@ -973,7 +973,7 @@ def Gandalf_glamdring(ctx:CombatContext):
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += Gandalf_glamdring_level
 
-@on_turn_start("Fingolfin_eldar_king")
+@on_round_start("Fingolfin_eldar_king")
 def Fingolfin_eldar_king(ctx:CombatContext):
     fingolfin, Fingolfin_eldar_king_level = setup_ability(ctx, "Fingolfin_eldar_king", unit=ctx.unit)
     count = 0
@@ -989,5 +989,172 @@ def Fingolfin_eldar_king(ctx:CombatContext):
     add_event(
                 ctx.round_logs,
                 ctx.round,
-                f"{fingolfin.display_name} charged with {round(Fingolfin_eldar_king_level*3.5)} men!!",
+                f"{fingolfin.display_name} inspired {round(Fingolfin_eldar_king_level*3.5)} eldar!!",
+            )
+    
+@on_round_start("Gil-galad_high_elf_king")
+def Gil_galad_high_elf_king(ctx:CombatContext):
+    gil_galad, Gil_galad_high_elf_king_level = setup_ability(ctx, "Gil-galad_high_elf_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Gil_galad_high_elf_king_level*3.5:
+            break
+        if unit.inherits == "Eldar":
+            unit.attack_counter += random.randint(1, max(Gil_galad_high_elf_king_level, 2))
+            unit.power += random.randint(1, 2)
+            if random.random() < Gil_galad_high_elf_king_level/20:
+                unit.add_ability("reincarnate", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{gil_galad.display_name} inspired {round(Gil_galad_high_elf_king_level*3.5)} High Elves!!",
+            )
+    
+@on_round_start("Elendil_westron_men_king")
+def Elendil_westron_men_king(ctx:CombatContext):
+    elendil, Elendil_westron_men_king_level = setup_ability(ctx, "Elendil_westron_men_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Elendil_westron_men_king_level*3.5:
+            break
+        if unit.top_inherits == "Westron Man":
+            unit.accuracy += random.randint(1, max(Elendil_westron_men_king_level, 2))
+            unit.armor += random.randint(1, 2)
+            if random.random() < Elendil_westron_men_king_level/10:
+                unit.add_ability("block", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{elendil.display_name} inspired {round(Elendil_westron_men_king_level*3.5)} Westron Men!!",
+            )
+    
+@on_round_start("Elendil_last_alliance")
+def Elendil_last_alliance(ctx:CombatContext):
+    elendil, Elendil_last_alliance_level = setup_ability(ctx, "Elendil_last_alliance", unit=ctx.unit)
+    count = 0
+    needed = len(ctx.friendly_team) / (3+Elendil_last_alliance_level)
+    if len(x for x in ctx.friendly_team if x.top_inherits == "Elf") >= needed and len(x for x in ctx.friendly_team if x.top_inherits == "Westron Man") >= needed:
+        for unit in ctx.friendly_team:
+            if count >= 8:
+                break
+            if unit.top_inherits in ["Westron Man", "Elf"]:
+                if unit.power + 1 <= unit.max_power:
+                    unit.power += 1
+                    count += 1
+
+@on_round_start("Ar-Pharazon_golden_king")
+def Ar_Pharazon_golden_king(ctx:CombatContext):
+    ar_pharazon, Ar_Pharazon_golden_king_level = setup_ability(ctx, "Ar-Pharazon_golden_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Ar_Pharazon_golden_king_level*3.5:
+            break
+        if unit.inherits == "BlackNumenorean":
+            unit.power += random.randint(1, max(Ar_Pharazon_golden_king_level, 2))
+
+            if random.random() < Ar_Pharazon_golden_king_level/10:
+                unit.add_ability("assassinate", 1, temporary=True)
+
+            if random.random() < Ar_Pharazon_golden_king_level/10:
+                unit.add_ability("headhunter", 1, temporary=True)
+
+            if random.random() < Ar_Pharazon_golden_king_level/10:
+                unit.add_ability("hunter", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{ar_pharazon.display_name} encuraged {round(Ar_Pharazon_golden_king_level*3.5)} Black Numenoreans!!",
+            )
+    
+@on_kill("Turin_Blacksword")
+def Turin_Blacksword(ctx:CombatContext):
+    turin, target, Turin_Blacksword_level = setup_ability(ctx, "Turin_Blacksword")
+    if target.value > 500 and random.random() < Turin_Blacksword_level/10:
+        turin.attacks += 1
+    turin.power += Turin_Blacksword_level/10
+    turin.accuracy += Turin_Blacksword_level/15
+    if random.random() < Turin_Blacksword_level/10:
+        turin.add_ability("execute", 1, True)
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{turin.display_name} gained power from the Blacksword!!",
+            )
+    
+@on_round_start("Turin_captain_of_the_Gaurwaith")
+def Turin_captain_of_the_Gaurwaith(ctx:CombatContext):
+    turin, Turin_captain_of_the_Gaurwaith_level = setup_ability(ctx, "Turin_captain_of_the_Gaurwaith", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Turin_captain_of_the_Gaurwaith_level*3.5:
+            break
+        if unit.top_inherits == "Westron Man":
+            unit.accuracy += random.randint(1, max(Turin_captain_of_the_Gaurwaith_level, 2))
+            unit.armor += random.randint(1, 2)
+            if random.random() < Turin_captain_of_the_Gaurwaith_level/10:
+                unit.add_ability("block", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{turin.display_name} inspired {round(Turin_captain_of_the_Gaurwaith_level*3.5)} Westron Men!!",
+            )
+    
+@on_hit("Trebuchet_bulder")
+def Trebuchet_bulder(ctx:CombatContext):
+    attacker, target, Trebuchet_bulder_level = setup_ability(ctx, "Trebuchet_bulder")
+    count = 0
+    if ctx.battle.chokepoint:
+        ctx.battle.chokepoint = round(ctx.battle.chokepoint*1.2)
+    for unit in ctx.enemy_front:
+        if count >= Trebuchet_bulder_level*3:
+            break
+        if unit.armor > unit.max_armor:
+            unit.armor -= 1
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{attacker.display_name} {"broke the walls open and " if ctx.battle.chokepoint else ""} {f"destroyed {count} enemies shieldwalls"}!!",
+            )
+    
+@on_kill("Bandobras_charge")
+def Bandobras_charge(ctx:CombatContext):
+    bandobras, target, Bandobras_charge_level = setup_ability(ctx, "Bandobras_charge")
+    if target.top_inherits == "Orc" and target.value < 90 + Bandobras_charge_level*10:
+        taken = round(
+            min(
+                len(ctx.enemy_team) - (10 - Bandobras_charge_level),
+                bandobras.synergies["formation_panic_bonus"] + Bandobras_charge_level * 3 + bandobras.synergies["rout_bonus"],
+            )
+        )
+        if taken > 0:
+            scared = random.sample([x for x in ctx.enemy_front if x.top_inherits == "Orc" and x.value < 90 + Bandobras_charge_level*10], min(taken, len(ctx.enemy_front)))
+            for x in scared:
+                ctx.enemy_front.remove(x)
+                x.front_first -= 1.5
+        add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{bandobras.display_name} broke the enemy orcs formation!!",
+            )
+        
+@on_turn_start("Bandobras_took_king")
+def Bandobras_took_king(ctx:CombatContext):
+    bandobras, Bandobras_took_king_level = setup_ability(ctx, "Bandobras_took_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Bandobras_took_king_level*3.5:
+            break
+        if unit.inherits == "Hobbits":
+            unit.health += random.randint(1, Bandobras_took_king_level)
+            unit.accuracy += 1
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{bandobras.display_name} inspired {round(Bandobras_took_king_level*3.5)} Tooks!!",
             )

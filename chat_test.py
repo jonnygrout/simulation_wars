@@ -262,7 +262,7 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
         # SAVE RESULTS TO JSON
         # -------------------------------
 
-        r = input("Ready to update file? ")
+        r = print("Ready to update file? ")
 
         output_file = "creatures.json"
 
@@ -289,4 +289,4 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     # print((sum(changes)/len(changes))-2.75)
 
 if __name__ == "__main__":
-    balence(["Aragorn", "Eorl", "Gandalf", "Boromir"])
+    balence(["Bandobras"])

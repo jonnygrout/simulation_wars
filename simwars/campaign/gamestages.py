@@ -257,7 +257,7 @@ def Dagarlad(side, team=None):
     "MountainTroll": 500,
     "HillTroll": 300,
     "CaveTroll": 200,
-    "TrollCaptain": 20,
+    "TrollKing": 20,
 
     "FellBeast": 12,
     "Nazgul": 9,
@@ -360,7 +360,7 @@ def Helms_Deep(side, team=None):
 
     "HillTroll": 60,
     "MountainTroll": 40,
-    "TrollCaptain": 4,
+    "TrollKing": 4,
     "Saruman": 1
 }
         )
@@ -474,7 +474,7 @@ def Pelenor_Fields(side, team=None):
     "MountainTroll": 250,
     "CaveTroll": 150,
     "OlogHai": 80,
-    "TrollCaptain": 12,
+    "TrollKing": 12,
     "TrollSoulCrusher": 20,
 
     "NazgulMounted": 8,
@@ -578,7 +578,7 @@ def final_battle(team):
                 "MorannonOrc": round(100 * x),
                 "MountainTroll": round(25 * x),
                 "MordorOrcWarg": round(30 * x),
-                "TrollCaptain": round(x / 2),
+                "TrollKing": round(x / 2),
                 "Grond": round(x / 21.5),
                 "MordorOrcDrummer": round(35 * x),
                 "MorgulStalker": round(15 * x),

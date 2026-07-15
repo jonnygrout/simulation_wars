@@ -121,7 +121,7 @@
     {"MordorOrcCaptain":10, "MordorOrcSword":100, "MordorOrcBow":30, "HillTroll": 5, "MordorOrcDrummer":15, "MorgulKnight":5, "MouthOfSauron":2, "Gothmog": 1, "MorannonOrc": 60, "BlackGuard": 15},
     {"MordorOrcCaptain":10, "MordorOrcBow":30, "MordorOrcSpear":500, "ColdDrake":3, "MordorOrcWarg":50, "FellBeast":10, "MountainTroll":10, "Grond":1, "MordorOrcDrummer":25, "MorgulStalker":10, "BlackNumenoreanSword": 60, "BlackNumenoreanChampion": 10, "MorannonOrc": 150},
     {"BlackNumenoreanAxe":25, "MordorOrcChampion": 35, "MordorOrcCaptain":25, "MordorOrcBow":70, "MordorOrcSword":1200, "MordorOrcSpear":600, "MorannonOrc":200, "MountainTroll":20, "HillTroll":25, "Grond":2, "Nazgul":3, "MordorOrcDrummer":35, "FellBeast": 7,"DragonOfTheNorth":1, "TrollSoulCrusher":5, "BlackNumenoreanDreadKnight":20, "OlogHai":10, "MorgulKnight":25, "AngmarHexer": 10, "BlackGuard": 40, "BlackNumenoreanChampion": 10},
-    {"BlackNumenoreanAxe":80, "Witch-King":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollCaptain":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15, "OlogHai":20, "MorgulKnight":20, "Balrog":1,
+    {"BlackNumenoreanAxe":80, "Witch-King":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollKing":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15, "OlogHai":20, "MorgulKnight":20, "Balrog":1,
     "DragonOfTheNorth": 1, "ColdDrake": 5, "AngmarHexer": 5, "BlackGuard": 75, "BlackNumenoreanSword": 150, "BlackNumenoreanChampion": 10, "Gothmog": 2, "MorannonOrc": 500},
     {
 "Witch-King":2,
@@ -132,7 +132,7 @@
 "MountainTroll":40,
 "MordorOrcSword":7000,
 "MordorOrcWarg":250,
-"TrollCaptain":8,
+"TrollKing":8,
 "Grond":6,
 "MordorOrcDrummer":80,
 "MorgulStalker":40,

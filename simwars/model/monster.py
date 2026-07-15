@@ -204,12 +204,19 @@ class Monster:
             self.armor = round(random.uniform(self.armor*0.95, self.armor*1.05), 1)
             self.accuracy = round(random.uniform(self.accuracy*0.95, self.accuracy*1.05), 1)
             self.power = round(random.uniform(self.power*0.95, self.power*1.05), 1)
-            self.attacks = max(1, round(random.uniform(self.attacks*0.95, self.attacks*1.05)))
-            self.speed = round(random.uniform(self.power*0.97, self.power*1.03), 2)
+            self.attacks = round(random.uniform(self.attacks*0.95, self.attacks*1.05), 1)
+            self.speed = round(random.uniform(self.speed*0.97, self.speed*1.03), 2)
             self.xp_multiplier = random.uniform(0.8, 1.2)
+
             if random.random() < 0.03:
                 self.xp_multiplier = random.uniform(2, 4.5)
                 self.display_name += " The Masterful"
+
+        attacks_add = round(self.attacks % 1, 1)
+        if random.random() < attacks_add:
+            self.attacks += 1
+        self.attacks = round(self.attacks - attacks_add)
+
         self.value = round(self.value, -1)
         self.top_inherits = cre_dict[self.inherits]["aainherits"] if cre_dict[self.inherits]["aainherits"] != "Monster" else self.inherits
         if self.top_inherits != self.inherits:
