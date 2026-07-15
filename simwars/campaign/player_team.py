@@ -175,9 +175,6 @@ class PlayerTeam:
             if u.is_hero or random.random() < keep_chaff-((self.difficulty-1)/6)+keeping_bonus or u.item:
                 self.units.add(u)
 
-        for x in self.units:
-            x.xp_multiplier -= self.difficulty/10 - 2/10
-
         self.gold *= 1.3
 
         self.heal_army(True)

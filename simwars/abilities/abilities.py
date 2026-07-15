@@ -907,6 +907,8 @@ def Aragorn_westron_king(ctx:CombatContext):
                 unit.health = min(unit.max_health, unit.health + 1)
             else:
                 unit.accuracy += 1
+            if random.random() < Aragorn_westron_king_level/10:
+                unit.add_ability("shieldwall", 0.5, temporary=True)
             count += 1
 
 @on_turn_start("Eorl_rohan_king")
@@ -918,6 +920,8 @@ def Eorl_rohan_king(ctx:CombatContext):
             break
         if unit.top_inherits == "Eorlingas":
             unit.attack_counter += random.randint(1, max(Eorl_rohan_king_level, 2))
+            if random.random() < Eorl_rohan_king_level/5:
+                unit.add_ability("charge", 1, temporary=True)
             count += 1
     add_event(
                 ctx.round_logs,
@@ -968,3 +972,22 @@ def Gandalf_glamdring(ctx:CombatContext):
     gandalf, target, Gandalf_glamdring_level = setup_ability(ctx, "Gandalf_glamdring")
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += Gandalf_glamdring_level
+
+@on_turn_start("Fingolfin_eldar_king")
+def Fingolfin_eldar_king(ctx:CombatContext):
+    fingolfin, Fingolfin_eldar_king_level = setup_ability(ctx, "Fingolfin_eldar_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Fingolfin_eldar_king_level*3.5:
+            break
+        if unit.inherits == "Eldar":
+            unit.attack_counter += random.randint(1, max(Fingolfin_eldar_king_level, 2))
+            unit.power += random.randint(1, 2)
+            if random.random() < Fingolfin_eldar_king_level/5:
+                unit.add_ability("double_strike", 0.5, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{fingolfin.display_name} charged with {round(Fingolfin_eldar_king_level*3.5)} men!!",
+            )
