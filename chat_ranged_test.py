@@ -31,7 +31,7 @@ BASELINES = [
 TRIALS = 12
 
 # fixed frontline so ranged behaves fairly
-FRONTLINE_SUPPORT = {"GondorianSword": 2}
+FRONTLINE_SUPPORT = {"GondorianSword": 1}
 
 
 def is_ranged(unit, full, list, nono=None):
@@ -102,7 +102,7 @@ def find_equilibrium(unit, full, base_name, base_n):
             low = min(mid + change_amount, high)
         else:
             high = max(mid - change_amount, low)
-            if high == low:
+            if high == 1:
                 base_n *= 2
                 high = 4
     return best
@@ -123,9 +123,7 @@ def evaluate_unit(unit, full, baselines):
 
         if needed <= 0:
             continue
-        ranged = full[base_name]["ranged"]
-        mul = 2 if ranged else 1
-        value = (base_n / needed) * base_value * mul
+        value = (base_n / needed) * base_value
         estimates.append(value)
 
     return sum(estimates) / len(estimates) if estimates else 0
@@ -165,7 +163,7 @@ if __name__ == "__main__":
             base_value = full[base_name]["value"]
             value = (base_n / max(needed, 1)) * base_value
             if full[unit]["ranged"] is True:
-                value *= 1.4
+                value *= 1.3
 
             estimates.append(value)
 

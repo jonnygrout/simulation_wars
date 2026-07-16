@@ -73,7 +73,7 @@
             "banner": 0.5,
             "stun": 1
         },
-        "value": 242,
+        "value": 252,
         "accuracy": 3,
         "range": 2.5,
         "damage_type": "stab",
@@ -225,7 +225,7 @@
             "pierce": 1,
             "assassinate": 1
         },
-        "value": 652,
+        "value": 683,
         "accuracy": 8,
         "final": true,
         "ranged": true
@@ -306,7 +306,7 @@
             "cripple": 1.5,
             "terror": 1
         },
-        "value": 3634,
+        "value": 1210,
         "accuracy": 5,
         "speed": 0.8,
         "final": true,
@@ -572,7 +572,7 @@
         "tags": [
             "archer"
         ],
-        "value": 702,
+        "value": 845,
         "accuracy": 8.5,
         "final": true
     },
@@ -583,7 +583,7 @@
             "armor_break": 1,
             "stun": 1
         },
-        "value": 476,
+        "value": 485,
         "final": true,
         "range": 4,
         "tags": [
@@ -641,7 +641,7 @@
             "cripple": 1,
             "pierce": 3
         },
-        "value": 670,
+        "value": 848,
         "accuracy": 7,
         "range": 10,
         "damage_type": "smash",
@@ -736,7 +736,7 @@
         "armor": 8,
         "range": 4,
         "health": 8,
-        "value": 182,
+        "value": 133,
         "accuracy": 2.5,
         "damage_type": "stab",
         "final": true,
@@ -852,7 +852,7 @@
         "abilities": {
             "stun": 1
         },
-        "value": 463,
+        "value": 447,
         "accuracy": 6,
         "damage_type": "stab",
         "final": true,
@@ -1131,7 +1131,7 @@
         "power": 8,
         "armor": 12,
         "health": 12,
-        "value": 313,
+        "value": 244,
         "range": 4.5,
         "accuracy": 3,
         "damage_type": "stab",
@@ -1260,7 +1260,7 @@
             "fear": 1,
             "explode": 2
         },
-        "value": 850,
+        "value": 801,
         "accuracy": 4,
         "final": true,
         "ranged": true
@@ -1458,7 +1458,7 @@
             "disengage": 1,
             "double_strike": 1
         },
-        "value": 1263,
+        "value": 1299,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1480,7 +1480,7 @@
             "banner": 2.5,
             "reincarnate": 1
         },
-        "value": 4248,
+        "value": 10009,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1602,7 +1602,7 @@
             "duelist": 2,
             "heal_elite": 1.5
         },
-        "value": 7937,
+        "value": 5823,
         "accuracy": 14,
         "range": 7,
         "tags": [
@@ -1681,7 +1681,7 @@
         "power": 8,
         "armor": 10,
         "health": 12,
-        "value": 434,
+        "value": 435,
         "accuracy": 4,
         "range": 5,
         "damage_type": "stab",
@@ -1782,7 +1782,7 @@
             "double_strike": 2,
             "headhunter": 2
         },
-        "value": 3406,
+        "value": 4330,
         "range": 6,
         "accuracy": 15,
         "tags": [
@@ -1829,7 +1829,7 @@
         "tags": [
             "archer"
         ],
-        "value": 580,
+        "value": 742,
         "accuracy": 9,
         "final": true
     },
@@ -1846,7 +1846,7 @@
             "hunter": 1,
             "focus": 1
         },
-        "value": 900,
+        "value": 1015,
         "accuracy": 9,
         "tags": [
             "archer"
@@ -1856,7 +1856,7 @@
     "WoodElfBow": {
         "aainherits": "WoodElf",
         "name": "Wood Elven Archer",
-        "value": 457,
+        "value": 479,
         "damage_type": "stab",
         "final": true
     },
@@ -2102,7 +2102,7 @@
         "name": "Goblin Archer",
         "armor": 2,
         "health": 3,
-        "value": 130,
+        "value": 70,
         "accuracy": 1,
         "range": 1,
         "damage_type": "stab",
@@ -2218,7 +2218,7 @@
         "power": 4,
         "armor": 5,
         "health": 9,
-        "value": 224,
+        "value": 131,
         "accuracy": 1,
         "range": 2,
         "damage_type": "stab",
@@ -2321,7 +2321,7 @@
             "pierce": 3,
             "cripple": 2
         },
-        "value": 1765,
+        "value": 727,
         "accuracy": 5,
         "range": 7,
         "final": true,
@@ -2361,7 +2361,7 @@
         "armor": 9,
         "health": 10,
         "range": 4.5,
-        "value": 264,
+        "value": 196,
         "accuracy": 2,
         "damage_type": "stab",
         "final": true,
@@ -2562,7 +2562,7 @@
             "pierce": 3,
             "slow": 1
         },
-        "value": 2160,
+        "value": 2654,
         "accuracy": 16,
         "damage_type": "stab",
         "final": true,
@@ -2592,7 +2592,7 @@
         "armor": 6,
         "range": 4,
         "health": 9,
-        "value": 238,
+        "value": 165,
         "accuracy": 2,
         "damage_type": "stab",
         "final": true,
@@ -2855,7 +2855,7 @@
             "cripple": 2,
             "armor_break": 1
         },
-        "value": 21495,
+        "value": 7495,
         "accuracy": 12,
         "damage_type": "radiant",
         "final": true,
@@ -2945,7 +2945,7 @@
             "dread": 2,
             "soul_harvest": 1
         },
-        "value": 787,
+        "value": 861,
         "accuracy": 9,
         "damage_type": "necrotic",
         "final": true,
@@ -3109,7 +3109,7 @@
             "slow": 1,
             "disengage": 1
         },
-        "value": 687,
+        "value": 438,
         "accuracy": 6,
         "speed": 1.4,
         "final": true,

@@ -52,7 +52,7 @@ class TeamState:
         self.formation_bonus = formation_bonus
         self.ambushed = ambushed
         self.damages = []
-        self.only_ranged = bool(self.melee and self.ranged)
+        self.only_ranged = bool(not self.melee and self.ranged)
 
     @property
     def ranged(self):
@@ -145,7 +145,7 @@ def check_dead(team: TeamState, guy=None) -> None:
 def choose_combatants(team1:set, team2:set, specific1, specific2):
     # Choosing units to fight
 
-    exceptions = {1: [], 2: []}
+    exceptions = {1: False, 2: False}
     
     def select(frontline, determiner, start):
         valid = False
@@ -157,57 +157,58 @@ def choose_combatants(team1:set, team2:set, specific1, specific2):
                 break
         return valid
 
-    def choose_unit(team_units:set, problems:list, def_frontline:list=None):
+    def choose_unit(team_units:set, def_frontline:list=None, threshold:int=0):
         frontline = list(team_units)
         if def_frontline:
             frontline = def_frontline
             start = 0
         else:
             start = random.randrange(len(frontline))
-        valid = select(frontline, lambda unit: unit.health > 0 and (unit.attack_counter or not unit.attacked) and not unit.ranged, start)
+        valid = select(frontline, lambda unit: unit.health > 0 and (unit.attack_counter or not unit.attacked) and not unit.ranged and unit.towards_ranged >= threshold, start)
+        problems = False
         if not valid:
             valid = select(frontline, lambda unit: unit.health > 0 and not unit.ranged, start)
-            problems.append("attacked")
+            problems = "attacked"
         if not valid:
             valid = select(frontline, lambda unit: unit.health > 0, start)
-            problems.append("ranged")
+            problems = "ranged"
         if not valid:
-            problems.append("None")
-        return valid
+            problems = True
+        return valid, problems
 
     if team1:
-        unit_1 = choose_unit(team1, exceptions[1])
+        unit_1, exceptions[1] = choose_unit(team1)
 
     if team2:
-        unit_2 = choose_unit(team2, exceptions[2])
+        unit_2, exceptions[2] = choose_unit(team2)
 
 
-    if all(True for x in team1 if x.health < 0) or all(True for x in team2 if x.health < 0):
+    if all(x.health <= 0 for x in team1) or all(x.health <= 0 for x in team2):
         return None, None, True
 
     # If one unit is ranged
     
-    if sum(1 for lst in exceptions.values() for item in lst if item == "ranged") == 1:
+    if sum(1 for item in exceptions.values() if item == "ranged") == 1:
         # If it is on team 1
-        if "ranged" in exceptions[1]:
+        if exceptions[1] == "ranged":
             # If anyone on team 2 can reach anyone on team 1
             if max(x.towards_ranged for x in team2 if x.health > 0) >= min(x.range for x in team1 if x.health > 0):
-                exceptions = {1: [], 2: []}
-                unit_2 = choose_unit(team2, exceptions[2], sorted(team2, key= lambda x: x.towards_ranged, reverse=True))
-                unit_1 = choose_unit(team1, exceptions[1], sorted(team1, key= lambda x: x.range))
+                exceptions = {1: False, 2: False}
+                unit_2, exceptions[2] = choose_unit(team2, sorted(team2, key= lambda x: x.towards_ranged, reverse=True), threshold=min(x.range for x in team1 if x.health > 0))
+                unit_1, exceptions[1] = choose_unit(team1, sorted(team1, key= lambda x: x.range))
             else:
-                exceptions[2].append("Can't Reach")
+                exceptions[2] = "Can't Reach"
         # If it is on team 2
         else:
             # If anyone on team 1 can reach anyone on team 2
             if max(x.towards_ranged for x in team1) > min(x.range for x in team2):
-                exceptions = {1: [], 2: []}
-                unit_1 = choose_unit(team1, exceptions[1], sorted(team1, key= lambda x: x.towards_ranged, reverse=True))
-                unit_2 = choose_unit(team2, exceptions[2], sorted(team2, key= lambda x: x.range))
+                exceptions = {1: False, 2: False}
+                unit_1, exceptions[1] = choose_unit(team1, sorted(team1, key= lambda x: x.towards_ranged, reverse=True), threshold=min(x.range for x in team2 if x.health > 0))
+                unit_2, exceptions[2] = choose_unit(team2, sorted(team2, key= lambda x: x.range))
             else:
-                exceptions[1].append("Can't Reach")
+                exceptions[1] = "Can't Reach"
 
-    if not unit_1 or not unit_2 or sum(len(lst) for lst in exceptions.values()) >= 2:
+    if not unit_1 or not unit_2 or sum(1 for item in exceptions.values() if item) >= 2:
         return None, None, True
 
     # Specific units
@@ -247,7 +248,7 @@ def attack(
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(
-            round(-10 + (3.5 * attacker.accuracy) - (7 * (ranged_size**0.375)), 1), 13
+            round(-20 + (3 * attacker.accuracy) - (6 * (ranged_size**0.4)), 1), 12
         )
 
         hit_chance = uniform(bottom_chance, 19)
@@ -355,28 +356,41 @@ def melee_attack(
         unit_1.attack_readiness += unit_1.attack_ratio
         unit_2.attack_readiness += unit_2.attack_ratio
 
-        if unit_1.attack_readiness - unit_1.has_attacked >= 0.5: # If you can attack this demi-round
-            if not unit_1.ranged and unit_1.attack_counter: # If you are melee and have attacks left
-                attack(
-                    unit_1,
-                    unit_2,
-                    team1,
-                    team2,
-                    False,
-                    battle
-                )
+        attack_order = [
+            (unit_1, unit_2, team1, team2),
+            (unit_2, unit_1, team2, team1)
+        ]
+        first = random.choice([1,2])
+        if first == 2:
+            attack_order.reverse()
+
+        for attacker, defender, ateam, dteam in attack_order:
+            if attacker.attack_readiness - attacker.has_attacked >= 0.5:
+                if attacker.health > 0 and attacker.attack_counter and not attacker.ranged:
+                    attack(attacker, defender, ateam, dteam, False, battle)
+
+        # if unit_1.attack_readiness - unit_1.has_attacked >= 0.5: # If you can attack this demi-round
+        #     if not unit_1.ranged and unit_1.attack_counter: # If you are melee and have attacks left
+        #         attack(
+        #             unit_1,
+        #             unit_2,
+        #             team1,
+        #             team2,
+        #             False,
+        #             battle
+        #         )
 
 
-        if unit_2.attack_readiness - unit_2.has_attacked >= 0.5: # If you can attack this demi-round
-            if not unit_2.ranged and unit_2.attack_counter and unit_2.health > 0: # If you are melee and have attacks left and are alive
-                attack(
-                    unit_2,
-                    unit_1,
-                    team2,
-                    team1,
-                    False,
-                    battle
-                )
+        # if unit_2.attack_readiness - unit_2.has_attacked >= 0.5: # If you can attack this demi-round
+        #     if not unit_2.ranged and unit_2.attack_counter and unit_2.health > 0: # If you are melee and have attacks left and are alive
+        #         attack(
+        #             unit_2,
+        #             unit_1,
+        #             team2,
+        #             team1,
+        #             False,
+        #             battle
+        #         )
     return False
 
 
@@ -387,16 +401,14 @@ def ranged_team_attack(
 ) -> tuple[set, set]:
     returning = False
     arange = [x for x in ateam.units if x.ranged and x not in ateam.dead]
-    number = round(len(arange)/2)
-    arange = arange[:number] if battle.round_num % 6 == 1 else arange[number:]
     if battle.round_num % 3 == 1:
         alive = [t for t in dteam.units if t.health > 0]
         if not alive:
             returning = True
     for attacker in arange:
-        start_turn(attacker, ateam, dteam, battle)
         if battle.round_num % 3 != 1:
             continue
+        start_turn(attacker, ateam, dteam, battle)
         if returning:
             continue
         for _ in range(round(attacker.attacks)):
@@ -524,16 +536,20 @@ def simulate_battle(
 
         if team1.ranged or team2.ranged:
             if battle.round_num > team1.ambushed:
+                if battle.round_num % 2 == 0:
+                    teams = (team2, team1)
+                else:
+                    teams = (team1, team2)
                 ranged_team_attack(
-                    team1,
-                    team2,
+                    teams[0],
+                    teams[1],
                     battle,
                 )
 
             if battle.round_num > team2.ambushed:
                 ranged_team_attack(
-                    team2,
-                    team1,
+                    teams[1],
+                    teams[0],
                     battle,
                 )
 
