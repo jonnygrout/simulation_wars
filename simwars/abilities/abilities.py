@@ -57,16 +57,16 @@ def setup_ability(ctx, ability, unit=False, defender=False):
     attacker = ctx.attacker
     target = ctx.target
     if unit:
-        level = unit.abilities.get(ability, 0)
+        level = unit._abilities.get(ability, 0)
         return unit, level
-    level = attacker.abilities.get(ability, 0)
+    level = attacker._abilities.get(ability, 0)
     if defender:
-        level = target.abilities.get(ability, 0)
+        level = target._abilities.get(ability, 0)
     return attacker, target, level
 
 
 def ability_runner(attacker, ctx, dict, defender=False, unit=False):
-    for ability in attacker.abilities:
+    for ability in attacker._abilities:
         func = dict.get(ability) if not defender else dict.get(f"defender:{ability}")
 
         if func:

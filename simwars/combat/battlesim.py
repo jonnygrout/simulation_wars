@@ -175,10 +175,11 @@ def choose_combatants(team1:set, team2:set, specific1, specific2):
             problems.append("None")
         return valid
 
+    if team1:
+        unit_1 = choose_unit(team1, exceptions[1])
 
-    unit_1 = choose_unit(team1, exceptions[1])
-
-    unit_2 = choose_unit(team2, exceptions[2])
+    if team2:
+        unit_2 = choose_unit(team2, exceptions[2])
 
 
     if all(True for x in team1 if x.health < 0) or all(True for x in team2 if x.health < 0):
@@ -511,12 +512,15 @@ def simulate_battle(
         t1fl = team1.teamfn
         t2fl = team2.teamfn
 
-        if any(ability for ability in [unit._abilities for unit in team1.units] if ability in list(ON_ROUND_START.keys())):
-            for x in [unit for unit in team1.units if any(ability for ability in unit._abilities if ability in list(ON_ROUND_START.keys()))]:
-                apply_on_round_start(x, team1, team2, battle)
-        if any(ability for ability in [unit._abilities for unit in team2.units] if ability in list(ON_ROUND_START.keys())):
-            for x in [unit for unit in team2.units if any(ability for ability in unit._abilities if ability in list(ON_ROUND_START.keys()))]:
-                apply_on_round_start(x, team2, team1, battle)
+        round_start = set(ON_ROUND_START)
+
+        for unit in team1.units:
+            if unit._abilities.keys() & round_start:
+                apply_on_round_start(unit, team1, team2, battle)
+
+        for unit in team2.units:
+            if unit._abilities.keys() & round_start:
+                apply_on_round_start(unit, team2, team1, battle)
 
         if team1.ranged or team2.ranged:
             if battle.round_num > team1.ambushed:
