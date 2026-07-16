@@ -54,7 +54,7 @@
             "fear": 1,
             "double_strike": 1
         },
-        "value": 659,
+        "value": 886,
         "accuracy": 6,
         "final": true,
         "tags": [
@@ -2987,6 +2987,31 @@
         },
         "value": 571,
         "accuracy": 9,
+        "final": true
+    },
+    "MorgulKingSlayer": {
+        "aainherits": "Ringwraith",
+        "name": "Morgul King-Slayer",
+        "power": 14,
+        "attacks": 1,
+        "armor": 11,
+        "health": 14,
+        "speed": 2,
+        "abilities": {
+            "assassinate": 3,
+            "headhunter": 3,
+            "execute": 2,
+            "crit": 1,
+            "soul_harvest": 1,
+            "dread": 1,
+            "armor_break": 2,
+            "cripple": 2,
+            "slow": 2,
+            "stun": 2,
+            "disengage": 1
+        },
+        "value": 571,
+        "accuracy": 13,
         "final": true
     },
     "Eorlingas": {

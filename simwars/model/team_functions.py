@@ -75,6 +75,8 @@ def wedge(team):
     print("Your army will have increased power")
     for x in team:
         if x.ranged is False and random.random() < 0.5:
+            print(x.stat_changes["formation"])
+            print(x)
             x.stat_changes["formation"]["power"] += 1
             x.power += 1
     return 0.95

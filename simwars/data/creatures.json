@@ -54,7 +54,7 @@
             "fear": 1,
             "double_strike": 1
         },
-        "value": 659,
+        "value": 886,
         "accuracy": 6,
         "final": true,
         "tags": [
@@ -631,16 +631,18 @@
     "Trebuchet": {
         "aainherits": "Gondorian",
         "name": "Trebuchet",
-        "power": 22,
-        "armor": 4,
-        "health": 15,
+        "power": 28,
+        "armor": 5,
+        "health": 16,
         "abilities": {
-            "splash": 2,
-            "formation_break": 1,
-            "cripple": 1
+            "cleave": 1.5,
+            "splash": 2.5,
+            "formation_break": 1.5,
+            "cripple": 1,
+            "pierce": 3
         },
-        "value": 1105,
-        "accuracy": 5,
+        "value": 670,
+        "accuracy": 7,
         "range": 10,
         "damage_type": "smash",
         "speed": 0.7,
@@ -1456,7 +1458,7 @@
             "disengage": 1,
             "double_strike": 1
         },
-        "value": 1063,
+        "value": 1263,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1600,7 +1602,7 @@
             "duelist": 2,
             "heal_elite": 1.5
         },
-        "value": 7637,
+        "value": 7937,
         "accuracy": 14,
         "range": 7,
         "tags": [
@@ -2183,7 +2185,9 @@
         "abilities": {
             "formation_break": 4,
             "cleave": 2,
-            "dread": 1
+            "dread": 1,
+            "armor_break": 3,
+            "pierce": 4
         },
         "value": 2478,
         "accuracy": 5,
@@ -2987,6 +2991,31 @@
         },
         "value": 571,
         "accuracy": 9,
+        "final": true
+    },
+    "MorgulKingSlayer": {
+        "aainherits": "Ringwraith",
+        "name": "Morgul King-Slayer",
+        "power": 14,
+        "attacks": 1,
+        "armor": 11,
+        "health": 14,
+        "speed": 2,
+        "abilities": {
+            "assassinate": 3,
+            "headhunter": 3,
+            "execute": 2,
+            "crit": 1,
+            "soul_harvest": 1,
+            "dread": 1,
+            "armor_break": 2,
+            "cripple": 2,
+            "slow": 2,
+            "stun": 2,
+            "disengage": 1
+        },
+        "value": 1112,
+        "accuracy": 13,
         "final": true
     },
     "Eorlingas": {

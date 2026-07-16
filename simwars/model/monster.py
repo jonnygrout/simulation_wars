@@ -66,6 +66,9 @@ HEROES = [
     "Rog",
     "Ecthelion",
     "Duilin",
+    "Dain",
+    "Ar-Pharazon",
+    "Elendil"
 ]
 
 def make_stat_block():
@@ -172,6 +175,7 @@ class Monster:
     attack_readiness: int = 0
     attack_ratio: int = 1
     has_attacked: int = 0
+    started_turn: bool = False
     stunned: bool = False
     chained: bool = False
     first: bool = False
@@ -316,6 +320,13 @@ class Monster:
         self.synergies = get_synergy_bonus(self)
 
 # Reset section
+    def reset_battle_round(self):
+        self.attack_counter = round(self.attacks)
+        self.has_attacked = 0
+        self.attack_ratio = 0
+        self.attacked = False
+        self.started_turn = False
+
     def reset_battle_stat(self, max_stat, stat_name, health=False, health_mul=1):
         self.stat_mul_changes["default"] = {"health": health/self.max_health if health else 1}
         self.stat_mul_changes["default"]["health"] += health_mul
@@ -366,10 +377,10 @@ class Monster:
             if self.abilities[ability] <= 0:
                 del self.abilities[ability]
 
-        self.stat_changes[bonus] = 0
-        self.ability_changes[bonus] = 0
-        self.stat_mul_changes[bonus] = 0
-        self.ability_mul_changes[bonus] = 0
+        self.stat_changes[bonus] = defaultdict(float)
+        self.ability_changes[bonus] = defaultdict(float)
+        self.stat_mul_changes[bonus] = defaultdict(float)
+        self.ability_mul_changes[bonus] = defaultdict(float)
 
 
 # Dictionary section

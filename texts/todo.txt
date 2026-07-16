@@ -3,6 +3,8 @@ predict what stats matter
 
 initiative
 
+fix formation swicthing and placing, check resolving order
+
 THINGS TO ADD
 skirmisher units
 more unit tags

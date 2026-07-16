@@ -14,11 +14,14 @@ def stats(
     very_extended: bool=False
 ):
 
+    def display(name:str):
+        return name.replace(" The Masterful", "")
+
     def tracker(team):
         names = sorted(team, key=lambda x: (x.kills-x.total_kills), reverse=True)
-        return Counter(x.name for x in names)
+        return Counter(display(x.display_name) for x in names)
 
-    maxname = max(max(len(x.name) for x in winteamf | loseteam), 8)
+    maxname = max(max(len(display(x.display_name)) for x in winteamf | loseteam), 8)
 
     # --- BASIC INFO ---
     if perc_level >= 1:
@@ -59,10 +62,10 @@ def stats(
         print("-" * len(header))
 
         for x in sorted(winteam, key=lambda x: (x.kills-x.total_kills), reverse=True):
-            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}")
+            print(f"{display(x.display_name):<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}")
         print("")
         for x in sorted(loseteam, key=lambda x: (x.kills-x.total_kills), reverse=True):
-            print(f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}")
+            print(f"{display(x.display_name):<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}")
 
     # --- ADVANCED TABLE ---
     if table_level == 2:
@@ -85,7 +88,7 @@ def stats(
                 print("-" * len(header))
 
                 for x in sorted(team_alive, key=lambda x: (x.kills-x.total_kills), reverse=True):
-                    printout = f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}"
+                    printout = f"{display(x.display_name):<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}"
                     if very_extended:
                         printout += battle_score([x], total_damage, total_value, total_health)
                     unit_printout.append(printout)
@@ -93,7 +96,7 @@ def stats(
                 if not dead:
                     dead_units = [x for x in team_full if x.health <= 0]
                     for x in sorted(dead_units, key=lambda x: (x.kills-x.total_kills), reverse=True):
-                        printout = f"{x.name:<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}"
+                        printout = f"{display(x.display_name):<{maxname}} | {x.level:<3} | {round(x.health):>4} | {x.kills:>4} | {x.kills-x.total_kills:>12}"
                         if very_extended:
                             printout += battle_score([x], total_damage, total_value, total_health)
                         unit_printout.append(printout)
@@ -109,7 +112,7 @@ def stats(
                 print("-" * len(header))
 
                 for name in counts:
-                    units = [u for u in team_full if u.name == name]
+                    units = [u for u in team_full if display(u.display_name) == name]
                     avg_life = round(statistics.fmean(u.health for u in units), 1)
                     total_kills = sum(u.kills for u in units)
                     avg_kills = round(statistics.fmean(u.kills for u in units), 2)

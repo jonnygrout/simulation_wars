@@ -142,7 +142,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["Trebuchet"]
+    test = []
 
     for unit in full:
 
@@ -165,7 +165,7 @@ if __name__ == "__main__":
             base_value = full[base_name]["value"]
             value = (base_n / max(needed, 1)) * base_value
             if full[unit]["ranged"] is True:
-                value *= 1.35
+                value *= 1.4
 
             estimates.append(value)
 

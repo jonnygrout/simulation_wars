@@ -594,8 +594,8 @@ def revenge(ctx:CombatContext):
 @on_hit("assassinate")
 def assassinate_attack(ctx:CombatContext):
     attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
-    front_max = max((x.value for x in ctx.enemy_front), default=None)
-    team_max = max((x.value for x in ctx.enemy_team), default=None)
+    front_max = max(ctx.enemy_front, key=lambda u: (u.value * 1.2) / (max(u.health, 0.1) * max(u.armor, 1) * 0.8))
+    team_max = max(ctx.enemy_team, key=lambda u: (u.value * 1.2) / (max(u.health, 0.1) * max(u.armor, 1) * 0.8))
 
     if target.value == front_max or target.value == team_max:
         ctx.value = round(
@@ -1115,11 +1115,12 @@ def Trebuchet_bulder(ctx:CombatContext):
         if unit.armor > unit.max_armor:
             unit.armor -= 1
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{attacker.display_name} {"broke the walls open and " if ctx.battle.chokepoint else ""} {f"destroyed {count} enemies shieldwalls"}!!",
-            )
+    if count or ctx.battle.chokepoint:
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{attacker.display_name} {"broke the walls open and " if ctx.battle.chokepoint else ""} {f"destroyed {count} enemies shieldwalls"}!!",
+                )
     
 @on_kill("Bandobras_charge")
 def Bandobras_charge(ctx:CombatContext):
@@ -1150,7 +1151,8 @@ def Bandobras_took_king(ctx:CombatContext):
         if count >= Bandobras_took_king_level*3.5:
             break
         if unit.inherits == "Hobbits":
-            unit.health += random.randint(1, Bandobras_took_king_level)
+            if unit.health < unit.max_health:
+                unit.health += random.uniform(1, Bandobras_took_king_level)
             unit.accuracy += 1
             count += 1
     add_event(
@@ -1158,3 +1160,41 @@ def Bandobras_took_king(ctx:CombatContext):
                 ctx.round,
                 f"{bandobras.display_name} inspired {round(Bandobras_took_king_level*3.5)} Tooks!!",
             )
+    
+@on_round_start("Gothmog_orc_king")
+def Gothmog_orc_king(ctx:CombatContext):
+    gothmog, Gothmog_orc_king_level = setup_ability(ctx, "Gothmog_orc_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Gothmog_orc_king_level*3.5:
+            break
+        if unit.inherits in ["Goblin", "MordorOrc"]:
+            unit.power += random.randint(1, 2)
+            unit.health += random.uniform(1, Gothmog_orc_king_level)
+            if random.random() < Gothmog_orc_king_level/5:
+                unit.add_ability("fear", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{gothmog.display_name} inspired {round(Gothmog_orc_king_level*3.5)} eldar!!",
+            )
+    
+@on_hit("Grond_hammer_of_the_underworld")
+def Grond_hammer_of_the_underworld(ctx:CombatContext):
+    grond, target, Grond_hammer_of_the_underworld_level = setup_ability(ctx, "Grond_hammer_of_the_underworld")
+    count = 0
+    if ctx.battle.chokepoint:
+        ctx.battle.chokepoint = round(ctx.battle.chokepoint*1.4)
+    for unit in ctx.enemy_front:
+        if count >= Grond_hammer_of_the_underworld_level*3:
+            break
+        if unit.armor > unit.max_armor:
+            unit.armor -= 2
+            count += 1
+    if count or ctx.battle.chokepoint:
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{grond.display_name} {"broke the walls open and " if ctx.battle.chokepoint else ""} {f"destroyed {count} enemies shieldwalls"}!!",
+                )

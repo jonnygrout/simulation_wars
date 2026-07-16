@@ -1,5 +1,6 @@
 import json
 from simwars.paths import DATA_DIR
+import sys
 
 with open(DATA_DIR / "creatures.json") as cre_file:
     cre_dict = json.load(cre_file)
@@ -7,7 +8,11 @@ with open(DATA_DIR / "creatures.json") as cre_file:
 
 def inherit(creature: str, data: dict[str, dict]) -> dict:
     inher = []
-    cre = data[creature]
+    try:
+        cre = data[creature]
+    except KeyError as e:
+        print(f"You misspelled {e} (it is on one of your teams)")
+        sys.exit()
     inher.append(cre)
     while True:
         if cre["aainherits"]:

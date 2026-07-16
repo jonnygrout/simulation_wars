@@ -218,7 +218,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
                 print(
                     f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - full_test[unit]['value'] - change_dict.get(unit, 0))}"
                 )
-        except Exception:
+        except KeyboardInterrupt:
             input("Interrupted by user. Saving results...")
             break
 
@@ -256,7 +256,13 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
         ("MordorOrcSword", 1800),
         ("EasterlingKataphrakt", 1500)
     ]
-    try:
+    output_file = "creatures.json"
+
+        
+
+    updated = copy.deepcopy(raw_base)
+    # try:
+    if True:
         results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print)
         # -------------------------------
         # SAVE RESULTS TO JSON
@@ -264,16 +270,14 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
 
         r = print("Ready to update file? ")
 
-        output_file = "creatures.json"
-
-        updated = copy.deepcopy(raw_base)
 
         for unit, value in results.items():
             if unit in updated:
                 updated[unit]["value"] = int(value)
 
-    except:
-        pass
+    # except Exception as e:
+    #     input(e)
+    #     pass
 
     if save:
 
@@ -289,4 +293,4 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     # print((sum(changes)/len(changes))-2.75)
 
 if __name__ == "__main__":
-    balence(["Bandobras"])
+    balence(["MorgulKingSlayer"])
