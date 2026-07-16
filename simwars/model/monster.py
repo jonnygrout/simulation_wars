@@ -105,7 +105,7 @@ def tagger(unit):
             unit.tags.add("shieldbearer")
         if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"] or "mumakil" in name:
             unit.tags.add("beast")
-        if any(unit.abilities.get(y, 0) >= 1 for y in unit.abilities if y in commanding_abilities):
+        if any(unit._abilities.get(y, 0) >= 1 for y in unit._abilities if y in commanding_abilities):
             unit.tags.add("commander")
         if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits, "Monster")]["value"]*1.85) and unit.value > 120:
             unit.tags.add("elite")
@@ -150,6 +150,7 @@ class Monster:
     # Unique abilities are ones that come with the character and level with the unit
     unique_abilities: dict
     tags: set
+    _abilities: dict
     # Temperary abilities are reset every battle
     temp_abilities: dict = field(default_factory=dict)
     stat_changes: dict = field(default_factory=dict)
@@ -255,6 +256,8 @@ class Monster:
         if self.ranged and self.range == 0:
             self.range = 2
 
+        self._abilities = self.abilities
+
 
 # XP section
     def gain_xp(self, amount, num_unit):
@@ -274,8 +277,8 @@ class Monster:
             + 90 # higher values decrease low level units
             + round(self.value / 75) # higher values increase high value units' levels
 
-            + self.abilities.get("cleave", 0) * 25 # these two are for stopping low level unit farming
-            + self.abilities.get("splash", 0) * 25
+            + self._abilities.get("cleave", 0) * 25 # these two are for stopping low level unit farming
+            + self._abilities.get("splash", 0) * 25
         )
 
 
@@ -297,6 +300,10 @@ class Monster:
             merged[k] += v
 
         return dict(merged)
+    
+    @abilities.setter
+    def abilities(self, value):
+        self.base_abilities = dict(value)
 
     def add_ability(self, name, value=1, temporary=False):
         target = self.temp_abilities if temporary else self.base_abilities
@@ -311,6 +318,7 @@ class Monster:
                     del target[name]
                 else:
                     target[name] = round(target[name], 1)
+        self._abilities = self.abilities
 
 
 
@@ -367,15 +375,15 @@ class Monster:
 
         # undo flat ability bonuses
         for ability, amount in self.ability_changes[bonus].items():
-            self.abilities[ability] -= amount
-            if self.abilities[ability] <= 0:
-                del self.abilities[ability]
+            self.base_abilities[ability] -= amount
+            if self.base_abilities[ability] <= 0:
+                del self.base_abilities[ability]
 
         for ability, mul_amount in self.ability_mul_changes[bonus].items():
-            self.abilities[ability] *= 1-mul_amount
-            self.abilities[ability] = round(self.abilities[ability], 1)
-            if self.abilities[ability] <= 0:
-                del self.abilities[ability]
+            self.base_abilities[ability] *= 1-mul_amount
+            self.base_abilities[ability] = round(self.base_abilities[ability], 1)
+            if self.base_abilities[ability] <= 0:
+                del self.base_abilities[ability]
 
         self.stat_changes[bonus] = defaultdict(float)
         self.ability_changes[bonus] = defaultdict(float)
@@ -424,7 +432,8 @@ class Monster:
             front_first=data.get("front_first", 0),
             template_unit=template_unit,
             player_controlled=player_controlled,
-            item=data.get("item", None)
+            item=data.get("item", None),
+            _abilities=dict()
         )
 
     def to_dict(self):

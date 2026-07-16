@@ -17,10 +17,12 @@ from simwars.abilities.abilities import (
     apply_on_attack,
     apply_on_kill,
     apply_on_round_start,
-    ON_ROUND_START
+    ON_ROUND_START,
+    ON_TURN_START
 )
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
 from simwars.rewards import grant_battle_xp
+from random import uniform
 
 
 @dataclass
@@ -75,13 +77,22 @@ def team_num_to_round_print(team_num: int) -> int:
 def start_turn(
     attacker, ateam: TeamState, dteam: TeamState, battle: CombatStatus
 ) -> None:
-    stunned, ateam.dead, dteam.dead = apply_on_turn_start(
-        attacker, ateam, dteam, battle
-    )
+    attacker.chained = False
     attacker.started_turn = True
-    if stunned:
+
+    if attacker.stunned_duration > 0 and "focus" not in attacker._abilities:
+        attacker.stunned_duration -= 1
+        attacker.stunned = True
         attacker.attacked = True
         attacker.attack_counter = 0
+    else:
+        attacker.stunned = False
+
+    if any(ability for ability in attacker._abilities if ability in ON_TURN_START):
+        ateam.dead, dteam.dead = apply_on_turn_start(
+            attacker, ateam, dteam, battle
+        )
+    return None        
 
 def sleep_time(am: int, multiplier: int = 1) -> None:
     time.sleep((55 / (am + 15)) * multiplier)
@@ -136,35 +147,42 @@ def choose_combatants(team1:set, team2:set, specific1, specific2):
 
     exceptions = {1: [], 2: []}
     
+    def select(frontline, determiner, start):
+        valid = False
+        n = len(frontline)
+        for i in range(len(frontline)):
+            unit = frontline[(start + i) % n]
+            if determiner(unit):
+                valid = unit
+                break
+        return valid
 
     def choose_unit(team_units:set, problems:list, def_frontline:list=None):
         frontline = list(team_units)
-        random.shuffle(frontline)
         if def_frontline:
             frontline = def_frontline
-        try:
-            unit = next(
-                x
-                for x in frontline
-                if x.health > 0 and (x.attack_counter or not x.attacked) and not x.ranged
-            )
-        except StopIteration:
-            try:
-                unit = next(x for x in frontline if x.health > 0 and not x.ranged)
-                problems.append("attacked")
-            except StopIteration:
-                try:
-                    unit = next(x for x in frontline if x.health > 0)
-                    problems.append("ranged")
-                except StopIteration:
-                    unit = None
-                    problems.append("None")
-        return unit
+            start = 0
+        else:
+            start = random.randrange(len(frontline))
+        valid = select(frontline, lambda unit: unit.health > 0 and (unit.attack_counter or not unit.attacked) and not unit.ranged, start)
+        if not valid:
+            valid = select(frontline, lambda unit: unit.health > 0 and not unit.ranged, start)
+            problems.append("attacked")
+        if not valid:
+            valid = select(frontline, lambda unit: unit.health > 0, start)
+            problems.append("ranged")
+        if not valid:
+            problems.append("None")
+        return valid
 
 
     unit_1 = choose_unit(team1, exceptions[1])
 
     unit_2 = choose_unit(team2, exceptions[2])
+
+
+    if all(True for x in team1 if x.health < 0) or all(True for x in team2 if x.health < 0):
+        return None, None, True
 
     # If one unit is ranged
     
@@ -214,8 +232,6 @@ def attack(
     ranged_size: int = 0,
 ) -> None:
 
-    def rounded_random(a, b):
-        return round(random.uniform(a, b), 1)
     attacker.attacked = True
     attacker.attack_counter = max(0, attacker.attack_counter - 1)
     attacker.has_attacked += 1
@@ -224,17 +240,17 @@ def attack(
         return None
     if ranged is False:
         # 24 is the max armor
-        needed_to_hit = defender.armor-attacker.accuracy+rounded_random(1, 3)
+        needed_to_hit = defender.armor-attacker.accuracy+uniform(1, 3)
         extra_needed = round(max(needed_to_hit-19, 0))
-        hit_chance = rounded_random(-10-round(extra_needed*1.25), 19+extra_needed) + attacker.accuracy
+        hit_chance = uniform(-10-round(extra_needed*1.25), 19+extra_needed) + attacker.accuracy
     else:
         # ranged chances, accuracy increases hit chance dramaticly, the more archers you have the slightly less accurate they are.
         bottom_chance = min(
-            round(-10 + (3.5 * attacker.accuracy) - (7 * (ranged_size**0.375)), 1), 11
+            round(-10 + (3.5 * attacker.accuracy) - (7 * (ranged_size**0.375)), 1), 13
         )
 
-        hit_chance = rounded_random(bottom_chance, 19)
-    if attacker.abilities or defender.abilities:
+        hit_chance = uniform(bottom_chance, 19)
+    if attacker._abilities or defender._abilities:
         hit_chance, a_team.dead, d_team.dead = apply_on_attack(
             attacker,
             defender,
@@ -245,7 +261,7 @@ def attack(
         )
     if hit_chance >= defender.armor:
         tdamage = damage(attacker, defender)
-        if attacker.abilities or defender.abilities:
+        if attacker._abilities or defender._abilities:
             tdamage, a_team.dead, d_team.dead = apply_on_hit(
                 attacker,
                 defender,
@@ -370,6 +386,8 @@ def ranged_team_attack(
 ) -> tuple[set, set]:
     returning = False
     arange = [x for x in ateam.units if x.ranged and x not in ateam.dead]
+    number = round(len(arange)/2)
+    arange = arange[:number] if battle.round_num % 6 == 1 else arange[number:]
     if battle.round_num % 3 == 1:
         alive = [t for t in dteam.units if t.health > 0]
         if not alive:
@@ -493,11 +511,11 @@ def simulate_battle(
         t1fl = team1.teamfn
         t2fl = team2.teamfn
 
-        if any(ability for ability in [unit.abilities for unit in team1.units] if ability in list(ON_ROUND_START.keys())):
-            for x in [unit for unit in team1.units if any(ability for ability in unit.abilities if ability in list(ON_ROUND_START.keys()))]:
+        if any(ability for ability in [unit._abilities for unit in team1.units] if ability in list(ON_ROUND_START.keys())):
+            for x in [unit for unit in team1.units if any(ability for ability in unit._abilities if ability in list(ON_ROUND_START.keys()))]:
                 apply_on_round_start(x, team1, team2, battle)
-        if any(ability for ability in [unit.abilities for unit in team2.units] if ability in list(ON_ROUND_START.keys())):
-            for x in [unit for unit in team2.units if any(ability for ability in unit.abilities if ability in list(ON_ROUND_START.keys()))]:
+        if any(ability for ability in [unit._abilities for unit in team2.units] if ability in list(ON_ROUND_START.keys())):
+            for x in [unit for unit in team2.units if any(ability for ability in unit._abilities if ability in list(ON_ROUND_START.keys()))]:
                 apply_on_round_start(x, team2, team1, battle)
 
         if team1.ranged or team2.ranged:
@@ -546,8 +564,8 @@ def simulate_battle(
             if not team1.dead and not team2.dead:
                 no_kills.append(battle.round_num)
 
-            if len(no_kills) > 5:
-                print("something may be broken")
+            # if len(no_kills) > 5:
+                # print("something may be broken")
 
             check_dead(team1)
             check_dead(team2)

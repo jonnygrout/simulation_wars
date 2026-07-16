@@ -32,8 +32,8 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     command = 0
     x_command = 0
     for x in team:
-        if sum(x.abilities.get(y, 0) for y in x.abilities if y in commanding_abilities) >= 1:
-            x_command += sum(x.abilities.get(y, 0) for y in commanding_abilities)
+        if sum(x._abilities.get(y, 0) for y in x._abilities if y in commanding_abilities) >= 1:
+            x_command += sum(x._abilities.get(y, 0) for y in commanding_abilities)
         command += round(x_command/2.3, 1)
     if command:
         tension_level = round(tension_level/command, 1)

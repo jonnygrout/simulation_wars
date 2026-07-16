@@ -73,7 +73,7 @@ assassin_factions = ["BlackNumenorean", "WoodElf", "Dunedain", "Ringwraith"]
 def get_synergy_bonus(unit):
     bonuses = defaultdict(int)
 
-    abilities = unit.abilities
+    abilities = unit._abilities
 
     for pair in combinations(abilities, 2):
         effect = ABILITY_SYNERGIES.get(frozenset(pair))

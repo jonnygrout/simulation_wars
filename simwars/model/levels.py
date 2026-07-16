@@ -51,13 +51,13 @@ def level_melee_unit(unit, print_text=True):
         "damaging": level_damaging_melee,
     }
     level_dict["crowd_control"] += sum(
-        [unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities]
+        [unit.base_abilities[x] for x in unit.base_abilities if x in ap.crowd_control_abilities]
     )
     level_dict["tough"] += sum(
-        [unit.abilities[x] for x in unit.abilities if x in ap.tough_abilities]
+        [unit.base_abilities[x] for x in unit.base_abilities if x in ap.tough_abilities]
     )
     level_dict["damaging"] += sum(
-        [unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities]
+        [unit.base_abilities[x] for x in unit.base_abilities if x in ap.damaging_abilities]
     )
     level_dict["crowd_control"] += len([x for x in ap.crowd_control_factions if x == unit.inherits])
     level_dict["tough"] += len([x for x in ap.tough_factions if x == unit.inherits])
@@ -75,13 +75,13 @@ def level_ranged_unit(unit, print_text=True):
         "crowd_control": level_crowd_control_ranged,
     }
     level_dict["crowd_control"] += sum(
-        [unit.abilities[x] for x in unit.abilities if x in ap.crowd_control_abilities]
+        [unit.base_abilities[x] for x in unit.base_abilities if x in ap.crowd_control_abilities]
     )
     level_dict["assassin"] += sum(
-        [unit.abilities[x] for x in unit.abilities if x in ap.assassin_abilities]
+        [unit.base_abilities[x] for x in unit.base_abilities if x in ap.assassin_abilities]
     )
     level_dict["damaging"] += sum(
-        [unit.abilities[x] for x in unit.abilities if x in ap.damaging_abilities]
+        [unit.base_abilities[x] for x in unit.base_abilities if x in ap.damaging_abilities]
     )
     level_dict["crowd_control"] += 2 * len(
         [x for x in ap.crowd_control_factions if x == unit.inherits]
@@ -170,7 +170,7 @@ def oliphaunt_advancement(oli):
 def hero_powers(hero) -> bool:
     hero_abilities = ["focus", "disengage", "duelist", "reincarnate", "warcry"]
     for x in hero_abilities:
-        if x not in hero.abilities:
+        if x not in hero.base_abilities:
             hero.add_ability(x)
             return True
     return False
@@ -194,16 +194,16 @@ def level_up(unit, num_unit: int, print_text=True):
         cant_pick = cant.get(unit.inherits, [])
         pickable_abilities = copy.copy(app.ability_values)
         for x in app.ability_values:
-            if x in cant_pick and x not in unit.abilities:
+            if x in cant_pick and x not in unit._abilities:
                 del pickable_abilities[x]
         ability_level = round(max(random.randint(0, 4) + unit.level * 3 + unit.value / 100, 7))
         ability_prices = {
-            ability: round(value + 3 * (unit.abilities.get(ability, 0)), 1)
+            ability: round(value + 3 * (unit.base_abilities.get(ability, 0)), 1)
             for ability, value in pickable_abilities.items()
         }
         nono = []
         for x in ability_prices:
-            if unit.abilities.get(x, 0) >= 5 or (x in ["splash", "cleave"] and unit.abilities.get(x, 0) >= 3):
+            if unit.base_abilities.get(x, 0) >= 5 or (x in ["splash", "cleave"] and unit.base_abilities.get(x, 0) >= 3):
                 nono.append(x)
         for x in nono:
             ability_prices.pop(x)
@@ -220,7 +220,7 @@ def level_up(unit, num_unit: int, print_text=True):
                 unit.add_ability("crit", 1)
         elif print_text:
             # custom choose
-            print(f"{unit.display_name} currently has {unit.abilities}")
+            print(f"{unit.display_name} currently has {unit._abilities}")
             key = (unit.base_name, unit.level)
 
             # -----------------------------

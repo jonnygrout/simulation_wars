@@ -218,16 +218,9 @@ def apply_on_turn_start(unit, atk_team, tar_team, battle):
         unit=unit,
     )
 
-    stun = False
     ability_runner(unit, ctx, ON_TURN_START, unit=True)
-    unit.chained = False
-    if unit.stunned_duration > 0 and "focus" not in unit.abilities:
-        unit.stunned_duration -= 1
-        unit.stunned = True
-        stun = True
-    else:
-        unit.stunned = False
-    return stun, ctx.friendly_dead, ctx.enemy_dead
+
+    return ctx.friendly_dead, ctx.enemy_dead
 
 
 def apply_on_round_start(unit, atk_team, tar_team, battle):
