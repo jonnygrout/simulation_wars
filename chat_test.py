@@ -162,7 +162,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
     estimates = []
 
     for base_name, base_count in baselines:
-        # print(f"  - vs {base_name}", end="")
+        print(f"  - vs {base_name}", end="")
         needed = solve_unit_value(
             base_name,
             unit,
@@ -177,7 +177,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 
         value = (base_count / needed) * raw_base[base_name]["value"]
         estimates.append(value)
-        # print(f" → value ≈ {round(value)}")
+        print(f" → value ≈ {round(value)}")
 
     return sum(estimates) / len(estimates) if estimates else 0
 
@@ -247,14 +247,14 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
 
     baselines = [
-        ("MordorOrcSword", 3000),
-        ("HighElfSwords", 1500),
-        ("MountainDwarfAxe", 1500),
-        ("HillTroll", 800),
-        ("UrukHaiSpear", 1800),
-        ("NumenoreanSword", 800),
-        ("MordorOrcSword", 1800),
-        ("EasterlingKataphrakt", 1500)
+        ("MordorOrcSword", 5000),
+        ("HighElfSwords", 3500),
+        ("MountainDwarfAxe", 3500),
+        ("HillTroll", 1500),
+        ("UrukHaiSpear", 3000),
+        ("NumenoreanSword", 2000),
+        ("MordorOrcSword", 2000),
+        ("EasterlingKataphrakt", 2000)
     ]
     output_file = "creatures.json"
 
@@ -293,4 +293,4 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     # print((sum(changes)/len(changes))-2.75)
 
 if __name__ == "__main__":
-    balence(["MorgulKingSlayer"])
+    balence(["Beorn", "GreatEagle", "Thranduil"])

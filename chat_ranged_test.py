@@ -140,7 +140,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = []
+    test = ["Bard"]
 
     for unit in full:
 

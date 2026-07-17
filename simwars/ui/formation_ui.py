@@ -477,7 +477,7 @@ class DeploymentScreen(Screen):
 
         new_index = None
 
-        for i, group in enumerate(reversed(self.build_rows())):
+        for i, group in enumerate(self.build_rows()):
             if group.kind == "formation":
                 text = f"🛡 {group.name.replace('_',' ').title()} ({len(group.units)})"
             elif group.kind == "free_group":
@@ -524,16 +524,16 @@ class DeploymentScreen(Screen):
 
             else:
                 # Sort only the loose units in this group
-                ordered = sorted(
-                    group.units,
-                    key=lambda u: (
-                        unit_priority(u),
-                        -u.health,
-                        -u.power,
-                    ),
-                )
+                # ordered = sorted(
+                #     group.units,
+                #     key=lambda u: (
+                #         unit_priority(u),
+                #         -u.health,
+                #         -u.power,
+                #     ),
+                # )
 
-                units.extend(ordered)
+                units.extend(group.units)
 
         # Assign battle positions
         for i, u in enumerate(units):

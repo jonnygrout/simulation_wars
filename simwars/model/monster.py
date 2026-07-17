@@ -308,12 +308,12 @@ class Monster:
     def abilities(self, value):
         self.base_abilities = dict(value)
 
-    def add_ability(self, name, value=1, temporary=False):
+    def add_ability(self, name, value=1, temporary=False, ignore_max=False):
         target = self.temp_abilities if temporary else self.base_abilities
 
         if value >= 0:
             target[name] = target.get(name, 0) + value
-            target[name] = round(target[name], 1)
+            target[name] = round(target[name], 1) if ignore_max else min(round(target[name], 1), 5)
         else:
             if name in target:
                 target[name] = target.get(name, 0) + value

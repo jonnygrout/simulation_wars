@@ -485,7 +485,7 @@
             "fear": 2,
             "warcry": 3
         },
-        "value": 20027,
+        "value": 22296,
         "accuracy": 11,
         "speed": 1.3,
         "final": true
@@ -890,7 +890,7 @@
             "fear": 1,
             "stun": 2
         },
-        "value": 4041,
+        "value": 17198,
         "accuracy": 7,
         "speed": 0.7,
         "final": true
@@ -996,7 +996,7 @@
         "tags": [
             "axeman"
         ],
-        "value": 10485,
+        "value": 13485,
         "accuracy": 11,
         "damage_type": "smash",
         "final": true
@@ -1019,7 +1019,7 @@
             "formation_break": 2,
             "chain_attack": 1
         },
-        "value": 7267,
+        "value": 11735,
         "accuracy": 11.5,
         "final": true
     },
@@ -1039,7 +1039,7 @@
             "unyielding": 2.5,
             "fortify": 1
         },
-        "value": 9537,
+        "value": 8526,
         "damage_type": "smash",
         "final": true
     },
@@ -1458,7 +1458,7 @@
             "disengage": 1,
             "double_strike": 1
         },
-        "value": 1299,
+        "value": 1499,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1480,7 +1480,7 @@
             "banner": 2.5,
             "reincarnate": 1
         },
-        "value": 10009,
+        "value": 10309,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1602,7 +1602,7 @@
             "duelist": 2,
             "heal_elite": 1.5
         },
-        "value": 5823,
+        "value": 6323,
         "accuracy": 14,
         "range": 7,
         "tags": [
@@ -2189,7 +2189,7 @@
             "armor_break": 3,
             "pierce": 4
         },
-        "value": 2478,
+        "value": 10327,
         "accuracy": 5,
         "speed": 0.8,
         "final": true
@@ -2903,7 +2903,7 @@
             "dread": 1,
             "formation_break": 1
         },
-        "value": 55295,
+        "value": 234057,
         "accuracy": 10,
         "final": true
     },

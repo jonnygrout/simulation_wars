@@ -103,30 +103,30 @@ def battlesetup(
     if team1v != 0:
         new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation, only_purchased=True, new_try=False)
         team1 |= new_units
-        if team1_fortress:
-            team1, chokepoint = team1_fortress(team1)
-        if army_bonuses or team1_army_bonus:
-            set_formations_ui(team1)
-        if (
-            len([1 for z in team1 if z.name == "Mumakil"]) >= 2
-            and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0
-        ):
-            team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict)))
-        if set_formations:
-            team1_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
+    if team1_fortress:
+        team1, chokepoint = team1_fortress(team1)
+    if army_bonuses or team1_army_bonus:
+        set_formations_ui(team1)
+    if (
+        len([1 for z in team1 if z.name == "Mumakil"]) >= 2
+        and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0
+    ):
+        team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict)))
+    if set_formations:
+        team1_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
 
     if team2v != 0:
         new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True, new_try=False)
         team2 |= new_units
 
-        if team2_fortress:
-            team2, chokepoint = team2_fortress(team2)
+    if team2_fortress:
+        team2, chokepoint = team2_fortress(team2)
 
-        if army_bonuses or team2_army_bonus:
-            set_formations_ui(team2)
+    if army_bonuses or team2_army_bonus:
+        set_formations_ui(team2)
 
-        if set_formations:
-            team2_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
+    if set_formations:
+        team2_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team2)
 
 
     if total_team_army_bonus:
