@@ -1517,5 +1517,5 @@ def Volcano_erupt(ctx:CombatContext):
     create_num = random.randint(0, Volcano_erupt_level+1)
     new_units = ca.teamadd(set(), {"Meteor": create_num}, cre_dict)
     for meteor in new_units:
-        meteor.front_first = 20
+        meteor.front_first = 200
     ctx.friendly_team.update(new_units)
