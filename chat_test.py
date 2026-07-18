@@ -17,7 +17,7 @@ from simwars.paths import DATA_DIR
 # -------------------------------
 
 
-def resolve_units(selection, raw_dict, full_dict):
+def resolve_units(selection, avoid, raw_dict, full_dict):
     """
     selection can be:
     - a string (single unit OR parent)
@@ -31,7 +31,7 @@ def resolve_units(selection, raw_dict, full_dict):
 
     for item in selection:
         # case 1: exact unit
-        if item in raw_dict and full_dict[item].get("final", False) and not full_dict[item].get("ranged", True):
+        if item in raw_dict and full_dict[item].get("final", False) and not full_dict[item].get("ranged", True) and item not in avoid:
             units.add(item)
             continue
 
@@ -40,7 +40,7 @@ def resolve_units(selection, raw_dict, full_dict):
 
         if children:
             for child in children:
-                if not full_dict[child].get("ranged", True):
+                if not full_dict[child].get("ranged", True) and child not in avoid:
                     units.add(child)
         else:
             print(f"⚠️ Warning: '{item}' not found as unit or parent")
@@ -234,7 +234,9 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
 # -------------------------------
 # ENTRY POINT
 # -------------------------------
-def balence(creatures, save=True, full_base=None, full_test=None, no_print=False):
+def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, full_test=None, no_print=False):
+    if not not_creatures:
+        not_creatures = []
     with open(DATA_DIR / "creatures.json") as f:
         raw_base = json.load(f)
 
@@ -250,7 +252,7 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
 
     TEST_SELECTION = creatures
 
-    units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
+    units = resolve_units(TEST_SELECTION, not_creatures, raw_test, FULL_TEST)
 
     baselines = [
         ("MordorOrcSword", 5000),
@@ -298,5 +300,6 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
 
     # print((sum(changes)/len(changes))-2.75)
 if __name__ == "__main__":
-    not_done_units = []
-    balence(['UrukHai', 'VolcanoDwarf', 'WildBeasts', 'Wizard', 'WoodElf', 'Ringwraith'])
+    not_done_units = ['WildBeasts']
+    to_not_to = ["GreatEagle", "Beorn", "Thranduil"]
+    balence(['UrukHai', 'VolcanoDwarf'], to_not_to)

@@ -917,7 +917,7 @@
             "revenge": 2,
             "unyielding": 2
         },
-        "value": 15405,
+        "value": 19376,
         "accuracy": 7,
         "final": true
     },
@@ -936,7 +936,7 @@
             "formation_break": 1,
             "splash": 1
         },
-        "value": 2734,
+        "value": 2043,
         "accuracy": 11,
         "final": true
     },
@@ -1866,7 +1866,7 @@
         "power": 8,
         "armor": 12,
         "health": 14,
-        "value": 369,
+        "value": 430,
         "accuracy": 8,
         "final": true,
         "ranged": false
@@ -2731,7 +2731,7 @@
     "Gandalf": {
         "aainherits": "Wizard",
         "name": "Gandalf",
-        "value": 95455,
+        "value": 93205,
         "final": true
     },
     "Saruman": {
@@ -2804,7 +2804,7 @@
             "dread": 1,
             "formation_break": 1
         },
-        "value": 239207,
+        "value": 261812,
         "accuracy": 10,
         "final": true
     },
@@ -2822,13 +2822,13 @@
             "dread": 0.5,
             "splash": 1
         },
-        "value": 9469,
+        "value": 3157,
         "final": true
     },
     "Nazgul": {
         "aainherits": "Ringwraith",
         "name": "Nazg\u00fbl",
-        "value": 8361,
+        "value": 2784,
         "final": true
     },
     "AngmarHexer": {
@@ -2866,7 +2866,7 @@
             "terror": 1,
             "crit": 1
         },
-        "value": 1496,
+        "value": 1477,
         "accuracy": 8,
         "final": true,
         "tags": [
@@ -2890,7 +2890,7 @@
             "soul_harvest": 1,
             "dread": 1
         },
-        "value": 571,
+        "value": 444,
         "accuracy": 9,
         "final": true
     },
@@ -2915,7 +2915,7 @@
             "stun": 2,
             "disengage": 1
         },
-        "value": 1112,
+        "value": 1133,
         "accuracy": 13,
         "final": true
     },

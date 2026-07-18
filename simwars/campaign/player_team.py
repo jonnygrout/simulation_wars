@@ -289,7 +289,7 @@ class PlayerTeam:
         input("\nChoose a hero to lead your army")
 
         while self.type == "campaign":
-            hero_set, _cash = team_ui(amount, tier2, new_try=False)
+            hero_set, _cash = team_ui(amount, tier2, new_try=False, only_affordable=True)
             if len(hero_set) == 1:
                 break
             input("Select exactly ONE hero.")

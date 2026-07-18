@@ -79,7 +79,7 @@ def checker(attribute, name):
         return f"\n{name}: " + str(attribute) if attribute else ""
 
 def team_ui(
-    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None
+    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None, only_affordable=False
 ) -> tuple[set[Monster], int]:
     if forbidden_units is None:
         forbidden_units = []
@@ -570,7 +570,10 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                     Troops = Tree("Troops", id="Troops")
                     nation_race = []
                     for x in tier2:
-                        if all(((y in forbidden_units or cre_dict[y]["aainherits"] in forbidden_units) and cre_dict[y]["aainherits"] == x) for y in cre_dict):
+                        tier_can_show = [w for w in cre_dict if cre_dict[w]["aainherits"] == x and (w not in forbidden_units and cre_dict[w]["aainherits"] not in forbidden_units)]
+                        if only_affordable:
+                            tier_can_show = [w for w in tier_can_show if cre_dict[w]["value"] <= self.tot_val]
+                        if not tier_can_show:
                             continue
                         color = get_faction_color(x, tier2=True)
 
@@ -581,7 +584,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                             nation_race.append(race)
 
                         # 🔹 All children of that tier
-                        for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x and (w not in forbidden_units and cre_dict[w]["aainherits"] not in forbidden_units)]:
+                        for y in tier_can_show:
                             unit_color = get_faction_color(y, tint=0)
 
                             display = cre_dict[y].get("display_name", cre_dict[y]["name"])

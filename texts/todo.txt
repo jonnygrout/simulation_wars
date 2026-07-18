@@ -3,7 +3,11 @@ predict what stats matter
 
 initiative
 
-fix formation swicthing and placing, check resolving order
+show affordable
+smart formation arranging
+balrog & dragon abilities
+super units
+ui current unit display overflow fix (both)
 
 THINGS TO ADD
 skirmisher units

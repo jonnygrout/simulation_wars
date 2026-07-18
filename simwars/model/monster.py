@@ -264,6 +264,9 @@ class Monster:
         self._abilities = self.abilities
         self.level_value = self.value
 
+        if "Oliphaunt" in self.name:
+            self.xp_multiplier *= 1.8
+
 
 # XP section
     def gain_xp(self, amount, num_unit):
