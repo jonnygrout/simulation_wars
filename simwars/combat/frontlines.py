@@ -55,8 +55,8 @@ def frontline(team, maxi, teamf:set|None=None, Chokepoint=None):
 
     # Trim oversized frontline
     if size > maxi:
-        teamf = set(sorted(teamf, key=lambda u: (u.front_first), reverse=True)[:maxi])
-        teamf = set(random.sample(tuple(teamf), maxi))
+        teamf = list(sorted(teamf, key=lambda u: (u.front_first), reverse=True)[:maxi])
+        teamf = set(random.sample(list(teamf), maxi))
         size = maxi
 
     needed = maxi - size

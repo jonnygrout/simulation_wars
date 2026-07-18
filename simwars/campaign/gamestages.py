@@ -14,9 +14,7 @@ def team_regain(team, regain=0.4):
         x.health += round(lost * regain)
 
 
-def run_stage(stage_func, fight_dict, team, forbidden=None):
-    if forbidden is None:
-        forbidden = []
+def run_stage(stage_func, fight_dict, team):
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
@@ -36,7 +34,7 @@ def run_stage(stage_func, fight_dict, team, forbidden=None):
                 round(team.gold),
                 remaining_enemy,
                 0,
-                forbidden=forbidden,
+                allowed=team.allowed_units,
                 xp=1.5,
                 narration=True,
                 nation=team.nation,
@@ -63,7 +61,7 @@ def run_stage(stage_func, fight_dict, team, forbidden=None):
         if unit.health > 0:
             unit.gain_xp(amount, len([x for x in team.units if x.name == unit.base_name]))
 
-    team.reward(reward, forbidden)
+    team.reward(reward)
 
 
 
@@ -112,8 +110,6 @@ def make_region(name, fights, multipliers=None):
                 enemy_team, chokepoint = location_dict[name](enemy_team, False)
                 ambushed = 1
                 input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]!s}")
-            hero_overide = next((unit.inherits for unit in team.units if unit.is_hero), None)
-            cant_buy = [x for x in (set(team.forbidden)|set(team.anti_aligned)) if x != hero_overide]
             enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.2
             enemy_multiplier = min(1.0, enemy_multiplier)
             # tm is defined in run_stage
@@ -123,7 +119,7 @@ def make_region(name, fights, multipliers=None):
                     round(team.gold + roundval(teamadd(set(), fights[i]), (0.65-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
                     enemy_team,
                     0,
-                    forbidden=cant_buy,
+                    allowed=team.allowed_units,
                     xp=1,
                     narration=True,
                     nation=team.nation,
@@ -135,8 +131,7 @@ def make_region(name, fights, multipliers=None):
                     team1_ambushed=ambushed
                 ),
                 fights[i],
-                team,
-                forbidden=cant_buy
+                team
             )
 
         return stage

@@ -1,0 +1,159 @@
+{
+  "BlackBeast": {
+    "Werewolf": 1,
+    "ColdDrake": 2,
+    "FellBeast": 1,
+    "Balrog": 3,
+    "DragonOfTheNorth": 3
+  },
+
+  "BlackNumenorean": {
+    "BlackNumenoreanDreadKnight": 1,
+    "BlackGuard": 2,
+    "BlackNumenoreanChampion": 1,
+    "Ar-Pharazon": 2
+  },
+
+  "Dunedain": {
+    "DunedainChampion": 1,
+    "Aragorn": 3
+  },
+
+  "Edain": {
+    "Tuor": 1,
+    "Hurin": 2,
+    "Turin": 3
+  },
+
+  "Eldar": {
+    "HouseOfTheHammer": 1,
+    "HouseOfTheFountain": 1,
+    "HouseOfTheSwallow": 1,
+    "HouseOfTheWing": 1,
+    "Rog": 2,
+    "Duilin": 2,
+    "Ecthelion": 2,
+    "Glorfindel": 2,
+    "Beleg": 2,
+    "Elrond": 2,
+    "Fingolfin": 3
+  },
+
+  "Ents": {
+    "Fangorn": 2
+  },
+
+  "Eorlingas": {
+    "RoyalGuard": 1,
+    "RoyalHorseArcher": 1,
+    "OathboundRider": 1,
+    "Helm": 2,
+    "Eorl": 3
+  },
+
+  "Goblin": {
+    "GoblinFanatic": 1,
+    "GoblinCaveBurrower": 1
+  },
+
+  "Gondorian": {
+    "Trebuchet": 1,
+    "GondorianCitadelGuard": 1,
+    "SwanKnight": 1,
+    "Boromir": 2,
+    "Imrahil": 2
+  },
+
+  "HighElf": {
+    "HighElfBladeDancer": 1,
+    "HighElfSentinel": 1,
+    "HighElfChampion": 1,
+    "Gil-galad": 3
+  },
+
+  "Hobbits": {
+    "Bandobras": 2
+  },
+
+  "Meteors": {
+  },
+
+  "MordorOrc": {
+    "MordorOrcDrummer": 1,
+    "Grond": 2,
+    "MorannonOrc": 1,
+    "MordorOrcChampion": 1,
+    "MouthOfSauron": 2,
+    "Gothmog": 2
+  },
+
+  "MountainDwarf": {
+    "MountainDwarfWarHorner": 1,
+    "KhazadHearthguard": 2,
+    "MountainDwarfIronbreaker": 1,
+    "MountainDwarfDreadnought": 1,
+    "Thorin": 2,
+    "Dain": 2,
+    "Durin": 3
+  },
+
+  "Numenorean": {
+    "NumenoreanChampion": 1,
+    "Elendil": 3
+  },
+
+  "Ringwraith": {
+    "AngmarHexer": 1,
+    "MorgulKnight": 1,
+    "MorgulKingSlayer": 2,
+    "NazgulMounted": 2,
+    "Witch-King": 3
+  },
+
+  "Southrons": {
+    "CorsairReaver": 1,
+    "HaradrimSerpentGuard": 1,
+    "EasterlingKataphrakt": 1,
+    "Bard": 2,
+    "HaradrimMumakil": 2
+  },
+
+  "Troll": {
+    "TrollSoulCrusher": 1,
+    "OlogHai": 1,
+    "StoneGiant": 1,
+    "TrollKing": 2
+  },
+
+  "UrukHai": {
+    "UrukHaiBerserker": 1,
+    "UrukHaiVanguard": 1,
+    "UrukHaiCrossbow": 1,
+    "UrukHaiChampion": 1,
+    "IsengardBallista": 2
+  },
+
+  "VolcanoDwarf": {
+    "DwarvenFlamecaster": 1,
+    "VolcanoDwarfDemolisher": 1,
+    "VolcanoDwarfChampion": 1
+  },
+
+  "WildBeasts": {
+    "GreatEagle": 1,
+    "Beorn": 2,
+    "WactcherOfTheWaters": 2
+  },
+
+  "Wizard": {
+    "Saruman": 1,
+    "Gandalf": 2
+  },
+
+  "WoodElf": {
+    "WoodElfShadowArcher": 1,
+    "WoodElfChampion": 1,
+    "Legolas": 2,
+    "Thranduil": 2
+  }
+}

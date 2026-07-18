@@ -13,7 +13,7 @@ def team_recover() -> set[Monster]:
             team_data = json.load(f)
         team = set()
         for unit_data in team_data:
-            team.add(Monster.from_dict(unit_data))
+            team.add(Monster.from_dict(unit_data, unit_data["id"]))
         return team
     except FileNotFoundError:
         print("No saved team found. Starting with an empty team.")
@@ -75,8 +75,6 @@ def wedge(team):
     print("Your army will have increased power")
     for x in team:
         if x.ranged is False and random.random() < 0.5:
-            print(x.stat_changes["formation"])
-            print(x)
             x.stat_changes["formation"]["power"] += 1
             x.power += 1
     return 0.95

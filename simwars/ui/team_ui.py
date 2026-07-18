@@ -79,9 +79,10 @@ def checker(attribute, name):
         return f"\n{name}: " + str(attribute) if attribute else ""
 
 def team_ui(
-    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True
+    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None
 ) -> tuple[set[Monster], int]:
-
+    if forbidden_units is None:
+        forbidden_units = []
 
     def get_faction_color(cre_key, tier2=False, tint=1):
         tier2 = cre_key if tier2 else get_tier2(cre_key)
@@ -136,9 +137,9 @@ def team_ui(
     def teamadd(team: set, cre_num: dict, full_dict=cre_dict):
         for x in cre_num:
             for _y in range(cre_num[x]):
-                team.add(Monster.from_dict(inherit(x, full_dict)))
+                team.add(Monster.from_dict(inherit(x, full_dict), x))
         if len([1 for z in team if z.name == "Mumakil"]) >= 2:
-            team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
+            team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict), "Mumakil_baby"))
         return team
 
     def team_to_counts(team_set):
@@ -257,12 +258,12 @@ def team_ui(
             # -------------------------
             if kind == "shop":
                 try:
-                    m = Monster.from_dict(cre_dict[title], template_unit=True, player_controlled=False)
+                    m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=False)
                     m.display_name = cre_dict[title].get("display_name", m.name)
                 except KeyError:
                     return "No Stats"
 
-                abilities = format_abilities({name: level for name, level in m.abilities.items() if not any(True for word in m.name.split() if word in name)})
+                abilities = format_abilities({name.replace(f"{m.id}_", "").replace("_", ""): level for name, level in m.abilities.items()})
 
                 return f"""Name: {m.display_name}
 Value: {m.value}
@@ -302,7 +303,7 @@ Abilities: {abilities}
             for ability in ability_data:
                 avg_level = level_sum[ability] / ability_data[ability]
                 ability_lines.append(
-                    f"{ability} (Units: {ability_data[ability]}, Lv: {avg_level:.1f})"
+                    f"{ability.replace(units[0].id, "").replace("_", "")} (Units: {ability_data[ability]}, Lv: {avg_level:.1f})"
                 )
 
             abilities = "\n".join(ability_lines) if ability_lines else "None"
@@ -476,7 +477,7 @@ Abilities: {abilities}
                 if isinstance(raw, dict):
                     for ability, level in raw.items():
                         if any(True for word in u.name.split() if word in ability):
-                            continue
+                            ability.replace(f"{u.id}", "").replace("_", "")
                         ability = str(ability)
 
                         if ability not in ability_data:
@@ -498,6 +499,7 @@ Abilities: {abilities}
                 )
 
                 for ability, data in sorted_abilities:
+                    ability.replace(f"{u.id}", "").replace("_", "")
                     avg_level = data["total_level"] / data["count"]
                     if len(units) == 1:
                         ability_lines.append(f"{ability} {avg_level:.1f}")
@@ -568,6 +570,8 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                     Troops = Tree("Troops", id="Troops")
                     nation_race = []
                     for x in tier2:
+                        if all(((y in forbidden_units or cre_dict[y]["aainherits"] in forbidden_units) and cre_dict[y]["aainherits"] == x) for y in cre_dict):
+                            continue
                         color = get_faction_color(x, tier2=True)
 
                         # 🔹 Tier 2 header (bold + tinted)
@@ -577,7 +581,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                             nation_race.append(race)
 
                         # 🔹 All children of that tier
-                        for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x]:
+                        for y in [w for w in cre_dict if cre_dict[w]["aainherits"] == x and (w not in forbidden_units and cre_dict[w]["aainherits"] not in forbidden_units)]:
                             unit_color = get_faction_color(y, tint=0)
 
                             display = cre_dict[y].get("display_name", cre_dict[y]["name"])
@@ -725,7 +729,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             visit(tree.root)
 
         def add_unit(self, key):
-            m = Monster.from_dict(inherit(key, cre_dict))
+            m = Monster.from_dict(inherit(key, cre_dict), key)
             m.key = key
             if not m.key:
                 raise ValueError(f"Unit created without valid key: {m}")
@@ -937,6 +941,8 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             if kind != "shop":
                 self.query_one("#buy_input", Input).clear()
 
+
+    
     if not new_try:
 
         hi = Team_Pick(tot_value=tot_value, current_team=current_team)

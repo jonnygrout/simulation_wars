@@ -236,7 +236,7 @@ def apply_on_round_start(unit, atk_team, tar_team, battle):
         unit=unit,
     )
 
-    ability_runner(unit, ctx, ON_TURN_START, unit=True)
+    ability_runner(unit, ctx, ON_ROUND_START, unit=True)
     return None
 
 def apply_on_kill(
@@ -659,13 +659,14 @@ def disengage(ctx:CombatContext):
         and len(ctx.friendly_team) > 11 - disengage_level
         and unit in ctx.friendly_front
     ):
-        ctx.friendly_front.remove(unit)
-        unit.front_first = 0
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{unit.display_name} was wounded, but retreated to the back lines!!",
-        )
+        if random.random() < 0.5+disengage_level/10:
+            ctx.friendly_front.remove(unit)
+            unit.front_first = 0
+            add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{unit.display_name} was wounded, but retreated to the back lines!!",
+            )
 
 
 @on_turn_start("warcry")
@@ -966,6 +967,28 @@ def Gandalf_glamdring(ctx:CombatContext):
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += Gandalf_glamdring_level
 
+@on_turn_start("Gandalf_white_rider")
+def Gandalf_white_rider(ctx:CombatContext):
+    gandalf, level = setup_ability(ctx, "Gandalf_white_rider", unit=ctx.unit)
+
+    count = 0
+
+    for unit in ctx.friendly_team:
+        if count >= level * 3:
+            break
+
+        unit.stunned_duration = max(0, unit.stunned_duration - 1)
+        unit.health = min(unit.max_health, unit.health + 1)
+        unit.attack_counter += 1
+
+        count += 1
+
+    add_event(
+        ctx.round_logs,
+        ctx.round,
+        f"{gandalf.display_name} renewed the courage of his allies!!",
+    )
+
 @on_round_start("Fingolfin_eldar_king")
 def Fingolfin_eldar_king(ctx:CombatContext):
     fingolfin, Fingolfin_eldar_king_level = setup_ability(ctx, "Fingolfin_eldar_king", unit=ctx.unit)
@@ -992,7 +1015,7 @@ def Gil_galad_high_elf_king(ctx:CombatContext):
     for unit in ctx.friendly_team:
         if count >= Gil_galad_high_elf_king_level*3.5:
             break
-        if unit.inherits == "Eldar":
+        if unit.inherits == "HighElf":
             unit.attack_counter += random.randint(1, max(Gil_galad_high_elf_king_level, 2))
             unit.power += random.randint(1, 2)
             if random.random() < Gil_galad_high_elf_king_level/20:
@@ -1028,7 +1051,7 @@ def Elendil_last_alliance(ctx:CombatContext):
     elendil, Elendil_last_alliance_level = setup_ability(ctx, "Elendil_last_alliance", unit=ctx.unit)
     count = 0
     needed = len(ctx.friendly_team) / (3+Elendil_last_alliance_level)
-    if len(x for x in ctx.friendly_team if x.top_inherits == "Elf") >= needed and len(x for x in ctx.friendly_team if x.top_inherits == "Westron Man") >= needed:
+    if len([x for x in ctx.friendly_team if x.top_inherits == "Elf"]) >= needed and len([x for x in ctx.friendly_team if x.top_inherits == "Westron Man"]) >= needed:
         for unit in ctx.friendly_team:
             if count >= 8:
                 break
@@ -1400,7 +1423,7 @@ def Beorn_skinchanger(ctx:CombatContext):
 def GreatEagle_flyover(ctx:CombatContext):
     eagle, target, GreatEagle_flyover_level = setup_ability(ctx, "GreatEagle_flyover")
     if random.random() < GreatEagle_flyover_level/10:
-        ctx.target = next(sorted(ctx.enemy_team, key= lambda unit: unit.value * (1 if unit.ranged else 0)))
+        ctx.target = sorted(ctx.enemy_team, key= lambda unit: unit.value * (1 if unit.ranged else 0))[0]
 
 @on_turn_start("GreatEagle_lord_of_the_skies")
 def Great_Eagle_lord_of_the_skies(ctx:CombatContext):
@@ -1463,3 +1486,27 @@ def blank(ctx:CombatContext):
 def Thranduil_elven_grace(ctx:CombatContext):
     attacker, thranduil, Thranduil_elven_grace_level = setup_ability(ctx, "Thranduil_elven_grace", defender=True)
     ctx.value -= Thranduil_elven_grace_level
+
+@on_turn_start("Saruman_voice_of_saruman")
+def Saruman_voice_of_saruman(ctx:CombatContext):
+    saruman, level = setup_ability(ctx, "Saruman_voice_of_saruman", unit=ctx.unit)
+
+    if ctx.round % 3 != 1:
+        return
+
+    candidates = [u for u in ctx.enemy_front if u.level_value < 700 and u.health > 0 and u not in ctx.enemy_dead]
+
+    if candidates:
+        victim = random.choice(candidates)
+
+        if random.random() < level / 7:
+            ctx.enemy_front.discard(victim)
+            ctx.enemy_team.discard(victim)
+            ctx.friendly_front.add(victim)
+            ctx.friendly_team.add(victim)
+
+            add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{victim.display_name} was seduced by the Voice of Saruman!!",
+            )

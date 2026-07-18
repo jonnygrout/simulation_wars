@@ -1,5 +1,5 @@
 from simwars.combat import battlesim
-from simwars.model.real_creatures import cre_dict, tier2, inherit, tier1
+from simwars.model.real_creatures import cre_dict, tier2, inherit, tier1, final_creatures_list
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.combat.battlestats import stats
@@ -16,9 +16,9 @@ formation_dict = {
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
     for x in cre_num:
         for _y in range(cre_num[x]):
-            team.add(Monster.from_dict(inherit(x, full_dict)))
+            team.add(Monster.from_dict(inherit(x, full_dict), x))
     if len([1 for z in team if z.name == "Mumakil"]) >= 2:
-        team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict)))
+        team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict), "Mumakil_baby"))
     return team
 
 def plural(name:str):
@@ -34,9 +34,9 @@ def update_team(team:set[Monster]):
 
 def crereturn(cre: str) -> Monster:
     if cre in cre_dict:
-        return Monster.from_dict(inherit(cre, cre_dict))
+        return Monster.from_dict(inherit(cre, cre_dict), cre)
     else:
-        return Monster.from_dict(inherit("HighElf", cre_dict))
+        return Monster.from_dict(inherit("HighElf", cre_dict), "HighElf")
 
 
 def test_team(team: set[Monster]) -> int:
@@ -86,22 +86,18 @@ def battlesetup(
     team1_fortress=False,
     team2_fortress=False
 ) -> tuple[set[Monster], set[Monster]]:
-
-    available_tiers = list(tier2)
+    cant_buy = []
     if allowed:
-
-        for x in allowed.copy():
-            if x in tier1:
-                children = [cre for cre in cre_dict if cre_dict[cre]["aainherits"] == x]
-                allowed.extend(children)
-                allowed.remove(x)
-                
-        available_tiers = list(allowed)
+        cant_buy = [x for x in final_creatures_list if x not in allowed and cre_dict[x]["aainherits"] not in allowed]
     if forbidden:
-        available_tiers = [x for x in available_tiers if x not in forbidden]
+        for x in forbidden:
+            if x in tier2:
+                cant_buy.extend(z for z in final_creatures_list if cre_dict[z]["aainherits"] == x)
+            else:
+                cant_buy.append(x)
 
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, available_tiers, current_team=team1, nation=nation, only_purchased=True, new_try=False)
+        new_units, team1v = team_ui(team1v, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy)
         team1 |= new_units
     if team1_fortress:
         team1, chokepoint = team1_fortress(team1)
@@ -111,12 +107,12 @@ def battlesetup(
         len([1 for z in team1 if z.name == "Mumakil"]) >= 2
         and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0
     ):
-        team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict)))
+        team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict), "Mumakil_baby"))
     if set_formations:
         team1_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
 
     if team2v != 0:
-        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True, new_try=False)
+        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy)
         team2 |= new_units
 
     if team2_fortress:

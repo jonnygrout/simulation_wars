@@ -1,6 +1,11 @@
 import json
-from simwars.paths import DATA_DIR
+from pathlib import Path
+if __name__ == "__main__":
+    DATA_DIR = "../data/"
+else:
+    from simwars.paths import DATA_DIR
 import sys
+
 
 with open(DATA_DIR / "creatures.json") as cre_file:
     cre_dict = json.load(cre_file)
@@ -33,7 +38,6 @@ def tier2_maker(cre_dict: dict[str, dict]) -> list:
         if cre_dict[x]["final"] is True and cre_dict[x]["aainherits"]:
             tier2.add(cre_dict[x]["aainherits"])
     tier2.discard("HaradrimMumakil")
-    tier2.discard("Base")
     return sorted(tier2)
 
 
@@ -58,7 +62,7 @@ def build_full_cre_dict(raw_dict: dict[str, dict]) -> dict[str, dict]:
     return full
 
 cre_dict = build_full_cre_dict(cre_dict)
-all_creatures = [x for x in cre_dict if cre_dict[x]["final"] is True]
+final_creatures_list = [x for x in cre_dict if cre_dict[x]["final"] is True]
 tier2 = tier2_maker(cre_dict)
 tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
 if __name__ == "__main__":

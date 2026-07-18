@@ -31,7 +31,7 @@ def resolve_units(selection, raw_dict, full_dict):
 
     for item in selection:
         # case 1: exact unit
-        if item in raw_dict and full_dict[item].get("final", False):
+        if item in raw_dict and full_dict[item].get("final", False) and not full_dict[item].get("ranged", True):
             units.add(item)
             continue
 
@@ -39,7 +39,9 @@ def resolve_units(selection, raw_dict, full_dict):
         children = get_subunits_of(item, raw_dict, full_dict)
 
         if children:
-            units.update(children)
+            for child in children:
+                if not full_dict[child].get("ranged", True):
+                    units.add(child)
         else:
             print(f"⚠️ Warning: '{item}' not found as unit or parent")
 
@@ -204,6 +206,10 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
                 mod_baselines = baselines
             if full_test[unit].get("value", 100) < 5000:
                 mod_baselines = {(k, round(v/2)) for k, v in baselines}
+            if full_test[unit].get("value", 100) < 100:
+                mod_baselines = {(k, round(v/2)) for k, v in baselines}
+            if full_test[unit].get("value", 100) < 50:
+                mod_baselines = {(k, round(v*0.75)) for k, v in baselines}
             value = evaluate_unit(raw_base, raw_test, unit, mod_baselines, full_base, full_test)
 
             results[unit] = round(value)
@@ -291,6 +297,6 @@ def balence(creatures, save=True, full_base=None, full_test=None, no_print=False
     return results
 
     # print((sum(changes)/len(changes))-2.75)
-
 if __name__ == "__main__":
-    balence(["Beorn", "GreatEagle", "Thranduil"])
+    not_done_units = []
+    balence(['UrukHai', 'VolcanoDwarf', 'WildBeasts', 'Wizard', 'WoodElf', 'Ringwraith'])

@@ -1,7 +1,7 @@
 from simwars.campaign.gamestages import final_battle
 from simwars.paths import DATA_DIR
 from simwars.model.nations import nation_buffs, alignment_buffs, GOOD, EVIL, buff_past
-from simwars.model.real_creatures import cre_dict, tier2, tier1
+from simwars.model.real_creatures import cre_dict, tier2, tier1, final_creatures_list
 from simwars.model.crea_asbly import crereturn
 from simwars.ui.team_ui import team_ui
 import json
@@ -9,6 +9,10 @@ from simwars.model.team_functions import team_recover, tribes_tension, regular, 
 import random
 import sys
 from simwars.campaign.items import item_functions
+from collections import defaultdict
+
+with open(DATA_DIR / "access_dict.json") as access_dict:
+    access_dict = json.load(access_dict)
 
 difficulty_dict = {"0": 0.5, "": 2}
 
@@ -41,6 +45,10 @@ class PlayerTeam:
     base_keep_chaff_ratio=0.35
     base_surprised = False
     chokepoint = False
+    # 0.6 from alignment, 0.7 from nation, 0.3 from hero, 0.6 for leveled up units, 0.4 for many units, 0.4 for expensive units
+    tier_access = {t: 0 for t in tier2}
+    tier_access_temp = {t: 0 for t in tier2}
+    allowed_units:list
 
     team_items:list
     location_changes = {}
@@ -62,12 +70,18 @@ class PlayerTeam:
         if set_hero:
             self.units = {self.make_hero(round(35000/(self.difficulty*0.7)))}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
+            self.tier_access[self.hero.inherits] += 0.3
 
         if set_nation:
             self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
-            print(f"You have aligned with {self.nation}, and they will fight willingly.")
+            print(f"You have aligned with the {self.nation}, and they will fight willingly.")
             nation_buffs(self.nation)
             self.align()
+            if self.nation in tier2:
+                self.tier_access[self.nation] += 0.7
+            else:
+                for tier in [x for x in tier2 if cre_dict[x]["aainherits"] == self.nation]:
+                    self.tier_access[tier] += 0.7
 
         if type == "campaign":
             if set_army:
@@ -84,7 +98,7 @@ class PlayerTeam:
             self.saved_army()
         elif type == "campaign" and set_army:
             print("\nBuild your starting army:")
-            self.spend_gold()
+            self.spend_gold(self.allowed_units)
 
     def __post_init__(self):
         self.base_gold = self.gold
@@ -99,6 +113,19 @@ class PlayerTeam:
 
 
 # Team items at suff
+
+    @property
+    def allowed_units(self):
+        cant = self.forbidden+self.anti_aligned+["HaradrimMumakil"]
+        if self.hero.inherits in cant:
+            cant.remove(self.hero.inherits)
+        can = [x for x in cre_dict if cre_dict[x]["final"] and cre_dict[x]["aainherits"] not in cant]
+        for tier in access_dict:
+            for unit, access_needed in access_dict[tier].items():
+                if self.tier_access_temp[tier] < access_needed:
+                    if unit in can:
+                        can.remove(unit)
+        return can
 
     @property
     def team_items(self):
@@ -122,6 +149,8 @@ class PlayerTeam:
         self.resting = input("Would you like to stop your army to rest (y/n)? ") == "y"
         self.surprised = False if not self.resting else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
+
+        self.update_tier_access()
 
     def end_stage(self):
         self.heal_army()
@@ -200,15 +229,27 @@ class PlayerTeam:
 
 # Constant region helper functions
 
+    def update_tier_access(self):
+        # 0.6 for leveled up units, 0.4 for many units, 0.4 for expensive units
+        self.tier_access_temp = self.tier_access.copy()
+        for tier, access in self.tier_access_temp.items():
+            tier_units = [x for x in self.units if x.inherits == tier]
+            if any(x for x in tier_units if x.level >= 5):
+                access += 0.6
+            if len(tier_units) >= 25:
+                access += 0.4
+            if any(x for x in tier_units if x.value >= 1500):
+                access += 0.4
+        
+
     def spend_gold(self, allowed:list|None=None):
         if allowed is None:
-            allowed = tier2
+            allowed = self.allowed_units
         print("\n=== SHOP ===")
         self.gold = round(self.gold)
         print(f"You have {self.gold} gold.")
-        available_tiers = [x for x in tier2 if x not in self.anti_aligned and x in allowed]
         self.units, remaining_gold = team_ui(
-            self.gold, available_tiers, current_team=self.units, nation=self.nation, new_try=False
+            self.gold, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed]
         )
         print(f"Spent {self.gold - remaining_gold} gold. Remaining: {remaining_gold}")
         self.gold = remaining_gold
@@ -227,9 +268,7 @@ class PlayerTeam:
         item_functions[item]["buff_user"](user)
         item_functions[item]["buff_army"](self)
 
-    def reward(self, reward, forbidden=None, spend=True):
-        if forbidden is None:
-            forbidden = []
+    def reward(self, reward, spend=True):
         print(f"\nYou earned {reward} gold!")
         self.gold += reward
         upkeep_fee = round(
@@ -241,7 +280,7 @@ class PlayerTeam:
         if self.gold > 0 and spend:
             spend = input("Spend gold now? (y/n): ")
             if spend.lower() == "y":
-                self.spend_gold(list(set(tier2)-set(forbidden)))
+                self.spend_gold(self.allowed_units)
 
 
 # Init helper functions
@@ -286,7 +325,7 @@ class PlayerTeam:
         self.aligned = "1" if self.hero.inherits in GOOD else "2" if self.hero.inherits in EVIL else "3"
         alignment = input("Choose your alignment: 1: Good, 2: Evil, 3: Neutral ")
         alignment = self.aligned if not alignment else alignment
-        alignment = alignment_buffs("Good") if alignment == "1" else alignment_buffs("Evil") if alignment == "2" else ([], [])
+        alignment = alignment_buffs("Good", self.tier_access) if alignment == "1" else alignment_buffs("Evil", self.tier_access) if alignment == "2" else ([], [])
         self.aligned, self.anti_aligned = alignment[0], alignment[1]
 
 

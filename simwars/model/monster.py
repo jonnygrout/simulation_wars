@@ -151,6 +151,8 @@ class Monster:
     unique_abilities: dict
     tags: set
     _abilities: dict
+    level_value: float
+    id: str
     # Temperary abilities are reset every battle
     temp_abilities: dict = field(default_factory=dict)
     stat_changes: dict = field(default_factory=dict)
@@ -260,6 +262,7 @@ class Monster:
             self.range = 2
 
         self._abilities = self.abilities
+        self.level_value = self.value
 
 
 # XP section
@@ -272,6 +275,7 @@ class Monster:
             self.xp -= self.xp_to_next()
             level_up(self, num_unit)
             tagger(self)
+            self.level_value += self.value / 10 + 20 if self.level % 4 != 0 else self.value / 8 + 40
 
     def xp_to_next(self):
         return (
@@ -396,7 +400,7 @@ class Monster:
 
 # Dictionary section
     @classmethod
-    def from_dict(cls, data: dict, template_unit=False, player_controlled=True):
+    def from_dict(cls, data: dict, id:str, template_unit=False, player_controlled=True):
         top_inherits = cre_dict[data["aainherits"]]["aainherits"] if cre_dict[data["aainherits"]]["aainherits"] != "Monster" else data["aainherits"]
         if top_inherits != data["aainherits"]:
             top_inherits = cre_dict[top_inherits]["aainherits"] if cre_dict[top_inherits]["aainherits"] != "Monster" else top_inherits
@@ -427,7 +431,7 @@ class Monster:
             level=data["level"],
             attacked=False,
             base_abilities=data["abilities"].copy(),
-            unique_abilities={ability_name: 1 for ability_name in ALL_ABILITIES if any(True for word in data["name"].split() if word in ability_name) or data["aainherits"] in ability_name or top_inherits in ability_name},
+            unique_abilities={ability_name: 1 for ability_name in ALL_ABILITIES if id in ability_name or data["aainherits"] in ability_name or top_inherits in ability_name},
             is_hero=data.get("is_hero", False),
             display_name=data.get("display_name", data["name"]),
             base_name=data.get("base_name", data["name"]),
@@ -436,7 +440,9 @@ class Monster:
             template_unit=template_unit,
             player_controlled=player_controlled,
             item=data.get("item", None),
-            _abilities=dict()
+            _abilities=dict(),
+            level_value=data.get("value"),
+            id=id
         )
 
     def to_dict(self):
@@ -470,7 +476,10 @@ class Monster:
             "player_controlled": self.player_controlled,
             "speed": self.speed,
             "range": self.range,
-            "item": self.item
+            "item": self.item,
+            "_abilities":dict(),
+            "level_value": self.level_value,
+            "id": self.id
         }
 
 # Other section

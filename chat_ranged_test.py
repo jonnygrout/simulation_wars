@@ -31,7 +31,7 @@ BASELINES = [
 TRIALS = 12
 
 # fixed frontline so ranged behaves fairly
-FRONTLINE_SUPPORT = {"GondorianSword": 1}
+FRONTLINE_SUPPORT = {"GondorianSword": 1.5}
 
 
 def is_ranged(unit, full, list, nono=None):
@@ -140,7 +140,7 @@ if __name__ == "__main__":
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["Bard"]
+    test = ['Saruman']
 
     for unit in full:
 

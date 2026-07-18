@@ -3,7 +3,6 @@ import simwars.model.real_creatures as rc
 GOOD = [
     "Dunedain",
     "Gondorian",
-    "Rohirrim",
     "Eorlingas",
     "HighElf",
     "WoodElf",
@@ -14,7 +13,6 @@ GOOD = [
 EVIL = [
     "BlackNumenorean",
     "Goblin",
-    "Southrons",
     "MordorOrc",
     "Ringwraith",
     "Troll",
@@ -35,28 +33,25 @@ def nation_buffs(nation):
             y["value"] = round(y["value"] * 0.9)
 
 
-def alignment_buffs(alignment):
+def alignment_buffs(alignment, tier_access_dict):
     print(f"You have chosen the path of {alignment}.")
     if alignment == "Good":
         fred = [0.92, 1.3]
         anti_alignment = EVIL
         alignment = GOOD
     else:
-        fred = [1.3, 0.92]
+        fred = [1.3, 0.90]
         anti_alignment = GOOD
         alignment = EVIL
     for x in rc.cre_dict:
         y = rc.cre_dict[x]
-        if (
-            y["aainherits"] in GOOD
-            or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in GOOD
-        ):
+        if y["aainherits"] in GOOD:
             y["value"] = round(y["value"] * fred[0])
-        elif (
-            y["aainherits"] in EVIL
-            or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") in EVIL
-        ):
+
+        elif y["aainherits"] in EVIL:
             y["value"] = round(y["value"] * fred[1])
+    for tier in alignment:
+        tier_access_dict[tier] += 0.6
     return alignment, anti_alignment
 
 def goblin_buffs():

@@ -340,6 +340,10 @@ def melee_attack(
         if not ((not unit_1.ranged and unit_1.attack_counter) or (not unit_2.ranged and unit_2.attack_counter)):
             break
 
+        # Checking if they are on their own team
+        if unit_1 not in team1.frontline or unit_2 not in team2.frontline:
+            return False
+
         # Checking if they are in range (melee vs. ranged)
         if unit_1.ranged and not unit_2.ranged and unit_2.towards_ranged < unit_1.range:
             break
@@ -369,28 +373,6 @@ def melee_attack(
                 if attacker.health > 0 and attacker.attack_counter and not attacker.ranged:
                     attack(attacker, defender, ateam, dteam, False, battle)
 
-        # if unit_1.attack_readiness - unit_1.has_attacked >= 0.5: # If you can attack this demi-round
-        #     if not unit_1.ranged and unit_1.attack_counter: # If you are melee and have attacks left
-        #         attack(
-        #             unit_1,
-        #             unit_2,
-        #             team1,
-        #             team2,
-        #             False,
-        #             battle
-        #         )
-
-
-        # if unit_2.attack_readiness - unit_2.has_attacked >= 0.5: # If you can attack this demi-round
-        #     if not unit_2.ranged and unit_2.attack_counter and unit_2.health > 0: # If you are melee and have attacks left and are alive
-        #         attack(
-        #             unit_2,
-        #             unit_1,
-        #             team2,
-        #             team1,
-        #             False,
-        #             battle
-        #         )
     return False
 
 
@@ -416,6 +398,17 @@ def ranged_team_attack(
                 returning = True
                 break
             target = random.choice(alive)
+            while target not in dteam.units or target.health <= 0:
+                alive.remove(target)
+                if alive:
+                    target = random.choice(alive)
+                else:
+                    returning = True
+                    break
+
+            if returning:
+                break
+
             result = attack(
                 attacker,
                 target,
@@ -425,8 +418,14 @@ def ranged_team_attack(
                 battle,
                 ranged_size=len(arange),
             )
+
+            if target not in alive:
+                input(f"{id(target)} {target.display_name} {target in alive} {target in dteam.units} {target.health}")
+            
             ateam.damages.append(result)
             if target.health <= 0:
+                if target not in alive:
+                    print("HelP!!")
                 alive.remove(target)
     return None
 
@@ -597,7 +596,7 @@ def simulate_battle(
                 for unit in [x for x in team2.units if not x.ranged]:
                     unit.towards_ranged += unit.speed
 
-            if not (team1.frontline and  team2.frontline):
+            if not (team1.frontline and team2.frontline):
                 assemble_fronts(
                     team1,
                     team2,
@@ -611,7 +610,8 @@ def simulate_battle(
         if sleep:
             sleep_time(max(len(team1_full), len(team2_full))**0.8, sleep)
 
-        summarize_round(battle.round_num, team1.units, team2.units, team1.dead, team2.dead, battle.damage_events, battle.round_logs)
+        if battle.narration:
+            summarize_round(battle.round_num, team1.units, team2.units, team1.dead, team2.dead, battle.damage_events, battle.round_logs)
 
     if stats:
         final_plots(plot_state)
