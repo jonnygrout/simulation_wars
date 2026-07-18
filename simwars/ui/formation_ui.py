@@ -411,13 +411,15 @@ class DeploymentScreen(Screen):
 
         choice = item.data
 
-        self.make_formation(choice)
+        selected_index = listview.index
+        total_choices = len(listview.children)
 
-        # 5. refresh UI
+        self.make_formation(choice, selected_index, total_choices)
+
         self.refresh_formations()
         self.refresh_deployment()
 
-    def make_formation(self, choice):
+    def make_formation(self, choice, selected_index, total_choices):
         # 1. build formation first (NO mutation yet)
         formation = build_formation(self.remaining_units(), choice.name)
 
@@ -426,10 +428,11 @@ class DeploymentScreen(Screen):
 
         # 2. apply formation effects (safe now)
         apply_formation(formation, choice.name)
-
+        
         # 3. REMOVE units from ALL groups (single unified pass)
         new_order = []
-
+        ratio = selected_index / max(total_choices - 1, 1)
+        index = round(ratio * len(new_order))
         for group in self.order:
 
             # remove units that are now in formation
@@ -441,12 +444,12 @@ class DeploymentScreen(Screen):
 
             group.units = filtered
 
-            new_order.insert(0, group)
+            new_order.insert(index, group)
 
         self.order = new_order
 
         # 4. add formation group
-        self.order.insert(0,
+        self.order.insert(index,
             DeploymentGroup(
                 name=choice.name,
                 kind="formation",
