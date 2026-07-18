@@ -30,8 +30,7 @@ ABILITY_SYNERGIES = {
     # BURST DAMAGE
     # -----------------------------
     frozenset(("crit", "execute")): {
-        "crit_multiplier_bonus": 0.15,
-        "execute_threshold_bonus": 0.05,
+        "crit_multiplier_bonus": 0.15
     },
     frozenset(("double_strike", "crit")): {"extra_attack_chance_bonus": 0.1},
     frozenset(("headhunter", "assassinate")): {"priority_damage_bonus": 0.1},

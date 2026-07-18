@@ -7,12 +7,12 @@ from simwars.abilities.abilities import ON_ROUND_START, ON_TURN_START
 team1 = teamadd(set(), {'MordorOrcSword': 430})
 team2 = teamadd(set(), {'GoblinCaveBurrower': 100})
 
-random.seed(0)
-battlesetup(team1, 1000, team2, 0, narration=False, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
+# random.seed(0)
+# battlesetup(team1, 1000, team2, 0, narration=False, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
 
-# finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"]}
-# for x in finals:
-#     print(x, finals[x])
+finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"]}
+for x in finals:
+    print(x, finals[x])
 
 # for x in tier2:
 #     print(f"--{x}--")

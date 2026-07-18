@@ -503,6 +503,17 @@ def slow(ctx:CombatContext):
     _attacker, target, slow_level = setup_ability(ctx, "slow")
     target.accuracy = max(0, target.accuracy - slow_level)
 
+@on_hit("poison")
+def poison(ctx:CombatContext):
+    _attacker, target, poison_level = setup_ability(ctx, "poison")
+    target.poison_duration += round(poison_level*2.5)
+    target.poison_damage += poison_level*0.75
+
+@on_hit("burn")
+def burn(ctx:CombatContext):
+    _attacker, target, burn_level = setup_ability(ctx, "burn")
+    target.burn_duration = round(burn_level*2)
+    target.burn_damage = burn_level*1.25
 
 @on_hit("cripple")
 def cripple(ctx:CombatContext):
@@ -587,7 +598,10 @@ def revenge(ctx:CombatContext):
 @on_hit("assassinate")
 def assassinate_attack(ctx:CombatContext):
     attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
-    front_max = max(ctx.enemy_front, key=lambda u: (u.value * 1.2) / (max(u.health, 0.1) * max(u.armor, 1) * 0.8))
+    if ctx.enemy_front:
+        front_max = max(ctx.enemy_front, key=lambda u: (u.value * 1.2) / (max(u.health, 0.1) * max(u.armor, 1) * 0.8))
+    else:
+        front_max = None
     team_max = max(ctx.enemy_team, key=lambda u: (u.value * 1.2) / (max(u.health, 0.1) * max(u.armor, 1) * 0.8))
 
     if target.value == front_max or target.value == team_max:
@@ -1359,14 +1373,6 @@ def Witch_King_lord_of_the_nazgul(ctx:CombatContext):
             ctx.round,
             f"{witch_king.display_name} spread terror across the battlefield!!",
         )
-
-
-@on_hit("defender:Witch_King_no_living_man")
-def Witch_King_no_living_man(ctx:CombatContext):
-    attacker, witch_king, level = setup_ability(ctx, "Witch_King_no_living_man", defender=True)
-
-    if attacker.value < 1000:
-        ctx.value *= max(0.25, 1 - level * 0.08)
     
 @on_turn_start("WactcherOfTheWaters_tentacle_ambush")
 def WactcherOfTheWaters_tentacle_ambush(ctx:CombatContext):
@@ -1487,6 +1493,11 @@ def Thranduil_elven_grace(ctx:CombatContext):
     attacker, thranduil, Thranduil_elven_grace_level = setup_ability(ctx, "Thranduil_elven_grace", defender=True)
     ctx.value -= Thranduil_elven_grace_level
 
+@on_attack("defender:Legolas_elven_grace")
+def Thranduil_elven_grace(ctx:CombatContext):
+    attacker, legolas, Legolas_elven_grace_level = setup_ability(ctx, "Legolas_elven_grace", defender=True)
+    ctx.value -= Legolas_elven_grace_level
+
 @on_turn_start("Saruman_voice_of_saruman")
 def Saruman_voice_of_saruman(ctx:CombatContext):
     saruman, level = setup_ability(ctx, "Saruman_voice_of_saruman", unit=ctx.unit)
@@ -1499,7 +1510,7 @@ def Saruman_voice_of_saruman(ctx:CombatContext):
     if candidates:
         victim = random.choice(candidates)
 
-        if random.random() < level / 7:
+        if random.random() < level / 5:
             ctx.enemy_front.discard(victim)
             ctx.enemy_team.discard(victim)
             ctx.friendly_front.add(victim)

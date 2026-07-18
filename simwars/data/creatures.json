@@ -10,7 +10,7 @@
             "splash": 8,
             "self_destruct": 1
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 15,
         "speed": 3,
         "damage_type": "smash",
@@ -19,7 +19,7 @@
     "Meteor": {
         "aainherits": "Meteors",
         "name": "Meteor",
-        "value": 576,
+        "value": 606,
         "final": true
     },
     "Hobbits": {
@@ -33,7 +33,7 @@
             "warcry": 0.5,
             "banner": 0.5
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 3,
         "final": false
     },
@@ -54,7 +54,7 @@
             "fear": 1,
             "double_strike": 1
         },
-        "value": 683,
+        "value": 719,
         "accuracy": 6,
         "final": true,
         "tags": [
@@ -73,7 +73,7 @@
             "banner": 0.5,
             "stun": 1
         },
-        "value": 252,
+        "value": 305,
         "accuracy": 3,
         "range": 2.5,
         "damage_type": "stab",
@@ -92,7 +92,7 @@
             "banner": 0.5,
             "stun": 1
         },
-        "value": 77,
+        "value": 81,
         "accuracy": 4,
         "final": true,
         "tags": [
@@ -109,7 +109,7 @@
         "abilities": {
             "hunter": 1
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 9,
         "final": false
     },
@@ -132,7 +132,7 @@
             "thorns": 1,
             "headhunter": 1
         },
-        "value": 76130,
+        "value": 80137,
         "final": true
     },
     "BlackNumenoreanAxe": {
@@ -147,7 +147,7 @@
             "armor_break": 1,
             "crit": 1
         },
-        "value": 1218,
+        "value": 1282,
         "accuracy": 9,
         "final": true
     },
@@ -163,7 +163,7 @@
             "dread": 1,
             "block": 1
         },
-        "value": 2056,
+        "value": 2164,
         "accuracy": 10,
         "final": true
     },
@@ -179,7 +179,7 @@
             "thorns": 1,
             "soul_harvest": 1.5
         },
-        "value": 4027,
+        "value": 4239,
         "accuracy": 10,
         "final": true
     },
@@ -196,7 +196,7 @@
             "warcry": 2,
             "fear": 1
         },
-        "value": 1885,
+        "value": 1984,
         "final": true
     },
     "BlackNumenoreanDreadKnight": {
@@ -211,29 +211,31 @@
             "hunter": 1,
             "unyielding": 1
         },
-        "value": 2436,
+        "value": 2564,
         "final": true
     },
     "BlackNumenoreanBow": {
         "aainherits": "BlackNumenorean",
         "name": "Black N\u00famen\u00f3rean Archer",
-        "power": 9,
+        "power": 9.5,
         "armor": 12,
         "health": 18,
-        "range": 5,
+        "range": 5.5,
         "abilities": {
             "pierce": 1,
-            "assassinate": 1
+            "assassinate": 1,
+            "headhunter": 0.5,
+            "poison": 1
         },
-        "value": 683,
-        "accuracy": 8,
+        "value": 818,
+        "accuracy": 8.5,
         "final": true,
         "ranged": true
     },
     "BlackNumenoreanSword": {
         "aainherits": "BlackNumenorean",
         "name": "Black N\u00famen\u00f3rean Swordsman",
-        "value": 1002,
+        "value": 1055,
         "final": true
     },
     "Troll": {
@@ -246,7 +248,7 @@
         "abilities": {
             "cleave": 1
         },
-        "value": 86,
+        "value": 91,
         "accuracy": 5,
         "damage_type": "smash",
         "speed": 0.8,
@@ -256,22 +258,23 @@
         "aainherits": "Troll",
         "name": "Troll King",
         "power": 30,
-        "armor": 14,
-        "health": 70,
+        "armor": 14.5,
+        "health": 75,
         "abilities": {
-            "cleave": 1,
-            "berserk": 1,
-            "formation_break": 1,
+            "cleave": 2,
+            "berserk": 2,
+            "formation_break": 1.5,
             "splash": 1,
+            "thorns": 1,
             "cripple": 2,
             "dread": 0.5
         },
-        "value": 2652,
+        "value": 3395,
         "tags": [
             "siege",
             "axeman"
         ],
-        "accuracy": 7.5,
+        "accuracy": 8,
         "final": true
     },
     "OlogHai": {
@@ -286,7 +289,7 @@
             "unyielding": 1,
             "formation_break": 2
         },
-        "value": 1875,
+        "value": 1974,
         "accuracy": 6,
         "tags": [
             "axeman"
@@ -306,7 +309,7 @@
             "cripple": 1.5,
             "terror": 1
         },
-        "value": 1210,
+        "value": 1086,
         "accuracy": 5,
         "speed": 0.8,
         "final": true,
@@ -317,7 +320,7 @@
         "name": "Mountain Troll",
         "power": 24,
         "armor": 15,
-        "value": 1245,
+        "value": 1311,
         "accuracy": 6,
         "tags": [
             "axeman"
@@ -328,7 +331,7 @@
         "aainherits": "Troll",
         "name": "Cave Troll",
         "armor": 14,
-        "value": 917,
+        "value": 965,
         "final": true
     },
     "HillTroll": {
@@ -336,7 +339,7 @@
         "name": "Hill Troll",
         "armor": 11,
         "health": 53,
-        "value": 763,
+        "value": 803,
         "final": true
     },
     "TrollSoulCrusher": {
@@ -352,7 +355,7 @@
             "terror": 1,
             "fear": 2
         },
-        "value": 530,
+        "value": 558,
         "accuracy": 6,
         "final": true
     },
@@ -360,7 +363,7 @@
         "aainherits": "Monster",
         "name": "Men of the West",
         "armor": 10,
-        "value": 57,
+        "value": 60,
         "final": false
     },
     "Dunedain": {
@@ -373,7 +376,7 @@
         "abilities": {
             "stun": 1
         },
-        "value": 606,
+        "value": 638,
         "accuracy": 6,
         "damage_type": "stab",
         "final": false,
@@ -391,14 +394,14 @@
             "focus": 1,
             "charge": 1
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 10,
         "final": false
     },
     "Gondorian": {
         "aainherits": "Westron Man",
         "name": "Gondorians",
-        "value": 57
+        "value": 60
     },
     "Numenorean": {
         "aainherits": "Westron Man",
@@ -410,7 +413,7 @@
         "abilities": {
             "block": 1
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 8,
         "final": false
     },
@@ -435,7 +438,7 @@
             "banner": 2,
             "block": 1
         },
-        "value": 140295,
+        "value": 147679,
         "speed": 1.3,
         "accuracy": 14,
         "final": true
@@ -464,7 +467,7 @@
             "banner": 4,
             "dread": 2
         },
-        "value": 670643,
+        "value": 705940,
         "accuracy": 13,
         "final": true
     },
@@ -485,7 +488,7 @@
             "fear": 2,
             "warcry": 3
         },
-        "value": 422711,
+        "value": 444959,
         "accuracy": 11,
         "speed": 1.3,
         "final": true
@@ -510,7 +513,7 @@
             "banner": 1,
             "heal_elite": 1.4
         },
-        "value": 274278,
+        "value": 288714,
         "accuracy": 13,
         "speed": 1.4,
         "damage_type": "slash",
@@ -534,7 +537,7 @@
             "heal_elite": 1,
             "stun": 3
         },
-        "value": 150869,
+        "value": 158809,
         "final": true
     },
     "DunedainChampion": {
@@ -552,7 +555,7 @@
             "assassinate": 1,
             "chain_attack": 1
         },
-        "value": 1349,
+        "value": 1420,
         "accuracy": 9,
         "final": true
     },
@@ -572,7 +575,7 @@
         "tags": [
             "archer"
         ],
-        "value": 845,
+        "value": 1038,
         "accuracy": 8.5,
         "final": true
     },
@@ -583,7 +586,7 @@
             "armor_break": 1,
             "stun": 1
         },
-        "value": 485,
+        "value": 561,
         "final": true,
         "range": 4,
         "tags": [
@@ -600,7 +603,7 @@
             "double_strike": 1,
             "focus": 1
         },
-        "value": 427,
+        "value": 449,
         "damage_type": "slash",
         "final": true,
         "ranged": false,
@@ -623,7 +626,7 @@
             "shieldwall": 2,
             "warcry": 3
         },
-        "value": 5402,
+        "value": 5686,
         "speed": 1.3,
         "accuracy": 10,
         "final": true
@@ -641,7 +644,7 @@
             "cripple": 1,
             "pierce": 3
         },
-        "value": 848,
+        "value": 1084,
         "accuracy": 7,
         "range": 10,
         "damage_type": "smash",
@@ -666,7 +669,7 @@
             "charge": 3,
             "block": 3
         },
-        "value": 6100,
+        "value": 6421,
         "accuracy": 10,
         "final": true,
         "tags": [
@@ -688,7 +691,7 @@
             "charge": 1,
             "block": 1
         },
-        "value": 570,
+        "value": 600,
         "accuracy": 6,
         "final": true
     },
@@ -705,7 +708,7 @@
             "duelist": 1,
             "focus": 1
         },
-        "value": 420,
+        "value": 442,
         "accuracy": 6,
         "tags": [
             "spearman"
@@ -725,7 +728,7 @@
             "stun": 1,
             "shieldwall": 1
         },
-        "value": 403,
+        "value": 424,
         "accuracy": 7,
         "final": true
     },
@@ -736,7 +739,7 @@
         "armor": 8,
         "range": 4,
         "health": 8,
-        "value": 133,
+        "value": 135,
         "accuracy": 2.5,
         "damage_type": "stab",
         "final": true,
@@ -747,7 +750,7 @@
         "name": "Gondorian Spearman",
         "power": 7,
         "armor": 11,
-        "value": 133,
+        "value": 140,
         "accuracy": 5,
         "damage_type": "stab",
         "final": true
@@ -755,7 +758,7 @@
     "GondorianSword": {
         "aainherits": "Gondorian",
         "name": "Gondorian Swordsman",
-        "value": 95,
+        "value": 100,
         "final": true
     },
     "GondorianShield": {
@@ -764,7 +767,7 @@
         "power": 3.5,
         "accuracy": 5,
         "armor": 11.5,
-        "value": 76,
+        "value": 80,
         "final": true
     },
     "NumenoreanChampion": {
@@ -779,7 +782,7 @@
             "focus": 1,
             "stun": 1
         },
-        "value": 3619,
+        "value": 3809,
         "accuracy": 11,
         "final": true
     },
@@ -796,7 +799,7 @@
             "banner": 1.5,
             "warcry": 2
         },
-        "value": 2982,
+        "value": 3139,
         "accuracy": 11,
         "final": true
     },
@@ -811,7 +814,7 @@
             "stun": 1,
             "chain_attack": 1
         },
-        "value": 2053,
+        "value": 2161,
         "final": true
     },
     "NumenoreanSpear": {
@@ -822,7 +825,7 @@
         "abilities": {
             "double_strike": 1
         },
-        "value": 1180,
+        "value": 1242,
         "accuracy": 9,
         "damage_type": "stab",
         "final": true
@@ -838,7 +841,7 @@
             "deflect": 1,
             "focus": 1
         },
-        "value": 1366,
+        "value": 1438,
         "accuracy": 8,
         "final": true
     },
@@ -852,7 +855,7 @@
         "abilities": {
             "stun": 1
         },
-        "value": 447,
+        "value": 528,
         "accuracy": 6,
         "damage_type": "stab",
         "final": true,
@@ -861,7 +864,7 @@
     "NumenoreanSword": {
         "aainherits": "Numenorean",
         "name": "N\u00famen\u00f3rean Swordsman",
-        "value": 915,
+        "value": 963,
         "final": true
     },
     "WildBeasts": {
@@ -871,7 +874,7 @@
         "attacks": 2,
         "armor": 8,
         "health": 23,
-        "value": 57,
+        "value": 60,
         "accuracy": 8,
         "final": false,
         "ranged": false
@@ -879,18 +882,22 @@
     "WactcherOfTheWaters": {
         "aainherits": "WildBeasts",
         "name": "The Watcher in the Water",
-        "power": 11,
-        "attacks": 6,
-        "armor": 8,
-        "health": 42,
+        "power": 11.5,
+        "attacks": 6.5,
+        "armor": 9,
+        "health": 46,
         "abilities": {
             "assassinate": 1,
             "berserk": 2,
             "cripple": 1,
             "fear": 1,
-            "stun": 2
+            "stun": 2,
+            "dread": 1,
+            "revenge": 1,
+            "hunter": 2,
+            "poison": 1
         },
-        "value": 5727,
+        "value": 8340,
         "accuracy": 7,
         "speed": 0.7,
         "final": true
@@ -898,26 +905,22 @@
     "Beorn": {
         "aainherits": "WildBeasts",
         "name": "Beorn Skinchanger",
-        "power": 19,
+        "power": 16,
         "attacks": 2,
         "armor": 8,
         "health": 42,
         "speed": 1.4,
         "abilities": {
-            "armor_break": 1,
-            "berserk": 4,
+            "berserk": 3,
             "chain_attack": 1,
             "charge": 3,
             "cleave": 1,
-            "crit": 2,
-            "dread": 1,
-            "fear": 2,
             "regenerate": 1,
             "formation_break": 3,
             "revenge": 2,
             "unyielding": 2
         },
-        "value": 19376,
+        "value": 10079,
         "accuracy": 7,
         "final": true
     },
@@ -936,7 +939,7 @@
             "formation_break": 1,
             "splash": 1
         },
-        "value": 2043,
+        "value": 2151,
         "accuracy": 11,
         "final": true
     },
@@ -946,7 +949,7 @@
         "power": 9,
         "armor": 13,
         "health": 18,
-        "value": 57,
+        "value": 60,
         "accuracy": 5,
         "final": false
     },
@@ -954,7 +957,7 @@
         "aainherits": "Dwarf",
         "name": "Mountain Dwarves",
         "armor": 14,
-        "value": 57,
+        "value": 60,
         "final": false
     },
     "VolcanoDwarf": {
@@ -965,9 +968,10 @@
         "armor": 12,
         "abilities": {
             "berserk": 2,
-            "crit": 1
+            "crit": 1,
+            "burn": 1
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 6,
         "damage_type": "fire",
         "final": false,
@@ -996,7 +1000,7 @@
         "tags": [
             "axeman"
         ],
-        "value": 154743,
+        "value": 162887,
         "accuracy": 11,
         "damage_type": "smash",
         "final": true
@@ -1019,7 +1023,7 @@
             "formation_break": 2,
             "chain_attack": 1
         },
-        "value": 11659,
+        "value": 12273,
         "accuracy": 11.5,
         "final": true
     },
@@ -1039,7 +1043,7 @@
             "unyielding": 2.5,
             "fortify": 1
         },
-        "value": 8347,
+        "value": 8786,
         "damage_type": "smash",
         "final": true
     },
@@ -1056,7 +1060,7 @@
             "revenge": 1,
             "unyielding": 1
         },
-        "value": 2097,
+        "value": 2207,
         "damage_type": "stab",
         "tags": [
             "spearman"
@@ -1076,7 +1080,7 @@
             "chain_attack": 1,
             "revenge": 1
         },
-        "value": 1394,
+        "value": 1467,
         "accuracy": 7,
         "final": true
     },
@@ -1092,7 +1096,7 @@
             "chain_attack": 1,
             "deflect": 1
         },
-        "value": 981,
+        "value": 1033,
         "accuracy": 7,
         "final": true
     },
@@ -1107,7 +1111,7 @@
             "block": 1,
             "unyielding": 1
         },
-        "value": 936,
+        "value": 985,
         "accuracy": 6,
         "damage_type": "stab",
         "final": true
@@ -1120,9 +1124,11 @@
         "health": 32,
         "speed": 1.6,
         "abilities": {
-            "stun": 1
+            "stun": 1,
+            "formation_break": 1,
+            "charge": 1
         },
-        "value": 693,
+        "value": 707,
         "final": true
     },
     "MountainDwarfCrossbow": {
@@ -1131,7 +1137,7 @@
         "power": 8,
         "armor": 12,
         "health": 12,
-        "value": 244,
+        "value": 288,
         "range": 4.5,
         "accuracy": 3,
         "damage_type": "stab",
@@ -1149,7 +1155,7 @@
             "unyielding": 2,
             "thorns": 1
         },
-        "value": 577,
+        "value": 607,
         "accuracy": 6,
         "damage_type": "smash",
         "final": true,
@@ -1167,7 +1173,7 @@
             "fear": 1,
             "shieldwall": 1
         },
-        "value": 387,
+        "value": 407,
         "damage_type": "smash",
         "final": true,
         "tags": [
@@ -1177,7 +1183,7 @@
     "MountainDwarfAxe": {
         "aainherits": "MountainDwarf",
         "name": "Mountain Dwarven Axeman",
-        "value": 285,
+        "value": 300,
         "final": true
     },
     "MountainDwarfWarHorner": {
@@ -1191,7 +1197,7 @@
             "shieldwall": 1,
             "disengage": 1
         },
-        "value": 169,
+        "value": 178,
         "accuracy": 5,
         "final": true
     },
@@ -1204,7 +1210,7 @@
             "block": 1,
             "deflect": 2
         },
-        "value": 243,
+        "value": 256,
         "damage_type": "smash",
         "final": true
     },
@@ -1218,13 +1224,15 @@
             "crit": 1,
             "splash": 1,
             "warcry": 2,
-            "charge": 1
+            "charge": 1,
+            "burn": 1
         },
-        "value": 1207,
+        "value": 1373,
         "accuracy": 7,
         "tags": [
             "axeman"
         ],
+        "damage_type": "fire",
         "final": true
     },
     "VolcanoDwarfChampion": {
@@ -1238,47 +1246,32 @@
             "berserk": 2,
             "crit": 2,
             "splash": 1,
-            "thorns": 1
+            "thorns": 1,
+            "burn": 1
         },
-        "value": 3015,
+        "value": 3261,
         "accuracy": 7,
         "tags": [
             "axeman"
         ],
-        "final": true
-    },
-    "Volcano": {
-        "aainherits": "VolcanoDwarf",
-        "name": "Volcano",
-        "power": 5,
-        "attacks": 2,
-        "armor": 16,
-        "health": 60,
-        "abilities": {
-            "splash": 7,
-            "thorns": 3
-        },
-        "value": 30015,
-        "accuracy": 10,
-        "ranged": true,
-        "tags": [
-            "siege"
-        ],
+        "damage_type": "fire",
         "final": true
     },
     "DwarvenFlamecaster": {
         "aainherits": "VolcanoDwarf",
         "name": "Dwarven Flamecaster",
-        "power": 12,
+        "power": 13,
         "armor": 11,
         "health": 16,
         "abilities": {
-            "splash": 2,
+            "splash": 3,
             "fear": 1,
-            "explode": 2
+            "explode": 2,
+            "burn": 1.5
         },
-        "value": 801,
-        "accuracy": 4,
+        "value": 1120,
+        "accuracy": 5,
+        "range": 1.5,
         "final": true,
         "ranged": true
     },
@@ -1291,19 +1284,22 @@
         "abilities": {
             "berserk": 2,
             "crit": 1,
-            "explode": 3
+            "explode": 3,
+            "burn": 2
         },
-        "value": 696,
+        "value": 842,
         "tags": [
             "axeman"
         ],
+        "damage_type": "fire",
         "final": true
     },
     "VolcanoDwarfBroadsword": {
         "aainherits": "VolcanoDwarf",
         "name": "Volcano Dwarven Berserker",
-        "value": 521,
+        "value": 621,
         "speed": 1.3,
+        "damage_type": "fire",
         "final": true
     },
     "Elf": {
@@ -1313,7 +1309,7 @@
         "attacks": 2,
         "armor": 11,
         "health": 14,
-        "value": 57,
+        "value": 60,
         "accuracy": 6,
         "final": false
     },
@@ -1328,7 +1324,7 @@
         "abilities": {
             "pierce": 1
         },
-        "value": 575,
+        "value": 605,
         "accuracy": 7,
         "final": false,
         "ranged": true
@@ -1347,7 +1343,7 @@
             "disengage": 1,
             "stun": 1
         },
-        "value": 1477,
+        "value": 1555,
         "accuracy": 11,
         "speed": 1.35,
         "final": false
@@ -1358,7 +1354,7 @@
         "power": 9,
         "armor": 13,
         "health": 16,
-        "value": 57,
+        "value": 60,
         "speed": 1.2,
         "final": false
     },
@@ -1376,7 +1372,7 @@
             "block": 2,
             "shieldwall": 1
         },
-        "value": 1605,
+        "value": 1689,
         "damage_type": "smash",
         "tags": [
             "axeman"
@@ -1401,7 +1397,7 @@
             "shieldwall": 2,
             "banner": 2
         },
-        "value": 37787,
+        "value": 39776,
         "accuracy": 11,
         "damage_type": "smash",
         "tags": [
@@ -1424,7 +1420,7 @@
             "double_strike": 1.5,
             "warcry": 1
         },
-        "value": 1964,
+        "value": 2067,
         "accuracy": 11,
         "damage_type": "stab",
         "tags": [
@@ -1451,7 +1447,7 @@
             "warcry": 2,
             "banner": 2
         },
-        "value": 43927,
+        "value": 46239,
         "accuracy": 13,
         "damage_type": "stab",
         "tags": [
@@ -1473,7 +1469,7 @@
             "disengage": 1,
             "double_strike": 1
         },
-        "value": 1499,
+        "value": 1352,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1495,7 +1491,7 @@
             "banner": 2.5,
             "reincarnate": 1
         },
-        "value": 10309,
+        "value": 5567,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1515,7 +1511,7 @@
             "double_strike": 2,
             "chain_attack": 1
         },
-        "value": 1254,
+        "value": 1320,
         "tags": [
             "swordsman"
         ],
@@ -1542,7 +1538,7 @@
             "warcry": 3,
             "deflect": 2
         },
-        "value": 166821,
+        "value": 175601,
         "accuracy": 14,
         "speed": 1.3,
         "tags": [
@@ -1572,7 +1568,7 @@
             "shieldwall": 1,
             "banner": 3
         },
-        "value": 16906,
+        "value": 17796,
         "accuracy": 13,
         "final": true,
         "ranged": false
@@ -1594,7 +1590,7 @@
             "slow": 2,
             "heal_elite": 1.5
         },
-        "value": 136757,
+        "value": 143955,
         "accuracy": 13,
         "final": true
     },
@@ -1617,7 +1613,7 @@
             "duelist": 2,
             "heal_elite": 1.5
         },
-        "value": 6323,
+        "value": 10908,
         "accuracy": 14,
         "range": 7,
         "tags": [
@@ -1631,7 +1627,7 @@
         "name": "Noldorin Blademaster",
         "final": true,
         "speed": 1.4,
-        "value": 1483
+        "value": 1561
     },
     "Gil-galad": {
         "aainherits": "HighElf",
@@ -1650,7 +1646,7 @@
             "formation_break": 1,
             "focus": 1
         },
-        "value": 159985,
+        "value": 168405,
         "speed": 1.3,
         "tags": [
             "spearman"
@@ -1670,7 +1666,7 @@
             "warcry": 1.5,
             "focus": 1
         },
-        "value": 1047,
+        "value": 1102,
         "accuracy": 9,
         "final": true
     },
@@ -1686,7 +1682,7 @@
             "slow": 1,
             "focus": 1
         },
-        "value": 2011,
+        "value": 2117,
         "accuracy": 9,
         "final": true
     },
@@ -1696,7 +1692,7 @@
         "power": 8,
         "armor": 10,
         "health": 12,
-        "value": 435,
+        "value": 501,
         "accuracy": 4,
         "range": 5,
         "damage_type": "stab",
@@ -1706,14 +1702,17 @@
     "HighElfCavalry": {
         "aainherits": "HighElf",
         "name": "High Elven Cavalry",
-        "power": 11,
+        "power": 11.5,
         "armor": 15,
         "health": 21,
+        "accuracy": 7,
         "speed": 1.7,
         "abilities": {
-            "crit": 1
+            "crit": 1,
+            "double_strike": 1,
+            "focus": 1
         },
-        "value": 801,
+        "value": 1024,
         "final": true
     },
     "HighElfSentinel": {
@@ -1727,7 +1726,7 @@
             "slow": 1,
             "focus": 1
         },
-        "value": 624,
+        "value": 657,
         "damage_type": "stab",
         "final": true
     },
@@ -1737,7 +1736,7 @@
         "power": 10,
         "armor": 14,
         "health": 17,
-        "value": 582,
+        "value": 613,
         "accuracy": 7,
         "damage_type": "stab",
         "final": true
@@ -1754,13 +1753,13 @@
             "chain_attack": 2,
             "duelist": 3
         },
-        "value": 490,
+        "value": 516,
         "final": true
     },
     "HighElfSwords": {
         "aainherits": "HighElf",
         "name": "High Elven Swordsman",
-        "value": 416,
+        "value": 438,
         "final": true
     },
     "WoodElfShadowArcher": {
@@ -1773,9 +1772,10 @@
             "pierce": 2,
             "assassinate": 1,
             "hunter": 1,
-            "disengage": 2
+            "disengage": 2,
+            "poison": 0.8
         },
-        "value": 2569,
+        "value": 2704,
         "accuracy": 9,
         "final": false,
         "ranged": true
@@ -1790,16 +1790,17 @@
         "speed": 1.3,
         "abilities": {
             "pierce": 1,
-            "chain_attack": 2,
+            "chain_attack": 2.5,
+            "crit": 1,
             "hunter": 2,
             "focus": 1,
             "disengage": 1,
             "double_strike": 2,
             "headhunter": 2
         },
-        "value": 4330,
-        "range": 6,
-        "accuracy": 15,
+        "value": 5607,
+        "range": 5,
+        "accuracy": 16,
         "tags": [
             "archer"
         ],
@@ -1823,7 +1824,7 @@
             "block": 2,
             "slow": 1
         },
-        "value": 6780,
+        "value": 7137,
         "accuracy": 13,
         "final": true,
         "ranged": false
@@ -1844,7 +1845,7 @@
         "tags": [
             "archer"
         ],
-        "value": 742,
+        "value": 942,
         "accuracy": 9,
         "final": true
     },
@@ -1861,7 +1862,7 @@
             "hunter": 1,
             "focus": 1
         },
-        "value": 1015,
+        "value": 1259,
         "accuracy": 9,
         "tags": [
             "archer"
@@ -1871,7 +1872,7 @@
     "WoodElfBow": {
         "aainherits": "WoodElf",
         "name": "Wood Elven Archer",
-        "value": 479,
+        "value": 555,
         "damage_type": "stab",
         "final": true
     },
@@ -1881,7 +1882,7 @@
         "power": 8,
         "armor": 12,
         "health": 14,
-        "value": 430,
+        "value": 453,
         "accuracy": 8,
         "final": true,
         "ranged": false
@@ -1898,7 +1899,7 @@
             "berserk": 1,
             "formation_break": 0.8
         },
-        "value": 86,
+        "value": 91,
         "accuracy": 7,
         "speed": 0.7,
         "damage_type": "smash",
@@ -1922,13 +1923,13 @@
             "berserk": 1,
             "warcry": 1.5
         },
-        "value": 3030,
+        "value": 3189,
         "final": true
     },
     "Ent": {
         "aainherits": "Ents",
         "name": "Ent",
-        "value": 1330,
+        "value": 1400,
         "final": true
     },
     "Huorn": {
@@ -1943,7 +1944,7 @@
             "chain_attack": 1,
             "regenerate": 0.5
         },
-        "value": 861,
+        "value": 906,
         "accuracy": 8,
         "speed": 0.5,
         "final": true
@@ -1962,7 +1963,7 @@
             "revenge": 1,
             "berserk": 1.5
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 7,
         "speed": 2,
         "final": false
@@ -1977,22 +1978,23 @@
         "health": 13,
         "accuracy": 8,
         "abilities": {
-            "armor_break": 2,
-            "slow": 2,
-            "cripple": 2,
-            "dread": 1,
+            "armor_break": 1,
+            "slow": 1,
+            "cripple": 1,
+            "dread": 0.5,
             "pierce": 1.5,
             "hunter": 1,
-            "stun": 2
+            "stun": 1,
+            "poison": 2
         },
-        "value": 321,
+        "value": 311,
         "speed": 1,
         "final": true
     },
     "Werewolf": {
         "aainherits": "BlackBeast",
         "name": "Werewolf",
-        "value": 510,
+        "value": 537,
         "final": true
     },
     "Balrog": {
@@ -2006,13 +2008,14 @@
         "abilities": {
             "fear": 3,
             "terror": 2,
-            "cleave": 2,
+            "cleave": 1,
             "splash": 1,
             "formation_break": 4,
             "berserk": 2,
-            "dread": 3
+            "dread": 2,
+            "burn": 2
         },
-        "value": 17872,
+        "value": 10213,
         "accuracy": 10,
         "damage_type": "fire",
         "final": true
@@ -2026,14 +2029,15 @@
         "health": 140,
         "speed": 2,
         "abilities": {
-            "fear": 4,
-            "terror": 3,
-            "splash": 3,
-            "formation_break": 4,
+            "fear": 3,
+            "terror": 2,
+            "splash": 1.5,
+            "formation_break": 3,
             "berserk": 2,
-            "cleave": 3
+            "cleave": 2,
+            "burn": 2.5
         },
-        "value": 110878,
+        "value": 88704,
         "accuracy": 12,
         "damage_type": "fire",
         "final": true
@@ -2052,7 +2056,7 @@
             "formation_break": 2,
             "slow": 2
         },
-        "value": 5675,
+        "value": 5974,
         "accuracy": 9,
         "damage_type": "cold",
         "final": true
@@ -2073,7 +2077,7 @@
             "splash": 2,
             "terror": 1
         },
-        "value": 3260,
+        "value": 3432,
         "accuracy": 8,
         "final": true
     },
@@ -2082,7 +2086,7 @@
         "name": "Orcs",
         "armor": 8,
         "health": 12,
-        "value": 57,
+        "value": 60,
         "accuracy": 3,
         "final": false
     },
@@ -2092,14 +2096,14 @@
         "power": 2,
         "armor": 3,
         "health": 4,
-        "value": 57,
+        "value": 60,
         "accuracy": 2,
         "final": false
     },
     "MordorOrc": {
         "aainherits": "Orc",
         "name": "Mordor Orcs",
-        "value": 57,
+        "value": 60,
         "final": false
     },
     "UrukHai": {
@@ -2108,7 +2112,7 @@
         "power": 7,
         "armor": 11,
         "health": 13,
-        "value": 57,
+        "value": 60,
         "accuracy": 4,
         "final": false
     },
@@ -2117,7 +2121,7 @@
         "name": "Goblin Archer",
         "armor": 2,
         "health": 3,
-        "value": 70,
+        "value": 48,
         "accuracy": 1,
         "range": 1,
         "damage_type": "stab",
@@ -2127,14 +2131,16 @@
     "GoblinCaptain": {
         "aainherits": "Goblin",
         "name": "Goblin King",
-        "power": 8,
-        "armor": 9,
+        "power": 9,
+        "armor": 10,
         "health": 14,
         "abilities": {
             "crit": 1,
-            "berserk": 1
+            "berserk": 1,
+            "warcry": 0.8,
+            "terror": 0.8
         },
-        "value": 172,
+        "value": 237,
         "accuracy": 6,
         "final": true
     },
@@ -2148,7 +2154,7 @@
             "formation_break": 1,
             "disengage": 1
         },
-        "value": 46,
+        "value": 48,
         "accuracy": 4,
         "final": true
     },
@@ -2162,14 +2168,14 @@
         "abilities": {
             "explode": 1
         },
-        "value": 39,
+        "value": 41,
         "accuracy": 3,
         "final": true
     },
     "GoblinSword": {
         "aainherits": "Goblin",
         "name": "Goblin Swordsman",
-        "value": 18,
+        "value": 19,
         "final": true
     },
     "Gothmog": {
@@ -2187,7 +2193,7 @@
             "execute": 2,
             "banner": 2
         },
-        "value": 342125,
+        "value": 360132,
         "accuracy": 9,
         "final": true
     },
@@ -2195,16 +2201,17 @@
         "aainherits": "MordorOrc",
         "name": "Grond",
         "power": 25,
-        "armor": 20,
-        "health": 70,
+        "armor": 18,
+        "health": 60,
         "abilities": {
-            "formation_break": 4,
+            "formation_break": 3,
             "cleave": 2,
             "dread": 1,
             "armor_break": 3,
-            "pierce": 4
+            "pierce": 3,
+            "burn": 1
         },
-        "value": 14607,
+        "value": 5246,
         "accuracy": 5,
         "speed": 0.8,
         "final": true
@@ -2223,7 +2230,7 @@
             "slow": 2,
             "focus": 1
         },
-        "value": 2272,
+        "value": 2392,
         "accuracy": 10,
         "final": true
     },
@@ -2233,7 +2240,7 @@
         "power": 4,
         "armor": 5,
         "health": 9,
-        "value": 131,
+        "value": 132,
         "accuracy": 1,
         "range": 2,
         "damage_type": "stab",
@@ -2252,7 +2259,7 @@
             "berserk": 1,
             "slow": 1
         },
-        "value": 314,
+        "value": 331,
         "accuracy": 4,
         "final": true
     },
@@ -2267,22 +2274,22 @@
             "dread": 0.5,
             "fear": 1
         },
-        "value": 195,
+        "value": 205,
         "accuracy": 5,
         "final": true
     },
     "MordorOrcChampion": {
         "aainherits": "MordorOrc",
         "name": "Mordor Orc Champion",
-        "power": 9,
+        "power": 10,
         "armor": 10,
         "health": 17,
         "abilities": {
             "execute": 1,
             "fear": 1
         },
-        "value": 214,
-        "accuracy": 5,
+        "value": 265,
+        "accuracy": 6,
         "final": true
     },
     "MorannonOrc": {
@@ -2294,7 +2301,7 @@
         "abilities": {
             "revenge": 1
         },
-        "value": 182,
+        "value": 192,
         "accuracy": 4,
         "final": true
     },
@@ -2302,7 +2309,7 @@
         "aainherits": "MordorOrc",
         "name": "Mordor Orc Spearman",
         "armor": 9,
-        "value": 96,
+        "value": 101,
         "accuracy": 4,
         "damage_type": "stab",
         "final": true
@@ -2310,7 +2317,7 @@
     "MordorOrcSword": {
         "aainherits": "MordorOrc",
         "name": "Mordor Orc Swordsman",
-        "value": 79,
+        "value": 83,
         "final": true
     },
     "MordorOrcDrummer": {
@@ -2322,7 +2329,7 @@
         "abilities": {
             "warcry": 1
         },
-        "value": 78,
+        "value": 82,
         "accuracy": 2,
         "final": true
     },
@@ -2336,7 +2343,7 @@
             "pierce": 3,
             "cripple": 2
         },
-        "value": 727,
+        "value": 828,
         "accuracy": 5,
         "range": 7,
         "final": true,
@@ -2349,7 +2356,7 @@
         "power": 5,
         "armor": 12,
         "health": 14,
-        "value": 112,
+        "value": 119,
         "accuracy": 4,
         "final": true
     },
@@ -2365,7 +2372,7 @@
             "berserk": 1,
             "crit": 1
         },
-        "value": 514,
+        "value": 541,
         "accuracy": 5,
         "final": true
     },
@@ -2376,7 +2383,7 @@
         "armor": 9,
         "health": 10,
         "range": 4.5,
-        "value": 196,
+        "value": 227,
         "accuracy": 2,
         "damage_type": "stab",
         "final": true,
@@ -2393,24 +2400,24 @@
             "shieldwall": 1.5,
             "block": 1
         },
-        "value": 308,
+        "value": 324,
         "accuracy": 6,
         "final": true
     },
     "UrukHaiChampion": {
         "aainherits": "UrukHai",
         "name": "Uruk Hai Champion",
-        "power": 9,
+        "power": 9.5,
         "attacks": 2,
-        "armor": 14,
+        "armor": 14.5,
         "health": 18,
         "abilities": {
-            "thorns": 1.2,
+            "thorns": 1.5,
             "hunter": 1,
             "armor_break": 1
         },
-        "value": 750,
-        "accuracy": 6,
+        "value": 901,
+        "accuracy": 6.5,
         "tags": [
             "axeman"
         ],
@@ -2431,7 +2438,7 @@
             "berserk": 1,
             "crit": 1
         },
-        "value": 302,
+        "value": 319,
         "accuracy": 5,
         "final": true
     },
@@ -2446,7 +2453,7 @@
             "block": 1,
             "formation_break": 1
         },
-        "value": 297,
+        "value": 312,
         "accuracy": 5,
         "damage_type": "stab",
         "final": true
@@ -2455,14 +2462,14 @@
         "aainherits": "UrukHai",
         "name": "Uruk Hai Spearman",
         "power": 8,
-        "value": 148,
+        "value": 157,
         "damage_type": "stab",
         "final": true
     },
     "UrukHaiSword": {
         "aainherits": "UrukHai",
         "name": "Uruk Hai Swordsman",
-        "value": 132,
+        "value": 140,
         "final": true
     },
     "Southrons": {
@@ -2470,7 +2477,7 @@
         "name": "Southrons",
         "armor": 9,
         "health": 12,
-        "value": 57,
+        "value": 60,
         "final": false
     },
     "RhunAxe": {
@@ -2480,7 +2487,7 @@
         "armor": 13.5,
         "power": 9.5,
         "health": 15,
-        "value": 292,
+        "value": 307,
         "abilities": {
             "armor_break": 1.5,
             "chain_attack": 1
@@ -2494,7 +2501,7 @@
         "armor": 15,
         "power": 6.5,
         "health": 18,
-        "value": 315,
+        "value": 332,
         "abilities": {
             "thorns": 1.5
         },
@@ -2508,7 +2515,7 @@
         "power": 9,
         "health": 13,
         "range": 4.5,
-        "value": 220,
+        "value": 232,
         "abilities": {
             "armor_break": 1.5,
             "pierce": 1,
@@ -2528,7 +2535,7 @@
             "fear": 1,
             "unyielding": 1
         },
-        "value": 3447,
+        "value": 3628,
         "accuracy": 5,
         "speed": 0.8,
         "damage_type": "smash",
@@ -2552,7 +2559,7 @@
             "formation_break": 1,
             "crit": 1
         },
-        "value": 2185,
+        "value": 2300,
         "accuracy": 7,
         "final": true
     },
@@ -2577,7 +2584,7 @@
             "pierce": 3,
             "slow": 1
         },
-        "value": 2439,
+        "value": 2938,
         "accuracy": 16,
         "damage_type": "stab",
         "final": true,
@@ -2596,7 +2603,7 @@
             "berserk": 1,
             "double_strike": 1
         },
-        "value": 460,
+        "value": 484,
         "accuracy": 7,
         "final": true
     },
@@ -2607,8 +2614,11 @@
         "armor": 6,
         "range": 4,
         "health": 9,
-        "value": 165,
+        "value": 162,
         "accuracy": 2,
+        "abilities": {
+            "poison": 0.8
+        },
         "damage_type": "stab",
         "final": true,
         "ranged": true
@@ -2625,7 +2635,7 @@
             "headhunter": 1,
             "focus": 1
         },
-        "value": 515,
+        "value": 542,
         "accuracy": 8,
         "tags": [
             "spearman"
@@ -2643,7 +2653,7 @@
             "crit": 1,
             "warcry": 0.8
         },
-        "value": 255,
+        "value": 268,
         "accuracy": 6,
         "final": true
     },
@@ -2658,7 +2668,7 @@
             "crit": 1,
             "headhunter": 1
         },
-        "value": 399,
+        "value": 420,
         "accuracy": 6,
         "final": true
     },
@@ -2666,7 +2676,7 @@
         "aainherits": "Southrons",
         "name": "Haradrim Spearman",
         "power": 7,
-        "value": 122,
+        "value": 128,
         "accuracy": 5,
         "damage_type": "stab",
         "final": true
@@ -2674,7 +2684,7 @@
     "HaradrimSword": {
         "aainherits": "Southrons",
         "name": "Haradrim Swordsman",
-        "value": 95,
+        "value": 100,
         "final": true
     },
     "Mumakil_baby": {
@@ -2687,7 +2697,7 @@
         "abilities": {
             "disengage": 1
         },
-        "value": 89,
+        "value": 94,
         "accuracy": 5,
         "final": true
     },
@@ -2699,7 +2709,7 @@
         "armor": 9,
         "health": 11,
         "abilities": {},
-        "value": 57,
+        "value": 60,
         "accuracy": 4,
         "attack_counter": 0,
         "attacked": false,
@@ -2738,7 +2748,7 @@
             "slow": 1,
             "heal_army": 1
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 13,
         "damage_type": "radiant",
         "final": false
@@ -2746,32 +2756,34 @@
     "Gandalf": {
         "aainherits": "Wizard",
         "name": "Gandalf",
-        "value": 93205,
+        "value": 98111,
         "final": true
     },
     "Saruman": {
         "aainherits": "Wizard",
         "name": "Saruman",
-        "power": 14,
+        "power": 15,
         "attacks": 2,
         "armor": 12,
         "health": 38,
         "range": 3,
         "abilities": {
             "warcry": 1.5,
+            "assassinate": 1.5,
             "focus": 1,
             "fear": 3,
             "terror": 2,
             "formation_break": 2,
-            "splash": 2,
+            "splash": 2.5,
             "dread": 1,
             "chain_attack": 1,
             "disengage": 1,
             "slow": 2,
             "cripple": 2,
-            "armor_break": 1
+            "armor_break": 1,
+            "burn": 0.5
         },
-        "value": 3225,
+        "value": 2696,
         "accuracy": 12,
         "damage_type": "radiant",
         "final": true,
@@ -2792,7 +2804,7 @@
             "dread": 0.5,
             "cripple": 1.5
         },
-        "value": 57,
+        "value": 60,
         "accuracy": 10,
         "damage_type": "necrotic",
         "final": false,
@@ -2813,13 +2825,13 @@
         "armor": 10,
         "health": 23,
         "abilities": {
-            "lifesteal": 2,
+            "lifesteal": 1.5,
             "terror": 1,
             "fear": 2,
             "dread": 1,
             "formation_break": 1
         },
-        "value": 261812,
+        "value": 269540,
         "accuracy": 10,
         "final": true
     },
@@ -2837,13 +2849,13 @@
             "dread": 0.5,
             "splash": 1
         },
-        "value": 3157,
+        "value": 3323,
         "final": true
     },
     "Nazgul": {
         "aainherits": "Ringwraith",
         "name": "Nazg\u00fbl",
-        "value": 2784,
+        "value": 2931,
         "final": true
     },
     "AngmarHexer": {
@@ -2859,9 +2871,10 @@
             "slow": 3,
             "fear": 2,
             "dread": 2,
-            "soul_harvest": 1
+            "soul_harvest": 1,
+            "poison": 1.5
         },
-        "value": 861,
+        "value": 1038,
         "accuracy": 9,
         "damage_type": "necrotic",
         "final": true,
@@ -2881,7 +2894,7 @@
             "terror": 1,
             "crit": 1
         },
-        "value": 1477,
+        "value": 1555,
         "accuracy": 8,
         "final": true,
         "tags": [
@@ -2903,9 +2916,10 @@
             "assassinate": 3,
             "crit": 1,
             "soul_harvest": 1,
-            "dread": 1
+            "dread": 1,
+            "poison": 0.6
         },
-        "value": 444,
+        "value": 521,
         "accuracy": 9,
         "final": true
     },
@@ -2928,9 +2942,10 @@
             "cripple": 2,
             "slow": 2,
             "stun": 2,
-            "disengage": 1
+            "disengage": 1,
+            "poison": 2
         },
-        "value": 1133,
+        "value": 1242,
         "accuracy": 13,
         "final": true
     },
@@ -2944,7 +2959,7 @@
         "abilities": {
             "crit": 1
         },
-        "value": 1250,
+        "value": 1316,
         "accuracy": 6,
         "final": false,
         "tags": [
@@ -2968,7 +2983,7 @@
             "disengage": 1,
             "formation_break": 2
         },
-        "value": 13997,
+        "value": 14734,
         "accuracy": 10,
         "final": true
     },
@@ -2991,7 +3006,7 @@
             "formation_break": 2,
             "charge": 3
         },
-        "value": 42178,
+        "value": 44398,
         "accuracy": 13,
         "final": true
     },
@@ -3009,7 +3024,7 @@
             "unyielding": 1,
             "stun": 1
         },
-        "value": 1764,
+        "value": 1857,
         "accuracy": 9,
         "final": true
     },
@@ -3025,7 +3040,7 @@
             "slow": 1,
             "disengage": 1
         },
-        "value": 438,
+        "value": 505,
         "accuracy": 6,
         "speed": 1.4,
         "final": true,
@@ -3045,7 +3060,7 @@
             "formation_break": 0.8,
             "disengage": 1
         },
-        "value": 333,
+        "value": 351,
         "accuracy": 8,
         "final": true
     },
@@ -3062,7 +3077,7 @@
             "crit": 1,
             "charge": 1
         },
-        "value": 858,
+        "value": 903,
         "accuracy": 8,
         "final": true
     },
@@ -3080,7 +3095,7 @@
             "formation_break": 0.6,
             "charge": 1
         },
-        "value": 419,
+        "value": 441,
         "accuracy": 8,
         "tags": [
             "axeman"
@@ -3090,7 +3105,7 @@
     "Rohirrim": {
         "aainherits": "Eorlingas",
         "name": "Rohirrim Cavalry",
-        "value": 226,
+        "value": 238,
         "final": true
     },
     "WestfoldMilitia": {
@@ -3099,7 +3114,7 @@
         "power": 5,
         "armor": 9,
         "health": 10,
-        "value": 75,
+        "value": 79,
         "accuracy": 4,
         "speed": 1,
         "final": true,
@@ -3110,7 +3125,7 @@
     "Troops": {
         "aainherits": "Monster",
         "name": "Troops",
-        "value": 57,
+        "value": 60,
         "final": false
     }
 }

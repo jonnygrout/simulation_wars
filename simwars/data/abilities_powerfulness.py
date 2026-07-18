@@ -2,6 +2,7 @@ ability_values =  {
   "armor_break": 20.2,
   "assassinate": 17.5,
   "banner": 19.0,
+  "burn": 27.7,
   "berserk": 18.4,
   "block": 19.1,
   "chain_attack": 18.2,
@@ -24,6 +25,7 @@ ability_values =  {
   "hunter": 27.0,
   "lifesteal": 8.1,
   "pierce": 21.1,
+  "poison": 29.8,
   "regenerate": 37.8,
   "reincarnate": 60.0,
   "revenge": 13.1,
@@ -39,3 +41,4 @@ ability_values =  {
   "heal_army": 45,
   "heal_elite": 35
 }
+# formula: round(("raw value" + 19.8) * 0.675, 1)

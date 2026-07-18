@@ -88,6 +88,23 @@ def start_turn(
     else:
         attacker.stunned = False
 
+    for damage_set in [(attacker.burn_duration, attacker.burn_damage, "fire"), (attacker.poison_duration, attacker.poison_damage, "poison")]:
+        duration = damage_set[0]
+        cdamage = damage_set[1]
+        damage_type = damage_set[2]
+        if duration > 0:
+            attacker.health -= damage(None, attacker, cdamage, damage_type)
+            if attacker.health <= 0:
+                ateam.units.remove(attacker)
+                if attacker in ateam.frontline:
+                    ateam.frontline.remove(attacker)
+                ateam.dead.add(attacker)
+            duration = max(duration - 1, 0)
+    if attacker.burn_duration == 0:
+        attacker.burn_damage = 0
+    if attacker.poison_duration == 0:
+        attacker.poison_damage = 0
+
     if any(ability for ability in attacker._abilities if ability in ON_TURN_START):
         ateam.dead, dteam.dead = apply_on_turn_start(
             attacker, ateam, dteam, battle
@@ -114,17 +131,23 @@ def unit_antis(at, de, dam):
 
 
 
-def damage(attacker, defender) -> int:
+def damage(attacker, defender, damage=False, damage_type=False) -> int:
     # randomizes damage
-    dam = random.uniform(min(round(attacker.power * 0.75, 1), round(attacker.power, 1)-1), max(round(attacker.power * 1.25, 1), round(attacker.power, 1)+1))
+    if not damage:
+        damage = attacker.power
+    if not damage_type:
+        damage_type = attacker.damage_type
+    dam = random.uniform(min(round(damage * 0.75, 1), round(damage, 1)-1), max(round(damage * 1.25, 1), round(damage, 1)+1))
     # resistance and vurablility
-    if attacker.damage_type in defender.resist:
-        dam = dam * 0.7
-    if attacker.damage_type in defender.weak_to:
-        dam = dam * 1.5
-    if defender.stunned:
-        dam *= 1.2
-    dam = unit_antis(attacker, defender, dam)
+    if damage_type and defender:
+        if damage_type in defender.resist:
+            dam = dam * 0.7
+        if damage_type in defender.weak_to:
+            dam = dam * 1.5
+        if defender.stunned:
+            dam *= 1.2
+    if attacker and defender:
+        dam = unit_antis(attacker, defender, dam)
     return dam
 
 

@@ -184,6 +184,10 @@ class Monster:
     first: bool = False
     reincarnated: bool = False
     stunned_duration: int = 0
+    burn_damage: int = 0
+    burn_duration: int = 0
+    poison_damage: int = 0
+    poison_duration: int = 0
     total_kills: int = 0
     battle_damage: int = 0
     front_first: int = 0

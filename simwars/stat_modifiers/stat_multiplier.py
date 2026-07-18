@@ -10,12 +10,12 @@ INPUT_FILE = "creatures.json"
 OUTPUT_FILE = "creatures.json"
 
 
-def scale_stat(data, factor, stat, ranged=False):
+def scale_stat(data, factor, stat, only_ranged=False):
     """
     Multiply every creature's armor by factor
     """
     for name, unit in cre_dict.items():
-        if ranged:
+        if only_ranged:
             if stat in unit and cre_dict[name]["ranged"] is True:
                 old = unit[stat]
                 new = round(old * factor)

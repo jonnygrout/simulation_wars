@@ -10,7 +10,7 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # -----------------------------------
 
 ABILITY_POOL = [
-    "hunter"
+    "stun"
 ]
 
 
@@ -60,12 +60,12 @@ for ability in ABILITY_POOL:
     print(f"\n===== TESTING ABILITY: {ability} =====")
 
     # deep copy so we reset every time
-    raw_test = copy.deepcopy(raw_test_original)
+    raw_test = copy.deepcopy(raw_base)
 
     FULL_BASE = build_full_cre_dict(raw_base)
     FULL_TEST = build_full_cre_dict(raw_test)
 
-    units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
+    units = resolve_units(TEST_SELECTION, [], raw_test, FULL_TEST)
 
     for unit in units:
         raw_test[unit]["abilities"] = {ability: 1}
@@ -73,7 +73,7 @@ for ability in ABILITY_POOL:
     # rebuild full dicts each run
     FULL_TEST = build_full_cre_dict(raw_test)
 
-    units = resolve_units(TEST_SELECTION, raw_test, FULL_TEST)
+    units = resolve_units(TEST_SELECTION, [], raw_test, FULL_TEST)
 
     baselines = [
         ("MordorOrcSword", 400),
@@ -104,8 +104,8 @@ for ability in ABILITY_POOL:
 # SAVE RESULTS
 # -----------------------------------
 
-with open(DATA_DIR / "ability_results.json", "w") as f:
-    json.dump(ability_results, f, indent=4)
+# with open(DATA_DIR / "ability_results.json", "w") as f:
+#     json.dump(ability_results, f, indent=4)
 print(ability_results)
 print("\nFINAL RESULTS:")
 for k, v in ability_results.items():
