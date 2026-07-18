@@ -1510,3 +1510,12 @@ def Saruman_voice_of_saruman(ctx:CombatContext):
                 ctx.round,
                 f"{victim.display_name} was seduced by the Voice of Saruman!!",
             )
+
+@on_round_start("Volcano_erupt")
+def Volcano_erupt(ctx:CombatContext):
+    volcano, Volcano_erupt_level = setup_ability(ctx, "Volcano_erupt", unit=ctx.unit)
+    create_num = random.randint(0, Volcano_erupt_level+1)
+    new_units = ca.teamadd(set(), {"Meteor": create_num}, cre_dict)
+    for meteor in new_units:
+        meteor.front_first = 20
+    ctx.friendly_team.update(new_units)

@@ -50,19 +50,51 @@ Input:focus {
     border: solid #5aa9ff;
 }
 
+#middle_panel {
+    height: 1fr;
+}
+
+#values {
+    height: auto;
+    dock: bottom;
+    margin-top: 1;
+}
+
+#values Vertical {
+    height: auto;
+    padding: 0;
+}
+
+#values Label {
+    height: auto;
+    padding: 0;
+}
+
+#values #tot,
+#values #cur {
+    height: auto;
+    width: auto;
+    color: #7dd3fc;
+}
 #stats_panel {
+    height: 1fr;
     border: heavy gray;
     background: #161a22;
     padding: 1 2;
-    height: auto;
-    max-height: 1fr;
-    min-height: 0;
-    overflow-y: hidden;
+    overflow-y: auto;
 }
 
 /* Value section */
 #values {
     margin-top: 1;
+}
+
+#remaining_box {
+    dock: bottom;
+    height: auto;
+    padding: 0;
+    background: #161a22;
+    border-top: solid #3a3f4b;
 }
 
 #search_panel {

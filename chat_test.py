@@ -300,6 +300,6 @@ def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, 
 
     # print((sum(changes)/len(changes))-2.75)
 if __name__ == "__main__":
-    not_done_units = ['WildBeasts']
+    not_done_units = []
     to_not_to = ["GreatEagle", "Beorn", "Thranduil"]
-    balence(['UrukHai', 'VolcanoDwarf'], to_not_to)
+    balence(['UrukHai', 'VolcanoDwarf', 'WildBeasts'], to_not_to)

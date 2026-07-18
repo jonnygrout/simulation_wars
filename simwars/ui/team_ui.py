@@ -219,10 +219,12 @@ def team_ui(
     def is_affordable(cre_key, remaining):
         return round(cre_dict[cre_key]["value"], -1) <= remaining
 
-    def group_by_display_name(team_set):
+    def group_by_display_name(team_set, army_display=False):
         groups = {}
         for unit in team_set:
-            name = getattr(unit, "display_name", None) or unit.name
+            name = unit.display_name
+            if army_display:
+                name = name.replace(" The Masterful", " (M)")
             groups.setdefault(name, []).append(unit)
         return groups
 
@@ -263,7 +265,7 @@ def team_ui(
                 except KeyError:
                     return "No Stats"
 
-                abilities = format_abilities({name.replace(f"{m.id}_", "").replace("_", ""): level for name, level in m.abilities.items()})
+                abilities = format_abilities({name.replace(f"{m.id}_", "").replace("_", " "): level for name, level in m.abilities.items()})
 
                 return f"""Name: {m.display_name}
 Value: {m.value}
@@ -303,7 +305,7 @@ Abilities: {abilities}
             for ability in ability_data:
                 avg_level = level_sum[ability] / ability_data[ability]
                 ability_lines.append(
-                    f"{ability.replace(units[0].id, "").replace("_", "")} (Units: {ability_data[ability]}, Lv: {avg_level:.1f})"
+                    f"{ability.replace(units[0].id, "").replace("_", " ")} (Units: {ability_data[ability]}, Lv: {avg_level:.1f})"
                 )
 
             abilities = "\n".join(ability_lines) if ability_lines else "None"
@@ -332,8 +334,8 @@ Abilities: {abilities}
         oteam = team.copy()
         tot_val = 0
         cur_val = 0
-        tot = Digits(value=str(tot_val), name="Total Value", id="tot")
-        cur = Digits(value=str(cur_val), name="Current Value", id="cur")
+        tot = Label(str(tot_val), name="Total Value", id="tot")
+        cur = Label(str(cur_val), name="Current Value", id="cur")
         rem = Digits(value=str(tot_val - cur_val), name="Remaining Value", id="rem")
         BINDINGS = (
             ("r", "attack", "Ready to Continue"),
@@ -379,11 +381,11 @@ Abilities: {abilities}
             # gold spent THIS TURN only
             self.cur_val = 0
 
-            self.grouped_units = group_by_display_name(self.all_units)
+            self.grouped_units = group_by_display_name(self.all_units, True)
 
             # UI values
-            self.tot = Digits(value=str(tot_value), id="tot")
-            self.cur = Digits(value="0", id="cur")
+            self.tot = Label(str(tot_value), id="tot")
+            self.cur = Label("0", id="cur")
             self.rem = Digits(value=str(tot_value), id="rem")
 
             super().__init__(driver_class, css_path, watch_css, ansi_color)
@@ -477,7 +479,7 @@ Abilities: {abilities}
                 if isinstance(raw, dict):
                     for ability, level in raw.items():
                         if any(True for word in u.name.split() if word in ability):
-                            ability.replace(f"{u.id}", "").replace("_", "")
+                            ability.replace(f"{u.id}", "").replace("_", " ")
                         ability = str(ability)
 
                         if ability not in ability_data:
@@ -499,7 +501,7 @@ Abilities: {abilities}
                 )
 
                 for ability, data in sorted_abilities:
-                    ability.replace(f"{u.id}", "").replace("_", "")
+                    ability.replace(f"{u.id}", "").replace("_", " ")
                     avg_level = data["total_level"] / data["count"]
                     if len(units) == 1:
                         ability_lines.append(f"{ability} {avg_level:.1f}")
@@ -610,8 +612,9 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                         placeholder="enter to add/remove",
                         id="buy_input",
                     )
-                with Vertical():
+                with Vertical(id="middle_panel"):
                     yield RichLog(id="stats_panel", markup=True, wrap=True, auto_scroll=False)
+                    
                     with Horizontal(id="values"):
                         with Vertical():
                             yield Label("Total Value")
@@ -619,17 +622,18 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                         with Vertical():
                             yield Label("Team Value")
                             yield self.cur
-                    yield Label("Remaining Value")
-                    yield self.rem
+
+                    with Vertical(id="remaining_box"):
+                        yield Label("Remaining Value")
+                        yield self.rem
                 with Vertical():
                     te = DataTable(id="army_table")
                     te.cursor_type = "row"
                     te.add_column("Troop")
-                    te.add_column("Number")
-                    grouped = group_by_display_name(self.all_units)
+                    te.add_column("Number", width=6)
+                    grouped = group_by_display_name(self.all_units, army_display=True)
                     for name, units in grouped.items():
-                        real_name = next(iter(cre for cre in cre_dict if cre_dict[cre]["name"] == units[0].base_name))
-                        color = get_faction_color(real_name, tint=0)
+                        color = get_faction_color(units[0].key, tint=0)
                         te.add_row(Text(name, style=color), f"x{len(units)}", key=(f"owned_group::{name}"))
                     yield te
             with Container(id="search_panel", classes="hidden"):
@@ -642,6 +646,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                         ("Accuracy", "accuracy"),
                         ("Health", "health"),
                     ],
+                    value="value",
                     prompt="Choose stat",
                     id="search_stat",
                 )
@@ -843,7 +848,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                         if removed >= abs(actual_added):
                             break
 
-            grouped = group_by_display_name(self.all_units)
+            grouped = group_by_display_name(self.all_units, army_display=True)
 
             for name, units in grouped.items():
                 color = get_faction_color(units[0].key, tint=0)
@@ -881,7 +886,6 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 panel.clear()
                 panel.write(self.stats(value, kind="shop"))
 
-                panel = self.query_one("#stats_panel", RichLog)
                 color = get_faction_color(value)
                 panel.border_title = cre_dict[value].get("display_name", cre_dict[value]["name"])
                 panel.styles.border_title_color = color

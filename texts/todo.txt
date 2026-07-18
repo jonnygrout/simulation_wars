@@ -1,7 +1,5 @@
-select multiple formations at once
 balrog & dragon abilities
 super units
-ui current unit display overflow fix (both)
 
 THINGS TO ADD
 skirmisher units
