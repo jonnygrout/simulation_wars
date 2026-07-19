@@ -1201,6 +1201,7 @@
             "disengage": 1
         },
         "value": 178,
+        "tags": ["support"],
         "accuracy": 5,
         "final": true
     },
@@ -2376,6 +2377,7 @@
             "warcry": 1
         },
         "value": 82,
+        "tags": ["support"],
         "accuracy": 2,
         "final": true
     },
