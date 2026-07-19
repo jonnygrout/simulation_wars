@@ -1,161 +1,161 @@
 {
   "BlackBeast": {
     "Werewolf": 1,
-    "ColdDrake": 1.5,
-    "FellBeast": 1,
-    "Shelob": 1.5,
-    "Balrog": 3,
-    "DragonOfTheNorth": 2.5
+    "ColdDrake": 1.8,
+    "FellBeast": 1.5,
+    "Shelob": 2.0,
+    "Balrog": 2.8,
+    "DragonOfTheNorth": 2.4
   },
 
   "BlackNumenorean": {
-    "BlackNumenoreanDreadKnight": 1,
-    "BlackGuard": 2,
-    "BlackNumenoreanChampion": 1,
-    "Ar-Pharazon": 2
+    "BlackNumenoreanDreadKnight": 1.0,
+    "BlackGuard": 1.5,
+    "BlackNumenoreanChampion": 1.2,
+    "Ar-Pharazon": 2.5
   },
 
   "Dunedain": {
-    "DunedainChampion": 1,
-    "Aragorn": 3
+    "DunedainChampion": 1.5,
+    "Aragorn": 2.7
   },
 
   "Edain": {
-    "Tuor": 1,
-    "Hurin": 2,
-    "Turin": 3
+    "Tuor": 1.8,
+    "Hurin": 2.3,
+    "Turin": 3.0
   },
 
   "Eldar": {
-    "HouseOfTheHammer": 1,
+    "HouseOfTheHammer": 1.5,
     "HouseOfTheFountain": 1,
-    "HouseOfTheSwallow": 1,
+    "HouseOfTheSwallow": 1.5,
     "HouseOfTheWing": 1,
-    "Rog": 2,
-    "Duilin": 2,
-    "Ecthelion": 2,
-    "Glorfindel": 2,
-    "Beleg": 2,
-    "Elrond": 2,
-    "Fingolfin": 3
+    "Rog": 2.0,
+    "Duilin": 2.0,
+    "Ecthelion": 2.3,
+    "Glorfindel": 2.5,
+    "Beleg": 2.3,
+    "Elrond": 2.5,
+    "Fingolfin": 3.0
   },
 
   "Ents": {
-    "Fangorn": 2
+    "Fangorn": 1.8
   },
 
   "Eorlingas": {
-    "RoyalGuard": 1,
-    "RoyalHorseArcher": 1,
-    "OathboundRider": 1,
-    "Helm": 2,
-    "Eorl": 3
+    "RoyalGuard": 1.3,
+    "RoyalHorseArcher": 1.2,
+    "OathboundRider": 1.0,
+    "Helm": 2.2,
+    "Eorl": 2.8
   },
 
   "Goblin": {
-    "GoblinFanatic": 1,
-    "GoblinCaveBurrower": 1
+    "GoblinFanatic": 1.0,
+    "GoblinCaveBurrower": 1.2
   },
 
   "Gondorian": {
-    "Trebuchet": 1,
-    "GondorianCitadelGuard": 1,
-    "SwanKnight": 1,
-    "Boromir": 2,
-    "Imrahil": 2
+    "Trebuchet": 1.0,
+    "GondorianCitadelGuard": 1.4,
+    "SwanKnight": 1.6,
+    "Boromir": 2.3,
+    "Imrahil": 2.1
   },
 
   "HighElf": {
-    "HighElfBladeDancer": 1,
-    "HighElfSentinel": 1,
-    "HighElfChampion": 1,
-    "Gil-galad": 3
+    "HighElfBladeDancer": 1.0,
+    "HighElfSentinel": 1.2,
+    "HighElfChampion": 1.4,
+    "Gil-galad": 2.7
   },
 
   "Hobbits": {
-    "Bandobras": 2
+    "Bandobras": 2.2
   },
 
   "Meteors": {
   },
 
   "MordorOrc": {
-    "MordorOrcDrummer": 1,
-    "Grond": 2,
-    "MorannonOrc": 1,
-    "MordorOrcChampion": 1,
-    "MouthOfSauron": 2,
-    "Gothmog": 2
+    "MordorOrcDrummer": 0.8,
+    "Grond": 2.2,
+    "MorannonOrc": 1.2,
+    "MordorOrcChampion": 1.4,
+    "MouthOfSauron": 1.8,
+    "Gothmog": 2.0
   },
 
   "MountainDwarf": {
-    "MountainDwarfWarHorner": 1,
-    "KhazadHearthguard": 2,
-    "MountainDwarfIronbreaker": 1,
-    "MountainDwarfDreadnought": 1,
-    "Thorin": 2,
-    "Dain": 2,
-    "Durin": 3
+    "MountainDwarfWarHorner": 1.2,
+    "KhazadHearthguard": 2.0,
+    "MountainDwarfIronbreaker": 1.6,
+    "MountainDwarfDreadnought": 1.3,
+    "Thorin": 2.4,
+    "Dain": 2.6,
+    "Durin": 2.8
   },
 
   "Numenorean": {
-    "NumenoreanChampion": 1,
-    "Elendil": 3
+    "NumenoreanChampion": 1.3,
+    "Elendil": 2.9
   },
 
   "Ringwraith": {
-    "AngmarHexer": 1,
-    "MorgulKnight": 1,
-    "MorgulKingSlayer": 2,
-    "NazgulMounted": 2,
-    "Witch-King": 3
+    "AngmarHexer": 1.1,
+    "MorgulKnight": 1.4,
+    "MorgulKingSlayer": 2.1,
+    "NazgulMounted": 2.4,
+    "Witch-King": 2.8
   },
 
   "Southrons": {
-    "CorsairReaver": 1,
-    "HaradrimSerpentGuard": 1,
-    "EasterlingKataphrakt": 1,
-    "Bard": 2,
-    "HaradrimMumakil": 2
+    "CorsairReaver": 0.8,
+    "HaradrimSerpentGuard": 1.3,
+    "EasterlingKataphrakt": 1.5,
+    "Bard": 2.2,
+    "HaradrimMumakil": 1.8
   },
 
   "Troll": {
-    "TrollSoulCrusher": 1,
-    "OlogHai": 1,
-    "StoneGiant": 1,
-    "TrollKing": 2
+    "TrollSoulCrusher": 1.3,
+    "OlogHai": 1.4,
+    "StoneGiant": 1.7,
+    "TrollKing": 2.0
   },
 
   "UrukHai": {
-    "UrukHaiBerserker": 1,
-    "UrukHaiVanguard": 1,
-    "UrukHaiCrossbow": 1,
-    "UrukHaiChampion": 1,
-    "IsengardBallista": 2
+    "UrukHaiBerserker": 1.0,
+    "UrukHaiVanguard": 1.0,
+    "UrukHaiCrossbow": 0.5,
+    "UrukHaiChampion": 1.2,
+    "IsengardBallista": 2.0
   },
 
   "VolcanoDwarf": {
-    "DwarvenFlamecaster": 1,
-    "VolcanoDwarfDemolisher": 1,
-    "VolcanoDwarfChampion": 1,
+    "DwarvenFlamecaster": 1.0,
+    "VolcanoDwarfDemolisher": 1.4,
+    "VolcanoDwarfChampion": 1.3,
     "Volcano": 2.5
   },
 
   "WildBeasts": {
     "GreatEagle": 1,
-    "Beorn": 2,
-    "WactcherOfTheWaters": 2
+    "Beorn": 1.7,
+    "WactcherOfTheWaters": 1.9
   },
 
   "Wizard": {
-    "Saruman": 1,
-    "Gandalf": 2
+    "Saruman": 1.0,
+    "Gandalf": 1.8
   },
 
   "WoodElf": {
-    "WoodElfShadowArcher": 1,
-    "WoodElfChampion": 1,
-    "Legolas": 2,
-    "Thranduil": 2
+    "WoodElfShadowArcher": 1.2,
+    "WoodElfChampion": 1.3,
+    "Legolas": 2.1,
+    "Thranduil": 2.6
   }
 }
