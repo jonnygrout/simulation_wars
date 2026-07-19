@@ -444,8 +444,9 @@ class DeploymentScreen(Screen):
 
             group.units = filtered
 
-            new_order.insert(index, group)
+            new_order.append(group)
 
+        index = round(ratio * len(new_order))
         self.order = new_order
 
         # 4. add formation group
@@ -464,9 +465,11 @@ class DeploymentScreen(Screen):
             return
 
         choice = item.data
+        selected_index = listview.index
+        total_choices = len(listview.children)
 
         for x in range(choice.max_blocks):
-            self.make_formation(choice)
+            self.make_formation(choice, selected_index, total_choices)
         # 5. refresh UI
         self.refresh_formations()
         self.refresh_deployment()

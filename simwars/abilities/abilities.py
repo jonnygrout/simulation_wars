@@ -1580,7 +1580,7 @@ def Balrog_Flame_and_Shadow(ctx:CombatContext):
             add_event(
                 ctx.round_logs,
                 ctx.round,
-                f"Darkness engulfed {balrog.display_name}!",
+                f"Darkness engulfed {balrog.display_name}!!",
             )
         else:
             balrog.form = "flame"
@@ -1589,7 +1589,7 @@ def Balrog_Flame_and_Shadow(ctx:CombatContext):
             add_event(
                 ctx.round_logs,
                 ctx.round,
-                f"{balrog.display_name} erupted into living flame!",
+                f"{balrog.display_name} erupted into living flame!!",
             )
 
         balrog.next_shift = ctx.round + interval
@@ -1628,5 +1628,5 @@ def Legolas_master_of_weapons(ctx: CombatContext):
         add_event(
             ctx.round_logs,
             ctx.round,
-            f"{legolas.display_name} switched to his {desired}!",
+            f"{legolas.display_name} switched to his {desired}!!",
         )

@@ -65,7 +65,7 @@ class PlayerTeam:
         if set_difficulty:
             diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
             diff = diff if diff else "2"
-            self.difficulty = difficulty_dict.get(diff, int(diff))
+            self.difficulty = difficulty_dict.get(diff, float(diff))
 
         if set_hero:
             self.units = {self.make_hero(round(35000/(self.difficulty*0.7)))}

@@ -557,11 +557,11 @@ def simulate_battle(
                 apply_on_round_start(unit, team2, team1, battle)
 
         if team1.ranged or team2.ranged:
+            if battle.round_num % 2 == 0:
+                teams = (team2, team1)
+            else:
+                teams = (team1, team2)
             if battle.round_num > team1.ambushed:
-                if battle.round_num % 2 == 0:
-                    teams = (team2, team1)
-                else:
-                    teams = (team1, team2)
                 ranged_team_attack(
                     teams[0],
                     teams[1],

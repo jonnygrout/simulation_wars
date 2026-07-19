@@ -99,7 +99,6 @@ def battlesetup(
     if team1v != 0:
         new_units, team1v = team_ui(team1v, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy)
         team1 |= new_units
-        input("")
     if team1_fortress:
         team1, chokepoint = team1_fortress(team1)
     if army_bonuses or team1_army_bonus:
