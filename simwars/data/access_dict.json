@@ -1,10 +1,11 @@
 {
   "BlackBeast": {
     "Werewolf": 1,
-    "ColdDrake": 2,
+    "ColdDrake": 1.5,
     "FellBeast": 1,
+    "Shelob": 1.5,
     "Balrog": 3,
-    "DragonOfTheNorth": 3
+    "DragonOfTheNorth": 2.5
   },
 
   "BlackNumenorean": {
@@ -136,7 +137,8 @@
   "VolcanoDwarf": {
     "DwarvenFlamecaster": 1,
     "VolcanoDwarfDemolisher": 1,
-    "VolcanoDwarfChampion": 1
+    "VolcanoDwarfChampion": 1,
+    "Volcano": 2.5
   },
 
   "WildBeasts": {

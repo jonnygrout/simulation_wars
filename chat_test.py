@@ -31,8 +31,10 @@ def resolve_units(selection, avoid, raw_dict, full_dict):
 
     for item in selection:
         # case 1: exact unit
-        if item in raw_dict and full_dict[item].get("final", False) and not full_dict[item].get("ranged", True) and item not in avoid:
+        if item in raw_dict and full_dict[item].get("final", False) and item not in avoid:
             units.add(item)
+            if full_dict[item].get("ranged", False):
+                print(f"Warning: Testing ranged unit {item}")
             continue
 
         # case 2: treat as parent → get all children
@@ -43,7 +45,10 @@ def resolve_units(selection, avoid, raw_dict, full_dict):
                 if not full_dict[child].get("ranged", True) and child not in avoid:
                     units.add(child)
         else:
-            print(f"⚠️ Warning: '{item}' not found as unit or parent")
+            if item in avoid:
+                print(f"Warning: {item} is in your avoid list")
+            else:
+                print(f"⚠️ Warning: '{item}' not found as unit or parent")
 
     return sorted(units)
 
@@ -301,5 +306,5 @@ def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, 
     # print((sum(changes)/len(changes))-2.75)
 if __name__ == "__main__":
     not_done_units = []
-    to_not_to = ["Thranduil"]
-    balence([], to_not_to)
+    to_not_to = []
+    balence(["Thranduil", "Legolas"], to_not_to)

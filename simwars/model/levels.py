@@ -34,7 +34,9 @@ HEROES = [
     "Duilin Lord of the House of the Swallow",
     "Dáin Ironfoot",
     "Ar-Pharazôn the Golden",
-    "Elendil the Tall"
+    "Elendil the Tall",
+    "Gothmog Lieutenant of Morgul",
+    "Shelob Ungoliant-spawn"
 ]
 with open(DATA_DIR / "names.json") as cre_file:
     names = json.load(cre_file)

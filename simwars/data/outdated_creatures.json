@@ -116,23 +116,23 @@
     "Ar-Pharazon": {
         "aainherits": "BlackNumenorean",
         "name": "Ar-Pharaz\u00f4n the Golden",
-        "power": 20,
+        "power": 17,
         "attacks": 3,
-        "armor": 17,
-        "health": 42,
-        "accuracy": 12,
+        "armor": 15,
+        "health": 35,
+        "accuracy": 11,
         "abilities": {
-            "banner": 2,
+            "banner": 1,
             "warcry": 2,
             "formation_break": 1.5,
             "soul_harvest": 1,
-            "hunter": 2,
-            "fear": 2,
+            "hunter": 1,
+            "fear": 1.7,
             "execute": 1,
             "thorns": 1,
             "headhunter": 1
         },
-        "value": 80137,
+        "value": 43471,
         "final": true
     },
     "BlackNumenoreanAxe": {
@@ -227,7 +227,7 @@
             "headhunter": 0.5,
             "poison": 1
         },
-        "value": 818,
+        "value": 910,
         "accuracy": 8.5,
         "final": true,
         "ranged": true
@@ -897,7 +897,7 @@
             "hunter": 2,
             "poison": 1
         },
-        "value": 8469,
+        "value": 8340,
         "accuracy": 7,
         "speed": 0.7,
         "final": true
@@ -1009,13 +1009,13 @@
         "aainherits": "MountainDwarf",
         "name": "Thorin Oakenshield",
         "power": 14,
-        "attacks": 2.3,
+        "attacks": 2,
         "armor": 18,
         "health": 48,
         "abilities": {
             "crit": 2,
             "revenge": 2,
-            "berserk": 2,
+            "berserk": 1.5,
             "warcry": 2,
             "shieldwall": 1,
             "focus": 1,
@@ -1023,7 +1023,7 @@
             "formation_break": 2,
             "chain_attack": 1
         },
-        "value": 12273,
+        "value": 9789,
         "accuracy": 11.5,
         "final": true
     },
@@ -1134,13 +1134,16 @@
     "MountainDwarfCrossbow": {
         "aainherits": "MountainDwarf",
         "name": "Mountain Dwarf Crossbowman",
-        "power": 8,
+        "power": 8.5,
         "armor": 12,
         "health": 12,
-        "value": 288,
+        "value": 363,
         "range": 4.5,
         "accuracy": 3,
         "damage_type": "stab",
+        "abilities": {
+            "pierce": 1
+        },
         "final": true,
         "ranged": true
     },
@@ -1301,6 +1304,23 @@
         "speed": 1.3,
         "damage_type": "fire",
         "final": true
+    },
+    "Volcano": {
+        "aainherits": "VolcanoDwarf",
+        "name": "Volcano",
+        "power": 6,
+        "armor": 16,
+        "health": 56,
+        "abilities": {
+            "splash": 6,
+            "explode": 2,
+            "burn": 1
+        },
+        "value": 107466,
+        "accuracy": 9,
+        "range": 4,
+        "final": true,
+        "ranged": true
     },
     "Elf": {
         "aainherits": "Monster",
@@ -1775,7 +1795,7 @@
             "disengage": 2,
             "poison": 0.8
         },
-        "value": 2704,
+        "value": 1068,
         "accuracy": 9,
         "final": false,
         "ranged": true
@@ -1789,14 +1809,14 @@
         "health": 34,
         "speed": 1.3,
         "abilities": {
-            "pierce": 1,
+            "pierce": 0.5,
             "chain_attack": 2.5,
             "crit": 1,
-            "hunter": 2,
+            "hunter": 1.5,
             "focus": 1,
             "disengage": 1,
             "double_strike": 2,
-            "headhunter": 2
+            "headhunter": 1.5
         },
         "value": 5607,
         "range": 5,
@@ -1812,7 +1832,7 @@
         "power": 11,
         "attacks": 3,
         "armor": 15,
-        "health": 29,
+        "health": 35,
         "abilities": {
             "pierce": 3,
             "chain_attack": 4,
@@ -1820,11 +1840,11 @@
             "hunter": 2,
             "focus": 1,
             "disengage": 1,
-            "banner": 2.5,
+            "banner": 3,
             "block": 2,
             "slow": 1
         },
-        "value": 7137,
+        "value": 6404,
         "accuracy": 13,
         "final": true,
         "ranged": false
@@ -1987,7 +2007,32 @@
             "stun": 1,
             "poison": 2
         },
-        "value": 338,
+        "value": 311,
+        "speed": 1,
+        "final": true
+    },
+    "Shelob": {
+        "aainherits": "BlackBeast",
+        "name": "Shelob Ungoliant-spawn",
+        "damage_type": "poison",
+        "power": 12,
+        "attacks": 2,
+        "armor": 6,
+        "health": 38,
+        "accuracy": 10,
+        "abilities": {
+            "armor_break": 2,
+            "slow": 3,
+            "cripple": 2,
+            "dread": 1.5,
+            "pierce": 2,
+            "hunter": 2,
+            "stun": 1,
+            "poison": 4,
+            "fear": 1,
+            "soul_harvest": 2
+        },
+        "value": 3506,
         "speed": 1,
         "final": true
     },
@@ -2015,7 +2060,7 @@
             "dread": 2,
             "burn": 2
         },
-        "value": 10213,
+        "value": 198691,
         "accuracy": 10,
         "damage_type": "fire",
         "final": true
@@ -2379,13 +2424,16 @@
     "UrukHaiCrossbow": {
         "aainherits": "UrukHai",
         "name": "Uruk Hai Crossbowman",
-        "power": 6,
+        "power": 7,
         "armor": 9,
         "health": 10,
         "range": 4.5,
-        "value": 227,
-        "accuracy": 2,
+        "value": 314,
+        "accuracy": 2.5,
         "damage_type": "stab",
+        "abilities": {
+            "pierce": 1
+        },
         "final": true,
         "ranged": true
     },
@@ -2407,16 +2455,16 @@
     "UrukHaiChampion": {
         "aainherits": "UrukHai",
         "name": "Uruk Hai Champion",
-        "power": 9.5,
+        "power": 9,
         "attacks": 2,
         "armor": 14.5,
         "health": 18,
         "abilities": {
-            "thorns": 1.5,
+            "thorns": 1,
             "hunter": 1,
             "armor_break": 1
         },
-        "value": 901,
+        "value": 847,
         "accuracy": 6.5,
         "tags": [
             "axeman"
@@ -2614,7 +2662,7 @@
         "armor": 6,
         "range": 4,
         "health": 9,
-        "value": 162,
+        "value": 195,
         "accuracy": 2,
         "abilities": {
             "poison": 0.8
@@ -2762,8 +2810,8 @@
     "Saruman": {
         "aainherits": "Wizard",
         "name": "Saruman",
-        "power": 15,
-        "attacks": 2,
+        "power": 16,
+        "attacks": 3,
         "armor": 12,
         "health": 38,
         "range": 3,
@@ -2783,7 +2831,7 @@
             "armor_break": 1,
             "burn": 0.5
         },
-        "value": 2696,
+        "value": 3805,
         "accuracy": 12,
         "damage_type": "radiant",
         "final": true,
@@ -2874,7 +2922,7 @@
             "soul_harvest": 1,
             "poison": 1.5
         },
-        "value": 1038,
+        "value": 1121,
         "accuracy": 9,
         "damage_type": "necrotic",
         "final": true,
@@ -2919,7 +2967,7 @@
             "dread": 1,
             "poison": 0.6
         },
-        "value": 467,
+        "value": 521,
         "accuracy": 9,
         "final": true
     },
@@ -2945,7 +2993,7 @@
             "disengage": 1,
             "poison": 2
         },
-        "value": 1193,
+        "value": 1242,
         "accuracy": 13,
         "final": true
     },

@@ -68,7 +68,9 @@ HEROES = [
     "Duilin",
     "Dain",
     "Ar-Pharazon",
-    "Elendil"
+    "Elendil",
+    "Gothmog",
+    "Shelob"
 ]
 
 def make_stat_block():
@@ -140,7 +142,7 @@ class Monster:
     damage_type: str
     final: bool
     kills: int
-    resist: dict
+    resist: list
     weak_to: dict
     xp: int
     level: int
@@ -190,6 +192,8 @@ class Monster:
     poison_duration: int = 0
     total_kills: int = 0
     battle_damage: int = 0
+    next_shift: int = 0
+    form: str = ""
     front_first: int = 0
     towards_ranged:int = 0
     battle_stat_changes: defaultdict = field(default_factory=lambda: defaultdict(float))

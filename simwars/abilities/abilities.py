@@ -5,6 +5,23 @@ from simwars.model.real_creatures import cre_dict
 from simwars.model.monster import Monster
 import simwars.data.ability_info as ai
 
+def swicth_abilities(creature, level, add_abilities, remove_abilities, resist_t=None, old_kw=None, new_kw=None):
+        if old_kw:
+            for k in list(creature.temp_abilities.keys()):
+                creature.add_ability(k, -1*level, True)
+        if new_kw:
+            for x in ai.ALL_ABILITIES:
+                if new_kw in x:
+                    creature.add_ability(x, level, True)
+        for x in add_abilities:
+            creature.add_ability(x, level, True)
+        for x in remove_abilities:
+            creature.add_ability(x, -1*level, True)
+        if resist_t:
+            if resist_t[0] in creature.resist:
+                creature.resist.remove(resist_t[0])
+            creature.resist.append(resist_t[1])
+
 def prioritized_targets(front, team):
     yield from front.copy()
     yield from (u for u in team.copy() if u not in front.copy())
@@ -1079,7 +1096,7 @@ def Ar_Pharazon_golden_king(ctx:CombatContext):
     ar_pharazon, Ar_Pharazon_golden_king_level = setup_ability(ctx, "Ar-Pharazon_golden_king", unit=ctx.unit)
     count = 0
     for unit in ctx.friendly_team:
-        if count >= Ar_Pharazon_golden_king_level*3.5:
+        if count >= Ar_Pharazon_golden_king_level*3:
             break
         if unit.inherits == "BlackNumenorean":
             unit.power += random.randint(1, max(Ar_Pharazon_golden_king_level, 2))
@@ -1400,17 +1417,17 @@ def WactcherOfTheWaters_tentacle_ambush(ctx:CombatContext):
         f"{WactcherOfTheWaters.display_name} dragged {victim.display_name} into its grasp!!",
     )
 
-@on_turn_start("Beorn_skinchanger")
-def Beorn_skinchanger(ctx:CombatContext):
-    beorn, level = setup_ability(ctx, "Beorn_skinchanger", unit=ctx.unit)
+@on_turn_start("Beorn_bear_mode")
+def Beorn_bear_mode(ctx:CombatContext):
+    beorn, level = setup_ability(ctx, "Beorn_bear_mode", unit=ctx.unit)
 
     if beorn.health > beorn.max_health / 3:
         return
 
-    if getattr(beorn, "first", False):
+    if beorn.form == "bear":
         return
-    # .first is being used to determine if he is a bear yet
-    beorn.first = True
+    
+    beorn.form = "bear"
 
     beorn.max_health += level * 5
     beorn.health += level * 5
@@ -1464,7 +1481,7 @@ def Thranduil_wood_elf_king(ctx:CombatContext):
             if unit.ranged:
                 unit.range += 0.5
 
-            if random.random() < Thranduil_wood_elf_king_level/8:
+            if random.random() < Thranduil_wood_elf_king_level/7:
                 unit.add_ability("pierce", 1, temporary=True)
             if random.random() < Thranduil_wood_elf_king_level/10:
                 unit.add_ability("disengage", 1, temporary=True)
@@ -1502,8 +1519,6 @@ def Thranduil_elven_grace(ctx:CombatContext):
 def Saruman_voice_of_saruman(ctx:CombatContext):
     saruman, level = setup_ability(ctx, "Saruman_voice_of_saruman", unit=ctx.unit)
 
-    if ctx.round % 3 != 1:
-        return
 
     candidates = [u for u in ctx.enemy_front if u.level_value < 700 and u.health > 0 and u not in ctx.enemy_dead]
 
@@ -1525,8 +1540,93 @@ def Saruman_voice_of_saruman(ctx:CombatContext):
 @on_round_start("Volcano_erupt")
 def Volcano_erupt(ctx:CombatContext):
     volcano, Volcano_erupt_level = setup_ability(ctx, "Volcano_erupt", unit=ctx.unit)
-    create_num = random.randint(0, Volcano_erupt_level+1)
+    create_num = random.randint(0, round(Volcano_erupt_level+1))
     new_units = ca.teamadd(set(), {"Meteor": create_num}, cre_dict)
     for meteor in new_units:
         meteor.front_first = 200
     ctx.friendly_team.update(new_units)
+
+@on_turn_start("Balrog_Flame_and_Shadow")
+def Balrog_Flame_and_Shadow(ctx:CombatContext):
+    balrog, level = setup_ability(ctx, "Balrog_Flame_and_Shadow", unit=ctx.unit)
+    shadow_abilities = ["assassinate", "fear", "deflect"]
+    flame_abilities = ["splash", "burn"]
+    
+    # Initialize
+    if not balrog.form:
+        balrog.form = "flame"
+        swicth_abilities(balrog, level, flame_abilities, shadow_abilities, (None, "flame"), False, "flame_form")
+        balrog.next_shift = 3
+
+    hp = balrog.health / balrog.max_health
+
+    # Escalation
+    if hp > 0.70:
+        interval = 3
+    elif hp > 0.30:
+        interval = 2
+    else:
+        interval = 1
+
+    
+
+    # Time to switch?
+    if ctx.round >= balrog.next_shift:
+
+        if balrog.form == "flame":
+            balrog.form = "shadow"
+            swicth_abilities(balrog, level, shadow_abilities, flame_abilities, ("fire", "necrotic"), "flame_form", "shadow_form")
+            balrog.armor += 1.5
+            add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"Darkness engulfed {balrog.display_name}!",
+            )
+        else:
+            balrog.form = "flame"
+            swicth_abilities(balrog, level, flame_abilities, shadow_abilities, ("necrotic", "fire"), "shadow_form", "flame_form")
+            balrog.power += 2
+            add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{balrog.display_name} erupted into living flame!",
+            )
+
+        balrog.next_shift = ctx.round + interval
+
+@on_turn_start("Legolas_master_of_weapons")
+def Legolas_master_of_weapons(ctx: CombatContext):
+    legolas, level = setup_ability(ctx, "Legolas_master_of_weapons", unit=ctx.unit)
+    bow_abilities = ["pierce", "hunter", "headhunter"]
+    knives_abilities = ["double_strike", "block", "execute"]
+    desired = "bow"
+
+    # Enemy is in melee with Legolas
+    if legolas in ctx.friendly_front:
+        desired = "knives"
+
+    # Plenty of room to shoot
+    elif len(ctx.enemy_front) <= 2:
+        desired = "bow"
+
+    # swicth from knives to bow
+    if desired == "bow" and legolas.form == "knives":
+        legolas.accuracy += 1
+        legolas.ranged = True
+        legolas.power += 1
+        swicth_abilities(legolas, level, bow_abilities, knives_abilities)
+
+    # swicth from knives to bow
+    if desired == "knives" and legolas.form == "bow":
+        legolas.ranged = False
+        legolas.attacks += 1
+        swicth_abilities(legolas, level, knives_abilities, bow_abilities)
+
+    if desired != legolas.form:
+        legolas.form = desired
+
+        add_event(
+            ctx.round_logs,
+            ctx.round,
+            f"{legolas.display_name} switched to his {desired}!",
+        )

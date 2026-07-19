@@ -31,7 +31,9 @@ HEROES = [
     "Duilin Lord of the House of the Swallow",
     "Dáin Ironfoot",
     "Ar-Pharazôn the Golden",
-    "Elendil the Tall"
+    "Elendil the Tall",
+    "Gothmog Lieutenant of Morgul",
+    "Shelob Ungoliant-spawn"
 ]
 
 def summarize_round(

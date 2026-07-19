@@ -4,7 +4,7 @@ import random
 from simwars.model.monster import ALL_ABILITIES
 from simwars.abilities.abilities import ON_ROUND_START, ON_TURN_START
 
-team1 = teamadd(set(), {'MordorOrcSword': 430})
+team1 = teamadd(set(), {'Aragorn': 430})
 team2 = teamadd(set(), {'GoblinCaveBurrower': 100})
 
 # random.seed(0)

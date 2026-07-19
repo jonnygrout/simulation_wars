@@ -548,11 +548,11 @@ def simulate_battle(
 
         round_start = set(ON_ROUND_START)
 
-        for unit in team1.units:
+        for unit in list(team1.units):
             if unit._abilities.keys() & round_start:
                 apply_on_round_start(unit, team1, team2, battle)
 
-        for unit in team2.units:
+        for unit in list(team2.units):
             if unit._abilities.keys() & round_start:
                 apply_on_round_start(unit, team2, team1, battle)
 
