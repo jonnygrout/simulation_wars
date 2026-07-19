@@ -327,6 +327,13 @@ class PlayerTeam:
         alignment = self.aligned if not alignment else alignment
         alignment = alignment_buffs("Good", self.tier_access) if alignment == "1" else alignment_buffs("Evil", self.tier_access) if alignment == "2" else ([], [])
         self.aligned, self.anti_aligned = alignment[0], alignment[1]
+        if self.aligned == []:
+            for tier, unit_dict in access_dict.values():
+                for unit, access in unit_dict.values():
+                    if access > 2.6:
+                        access = 2.6
+            for tier, access in self.tier_access:
+                access += 0.2 if tier in GOOD+EVIL else 0.3
 
 
 # Saving functions
