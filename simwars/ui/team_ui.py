@@ -392,13 +392,15 @@ Abilities: {abilities}
 
         def action_remove_all(self):
             # must have a selected shop unit
-            if not self.buy_mode or not self.selected_shop_unit:
+            if not self.buy_mode:
+                return
+            if not self.selected_shop_unit:
                 return
             inp = self.query_one("#buy_input", Input)
             # autofill the input box
             have = int(self.purchased_team.get(self.selected_shop_unit, 0))
             # auto-submit:
-            self.sub(Input.Submitted(input=inp, value=-1*have, validation_result=None))
+            self.sub(Input.Submitted(input=inp, value=str(-have), validation_result=None))
 
         def action_buy_one(self):
             # must have a selected shop unit
@@ -868,6 +870,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
 
         @on(Tree.NodeHighlighted, "#Troops")
         def high(self, message: Tree.NodeHighlighted):
+            print("highlight", message.node.data)
             self.selected_node = message.node
             data = message.node.data
             panel = self.query_one("#stats_panel", RichLog)
