@@ -87,7 +87,8 @@ def battlesetup(
     team2_fortress=False,
     random_stuff=False,
     team1_name=None,
-    campaign_team=None
+    campaign_team=None,
+    pause=False
 ) -> tuple[set[Monster], set[Monster]]:
     cant_buy = []
     if campaign_team:
@@ -142,6 +143,8 @@ def battlesetup(
     if total_team_army_bonus:
         set_formations_ui(team1)
 
+    if pause:
+        input("")
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
         team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus,

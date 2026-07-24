@@ -4,11 +4,11 @@ import random
 from simwars.model.monster import ALL_ABILITIES
 from simwars.abilities.abilities import ON_ROUND_START, ON_TURN_START
 
-team1 = teamadd(set(), {'Aragorn': 430})
+team1 = teamadd(set(), {'Aragorn': 30})
 team2 = teamadd(set(), {'GoblinCaveBurrower': 100})
 
 random.seed(0)
-battlesetup(set(), 100000, team2, 0, narration=False, team1_army_bonus=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
+battlesetup(team1, 100000, team2, 0, pause=True, narration=False, team1_army_bonus=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
 
 # finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"]}
 # for x in finals:
