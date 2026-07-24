@@ -84,9 +84,23 @@ def battlesetup(
     team1_ambushed=0,
     team2_ambushed=0,
     team1_fortress=False,
-    team2_fortress=False
+    team2_fortress=False,
+    random_stuff=False,
+    team1_name=None,
+    campaign_team=None
 ) -> tuple[set[Monster], set[Monster]]:
     cant_buy = []
+    if campaign_team:
+        team1_name = campaign_team.name
+        random_stuff = True
+        total_team_army_bonus = True
+        team1_formation_bonus = campaign_team.formation
+        want_gold = True
+        extended_stats = True
+        nation = campaign_team.nation
+        narration = True
+        xp = 1 if xp == 0 else xp
+        allowed = campaign_team.allowed_units
     if allowed:
         cant_buy = [x for x in final_creatures_list if x not in allowed and cre_dict[x]["aainherits"] not in allowed]
     if forbidden:
@@ -131,12 +145,12 @@ def battlesetup(
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
         team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus,
-        team_1_ambushed=team1_ambushed, team_2_ambushed=team2_ambushed)
+        team_1_ambushed=team1_ambushed, team_2_ambushed=team2_ambushed, random_stuff=random_stuff)
     if stat:
         if not immediate_show:
             input("Stats:")
         if team1:
-            print("team 1 won!")
+            print(f"{"team 1" if not team1_name else team1_name} won!")
             stats(team1, team1f, rond, 2, 2, team1fh, team2f) if not extended_stats else stats(team1, team1f, rond, 2, 2, team1fh, team2f, True)
             team2 = set()
         if team2:

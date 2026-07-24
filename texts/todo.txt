@@ -1,4 +1,3 @@
-
 THINGS TO ADD
 skirmisher units
 more unit tags
@@ -11,6 +10,17 @@ arena (build 2 armies with equal value)
 Monster Hunt
 
 custom titles (earned) with bonuses
+random titles with bonuses
 faction reputation/upgrades
 unit random traits
 different battle objectives
+
+hidden unit interactions
+random narration
+random super-events
+
+control added unit in stats showing
+
+group mass formations
+
+add ghan-buli-ghan

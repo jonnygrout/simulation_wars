@@ -181,7 +181,7 @@ class PlayerTeam:
         keep_chaff -= region_number * 0.065
 
         # sort by strength (level + value)
-        sorted_units = sorted(self.units, key=lambda u: u.level * 120 * u.value / 150 + u.value, reverse=True)
+        sorted_units = sorted(self.units, key=lambda u: u.level_value, reverse=True)
 
         # top 25% are elites
         elite_ratio = max(0.45 - region_number * (0.1+((self.difficulty-1)/10)), 0.04-((self.difficulty-1)/70))
@@ -195,20 +195,20 @@ class PlayerTeam:
         for u in elites:
             # 0.1 for every 500 value and for every 8 levels, auto-transfer for being a hero or for having an item
             keeping_bonus = u.value/5000 + u.level/8
-            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)+keeping_bonus) or u.item:
+            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)+keeping_bonus) or u.item or "Oliphaunt" in u.name:
                 self.units.add(u)
 
         # weak units mostly leave
         for u in chaff:
             keeping_bonus = u.value/5000 + u.level/8
-            if u.is_hero or random.random() < keep_chaff-((self.difficulty-1)/6)+keeping_bonus or u.item:
+            if u.is_hero or random.random() < keep_chaff-((self.difficulty-1)/6)+keeping_bonus or u.item or "Oliphaunt" in u.name:
                 self.units.add(u)
 
         self.gold *= 1.3
 
         self.heal_army(True)
 
-        if random.random() < 0.1+region_number/10 and possible_items:
+        if random.random() < 0.1+region_number/8 and possible_items:
             item = random.choice([x for x in possible_items if x not in self.team_items])
             input(f"You will recive {item}")
             names = {x.name for x in self.units if not x.item}

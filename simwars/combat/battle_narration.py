@@ -1,5 +1,15 @@
 from collections import Counter, defaultdict
 import random
+from simwars.model.monster import Monster
+from simwars.model.real_creatures import inherit, cre_dict
+
+def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
+    for x in cre_num:
+        for _y in range(cre_num[x]):
+            team.add(Monster.from_dict(inherit(x, full_dict), x))
+    if len([1 for z in team if z.name == "Mumakil"]) >= 2:
+        team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict), "Mumakil_baby"))
+    return team
 
 def plural(name:str):
     if "man" in name:
@@ -37,13 +47,9 @@ HEROES = [
 ]
 
 def summarize_round(
-    rond: int,
-    team1: set,
-    team2: set,
-    team1_dead: set,
-    team2_dead: set,
-    damage_events: list,
-    round_logs,
+    battle,
+    team1,
+    team2,
 ):
     global last_kill_index, HEROES
     """
@@ -57,7 +63,7 @@ def summarize_round(
     team1/team2 : sets
         Alive units after the round
 
-    team1_dead/team2_dead : sets
+    team1.dead/team2.dead : sets
         Units killed this round
 
     damage_events : list[dict]
@@ -75,7 +81,10 @@ def summarize_round(
     round_logs : defaultdict(list)
         Your existing narration storage
     """
-
+    rond = battle.rond
+    damage_events = battle.damage_events
+    round_logs = battle.round_logs
+    random_stuff = battle.random_stuff
     events = []
 
     # -------------------------------------------------
@@ -86,8 +95,8 @@ def summarize_round(
         counts = Counter(x.name for x in dead_units)
         return counts
 
-    t1_losses = group_kills(team1_dead)
-    t2_losses = group_kills(team2_dead)
+    t1_losses = group_kills(team1.dead)
+    t2_losses = group_kills(team2.dead)
 
     for name, count in t1_losses.items():
         if count >= 5:
@@ -200,7 +209,7 @@ def summarize_round(
         "Mumakil",
     ]
 
-    for dead in list(team1_dead) + list(team2_dead):
+    for dead in list(team1.dead) + list(team2.dead):
         if any(k in dead.display_name for k in important_keywords+HEROES):
             killer = None
 
@@ -218,11 +227,19 @@ def summarize_round(
     # TEAM COLLAPSE
     # -------------------------------------------------
 
-    if len(team1) <= 0.25 * (len(team1) + len(team1_dead)):
+    if len(team1) <= 0.25 * (len(team1) + len(team1.dead)):
         events.append("One army teeters on the brink of destruction.")
 
-    if len(team2) <= 0.25 * (len(team2) + len(team2_dead)):
+    if len(team2) <= 0.25 * (len(team2) + len(team2.dead)):
         events.append("The defenders begin to collapse beneath the assault.")
+
+    # -------------------------------------------------
+    # RANDOM THINGS
+    # -------------------------------------------------
+    if random_stuff:
+        event = random_event(team1, team2)
+        if event:
+            events.append(event)
 
     # -------------------------------------------------
     # QUIET ROUND HANDLER
@@ -330,3 +347,53 @@ def add_event(round_logs, rond, text):
     """
 
     round_logs[rond].append(text)
+
+def random_event(team1, team2):
+    # 0.5% chance
+    if random.random() < 0.005 and any(unit.inherits == "MountainDwarf" for unit in team1.units):
+        accendant_dwarf = random.choice(unit for unit in team1 if unit.inherits == "MountainDwarf")
+        event_text = f"{accendant_dwarf.display_name} has become Durin the Deathless"
+        accendant_dwarf.name = "Durin the Deathless"
+        accendant_dwarf.base_name = "Durin the Deathless"
+        accendant_dwarf.display = "Durin the Deathless the ascended"
+        accendant_dwarf.id = "Durin"
+        accendant_dwarf.max_health *= 3
+        accendant_dwarf.max_armor *= 1.3
+        accendant_dwarf.max_power *= 1.3
+        accendant_dwarf.xp_multiplier *= 1.9
+        abilities = ["unyielding", "formation_break", "warcry", "revenge", "cleave"]
+        for x in abilities:
+            accendant_dwarf.add_ability(x)
+        accendant_dwarf.unique_abilities["Durin_dwarf_king"] = 3
+
+    # 0.5% chance
+    elif random.random() < 0.005:
+        event_text = "The Eagles are comming! the Eagles are comming!"
+        team1.units = teamadd(team1.units, {"GreatEagle": 15})
+
+    # 0.3% chance
+    elif random.random() < 0.003 and team1.dead:
+        chosen = random.choice(team1.dead)
+        event_text = f"{chosen.display_name} was favored by the Valar and returned to Middle Earth!"
+        chosen.max_health *= 2.5
+        chosen.max_accuracy *= 2
+        chosen.health = chosen.max_health
+        chosen.add_ability("heal_elite", value=2.5, ignore_max=True)
+        chosen.add_ability("heal_army", value=3, ignore_max=True)
+        chosen.add_ability("reincarnate")
+        chosen.name += " Valar-blessed"
+        chosen.display_name += " Valar-blessed"
+        team1.dead.remove(chosen)
+        team1.units.add(chosen)
+
+    # 1% chance
+    elif random.random() < 0.01:
+        event_text = "Somewhere, Tom Bombadil is laughing."
+
+    elif random.random() < 0.01 and any(unit.top_inherits == "Dwarf" for unit in team1.units|team2.units) and any(unit.top_inherits == "Elf" for unit in team1.units|team2.units):
+        event_text = "An elf corrected a dwarf's pronunciation."
+
+    else:
+        event_text = None
+
+    return event_text

@@ -32,6 +32,7 @@ class CombatStatus:
     damage_events: list
     narration: bool
     chokepoint: int|None
+    random_stuff: bool
 
 
 @dataclass
@@ -479,6 +480,7 @@ def simulate_battle(
     formation_2_bonus=1,
     team_1_ambushed: int = 0,
     team_2_ambushed: int = 0,
+    random_stuff: bool = 0
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
     if not team_1 or not team_2:
         print("There was no contest\n")
@@ -496,7 +498,8 @@ def simulate_battle(
         damage_events=[],
         narration=narration,
         round_num=0,
-        chokepoint=Chokepoint
+        chokepoint=Chokepoint,
+        random_stuff=random_stuff
     )
 
     team1 = TeamState(
@@ -531,7 +534,7 @@ def simulate_battle(
 
     while war is True:
         if battle.narration:
-            battle.damage_events = []
+            battle.damage_events = [] 
         team1.dead = set()
         team2.dead = set()
         if stats:
@@ -634,7 +637,7 @@ def simulate_battle(
             sleep_time(max(len(team1_full), len(team2_full))**0.8, sleep)
 
         if battle.narration:
-            summarize_round(battle.round_num, team1.units, team2.units, team1.dead, team2.dead, battle.damage_events, battle.round_logs)
+            summarize_round(battle, team1, team2)
 
     if stats:
         final_plots(plot_state)

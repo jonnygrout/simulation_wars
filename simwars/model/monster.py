@@ -70,7 +70,8 @@ HEROES = [
     "Ar-Pharazon",
     "Elendil",
     "Gothmog",
-    "Shelob"
+    "Shelob",
+    "Oliphaunt"
 ]
 
 def make_stat_block():
@@ -273,7 +274,7 @@ class Monster:
         self.level_value = self.value
 
         if "Oliphaunt" in self.name:
-            self.xp_multiplier *= 1.8
+            self.xp_multiplier *= 2
 
 
 # XP section

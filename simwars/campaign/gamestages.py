@@ -34,14 +34,8 @@ def run_stage(stage_func, fight_dict, team):
                 round(team.gold),
                 remaining_enemy,
                 0,
-                allowed=team.allowed_units,
                 xp=1.5,
-                narration=True,
-                nation=team.nation,
-                want_gold=True,
-                extended_stats=True,
-                team1_formation_bonus=team.formation,
-                total_team_army_bonus=True)
+                campaign_team=team)
 
 
         team.units = first_wave | second_wave
@@ -119,16 +113,9 @@ def make_region(name, fights, multipliers=None):
                     round(team.gold + roundval(teamadd(set(), fights[i]), (0.65-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
                     enemy_team,
                     0,
-                    allowed=team.allowed_units,
-                    xp=1,
-                    narration=True,
-                    nation=team.nation,
-                    want_gold=True,
-                    extended_stats=True,
-                    team1_formation_bonus=team.formation,
-                    total_team_army_bonus = True,
                     chokepoint=chokepoint,
-                    team1_ambushed=ambushed
+                    team1_ambushed=ambushed,
+                    campaign_team=team
                 ),
                 fights[i],
                 team
@@ -229,8 +216,8 @@ def Goblin_Town():
 # Battles
 def Dagarlad(side, team=None):
     input(
-        "You will be fighting at the battle of Dagarlad, where elendil and gilgalad defeated Sauron forces and Isildur took the ring of power."
-    )
+    "You will fight in the Battle of Dagorlad, where Elendil and Gil-galad defeated Sauron's forces, and Isildur took the One Ring."
+)
     if side == 0:
         input("You will fight against the forces of Sauron.")
         t2 = teamadd(
@@ -275,15 +262,15 @@ def Dagarlad(side, team=None):
             team1_formation_bonus=True
         )
         if t2:
-            input("You have failed, and been defeated by Sauron.")
+            input("You have failed and have been defeated by Sauron's forces.")
         if team:
             input(
-                "You have sucseded and though Isildur took the ring, we know it plays out well in the end."
-            )
+    "You have succeeded. Although Isildur claimed the One Ring, history tells us that good ultimately prevailed."
+)
     else:
         input(
-            "You will be fighting against the great allience of elves and men, along with gil-galed and elendil."
-        )
+    "You will fight against the great alliance of Elves and Men, led by Gil-galad and Elendil."
+)
         t2 = teamadd(
             set(),
             {
@@ -319,19 +306,19 @@ def Dagarlad(side, team=None):
             team1_formation_bonus=True
         )
         if t2:
-            input("You have failed and the good guys won!")
+            input("You have failed. The Free Peoples have prevailed!")
         if team:
-            input("You have defeated the good guys and now may rule middle earth in bloody peace.")
+            input("You have defeated the Free Peoples. Sauron now rules Middle-earth in bloody triumph.")
 
 
 def Helms_Deep(side, team=None):
     input(
-        "You will fight in the battle of Helms Deep which determind the fate of the wizard Saruman and the Riders of Rohan."
-    )
+    "You will fight in the Battle of Helm's Deep, which determined the fate of Saruman and the kingdom of Rohan."
+)
     if side == 0:
         input(
-            "You will make an army for the Rohirrim, and because you might need it you will be able to call on elves to help you, like in the movie, you will also have mountain dwarves (for gimli), and numenorean (for Aragorn)."
-        )
+    "You will build an army for the Rohirrim. You may also recruit Elves (as in the films), Mountain Dwarves (representing Gimli), and Númenóreans (representing Aragorn)."
+)
         t2 = teamadd(
             set(),
             # Battle of Helm's Deep (Isengard)
@@ -371,16 +358,16 @@ def Helms_Deep(side, team=None):
         )
         if t2:
             input(
-                "You have failed. the rohirrim were crushed, and then later on in the battle of the pelenor fields, gondor even with aragorn was defeated by the lack of rohan flank attacks."
-            )
+    "You have failed. The Rohirrim were crushed, and without their charge at the Battle of the Pelennor Fields, Gondor fell despite Aragorn's leadership."
+)
         if team:
             input(
-                "You have succeded and beaten soruman, and rohan will now be able to gather their forces and march to the aid of gondor."
-            )
+    "You have succeeded. Saruman has been defeated, and Rohan can now gather its forces and ride to Gondor's aid."
+)
     else:
         input(
-            "You will fight against the rohirrim. You will have the Uruk Hai on your side, along with Trolls, Goblins, and Harad (for the dunlanders)"
-        )
+    "You will fight against the Rohirrim. You will command the Uruk-hai alongside Trolls, Goblins, and Haradrim standing in for the Dunlendings."
+)
         t2 = teamadd(
             set(),
             {
@@ -415,21 +402,21 @@ def Helms_Deep(side, team=None):
             team2_fortress=lambda team: helms_deep(team, False)
         )
         if t2:
-            input("You have failed, Rohan will be able to fight at the aid of gondor.")
+            input("You have failed. Rohan will now ride to Gondor's aid.")
         if team:
             input(
-                "You have succeded, and have stoped rohan from progressing in the war of the ring."
-            )
+    "You have succeeded. Rohan has been prevented from playing its crucial role in the War of the Ring."
+)
 
 
 def Pelenor_Fields(side, team=None):
     input(
-        "You will fight in the battle of Pelenor Fields which determind the fate of gondor and rohan."
-    )
+    "You will fight in the Battle of the Pelennor Fields, which determined the fate of Gondor and Rohan."
+)
     if side == 0:
         input(
-            "You will make an army for gondor, with access to gondorians, dunidian, rohan, numenoreans, ents, and numenoreans (for Aragorn)"
-        )
+    "You will build an army for Gondor, with access to Gondorians, Dúnedain, Rohirrim, Ents, Mountain Dwarves, and Númenóreans (representing Aragorn)."
+)
         t2 = teamadd(
             set(),
             # Battle of the Pelennor Fields (Mordor coalition)
@@ -493,14 +480,16 @@ def Pelenor_Fields(side, team=None):
         )
         if t2:
             input(
-                "You have failed. the gondor was defeated along with rohan. Sauron has won and now rules middle earth."
-            )
+    "You have failed. Gondor and Rohan have fallen. Sauron is victorious and now rules Middle-earth."
+)
         if team:
-            input("You have succeded and Sauron's forces have been defeated, like the book.")
+            input(
+    "You have succeeded. Sauron's forces have been defeated, just as in the books."
+)
     else:
         input(
-            "You will fight against the gondor, rohan, the dunidain, and the fellowship of the ring."
-        )
+    "You will fight against Gondor, Rohan, the Dúnedain, and the Fellowship of the Ring."
+)
         t2 = teamadd(
             set(),
             {
@@ -552,11 +541,11 @@ def Pelenor_Fields(side, team=None):
             team2_fortress= lambda team: minas_tirith(team, False)
         )
         if t2:
-            input("You have failed, gondor has defeated barad-dur, and Sauron has lost.")
+            input("You have failed. Gondor has prevailed, and Sauron has been defeated.")
         if team:
             input(
-                "You have succeded, beat Gondor and rohan at once, you now have almost free reign at most of the world."
-            )
+    "You have succeeded. Gondor and Rohan have fallen, leaving Middle-earth almost entirely under your control."
+)
 
 
 def final_battle(team):
