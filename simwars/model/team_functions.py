@@ -37,6 +37,10 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
         command += round(x_command/2.3, 1)
     if command:
         tension_level = round(tension_level/command, 1)
+    if len(team) < 15:
+        tension_level = tension_level/2
+    if len(team) == 1:
+        tension_level = 0.7
     tension_level = max(round(tension_level, 1), 0)
     hurt = [] if tension_level <= 1 else random.sample(list(team), min(round(tension_level-0.5), len(team)))
     offended = [] if round(tension_level/3.5) <= 1 else random.sample(list(team), min(round(tension_level/3.5)-1, len(team)))

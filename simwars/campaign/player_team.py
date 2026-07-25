@@ -225,22 +225,34 @@ class PlayerTeam:
                 self.add_item(item, unit)
 
         buff_past(beaten)
+        for tier in beaten:
+            if tier in self.tier_access:
+                self.tier_access[tier] += 0.15
 
 
 
 # Constant region helper functions
 
     def update_tier_access(self):
-        # 0.6 for leveled up units, 0.4 for many units, 0.4 for expensive units
         self.tier_access_temp = self.tier_access.copy()
-        for tier, access in self.tier_access_temp.items():
+        for tier in self.tier_access_temp:
             tier_units = [x for x in self.units if x.inherits == tier]
-            if any(x for x in tier_units if x.level >= 5):
-                access += 0.6
-            if len(tier_units) >= 25:
-                access += 0.4
-            if any(x for x in tier_units if x.value >= 1500):
-                access += 0.4
+            if any(x.level >= 3 for x in tier_units):
+                self.tier_access_temp[tier] += 0.3
+            if any(x.level >= 5 for x in tier_units):
+                self.tier_access_temp[tier] += 0.35
+            if len(tier_units) >= 20:
+                self.tier_access_temp[tier] += 0.25
+            if len(tier_units) >= 40:
+                self.tier_access_temp[tier] += 0.3
+            if sum(x.level_value for x in tier_units if not x.is_hero) >= 30000:
+                self.tier_access_temp[tier] += 0.4
+            if sum(x.level_value for x in tier_units if not x.is_hero) >= 5000:
+                self.tier_access_temp[tier] += 0.15
+            if any(x.value >= 1500 for x in tier_units):
+                self.tier_access_temp[tier] += 0.4
+            if any("hero" in x.tags and not x.is_hero for x in tier_units):
+                self.tier_access_temp[tier] += 0.2
         
 
     def spend_gold(self, allowed:list|None=None):
@@ -361,7 +373,7 @@ class PlayerTeam:
 
 def unit_interactions(units:set[Monster]):
     # key is the key for the cre_dict for that creature
-    unit_names = [x.key for x in units]
+    unit_names = [x.id for x in units]
     if (len([z.name == "Mumakil" for z in units]) >= 2
         and len(["Oliphaunt" in z.name for z in units]) == 0):
         units.add(crereturn("Mumakil_baby"))
@@ -370,19 +382,19 @@ def unit_interactions(units:set[Monster]):
     if all(hunter in unit_names for hunter in ["Aragorn", "Legolas", "Thorin"]):
         input("The Three great hunters have gathered together: Elf, Dwarf, and Man.")
         for hunter in ["Aragorn", "Legolas", "Thorin"]:
-            hunter = random.choice([unit for unit in units if unit.key == hunter])
+            hunter = random.choice([unit for unit in units if unit.id == hunter])
             hunter.add_ability("orc_hunter")
 
     if all(men_king in unit_names for men_king in ["Aragorn", "Elendil", "Turin"]):
         input("You have gathered together the three greatest leaders man will every know.")
         for king in ["Aragorn", "Elendil", "Turin"]:
-            king = random.choice([unit for unit in units if unit.key == king])
+            king = random.choice([unit for unit in units if unit.id == king])
             for ability in king.unique_abilities:
                 king.unique_abilities[ability] += 1
 
-    if all(men_king in unit_names for men_king in ["Aragorn", "Elendil", "Turin"]):
-            input("You have gathered together the three greatest leaders man will every know.")
-            for king in ["Aragorn", "Elendil", "Turin"]:
-                king = random.choice([unit for unit in units if unit.key == king])
-                for ability in king.unique_abilities:
-                    king.unique_abilities[ability] += 1
+    if all(men_king in unit_names for men_king in ["Aragorn", "Gandalf", "Elrond", "Saruman"]):
+            input("You have gathered together the White Counsil.")
+            for member in ["Aragorn", "Gandalf", "Elrond", "Saruman"]:
+                member = random.choice([unit for unit in units if unit.id == member])
+                for ability in member.unique_abilities:
+                    member.unique_abilities[ability] += 1

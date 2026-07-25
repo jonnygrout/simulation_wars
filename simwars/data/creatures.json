@@ -3017,6 +3017,7 @@
             "poison": 0.6
         },
         "value": 521,
+        "tags": ["assaassin"],
         "accuracy": 9,
         "final": true
     },
@@ -3043,6 +3044,7 @@
             "poison": 2
         },
         "value": 1242,
+        "tags": ["assaassin"],
         "accuracy": 13,
         "final": true
     },

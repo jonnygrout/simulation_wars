@@ -138,8 +138,6 @@ def team_ui(
         for x in cre_num:
             for _y in range(cre_num[x]):
                 team.add(Monster.from_dict(inherit(x, full_dict), x))
-        if len([1 for z in team if z.name == "Mumakil"]) >= 2:
-            team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict), "Mumakil_baby"))
         return team
 
     def team_to_counts(team_set):

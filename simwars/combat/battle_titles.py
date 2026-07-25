@@ -11,4 +11,3 @@ def on_kill_titles(attacker, killed, a_team, k_team, battle):
         attacker.max_power *= 1.2
         attacker.health *= 1.3
         attacker.max_health *= 1.3
-    return None

@@ -7,8 +7,6 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> s
     for x in cre_num:
         for _y in range(cre_num[x]):
             team.add(Monster.from_dict(inherit(x, full_dict), x))
-    if len([1 for z in team if z.name == "Mumakil"]) >= 2:
-        team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict), "Mumakil_baby"))
     return team
 
 def plural(name:str):
@@ -81,7 +79,7 @@ def summarize_round(
     round_logs : defaultdict(list)
         Your existing narration storage
     """
-    rond = battle.rond
+    rond = battle.round_num
     damage_events = battle.damage_events
     round_logs = battle.round_logs
     random_stuff = battle.random_stuff
@@ -227,10 +225,10 @@ def summarize_round(
     # TEAM COLLAPSE
     # -------------------------------------------------
 
-    if len(team1) <= 0.25 * (len(team1) + len(team1.dead)):
+    if len(team1.units) <= 0.25 * (len(team1.units) + len(team1.dead)):
         events.append("One army teeters on the brink of destruction.")
 
-    if len(team2) <= 0.25 * (len(team2) + len(team2.dead)):
+    if len(team2.units) <= 0.25 * (len(team2.units) + len(team2.dead)):
         events.append("The defenders begin to collapse beneath the assault.")
 
     # -------------------------------------------------

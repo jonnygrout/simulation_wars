@@ -268,7 +268,8 @@ def corrupt(team, gold):
 def abilifier(team, ability, value, orgin="The One Ring", temperary=False):
     for x in team:
         x.add_ability(ability, value, temporary=temperary)
-        x.ability_changes[orgin][ability] += value
+        if not temperary:
+            x.ability_changes[orgin][ability] += value
 
 def nenya_buff_user(user):
     user.add_ability("regenerate", 1)

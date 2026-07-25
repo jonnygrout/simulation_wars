@@ -233,6 +233,11 @@ class Monster:
                 self.xp_multiplier = random.uniform(2, 4.5)
                 self.display_name += " The Masterful"
 
+            if random.random() < 0.03:
+                self.accuracy += random.randint(2, 7)
+                self.add_ability("dodge", 2.5)
+                self.display_name += " The Lucky"
+
         attacks_add = round(self.attacks % 1, 1)
         if random.random() < attacks_add:
             self.attacks += 1

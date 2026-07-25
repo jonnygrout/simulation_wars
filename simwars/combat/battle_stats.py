@@ -15,7 +15,9 @@ def stats(
 ):
 
     def display(name:str):
-        return name.replace(" The Masterful", "")
+        new = name.replace(" The Masterful", "")
+        new = new.replace(" The Lucky", "")
+        return new
 
     def tracker(team):
         names = sorted(team, key=lambda x: (x.kills-x.total_kills), reverse=True)

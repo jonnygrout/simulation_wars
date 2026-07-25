@@ -17,8 +17,6 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> s
     for x in cre_num:
         for _y in range(cre_num[x]):
             team.add(Monster.from_dict(inherit(x, full_dict), x))
-    if len([1 for z in team if z.name == "Mumakil"]) >= 2:
-        team.add(Monster.from_dict(inherit("Mumakil_baby", full_dict), "Mumakil_baby"))
     return team
 
 def plural(name:str):
@@ -120,11 +118,6 @@ def battlesetup(
         team1, chokepoint = team1_fortress(team1)
     if army_bonuses or team1_army_bonus:
         set_formations_ui(team1)
-    if (
-        len([1 for z in team1 if z.name == "Mumakil"]) >= 2
-        and len([1 for z in team1 if "Oliphaunt" in z.name]) == 0
-    ):
-        team1.add(Monster.from_dict(inherit("Mumakil_baby", cre_dict), "Mumakil_baby"))
     if set_formations:
         team1_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
 
@@ -155,7 +148,7 @@ def battlesetup(
         if not immediate_show:
             input("Stats:")
         if team1:
-            print(f"{"team 1" if not team1_name else team1_name} won!")
+            print(f"{'team 1' if not team1_name else team1_name} won!")
             stats(team1, team1f, rond, 2, 2, team1fh, team2f) if not extended_stats else stats(team1, team1f, rond, 2, 2, team1fh, team2f, True)
             team2 = set()
         if team2:

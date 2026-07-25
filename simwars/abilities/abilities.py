@@ -896,6 +896,11 @@ def orc_hunter(ctx:CombatContext):
         if target.health < attacker.power/(5-orc_hunter_level) and random.random() < orc_hunter_level/4:
             attacker.attack_counter += 1
 
+@on_attack("defender:dodge")
+def dodge(ctx:CombatContext):
+    attacker, target, dodge_level = setup_ability(ctx, "dodge", defender=True)
+    ctx.value -= dodge_level
+
 @on_hit("blank")
 def blank(ctx:CombatContext):
     attacker, target, blank_level = setup_ability(ctx, "blank")

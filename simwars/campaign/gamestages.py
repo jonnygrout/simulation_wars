@@ -18,7 +18,7 @@ def run_stage(stage_func, fight_dict, team):
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
-    reward = roundval(enemy_team, 0.2-((team.difficulty-1)/30))
+    reward = roundval(enemy_team, 0.25-((team.difficulty-1)/30))
     amount = reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10), return_number=True)
 
     if team.surprised and len(team.units) >= 3:
@@ -104,13 +104,13 @@ def make_region(name, fights, multipliers=None):
                 enemy_team, chokepoint = location_dict[name](enemy_team, False)
                 ambushed = 1
                 input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]!s}")
-            enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.2
+            enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
             enemy_multiplier = min(1.0, enemy_multiplier)
             # tm is defined in run_stage
             return run_stage(
                 lambda tm: battlesetup(
                     tm,
-                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.65-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
+                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.7-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
                     enemy_team,
                     0,
                     chokepoint=chokepoint,
