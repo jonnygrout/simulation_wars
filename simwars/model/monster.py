@@ -108,7 +108,7 @@ def tagger(unit):
             unit.tags.add("shieldbearer")
         if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"] or "mumakil" in name:
             unit.tags.add("beast")
-        if any(unit._abilities.get(y, 0) >= 1 for y in unit._abilities if y in commanding_abilities):
+        if any(unit._abilities.get(y, 0) >= 1 for y in unit._abilities if y in commanding_abilities) or "captain" in name:
             unit.tags.add("commander")
         if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits, "Monster")]["value"]*1.85) and unit.value > 120:
             unit.tags.add("elite")
@@ -201,6 +201,8 @@ class Monster:
     battle_stat_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
     battle_ability_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
     battle_ability_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
+    title: str = ""
+    tier: str = ""
 
 
     # derived stats

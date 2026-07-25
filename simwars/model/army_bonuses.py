@@ -2,351 +2,16 @@ from collections import Counter
 import random
 from simwars.model.monster import Monster
 from dataclasses import dataclass
+from simwars.paths import DATA_DIR
+import json
 
-ARMY_BONUSES = {
-    "honor_gaurd": {
-        "requirements": {
-            "hero": 1,
-            "elite": 15,
-        },
-        "targets": ["hero", "elite"],
-        "effects": {
-            "health": 2,
-            "accuracy": 1
-        },
-        "abilities": {
-            "formation_break": 1,
-            "disengage": 1,
-        },
-        "effect frequency": 0.5,
-        "ability frequency": 0.3,
-    },
-    "heroic_charge": {
-        "requirements": {
-            "hero": 1,
-            "heavy cavalry": 15,
-        },
-        "targets": ["heavy cavalry"],
-        "effects": {
-            "power": 2,
-        },
-        "abilities": {
-            "charge": 1,
-            "fear": 1,
-        },
-        "effect frequency": 0.3,
-        "ability frequency": 0.15,
-    },
-    "vanguard": {
-        "requirements": {
-            "elite": 15,
-            "commander": 3,
-        },
-        "targets": ["elite"],
-        "effects": {
-            "power": 2,
-        },
-        "abilities": {
-            "focus": 1,
-        },
-        "effect frequency": 0.35,
-        "ability frequency": 0.35,
-    },
-    "pike_and_shot": {
-        "requirements": {
-            "pikeman": 15,
-            "crossbowman": 10,
-        },
-        "targets": ["pikeman", "crossbowman"],
-        "effects": {
-            "accuracy": 1,
-            "power": 1.5
-        },
-        "abilities": {
-            "armor_pierce": 1,
-        },
-        "effect frequency": 0.3,
-        "ability frequency": 0.15,
-    },
-    "very_heavy_infantry_phalanx": {
-        "requirements": {
-            "pikeman": 20,
-            "shieldbearer": 15,
-        },
-        "targets": ["pikeman", "shieldbearer"],
-        "effects": {
-            "armor": 1,
-            "power": 1
-        },
-        "abilities": {
-            "block": 1,
-        },
-        "effect frequency": 0.3,
-        "ability frequency": 0.15
-    },
-    "siege_train": {
-        "requirements": {
-            "siege": 1,
-            "shieldbearer": 10,
-        },
-        "targets": ["siege"],
-        "effects": {
-            "accuracy": 1,
-            "power": 1,
-        },
-        "abilities": {"deflect": 1.5},
-        "effect frequency": 0.8,
-        "ability frequency": 0.8,
-    },
-    "heavy_infantry_phalanx": {
-        "requirements": {
-            "spearman": 15,
-            "shieldbearer": 10,
-        },
-        "targets": ["spearman", "shieldbearer"],
-        "effects": {
-            "armor": 1,
-        },
-        "abilities": {
-            "block": 1,
-        },
-        "effect frequency": 0.3,
-        "ability frequency": 0.1
-    },
-    "shield_wall": {
-        "requirements": {
-            "shieldbearer": 10,
-            "swordsman": 15,
-        },
-        "targets": ["shieldbearer", "swordsman"],
-        "effects": {
-            "armor": 1.3,
-        },
-        "abilities": {
-            "block": 1,
-        },
-        "effect frequency": 0.2,
-        "ability frequency": 0.08,
-    },
-    "double_envelopment": {
-        "requirements": {
-            "light cavalry": 20,
-        },
-        "targets": ["light cavalry"],
-        "effects": {
-            "accuracy": 2,
-        },
-        "abilities": {
-            "hunter": 1,
-        },
-        "effect frequency": 0.3,
-        "ability frequency": 0.15,
-    },
-    "cavalry_reserve": {
-        "requirements": {
-            "heavy cavalry": 15,
-            "light cavalry": 10,
-        },
-        "targets": ["heavy cavalry", "light cavalry"],
-        "effects": {
-            "power": 1,
-            "accuracy": 1,
-        },
-        "abilities": {
-            "charge": 1,
-        },
-        "effect frequency": 0.25,
-        "ability frequency": 0.15,
-    },
-    "missile_screen": {
-        "requirements": {
-            "archer": 15,
-            "spearman": 10,
-        },
-        "targets": ["archer"],
-        "effects": {
-            "accuracy": 1,
-        },
-        "abilities": {"double_strike": 1},
-        "effect frequency": 0.15,
-        "ability frequency": 0.05,
-    },
-    "axe_wedge": {
-        "requirements": {
-            "axeman": 15,
-            "commander": 2,
-        },
-        "targets": ["axeman"],
-        "effects": {
-            "power": 2,
-            "accuracy": 1,
-        },
-        "abilities": {
-            "formation_break": 1,
-        },
-        "effect frequency": 0.25,
-        "ability frequency": 0.1,
-    },
-    "shieldbreaker_line": {
-        "requirements": {
-            "axeman": 15,
-            "spearman": 10,
-        },
-        "targets": ["axeman", "spearman"],
-        "effects": {
-            "power": 1,
-            "armor": 1,
-        },
-        "abilities": {
-            "armor_break": 1,
-        },
-        "effect frequency": 0.25,
-        "ability frequency": 0.12,
-    },
-    "ironbreakers": {
-        "requirements": {
-            "axeman": 15,
-            "shieldbearer": 15,
-            "elite": 5,
-        },
-        "targets": ["axeman", "shieldbearer", "elite"],
-        "effects": {
-            "armor": 2,
-            "power": 1,
-        },
-        "abilities": {
-            "block": 1,
-            "formation_break": 1,
-        },
-        "effect frequency": 0.3,
-        "ability frequency": 0.15,
-    },
-    "battle_line": {
-        "requirements": {
-            "spearman": 10,
-            "swordsman": 15,
-        },
-        "targets": ["spearman", "swordsman"],
-        "effects": {
-            "armor": 1,
-            "accuracy": 1,
-        },
-        "abilities": {},
-        "effect frequency": 0.18,
-        "ability frequency": 0,
-    },
-    "beast_stampede": {
-        "requirements": {
-            "beast": 15,
-        },
-        "targets": ["beast"],
-        "effects": {
-            "power": 2,
-        },
-        "abilities": {
-            "charge": 1,
-        },
-        "effect frequency": 0.15,
-        "ability frequency": 0.15,
-    },
-    "spear_block": {
-        "requirements": {
-            "spearman": 20,
-        },
-        "targets": ["spearman"],
-        "effects": {
-            "armor": 1,
-        },
-        "abilities": {
-            "shieldwall": 1,
-        },
-        "effect frequency": 0.2,
-        "ability frequency": 0.05
-    },
-    "sword_block": {
-        "requirements": {
-            "swordman": 20,
-        },
-        "targets": ["swordman"],
-        "effects": {
-            "health": 1,
-        },
-        "abilities": {},
-        "effect frequency": 0.1,
-        "ability frequency": 0
-    },
-    "pike_block": {
-        "requirements": {
-            "pikeman": 20,
-        },
-        "targets": ["pikeman"],
-        "effects": {
-            "armor": 1,
-            "power": 1
-        },
-        "abilities": {
-            "shieldwall": 1,
-        },
-        "effect frequency": 0.2,
-        "ability frequency": 0.05
-    },
-    "archer_block": {
-        "requirements": {
-            "archer": 20,
-        },
-        "targets": ["archer"],
-        "effects": {
-            "attacks": 1,
-        },
-        "abilities": {
-            "dread": 1,
-        },
-        "effect frequency": 0.05,
-        "ability frequency": 0.08
-    },
-    "crossbowman_block": {
-        "requirements": {
-            "crossbowman": 20,
-        },
-        "targets": ["crossbowman"],
-        "effects": {
-            "power": 1,
-        },
-        "abilities": {
-            "armor_pierce": 1,
-        },
-        "effect frequency": 0.3,
-        "ability frequency": 0.2
-    },
-    "cavalry_wing": {
-        "requirements": {
-            "heavy cavalry": 15,
-        },
-        "targets": ["heavy cavalry"],
-        "effects": {
-            "power": 1,
-        },
-        "abilities": {
-            "charge": 1,
-        },
-        "effect frequency": 0.2,
-        "ability frequency": 0.2
-    },
-    "axe_block": {
-        "requirements": {
-            "axeman": 15,
-        },
-        "targets": ["axeman"],
-        "effects": {
-            "power": 1,
-        },
-        "abilities": {
-            "armor_break": 1,
-        },
-        "effect frequency": 0.2,
-        "ability frequency": 0.1
-    },
-}
+with open(DATA_DIR / "army_formations.json") as cre_file:
+    ARMY_BONUSES = json.load(cre_file)
+with open(DATA_DIR / "faction_formations.json") as cre_file:
+    faction_formations = json.load(cre_file)
+
+for name, info in faction_formations.items():
+    ARMY_BONUSES[name] = info
 
 UNIT_TAGS = [
     # Core troop types
@@ -452,9 +117,9 @@ def build_formation(remaining: set[Monster], formation_name: str):
     )
 
     remaining = list(remaining)
-    return search(requirements, remaining, [])
+    return search(requirements, remaining, [], ARMY_BONUSES[formation_name].get("faction_requirements", {}))
 
-def search(requirements, available_units, chosen):
+def search(requirements, available_units, chosen, faction_requirements):
 
     # Finished every requirement
     if not requirements:
@@ -473,10 +138,27 @@ def search(requirements, available_units, chosen):
     tag, needed = requirements[0]
     remaining_requirements = requirements[1:]
 
+    allowed_factions = faction_requirements.get(tag)
+
+    if isinstance(allowed_factions, str):
+        allowed_factions = {allowed_factions}
+    elif allowed_factions is None:
+        allowed_factions = set()
+    else:
+        allowed_factions = set(allowed_factions)
+
     candidates = sorted(
-    (u for u in available_units if tag in u.tags),
-    key=lambda u: len(u.tags)
-)
+        (
+            u for u in available_units
+            if tag in u.tags
+            and (
+                not allowed_factions
+                or u.inherits in allowed_factions
+                or u.top_inherits in allowed_factions
+            )
+        ),
+        key=lambda u: len(u.tags),
+    )
 
     if len(candidates) < needed:
         return None
@@ -494,6 +176,7 @@ def search(requirements, available_units, chosen):
                 remaining_requirements,
                 new_available,
                 chosen + picked,
+                faction_requirements
             )
 
             if result is not None:

@@ -1,0 +1,584 @@
+{
+    "Nine_and_Nine_Thousand": {
+        "requirements": {
+            "hero": 1,
+            "spearman": 30,
+            "swordsman": 30,
+            "elite": 10
+        },
+        "targets": ["spearman", "swordsman", "elite"],
+        "faction_requirements": {
+            "hero": "Ringwraith",
+            "spearman": "Orc",
+            "swordsman": "Orc",
+            "elite": "Orc"
+        },
+        "effects": {
+            "health": 2,
+            "power": 2
+        },
+        "abilities": {
+            "fear": 2,
+            "warcry": 1,
+            "formation_break": 1
+        },
+        "effect frequency": 0.55,
+        "ability frequency": 0.45
+    },
+
+    "Riders_of_the_West": {
+        "requirements": {
+            "hero": 1,
+            "heavy cavalry": 40
+        },
+        "targets": ["heavy cavalry"],
+        "faction_requirements": {
+            "hero": ["Gondorian", "Eorlingas"],
+            "heavy cavalry": ["Gondorian", "Eorlingas"]
+        },
+        "effects": {
+            "power": 3,
+            "accuracy": 2
+        },
+        "abilities": {
+            "charge": 2,
+            "fear": 1,
+            "hunter": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+
+    "White_Council": {
+        "requirements": {
+            "hero": 4
+        },
+        "targets": ["hero"],
+        "faction_requirements": {
+            "hero": ["Wizard", "HighElf", "WoodElf", "Dunedain"]
+        },
+        "effects": {
+            "accuracy": 3,
+            "health": 2
+        },
+        "abilities": {
+            "focus": 2,
+            "regenerate": 1,
+            "disengage": 1,
+            "warcry": 1
+        },
+        "effect frequency": 0.7,
+        "ability frequency": 0.5
+    },
+    "Legion_of_the_Dark_Tower": {
+        "requirements": {
+            "hero": 1,
+            "elite": 20,
+            "heavy cavalry": 15,
+            "commander": 3
+        },
+        "targets": ["hero", "elite", "heavy cavalry"],
+        "faction_requirements": {
+            "hero": "BlackNumenorean",
+            "elite": "BlackNumenorean",
+            "heavy cavalry": "BlackNumenorean",
+            "commander": "BlackNumenorean"
+        },
+        "effects": {
+            "power": 2,
+            "accuracy": 2,
+            "health": 2
+        },
+        "abilities": {
+            "fear": 1,
+            "formation_break": 1,
+            "focus": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+
+    "Grey_Company": {
+        "requirements": {
+            "hero": 1,
+            "elite": 15,
+            "archer": 20
+        },
+        "targets": ["hero", "elite", "archer"],
+        "faction_requirements": {
+            "hero": "Dunedain",
+            "elite": "Dunedain",
+            "archer": "Dunedain"
+        },
+        "effects": {
+            "accuracy": 3,
+            "power": 1
+        },
+        "abilities": {
+            "hunter": 1,
+            "focus": 1
+        },
+        "effect frequency": 0.45,
+        "ability frequency": 0.35
+    },
+
+    "First_House": {
+        "requirements": {
+            "hero": 2,
+            "elite": 25
+        },
+        "targets": ["hero", "elite"],
+        "faction_requirements": {
+            "hero": "Edain",
+            "elite": "Edain"
+        },
+        "effects": {
+            "health": 3,
+            "power": 2
+        },
+        "abilities": {
+            "fear": 1,
+            "regenerate": 0.5
+        },
+        "effect frequency": 0.6,
+        "ability frequency": 0.4
+    },
+
+    "Host_of_Valinor": {
+        "requirements": {
+            "hero": 1,
+            "elite": 20,
+            "spearman": 15,
+            "archer": 15
+        },
+        "targets": ["elite", "spearman", "archer"],
+        "faction_requirements": {
+            "hero": "Eldar",
+            "elite": "Eldar",
+            "spearman": "Eldar",
+            "archer": "Eldar"
+        },
+        "effects": {
+            "accuracy": 2,
+            "armor": 1,
+            "power": 1
+        },
+        "abilities": {
+            "focus": 1,
+            "block": 1
+        },
+        "effect frequency": 0.45,
+        "ability frequency": 0.35
+    },
+
+    "Last_March": {
+        "requirements": {
+            "hero": 3
+        },
+        "targets": ["hero"],
+        "faction_requirements": {
+            "hero": "Ents"
+        },
+        "effects": {
+            "health": 5,
+            "power": 3
+        },
+        "abilities": {
+            "fear": 2,
+            "regenerate": 1
+        },
+        "effect frequency": 0.8,
+        "ability frequency": 0.5
+    },
+
+    "Eored": {
+        "requirements": {
+            "heavy cavalry": 20,
+            "light cavalry": 20,
+            "hero": 1,
+            "commander": 2
+        },
+        "targets": ["heavy cavalry", "light cavalry"],
+        "faction_requirements": {
+            "heavy cavalry": "Eorlingas",
+            "light cavalry": "Eorlingas",
+            "hero": "Eorlingas",
+            "commander": "Eorlingas"
+        },
+        "effects": {
+            "power": 2,
+            "accuracy": 2
+        },
+        "abilities": {
+            "charge": 1,
+            "fear": 1
+        },
+        "effect frequency": 0.45,
+        "ability frequency": 0.3
+    },
+
+    "Goblin_Horde": {
+        "requirements": {
+            "swordsman": 30,
+            "archer": 20,
+            "elite": 10
+        },
+        "targets": ["swordsman", "archer"],
+        "faction_requirements": {
+            "swordsman": "Goblin",
+            "archer": "Goblin",
+            "elite": "Goblin"
+        },
+        "effects": {
+            "health": 1,
+            "attacks": 1
+        },
+        "abilities": {
+            "swarm": 1
+        },
+        "effect frequency": 0.4,
+        "ability frequency": 0.3
+    },
+
+    "Host_of_Minas_Tirith": {
+        "requirements": {
+            "shieldbearer": 20,
+            "spearman": 20,
+            "heavy cavalry": 10,
+            "hero": 1,
+            "commander": 3
+        },
+        "targets": ["shieldbearer", "spearman", "heavy cavalry"],
+        "faction_requirements": {
+            "shieldbearer": "Gondorian",
+            "spearman": "Gondorian",
+            "heavy cavalry": "Gondorian",
+            "hero": "Gondorian",
+            "commander": "Gondorian"
+        },
+        "effects": {
+            "armor": 2,
+            "accuracy": 1,
+            "health": 1
+        },
+        "abilities": {
+            "block": 1,
+            "shieldwall": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+
+    "Noldorin_Battle_Host": {
+        "requirements": {
+            "elite": 20,
+            "heavy cavalry": 15,
+            "spearman": 20,
+            "hero": 1
+        },
+        "targets": ["elite", "heavy cavalry", "spearman"],
+        "faction_requirements": {
+            "elite": "HighElf",
+            "heavy cavalry": "HighElf",
+            "spearman": "HighElf",
+            "hero": "HighElf"
+        },
+        "effects": {
+            "power": 2,
+            "accuracy": 2
+        },
+        "abilities": {
+            "focus": 1,
+            "charge": 1
+        },
+        "effect frequency": 0.45,
+        "ability frequency": 0.35
+    },
+
+    "Shire_Muster": {
+        "requirements": {
+            "archer": 20,
+            "swordsman": 15,
+            "heavy cavalry": 5
+        },
+        "targets": ["archer", "swordsman"],
+        "faction_requirements": {
+            "archer": "Hobbits",
+            "swordsman": "Hobbits",
+            "heavy cavalry": "Hobbits"
+        },
+        "effects": {
+            "accuracy": 2,
+            "health": 1
+        },
+        "abilities": {
+            "hunter": 1
+        },
+        "effect frequency": 0.4,
+        "ability frequency": 0.3
+    },
+
+    "Meteor_Barrage": {
+        "requirements": {
+            "siege": 5
+        },
+        "targets": ["siege"],
+        "faction_requirements": {
+            "siege": "Meteors"
+        },
+        "effects": {
+            "power": 4
+        },
+        "abilities": {
+            "explode": 1
+        },
+        "effect frequency": 0.6,
+        "ability frequency": 0.5
+    },
+
+    "Host_of_Barad_Dur": {
+        "requirements": {
+            "spearman": 20,
+            "heavy cavalry": 10,
+            "siege": 2,
+            "hero": 1,
+            "commander": 3
+        },
+        "targets": ["spearman", "heavy cavalry", "siege"],
+        "faction_requirements": {
+            "spearman": "MordorOrc",
+            "heavy cavalry": "MordorOrc",
+            "siege": "MordorOrc",
+            "hero": "MordorOrc",
+            "commander": "MordorOrc"
+        },
+        "effects": {
+            "power": 2,
+            "health": 1
+        },
+        "abilities": {
+            "fear": 1,
+            "formation_break": 1
+        },
+        "effect frequency": 0.45,
+        "ability frequency": 0.35
+    },
+
+    "Iron_Hills_Phalanx": {
+        "requirements": {
+            "shieldbearer": 20,
+            "pikeman": 20,
+            "crossbowman": 15,
+            "elite": 10
+        },
+        "targets": ["shieldbearer", "pikeman", "crossbowman"],
+        "faction_requirements": {
+            "shieldbearer": "MountainDwarf",
+            "pikeman": "MountainDwarf",
+            "crossbowman": "MountainDwarf",
+            "elite": "MountainDwarf"
+        },
+        "effects": {
+            "armor": 3,
+            "health": 2
+        },
+        "abilities": {
+            "block": 1,
+            "shieldwall": 1
+        },
+        "effect frequency": 0.55,
+        "ability frequency": 0.35
+    },
+
+    "Kings_Host": {
+        "requirements": {
+            "shieldbearer": 20,
+            "heavy cavalry": 15,
+            "elite": 20,
+            "hero": 1
+        },
+        "targets": ["shieldbearer", "heavy cavalry", "elite"],
+        "faction_requirements": {
+            "shieldbearer": "Numenorean",
+            "heavy cavalry": "Numenorean",
+            "elite": "Numenorean",
+            "hero": "Numenorean"
+        },
+        "effects": {
+            "power": 2,
+            "armor": 2
+        },
+        "abilities": {
+            "focus": 1,
+            "charge": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+
+    "Black_Ride": {
+        "requirements": {
+            "hero": 3,
+            "heavy cavalry": 10
+        },
+        "targets": ["hero", "heavy cavalry"],
+        "faction_requirements": {
+            "hero": "Ringwraith",
+            "heavy cavalry": "Ringwraith"
+        },
+        "effects": {
+            "accuracy": 2,
+            "power": 2
+        },
+        "abilities": {
+            "fear": 2,
+            "hunter": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.4
+    },
+
+    "Grand_Caravan": {
+        "requirements": {
+            "beast": 10,
+            "heavy cavalry": 15,
+            "crossbowman": 15,
+            "siege": 1
+        },
+        "targets": ["beast", "heavy cavalry", "crossbowman"],
+        "faction_requirements": {
+            "beast": "Southrons",
+            "heavy cavalry": "Southrons",
+            "crossbowman": "Southrons",
+            "siege": "Southrons"
+        },
+        "effects": {
+            "power": 2,
+            "accuracy": 1
+        },
+        "abilities": {
+            "charge": 1,
+            "armor_pierce": 1
+        },
+        "effect frequency": 0.45,
+        "ability frequency": 0.3
+    },
+
+    "Troll_Stampede": {
+        "requirements": {
+            "beast": 10,
+            "axeman": 15,
+            "siege": 1
+        },
+        "targets": ["beast", "axeman"],
+        "faction_requirements": {
+            "beast": "Troll",
+            "axeman": "Troll",
+            "siege": "Troll"
+        },
+        "effects": {
+            "power": 3,
+            "health": 2
+        },
+        "abilities": {
+            "charge": 1,
+            "formation_break": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+
+    "Legion_of_Isengard": {
+        "requirements": {
+            "shieldbearer": 20,
+            "pikeman": 20,
+            "crossbowman": 15,
+            "commander": 3
+        },
+        "targets": ["shieldbearer", "pikeman", "crossbowman"],
+        "faction_requirements": {
+            "shieldbearer": "UrukHai",
+            "pikeman": "UrukHai",
+            "crossbowman": "UrukHai",
+            "commander": "UrukHai"
+        },
+        "effects": {
+            "armor": 2,
+            "power": 1
+        },
+        "abilities": {
+            "block": 1,
+            "formation_break": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+
+    "Forge_Guard": {
+        "requirements": {
+            "elite": 20,
+            "axeman": 20,
+            "commander": 3
+        },
+        "targets": ["elite", "axeman"],
+        "faction_requirements": {
+            "elite": "VolcanoDwarf",
+            "axeman": "VolcanoDwarf",
+            "commander": "VolcanoDwarf"
+        },
+        "effects": {
+            "armor": 2,
+            "power": 2
+        },
+        "abilities": {
+            "armor_break": 1,
+            "formation_break": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+
+    "Primal_Stampede": {
+        "requirements": {
+            "beast": 35
+        },
+        "targets": ["beast"],
+        "faction_requirements": {
+            "beast": "WildBeasts"
+        },
+        "effects": {
+            "power": 3,
+            "health": 2
+        },
+        "abilities": {
+            "charge": 2
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+
+    "Forest_Ambush": {
+        "requirements": {
+            "archer": 20,
+            "elite": 15,
+            "hero": 1,
+            "commander": 2
+        },
+        "targets": ["archer", "elite"],
+        "faction_requirements": {
+            "archer": "WoodElf",
+            "elite": "WoodElf",
+            "hero": "WoodElf",
+            "commander": "WoodElf"
+        },
+        "effects": {
+            "accuracy": 3
+        },
+        "abilities": {
+            "hunter": 1,
+            "focus": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    }
+}

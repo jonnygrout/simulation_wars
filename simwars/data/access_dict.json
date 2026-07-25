@@ -142,9 +142,10 @@
   },
 
   "WildBeasts": {
-    "GreatEagle": 1,
-    "Beorn": 1.7,
-    "WactcherOfTheWaters": 1.9
+    "GreatEagle": 0.4,
+    "Beorn": 1.4,
+    "WactcherOfTheWaters": 1.7,
+    "Ghân-buri-Ghân": 1.8
   },
 
   "Wizard": {

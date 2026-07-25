@@ -3,14 +3,19 @@ from simwars.model.crea_asbly import teamadd, battlesetup, crereturn
 import random
 from simwars.model.monster import ALL_ABILITIES
 from simwars.abilities.abilities import ON_ROUND_START, ON_TURN_START
+import json
+from simwars.paths import DATA_DIR
 
 team1 = teamadd(set(), {'Aragorn': 30})
 team2 = teamadd(set(), {'GoblinCaveBurrower': 100})
 
 random.seed(0)
-battlesetup(team1, 100000, team2, 0, pause=True, narration=False, team1_army_bonus=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
+# battlesetup(team1, 100000, team2, 0, pause=True, narration=False, team1_army_bonus=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
 
-# finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"]}
+finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
+final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
+with open(DATA_DIR / "gamestages.json") as cre_file:
+    gamestages = json.load(cre_file)
 # for x in finals:
 #     print(x, finals[x])
 
@@ -23,3 +28,13 @@ battlesetup(team1, 100000, team2, 0, pause=True, narration=False, team1_army_bon
 # print(unique)
 
 # print(tier2)
+
+all_units = {
+    unit
+    for region in gamestages.values()
+    for stage in region["stages"]
+    for unit in stage
+}
+
+not_used = [x for x in final_keys if x not in all_units]
+print(not_used)

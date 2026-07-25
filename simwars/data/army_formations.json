@@ -1,0 +1,479 @@
+{
+    "Honor_Gaurd": {
+        "requirements": {
+            "hero": 1,
+            "elite": 25,
+            "commander": 5
+        },
+        "targets": ["hero", "elite"],
+        "effects": {
+            "health": 2,
+            "accuracy": 1,
+            "power": 1.5
+        },
+        "abilities": {
+            "formation_break": 1,
+            "disengage": 2,
+            "fear": 1
+        },
+        "effect frequency": 0.7,
+        "ability frequency": 0.35
+    },
+    "Body_Gaurd": {
+        "requirements": {
+            "hero": 1,
+            "elite": 15
+        },
+        "targets": ["hero", "elite"],
+        "effects": {
+            "health": 2,
+            "accuracy": 1
+        },
+        "abilities": {
+            "formation_break": 1,
+            "disengage": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.3
+    },
+    "Heroic_Charge": {
+        "requirements": {
+            "hero": 1,
+            "heavy cavalry": 15
+        },
+        "targets": ["heavy cavalry"],
+        "effects": {
+            "power": 2
+        },
+        "abilities": {
+            "charge": 1,
+            "fear": 1
+        },
+        "effect frequency": 0.3,
+        "ability frequency": 0.15
+    },
+    "High_War_Counsil": {
+        "requirements": {
+            "hero": 1,
+            "commander": 20,
+            "elite": 10
+        },
+        "targets": ["hero", "commander"],
+        "effects": {
+            "health": 2
+        },
+        "abilities": {
+            "formation_break": 1,
+            "warcry": 1,
+            "shieldwall": 1,
+            "disengage": 2
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.45
+    },
+    "Vanguard": {
+        "requirements": {
+            "elite": 15,
+            "commander": 3
+        },
+        "targets": ["elite"],
+        "effects": {
+            "power": 2
+        },
+        "abilities": {
+            "focus": 1
+        },
+        "effect frequency": 0.35,
+        "ability frequency": 0.35
+    },
+    "Dragon's_Teeth": {
+        "requirements": {
+            "pikeman": 15,
+            "crossbowman": 10
+        },
+        "targets": ["pikeman", "crossbowman"],
+        "effects": {
+            "accuracy": 1,
+            "power": 1.5
+        },
+        "abilities": {
+            "armor_pierce": 1
+        },
+        "effect frequency": 0.3,
+        "ability frequency": 0.15
+    },
+    "Royal_Host": {
+        "requirements": {
+            "hero": 1,
+            "commander": 5,
+            "elite": 25
+        },
+        "targets": ["hero", "elite", "commander"],
+        "effects": {
+            "power": 2,
+            "health": 2,
+            "accuracy": 1
+        },
+        "abilities": {
+            "focus": 1,
+            "fear": 1,
+            "disengage": 1
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+    "Imperial_Legion": {
+        "requirements": {
+            "spearman": 20,
+            "shieldbearer": 20,
+            "swordsman": 20,
+            "elite": 10,
+            "commander": 4
+        },
+        "targets": ["spearman", "shieldbearer", "swordsman", "elite"],
+        "effects": {
+            "armor": 1,
+            "health": 2,
+            "accuracy": 1
+        },
+        "abilities": {
+            "block": 1,
+            "focus": 1
+        },
+        "effect frequency": 0.45,
+        "ability frequency": 0.3
+    },
+    "Steel_Tortoise": {
+        "requirements": {
+            "shieldbearer": 25,
+            "pikeman": 20,
+            "elite": 10,
+            "support": 10
+        },
+        "targets": ["shieldbearer", "pikeman", "elite"],
+        "effects": {
+            "armor": 2,
+            "health": 2
+        },
+        "abilities": {
+            "block": 1,
+            "shieldwall": 1,
+            "deflect": 2.5
+        },
+        "effect frequency": 0.5,
+        "ability frequency": 0.35
+    },
+    "Very_Heavy_Infantry_Phalanx": {
+        "requirements": {
+            "pikeman": 20,
+            "shieldbearer": 15
+        },
+        "targets": ["pikeman", "shieldbearer"],
+        "effects": {
+            "armor": 1,
+            "power": 1
+        },
+        "abilities": {
+            "block": 1
+        },
+        "effect frequency": 0.3,
+        "ability frequency": 0.15
+    },
+    "Hammer_and_Anvil": {
+        "requirements": {
+            "heavy cavalry": 20,
+            "shieldbearer": 20,
+            "commander": 3
+        },
+        "targets": ["heavy cavalry", "shieldbearer"],
+        "effects": {
+            "power": 2,
+            "accuracy": 2
+        },
+        "abilities": {
+            "charge": 0.7,
+            "formation_break": 0.7
+        },
+        "effect frequency": 0.45,
+        "ability frequency": 0.3
+    },
+    "Siege_Train": {
+        "requirements": {
+            "siege": 1,
+            "shieldbearer": 10
+        },
+        "targets": ["siege"],
+        "effects": {
+            "accuracy": 1,
+            "power": 1
+        },
+        "abilities": {"deflect": 1.5},
+        "effect frequency": 0.8,
+        "ability frequency": 0.8
+    },
+    "Heavy_Infantry_Phalanx": {
+        "requirements": {
+            "spearman": 15,
+            "shieldbearer": 10
+        },
+        "targets": ["spearman", "shieldbearer"],
+        "effects": {
+            "armor": 1
+        },
+        "abilities": {
+            "block": 1
+        },
+        "effect frequency": 0.3,
+        "ability frequency": 0.1
+    },
+    "Shield_Wall": {
+        "requirements": {
+            "shieldbearer": 10,
+            "swordsman": 15
+        },
+        "targets": ["shieldbearer", "swordsman"],
+        "effects": {
+            "armor": 1.3
+        },
+        "abilities": {
+            "block": 1
+        },
+        "effect frequency": 0.2,
+        "ability frequency": 0.08
+    },
+    "Double_Envelopment": {
+        "requirements": {
+            "light cavalry": 20
+        },
+        "targets": ["light cavalry"],
+        "effects": {
+            "accuracy": 2
+        },
+        "abilities": {
+            "hunter": 1
+        },
+        "effect frequency": 0.3,
+        "ability frequency": 0.15
+    },
+    "Cavalry_Reserve": {
+        "requirements": {
+            "heavy cavalry": 15,
+            "light cavalry": 10
+        },
+        "targets": ["heavy cavalry", "light cavalry"],
+        "effects": {
+            "power": 1,
+            "accuracy": 1
+        },
+        "abilities": {
+            "charge": 1
+        },
+        "effect frequency": 0.25,
+        "ability frequency": 0.15
+    },
+    "Missile_Screen": {
+        "requirements": {
+            "archer": 15,
+            "spearman": 10
+        },
+        "targets": ["archer"],
+        "effects": {
+            "accuracy": 1
+        },
+        "abilities": {"double_strike": 1},
+        "effect frequency": 0.15,
+        "ability frequency": 0.05
+    },
+    "Axe_Wedge": {
+        "requirements": {
+            "axeman": 15,
+            "commander": 2
+        },
+        "targets": ["axeman"],
+        "effects": {
+            "power": 2,
+            "accuracy": 1
+        },
+        "abilities": {
+            "formation_break": 1
+        },
+        "effect frequency": 0.25,
+        "ability frequency": 0.1
+    },
+    "Shieldbreaker_Line": {
+        "requirements": {
+            "axeman": 15,
+            "spearman": 10
+        },
+        "targets": ["axeman", "spearman"],
+        "effects": {
+            "power": 1,
+            "armor": 1
+        },
+        "abilities": {
+            "armor_break": 1
+        },
+        "effect frequency": 0.25,
+        "ability frequency": 0.2
+    },
+    "Ironbreakers": {
+        "requirements": {
+            "axeman": 15,
+            "shieldbearer": 15,
+            "elite": 5
+        },
+        "targets": ["axeman", "shieldbearer", "elite"],
+        "effects": {
+            "armor": 2,
+            "power": 1
+        },
+        "abilities": {
+            "block": 1,
+            "formation_break": 1
+        },
+        "effect frequency": 0.3,
+        "ability frequency": 0.15
+    },
+    "Battle_Line": {
+        "requirements": {
+            "spearman": 10,
+            "swordsman": 15
+        },
+        "targets": ["spearman", "swordsman"],
+        "effects": {
+            "armor": 1,
+            "accuracy": 1
+        },
+        "abilities": {},
+        "effect frequency": 0.18,
+        "ability frequency": 0
+    },
+    "Beast_Stampede": {
+        "requirements": {
+            "beast": 15
+        },
+        "targets": ["beast"],
+        "effects": {
+            "power": 2
+        },
+        "abilities": {
+            "charge": 1
+        },
+        "effect frequency": 0.15,
+        "ability frequency": 0.15
+    },
+    "Spear_Block": {
+        "requirements": {
+            "spearman": 20
+        },
+        "targets": ["spearman"],
+        "effects": {
+            "armor": 1
+        },
+        "abilities": {
+            "shieldwall": 1
+        },
+        "effect frequency": 0.2,
+        "ability frequency": 0.05
+    },
+    "Sword_Block": {
+        "requirements": {
+            "swordman": 20
+        },
+        "targets": ["swordman"],
+        "effects": {
+            "health": 1
+        },
+        "abilities": {},
+        "effect frequency": 0.1,
+        "ability frequency": 0
+    },
+    "Pike_Block": {
+        "requirements": {
+            "pikeman": 20
+        },
+        "targets": ["pikeman"],
+        "effects": {
+            "armor": 1,
+            "power": 1
+        },
+        "abilities": {
+            "shieldwall": 1
+        },
+        "effect frequency": 0.2,
+        "ability frequency": 0.05
+    },
+    "Archer_Block": {
+        "requirements": {
+            "archer": 20
+        },
+        "targets": ["archer"],
+        "effects": {
+            "attacks": 1
+        },
+        "abilities": {
+            "dread": 1
+        },
+        "effect frequency": 0.05,
+        "ability frequency": 0.08
+    },
+    "Crossbowman_Block": {
+        "requirements": {
+            "crossbowman": 20
+        },
+        "targets": ["crossbowman"],
+        "effects": {
+            "power": 1
+        },
+        "abilities": {
+            "armor_pierce": 1
+        },
+        "effect frequency": 0.3,
+        "ability frequency": 0.2
+    },
+    "Storm_of_Arrows": {
+        "requirements": {
+            "archer": 30,
+            "crossbowman": 20,
+            "commander": 2
+        },
+        "targets": ["archer", "crossbowman"],
+        "effects": {
+            "accuracy": 3
+        },
+        "abilities": {
+            "double_strike": 1,
+            "hunter": 1
+        },
+        "effect frequency": 0.4,
+        "ability frequency": 0.3
+    },
+    "Cavalry_Wing": {
+        "requirements": {
+            "heavy cavalry": 15
+        },
+        "targets": ["heavy cavalry"],
+        "effects": {
+            "power": 1
+        },
+        "abilities": {
+            "charge": 1
+        },
+        "effect frequency": 0.2,
+        "ability frequency": 0.2
+    },
+    "Axe_Block": {
+        "requirements": {
+            "axeman": 15
+        },
+        "targets": ["axeman"],
+        "effects": {
+            "power": 1
+        },
+        "abilities": {
+            "armor_break": 1
+        },
+        "effect frequency": 0.2,
+        "ability frequency": 0.1
+    }
+}

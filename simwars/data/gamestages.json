@@ -2,13 +2,14 @@
     "stages":
 [
     {"MountainDwarfAxe":15, "MountainDwarfShield":10},
-    {"MountainDwarfAxe":30, "MountainDwarfCrossbow":10, "VolcanoDwarfBroadsword":20, "KhazadHearthguard":3, "IronHillsPikeman": 15},
-    {"MountainDwarfWarHorner":15, "MountainDwarfCaptain":10, "MountainDwarfChariot":20, "MountainDwarfAxe":70, "MountainDwarfCrossbow":25, "VolcanoDwarfBroadsword":25, "DwarvenFlamecaster":10, "IronHillsPikeman": 30, "KhazadHearthguard":5, "MountainDwarfChampion": 10, "VolcanoDwarfDemolisher": 12},
+    {"WactcherOfTheWaters": 1, "MountainDwarfAxe":25, "MountainDwarfCrossbow":10, "VolcanoDwarfBroadsword":15, "KhazadHearthguard":3, "IronHillsPikeman": 15},
+    {"Dain": 1, "MountainDwarfWarHorner":15, "MountainDwarfCaptain":10, "MountainDwarfChariot":20, "MountainDwarfAxe":70, "MountainDwarfCrossbow":25, "VolcanoDwarfBroadsword":25, "DwarvenFlamecaster":10, "IronHillsPikeman": 30, "KhazadHearthguard":5, "MountainDwarfChampion": 10, "VolcanoDwarfDemolisher": 12},
     {
+    "Dain": 2, 
     "MountainDwarfDreadnought":40,
     "MountainDwarfIronbreaker":80,
     "MountainDwarfWarHorner":40,
-    "Thorin":3,
+    "Thorin":2,
     "MountainDwarfChariot":50,
     "MountainDwarfAxe":500,
     "MountainDwarfCaptain":25,
@@ -32,7 +33,8 @@
     {"NumenoreanBow": 5, "NumenoreanSpear": 15, "NumenoreanSword": 10}, 
     {"NumenoreanCaptain": 1, "NumenoreanChampion": 1, "NumenoreanShield":25, "NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 35, "Hurin": 1}, 
     {"NumenoreanShield":55, "NumenoreanCaptain": 5, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100, "NumenoreanChampion": 5}, 
-        {
+    {
+    "Elendil": 1,
     "NumenoreanCaptain":15,
     "NumenoreanBow":120,
     "NumenoreanShield":200,
@@ -119,11 +121,13 @@
 [
     {"MordorOrcSword":45, "MordorOrcSpear":25, "MordorOrcCaptain": 5, "MorgulStalker":3, "MouthOfSauron":1, "MorannonOrc": 20, "MordorOrcChampion": 15},
     {"MordorOrcCaptain":10, "MordorOrcSword":100, "MordorOrcBow":30, "HillTroll": 5, "MordorOrcDrummer":15, "MorgulKnight":5, "MouthOfSauron":2, "Gothmog": 1, "MorannonOrc": 60, "BlackGuard": 15},
-    {"MordorOrcCaptain":10, "MordorOrcBow":30, "MordorOrcSpear":500, "ColdDrake":3, "MordorOrcWarg":50, "FellBeast":10, "MountainTroll":10, "Grond":1, "MordorOrcDrummer":25, "MorgulStalker":10, "BlackNumenoreanSword": 60, "BlackNumenoreanChampion": 10, "MorannonOrc": 150},
-    {"BlackNumenoreanAxe":25, "MordorOrcChampion": 35, "MordorOrcCaptain":25, "MordorOrcBow":70, "MordorOrcSword":1200, "MordorOrcSpear":600, "MorannonOrc":200, "MountainTroll":20, "HillTroll":25, "Grond":2, "Nazgul":3, "MordorOrcDrummer":35, "FellBeast": 7,"DragonOfTheNorth":1, "TrollSoulCrusher":5, "BlackNumenoreanDreadKnight":20, "OlogHai":10, "MorgulKnight":25, "AngmarHexer": 10, "BlackGuard": 40, "BlackNumenoreanChampion": 10},
-    {"BlackNumenoreanAxe":80, "Witch-King":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollKing":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15, "OlogHai":20, "MorgulKnight":20, "Balrog":1,
+    {"MorgulKingSlayer": 2, "Werewolf": 10, "MordorOrcCaptain":10, "MordorOrcBow":30, "MordorOrcSpear":500, "ColdDrake":3, "MordorOrcWarg":50, "FellBeast":10, "MountainTroll":10, "Grond":1, "MordorOrcDrummer":25, "MorgulStalker":10, "BlackNumenoreanSword": 60, "BlackNumenoreanChampion": 10, "MorannonOrc": 150},
+    {"Shelob": 2, "BlackNumenoreanAxe":25, "MordorOrcChampion": 35, "MordorOrcCaptain":25, "MordorOrcBow":70, "MordorOrcSword":1200, "MordorOrcSpear":600, "MorannonOrc":200, "MountainTroll":20, "HillTroll":25, "Grond":2, "Nazgul":3, "MordorOrcDrummer":35, "FellBeast": 7,"DragonOfTheNorth":1, "TrollSoulCrusher":5, "BlackNumenoreanDreadKnight":20, "OlogHai":10, "MorgulKnight":25, "AngmarHexer": 10, "BlackGuard": 40, "BlackNumenoreanChampion": 10},
+    {"MorgulKingSlayer": 8, "Werewolf": 20, "BlackNumenoreanAxe":80, "Witch-King":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollKing":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15, "OlogHai":20, "MorgulKnight":20, "Balrog":1,
     "DragonOfTheNorth": 1, "ColdDrake": 5, "AngmarHexer": 5, "BlackGuard": 75, "BlackNumenoreanSword": 150, "BlackNumenoreanChampion": 10, "Gothmog": 2, "MorannonOrc": 500},
     {
+"MorgulKingSlayer": 15, 
+"Werewolf": 25,
 "Witch-King":2,
 "MordorOrcCaptain":40,
 "MordorOrcBow":200,
@@ -173,7 +177,7 @@
     "stages":
 [
     {"WoodElfBow":12, "WoodElfSwords":13},
-    {"WoodElfSwords":35, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 2, "WoodElfShadowArcher":5, "Legolas":1, "Huorn": 10, "Bard":1},
+    {"GiantSpider": 10, "WoodElfSwords":35, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 2, "WoodElfShadowArcher":5, "Legolas":1, "Huorn": 10, "Bard":1},
     {"Bard":1, "Beorn":1, "WoodElfBow":85, "WoodElfCaptain":6, "WoodElfSwords":60, "Fangorn": 2, "Ent": 15, "Legolas":2, "Thranduil":1, "WoodElfChampion": 3, "Huorn": 5, "GreatEagle": 2, "WoodElfShadowArcher":15}
 ],
 "forbidden": ["WoodElf", "Ents", "HighElf"]},

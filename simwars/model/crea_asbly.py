@@ -2,7 +2,7 @@ from simwars.combat import battlesim
 from simwars.model.real_creatures import cre_dict, tier2, inherit, tier1, final_creatures_list
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
-from simwars.combat.battlestats import stats
+from simwars.combat.battle_stats import stats
 from simwars.model.team_functions import flanking, testudo, wedge, square, regular
 from simwars.ui.formation_ui import set_formations_ui
 
@@ -88,7 +88,8 @@ def battlesetup(
     random_stuff=False,
     team1_name=None,
     campaign_team=None,
-    pause=False
+    pause=False,
+    titles=False
 ) -> tuple[set[Monster], set[Monster]]:
     cant_buy = []
     if campaign_team:
@@ -102,6 +103,7 @@ def battlesetup(
         narration = True
         xp = 1 if xp == 0 else xp
         allowed = campaign_team.allowed_units
+        titles = True
     if allowed:
         cant_buy = [x for x in final_creatures_list if x not in allowed and cre_dict[x]["aainherits"] not in allowed]
     if forbidden:
@@ -148,7 +150,7 @@ def battlesetup(
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
         team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus,
-        team_1_ambushed=team1_ambushed, team_2_ambushed=team2_ambushed, random_stuff=random_stuff)
+        team_1_ambushed=team1_ambushed, team_2_ambushed=team2_ambushed, random_stuff=random_stuff, unit_titles=titles)
     if stat:
         if not immediate_show:
             input("Stats:")

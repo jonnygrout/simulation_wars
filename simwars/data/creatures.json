@@ -943,6 +943,46 @@
         "accuracy": 11,
         "final": true
     },
+    "Dr\u00faadan": {
+        "aainherits": "WildBeasts",
+        "name": "Dr\u00faadan Blower",
+        "power": 9,
+        "attacks": 2,
+        "armor": 8,
+        "health": 12,
+        "ranged": true,
+        "abilities": {
+            "disengage": 3,
+            "hunter": 2,
+            "poison": 2.5,
+            "slow": 1,
+            "cripple": 1
+        },
+        "value": 974,
+        "accuracy": 11,
+        "final": true
+    },
+    "Gh\u00e2n-buri-Gh\u00e2n": {
+        "aainherits": "WildBeasts",
+        "name": "Gh\u00e2n-buri-Gh\u00e2n",
+        "power": 11,
+        "attacks": 3,
+        "armor": 10,
+        "health": 28,
+        "ranged": true,
+        "abilities": {
+            "disengage": 4,
+            "hunter": 3,
+            "poison": 3,
+            "slow": 2,
+            "cripple": 2,
+            "warcry": 1.5,
+            "assassinate": 1
+        },
+        "value": 1995,
+        "accuracy": 13,
+        "final": true
+    },
     "Dwarf": {
         "aainherits": "Monster",
         "name": "Dwarves",
@@ -1201,7 +1241,9 @@
             "disengage": 1
         },
         "value": 178,
-        "tags": ["support"],
+        "tags": [
+            "support"
+        ],
         "accuracy": 5,
         "final": true
     },
@@ -1304,7 +1346,9 @@
         "value": 621,
         "speed": 1.3,
         "damage_type": "fire",
-        "tags": ["axeman"],
+        "tags": [
+            "axeman"
+        ],
         "final": true
     },
     "Volcano": {
@@ -2377,7 +2421,9 @@
             "warcry": 1
         },
         "value": 82,
-        "tags": ["support"],
+        "tags": [
+            "support"
+        ],
         "accuracy": 2,
         "final": true
     },

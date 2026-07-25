@@ -876,6 +876,18 @@ def get_all_abilities():
 
     return sorted(abilities)
 
+@on_hit("dragon-slayer")
+def dragon_slayer_attack(ctx:CombatContext):
+    attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer")
+    if "dragon" in target.name.lower():
+        ctx.value *= 1+dragon_slayer_level/5
+
+@on_hit("defender:dragon-slayer")
+def dragon_slayer_defense(ctx:CombatContext):
+    attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer", defender=True)
+    if "dragon" in attacker.name.lower():
+        ctx.value *= 1-dragon_slayer_level/5
+
 @on_hit("blank")
 def blank(ctx:CombatContext):
     attacker, target, blank_level = setup_ability(ctx, "blank")

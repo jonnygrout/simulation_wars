@@ -5,7 +5,7 @@
 
 from dataclasses import dataclass, field
 
-from simwars.combat.battleplotting import init_plot_state, update_plots, final_plots
+from simwars.combat.battle_plotting import init_plot_state, update_plots, final_plots
 import time
 import random
 from simwars.model import levels
@@ -23,6 +23,7 @@ from simwars.abilities.abilities import (
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
 from simwars.rewards import grant_battle_xp
 from random import uniform
+from simwars.combat.battle_titles import on_kill_titles
 
 
 @dataclass
@@ -33,6 +34,7 @@ class CombatStatus:
     narration: bool
     chokepoint: int|None
     random_stuff: bool
+    titles: bool
 
 
 @dataclass
@@ -311,6 +313,7 @@ def attack(
                 d_team,
                 battle
             )
+            on_kill_titles(attacker, defender, a_team, d_team, battle)
             if battle.narration:
                 if defender.value > attacker.value * 20 + attacker.level * 200:
                     levels.level_up(attacker, 1)
@@ -480,7 +483,8 @@ def simulate_battle(
     formation_2_bonus=1,
     team_1_ambushed: int = 0,
     team_2_ambushed: int = 0,
-    random_stuff: bool = 0
+    random_stuff: bool = False,
+    unit_titles: bool = False
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
     if not team_1 or not team_2:
         print("There was no contest\n")
@@ -499,7 +503,8 @@ def simulate_battle(
         narration=narration,
         round_num=0,
         chokepoint=Chokepoint,
-        random_stuff=random_stuff
+        random_stuff=random_stuff,
+        titles=unit_titles
     )
 
     team1 = TeamState(
