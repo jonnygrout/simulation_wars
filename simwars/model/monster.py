@@ -238,6 +238,13 @@ class Monster:
                 self.add_ability("dodge", 2.5)
                 self.display_name += " The Lucky"
 
+            if random.random() < 0.015:
+                self.armor += random.randint(1, 3)
+                self.add_ability("revenge", 2)
+                self.add_ability("fortify", 1)
+                self.add_ability("deflect", 2)
+                self.display_name += " The Grim"
+
         attacks_add = round(self.attacks % 1, 1)
         if random.random() < attacks_add:
             self.attacks += 1

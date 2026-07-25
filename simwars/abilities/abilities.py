@@ -1279,7 +1279,7 @@ def Durin_dwarf_king(ctx:CombatContext):
         if count >= Durin_dwarf_king_level*3.5:
             break
         if unit.top_inherits == "Dwarf":
-            unit.armor += random.randint(1, max(Durin_dwarf_king_level, 2))
+            unit.armor += random.uniform(1, max(Durin_dwarf_king_level, 2))
             if unit.health < unit.max_health:
                 unit.health += random.randint(1, 2)
             if random.random() < Durin_dwarf_king_level/5:

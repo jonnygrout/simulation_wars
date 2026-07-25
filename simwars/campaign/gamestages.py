@@ -110,7 +110,7 @@ def make_region(name, fights, multipliers=None):
             return run_stage(
                 lambda tm: battlesetup(
                     tm,
-                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.7-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
+                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.75-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
                     enemy_team,
                     0,
                     chokepoint=chokepoint,

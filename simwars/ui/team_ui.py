@@ -70,7 +70,9 @@ def plural(name:str):
     return name
 
 def smart_round(x):
-    return int(x) if x.is_integer() else x
+    if isinstance(x, float):
+        return int(x) if x.is_integer() else x
+    return x
 
 def checker(attribute, name):
     if isinstance(attribute, list) or isinstance(attribute, set) or isinstance(attribute, dict):
@@ -223,6 +225,8 @@ def team_ui(
             name = unit.display_name
             if army_display:
                 name = name.replace(" The Masterful", " (M)")
+                name = name.replace(" The Lucky", " (L)")
+                name = name.replace(" The Grim", " (G)")
             groups.setdefault(name, []).append(unit)
         return groups
 
@@ -302,8 +306,9 @@ Abilities: {abilities}
 
             for ability in ability_data:
                 avg_level = level_sum[ability] / ability_data[ability]
+                ability = ability.replace(units[0].id, "").replace("_", " ")
                 ability_lines.append(
-                    f"{ability.replace(units[0].id, "").replace("_", " ")} (Units: {ability_data[ability]}, Lv: {avg_level:.1f})"
+                    f"{ability} (Units: {ability_data[ability]}, Lv: {avg_level:.1f})"
                 )
 
             abilities = "\n".join(ability_lines) if ability_lines else "None"
@@ -479,7 +484,7 @@ Abilities: {abilities}
                 if isinstance(raw, dict):
                     for ability, level in raw.items():
                         if any(True for word in u.name.split() if word in ability):
-                            ability.replace(f"{u.id}", "").replace("_", " ")
+                            ability = ability.replace(f"{u.id}", "").replace("_", " ")
                         ability = str(ability)
 
                         if ability not in ability_data:
@@ -501,7 +506,7 @@ Abilities: {abilities}
                 )
 
                 for ability, data in sorted_abilities:
-                    ability.replace(f"{u.id}", "").replace("_", " ")
+                    ability = ability.replace(f"{u.id}", "").replace("_", " ")
                     avg_level = data["total_level"] / data["count"]
                     if len(units) == 1:
                         ability_lines.append(f"{ability} {avg_level:.1f}")
@@ -514,10 +519,13 @@ Abilities: {abilities}
             else:
                 abilities_str = "None"
 
-            regular = next(iter(x for x in cre_dict if cre_dict[x]["name"] == units[0].base_name))
+            regular = next(
+            (x for x in cre_dict if cre_dict[x]["name"] == units[0].base_name),
+            None
+        )
             def differance(att:str, reg:str=regular):
                 reg = cre_dict.get(reg)
-                if att in reg:
+                if att in reg and reg.get(att, 0) != 0:
                     more =  avg(att) - reg.get(att)
                     perc_gained = round(more / reg.get(att) * 100, 1)
                     perc_gained = "+"+str(perc_gained)+"%" if perc_gained >= 0 else str(perc_gained)+"%"

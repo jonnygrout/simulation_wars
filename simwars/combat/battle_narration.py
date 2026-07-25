@@ -235,9 +235,7 @@ def summarize_round(
     # RANDOM THINGS
     # -------------------------------------------------
     if random_stuff:
-        event = random_event(team1, team2)
-        if event:
-            events.append(event)
+        random_event(team1, team2)
 
     # -------------------------------------------------
     # QUIET ROUND HANDLER
@@ -347,10 +345,10 @@ def add_event(round_logs, rond, text):
     round_logs[rond].append(text)
 
 def random_event(team1, team2):
-    # 0.5% chance
-    if random.random() < 0.005 and any(unit.inherits == "MountainDwarf" for unit in team1.units):
-        accendant_dwarf = random.choice(unit for unit in team1 if unit.inherits == "MountainDwarf")
-        event_text = f"{accendant_dwarf.display_name} has become Durin the Deathless"
+    # 0.3% chance
+    if random.random() < 0.003 and any(unit.inherits == "MountainDwarf" for unit in team1.units):
+        accendant_dwarf = random.choice([unit for unit in team1.units if unit.inherits == "MountainDwarf"])
+        input(f"{accendant_dwarf.display_name} has become Durin the Deathless")
         accendant_dwarf.name = "Durin the Deathless"
         accendant_dwarf.base_name = "Durin the Deathless"
         accendant_dwarf.display = "Durin the Deathless the ascended"
@@ -364,15 +362,15 @@ def random_event(team1, team2):
             accendant_dwarf.add_ability(x)
         accendant_dwarf.unique_abilities["Durin_dwarf_king"] = 3
 
-    # 0.5% chance
-    elif random.random() < 0.005:
-        event_text = "The Eagles are comming! the Eagles are comming!"
+    # 0.3% chance
+    elif random.random() < 0.003:
+        input("The Eagles are comming! the Eagles are comming!")
         team1.units = teamadd(team1.units, {"GreatEagle": 15})
 
     # 0.3% chance
     elif random.random() < 0.003 and team1.dead:
-        chosen = random.choice(team1.dead)
-        event_text = f"{chosen.display_name} was favored by the Valar and returned to Middle Earth!"
+        chosen = random.choice(list(team1.dead))
+        input(f"{chosen.display_name} was favored by the Valar and returned to Middle Earth!")
         chosen.max_health *= 2.5
         chosen.max_accuracy *= 2
         chosen.health = chosen.max_health
@@ -386,12 +384,7 @@ def random_event(team1, team2):
 
     # 1% chance
     elif random.random() < 0.01:
-        event_text = "Somewhere, Tom Bombadil is laughing."
+        input("Somewhere, Tom Bombadil is laughing.")
 
     elif random.random() < 0.01 and any(unit.top_inherits == "Dwarf" for unit in team1.units|team2.units) and any(unit.top_inherits == "Elf" for unit in team1.units|team2.units):
-        event_text = "An elf corrected a dwarf's pronunciation."
-
-    else:
-        event_text = None
-
-    return event_text
+        input("An elf corrected a dwarf's pronunciation.")

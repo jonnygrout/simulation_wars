@@ -17,6 +17,7 @@ def stats(
     def display(name:str):
         new = name.replace(" The Masterful", "")
         new = new.replace(" The Lucky", "")
+        new = new.replace(" The Grim", "")
         return new
 
     def tracker(team):
