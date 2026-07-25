@@ -12,6 +12,7 @@ ability_values =  {
   "crit": 16.8,
   "deflect": 26.2,
   "disengage": 5.0,
+  "dodge": 16.4,
   "double_strike": 20.7,
   "dread": 32.6,
   "duelist": 10.6,

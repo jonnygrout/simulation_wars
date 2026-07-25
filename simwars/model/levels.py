@@ -259,9 +259,9 @@ def level_up(unit, num_unit: int, print_text=True):
         level_melee_unit(unit, print_text)
     else:
         level_ranged_unit(unit, print_text)
-    if unit.unique_abilities and unit.level % random.randint(2, 5) == 0:
+    if unit.unique_abilities and unit.level % random.randint(1, 2) == 0:
         for ability, level in unit.unique_abilities.items():
-            level += 1
+            unit.unique_abilities[ability] += 1
     namer(unit, print_text)
     unit.max_armor = unit.armor
     unit.max_accuracy = unit.accuracy

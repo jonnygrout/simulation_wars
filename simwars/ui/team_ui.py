@@ -506,7 +506,7 @@ Abilities: {abilities}
                 )
 
                 for ability, data in sorted_abilities:
-                    ability = ability.replace(f"{u.id}", "").replace("_", " ")
+                    ability = ability.replace(f"{units[0].id}", "").replace("_", " ")
                     avg_level = data["total_level"] / data["count"]
                     if len(units) == 1:
                         ability_lines.append(f"{ability} {avg_level:.1f}")

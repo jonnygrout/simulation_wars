@@ -138,7 +138,10 @@ def search(requirements, available_units, chosen, faction_requirements):
     tag, needed = requirements[0]
     remaining_requirements = requirements[1:]
 
-    allowed_factions = faction_requirements.get(tag)
+    if isinstance(faction_requirements, dict):
+        allowed_factions = faction_requirements.get(tag)
+    else:
+        allowed_factions = faction_requirements
 
     if isinstance(allowed_factions, str):
         allowed_factions = {allowed_factions}
@@ -205,18 +208,18 @@ def apply_formation(formation, formation_name):
 
         unit.in_block = True
         unit.formation_id = (formation_name, id)
+        if any(tag in bonus.get("targets", ["all"]) for tag in unit.tags+"all"):
+            for stat, value in bonus["effects"].items():
 
-        for stat, value in bonus["effects"].items():
+                if random.random() < bonus["effect frequency"]:
+                    setattr(unit, stat, getattr(unit, stat) + value)
+                    unit.stat_changes["block"][stat] += value
 
-            if random.random() < bonus["effect frequency"]:
-                setattr(unit, stat, getattr(unit, stat) + value)
-                unit.stat_changes["block"][stat] += value
+            for ability, level in bonus["abilities"].items():
 
-        for ability, level in bonus["abilities"].items():
-
-            if random.random() < bonus["ability frequency"]:
-                unit.add_ability(ability, level)
-                unit.ability_changes["block"][ability] += level
+                if random.random() < bonus["ability frequency"]:
+                    unit.add_ability(ability, level)
+                    unit.ability_changes["block"][ability] += level
 
 def choose_formations(army, checking_all=False):
 

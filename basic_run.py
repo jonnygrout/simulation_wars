@@ -37,4 +37,11 @@ all_units = {
 }
 
 not_used = [x for x in final_keys if x not in all_units]
-print(not_used)
+
+
+for tier in tier2:
+    print(f"------{tier}------")
+    tier_cretures = [x for x in cre_dict if cre_dict[x]["aainherits"] == tier]
+    for creture in tier_cretures:
+        act = crereturn(creture)
+        print(f"{act.name}: {act.tags}")

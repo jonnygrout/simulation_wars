@@ -899,7 +899,8 @@ def orc_hunter(ctx:CombatContext):
 @on_attack("defender:dodge")
 def dodge(ctx:CombatContext):
     attacker, target, dodge_level = setup_ability(ctx, "dodge", defender=True)
-    ctx.value -= dodge_level
+    if random.random() < dodge_level/5:
+        ctx.value -= dodge_level*1.5
 
 @on_hit("blank")
 def blank(ctx:CombatContext):

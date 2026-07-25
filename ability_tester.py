@@ -10,7 +10,7 @@ from chat_test import run_balancer, build_full_cre_dict, resolve_units
 # -----------------------------------
 
 ABILITY_POOL = [
-    "stun"
+    "dodge"
 ]
 
 
@@ -110,3 +110,8 @@ print(ability_results)
 print("\nFINAL RESULTS:")
 for k, v in ability_results.items():
     print(f"{k}: {v}")
+
+
+print("Calculated Values:")
+for k, v in ability_results.items():
+    print(f"{k}: {round((v + 19.8) * 0.675, 1)}")
