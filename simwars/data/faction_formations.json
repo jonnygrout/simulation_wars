@@ -48,28 +48,6 @@
         "effect frequency": 0.5,
         "ability frequency": 0.35
     },
-
-    "White_Council": {
-        "requirements": {
-            "hero": 4
-        },
-        "targets": ["hero"],
-        "faction_requirements": {
-            "hero": ["Wizard", "HighElf", "WoodElf", "Dunedain"]
-        },
-        "effects": {
-            "accuracy": 3,
-            "health": 2
-        },
-        "abilities": {
-            "focus": 2,
-            "regenerate": 1,
-            "disengage": 1,
-            "warcry": 1
-        },
-        "effect frequency": 0.7,
-        "ability frequency": 0.5
-    },
     "Legion_of_the_Dark_Tower": {
         "requirements": {
             "hero": 1,

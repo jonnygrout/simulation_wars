@@ -888,6 +888,14 @@ def dragon_slayer_defense(ctx:CombatContext):
     if "dragon" in attacker.name.lower():
         ctx.value *= 1-dragon_slayer_level/5
 
+@on_attack("orc_hunter")
+def orc_hunter(ctx:CombatContext):
+    attacker, target, orc_hunter_level = setup_ability(ctx, "orc_hunter")
+    if target.top_inherits == "Orc":
+        ctx.value += orc_hunter_level
+        if target.health < attacker.power/(5-orc_hunter_level) and random.random() < orc_hunter_level/4:
+            attacker.attack_counter += 1
+
 @on_hit("blank")
 def blank(ctx:CombatContext):
     attacker, target, blank_level = setup_ability(ctx, "blank")

@@ -10,6 +10,7 @@ import random
 import sys
 from simwars.campaign.items import item_functions
 from collections import defaultdict
+from simwars.model.monster import Monster
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
@@ -155,6 +156,7 @@ class PlayerTeam:
     def end_stage(self):
         self.heal_army()
         tribes_tension(self.units, self.tension_multiplier)
+        unit_interactions(self.units)
 
 
 # Region functions
@@ -355,3 +357,32 @@ class PlayerTeam:
                 self.store_team(set(self.units))
             self.store_team(self.units)
             sys.exit()
+
+
+def unit_interactions(units:set[Monster]):
+    # key is the key for the cre_dict for that creature
+    unit_names = [x.key for x in units]
+    if (len([z.name == "Mumakil" for z in units]) >= 2
+        and len(["Oliphaunt" in z.name for z in units]) == 0):
+        units.add(crereturn("Mumakil_baby"))
+        input("You now have a baby Oliphaunt on your team. Keep him alive, and he might grow up someday.")
+
+    if all(hunter in unit_names for hunter in ["Aragorn", "Legolas", "Thorin"]):
+        input("The Three great hunters have gathered together: Elf, Dwarf, and Man.")
+        for hunter in ["Aragorn", "Legolas", "Thorin"]:
+            hunter = random.choice([unit for unit in units if unit.key == hunter])
+            hunter.add_ability("orc_hunter")
+
+    if all(men_king in unit_names for men_king in ["Aragorn", "Elendil", "Turin"]):
+        input("You have gathered together the three greatest leaders man will every know.")
+        for king in ["Aragorn", "Elendil", "Turin"]:
+            king = random.choice([unit for unit in units if unit.key == king])
+            for ability in king.unique_abilities:
+                king.unique_abilities[ability] += 1
+
+    if all(men_king in unit_names for men_king in ["Aragorn", "Elendil", "Turin"]):
+            input("You have gathered together the three greatest leaders man will every know.")
+            for king in ["Aragorn", "Elendil", "Turin"]:
+                king = random.choice([unit for unit in units if unit.key == king])
+                for ability in king.unique_abilities:
+                    king.unique_abilities[ability] += 1
