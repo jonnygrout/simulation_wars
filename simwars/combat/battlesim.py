@@ -83,8 +83,8 @@ def start_turn(
     attacker.chained = False
     attacker.started_turn = True
 
-    if attacker.stunned_duration > 0 and "focus" not in attacker._abilities:
-        attacker.stunned_duration -= 1
+    if attacker.stunned_duration > 0:
+        attacker.stunned_duration -= 1 + attacker.abilities.get("focus", 0)
         attacker.stunned = True
         attacker.attacked = True
         attacker.attack_counter = 0

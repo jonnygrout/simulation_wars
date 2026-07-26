@@ -306,8 +306,8 @@ def duelist_target(ctx:CombatContext):
 @on_attack("defender:deflect")
 def deflect(ctx:CombatContext):
     attacker, _target, deflect_level = setup_ability(ctx, "deflect", defender=True)
-    if attacker.ranged is True:
-        ctx.value -= round(deflect_level*attacker.synergies["anti_ranged_bonus"])
+    if attacker.ranged is True and random.random() < deflect_level/3:
+        ctx.value -= round(ctx.value*(1-(deflect_level/5)*attacker.synergies["anti_ranged_bonus"]))
 
 
 @on_kill("soul_harvest")

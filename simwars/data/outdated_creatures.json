@@ -698,20 +698,20 @@
     "GondorianCitadelGuard": {
         "aainherits": "Gondorian",
         "name": "Gondorian Citadel Guard",
-        "power": 7,
+        "power": 9,
         "attacks": 2,
-        "armor": 13,
+        "armor": 11.5,
         "health": 17,
         "abilities": {
-            "block": 1,
             "double_strike": 1,
             "duelist": 1,
-            "focus": 1
+            "focus": 1,
+            "pierce": 1
         },
-        "value": 442,
-        "accuracy": 6,
+        "value": 583,
+        "accuracy": 7,
         "tags": [
-            "spearman"
+            "pikeman"
         ],
         "damage_type": "stab",
         "final": true
@@ -943,6 +943,46 @@
         "accuracy": 11,
         "final": true
     },
+    "Dr\u00faadan": {
+        "aainherits": "WildBeasts",
+        "name": "Dr\u00faadan Blower",
+        "power": 9,
+        "attacks": 2,
+        "armor": 8,
+        "health": 12,
+        "ranged": true,
+        "abilities": {
+            "disengage": 3,
+            "hunter": 2,
+            "poison": 2.5,
+            "slow": 1,
+            "cripple": 1
+        },
+        "value": 974,
+        "accuracy": 11,
+        "final": true
+    },
+    "Gh\u00e2n-buri-Gh\u00e2n": {
+        "aainherits": "WildBeasts",
+        "name": "Gh\u00e2n-buri-Gh\u00e2n",
+        "power": 11,
+        "attacks": 3,
+        "armor": 10,
+        "health": 28,
+        "ranged": true,
+        "abilities": {
+            "disengage": 4,
+            "hunter": 3,
+            "poison": 3,
+            "slow": 2,
+            "cripple": 2,
+            "warcry": 1.5,
+            "assassinate": 1
+        },
+        "value": 1995,
+        "accuracy": 13,
+        "final": true
+    },
     "Dwarf": {
         "aainherits": "Monster",
         "name": "Dwarves",
@@ -1045,6 +1085,7 @@
         },
         "value": 8786,
         "damage_type": "smash",
+        "tags": ["pikeman"],
         "final": true
     },
     "KhazadHearthguard": {
@@ -1201,6 +1242,9 @@
             "disengage": 1
         },
         "value": 178,
+        "tags": [
+            "support"
+        ],
         "accuracy": 5,
         "final": true
     },
@@ -1303,6 +1347,9 @@
         "value": 621,
         "speed": 1.3,
         "damage_type": "fire",
+        "tags": [
+            "axeman"
+        ],
         "final": true
     },
     "Volcano": {
@@ -1489,7 +1536,7 @@
             "disengage": 1,
             "double_strike": 1
         },
-        "value": 1352,
+        "value": 1452,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1511,7 +1558,7 @@
             "banner": 2.5,
             "reincarnate": 1
         },
-        "value": 5567,
+        "value": 5767,
         "accuracy": 13,
         "ranged": true,
         "final": true
@@ -1633,7 +1680,7 @@
             "duelist": 2,
             "heal_elite": 1.5
         },
-        "value": 10908,
+        "value": 12308,
         "accuracy": 14,
         "range": 7,
         "tags": [
@@ -1818,7 +1865,7 @@
             "double_strike": 2,
             "headhunter": 1.5
         },
-        "value": 5607,
+        "value": 23491,
         "range": 5,
         "accuracy": 16,
         "tags": [
@@ -1844,7 +1891,7 @@
             "block": 2,
             "slow": 1
         },
-        "value": 6404,
+        "value": 7639,
         "accuracy": 13,
         "final": true,
         "ranged": false
@@ -1950,6 +1997,9 @@
         "aainherits": "Ents",
         "name": "Ent",
         "value": 1400,
+        "tags": [
+            "siege"
+        ],
         "final": true
     },
     "Huorn": {
@@ -1967,6 +2017,9 @@
         "value": 906,
         "accuracy": 8,
         "speed": 0.5,
+        "tags": [
+            "beast"
+        ],
         "final": true
     },
     "BlackBeast": {
@@ -2201,6 +2254,9 @@
         },
         "value": 48,
         "accuracy": 4,
+        "tags": [
+            "axeman"
+        ],
         "final": true
     },
     "GoblinFanatic": {
@@ -2211,10 +2267,13 @@
         "health": 5,
         "speed": 1.4,
         "abilities": {
-            "explode": 1
+            "explode": 0.8
         },
-        "value": 41,
+        "value": 51,
         "accuracy": 3,
+        "tags": [
+            "support"
+        ],
         "final": true
     },
     "GoblinSword": {
@@ -2375,6 +2434,9 @@
             "warcry": 1
         },
         "value": 82,
+        "tags": [
+            "support"
+        ],
         "accuracy": 2,
         "final": true
     },
@@ -2881,6 +2943,7 @@
         },
         "value": 269540,
         "accuracy": 10,
+        "tags": ["wraith"],
         "final": true
     },
     "NazgulMounted": {
@@ -2898,12 +2961,14 @@
             "splash": 1
         },
         "value": 3323,
+        "tags": ["wraith"],
         "final": true
     },
     "Nazgul": {
         "aainherits": "Ringwraith",
         "name": "Nazg\u00fbl",
         "value": 2931,
+        "tags": ["wraith"],
         "final": true
     },
     "AngmarHexer": {
@@ -2968,6 +3033,9 @@
             "poison": 0.6
         },
         "value": 521,
+        "tags": [
+            "assaassin"
+        ],
         "accuracy": 9,
         "final": true
     },
@@ -2977,23 +3045,26 @@
         "power": 14,
         "attacks": 1,
         "armor": 11,
-        "health": 14,
+        "health": 15,
         "speed": 2,
         "abilities": {
-            "assassinate": 3,
+            "assassinate": 4,
             "headhunter": 3,
             "execute": 2,
             "crit": 1,
             "soul_harvest": 1,
-            "dread": 1,
+            "dread": 3,
             "armor_break": 2,
             "cripple": 2,
             "slow": 2,
             "stun": 2,
-            "disengage": 1,
-            "poison": 2
+            "disengage": 2,
+            "poison": 2.5
         },
         "value": 1242,
+        "tags": [
+            "assaassin"
+        ],
         "accuracy": 13,
         "final": true
     },
