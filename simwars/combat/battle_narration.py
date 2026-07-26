@@ -379,6 +379,7 @@ def random_event(team1, team2):
         chosen.add_ability("reincarnate")
         chosen.name += " Valar-blessed"
         chosen.display_name += " Valar-blessed"
+        chosen.xp_multiplier *= 1.5
         team1.dead.remove(chosen)
         team1.units.add(chosen)
 

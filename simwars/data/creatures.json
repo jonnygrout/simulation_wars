@@ -2264,12 +2264,12 @@
     "GoblinFanatic": {
         "aainherits": "Goblin",
         "name": "Goblin Fanatic",
-        "power": 3,
+        "power": 2.5,
         "armor": 4,
-        "health": 5,
+        "health": 4.5,
         "speed": 1.4,
         "abilities": {
-            "explode": 0.8
+            "explode": 0.6
         },
         "value": 51,
         "accuracy": 3,

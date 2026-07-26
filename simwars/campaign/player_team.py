@@ -39,6 +39,11 @@ class PlayerTeam:
 
     base_gold = 0
     base_difficulty = 0
+    total_team_kills = 0
+    total_team_victories = 0
+    total_regions_conquered = 0
+    total_team_deaths = 0
+    total_gold_earned = 0
     base_tension_multiplier = 1
     base_resting = False
     base_formation = None
@@ -154,6 +159,8 @@ class PlayerTeam:
         self.update_tier_access()
 
     def end_stage(self):
+        self.total_team_victories += 1
+        self.update_team_stats()
         self.heal_army()
         tribes_tension(self.units, self.tension_multiplier)
         unit_interactions(self.units)
@@ -350,6 +357,9 @@ class PlayerTeam:
 
 
 # Saving functions
+
+    def update_team_stats(self):
+        self.total_team_kills += 0
 
     def store_team(self):
         team_dict = [x.to_dict() for x in self.units]
