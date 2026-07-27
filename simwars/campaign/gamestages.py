@@ -35,7 +35,8 @@ def run_stage(stage_func, fight_dict, team):
                 remaining_enemy,
                 0,
                 xp=1.5,
-                campaign_team=team)
+                campaign_team=team,
+                sleep = team.time)
 
 
         team.units = first_wave | second_wave
@@ -115,7 +116,8 @@ def make_region(name, fights, multipliers=None):
                     0,
                     chokepoint=chokepoint,
                     team1_ambushed=ambushed,
-                    campaign_team=team
+                    campaign_team=team,
+                    sleep = team.time
                 ),
                 fights[i],
                 team

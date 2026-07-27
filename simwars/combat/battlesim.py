@@ -115,7 +115,7 @@ def start_turn(
     return None        
 
 def sleep_time(am: int, multiplier: int = 1) -> None:
-    time.sleep((55 / (am + 15)) * multiplier)
+    time.sleep((50 / (am + 15)) * multiplier)
 
 def unit_antis(at, de, dam):
 

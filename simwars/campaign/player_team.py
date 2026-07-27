@@ -47,6 +47,7 @@ class PlayerTeam:
     base_tension_multiplier = 1
     base_resting = False
     base_formation = None
+    time = 1
     base_keep_elite_ratio=0.9
     base_keep_chaff_ratio=0.35
     base_surprised = False
@@ -90,6 +91,17 @@ class PlayerTeam:
                     self.tier_access[tier] += 0.7
 
         if type == "campaign":
+
+            self.time = input("How fast do you want battles to go? 1: fast, 2: medium, 3: slow ")
+            if self.time == "":
+                self.time = 2
+            try:
+                self.time = float(self.time)
+            except Exception:
+                self.time = 2
+                print("You did not enter a valid option, medium has been chosen.")
+            self.time = self.time / 2
+
             if set_army:
                 self.gold = round(8000/self.difficulty)
 
