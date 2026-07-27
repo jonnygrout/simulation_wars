@@ -226,7 +226,8 @@ def team_ui(
             if army_display:
                 name = name.replace(" The Masterful", " (M)")
                 name = name.replace(" The Lucky", " (L)")
-                name = name.replace(" The Grim", " (G)")
+                name = name.replace(" The Grim", " (Gr)")
+                name = name.replace(" The Giant", " (Gi)")
             groups.setdefault(name, []).append(unit)
         return groups
 
@@ -777,7 +778,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 return
 
             # rebuild full team again (same logic)
-            grouped = group_by_display_name(self.all_units)
+            grouped = group_by_display_name(self.all_units, army_display=True)
             units = grouped.get(value, [])
 
             panel = self.query_one("#stats_panel", RichLog)

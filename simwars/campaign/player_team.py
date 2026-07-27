@@ -91,7 +91,7 @@ class PlayerTeam:
 
         if type == "campaign":
             if set_army:
-                self.gold = round(6000/self.difficulty)
+                self.gold = round(8000/self.difficulty)
 
             if give_ring:
                 ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"
@@ -384,8 +384,8 @@ class PlayerTeam:
 def unit_interactions(units:set[Monster]):
     # key is the key for the cre_dict for that creature
     unit_names = [x.id for x in units]
-    if (len([z.name == "Mumakil" for z in units]) >= 2
-        and len(["Oliphaunt" in z.name for z in units]) == 0):
+    if (len([True for z in units if "Mumakil" in z.name]) >= 2
+        and len([True for z in units if "Oliphaunt" in z.name]) == 0):
         units.add(crereturn("Mumakil_baby"))
         input("You now have a baby Oliphaunt on your team. Keep him alive, and he might grow up someday.")
 

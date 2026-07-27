@@ -18,7 +18,7 @@ def run_stage(stage_func, fight_dict, team):
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
-    reward = roundval(enemy_team, 0.25-((team.difficulty-1)/30))
+    reward = roundval(enemy_team, 0.3-((team.difficulty-2)/30))
     amount = reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10), return_number=True)
 
     if team.surprised and len(team.units) >= 3:
@@ -110,7 +110,7 @@ def make_region(name, fights, multipliers=None):
             return run_stage(
                 lambda tm: battlesetup(
                     tm,
-                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.75-((team.difficulty-1)/10) - (i * 0.065))*enemy_multiplier)),
+                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.76-((team.difficulty-2)/13) - (i * 0.1))*enemy_multiplier)),
                     enemy_team,
                     0,
                     chokepoint=chokepoint,

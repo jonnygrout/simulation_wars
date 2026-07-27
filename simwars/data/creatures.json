@@ -1361,11 +1361,12 @@
         "armor": 16,
         "health": 56,
         "abilities": {
-            "splash": 6,
-            "explode": 2,
-            "burn": 1
+            "splash": 3,
+            "cleave": 1.5,
+            "explode": 12,
+            "burn": 2
         },
-        "value": 107466,
+        "value": 97048,
         "accuracy": 9,
         "range": 4,
         "final": true,
@@ -2647,7 +2648,7 @@
             "fear": 1,
             "unyielding": 1
         },
-        "value": 3628,
+        "value": 3928,
         "accuracy": 5,
         "speed": 0.8,
         "damage_type": "smash",
@@ -2894,7 +2895,7 @@
             "armor_break": 1,
             "burn": 0.5
         },
-        "value": 3805,
+        "value": 12005,
         "accuracy": 12,
         "damage_type": "radiant",
         "final": true,

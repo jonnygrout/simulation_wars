@@ -110,6 +110,10 @@ def build_formation(remaining: set[Monster], formation_name: str):
     """
 
     requirements = list(ARMY_BONUSES[formation_name]["requirements"].items())
+    faction_requirements = ARMY_BONUSES[formation_name].get("faction_requirements", {})
+    if isinstance(faction_requirements, str):
+        if not any(x.inherits == faction_requirements for x in remaining):
+            return None
 
     # Work on the hardest requirements first (fewest candidates).
     requirements.sort(
@@ -150,6 +154,11 @@ def search(requirements, available_units, chosen, faction_requirements):
     else:
         allowed_factions = set(allowed_factions)
 
+    remaining_tags = {tag for tag, _ in requirements}
+
+    def flexibility(unit):
+        return sum(tag in unit.tags for tag in remaining_tags)
+
     candidates = sorted(
         (
             u for u in available_units
@@ -160,8 +169,15 @@ def search(requirements, available_units, chosen, faction_requirements):
                 or u.top_inherits in allowed_factions
             )
         ),
-        key=lambda u: len(u.tags),
+        key=lambda u: flexibility(u),
     )
+
+    candidates.sort(
+    key=lambda u: (
+        sum(tag in u.tags for tag in remaining_tags),
+        len(u.tags)
+    )
+)
 
     if len(candidates) < needed:
         return None
@@ -174,6 +190,13 @@ def search(requirements, available_units, chosen, faction_requirements):
                 u for u in available_units
                 if u not in picked
             ]
+
+            if not can_finish(
+                remaining_requirements,
+                new_available,
+                faction_requirements
+            ):
+                return None
 
             result = search(
                 remaining_requirements,
@@ -223,111 +246,37 @@ def apply_formation(formation, formation_name):
                     unit.add_ability(ability, level)
                     unit.ability_changes["block"][ability] += level
 
-def choose_formations(army, checking_all=False):
+def can_finish(requirements, available_units, faction_requirements):
 
-    remaining = {x for x in army if not x.in_block} if not checking_all else set(army)
+    for tag, needed in requirements:
 
-    choose = False
+        if isinstance(faction_requirements, dict):
+            allowed = faction_requirements.get(tag)
+        else:
+            allowed = faction_requirements
 
-    while True:
+        if isinstance(allowed, str):
+            allowed = {allowed}
+        elif allowed is None:
+            allowed = set()
+        else:
+            allowed = set(allowed)
 
-        # ✅ CACHE ONCE PER LOOP
-        choices = available_formations(remaining)
+        count = 0
 
-        if not choices:
-            break
+        for u in available_units:
+            if tag not in u.tags:
+                continue
 
-        counts = tag_counts(remaining)
+            if allowed and (
+                u.inherits not in allowed
+                and u.top_inherits not in allowed
+            ):
+                continue
 
-        print("\nRemaining units:")
+            count += 1
 
-        used_tags = sorted({
-            tag
-            for f in choices
-            for tag in ARMY_BONUSES[f.name]["requirements"]
-        })
+        if count < needed:
+            return False
 
-        print(
-            ", ".join(
-                f"{tag}: {counts[tag]}"
-                for tag in used_tags
-            )
-        )
-
-        if not choose:
-            choose = input(
-                "Would you like to rearrange your current army's formations (y/n)? "
-            ) == "y"
-
-            if not choose:
-                break
-
-        # reset block state
-        for x in army:
-            x.in_block = False
-            x.formation_id = (None, None)
-            x.delete_bonus_change("block")
-
-        print("\nAvailable formations:\n")
-
-        for i, formation in enumerate(choices, 1):
-
-            name = formation.name
-            max_blocks = formation.max_blocks
-
-            reqs = ", ".join(
-                f"{amount} {tag}"
-                for tag, amount in ARMY_BONUSES[name]["requirements"].items()
-            )
-
-            print(
-                f"{i}. {name.replace('_',' ').title()} "
-                f"(x{max_blocks}) [{reqs}]"
-            )
-
-        print("0. Done")
-
-        try:
-            choice = int(input("> "))
-        except ValueError:
-            print("please enter a number.")
-            continue
-
-        if not (0 <= choice <= len(choices)):
-            print(f"please enter a whole number 0-{len(choices)}.")
-            continue
-
-        if choice == 0:
-            break
-
-        formation_choice = choices[choice - 1]
-
-        name = formation_choice.name
-        max_blocks = formation_choice.max_blocks
-
-        ask = max_blocks > 1
-
-        while ask:
-            try:
-                amount = int(
-                    input(f"How many {name.replace('_',' ')} formations? (1-{max_blocks}) ")
-                )
-
-                if 1 <= amount <= max_blocks:
-                    break
-
-            except ValueError:
-                print("STOP TRYING TO BREAK MY GAME!!")
-
-        if not ask:
-            amount = 1
-
-        for _ in range(amount):
-
-            formation = build_formation(remaining, name)
-
-            apply_formation(formation, name)
-
-            remaining -= set(formation)
-
-        print(f"Created {amount} {name.replace('_',' ')} formation(s).")
+    return True

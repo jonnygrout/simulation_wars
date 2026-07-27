@@ -461,19 +461,5 @@
         },
         "effect frequency": 0.2,
         "ability frequency": 0.2
-    },
-    "Axe_Block": {
-        "requirements": {
-            "axeman": 15
-        },
-        "targets": ["axeman"],
-        "effects": {
-            "power": 1
-        },
-        "abilities": {
-            "armor_break": 1
-        },
-        "effect frequency": 0.2,
-        "ability frequency": 0.1
     }
 }
