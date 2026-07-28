@@ -234,23 +234,25 @@ class PlayerTeam:
                 self.units.add(u)
 
         self.gold = round(1.3*self.gold)
+        self.invested = round(1.3*self.invested)
 
         self.heal_army(True)
         self.random_event(better_ones=True)
 
         if random.random() < 0.1+region_number/8 and possible_items:
-            item = random.choice([x for x in possible_items if x not in self.team_items])
-            input(f"You will recive {item}")
-            names = {x.name for x in self.units if not x.item}
-            while names:
-                unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
-                try:
-                    unit = next(iter(sorted([u for u in self.units if u.name == unit], key=lambda x: x.level)))
-                    break
-                except StopIteration:
-                    print("Please type in a valid unit.")
-            if unit:
-                self.add_item(item, unit)
+            if [x for x in possible_items if x not in self.team_items]:
+                item = random.choice([x for x in possible_items if x not in self.team_items])
+                input(f"You will recive {item}")
+                names = {x.name for x in self.units}
+                while names:
+                    unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
+                    try:
+                        unit = next(iter(sorted([u for u in self.units if u.name == unit], key=lambda x: x.level)))
+                        break
+                    except StopIteration:
+                        print("Please type in a valid unit.")
+                if unit:
+                    self.add_item(item, unit)
 
         buff_past(beaten)
         for tier in beaten:
@@ -291,7 +293,7 @@ class PlayerTeam:
         print(f"You have {self.gold} gold.")
         spend = self.gold if not invested else self.gold + self.invested
         self.units, remaining_gold = team_ui(
-            spend, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed]
+            spend, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed], give_titles=True
         )
         print(f"Spent {self.gold - remaining_gold} gold. Remaining: {remaining_gold}")
         self.gold = remaining_gold
@@ -331,7 +333,7 @@ class PlayerTeam:
         input("\nChoose a hero to lead your army")
 
         while self.type == "campaign":
-            hero_set, _cash = team_ui(amount, tier2, new_try=False, only_affordable=True)
+            hero_set, _cash = team_ui(amount, tier2, new_try=False, only_affordable=True, give_titles=True)
             if len(hero_set) == 1:
                 break
             input("Select exactly ONE hero.")
@@ -442,7 +444,20 @@ class PlayerTeam:
                 self.hero.xp_multiplier += 0.1
                 if self.hero.health < self.hero.max_health:
                     self.hero.health = min(self.hero.health+5, self.hero.max_health)
+            elif any("hero" in unit.tags for unit in self.units):
+                hero = next(iter(sorted(self.units, key=lambda x: x.level_value)))
+                hero.xp_multiplier += 0.05
+                if hero.health < hero.max_health:
+                    hero.health = min(hero.health+3, hero.max_health)
+            if any("Oliphaunt" in unit.name for unit in self.units):
+                oliphaunt = next(iter(unit for unit in self.units if "Oliphaunt" in unit.name))
+                oliphaunt.xp_multiplier += 0.05
+                if oliphaunt.health < oliphaunt.max_health:
+                    oliphaunt.health = min(oliphaunt.health+5, oliphaunt.max_health)
+                oliphaunt.max_power += 1
+                oliphaunt.max_health += 1
             self.gold = round(self.gold*1.1)
+            self.invested = round(self.invested*1.3)
 
     def random_event(self, number_of_events=1, better_ones=False):
         for event_num in range(number_of_events):

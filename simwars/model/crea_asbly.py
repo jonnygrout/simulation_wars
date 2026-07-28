@@ -13,10 +13,10 @@ formation_dict = {
     "square": square
 }
 
-def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
+def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict, pc=1) -> set[Monster]:
     for x in cre_num:
         for _y in range(cre_num[x]):
-            team.add(Monster.from_dict(inherit(x, full_dict), x))
+            team.add(Monster.from_dict(inherit(x, full_dict), x, player_controlled=pc))
     return team
 
 def plural(name:str):
@@ -32,9 +32,9 @@ def update_team(team:set[Monster]):
 
 def crereturn(cre: str) -> Monster:
     if cre in cre_dict:
-        return Monster.from_dict(inherit(cre, cre_dict), cre)
+        return Monster.from_dict(inherit(cre, cre_dict), cre, player_controlled=1)
     else:
-        return Monster.from_dict(inherit("HighElf", cre_dict), "HighElf")
+        return Monster.from_dict(inherit("HighElf", cre_dict), "HighElf", player_controlled=1)
 
 
 def test_team(team: set[Monster]) -> int:
@@ -90,6 +90,7 @@ def battlesetup(
     titles=False
 ) -> tuple[set[Monster], set[Monster]]:
     cant_buy = []
+    pc = 1
     if campaign_team:
         team1_name = campaign_team.name
         random_stuff = True
@@ -102,6 +103,7 @@ def battlesetup(
         xp = 1 if xp == 0 else xp
         allowed = campaign_team.allowed_units
         titles = True
+        pc = 2
     if allowed:
         cant_buy = [x for x in final_creatures_list if x not in allowed and cre_dict[x]["aainherits"] not in allowed]
     if forbidden:
@@ -112,7 +114,7 @@ def battlesetup(
                 cant_buy.append(x)
 
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy)
+        new_units, team1v = team_ui(team1v, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy, give_titles=(True if pc == 2 else False))
         team1 |= new_units
     if team1_fortress:
         team1, chokepoint = team1_fortress(team1)

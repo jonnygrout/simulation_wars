@@ -74,6 +74,9 @@ HEROES = [
     "Oliphaunt"
 ]
 
+title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Lucky": " (L)", " The Masterful": " (M)",
+               " The Deadly": " (D)", " The Thorned": " (T)", " The Dread": " (D)"}
+
 def make_stat_block():
     dictionary = {
         "block": defaultdict(float),
@@ -84,6 +87,57 @@ def make_stat_block():
     for x in item_list:
         dictionary[x] = defaultdict(float)
     return dictionary
+
+def give_titles(unit):
+    if random.random() < 0.02:
+        unit.xp_multiplier = random.uniform(3, 6)
+        unit.accuracy *= 1.2
+        unit.display_name += " The Masterful"
+
+    if random.random() < 0.03:
+        unit.add_ability("dodge", 3)
+        unit.add_ability("disengage", 3)
+        unit.health *= 1.2
+        unit.display_name += " The Lucky"
+
+    if random.random() < 0.015:
+        unit.add_ability("revenge", 2)
+        unit.add_ability("fortify", 2)
+        unit.add_ability("deflect", 2)
+        unit.armor *= 1.2
+        unit.display_name += " The Grim"
+
+    if random.random() < 0.01:
+        unit.add_ability("splash", 1)
+        unit.power *= 1.2
+        unit.health *= 1.2
+        unit.display_name += " The Giant"
+
+    if random.random() < 0.025:
+        unit.power *= 1.15
+        unit.add_ability("crit", 3)
+        unit.display_name += " The Deadly"
+
+    if random.random() < 0.015:
+        unit.add_ability("thorns", 3)
+        unit.health *= 1.25
+        unit.display_name += " The Thorned"
+
+    if random.random() < 0.008:
+        unit.add_ability("fear", 2)
+        unit.add_ability("dread", 1)
+        unit.add_ability("terror", 2)
+        unit.health *= 1.15
+        unit.display_name += " The Dread"
+
+def ab_name(name:str, type:int=0):
+    for title in title_short:
+        if title in name:
+            if type == 0:
+                name = name.replace(title, "")
+            if type == 1:
+                name = name.replace(title, title_short[title])
+    return name
 
 def tagger(unit):
         name = unit.base_name.lower()
@@ -166,7 +220,7 @@ class Monster:
     xp_multiplier: int = 1
     top_inherits: str = ""
     template_unit: bool = False
-    player_controlled: bool = True
+    player_controlled: int = 0
 
     # optional/default fields
     is_hero: bool = False
@@ -218,7 +272,7 @@ class Monster:
     def __post_init__(self):
         if not self.template_unit:
             self.health = round(random.uniform(self.health*0.9, self.health*1.1))
-        if self.player_controlled:
+        if self.player_controlled >= 1:
             self.armor = round(random.uniform(self.armor*0.95, self.armor*1.05), 1)
             self.accuracy = round(random.uniform(self.accuracy*0.95, self.accuracy*1.05), 1)
             self.power = round(random.uniform(self.power*0.95, self.power*1.05), 1)
@@ -229,28 +283,8 @@ class Monster:
             if self.ranged:
                 self.range = round(random.uniform(self.speed*0.95, self.speed*1.05), 2)
 
-            if random.random() < 0.03:
-                self.xp_multiplier = random.uniform(2.5, 5.5)
-                self.accuracy *= 1.2
-                self.display_name += " The Masterful"
-
-            if random.random() < 0.03:
-                self.add_ability("dodge", 3)
-                self.health *= 1.2
-                self.display_name += " The Lucky"
-
-            if random.random() < 0.015:
-                self.add_ability("revenge", 2)
-                self.add_ability("fortify", 2)
-                self.add_ability("deflect", 2)
-                self.armor *= 1.2
-                self.display_name += " The Grim"
-
-            if random.random() < 0.01:
-                self.add_ability("splash", 1)
-                self.power *= 1.2
-                self.health *= 1.2
-                self.display_name += " The Giant"
+        if self.player_controlled >= 2:
+            give_titles(self)
 
         attacks_add = round(self.attacks % 1, 1)
         if random.random() < attacks_add:
@@ -433,7 +467,7 @@ class Monster:
 
 # Dictionary section
     @classmethod
-    def from_dict(cls, data: dict, id:str, template_unit=False, player_controlled=True):
+    def from_dict(cls, data: dict, id:str, template_unit=False, player_controlled=0):
         top_inherits = cre_dict[data["aainherits"]]["aainherits"] if cre_dict[data["aainherits"]]["aainherits"] != "Monster" else data["aainherits"]
         if top_inherits != data["aainherits"]:
             top_inherits = cre_dict[top_inherits]["aainherits"] if cre_dict[top_inherits]["aainherits"] != "Monster" else top_inherits

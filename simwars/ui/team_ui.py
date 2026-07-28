@@ -16,8 +16,8 @@ from textual.widgets import (
     Label,
     RichLog,
     Select,)
-from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions
-from simwars.model.monster import Monster
+from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions, final_creatures_list
+from simwars.model.monster import Monster, ab_name
 from rich.text import Text
 from collections import Counter
 import random
@@ -81,7 +81,7 @@ def checker(attribute, name):
         return f"\n{name}: " + str(attribute) if attribute else ""
 
 def team_ui(
-    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None, only_affordable=False
+    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None, only_affordable=False, randomized_stats=True, give_titles=False
 ) -> tuple[set[Monster], int]:
     if forbidden_units is None:
         forbidden_units = []
@@ -136,10 +136,10 @@ def team_ui(
 
         return tint_dict[tint].get(tier2, "#aaaaaa")  # fallback neutral
 
-    def teamadd(team: set, cre_num: dict, full_dict=cre_dict):
+    def teamadd(team: set, cre_num: dict, full_dict=cre_dict, pc=1):
         for x in cre_num:
             for _y in range(cre_num[x]):
-                team.add(Monster.from_dict(inherit(x, full_dict), x))
+                team.add(Monster.from_dict(inherit(x, full_dict), x, player_controlled=pc))
         return team
 
     def team_to_counts(team_set):
@@ -224,10 +224,7 @@ def team_ui(
         for unit in team_set:
             name = unit.display_name
             if army_display:
-                name = name.replace(" The Masterful", " (M)")
-                name = name.replace(" The Lucky", " (L)")
-                name = name.replace(" The Grim", " (Gr)")
-                name = name.replace(" The Giant", " (Gi)")
+                name = ab_name(name, 1)
             groups.setdefault(name, []).append(unit)
         return groups
 
@@ -262,8 +259,9 @@ def team_ui(
             # SHOP VIEW (template data)
             # -------------------------
             if kind == "shop":
+                pc = 1 if randomized_stats else 2 if give_titles else 0
                 try:
-                    m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=False)
+                    m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=pc)
                     m.display_name = cre_dict[title].get("display_name", m.name)
                 except KeyError:
                     return "No Stats"
@@ -466,9 +464,11 @@ Abilities: {abilities}
                 return "No Units"
 
             count = len(units)
-
+            def get_value(obj, attr):
+                value = getattr(obj, attr, 0)
+                return value() if callable(value) else value
             def avg(attr):
-                return sum(getattr(u, attr, 0) for u in units) / count
+                return sum(get_value(u, attr) for u in units) / count
 
             # -----------------------------------
             # Ability collection
@@ -542,7 +542,7 @@ Abilities: {abilities}
 Ranged: {units[0].ranged}
 Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
-{"Avg " if count > 1 else ""}Level: {avg("level"):.1f} ({avg("xp_to_next()")/avg("xp")} to next lvl)
+{"Avg " if count > 1 else ""}Level: {avg("level"):.1f} {"" if avg("xp") <= 0 else f"({round((avg("xp")/avg("xp_to_next"))*100, 1)}% to next lvl)"}
 
     Abilities:
 {abilities_str}
@@ -746,7 +746,8 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             visit(tree.root)
 
         def add_unit(self, key):
-            m = Monster.from_dict(inherit(key, cre_dict), key)
+            pc = 2 if give_titles else 1 if randomized_stats else 0
+            m = Monster.from_dict(inherit(key, cre_dict), key, player_controlled=pc)
             m.key = key
             if not m.key:
                 raise ValueError(f"Unit created without valid key: {m}")
@@ -972,7 +973,8 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
         purchased_dict, remaining_gold = result
 
         # convert purchased into Monster set
-        new_units = teamadd(set(), purchased_dict, cre_dict)
+        pc = 2 if give_titles else 1 if randomized_stats else 0
+        new_units = teamadd(set(), purchased_dict, cre_dict, pc)
 
         # FINAL army = old + new
         final_team = set(current_team) if current_team else set()
@@ -985,21 +987,22 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
     else:
         possible = {}
         keys = {}
-        havnt = {x: v for x, v in cre_dict.items() if cre_dict[x]["final"] is True and x != "Monster" and "Test" not in x}
-        possible_types = random.choices([x for x in havnt], k=3)
+        havnt = final_creatures_list.copy()
+        random.shuffle(havnt)
+        possible_types = random.choices(final_creatures_list, k=3)
         for unit in possible_types:
             temp_val = random.randint(round(tot_value*0.55), round(tot_value*1.45))
             number = 0
             final_unit = unit
             first = True
             while number == 0 and havnt:
-                final_unit = unit if first == True else random.choice([x for x in havnt])
-                number = temp_val//havnt[final_unit]["value"]
+                final_unit = unit if first == True else random.choice(havnt)
+                number = temp_val//cre_dict[final_unit]["value"]
                 # If you are at least 75% of the way to the next unit, you get it.
-                if temp_val - number*havnt[final_unit]["value"] >= 0.75*havnt[final_unit]["value"]:
+                if temp_val - number*cre_dict[final_unit]["value"] >= 0.75*cre_dict[final_unit]["value"]:
                     number += 1
                 if number == 0:
-                    del havnt[final_unit]
+                    havnt.remove(final_unit)
                 else:
                     break
                 if not havnt:
@@ -1015,7 +1018,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             possible[final_unit] = number
         print("What unit choice would you like:")
         for number, (unit, count) in enumerate(possible.items()):
-            print(f"{number+1}: {count} {plural(havnt[unit]["name"])}")
+            print(f"{number+1}: {count} {plural(cre_dict[unit]["name"])}")
             keys[number+1] = unit
         while havnt:
             try:
@@ -1026,7 +1029,8 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             except ValueError:
                 print("Please enter 1, 2, or 3.")
         choice = keys[int(choice)]
-        new_units = teamadd(set(), {choice: possible[choice]}, cre_dict)
+        pc = 2 if give_titles else 1 if randomized_stats else 0
+        new_units = teamadd(set(), {choice: possible[choice]}, cre_dict, pc)
         best = max(
     possible.items(),
     key=lambda item: item[1] * cre_dict[item[0]]["value"]

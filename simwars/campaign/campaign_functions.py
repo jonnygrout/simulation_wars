@@ -4,7 +4,7 @@ import random
 from simwars.campaign.gamestages import roundval
 from simwars.rewards import reward_xp
 # from simwars.campaign.player_team import PlayerTeam
-from simwars.model.real_creatures import tier2, final_creatures_list
+from simwars.model.real_creatures import tier2, final_creatures_list, cre_dict
 from simwars.campaign.items import item_list
 from simwars.model.nations import NEUTRAL
 
@@ -76,13 +76,14 @@ def shop(team):
     """
     invest = input(f"How much money would you like to invest? (number 1-{team.gold}) ")
     try:
-        int(invest)
+        invest = int(invest)
     except Exception:
         print("Wrong number")
         invest = 0
     invest = min(invest, team.gold)
     team.invested += invest
     team.gold -= invest
+    team.gold = round(team.gold)
     team.spend_gold(invested=True)
 
 
@@ -91,7 +92,7 @@ def relic(team, possible_items):
     if possible_items:
         item = random.choice([x for x in possible_items if x not in team.team_items])
         input(f"You will recive {item}")
-        names = {x.name for x in team.units if not x.item}
+        names = {x.name for x in team.units}
         while names:
             unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
             try:
@@ -164,20 +165,20 @@ def merchant(team):
     Smaller shop.
     Sells relics, potions, buffs.
     """
-    bonuses = {"Buff Armor": lambda x: (x.armor, x.max_armor), "Sharpen Weapons": lambda x: (x.power, x.max_power)}
+    bonuses = {"Buff Armor": lambda x: setattr(x, "max_armor", x.max_armor + 1), "Sharpen Weapons": lambda x: setattr(x, "max_power", x.max_power + 1)}
     spend_gold = round(team.gold/2)
     if spend_gold > 100:
         team.gold -= spend_gold
-        spend_gold = round(spend_gold*1.8)
+        spend_gold = round(spend_gold*2)
         team.units, spend_gold = team_ui(spend_gold, forbidden_units=[x for x in final_creatures_list if x not in team.allowed_units], current_team=team.units, nation=team.nation)
-        team.gold += spend_gold
-    buy = input(f"Would you like to pay for one of the following (enter the name of the bonus)? {buffs_dict} ")
-    if buy in buffs_dict:
-        for x in team.units:
-            if random.random() < 0.3:
-                bonuses[buy](x)[0] += 1
-                bonuses[buy](x)[1] += 1
-        team.gold = max(team.gold-1000, 0)
+    if team.gold >= 1000:
+        buy = input(f"Would you like to pay for one of the following (enter the name of the bonus)? {buffs_dict} ")
+        if buy in buffs_dict:
+            for x in team.units:
+                if random.random() < 0.3:
+                    bonuses[buy](x)
+                    bonuses[buy](x)
+            team.gold = max(team.gold-1000, 0)
 
 
 
@@ -273,6 +274,8 @@ def shrine(team):
 
     elif choice == "fortune":
         reward = random.randint(500, 2000)
+        if random.random() < 0.1:
+            reward *= 15
         team.gold += reward
         print(f"The shrine grants you {reward} gold.")
 
@@ -317,58 +320,109 @@ def gamble(team):
         return
 
     team.gold -= amount
+    gamble_type = random.choice(["wheel", "wheel", "fight", "cards"])
+    if gamble_type == "wheel":
+        if random.random() < 0.4:
+            print(f"You lose {amount} gold.")
+            return
 
-    if random.random() < 0.5:
-        print(f"You lose {amount} gold.")
-        return
+        print("Lady Luck smiles upon you!")
 
-    print("Lady Luck smiles upon you!")
+        reward = random.choice(["gold", "gold", "gold", "unit", "gold", "relic"])
 
-    reward = random.choice(["gold", "gold", "gold", "unit", "gold", "relic"])
-
-    if reward == "gold":
-        winnings = amount * random.randint(2, 4)
-        team.gold += winnings
-        print(f"You win {winnings} gold!")
-
-    elif reward == "unit":
-        ava = team.nation if team.nation else NEUTRAL
-
-        av = [
-            unit
-            for faction in ava
-            for unit in powerful_aligned_units.get(faction, "WildBeasts")
-        ]
-        unit = random.choice(av)
-        team.units.add(crereturn(unit))
-        print(f"You recruit a {unit}!")
-
-    else:  # relic
-        available = [x for x in item_list if x not in team.team_items]
-
-        if available:
-            item = random.choice(available)
-            print(f"You win the relic: {item}")
-
-            names = sorted({u.name for u in team.units})
-
-            if names:
-                while True:
-                    choice = input(
-                        f"Who should receive it? ({', '.join(names)}): "
-                    )
-
-                    try:
-                        unit = next(iter(sorted([u for u in team.units if u.name == choice], key=lambda x: x.level)))
-                        break
-                    except StopIteration:
-                        print("Please enter a valid unit.")
-
-                team.add_item(item, unit)
-        else:
-            winnings = amount * 4
+        if reward == "gold":
+            winnings = amount * random.randint(2, 4)
             team.gold += winnings
-            print(f"No relics remained, so you receive {winnings} gold instead.")
+            print(f"You win {winnings} gold!")
+
+        elif reward == "unit":
+            ava = team.nation if team.nation else NEUTRAL
+
+            av = [
+                unit
+                for faction in ava
+                for unit in powerful_aligned_units.get(faction, "WildBeasts")
+            ]
+            unit = random.choice(av)
+            team.units.add(crereturn(unit))
+            print(f"You recruit a {unit}!")
+
+        else:  # relic
+            available = [x for x in item_list if x not in team.team_items]
+
+            if available:
+                item = random.choice(available)
+                print(f"You win the relic: {item}")
+
+                names = sorted({u.name for u in team.units})
+
+                if names:
+                    while True:
+                        choice = input(
+                            f"Who should receive it? ({', '.join(names)}): "
+                        )
+
+                        try:
+                            unit = next(iter(sorted([u for u in team.units if u.name == choice], key=lambda x: x.level)))
+                            break
+                        except StopIteration:
+                            print("Please enter a valid unit.")
+
+                    team.add_item(item, unit)
+            else:
+                winnings = amount * 4
+                team.gold += winnings
+                print(f"No relics remained, so you receive {winnings} gold instead.")
+
+    if gamble_type == "fight":
+        value_target = random.randint(1000, 2000)
+        try:
+            combatant1 = random.choice([x for x in final_creatures_list if abs(cre_dict[x]["value"]-value_target)<200])
+            combatant2 = random.choice([x for x in final_creatures_list if abs(cre_dict[x]["value"]-value_target)<200])
+        except Exception:
+            combatant1, combatant2 = "HaradrimSerpentGuard", "HaradrimSerpentGuard"
+        combatant1 = crereturn(combatant1)
+        combatant2 = crereturn(combatant2)
+        player_choice = input(f"Would you like to bet on 1: a {combatant1.name} or 2: a {combatant2.name}? ")
+        try:
+            player_choice = int(player_choice)
+        except Exception:
+            player_choice = 1
+            print(f"{combatant1.name} has been chosen for you.")
+        team1, team2 = battlesetup({combatant1}, 0, {combatant2}, 0, sleep=0.2, narration=True, extended_stats=True)
+        if (team1 and player_choice == 1) or (team2 and player_choice == 2):
+            print("You won the bet, congratulations.")
+            recive = amount*random.randint(3, 5)
+            print(f"You will recive {recive} gold!")
+            team.gold += recive
+        else:
+            print("You lost the bet and your money, sorry.")
+
+    if gamble_type == "cards":
+        card_amounts = [0, 2, 3]
+        print("There are three cards, one will lose your money, one will double your money, one will triple your money.")
+        while True:
+            random.shuffle(card_amounts)
+            print("The cards have been shuffled.")
+            card_choice = input("Would you like to choose card 1, 2, or 3? ")
+            try:
+                card_choice=int(card_choice)
+            except Exception:
+                card_choice = 1
+                print("Card 1 has been chosen for you.")
+            gain_mul = card_amounts[card_choice-1]
+            if gain_mul == 0:
+                gain = 0
+                print("You chose the wrong card and lost the money you gambled.")
+                break
+            else:
+                gain = amount*gain_mul
+                more = input(f"Your gambling money was multiplied by {gain_mul}, would you like to continue and gamble this as well (y/n)? ")
+                if more.lower() == "n":
+                    break
+        team.gold += gain
+        print(f"You gained {gain-amount} money gambling today")
+
 
 
 def scout(player):

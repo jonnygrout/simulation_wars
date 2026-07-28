@@ -100,7 +100,7 @@ def namer(unit, print_text=True):
     base_name = remove_accents(unit.base_name)
     if "Oliphaunt" in unit.name:
         unit.name = oliphaunt_advancement(unit)
-        return
+        
     prefix = {
         4: "Veteran",
         8: "Epic",

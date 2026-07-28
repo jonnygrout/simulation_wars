@@ -107,7 +107,7 @@ def make_region(name, fights, multipliers=None):
                 input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]!s}")
             enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
             enemy_multiplier = min(1.0, enemy_multiplier)
-            team.gold += round(roundval(teamadd(set(), fights[i]), (0.8-((team.difficulty-2)/13) - (i * 0.1))*enemy_multiplier))
+            team.gold += round(roundval(teamadd(set(), fights[i]), (0.83-((team.difficulty-2)/14) - (i * 0.09))*enemy_multiplier))
             # tm is defined in run_stage
             return run_stage(
                 lambda tm: battlesetup(

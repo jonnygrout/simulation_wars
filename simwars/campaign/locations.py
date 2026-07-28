@@ -164,6 +164,7 @@ def kazad_dum(team, player_team=True) -> tuple[set, int]:
     buff_unit(army, ["Dwarf"])
     if player_team:
         team.gold *= 1.3
+        team.invested *= 1.5
     for unit in army:
         if random.random() < 0.35:
             unit.add_ability("block", 0.6)

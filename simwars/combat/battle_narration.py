@@ -6,7 +6,7 @@ from simwars.model.real_creatures import inherit, cre_dict
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
     for x in cre_num:
         for _y in range(cre_num[x]):
-            team.add(Monster.from_dict(inherit(x, full_dict), x))
+            team.add(Monster.from_dict(inherit(x, full_dict), x, player_controlled=1))
     return team
 
 def plural(name:str):

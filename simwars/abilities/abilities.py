@@ -970,7 +970,7 @@ def Eorl_rohan_king(ctx:CombatContext):
         if count >= Eorl_rohan_king_level*3.5:
             break
         if unit.top_inherits == "Eorlingas":
-            unit.attack_counter += random.randint(1, max(Eorl_rohan_king_level, 2))
+            unit.attack_counter += random.randint(1, max(round(Eorl_rohan_king_level), 2))
             if random.random() < Eorl_rohan_king_level/5:
                 unit.add_ability("charge", 1, temporary=True)
             count += 1
@@ -1054,7 +1054,7 @@ def Fingolfin_eldar_king(ctx:CombatContext):
         if count >= Fingolfin_eldar_king_level*3.5:
             break
         if unit.inherits == "Eldar":
-            unit.attack_counter += random.randint(1, max(Fingolfin_eldar_king_level, 2))
+            unit.attack_counter += random.randint(1, max(round(Fingolfin_eldar_king_level), 2))
             unit.power += random.randint(1, 2)
             if random.random() < Fingolfin_eldar_king_level/5:
                 unit.add_ability("double_strike", 0.5, temporary=True)
@@ -1073,7 +1073,7 @@ def Gil_galad_high_elf_king(ctx:CombatContext):
         if count >= Gil_galad_high_elf_king_level*3.5:
             break
         if unit.inherits == "HighElf":
-            unit.attack_counter += random.randint(1, max(Gil_galad_high_elf_king_level, 2))
+            unit.attack_counter += random.randint(1, max(round(Gil_galad_high_elf_king_level), 2))
             unit.power += random.randint(1, 2)
             if random.random() < Gil_galad_high_elf_king_level/20:
                 unit.add_ability("reincarnate", 1, temporary=True)
@@ -1092,7 +1092,7 @@ def Elendil_westron_men_king(ctx:CombatContext):
         if count >= Elendil_westron_men_king_level*3.5:
             break
         if unit.top_inherits == "Westron Man":
-            unit.accuracy += random.randint(1, max(Elendil_westron_men_king_level, 2))
+            unit.accuracy += random.randint(1, max(round(Elendil_westron_men_king_level), 2))
             unit.armor += random.randint(1, 2)
             if random.random() < Elendil_westron_men_king_level/10:
                 unit.add_ability("block", 1, temporary=True)
@@ -1125,7 +1125,7 @@ def Ar_Pharazon_golden_king(ctx:CombatContext):
         if count >= Ar_Pharazon_golden_king_level*3:
             break
         if unit.inherits == "BlackNumenorean":
-            unit.power += random.randint(1, max(Ar_Pharazon_golden_king_level, 2))
+            unit.power += random.randint(1, max(round(Ar_Pharazon_golden_king_level), 2))
 
             if random.random() < Ar_Pharazon_golden_king_level/10:
                 unit.add_ability("assassinate", 1, temporary=True)
@@ -1165,7 +1165,7 @@ def Turin_captain_of_the_Gaurwaith(ctx:CombatContext):
         if count >= Turin_captain_of_the_Gaurwaith_level*3.5:
             break
         if unit.top_inherits == "Westron Man":
-            unit.accuracy += random.randint(1, max(Turin_captain_of_the_Gaurwaith_level, 2))
+            unit.accuracy += random.randint(1, max(round(Turin_captain_of_the_Gaurwaith_level), 2))
             unit.armor += random.randint(1, 2)
             if random.random() < Turin_captain_of_the_Gaurwaith_level/10:
                 unit.add_ability("block", 1, temporary=True)
@@ -1206,7 +1206,8 @@ def Bandobras_charge(ctx:CombatContext):
             )
         )
         if taken > 0:
-            scared = random.sample([x for x in ctx.enemy_front if x.top_inherits == "Orc" and x.value < 90 + Bandobras_charge_level*10], min(taken, len(ctx.enemy_front)))
+            can_scare = [x for x in ctx.enemy_front if x.top_inherits == "Orc" and x.value < 90 + Bandobras_charge_level*10]
+            scared = random.sample(can_scare, min(taken, len(ctx.enemy_front), len(can_scare)))
             for x in scared:
                 ctx.enemy_front.remove(x)
                 x.front_first -= 1.5
@@ -1328,7 +1329,7 @@ def Dain_formation_head(ctx:CombatContext):
     add_event(
                 ctx.round_logs,
                 ctx.round,
-                f"{dain.display_name} fortified his {dain.formation_id[0]}!!",
+                f"{dain.display_name} fortified his {dain.formation_id[0].replace("_", "")}!!",
             )
     
 @on_turn_start("Hurin_last_stand")
