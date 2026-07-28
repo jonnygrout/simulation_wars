@@ -224,32 +224,32 @@ class Monster:
             self.power = round(random.uniform(self.power*0.95, self.power*1.05), 1)
             self.attacks = round(random.uniform(self.attacks*0.95, self.attacks*1.05), 1)
             self.speed = round(random.uniform(self.speed*0.95, self.speed*1.05), 2)
-            self.xp_multiplier = random.uniform(0.8, 1.2)
+            self.xp_multiplier = random.uniform(0.7, 1.4)
 
             if self.ranged:
                 self.range = round(random.uniform(self.speed*0.95, self.speed*1.05), 2)
 
             if random.random() < 0.03:
-                self.xp_multiplier = random.uniform(2, 4.5)
+                self.xp_multiplier = random.uniform(2.5, 5.5)
                 self.accuracy *= 1.2
                 self.display_name += " The Masterful"
 
             if random.random() < 0.03:
-                self.add_ability("dodge", 2.5)
+                self.add_ability("dodge", 3)
                 self.health *= 1.2
                 self.display_name += " The Lucky"
 
             if random.random() < 0.015:
                 self.add_ability("revenge", 2)
-                self.add_ability("fortify", 1)
+                self.add_ability("fortify", 2)
                 self.add_ability("deflect", 2)
                 self.armor *= 1.2
                 self.display_name += " The Grim"
 
             if random.random() < 0.01:
-                self.add_ability("splash", 0.5)
+                self.add_ability("splash", 1)
                 self.power *= 1.2
-                self.health *= 1.15
+                self.health *= 1.2
                 self.display_name += " The Giant"
 
         attacks_add = round(self.attacks % 1, 1)
@@ -313,9 +313,9 @@ class Monster:
     def xp_to_next(self):
         return (
             26 * round(self.level**2) # higher values decrease high level units
-            + 57 * self.level # higher values decrease high and low level units
+            + 56 * self.level # higher values decrease high and low level units
             + 85 # higher values decrease low level units
-            + round(self.value / 80) # higher values increase high value units' levels
+            + round(self.value / 90) # higher values increase high value units' levels
 
             + self._abilities.get("cleave", 0) * 25 # these two are for stopping low level unit farming
             + self._abilities.get("splash", 0) * 25

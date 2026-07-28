@@ -15,6 +15,62 @@ ITEM_PREFIXES = {
     "White Tree Sapling": "white_tree",
     "Black Serpent Standard": "black_serpent_standard",
 }
+region_items = {
+    "Goblin town": [
+        "Glamdring",
+        "The One Ring",
+    ],
+
+    "Harad": [
+        "Black Serpent Standard"
+    ],
+
+    "Mirkwood": [
+        "Nenya",
+        "The One Ring",
+    ],
+
+    "Isengard": [
+        "Horn of the Mark",  # captured from Rohan
+        "The Morgul Blade",   # servants of Sauron frequently allied with Saruman
+    ],
+
+    "Rohan": [
+        "Horn of the Mark",
+        "The Dragon-helm of Dor-lomin",
+    ],
+
+    "Gondor": [
+        "Anduril",
+        "The Banner of Elendil",
+        "White Tree Sapling",
+        "The Morgul Blade",
+    ],
+
+    "Khazad-dum": [
+        "The Axe of Durin",
+        "Glamdring",
+    ],
+
+    "Numenor": [
+        "Anduril",
+        "The Banner of Elendil",
+        "White Tree Sapling",
+        "Nenya",
+    ],
+
+    "Gondolin": [
+        "Glamdring",
+        "The Dragon-helm of Dor-lomin",
+        "Nenya",
+    ],
+
+    "Mordor": [
+        "The One Ring",
+        "The Morgul Blade",
+    ],
+}
+
 item_list = [x for x in ITEM_PREFIXES]
 
 # buff_user and buff_army are called at the time you get the item, buff_army is also called at the start of each stage, along with other_powers

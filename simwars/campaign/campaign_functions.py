@@ -3,15 +3,15 @@ from simwars.ui.team_ui import team_ui
 import random
 from simwars.campaign.gamestages import roundval
 from simwars.rewards import reward_xp
-from simwars.campaign.player_team import PlayerTeam
-from simwars.model.real_creatures import tier2
+# from simwars.campaign.player_team import PlayerTeam
+from simwars.model.real_creatures import tier2, final_creatures_list
 from simwars.campaign.items import item_list
 from simwars.model.nations import NEUTRAL
 
-powerful_aligned_units = {'BlackBeast': ['Balrog', 'DragonOfTheNorth'], 'BlackNumenorean': ['BlackGuard', 'BlackNumenoreanChampion'], 'Dunedain': ['Aragorn', 'DunedainChampion'], 'Edain': ['Turin', 'Hurin'], 'Eldar': ['Fingolfin', 'Elrond'], 'Ents': ['Fangorn', 'Ent'], 'Eorlingas': ['Helm', 'Eorl'], 'Goblin': ['GoblinBow', 'GoblinCaptain'], 'Gondorian': ['Boromir', 'Trebuchet'], 'HighElf': ['Gil-galad', 'HighElfChampion'], 'Hobbits': ['Bandobras', 'TookBow'], 'Meteors': ['Meteor'], 'MordorOrc': ['Gothmog', 'Grond'], 'MountainDwarf': ['Durin', 'Thorin'], 'Numenorean': ['NumenoreanCaptain', 'NumenoreanChampion'], 'Ringwraith': ['Witch-King', 'NazgulMounted'], 'Southrons': ['HaradrimMumakil', 'EasterlingKataphrakt'], 'Troll': ['TrollKing', 'OlogHai'], 'UrukHai': ['IsengardBallista', 'UrukHaiWarg'], 'VolcanoDwarf': ['VolcanoDwarfChampion', 'DwarvenFlamecaster'], 'WildBeasts': ['Beorn', 'GreatEagle'], 'Wizard': ['Gandalf', 'Saruman'], 'WoodElf': ['WoodElfShadowArcher', 'Legolas']}
+powerful_aligned_units = {'BlackBeast': ['Balrog', 'DragonOfTheNorth'], 'BlackNumenorean': ['BlackGuard', 'BlackNumenoreanChampion'], 'Dunedain': ['Aragorn', 'DunedainChampion'], 'Edain': ['Turin', 'Hurin'], 'Eldar': ['Fingolfin', 'Elrond'], 'Ents': ['Fangorn', 'Ent'], 'Eorlingas': ['Helm', 'Eorl'], 'Goblin': ['GoblinBow', 'GoblinCaptain'], 'Gondorian': ['Boromir', 'Trebuchet'], 'HighElf': ['Gil-galad', 'HighElfChampion'], 'Hobbits': ['Bandobras', 'TookBow'], 'Meteors': ['Meteor'], 'MordorOrc': ['Gothmog', 'Grond'], 'MountainDwarf': ['Durin', 'Thorin'], 'Numenorean': ['Elendil', 'NumenoreanChampion'], 'Ringwraith': ['Witch-King', 'NazgulMounted'], 'Southrons': ['HaradrimMumakil', 'EasterlingKataphrakt'], 'Troll': ['TrollKing', 'OlogHai'], 'UrukHai': ['IsengardBallista', 'UrukHaiWarg'], 'VolcanoDwarf': ['VolcanoDwarfChampion', 'DwarvenFlamecaster'], 'WildBeasts': ['Beorn', 'GreatEagle'], 'Wizard': ['Gandalf', 'Saruman'], 'WoodElf': ['Thranduil', 'Legolas']}
 buffs_dict = {"Buff Armor": 1000, "Sharpen Weapons": 1000}
 
-def battle(stage_func, fight_dict, team:PlayerTeam):
+def battle(stage_func, fight_dict, team):
     """
     - Generate an enemy army.
     - Run the battle.
@@ -68,28 +68,38 @@ def battle(stage_func, fight_dict, team:PlayerTeam):
             unit.gain_xp(amount, len([x for x in team.units if x.name == unit.base_name]))
 
 
-def shop(team:PlayerTeam):
+def shop(team):
     """
     - Recruit new units.
     - Upgrade existing units.
     - Buy consumables.
     """
-    team.spend_gold([x for x in tier2 if x not in team.forbidden])
+    invest = input(f"How much money would you like to invest? (number 1-{team.gold}) ")
+    try:
+        int(invest)
+    except Exception:
+        print("Wrong number")
+        invest = 0
+    invest = min(invest, team.gold)
+    team.invested += invest
+    team.gold -= invest
+    team.spend_gold(invested=True)
 
 
 
-def relic(team:PlayerTeam, region_number, possible_items):
-    if random.random() < 0.1+region_number/10 and possible_items:
-            item = random.choice([x for x in possible_items if x not in team.team_items])
-            input(f"You will recive {item}")
-            names = {x.name for x in team.units}
-            while True:
-                unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
-                try:
-                    unit = next(iter(x for x in team.units if x.name == unit and not x.item))
-                    break
-                except StopIteration:
-                    print("Please type in a valid unit.")
+def relic(team, possible_items):
+    if possible_items:
+        item = random.choice([x for x in possible_items if x not in team.team_items])
+        input(f"You will recive {item}")
+        names = {x.name for x in team.units if not x.item}
+        while names:
+            unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
+            try:
+                unit = next(iter(sorted([x for x in team.units if x.name == unit], key=lambda x: x.level)))
+                break
+            except StopIteration:
+                print("Please type in a valid unit.")
+        if unit:
             team.add_item(item, unit)
 
 
@@ -125,15 +135,16 @@ def boss(team, boss_unit):
         reward_xp(team.units, boss_unit, 1-((team.difficulty-1)/10))
 
 
-def rest_stop(team:PlayerTeam):
+def rest_stop(team):
     """
     - Heal all units.
     - Remove injuries/debuffs.
     - Lower tension.
     - No gold or XP.
     """
+    print(f"{team.name} find a peaceful rest stop and recover and relax.")
     team.heal_army(True)
-    team.tension_multiplier *= 0.5
+    team.tension_multiplier *= 0.4
 
 
 def event(player):
@@ -148,26 +159,29 @@ def event(player):
     """
 
 
-def merchant(team:PlayerTeam, forbidden):
+def merchant(team):
     """
     Smaller shop.
     Sells relics, potions, buffs.
     """
-    bonuses = {"Buff Armor": x.armor, "Sharpen Weapons": x.power}
-    spend_gold = round(team.gold/3)
-    team.gold -= spend_gold
-    team.units, spend_gold, team_ui(spend_gold, [x for x in tier2 if x not in forbidden], team.units, team.nation)
-    team.gold += spend_gold
+    bonuses = {"Buff Armor": lambda x: (x.armor, x.max_armor), "Sharpen Weapons": lambda x: (x.power, x.max_power)}
+    spend_gold = round(team.gold/2)
+    if spend_gold > 100:
+        team.gold -= spend_gold
+        spend_gold = round(spend_gold*1.8)
+        team.units, spend_gold = team_ui(spend_gold, forbidden_units=[x for x in final_creatures_list if x not in team.allowed_units], current_team=team.units, nation=team.nation)
+        team.gold += spend_gold
     buy = input(f"Would you like to pay for one of the following (enter the name of the bonus)? {buffs_dict} ")
     if buy in buffs_dict:
         for x in team.units:
             if random.random() < 0.3:
-                bonuses[buy] += 1
-    team.gold = max(team.gold-1000, 0)
+                bonuses[buy](x)[0] += 1
+                bonuses[buy](x)[1] += 1
+        team.gold = max(team.gold-1000, 0)
 
 
 
-def training(team:PlayerTeam):
+def training(team):
     """
     Spend gold to grant XP.
     No battle.
@@ -175,9 +189,9 @@ def training(team:PlayerTeam):
     print("You now have the chance to pay for the training of your units.")
     options = {x.display_name for x in team.units}
     while True:
-        cre = input("Which group would you like to spend money to train (or none)?" \
+        cre = input("Which group would you like to spend money to train (or none)? " \
         f"Choices: {options}" \
-        "Choose one, you can select others later: ")
+        " Choose one, you can select others later: ")
         if cre == "none":
             break
         amount = input(f"How much money would you like to spend training that group (max:{team.gold})? ")
@@ -193,9 +207,10 @@ def training(team:PlayerTeam):
             print("You did not enter a valid unit. Try again.")
             continue
         xp_per_units = round((amount/len(units))/4)
-        number_of_units = len([x for x in team.units if x.name == units.name])
+        number_of_units = len([x for x in team.units if x.name == units[0].name])
         for unit in units:
             unit.gain_xp(xp_per_units, number_of_units)
+        print(f"Each unit with that name gained {xp_per_units} xp.")
         team.gold -= amount
 
 
@@ -220,7 +235,7 @@ def forge(player):
     """
 
 
-def shrine(team: PlayerTeam):
+def shrine(team):
     """
     Choose one blessing.
 
@@ -233,8 +248,8 @@ def shrine(team: PlayerTeam):
     print("You discover an ancient shrine.")
 
     blessings = {
-        "attack": ("Guide your warriors' weapons.", lambda u: setattr(u, "power", u.accuracy + 1)),
-        "armor": ("Bless your warriors with protection.", lambda u: setattr(u, "armor", u.armor + 1)),
+        "attack": ("Guide your warriors' weapons.", lambda u: setattr(u, "power", u.max_accuracy + 1)),
+        "armor": ("Bless your warriors with protection.", lambda u: setattr(u, "armor", u.max_armor + 1)),
         "healing": ("Restore your army to full health.", None),
         "fortune": ("Receive an offering of gold.", None),
     }
@@ -268,7 +283,7 @@ def shrine(team: PlayerTeam):
         print(f"All of your units receive the {choice} blessing.")
 
 
-def gamble(team: PlayerTeam):
+def gamble(team):
     """
     Risk gold for larger rewards.
 
@@ -309,7 +324,7 @@ def gamble(team: PlayerTeam):
 
     print("Lady Luck smiles upon you!")
 
-    reward = random.choice(["gold", "gold", "gold", "unit", "gold", "unit", "relic"])
+    reward = random.choice(["gold", "gold", "gold", "unit", "gold", "relic"])
 
     if reward == "gold":
         winnings = amount * random.randint(2, 4)
@@ -322,7 +337,7 @@ def gamble(team: PlayerTeam):
         av = [
             unit
             for faction in ava
-            for unit in powerful_aligned_units.get(faction, "GreatEagle")
+            for unit in powerful_aligned_units.get(faction, "WildBeasts")
         ]
         unit = random.choice(av)
         team.units.add(crereturn(unit))
@@ -335,7 +350,7 @@ def gamble(team: PlayerTeam):
             item = random.choice(available)
             print(f"You win the relic: {item}")
 
-            names = sorted({u.name for u in team.units if not u.item})
+            names = sorted({u.name for u in team.units})
 
             if names:
                 while True:
@@ -344,10 +359,7 @@ def gamble(team: PlayerTeam):
                     )
 
                     try:
-                        unit = next(
-                            u for u in team.units
-                            if u.name == choice and not u.item
-                        )
+                        unit = next(iter(sorted([u for u in team.units if u.name == choice], key=lambda x: x.level)))
                         break
                     except StopIteration:
                         print("Please enter a valid unit.")

@@ -16,7 +16,7 @@ def format_abilities(abilities):
     parts = [f"{ability} {smart_round(level)}" for ability, level in abilities.items()]
 
     # group into chunks of 2
-    lines = [", ".join(parts[i : i + 2]) for i in range(0, len(parts), 2)]
+    lines = [", ".join(parts[i : i + 3]) for i in range(0, len(parts), 3)]
 
     return "\n".join(lines)
 

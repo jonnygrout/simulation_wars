@@ -8,9 +8,11 @@ import json
 from simwars.model.team_functions import team_recover, tribes_tension, regular, formation_explanations, formation_dict
 import random
 import sys
-from simwars.campaign.items import item_functions
+from simwars.campaign.items import item_functions, region_items
 from collections import defaultdict
 from simwars.model.monster import Monster
+from simwars.campaign.campaign_functions import shrine, gamble, rest_stop, shop, relic, boss, merchant, training
+
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
@@ -32,8 +34,9 @@ class PlayerTeam:
     trigger_ring = True
     keep_elite_ratio=0.9
     keep_chaff_ratio=0.35
+    invested = 0
     surprised = False
-    heal_ratio = 0.5
+    heal_ratio = 0.7
     type:str
     forbidden:list
 
@@ -49,6 +52,7 @@ class PlayerTeam:
     base_formation = None
     time = 1
     base_keep_elite_ratio=0.9
+    region_name="None"
     base_keep_chaff_ratio=0.35
     base_surprised = False
     chokepoint = False
@@ -75,7 +79,7 @@ class PlayerTeam:
             self.difficulty = difficulty_dict.get(diff, float(diff))
 
         if set_hero:
-            self.units = {self.make_hero(round(35000/(self.difficulty*0.7)))}
+            self.units = {self.make_hero(round(150000/(self.difficulty*0.7)))}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3
 
@@ -175,12 +179,16 @@ class PlayerTeam:
         self.update_team_stats()
         self.heal_army()
         tribes_tension(self.units, self.tension_multiplier)
-        unit_interactions(self.units)
+        self.unit_interactions()
+        if random.random() < 0.7:
+            self.random_event()
+        self.invested *= 1.3
 
 
 # Region functions
 
-    def start_region(self, forbidden):
+    def start_region(self, region_name, forbidden):
+        self.region_name = region_name
         self.forbidden = forbidden
 
         for unit in self.units:
@@ -225,9 +233,10 @@ class PlayerTeam:
             if u.is_hero or random.random() < keep_chaff-((self.difficulty-1)/6)+keeping_bonus or u.item or "Oliphaunt" in u.name:
                 self.units.add(u)
 
-        self.gold *= 1.3
+        self.gold = round(1.3*self.gold)
 
         self.heal_army(True)
+        self.random_event(better_ones=True)
 
         if random.random() < 0.1+region_number/8 and possible_items:
             item = random.choice([x for x in possible_items if x not in self.team_items])
@@ -236,7 +245,7 @@ class PlayerTeam:
             while names:
                 unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
                 try:
-                    unit = next(iter(x for x in self.units if x.name == unit and not x.item))
+                    unit = next(iter(sorted([u for u in self.units if u.name == unit], key=lambda x: x.level)))
                     break
                 except StopIteration:
                     print("Please type in a valid unit.")
@@ -274,21 +283,22 @@ class PlayerTeam:
                 self.tier_access_temp[tier] += 0.2
         
 
-    def spend_gold(self, allowed:list|None=None):
+    def spend_gold(self, allowed:list|None=None, invested=False):
         if allowed is None:
             allowed = self.allowed_units
         print("\n=== SHOP ===")
         self.gold = round(self.gold)
         print(f"You have {self.gold} gold.")
+        spend = self.gold if not invested else self.gold + self.invested
         self.units, remaining_gold = team_ui(
-            self.gold, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed]
+            spend, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed]
         )
         print(f"Spent {self.gold - remaining_gold} gold. Remaining: {remaining_gold}")
         self.gold = remaining_gold
 
     def heal_army(self, complete:bool=False):
         for x in self.units:
-            x.reset_battle_stat_changes((self.heal_ratio if not self.resting else self.heal_ratio+0.2)-self.difficulty/8)
+            x.reset_battle_stat_changes((self.heal_ratio if not self.resting else self.heal_ratio+0.3)-self.difficulty/8)
             if complete:
                 x.reset_battle_stat_changes(1, complete=True)
 
@@ -393,30 +403,53 @@ class PlayerTeam:
             sys.exit()
 
 
-def unit_interactions(units:set[Monster]):
-    # key is the key for the cre_dict for that creature
-    unit_names = [x.id for x in units]
-    if (len([True for z in units if "Mumakil" in z.name]) >= 2
-        and len([True for z in units if "Oliphaunt" in z.name]) == 0):
-        units.add(crereturn("Mumakil_baby"))
-        input("You now have a baby Oliphaunt on your team. Keep him alive, and he might grow up someday.")
+    def unit_interactions(self):
+        # key is the key for the cre_dict for that creature
+        unit_names = [x.id for x in self.units]
+        if (len([True for z in self.units if "Mumakil" in z.name]) >= 2
+            and len([True for z in self.units if "Oliphaunt" in z.name]) == 0):
+            self.units.add(crereturn("Mumakil_baby"))
+            input("You now have a baby Oliphaunt on your team. Keep him alive, and he might grow up someday.")
 
-    if all(hunter in unit_names for hunter in ["Aragorn", "Legolas", "Thorin"]):
-        input("The Three great hunters have gathered together: Elf, Dwarf, and Man.")
-        for hunter in ["Aragorn", "Legolas", "Thorin"]:
-            hunter = random.choice([unit for unit in units if unit.id == hunter])
-            hunter.add_ability("orc_hunter")
+        if all(hunter in unit_names for hunter in ["Aragorn", "Legolas", "Thorin"]):
+            input("The Three great hunters have gathered together: Elf, Dwarf, and Man.")
+            for hunter in ["Aragorn", "Legolas", "Thorin"]:
+                hunter = random.choice([unit for unit in self.units if unit.id == hunter])
+                hunter.add_ability("orc_hunter")
 
-    if all(men_king in unit_names for men_king in ["Aragorn", "Elendil", "Turin"]):
-        input("You have gathered together the three greatest leaders man will every know.")
-        for king in ["Aragorn", "Elendil", "Turin"]:
-            king = random.choice([unit for unit in units if unit.id == king])
-            for ability in king.unique_abilities:
-                king.unique_abilities[ability] += 1
+        if all(men_king in unit_names for men_king in ["Aragorn", "Elendil", "Turin"]):
+            input("You have gathered together the three greatest leaders man will every know.")
+            for king in ["Aragorn", "Elendil", "Turin"]:
+                king = random.choice([unit for unit in self.units if unit.id == king])
+                for ability in king.unique_abilities:
+                    king.unique_abilities[ability] += 1
 
-    if all(men_king in unit_names for men_king in ["Aragorn", "Gandalf", "Elrond", "Saruman"]):
+        if all(men_king in unit_names for men_king in ["Aragorn", "Gandalf", "Elrond", "Saruman"]):
             input("You have gathered together the White Counsil.")
             for member in ["Aragorn", "Gandalf", "Elrond", "Saruman"]:
-                member = random.choice([unit for unit in units if unit.id == member])
+                member = random.choice([unit for unit in self.units if unit.id == member])
                 for ability in member.unique_abilities:
                     member.unique_abilities[ability] += 1
+
+        if any(True for unit in self.units if unit.id == "Ghan-buri-Ghan"):
+            for tier in self.tier_access:
+                self.tier_access[tier] += 0.1
+            for unit in self.units:
+                if unit.xp_multiplier < 1.3:
+                    unit.xp_multiplier += 0.1
+            if any(unit.is_hero for unit in self.units):
+                self.hero = next(iter(unit for unit in self.units if unit.is_hero))
+                self.hero.xp_multiplier += 0.1
+                if self.hero.health < self.hero.max_health:
+                    self.hero.health = min(self.hero.health+5, self.hero.max_health)
+            self.gold = round(self.gold*1.1)
+
+    def random_event(self, number_of_events=1, better_ones=False):
+        for event_num in range(number_of_events):
+            event_func = random.choice([shrine, gamble, rest_stop, shop, relic, merchant, training])
+            if better_ones:
+                event_func = random.choice([shrine, merchant, relic, training])
+            if event_func != relic:
+                event_func(self)
+            else:
+                event_func(self, region_items[self.region_name])

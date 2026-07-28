@@ -325,7 +325,7 @@ Attacks: {sample.attacks} {checker(sample.weak_to, "Weak To")} {checker(sample.r
 Ranged: {sample.ranged} {checker(sample.range, "Range")}
 Damage Type: {sample.damage_type}
 
-Level: {sample.level}
+Level: {sample.level} ({sample.xp_to_next()/sample.xp} to next lvl)
 Kills: {sample.kills}
 
 Abilities: {abilities}
@@ -542,7 +542,7 @@ Abilities: {abilities}
 Ranged: {units[0].ranged}
 Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
-{"Avg " if count > 1 else ""}Level: {avg("level"):.1f}
+{"Avg " if count > 1 else ""}Level: {avg("level"):.1f} ({avg("xp_to_next()")/avg("xp")} to next lvl)
 
     Abilities:
 {abilities_str}

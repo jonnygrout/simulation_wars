@@ -107,11 +107,12 @@ def make_region(name, fights, multipliers=None):
                 input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]!s}")
             enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
             enemy_multiplier = min(1.0, enemy_multiplier)
+            team.gold += round(roundval(teamadd(set(), fights[i]), (0.8-((team.difficulty-2)/13) - (i * 0.1))*enemy_multiplier))
             # tm is defined in run_stage
             return run_stage(
                 lambda tm: battlesetup(
                     tm,
-                    round(team.gold + roundval(teamadd(set(), fights[i]), (0.76-((team.difficulty-2)/13) - (i * 0.1))*enemy_multiplier)),
+                    team.gold,
                     enemy_team,
                     0,
                     chokepoint=chokepoint,
@@ -260,7 +261,6 @@ def Dagarlad(side, team=None):
             t2,
             0,
             allowed=ns.GOOD,
-            team1_army_bonus=True,
             team1_formation_bonus=True
         )
         if t2:
@@ -304,7 +304,6 @@ def Dagarlad(side, team=None):
             t2,
             0,
             allowed=ns.EVIL,
-            team1_army_bonus=True,
             team1_formation_bonus=True
         )
         if t2:
@@ -354,7 +353,6 @@ def Helms_Deep(side, team=None):
             t2,
             0,
             allowed=ns.GOOD,
-            team1_army_bonus=True,
             team1_formation_bonus=True,
             team1_fortress=lambda team: helms_deep(team, False)
         )
@@ -399,7 +397,6 @@ def Helms_Deep(side, team=None):
             t2,
             0,
             allowed=ns.EVIL,
-            team1_army_bonus=True,
             team1_formation_bonus=True,
             team2_fortress=lambda team: helms_deep(team, False)
         )
@@ -476,7 +473,6 @@ def Pelenor_Fields(side, team=None):
             t2,
             0,
             allowed=["Westron Man", "Wizard", "MountainDwarf"],
-            team1_army_bonus=True,
             team1_formation_bonus=True,
             team1_fortress = lambda t: minas_tirith(t, False)
         )
@@ -538,7 +534,6 @@ def Pelenor_Fields(side, team=None):
             t2,
             0,
             allowed=ns.EVIL,
-            team1_army_bonus=True,
             team1_formation_bonus=True,
             team2_fortress= lambda team: minas_tirith(team, False)
         )

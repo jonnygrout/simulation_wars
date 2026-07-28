@@ -307,4 +307,4 @@ def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, 
 if __name__ == "__main__":
     not_done_units = []
     to_not_to = []
-    balence(["MorgulKingSlayer"], to_not_to)
+    balence(["Shelob"], to_not_to)

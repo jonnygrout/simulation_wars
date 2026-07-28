@@ -943,7 +943,7 @@
         "accuracy": 11,
         "final": true
     },
-    "Dr\u00faadan": {
+    "Druadan": {
         "aainherits": "WildBeasts",
         "name": "Dr\u00faadan Blower",
         "power": 9,
@@ -954,15 +954,18 @@
         "abilities": {
             "disengage": 3,
             "hunter": 2,
-            "poison": 2.5,
+            "poison": 3,
             "slow": 1,
             "cripple": 1
         },
         "value": 974,
+        "tag": [
+            "blowdarter"
+        ],
         "accuracy": 11,
         "final": true
     },
-    "Gh\u00e2n-buri-Gh\u00e2n": {
+    "Ghan-buri-Ghan": {
         "aainherits": "WildBeasts",
         "name": "Gh\u00e2n-buri-Gh\u00e2n",
         "power": 11,
@@ -973,13 +976,16 @@
         "abilities": {
             "disengage": 4,
             "hunter": 3,
-            "poison": 3,
+            "poison": 4,
             "slow": 2,
             "cripple": 2,
             "warcry": 1.5,
             "assassinate": 1
         },
-        "value": 1995,
+        "value": 3595,
+        "tag": [
+            "blowdarter"
+        ],
         "accuracy": 13,
         "final": true
     },
@@ -2071,24 +2077,24 @@
         "aainherits": "BlackBeast",
         "name": "Shelob Ungoliant-spawn",
         "damage_type": "poison",
-        "power": 12,
+        "power": 13,
         "attacks": 2,
-        "armor": 6,
+        "armor": 7.5,
         "health": 38,
-        "accuracy": 10,
+        "accuracy": 11,
         "abilities": {
-            "armor_break": 2,
+            "armor_break": 3,
             "slow": 3,
             "cripple": 2,
             "dread": 1.5,
             "pierce": 2,
-            "hunter": 2,
+            "hunter": 3,
             "stun": 1,
             "poison": 4,
-            "fear": 1,
-            "soul_harvest": 2
+            "fear": 2,
+            "soul_harvest": 3
         },
-        "value": 3506,
+        "value": 8597,
         "speed": 1,
         "final": true
     },

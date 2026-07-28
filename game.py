@@ -12,7 +12,7 @@ def campaign():
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
-            team.start_region(gs.gamestages[region_name]["forbidden"])
+            team.start_region(region_name, gs.gamestages[region_name]["forbidden"])
 
             if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):
                 ns.goblin_buffs()
