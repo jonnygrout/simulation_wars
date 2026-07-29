@@ -23,6 +23,7 @@ from collections import Counter
 import random
 import colorsys
 import textwrap
+from simwars.sounds.sound_manager import creature_music
 
 
 def emphasize(color, amount=0.15, saturation=0.2):
@@ -137,9 +138,9 @@ def team_ui(
         return tint_dict[tint].get(tier2, "#aaaaaa")  # fallback neutral
 
     def teamadd(team: set, cre_num: dict, full_dict=cre_dict, pc=1):
-        for x in cre_num:
-            for _y in range(cre_num[x]):
-                team.add(Monster.from_dict(inherit(x, full_dict), x, player_controlled=pc))
+        for creature in cre_num:
+            for _y in range(cre_num[creature]):
+                team.add(Monster.from_dict(inherit(creature, full_dict), creature, player_controlled=pc))
         return team
 
     def team_to_counts(team_set):
@@ -166,7 +167,7 @@ def team_ui(
             cur = cre_dict[parent]
         return parent
 
-    def add_cretures(cre, num, tot, cur, team):
+    def add_cretures(cre, num, tot, cur, team, full_team):
 
         team.setdefault(cre, 0)
 
@@ -176,7 +177,8 @@ def team_ui(
         # ADDING
         # -------------------
         if num > 0:
-
+            if cre in creature_music and not any(cre in name for name in full_team):
+                creature_music[cre]()
             for _ in range(num):
 
                 if val + cur <= tot:
@@ -826,7 +828,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             before = self.purchased_team.get(cre, 0)
 
             self.cur_val = add_cretures(
-                cre, submitted, self.tot_val, self.cur_val, self.purchased_team
+                cre, submitted, self.tot_val, self.cur_val, self.purchased_team, self.all_units
             )
 
             actual_added = self.purchased_team.get(cre, 0) - before
@@ -988,6 +990,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
         possible = {}
         keys = {}
         havnt = final_creatures_list.copy()
+        havnt.remove("Mumakil_baby")
         random.shuffle(havnt)
         possible_types = random.choices(final_creatures_list, k=3)
         for unit in possible_types:

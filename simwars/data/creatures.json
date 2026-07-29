@@ -2815,7 +2815,7 @@
         "abilities": {
             "disengage": 1
         },
-        "value": 94,
+        "value": 100,
         "accuracy": 5,
         "final": true
     },

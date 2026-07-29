@@ -4,6 +4,7 @@ from simwars.model.real_creatures import tier2
 import simwars.model.crea_asbly as ca
 from simwars.model.team_functions import flanking, testudo, wedge, square
 from simwars.campaign.player_team import PlayerTeam
+from simwars.sounds.sound_manager import region_backgrounds
 
 
 def campaign():
@@ -12,6 +13,8 @@ def campaign():
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
+            if region_name.replace(" ", "_").lower() in region_backgrounds:
+                region_backgrounds[region_name.replace(" ", "_").lower()]()
             team.start_region(region_name, gs.gamestages[region_name]["forbidden"])
 
             if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):
@@ -159,6 +162,9 @@ if play_type == 1:
             )
         )
         team = PlayerTeam("campaign", set_army=False, give_ring=False)
+        region_name = next(name for number, name in region_order if number == region)
+        if region_name in region_backgrounds:
+            region_backgrounds[region_name]()
         team.start_region(gs.gamestages[next(x[1] for x in region_order if x[0] == region)]["forbidden"])
         region_data = regiondict[region]()
         # starting money is not balenced

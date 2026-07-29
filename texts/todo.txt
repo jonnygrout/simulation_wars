@@ -19,3 +19,18 @@ hidden unit interactions
 control added unit in stats showing
 
 group mass formations
+
+SOUNDS FOR:
+Balrog
+Elrond?
+Fangorn
+Eorl?
+Boromir
+Gil-galad
+Grond
+Durin
+Elendil
+Whicth-King
+Ghan-buri-Ghan
+Legolas
+Saruman

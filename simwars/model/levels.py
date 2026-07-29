@@ -36,7 +36,8 @@ HEROES = [
     "Ar-Pharazôn the Golden",
     "Elendil the Tall",
     "Gothmog Lieutenant of Morgul",
-    "Shelob Ungoliant-spawn"
+    "Shelob Ungoliant-spawn",
+    "Beorn Skinchanger"
 ]
 with open(DATA_DIR / "names.json") as cre_file:
     names = json.load(cre_file)

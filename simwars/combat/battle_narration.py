@@ -41,7 +41,8 @@ HEROES = [
     "Ar-Pharazôn the Golden",
     "Elendil the Tall",
     "Gothmog Lieutenant of Morgul",
-    "Shelob Ungoliant-spawn"
+    "Shelob Ungoliant-spawn",
+    "Beorn Skinchanger"
 ]
 
 def summarize_round(

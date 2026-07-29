@@ -7,11 +7,11 @@ import json
 from simwars.paths import DATA_DIR
 from simwars.ui.team_ui import team_ui
 
-team1 = teamadd(set(), {'Aragorn': 30})
+team1 = teamadd(set(), {'Gandalf': 1})
 team2 = teamadd(set(), {'GoblinCaveBurrower': 100})
 
-team_ui(10000)
-# battlesetup(team1, 100000, team2, 0, pause=True, narration=False, team1_army_bonus=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
+team1, _trash = team_ui(5000000, current_team=team1, new_try=False)
+battlesetup(team1, 0, team2, 0, pause=True, narration=False, team1_army_bonus=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
 
 finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}

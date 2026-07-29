@@ -12,6 +12,7 @@ from simwars.campaign.items import item_functions, region_items
 from collections import defaultdict
 from simwars.model.monster import Monster
 from simwars.campaign.campaign_functions import shrine, gamble, rest_stop, shop, relic, boss, merchant, training
+from simwars.sounds.sound_manager import play_ring
 
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
@@ -243,7 +244,7 @@ class PlayerTeam:
             if [x for x in possible_items if x not in self.team_items]:
                 item = random.choice([x for x in possible_items if x not in self.team_items])
                 input(f"You will recive {item}")
-                names = {x.name for x in self.units}
+                names = {x.name for x in self.units if not x.item}
                 while names:
                     unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
                     try:
@@ -397,11 +398,12 @@ class PlayerTeam:
         )
         if skip == "y":
             print("Skipping campaign. Starting tests.")
-            try:
-                final_battle(self.units)
-            except Exception:
-                self.store_team(set(self.units))
-            self.store_team(self.units)
+            # try:
+            final_battle(self)
+            # except Exception as ex:
+            #     print(ex)
+            #     self.store_team()
+            self.store_team()
             sys.exit()
 
 

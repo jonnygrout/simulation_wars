@@ -92,7 +92,7 @@ def relic(team, possible_items):
     if possible_items:
         item = random.choice([x for x in possible_items if x not in team.team_items])
         input(f"You will recive {item}")
-        names = {x.name for x in team.units}
+        names = {x.name for x in team.units if not x.item}
         while names:
             unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
             try:
@@ -354,7 +354,7 @@ def gamble(team):
                 item = random.choice(available)
                 print(f"You win the relic: {item}")
 
-                names = sorted({u.name for u in team.units})
+                names = sorted({u.name for u in team.units if not u.item})
 
                 if names:
                     while True:

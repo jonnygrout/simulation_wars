@@ -71,7 +71,8 @@ HEROES = [
     "Elendil",
     "Gothmog",
     "Shelob",
-    "Oliphaunt"
+    "Oliphaunt",
+    "Beorn"
 ]
 
 title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Lucky": " (L)", " The Masterful": " (M)",
@@ -310,7 +311,7 @@ class Monster:
 
         self.synergies = get_synergy_bonus(self)
 
-        if self.xp == 0:
+        if self.level != 1:
             for _ in range(self.level - 1):
                 level_up(self, 1)
 
@@ -340,7 +341,7 @@ class Monster:
 
         while self.xp >= self.xp_to_next():
             self.xp -= self.xp_to_next()
-            level_up(self, num_unit)
+            level_up(self, num_unit, True if num_unit < 500 else False)
             tagger(self)
             self.level_value += self.value / 10 + 20 if self.level % 4 != 0 else self.value / 8 + 40
 

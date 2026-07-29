@@ -82,3 +82,4 @@
 # To Peter:
 textual
 plotext
+python-vlc
