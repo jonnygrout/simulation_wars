@@ -4,8 +4,8 @@ from textual.widgets import Button, Checkbox, Header, Label, Static, SelectionLi
 from textual.containers import Horizontal, Vertical
 from textual import on
 from textual.app import App
+from textual.widgets import RichLog
 
-from simwars.data.ability_info import ABILITY_INFO
 from simwars.data.synergies import ABILITY_SYNERGIES, missing_synergies
 from collections import defaultdict
 
@@ -70,8 +70,6 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
 
             with Vertical():
                 yield Label(f"Choose Abilities for {self.unit_name}", id="name")
-                yield Label("Ability Description", classes="tier2")
-                yield Static(id="info")
 
                 yield Label("Reachable Synergies", classes="tier2")
                 yield Static(id="synergies")
@@ -80,7 +78,7 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
                 yield Static(id="current_abilities")
 
                 yield Label("Abilities with Most Synergies", classes="tier2")
-                yield Static(id="most_synergies")
+                yield RichLog(id="most_synergies")
 
         yield Checkbox("Make default", id="default")
 
@@ -149,9 +147,6 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
 
         if selected:
             self.update_synergies()
-            self.query_one("#info", Static).update(
-                ABILITY_INFO.get(selected[-1], "")
-            )
 
         selection = self.query_one(SelectionList)
 
@@ -214,23 +209,16 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
 
         lines = []
 
-        for ability, owned_list in best:
-
+        for ability, owned_list in best[:8]:
             lines.append(
-                f"{ability.replace('_',' ')} ({len(owned_list)})"
+                f"{ability.replace('_',' ')}  ({len(owned_list)} synergies)"
             )
-
-            for owned in owned_list:
-
-                lines.append(
-                    f"  • {owned.replace('_',' ')} + {ability.replace('_',' ')}"
-                )
 
             lines.append("")
 
-        self.query_one("#most_synergies", Static).update(
-            "\n".join(lines)
-        )
+        log = self.query_one("#most_synergies", RichLog)
+        log.clear()
+        log.write("\n".join(lines))
 
 
 
