@@ -64,6 +64,7 @@ def build_full_cre_dict(raw_dict: dict[str, dict]) -> dict[str, dict]:
 cre_dict = build_full_cre_dict(cre_dict)
 final_creatures_list = [x for x in cre_dict if cre_dict[x]["final"] is True]
 tier2 = tier2_maker(cre_dict)
+units_by_faction = {tier: [x for x in cre_dict if cre_dict[x]["aainherits"] == tier] for tier in tier2}
 tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
 if __name__ == "__main__":
     print(tier2)

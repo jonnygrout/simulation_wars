@@ -2761,15 +2761,16 @@
         "damage_type": "stab",
         "final": true
     },
-    "HaradrimCaptain": {
+    "HaradrimStandardBearer": {
         "aainherits": "Southrons",
-        "name": "Haradrim Captain",
+        "name": "Haradrim Standard Bearer",
         "power": 9,
         "armor": 11,
         "health": 17,
         "abilities": {
             "crit": 1,
-            "warcry": 0.8
+            "warcry": 0.8,
+            "banner": 0.3
         },
         "value": 268,
         "accuracy": 6,

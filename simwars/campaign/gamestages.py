@@ -445,7 +445,7 @@ def Pelenor_Fields(side, team=None):
     "HaradrimBow": 2500,
     "HaradrimSerpentGuard": 1200,
     "HaradrimChampion": 120,
-    "HaradrimCaptain": 60,
+    "HaradrimStandardBearer": 60,
     "HaradrimMumakil": 18,
 
     "EasterlingKataphrakt": 1800,

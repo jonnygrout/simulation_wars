@@ -12,7 +12,7 @@ from simwars.campaign.items import item_functions, region_items
 from collections import defaultdict
 from simwars.model.monster import Monster
 from simwars.campaign.campaign_functions import shrine, gamble, rest_stop, shop, relic, boss, merchant, training
-from simwars.sounds.sound_manager import play_ring
+from simwars.sounds.sound_manager import play_ring, buy_oliphaunt
 
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
@@ -115,6 +115,7 @@ class PlayerTeam:
                 if ring:
                     self.hero.item = "The One Ring"
                     self.add_item("The One Ring", self.hero)
+                    play_ring()
 
         self.name = input("Name your army: ")
         if self.name == "saved army":
@@ -414,6 +415,7 @@ class PlayerTeam:
             and len([True for z in self.units if "Oliphaunt" in z.name]) == 0):
             self.units.add(crereturn("Mumakil_baby"))
             input("You now have a baby Oliphaunt on your team. Keep him alive, and he might grow up someday.")
+            buy_oliphaunt()
 
         if all(hunter in unit_names for hunter in ["Aragorn", "Legolas", "Thorin"]):
             input("The Three great hunters have gathered together: Elf, Dwarf, and Man.")

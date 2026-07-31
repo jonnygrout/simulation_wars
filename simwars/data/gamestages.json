@@ -188,8 +188,8 @@
 [
     {"HaradrimSword":30, "HaradrimSpear":20},
     {"HaradrimSpear":40, "HaradrimSword":50, "HaradrimBow":20, "HaradrimSerpentGuard": 8, "RhunShield":15, "RhunAxe":10},
-    {"HaradrimSpear":50, "HaradrimBow":25, "HaradrimCaptain":3, "HaradrimMumakil":2, "HaradrimSword":90, "RhunShield":20, "RhunAxe":18, "RhunCrossbow":10},
-    {"HaradrimSpear":150, "HaradrimCaptain":7, "HaradrimBow":40, "HaradrimMumakil":4, "HaradrimSword":200, "EasterlingKataphrakt": 8, "HaradrimSerpentGuard": 25, "HaradrimChampion": 5, "CorsairReaver": 40, "RhunShield":30, "RhunAxe":40, "RhunCrossbow":20}
+    {"HaradrimSpear":50, "HaradrimBow":25, "HaradrimStandardBearer":3, "HaradrimMumakil":2, "HaradrimSword":90, "RhunShield":20, "RhunAxe":18, "RhunCrossbow":10},
+    {"HaradrimSpear":150, "HaradrimStandardBearer":7, "HaradrimBow":40, "HaradrimMumakil":4, "HaradrimSword":200, "EasterlingKataphrakt": 8, "HaradrimSerpentGuard": 25, "HaradrimChampion": 5, "CorsairReaver": 40, "RhunShield":30, "RhunAxe":40, "RhunCrossbow":20}
 ],
 "forbidden": ["Southrons"]},
 

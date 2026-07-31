@@ -21,16 +21,12 @@ control added unit in stats showing
 group mass formations
 
 SOUNDS FOR:
-Balrog
-Elrond?
-Fangorn
-Eorl?
-Boromir
 Gil-galad
-Grond
-Durin
-Elendil
-Whicth-King
-Ghan-buri-Ghan
-Legolas
-Saruman
+
+
+fix ability ui
+
+during battle SOUNDS
+eagle screech
+druidan drums
+war speeches

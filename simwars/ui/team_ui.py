@@ -23,7 +23,7 @@ from collections import Counter
 import random
 import colorsys
 import textwrap
-from simwars.sounds.sound_manager import creature_music
+from simwars.sounds.sound_manager import buy_unit, creature_keys, play_gondor, play_hobbit, play_dunedain, play_rohan, play_drums, play_ent
 
 
 def emphasize(color, amount=0.15, saturation=0.2):
@@ -177,8 +177,20 @@ def team_ui(
         # ADDING
         # -------------------
         if num > 0:
-            if cre in creature_music and not any(cre in name for name in full_team):
-                creature_music[cre]()
+            if (cre in creature_keys and not any(cre == unit.id for unit in full_team)):# or (cre_dict[cre]["aainherits"] in creature_music and not any(cre_dict[cre]["aainherits"] == name for name in full_team)):
+                buy_unit(cre)
+            elif cre_dict[cre]["aainherits"] == "Gondorian":
+                play_gondor()
+            elif cre_dict[cre]["aainherits"] == "Hobbits":
+                play_hobbit()
+            elif cre_dict[cre]["aainherits"] == "Eorlingas":
+                play_rohan()
+            elif cre_dict[cre]["aainherits"] == "Ents":
+                play_ent()
+            elif cre_dict[cre]["aainherits"] == "Dunedain":
+                play_dunedain()
+            elif "Drummer" in cre:
+                play_drums()
             for _ in range(num):
 
                 if val + cur <= tot:
