@@ -87,7 +87,8 @@ def battlesetup(
     team1_name=None,
     campaign_team=None,
     pause=False,
-    titles=False
+    titles=False,
+    audio_level=0
 ) -> tuple[set[Monster], set[Monster]]:
     cant_buy = []
     pc = 1
@@ -104,6 +105,7 @@ def battlesetup(
         allowed = campaign_team.allowed_units
         titles = True
         pc = 2
+        audio_level = campaign_team.audio_level
     if allowed:
         cant_buy = [x for x in final_creatures_list if x not in allowed and cre_dict[x]["aainherits"] not in allowed]
     if forbidden:
@@ -114,7 +116,7 @@ def battlesetup(
                 cant_buy.append(x)
 
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy, give_titles=(True if pc == 2 else False))
+        new_units, team1v = team_ui(team1v, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy, give_titles=(True if pc == 2 else False), audio_level=audio_level)
         team1 |= new_units
     if team1_fortress:
         team1, chokepoint = team1_fortress(team1)
@@ -124,7 +126,7 @@ def battlesetup(
         team1_formation_bonus = formation_dict.get(input("What kind of army arrangement do you want to have: flanking, testudo, wedge, or square? "), regular)(team1)
 
     if team2v != 0:
-        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy)
+        new_units, team2v = team_ui(team2v, tier2, current_team=team2, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy, audio_level=audio_level)
         team2 |= new_units
 
     if team2_fortress:

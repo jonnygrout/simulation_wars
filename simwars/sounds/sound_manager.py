@@ -3,6 +3,33 @@ import vlc
 from simwars.paths import SOUND_DIR
 import random
 import wave
+from pathlib import Path
+from simwars.model.real_creatures import tier2
+
+vlc_instance = vlc.Instance()
+
+current_background = None
+current_background_media = None
+
+current_track = None
+current_file = None
+
+def creature_battle_sounds(units):
+    global creature_battle, current_track, current_file
+    random.shuffle(creature_battle)
+    for creature in creature_battle:
+        if any(unit.id == creature for unit in units):
+            chance = sum(0.005 for unit in units if unit.id == creature)
+            chance -= 0.1 if creature in current_file.name else -0.05 if current_file else 0
+            if random.random() < chance and not playing:
+                play_file(SOUND_DIR / f"on_buy/{creature}.wav", False, True)
+
+def finish_audio():
+    global current_track
+    if not current_track:
+        return
+    while current_track.is_playing():
+        time.sleep(0.1)
 
 def get_audio_length(filename):
     with wave.open(str(filename), "rb") as wav:
@@ -10,71 +37,88 @@ def get_audio_length(filename):
         rate = wav.getframerate()
         return frames / float(rate)
 
-def play_file(file_path, sleep:bool):
-    player = vlc.MediaPlayer(file_path)
+current_background = None
+current_background_list = None
+
+def play_background(file_path):
+    global current_background, current_background_list
+
+    if current_background:
+        current_background.stop()
+
+    media = vlc_instance.media_new(str(file_path))
+    media_list = vlc_instance.media_list_new([media])
+
+    player = vlc_instance.media_list_player_new()
+    player.set_media_list(media_list)
+    player.set_playback_mode(vlc.PlaybackMode.loop)
+
+    current_background = player
+    current_background_list = media_list
+
     player.play()
+
+def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False):
+    global current_track, current_file
+    global current_background, current_background_media
+
+    if no_overlap and current_track and current_track.is_playing():
+        return
+
+    file_path = Path(file_path)
+
+    hasnt_worked = 0
+    while not file_path.exists():
+        if "#" not in file_path.name:
+            file_path = file_path.parent / ("#" + file_path.name)
+            hasnt_worked += 1
+        elif hasnt_worked < 2:
+            file_path = file_path.parent / file_path.name.replace("#", "")
+            hasnt_worked += 1
+        else:
+            return
+
+    media = vlc_instance.media_new(str(file_path))
+
+
+    player = vlc_instance.media_player_new()
+    player.set_media(media)
+
+
+    current_track = player
+    current_file = file_path
+
+    player.play()
+
     if sleep:
-        time.sleep(get_audio_length(file_path))
+        time.sleep(get_audio_length(file_path) * sleep)
 
 def play_gondor():
-    hobbit_files = [f"on_buy/#Gondor-{'0'+str(num+1) if num+1 < 10 else str(num+1)}.wav" for num in range(2)]
+    hobbit_files = [f"on_buy/#Gondor-{num+1:02d}.wav" for num in range(2)]
     play_file(SOUND_DIR / random.choice(hobbit_files), False)
 
 def play_hobbit():
-    hobbit_files = [f"on_buy/hobbits/Hobbits-{'0'+str(num+1) if num+1 < 10 else str(num+1)}.wav" for num in range(10)]
+    hobbit_files = [f"on_buy/hobbits/Hobbits-{num+1:02d}.wav" for num in range(10)]
     play_file(SOUND_DIR / random.choice(hobbit_files), False)
-
-def play_rohan():
-    play_file(SOUND_DIR / "on_buy/#Eorlingas.wav", False)
-
-def play_ent():
-    play_file(SOUND_DIR / "on_buy/#Ent.wav", False)
-
-def play_dunedain():
-    play_file(SOUND_DIR / "on_buy/#Dunedain.wav", False)
 
 def buy_oliphaunt(sleep=False):
     play_file(SOUND_DIR / "on_buy/#Oliphaunt.wav", sleep)
 
-def background_gondolin(sleep=False):
-    play_file(SOUND_DIR / "Gondolin_background.wav", False)
-
-def background_harad(sleep=False):
-    play_file(SOUND_DIR / "Harad_background.wav", False)
-
-def background_goblin_town(sleep=False):
-    play_file(SOUND_DIR / "Goblin_town_background.wav", False)
-
-def background_isengard(sleep=False):
-    play_file(SOUND_DIR / "Isengard_background.wav", False)
+def background(region_name):
+    global current_background
+    if current_background:
+        current_background.stop()
+    play_background(SOUND_DIR / f"backgrounds/{region_name.replace("-", "_").replace(" ", "_")}_background.wav")
 
 def play_ring():
     play_file(SOUND_DIR / "Ring_Intro.wav", False)
 
-def play_drums():
-    play_file(SOUND_DIR / random.choice(["Drums.wav", "Drums2.wav"]), False)
-
-def buy_unit(unit, sleep=False):
-    play_file(SOUND_DIR / f"on_buy/#{unit}.wav", sleep)
+def buy_unit(unit, short=False, sleep=False):
+    play_file(SOUND_DIR / f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}.wav", sleep)
 
 creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",
                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
-                 "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic"]
-regions = [
-    "Goblin town",
-    "Harad",
-    "Mirkwood",
-    "Isengard",
-    "Rohan",
-    "Gondor",
-    "Khazad-dum",
-    "Numenor",
-    "Gondolin",
-    "Mordor",
-]
-# globals()[f"buy_{key.lower().replace("-", "_")}"
-
-region_backgrounds = {
-    key.replace(" ", "_").lower(): globals().get(f"background_{key.replace(" ", "_").lower()}", lambda: round(1))
-    for key in regions
-}
+                 "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "WactcherOfTheWaters", "Thranduil",
+                 "KhazadHearthguard", "RohirrimCaptain", 'Volcano', "Meteor", "DragonOfTheNorth", "SwanKnight", "Imrahil", "UrukHaiChampion", "UrukHaiBerserker", "MouthOfSauron"]
+creature_battle = ["MordorOrcDrummer", "Druadan", "GreatEagle", "HaradrimMumakil", "CaveTroll", "MountainDwarfWarHorner", "KhazadHearthguard", "RohirrimCaptain", "Volcano", "Meteor"]
+playing = ""

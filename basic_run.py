@@ -4,20 +4,23 @@ import random
 from simwars.model.monster import ALL_ABILITIES
 from simwars.abilities.abilities import ON_ROUND_START, ON_TURN_START
 import json
-from simwars.paths import DATA_DIR
+from simwars.paths import DATA_DIR, SOUND_DIR
 from simwars.ui.team_ui import team_ui
+import os
+import pathlib
 
 team1 = teamadd(set(), {'GoblinCaptain': 1})
-team2 = teamadd(set(), {'GoblinCaveBurrower': 100})
+team2 = teamadd(set(), {'UrukHaiSpear': 1000})
 
-team1, _trash = team_ui(50000000, current_team=team1, new_try=False)
+team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
 input("")
-battlesetup(team1, 0, team2, 0, pause=True, narration=False, team1_army_bonus=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True)
+battlesetup(team1, 0, team2, 0, pause=True, narration=False, team1_army_bonus=True, extended_stats=True, sleep=2, plot=True, immediate_show=True, titles=True)
 
 finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
-with open(DATA_DIR / "gamestages.json") as cre_file:
-    gamestages = json.load(cre_file)
+# with open(DATA_DIR / "gamestages.json") as cre_file:
+#     gamestages = json.load(cre_file)
+
 # for x in finals:
 #     print(x, finals[x])
 
@@ -47,3 +50,11 @@ with open(DATA_DIR / "gamestages.json") as cre_file:
 #     for creture in tier_cretures:
 #         act = crereturn(creture)
 #         print(f"{act.name}: {act.tags}")
+
+# listt = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",
+#                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
+#                  "NazgulMounted", "Nazgul", "Shelob", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain"]
+# for name in listt:
+#     file = pathlib.Path(SOUND_DIR / f"on_buy/#{name}.wav")
+#     if file.exists():
+#         os.rename(SOUND_DIR / f"on_buy/#{name}.wav", SOUND_DIR / f"on_buy/{name}.wav")

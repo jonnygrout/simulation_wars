@@ -24,6 +24,7 @@ from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_f
 from simwars.rewards import grant_battle_xp
 from random import uniform
 from simwars.combat.battle_titles import on_kill_titles
+from simwars.sounds.sound_manager import creature_battle_sounds, finish_audio
 
 
 @dataclass
@@ -538,6 +539,9 @@ def simulate_battle(
     no_kills = []
 
     while war is True:
+        if unit_titles:
+            creature_battle_sounds(team1.units)
+            creature_battle_sounds(team2.units)
         if battle.narration:
             battle.damage_events = [] 
         team1.dead = set()
@@ -656,6 +660,9 @@ def simulate_battle(
         print("\n=== BATTLE NARRATIVE ===\n")
         for line in narrative:
             print(line)
+
+    if unit_titles:
+        finish_audio()
 
     return (
         team1.units,

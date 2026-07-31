@@ -28,6 +28,7 @@ class PlayerTeam:
     tension_multiplier = 1
     resting = False
     nation = None
+    audio_level = 0
     aligned:list
     anti_aligned:list
     formation = None
@@ -78,6 +79,11 @@ class PlayerTeam:
             diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
             diff = diff if diff else "2"
             self.difficulty = difficulty_dict.get(diff, float(diff))
+        audio = input("How much audio do you want(1,2,3)? ")
+        try:
+            self.audio_level = int(audio)-1
+        except Exception:
+            self.audio_level = 1
 
         if set_hero:
             self.units = {self.make_hero(round(150000/(self.difficulty*0.7)))}
@@ -295,7 +301,7 @@ class PlayerTeam:
         print(f"You have {self.gold} gold.")
         spend = self.gold if not invested else self.gold + self.invested
         self.units, remaining_gold = team_ui(
-            spend, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed], give_titles=True
+            spend, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed], give_titles=True, audio_level=self.audio_level
         )
         print(f"Spent {self.gold - remaining_gold} gold. Remaining: {remaining_gold}")
         self.gold = remaining_gold
@@ -335,7 +341,7 @@ class PlayerTeam:
         input("\nChoose a hero to lead your army")
 
         while self.type == "campaign":
-            hero_set, _cash = team_ui(amount, tier2, new_try=False, only_affordable=True, give_titles=True)
+            hero_set, _cash = team_ui(amount, tier2, new_try=False, only_affordable=True, give_titles=True, audio_level=self.audio_level)
             if len(hero_set) == 1:
                 break
             input("Select exactly ONE hero.")

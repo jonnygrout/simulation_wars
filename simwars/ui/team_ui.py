@@ -23,7 +23,7 @@ from collections import Counter
 import random
 import colorsys
 import textwrap
-from simwars.sounds.sound_manager import buy_unit, creature_keys, play_gondor, play_hobbit, play_dunedain, play_rohan, play_drums, play_ent
+from simwars.sounds.sound_manager import buy_unit, creature_keys, play_gondor, play_hobbit
 
 
 def emphasize(color, amount=0.15, saturation=0.2):
@@ -82,7 +82,7 @@ def checker(attribute, name):
         return f"\n{name}: " + str(attribute) if attribute else ""
 
 def team_ui(
-    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None, only_affordable=False, randomized_stats=True, give_titles=False
+    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None, only_affordable=False, randomized_stats=True, give_titles=False, audio_level=0
 ) -> tuple[set[Monster], int]:
     if forbidden_units is None:
         forbidden_units = []
@@ -177,20 +177,13 @@ def team_ui(
         # ADDING
         # -------------------
         if num > 0:
-            if (cre in creature_keys and not any(cre == unit.id for unit in full_team)):# or (cre_dict[cre]["aainherits"] in creature_music and not any(cre_dict[cre]["aainherits"] == name for name in full_team)):
-                buy_unit(cre)
-            elif cre_dict[cre]["aainherits"] == "Gondorian":
-                play_gondor()
-            elif cre_dict[cre]["aainherits"] == "Hobbits":
-                play_hobbit()
-            elif cre_dict[cre]["aainherits"] == "Eorlingas":
-                play_rohan()
-            elif cre_dict[cre]["aainherits"] == "Ents":
-                play_ent()
-            elif cre_dict[cre]["aainherits"] == "Dunedain":
-                play_dunedain()
-            elif "Drummer" in cre:
-                play_drums()
+            if audio_level > 0:
+                if (cre in creature_keys or cre_dict[cre]["aainherits"] in creature_keys) and not any(cre == unit.id for unit in full_team):
+                    buy_unit(cre if cre in creature_keys else cre_dict[cre]["aainherits"], short= audio_level < 2)
+                elif cre_dict[cre]["aainherits"] == "Gondorian":
+                    play_gondor()
+                elif cre_dict[cre]["aainherits"] == "Hobbits":
+                    play_hobbit()
             for _ in range(num):
 
                 if val + cur <= tot:
