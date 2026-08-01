@@ -99,7 +99,8 @@ def start_turn(
         if duration > 0:
             attacker.health -= damage(None, attacker, cdamage, damage_type)
             if attacker.health <= 0:
-                ateam.units.remove(attacker)
+                if attacker in ateam.units:
+                    ateam.units.remove(attacker)
                 if attacker in ateam.frontline:
                     ateam.frontline.remove(attacker)
                 ateam.dead.add(attacker)

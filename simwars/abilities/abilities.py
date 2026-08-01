@@ -1251,7 +1251,7 @@ def Gothmog_orc_king(ctx:CombatContext):
     add_event(
                 ctx.round_logs,
                 ctx.round,
-                f"{gothmog.display_name} inspired {round(Gothmog_orc_king_level*3.5)} eldar!!",
+                f"{gothmog.display_name} inspired {round(Gothmog_orc_king_level*3.5)} orcs!!",
             )
     
 @on_hit("Grond_hammer_of_the_underworld")

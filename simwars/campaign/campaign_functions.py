@@ -81,7 +81,7 @@ def shop(team):
         print("Wrong number")
         invest = 0
     invest = min(invest, team.gold)
-    team.invested += invest
+    team.invested += round(invest)
     team.gold -= invest
     team.gold = round(team.gold)
     team.spend_gold(invested=True)
@@ -193,7 +193,7 @@ def training(team):
         cre = input("Which group would you like to spend money to train (or none)? " \
         f"Choices: {options}" \
         " Choose one, you can select others later: ")
-        if cre == "none":
+        if cre in ["none", ""]:
             break
         amount = input(f"How much money would you like to spend training that group (max:{team.gold})? ")
         try:

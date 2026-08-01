@@ -103,54 +103,60 @@ def namer(unit, print_text=True):
         unit.name = oliphaunt_advancement(unit)
         
     prefix = {
-        4: "Veteran",
-        8: "Epic",
-        12: "Elite",
-        16: "Master",
-        20: "Legendary",
-        24: "Ancient",
-        28: "Mythic",
+        4: "Veteran ",
+        8: "Elite ",
+        12: "Master ",
+        16: "Epic ",
+        20: "Legendary ",
+        24: "Ancient ",
+        28: "Mythic ",
     }
 
     if unit.level in prefix:
         unit.display_name = prefix[unit.level] + " " + unit.name
+        if any(title in unit.display_name for title in prefix.values()):
+            unit.display_name = unit.display_name.replace(
+                next(title for title in prefix.values() if title in unit.display_name), prefix[unit.level])
 
     if unit.is_hero is True:
         #Heros get custom names
         if unit.level == 20:
+            old = unit.name
             unit.name = input(f"What do you want {unit.display_name} to be called? ")
-            unit.display_name = prefix[unit.level] + " " + unit.name
+            unit.display_name = unit.display_name.replace(
+            next(title for title in prefix.values() if title in unit.display_name), prefix[unit.level]).replace(old, unit.name)
         if unit.level == 24:
+            old = unit.name
             unit.name = unit.name + " "+input(f"What do you want {unit.display_name}'s sirname to be? ")
-            unit.display_name = prefix[unit.level] + " " + unit.name
+            unit.display_name = unit.display_name.replace(
+            next(title for title in prefix.values() if title in unit.display_name), prefix[unit.level]).replace(old, unit.name)
         if unit.level == 28:
-            unit.display_name = (
-                prefix[unit.level]
-                + " "
-                + unit.name + " "
-                + input(f"What do you want {unit.display_name}'s title to be? ")
-            )
+            unit.display_name = unit.display_name.replace(
+            next(title for title in prefix.values() if title in unit.display_name), prefix[unit.level]) + " "+ input(f"What do you want {unit.display_name}'s title to be? ")
+
         return
 
-    if unit.level == 20 and unit.name not in HEROES and not unit.is_hero:
+    elif unit.level == 20 and unit.name not in HEROES:
+        old = unit.name
         unit.name = random.choice(names.get(remove_accents(unit.inherits), names["GENERIC_NAMES"]))
-        unit.display_name = prefix[unit.level] + " " + unit.name
+        unit.display_name = unit.display_name.replace(
+                    next(title for title in prefix.values() if title in unit.display_name), prefix[unit.level]).replace(old, unit.name)
         if print_text:
             print(f"{unit.base_name} has become {unit.display_name}")
 
     if unit.level == 24 and unit.name not in HEROES:
+        old = unit.name
         unit.name = unit.name + " " + random.choice(sirnames.get(base_name, sirnames["GENERIC_SURNAMES"]))
-        unit.display_name = prefix[unit.level] + " " + unit.name
+        unit.display_name = unit.display_name.replace(
+            next(title for title in prefix.values() if title in unit.display_name), prefix[unit.level]).replace(old, unit.name)
 
     if unit.level == 28:
-        unit.display_name = (
-            prefix[unit.level] + " " + unit.name + " " + random.choice(titles.get(base_name, titles["GENERIC_TITLES"]))
-        )
+        unit.display_name = unit.display_name.replace(
+                    next(title for title in prefix.values() if title in unit.display_name), prefix[unit.level]) + " " + random.choice(titles.get(base_name, titles["GENERIC_TITLES"]))
 
     if unit.level == 35:
-        unit.display_name += (
-            random.choice(titles.get(base_name, titles["GENERIC_TITLES"]))
-        )
+        unit.display_name += " " + random.choice(titles.get(base_name, titles["GENERIC_TITLES"]))
+        
 
 
 def oliphaunt_advancement(oli):

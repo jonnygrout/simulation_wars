@@ -219,6 +219,7 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
         log = self.query_one("#most_synergies", RichLog)
         log.clear()
         log.write("\n".join(lines))
+        log.scroll_end(animate=False)
 
 
 
