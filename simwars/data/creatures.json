@@ -2223,6 +2223,29 @@
         "accuracy": 4,
         "final": false
     },
+    "Azog": {
+        "aainherits": "Goblin",
+        "name": "Azog the Defiler",
+        "power": 14,
+        "attacks": 2,
+        "armor": 14,
+        "health": 46,
+        "speed": 1.2,
+        "abilities": {
+            "execute": 1,
+            "berserk": 2,
+            "warcry": 1.5,
+            "fear": 1.5,
+            "formation_break": 2,
+            "chain_attack": 1.5,
+            "crit": 2,
+            "revenge": 2,
+            "dread": 0.7
+        },
+        "value": 93268,
+        "accuracy": 10,
+        "final": true
+    },
     "GoblinBow": {
         "aainherits": "Goblin",
         "name": "Goblin Archer",
@@ -2295,18 +2318,17 @@
         "aainherits": "MordorOrc",
         "name": "Gothmog Lieutenant of Morgul",
         "power": 14,
-        "attacks": 3,
+        "attacks": 2,
         "armor": 15,
-        "health": 48,
+        "health": 38,
         "abilities": {
-            "warcry": 3,
-            "fear": 2,
-            "formation_break": 2,
+            "warcry": 2,
+            "fear": 1,
+            "formation_break": 1,
             "berserk": 1,
-            "execute": 2,
-            "banner": 2
+            "execute": 2
         },
-        "value": 360132,
+        "value": 9942,
         "accuracy": 9,
         "final": true
     },

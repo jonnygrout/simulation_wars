@@ -98,7 +98,7 @@ def play_gondor():
     play_file(SOUND_DIR / random.choice(hobbit_files), False)
 
 def play_hobbit():
-    hobbit_files = [f"on_buy/hobbits/Hobbits-{num+1:02d}.wav" for num in range(10)]
+    hobbit_files = [f"on_buy/hobbits/Hobbits-{num:02d}.wav" for num in range(11)]
     play_file(SOUND_DIR / random.choice(hobbit_files), False)
 
 def buy_oliphaunt(sleep=False):
@@ -120,6 +120,6 @@ creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", 
                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
                  "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "WactcherOfTheWaters", "Thranduil",
                  "KhazadHearthguard", "RohirrimCaptain", 'Volcano', "Meteor", "DragonOfTheNorth", "SwanKnight", "Imrahil", "UrukHaiChampion", "UrukHaiBerserker", "MouthOfSauron",
-                 "Gil-galad"]
+                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin"]
 creature_battle = ["MordorOrcDrummer", "Druadan", "GreatEagle", "HaradrimMumakil", "CaveTroll", "MountainDwarfWarHorner", "KhazadHearthguard", "RohirrimCaptain", "Volcano", "Meteor"]
 playing = ""

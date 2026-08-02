@@ -12,7 +12,7 @@ import pathlib
 team1 = teamadd(set(), {'GoblinCaptain': 1})
 team2 = teamadd(set(), {'UrukHaiSpear': 1000})
 
-team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
+team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=2)
 input("")
 battlesetup(team1, 0, team2, 0, pause=True, narration=False, team1_army_bonus=True, extended_stats=True, sleep=2, plot=True, immediate_show=True, titles=True)
 

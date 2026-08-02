@@ -2,6 +2,8 @@ from collections import Counter, defaultdict
 import random
 from simwars.model.monster import Monster
 from simwars.model.real_creatures import inherit, cre_dict
+from simwars.paths import SOUND_DIR
+from simwars.sounds.sound_manager import play_file, current_file
 
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
     for x in cre_num:
@@ -42,7 +44,8 @@ HEROES = [
     "Elendil the Tall",
     "Gothmog Lieutenant of Morgul",
     "Shelob Ungoliant-spawn",
-    "Beorn Skinchanger"
+    "Beorn Skinchanger",
+    "Azog the Defiler"
 ]
 
 def summarize_round(
@@ -362,11 +365,13 @@ def random_event(team1, team2):
         for x in abilities:
             accendant_dwarf.add_ability(x)
         accendant_dwarf.unique_abilities["Durin_dwarf_king"] = 3
+        play_file(SOUND_DIR / "abilities/Durin_wakes.wav", no_overlap=True)
 
     # 0.3% chance
     elif random.random() < 0.003:
         input("The Eagles are comming! the Eagles are comming!")
         team1.units = teamadd(team1.units, {"GreatEagle": 15})
+        play_file(SOUND_DIR / "abilities/Eagles.wav", no_overlap=True)
 
     # 0.3% chance
     elif random.random() < 0.003 and team1.dead:

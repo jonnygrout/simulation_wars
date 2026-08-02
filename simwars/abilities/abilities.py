@@ -4,6 +4,13 @@ import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
 from simwars.model.monster import Monster
 import simwars.data.ability_info as ai
+from simwars.sounds.sound_manager import play_file, current_file
+from simwars.paths import SOUND_DIR
+from pathlib import Path
+
+if not current_file:
+    current_file = Path(SOUND_DIR / "Gimli'sRevenge.mp3")
+
 
 def swicth_abilities(creature, level, add_abilities, remove_abilities, resist_t=None, old_kw=None, new_kw=None):
         if old_kw:
@@ -924,11 +931,13 @@ def Aragorn_anduril(ctx:CombatContext):
 def Aragorn_stand_westron_men(ctx:CombatContext):
     aragorn, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
     called = 0
-    for x in range(round(Aragorn_stand_westron_men_level*1.6)):
+    for y in range(round(Aragorn_stand_westron_men_level*1.6)):
         if len([x for x in ctx.friendly_team if not x.ranged]) > len(ctx.friendly_front):
             ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
             called += 1
     if called:
+        if random.random() < 0.6 and "westron_men" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Stand_westron_men.wav", no_overlap=True)
         add_event(
                     ctx.round_logs,
                     ctx.round,
@@ -974,6 +983,8 @@ def Eorl_rohan_king(ctx:CombatContext):
             if random.random() < Eorl_rohan_king_level/5:
                 unit.add_ability("charge", 1, temporary=True)
             count += 1
+    if random.random() < 0.6 and "Eorlingas" not in current_file.name:
+        play_file(SOUND_DIR / "abilities/Forth_Eorlingas.wav", no_overlap=True)
     add_event(
                 ctx.round_logs,
                 ctx.round,
@@ -988,6 +999,8 @@ def Boromir_last_stand(ctx:CombatContext):
         boromir.accuracy += 1
         if Boromir_last_stand_level > 2:
             boromir.attacks += 1
+        if random.random() < 0.6 and "horn_of_gondor" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/horn_of_gondor.wav", no_overlap=True)
         add_event(
                     ctx.round_logs,
                     ctx.round,
@@ -1039,6 +1052,9 @@ def Gandalf_white_rider(ctx:CombatContext):
         unit.attack_counter += 1
 
         count += 1
+
+    if random.random() < 0.5 and "White_Rider" not in current_file.name:
+        play_file(SOUND_DIR / "abilities/White_Rider.wav", no_overlap=True)
 
     add_event(
         ctx.round_logs,
@@ -1116,6 +1132,9 @@ def Elendil_last_alliance(ctx:CombatContext):
                 if unit.power + 1 <= unit.max_power:
                     unit.power += 1
                     count += 1
+
+        if random.random() < 0.5 and "Last_Alliance" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Last_Alliance.wav", no_overlap=True)
 
 @on_round_start("Ar-Pharazon_golden_king")
 def Ar_Pharazon_golden_king(ctx:CombatContext):
@@ -1233,25 +1252,6 @@ def Bandobras_took_king(ctx:CombatContext):
                 ctx.round_logs,
                 ctx.round,
                 f"{bandobras.display_name} inspired {round(Bandobras_took_king_level*3.5)} Tooks!!",
-            )
-    
-@on_round_start("Gothmog_orc_king")
-def Gothmog_orc_king(ctx:CombatContext):
-    gothmog, Gothmog_orc_king_level = setup_ability(ctx, "Gothmog_orc_king", unit=ctx.unit)
-    count = 0
-    for unit in ctx.friendly_team:
-        if count >= Gothmog_orc_king_level*3.5:
-            break
-        if unit.inherits in ["Goblin", "MordorOrc"]:
-            unit.power += random.randint(1, 2)
-            unit.health += random.uniform(1, Gothmog_orc_king_level)
-            if random.random() < Gothmog_orc_king_level/5:
-                unit.add_ability("fear", 1, temporary=True)
-            count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{gothmog.display_name} inspired {round(Gothmog_orc_king_level*3.5)} orcs!!",
             )
     
 @on_hit("Grond_hammer_of_the_underworld")
@@ -1558,6 +1558,9 @@ def Saruman_voice_of_saruman(ctx:CombatContext):
             ctx.friendly_front.add(victim)
             ctx.friendly_team.add(victim)
 
+            if random.random() < 0.9 and "Saruman" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Saruman.wav", no_overlap=True)
+
             add_event(
                 ctx.round_logs,
                 ctx.round,
@@ -1604,6 +1607,8 @@ def Balrog_Flame_and_Shadow(ctx:CombatContext):
             balrog.form = "shadow"
             swicth_abilities(balrog, level, shadow_abilities, flame_abilities, ("fire", "necrotic"), "flame_form", "shadow_form")
             balrog.armor += 1.5
+            if random.random() < 0.8 and "Balrog_shadow" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Balrog_shadow.wav", no_overlap=True)
             add_event(
                 ctx.round_logs,
                 ctx.round,
@@ -1613,6 +1618,8 @@ def Balrog_Flame_and_Shadow(ctx:CombatContext):
             balrog.form = "flame"
             swicth_abilities(balrog, level, flame_abilities, shadow_abilities, ("necrotic", "fire"), "shadow_form", "flame_form")
             balrog.power += 2
+            if random.random() < 0.8 and "Balrog_flame" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Balrog_flame.wav", no_overlap=True)
             add_event(
                 ctx.round_logs,
                 ctx.round,
@@ -1638,13 +1645,17 @@ def Legolas_master_of_weapons(ctx: CombatContext):
 
     # swicth from knives to bow
     if desired == "bow" and legolas.form == "knives":
+        if random.random() < 0.6 and "Legolas_bow" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Legolas_bow.wav", no_overlap=True)
         legolas.accuracy += 1
         legolas.ranged = True
         legolas.power += 1
         swicth_abilities(legolas, level, bow_abilities, knives_abilities)
 
-    # swicth from knives to bow
+    # swicth from bow to knives
     if desired == "knives" and legolas.form == "bow":
+        if random.random() < 0.6 and "Legolas_knives" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Legolas_knives.wav", no_overlap=True)
         legolas.ranged = False
         legolas.attacks += 1
         swicth_abilities(legolas, level, knives_abilities, bow_abilities)

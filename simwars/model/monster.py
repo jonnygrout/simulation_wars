@@ -72,7 +72,8 @@ HEROES = [
     "Gothmog",
     "Shelob",
     "Oliphaunt",
-    "Beorn"
+    "Beorn",
+    "Azog"
 ]
 
 title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Lucky": " (L)", " The Masterful": " (M)",

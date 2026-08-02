@@ -37,7 +37,8 @@ HEROES = [
     "Elendil the Tall",
     "Gothmog Lieutenant of Morgul",
     "Shelob Ungoliant-spawn",
-    "Beorn Skinchanger"
+    "Beorn Skinchanger",
+    "Azog the Defiler"
 ]
 with open(DATA_DIR / "names.json") as cre_file:
     names = json.load(cre_file)
@@ -113,7 +114,7 @@ def namer(unit, print_text=True):
     }
 
     if unit.level in prefix:
-        unit.display_name = prefix[unit.level] + " " + unit.name
+        unit.display_name = prefix[unit.level] + unit.name
         if any(title in unit.display_name for title in prefix.values()):
             unit.display_name = unit.display_name.replace(
                 next(title for title in prefix.values() if title in unit.display_name), prefix[unit.level])

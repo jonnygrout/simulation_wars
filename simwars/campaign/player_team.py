@@ -86,7 +86,7 @@ class PlayerTeam:
             self.audio_level = 1
 
         if set_hero:
-            self.units = {self.make_hero(round(150000/(self.difficulty*0.7)))}
+            self.units = {self.make_hero(round(500000/(self.difficulty*0.7)))}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3
 
