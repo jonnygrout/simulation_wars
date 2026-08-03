@@ -12,7 +12,7 @@ from simwars.campaign.items import item_functions, region_items
 from collections import defaultdict
 from simwars.model.monster import Monster
 from simwars.campaign.campaign_functions import shrine, gamble, rest_stop, shop, relic, boss, merchant, training
-from simwars.sounds.sound_manager import play_ring, buy_oliphaunt
+from simwars.sounds.sound_manager import play_ring, buy_oliphaunt, pause_background
 
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
@@ -176,7 +176,10 @@ class PlayerTeam:
             item_functions[item]["buff_army"](self)
 
         # Group tension
-        self.resting = input("Would you like to stop your army to rest (y/n)? ") == "y"
+        rest = input("Would you like to stop your army to rest (y/n)? ")
+        if rest == "pause":
+            pause_background()
+        self.resting = rest == "y"
         self.surprised = False if not self.resting else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
 

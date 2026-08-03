@@ -999,7 +999,7 @@ def Boromir_last_stand(ctx:CombatContext):
         boromir.accuracy += 1
         if Boromir_last_stand_level > 2:
             boromir.attacks += 1
-        if random.random() < 0.6 and "horn_of_gondor" not in current_file.name:
+        if random.random() < 0.7 and "horn_of_gondor" not in current_file.name:
                 play_file(SOUND_DIR / "abilities/horn_of_gondor.wav", no_overlap=True)
         add_event(
                     ctx.round_logs,
@@ -1053,7 +1053,7 @@ def Gandalf_white_rider(ctx:CombatContext):
 
         count += 1
 
-    if random.random() < 0.5 and "White_Rider" not in current_file.name:
+    if random.random() < 0.8 and "White_Rider" not in current_file.name:
         play_file(SOUND_DIR / "abilities/White_Rider.wav", no_overlap=True)
 
     add_event(

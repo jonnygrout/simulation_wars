@@ -567,10 +567,6 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
         def search_changed(self, event: Input.Changed):
             self.run_search()
 
-        @on(Input.Submitted, "#search_input")
-        def search_submit(self, event: Input.Submitted):
-            self.run_search()
-
         def on_mount(self):
             table = self.query_one(DataTable)
 
@@ -666,7 +662,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                     prompt="Choose stat",
                     id="search_stat",
                 )
-                yield Input(placeholder="Enter number...", id="search_input")
+                yield Input(placeholder="Enter number...", id="search_input", value=str(self.rem.value))
                 results = DataTable(id="search_results")
                 results.add_column("Creature")
                 results.add_column("Stat")
@@ -688,6 +684,8 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
             stat_widget = self.query_one("#search_stat", Select)
             input_widget = self.query_one("#search_input", Input)
             table = self.query_one("#search_results", DataTable)
+
+            input_widget.value = self.rem.value
 
             stat = stat_widget.value
 

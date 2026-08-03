@@ -143,7 +143,7 @@ def battlesetup(
         set_formations_ui(team1)
 
     if pause:
-        input("")
+        input("press enter to start battle")
 
     team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
         team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus,

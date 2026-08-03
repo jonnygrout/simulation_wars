@@ -14,6 +14,13 @@ current_background_media = None
 current_track = None
 current_file = None
 
+def pause_background():
+    global current_background
+    if current_background:
+        current_background.pause()
+    input("Background audio paused. Press Enter to resume.")
+    current_background.play()
+
 def creature_battle_sounds(units):
     global creature_battle, current_track, current_file
     random.shuffle(creature_battle)
