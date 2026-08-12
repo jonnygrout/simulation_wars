@@ -46,6 +46,7 @@ SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor', "stone"]
 HEROES = [
     "Húrin",
     "Túrin",
+    "Tuor"
     "Beleg",
     "Fingolfin",
     "Glorfindeler",

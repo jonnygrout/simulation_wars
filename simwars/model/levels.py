@@ -15,6 +15,7 @@ LEVEL_UP_DEFAULTS = {}
 HEROES = [
     "Húrin Thalion Lord of Dor-lómin",
     "Túrin Turambar Lord of Dor-Cúarthol",
+    "Tuor Lord of the House of the Wing",
     "Beleg Strongbow",
     "King Fingolfin of the Noldor",
     "Glorfindel Golden-Flower",

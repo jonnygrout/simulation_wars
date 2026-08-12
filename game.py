@@ -13,7 +13,8 @@ def campaign():
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
-            background(region_name)
+            if team.audio_level > 0:
+                background(region_name)
             team.start_region(region_name, gs.gamestages[region_name]["forbidden"])
 
             if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):

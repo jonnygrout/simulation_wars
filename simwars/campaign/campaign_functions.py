@@ -7,6 +7,7 @@ from simwars.rewards import reward_xp
 from simwars.model.real_creatures import tier2, final_creatures_list, cre_dict
 from simwars.campaign.items import item_list
 from simwars.model.nations import NEUTRAL
+import time
 
 powerful_aligned_units = {'BlackBeast': ['Balrog', 'DragonOfTheNorth'], 'BlackNumenorean': ['BlackGuard', 'BlackNumenoreanChampion'], 'Dunedain': ['Aragorn', 'DunedainChampion'], 'Edain': ['Turin', 'Hurin'], 'Eldar': ['Fingolfin', 'Elrond'], 'Ents': ['Fangorn', 'Ent'], 'Eorlingas': ['Helm', 'Eorl'], 'Goblin': ['GoblinBow', 'GoblinCaptain'], 'Gondorian': ['Boromir', 'Trebuchet'], 'HighElf': ['Gil-galad', 'HighElfChampion'], 'Hobbits': ['Bandobras', 'TookBow'], 'Meteors': ['Meteor'], 'MordorOrc': ['Gothmog', 'Grond'], 'MountainDwarf': ['Durin', 'Thorin'], 'Numenorean': ['Elendil', 'NumenoreanChampion'], 'Ringwraith': ['Witch-King', 'NazgulMounted'], 'Southrons': ['HaradrimMumakil', 'EasterlingKataphrakt'], 'Troll': ['TrollKing', 'OlogHai'], 'UrukHai': ['IsengardBallista', 'UrukHaiWarg'], 'VolcanoDwarf': ['VolcanoDwarfChampion', 'DwarvenFlamecaster'], 'WildBeasts': ['Beorn', 'GreatEagle'], 'Wizard': ['Gandalf', 'Saruman'], 'WoodElf': ['Thranduil', 'Legolas']}
 buffs_dict = {"Buff Armor": 1000, "Sharpen Weapons": 1000}
@@ -320,7 +321,24 @@ def gamble(team):
         return
 
     team.gold -= amount
-    gamble_type = random.choice(["wheel", "wheel", "fight", "cards"])
+    gamble_list = ["wheel", "fight", "cards"]
+    gamble_print = {
+        "wheel": "Spin the Wheel",
+        "fight": "Bet on a Fight",
+        "cards": "Pick a Card",
+    }
+
+    random.shuffle(gamble_list)
+
+    print("--Type of Gamble--")
+
+    spins = random.randint(10, 20)
+
+    for i in range(spins):
+        time.sleep(0.05 + i * 0.04)
+        gamble_type = gamble_list[i % len(gamble_list)]
+        print(gamble_print[gamble_type])
+
     if gamble_type == "wheel":
         if random.random() < 0.4:
             print(f"You lose {amount} gold.")
