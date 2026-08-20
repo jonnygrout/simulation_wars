@@ -8,9 +8,24 @@ from simwars.model.real_creatures import tier2, final_creatures_list, cre_dict
 from simwars.campaign.items import item_list
 from simwars.model.nations import NEUTRAL
 import time
+from simwars.campaign import team_benefits as benefits
+
+def spinning_choice(choices, choice_names=None, spin_multiplier=1, sleep_multiplier=1):
+    random.shuffle(choices)
+    if not choice_names:
+        choice_names = {x: x for x in choices}
+
+    spins = round(spin_multiplier * random.randint(8, 18))
+
+    for i in range(spins):
+        time.sleep(spin_multiplier * (0.05 + i * 0.04))
+        type = choices[i % len(choices)]
+        print(choice_names[type]+"          ", end="\r")
+
+    return type
 
 powerful_aligned_units = {'BlackBeast': ['Balrog', 'DragonOfTheNorth'], 'BlackNumenorean': ['BlackGuard', 'BlackNumenoreanChampion'], 'Dunedain': ['Aragorn', 'DunedainChampion'], 'Edain': ['Turin', 'Hurin'], 'Eldar': ['Fingolfin', 'Elrond'], 'Ents': ['Fangorn', 'Ent'], 'Eorlingas': ['Helm', 'Eorl'], 'Goblin': ['GoblinBow', 'GoblinCaptain'], 'Gondorian': ['Boromir', 'Trebuchet'], 'HighElf': ['Gil-galad', 'HighElfChampion'], 'Hobbits': ['Bandobras', 'TookBow'], 'Meteors': ['Meteor'], 'MordorOrc': ['Gothmog', 'Grond'], 'MountainDwarf': ['Durin', 'Thorin'], 'Numenorean': ['Elendil', 'NumenoreanChampion'], 'Ringwraith': ['Witch-King', 'NazgulMounted'], 'Southrons': ['HaradrimMumakil', 'EasterlingKataphrakt'], 'Troll': ['TrollKing', 'OlogHai'], 'UrukHai': ['IsengardBallista', 'UrukHaiWarg'], 'VolcanoDwarf': ['VolcanoDwarfChampion', 'DwarvenFlamecaster'], 'WildBeasts': ['Beorn', 'GreatEagle'], 'Wizard': ['Gandalf', 'Saruman'], 'WoodElf': ['Thranduil', 'Legolas']}
-buffs_dict = {"Buff Armor": 1000, "Sharpen Weapons": 1000}
+buffs_dict = {"Buff Armor": 1000, "Sharpen Weapons": 1000, "Healing": 300}
 
 def battle(stage_func, fight_dict, team):
     """
@@ -166,7 +181,7 @@ def merchant(team):
     Smaller shop.
     Sells relics, potions, buffs.
     """
-    bonuses = {"Buff Armor": lambda x: setattr(x, "max_armor", x.max_armor + 1), "Sharpen Weapons": lambda x: setattr(x, "max_power", x.max_power + 1)}
+    bonuses = {"Buff Armor": lambda x: setattr(x, "max_armor", x.max_armor + 1), "Sharpen Weapons": lambda x: setattr(x, "max_power", x.max_power + 1), "Healing": lambda x: setattr(x, "health", min(x.health+2, x.max_health))}
     spend_gold = round(team.gold/2)
     if spend_gold > 100:
         team.gold -= spend_gold
@@ -239,52 +254,223 @@ def forge(player):
 
 def shrine(team):
     """
-    Choose one blessing.
+    Discover an ancient shrine and choose one of several blessings.
 
-    +Attack
-    +Armor
-    +Healing
-    +Gold gain
+    Shrine rarity is influenced by campaign progression:
+        Common - most likely early and throughout the campaign
+        Rare   - increasingly likely in later regions
+        Epic   - very rare early, but substantially more likely late
+
+    Possible blessings:
+        - Heal army
+        - Reduce tension
+        - Gain gold
+        - Buff all units
+        - Buff heroes
+        - Improve stats
+        - Restore injured units
+        - Gain other temporary/permanent advantages
     """
 
-    print("You discover an ancient shrine.")
+    region = max(1, min(team.region_number, 10))
 
-    blessings = {
-        "attack": ("Guide your warriors' weapons.", lambda u: setattr(u, "power", u.max_accuracy + 1)),
-        "armor": ("Bless your warriors with protection.", lambda u: setattr(u, "armor", u.max_armor + 1)),
-        "healing": ("Restore your army to full health.", None),
-        "fortune": ("Receive an offering of gold.", None),
+    # Rarity weights change with campaign progression.
+    #
+    # Region 1:
+    #   Common 80%, Rare 18%, Epic 2%
+    #
+    # Region 10:
+    #   Common 45%, Rare 40%, Epic 15%
+    rarity_roll = random.random()
+
+    epic_chance = 0.02 + (region - 1) * 0.0144
+    rare_chance = 0.18 + (region - 1) * 0.0244
+
+    if rarity_roll < epic_chance:
+        rarity = "EPIC"
+    elif rarity_roll < epic_chance + rare_chance:
+        rarity = "RARE"
+    else:
+        rarity = "COMMON"
+
+    print("\n" + "=" * 50)
+    print(f"            {rarity} SHRINE")
+    print("=" * 50)
+
+    if rarity == "COMMON":
+        print("You discover an ancient shrine.")
+    elif rarity == "RARE":
+        print("You discover a radiant ancient shrine.")
+        print("Its stones glow with an unnatural light.")
+    else:
+        print("You discover a legendary shrine.")
+        print("Power unlike anything you have felt emanates from it.")
+
+
+    # ---------------------------------------------------------
+    # COMMON
+    # ---------------------------------------------------------
+
+    common_blessings = {
+        "healing": (
+            "Restore your entire army to full health.",
+            lambda: benefits.heal(team)
+        ),
+
+        "peace": (
+            "The shrine calms your warriors and greatly reduces tension.",
+            lambda: benefits.reduce_tension(team, 0.4)
+        ),
+
+        "fortune": (
+            "Receive an offering of gold.",
+            lambda: benefits.gain_gold(team, 500, 2000)
+        ),
+
+        "weapons": (
+            "Guide your warriors' weapons.",
+            lambda: benefits.buff_power(team, 1)
+        ),
+
+        "protection": (
+            "Bless your warriors with protection.",
+            lambda: benefits.buff_armor(team, 1)
+        ),
+
+        "accuracy": (
+            "Sharpen the eyes and instincts of your warriors.",
+            lambda: benefits.buff_accuracy(team, 1)
+        ),
     }
+
+    # ---------------------------------------------------------
+    # RARE
+    # ---------------------------------------------------------
+
+    rare_blessings = {
+        "greater healing": (
+            "Restore your army and mend many lingering wounds.",
+            lambda: benefits.heal(team)
+        ),
+
+        "serenity": (
+            "A supernatural calm settles over your army.",
+            lambda: benefits.reduce_tension(team, 0.25)
+        ),
+
+        "treasure": (
+            "The shrine reveals a hidden offering.",
+            lambda: benefits.gain_gold(team, 2000, 6000)
+        ),
+
+        "warrior's blessing": (
+            "Empower every warrior with the strength of the shrine.",
+            lambda: benefits.buff_power(team, 2)
+        ),
+
+        "guardian's blessing": (
+            "The shrine surrounds your army with protective power.",
+            lambda: benefits.buff_armor(team, 2)
+        ),
+
+        "hero's blessing": (
+            "The shrine's power is drawn toward the greatest warriors among you.",
+            lambda: benefits.buff_heroes(team, 3, 2)
+        ),
+
+        "restoration": (
+            "The shrine restores the strength of your wounded warriors.",
+            lambda: benefits.partial_heal(team)
+        ),
+    }
+
+    # ---------------------------------------------------------
+    # EPIC
+    # ---------------------------------------------------------
+
+    epic_blessings = {
+        "divine healing": (
+            "The shrine releases an overwhelming wave of healing.",
+            lambda: benefits.heal(team)
+        ),
+
+        "tranquility": (
+            "All fear and exhaustion seem to vanish from your army.",
+            lambda: benefits.reduce_tension(team, 0.1)
+        ),
+
+        "ancient treasure": (
+            "An ancient offering is revealed beneath the shrine.",
+            lambda: benefits.gain_gold(team, 5000, 15000)
+        ),
+
+        "blessing of strength": (
+            "The shrine permanently strengthens every warrior.",
+            lambda: benefits.buff_power(team, 4)
+        ),
+
+        "blessing of guardianship": (
+            "The shrine permanently strengthens every warrior's defenses.",
+            lambda: benefits.buff_armor(team, 4)
+        ),
+
+        "blessing of the heroes": (
+            "The shrine recognizes the greatest warriors in your army.",
+            lambda: benefits.buff_heroes(team, 8, 5)
+        ),
+
+        "heroes restored": (
+            "The shrine's ancient power completely restores your heroes.",
+            lambda: benefits.restore_heroes(team)
+        ),
+
+        "warrior's ascension": (
+            "The shrine greatly empowers the champions of your army.",
+            lambda: benefits.buff_heroes(team, 5, 5)
+        ),
+
+        "blessing of experience": (
+            "The shrine grants every warrior greater experience gain.",
+            lambda: benefits.buff_xp(team, 0.5)
+        ),
+    }
+
+    # Pick the appropriate blessing pool.
+    if rarity == "COMMON":
+        ava_blessings = random.choices(list(common_blessings.items()), k=3)
+        blessings = common_blessings
+    elif rarity == "RARE":
+        ava_blessings = random.choices(list(rare_blessings.items()), k=3)
+        blessings = rare_blessings
+    else:
+        ava_blessings = random.choices(list(epic_blessings.items()), k=3)
+        blessings = epic_blessings
+
+    # ---------------------------------------------------------
+    # CHOICE
+    # ---------------------------------------------------------
 
     while True:
         print("\nAvailable blessings:")
-        for name, (desc, _) in blessings.items():
-            print(f" - {name}: {desc}")
 
-        choice = input("Choose a blessing: ").lower()
+        for name, (description, _) in ava_blessings:
+            print(f" - {name.title()}: {description}")
 
-        if choice not in blessings:
+        choice = input("\nChoose a blessing: ").lower().strip()
+
+        if choice not in [name for name, _ in ava_blessings]:
             print("Please choose a valid blessing.")
             continue
 
         break
 
-    if choice == "healing":
-        team.heal_army(True)
-        print("Your army is completely healed.")
+    print(f"\nYou choose the {choice.title()} blessing.")
+    print()
 
-    elif choice == "fortune":
-        reward = random.randint(500, 2000)
-        if random.random() < 0.1:
-            reward *= 15
-        team.gold += reward
-        print(f"The shrine grants you {reward} gold.")
+    _, effect = blessings[choice]
+    effect()
 
-    else:
-        _, effect = blessings[choice]
-        for unit in team.units:
-            effect(unit)
-        print(f"All of your units receive the {choice} blessing.")
+    print("=" * 50)
 
 
 def gamble(team):
@@ -321,76 +507,68 @@ def gamble(team):
         return
 
     team.gold -= amount
-    gamble_list = ["wheel", "fight", "cards"]
-    gamble_print = {
-        "wheel": "Spin the Wheel",
-        "fight": "Bet on a Fight",
-        "cards": "Pick a Card",
-    }
-
-    random.shuffle(gamble_list)
 
     print("--Type of Gamble--")
 
-    spins = random.randint(10, 20)
+    gamble_type = spinning_choice(["wheel", "fight", "cards"], {"wheel": "Spin the Wheel", "fight": "Bet on a Fight", "cards": "Pick a Card"})
 
-    for i in range(spins):
-        time.sleep(0.05 + i * 0.04)
-        gamble_type = gamble_list[i % len(gamble_list)]
-        print(gamble_print[gamble_type])
+
 
     if gamble_type == "wheel":
-        if random.random() < 0.4:
+        success = spinning_choice(["win", "lose", "win", "lose", "win"], spin_multiplier=0.7, sleep_multiplier=1)
+
+        if success == "lose":
             print(f"You lose {amount} gold.")
             return
 
-        print("Lady Luck smiles upon you!")
+        else:
+            print("Reward!")
 
-        reward = random.choice(["gold", "gold", "gold", "unit", "gold", "relic"])
+            reward = spinning_choice(["gold", "gold", "unit", "relic"])
 
-        if reward == "gold":
-            winnings = amount * random.randint(2, 4)
-            team.gold += winnings
-            print(f"You win {winnings} gold!")
-
-        elif reward == "unit":
-            ava = team.nation if team.nation else NEUTRAL
-
-            av = [
-                unit
-                for faction in ava
-                for unit in powerful_aligned_units.get(faction, "WildBeasts")
-            ]
-            unit = random.choice(av)
-            team.units.add(crereturn(unit))
-            print(f"You recruit a {unit}!")
-
-        else:  # relic
-            available = [x for x in item_list if x not in team.team_items]
-
-            if available:
-                item = random.choice(available)
-                print(f"You win the relic: {item}")
-
-                names = sorted({u.name for u in team.units if not u.item})
-
-                if names:
-                    while True:
-                        choice = input(
-                            f"Who should receive it? ({', '.join(names)}): "
-                        )
-
-                        try:
-                            unit = next(iter(sorted([u for u in team.units if u.name == choice], key=lambda x: x.level)))
-                            break
-                        except StopIteration:
-                            print("Please enter a valid unit.")
-
-                    team.add_item(item, unit)
-            else:
-                winnings = amount * 4
+            if reward == "gold":
+                winnings = amount * random.randint(2, 5)
                 team.gold += winnings
-                print(f"No relics remained, so you receive {winnings} gold instead.")
+                print(f"You win {winnings} gold!")
+
+            elif reward == "unit":
+                ava = team.nation if team.nation else NEUTRAL
+
+                av = [
+                    unit
+                    for faction in ava
+                    for unit in powerful_aligned_units.get(faction, "WildBeasts")
+                ]
+                unit = random.choice(av)
+                team.units.add(crereturn(unit))
+                print(f"You recruit a {unit}!")
+
+            else:  # relic
+                available = [x for x in item_list if x not in team.team_items]
+
+                if available:
+                    item = random.choice(available)
+                    print(f"You win the relic: {item}")
+
+                    names = sorted({u.name for u in team.units if not u.item})
+
+                    if names:
+                        while True:
+                            choice = input(
+                                f"Who should receive it? ({', '.join(names)}): "
+                            )
+
+                            try:
+                                unit = next(iter(sorted([u for u in team.units if u.name == choice], key=lambda x: x.level)))
+                                break
+                            except StopIteration:
+                                print("Please enter a valid unit.")
+
+                        team.add_item(item, unit)
+                else:
+                    winnings = amount * 4
+                    team.gold += winnings
+                    print(f"No relics remained, so you receive {winnings} gold instead.")
 
     if gamble_type == "fight":
         value_target = random.randint(1000, 2000)

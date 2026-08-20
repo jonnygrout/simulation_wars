@@ -9,16 +9,21 @@ from simwars.ui.team_ui import team_ui
 import os
 import pathlib
 from simwars.ui.campaign_screen import CampaignSetupScreen, CampaignConfig
+from simwars.campaign.campaign_functions import gamble, shrine
+from simwars.campaign.player_team import PlayerTeam
+from campaign_types.draft_army import build_evil_team
 
 
-team1 = teamadd(set(), {'UrukHaiSpear': 20, 'UrukHaiCrossbow': 10})
-team2 = teamadd(set(), {'UrukHaiSpear': 20, 'UrukHaiCrossbow': 10})
-random.seed(0)
-team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
-battlesetup(team1, 0, team2, 0, pause=True, narration=False, extended_stats=True, sleep=0.5, plot=True, immediate_show=True, titles=True)
+# team1 = teamadd(set(), {'UrukHaiSpear': 20, 'UrukHaiCrossbow': 10})
+# team2 = teamadd(set(), {'UrukHaiSpear': 20, 'UrukHaiCrossbow': 10})
 
-finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
-final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
+# team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
+# battlesetup(team1, 0, team2, 0, pause=True, narration=False, extended_stats=True, sleep=0.5, plot=True, immediate_show=True, titles=True)
+
+# finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
+# final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
+
+
 # with open(DATA_DIR / "gamestages.json") as cre_file:
 #     gamestages = json.load(cre_file)
 
@@ -59,3 +64,16 @@ final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in
 #     file = pathlib.Path(SOUND_DIR / f"on_buy/#{name}.wav")
 #     if file.exists():
 #         os.rename(SOUND_DIR / f"on_buy/#{name}.wav", SOUND_DIR / f"on_buy/{name}.wav")
+
+
+team = PlayerTeam("campaign", set_army=False, give_ring=False)
+team.gold = 5000
+for x in range(4):
+    shrine(team)
+    gamble(team)
+
+bad = build_evil_team(20000, team_set=True)
+team.units, _trash_ = team_ui(team.gold/2, current_team=team.units, new_try=True, audio_level=team.audio_level, give_titles=True)
+team.gold = team.gold/2
+team.spend_gold(team.allowed_units, invested=True)
+battlesetup(team.units, 0, bad, 0, campaign_team=team)

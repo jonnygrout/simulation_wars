@@ -31,7 +31,7 @@ class PlayerTeam:
     audio_level = 0
     aligned:list
     anti_aligned:list
-    formation = None
+    formation = 1
     name = None
     trigger_ring = True
     keep_elite_ratio=0.9
@@ -55,6 +55,7 @@ class PlayerTeam:
     time = 1
     base_keep_elite_ratio=0.9
     region_name="None"
+    region_number=0
     base_keep_chaff_ratio=0.35
     base_surprised = False
     chokepoint = False
@@ -86,6 +87,7 @@ class PlayerTeam:
             self.audio_level = 1
 
         if set_hero:
+
             self.units = {self.make_hero(round(500000/(self.difficulty*0.7)))}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3
@@ -200,6 +202,7 @@ class PlayerTeam:
 
     def start_region(self, region_name, forbidden):
         self.region_name = region_name
+        self.region_number += 1
         self.forbidden = forbidden
 
         for unit in self.units:

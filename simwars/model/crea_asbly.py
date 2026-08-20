@@ -106,6 +106,7 @@ def battlesetup(
         titles = True
         pc = 2
         audio_level = campaign_team.audio_level
+        sleep=campaign_team.time
     if allowed:
         cant_buy = [x for x in final_creatures_list if x not in allowed and cre_dict[x]["aainherits"] not in allowed]
     if forbidden:

@@ -7,7 +7,7 @@ from math import floor
 
 
 
-def build_evil_team(total_value):
+def build_evil_team(total_value, team_set=False):
     team_dict = {}
     default_add = "MordorOrcSword"
     evil_perc_dict = {"MordorOrcSword":0.25,
@@ -32,17 +32,21 @@ def build_evil_team(total_value):
         else:
             team_dict[default_add] = number
 
+    if team_set:
+        team_set = teamadd(set(), team_dict)
+        return team_set
+
     return team_dict
 
+if __name__ == "__main__":
+    team = PlayerTeam("campaign", set_army=False, give_ring=False, set_hero=False, set_nation=False)
+    team.units, _trash = team_ui(5000, tier2, set())
+    total_cash = 5000
+    cash_amount = 15000
+    for x in range(8):
+        print("")
+        team.units, _trash = team_ui((x+1)*cash_amount, tier2, team.units)
+        total_cash += (x+1)*cash_amount
 
-team = PlayerTeam("campaign", set_army=False, give_ring=False, set_hero=False, set_nation=False)
-team.units, _trash = team_ui(5000, tier2, set())
-total_cash = 5000
-cash_amount = 15000
-for x in range(8):
-    print("")
-    team.units, _trash = team_ui((x+1)*cash_amount, tier2, team.units)
-    total_cash += (x+1)*cash_amount
-
-enemy_value = total_cash * (1+(team.difficulty/6))
-battlesetup(team.units, 1, teamadd(set(), build_evil_team(total_cash)), 0, narration=True, extended_stats=True, total_team_army_bonus=True)
+    enemy_value = total_cash * (1+(team.difficulty/6))
+    battlesetup(team.units, 1, teamadd(set(), build_evil_team(total_cash)), 0, narration=True, extended_stats=True, total_team_army_bonus=True)
