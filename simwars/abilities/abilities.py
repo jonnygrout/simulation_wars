@@ -297,7 +297,7 @@ def hunter_target(ctx:CombatContext):
 @on_attack("assassinate")
 def assassinate_target(ctx:CombatContext):
     _attacker, _target, assassinate_level = setup_ability(ctx, "assassinate")
-    if random.random() < 0.2 + assassinate_level / 7:
+    if random.random() < 0.2 + assassinate_level / 7 + ctx.attacker.synergies["assassination_mastery_bonus"]:
         targets = [x for x in ctx.enemy_team if x.health > 0] if assassinate_level >= 3 else [x for x in ctx.enemy_front if x.health > 0]
         if targets:
             ctx.target = max(targets, key=lambda u: (u.value * 1.2) / (u.health * max(u.armor, 1) * 0.8))
@@ -306,8 +306,8 @@ def assassinate_target(ctx:CombatContext):
 @on_attack("duelist")
 def duelist_target(ctx:CombatContext):
     attacker, _target, duelist_level = setup_ability(ctx, "duelist")
-    if len(ctx.enemy_team) < 3 + duelist_level * 3:
-        ctx.value += 1 + duelist_level + attacker.synergies["duelist_accuracy_bonus"]
+    if len(ctx.enemy_team) < 3 + duelist_level * 3 + attacker.synergies["master_duelist_bonus"]*3:
+        ctx.value += 1 + duelist_level + attacker.synergies["duelist_accuracy_bonus"] + attacker.synergies["master_duelist_bonus"]*4
 
 
 @on_attack("defender:deflect")
@@ -337,7 +337,7 @@ def reincarnate(ctx:CombatContext):
     else:
         ctx.enemy_dead.remove(target)
         target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
-    if random.random() > reincarnate_level/8:
+    if random.random() > reincarnate_level/8+target.synergies["undying_bonus"]:
         target.reincarnated = True
     add_event(
         ctx.round_logs,
@@ -352,7 +352,7 @@ def terror(ctx:CombatContext):
     for i, unit in enumerate(ctx.friendly_team):
         if i >= max_targets:
             break
-        unit.stunned_duration = 1 + round(terror_level / 2.5)+ target.synergies["terror_duration_bonus"]
+        unit.stunned_duration = 1 + round(terror_level / 2.5)+ target.synergies["terror_duration_bonus"] + target.synergies["ultra_fear"]*2
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -396,7 +396,7 @@ def dread(ctx:CombatContext):
     attacker, _target, dread_level = setup_ability(ctx, "dread")
     if random.random() > dread_level/5:
         return None
-    max_targets = 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"]
+    max_targets = 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"] + attacker.synergies["ultra_fear"]*3
     tot_hit = 0
     for i, x in enumerate(prioritized_targets(ctx.enemy_front, ctx.enemy_team)):
         if i == max_targets:
@@ -414,8 +414,8 @@ def dread(ctx:CombatContext):
 @on_hit("charge")
 def charge(ctx:CombatContext):
     attacker, _target, charge_level = setup_ability(ctx, "charge")
-    if ctx.round % 6 == 0 or random.random() < charge_level / 8:
-        ctx.value *= charge_level / 1.8 + attacker.synergies["opening_burst_bonus"] + attacker.synergies["momentum_bonus"]
+    if ctx.round % 6 == 0 or random.random() < charge_level / 8 + attacker.synergies["rage_momentum_bonus"]:
+        ctx.value *= charge_level / 1.8 + attacker.synergies["opening_burst_bonus"] + attacker.synergies["momentum_bonus"] + attacker.synergies["rage_momentum_bonus"]
 
 @on_hit("self_destruct")
 def self_destruct(ctx:CombatContext):
@@ -450,8 +450,8 @@ def lifesteal(ctx:CombatContext):
 @on_hit("duelist")
 def duelist_attack(ctx:CombatContext):
     attacker, _target, duelist_level = setup_ability(ctx, "duelist")
-    if len(ctx.enemy_team) < 4 + duelist_level * 2:
-        ctx.value *= 1.3 + duelist_level / 5 + attacker.synergies["elite_damage_bonus"]
+    if len(ctx.enemy_team) < 4 + duelist_level * 2 + attacker.synergies["master_duelist_bonus"]*3:
+        ctx.value *= 1.3 + duelist_level / 5 + attacker.synergies["elite_damage_bonus"] + attacker.synergies["master_duelist_bonus"]
         add_event(
             ctx.round_logs,
             ctx.round,
@@ -467,7 +467,7 @@ def headhunter(ctx:CombatContext):
     cutoff = max(1, round(int(len(sorted_units) * headhunter_level / 10)))
     head = set(sorted_units[:cutoff])
     if target in head:
-        ctx.value *= headhunter_level / 1.6 + attacker.synergies["priority_damage_bonus"]
+        ctx.value *= headhunter_level / 1.6 + attacker.synergies["priority_damage_bonus"] + attacker.synergies["master_duelist_bonus"]
 
 @on_hit("hunter")
 def hunter_hit(ctx:CombatContext):
@@ -485,7 +485,7 @@ def stun(ctx:CombatContext):
 @on_hit("defender:fear")
 def fear(ctx:CombatContext):
     attacker, target, fear_level = setup_ability(ctx, "fear", defender=True)
-    if random.random() < fear_level / 7.5 + target.synergies["control_chance_bonus"]:
+    if random.random() < fear_level / 7.5 + target.synergies["control_chance_bonus"] + target.synergies["ultra_fear"]:
         attacker.stunned_duration = 1
         ctx.value *= 0.95 - fear_level / 8
 
@@ -518,14 +518,15 @@ def armor_break(ctx:CombatContext):
             armor_break_level
             + attacker.synergies["debuff_stack_bonus"]
             + attacker.synergies["armor_shred_bonus"]
+            + attacker.synergies["master_debuff"]
         ),
     )
 
 
 @on_hit("slow")
 def slow(ctx:CombatContext):
-    _attacker, target, slow_level = setup_ability(ctx, "slow")
-    target.accuracy = max(0, target.accuracy - slow_level)
+    attacker, target, slow_level = setup_ability(ctx, "slow")
+    target.accuracy = max(0, target.accuracy - slow_level - attacker.synergies["master_debuff"])
 
 @on_hit("poison")
 def poison(ctx:CombatContext):
@@ -542,7 +543,7 @@ def burn(ctx:CombatContext):
 @on_hit("cripple")
 def cripple(ctx:CombatContext):
     attacker, target, cripple_level = setup_ability(ctx, "cripple")
-    target.power = max(1, target.power - (cripple_level + attacker.synergies["debuff_stack_bonus"]))
+    target.power = max(1, target.power - (cripple_level + attacker.synergies["debuff_stack_bonus"] + attacker.synergies["master_debuff"]))
 
 
 @on_hit("splash")
@@ -563,14 +564,14 @@ def berserk(ctx:CombatContext):
     _attacker, target, berserk_level = setup_ability(ctx, "berserk", defender=True)
     if random.random() < berserk_level / 7:
         target.attack_counter += (
-            1 + round(berserk_level / 6) + target.synergies["berserk_attack_bonus"]
+            1 + round(berserk_level / 6) + target.synergies["berserk_attack_bonus"] + target.synergies["rage_momentum_bonus"]
         )
 
 
 @on_hit("defender:block")
 def block(ctx:CombatContext):
     _attacker, target, block_level = setup_ability(ctx, "block", defender=True)
-    if random.random() < block_level / 6 + target.synergies["block_bonus"]+ target.synergies["fortified_block_bonus"]:
+    if random.random() < block_level / 6 + target.synergies["block_bonus"]+ target.synergies["fortified_block_bonus"]+target.synergies["immovable_bonus"]:
         ctx.value = int(ctx.value * (1 - block_level / 5.5))
 
 
@@ -592,7 +593,7 @@ def thorns(ctx:CombatContext):
 @on_hit("defender:unyielding")
 def unyielding(ctx:CombatContext):
     _attacker, target, unyielding_level = setup_ability(ctx, "unyielding", defender=True)
-    if ctx.value >= target.health and random.random() < unyielding_level / 6:
+    if ctx.value >= target.health and random.random() < unyielding_level / 6 + target.synergies["undying_bonus"]:
         ctx.value = target.health - unyielding_level * 2 + target.synergies["last_stand_bonus"]
         add_event(
             ctx.round_logs,
@@ -630,7 +631,7 @@ def assassinate_attack(ctx:CombatContext):
 
     if target.value == front_max or target.value == team_max:
         ctx.value = round(
-            ctx.value * (1 + assassinate_level / 8 + attacker.synergies["priority_damage_bonus"]) + attacker.synergies["assassin_crit_bonus"],
+            ctx.value * (1 + assassinate_level / 8 + attacker.synergies["assassination_mastery_bonus"] + attacker.synergies["priority_damage_bonus"]) + attacker.synergies["assassin_crit_bonus"],
             1,
         )
         if ctx.value > target.health:
@@ -658,7 +659,7 @@ def double_strike(ctx:CombatContext):
 @on_round_start("heal_army")
 def heal_army(ctx:CombatContext):
     unit, heal_army_level = setup_ability(ctx, "heal_army", unit=ctx.unit)
-    total_units = round(heal_army_level*2) + unit.synergies["inspire_bonus"]
+    total_units = round(heal_army_level*2 + unit.synergies["inspire_bonus"] + unit.synergies["master_warlord"]*4)
     for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 500) * (1-(u.health/u.max_health)), reverse=True)):
         if i >= total_units:
             break
@@ -710,7 +711,7 @@ def disengage(ctx:CombatContext):
 @on_turn_start("warcry")
 def warcry(ctx:CombatContext):
     unit, warcry_level = setup_ability(ctx, "warcry", unit=ctx.unit)
-    if ctx.round % max(4-unit.synergies["command_bonus"], 1) == 1:
+    if ctx.round % round(max(4-unit.synergies["command_bonus"]-unit.synergies["warlord"]-unit.synergies["master_warlord"], 1)) == 1:
         total_units = round(warcry_level*2.2)
         for i, x in enumerate(ctx.friendly_team):
             if i == total_units:
@@ -743,7 +744,7 @@ def inspire(ctx:CombatContext):
 @on_turn_start("shieldwall")
 def shieldwall(ctx:CombatContext):
     unit, shieldwall_level = setup_ability(ctx, "shieldwall", unit=ctx.unit)
-    if ctx.round % 3 == 1:
+    if ctx.round % round(max(3-unit.synergies["warlord"]-unit.synergies["master_warlord"], 1)) == 1:
         total_units = shieldwall_level * 3 + unit.synergies["formation_defense_bonus"]
         for i, x in enumerate(ctx.friendly_front):
             was = x.armor
@@ -768,7 +769,7 @@ def fortify(ctx:CombatContext):
     unit, fortify_level = setup_ability(ctx, "fortify", unit=ctx.unit)
     was = unit.armor
     if ctx.round % max(round(9 - fortify_level), 1) == 0:
-        unit.armor += 1 + round(fortify_level / 9.5)
+        unit.armor += 1 + round(fortify_level / 9.5)+unit.synergies["immovable_bonus"]*2
     unit.armor = min(was, unit.max_armor+fortify_level*1.5)
 
 
@@ -777,7 +778,7 @@ def banner(ctx:CombatContext):
     unit, banner_level = setup_ability(ctx, "banner", unit=ctx.unit)
     total_units = banner_level*3
 
-    if ctx.round % max(round(8 - banner_level), 1) == 0:
+    if ctx.round % max(round(8 - banner_level+unit.synergies["warlord"]+unit.synergies["master_warlord"]), 1) == 0:
 
         for i, ally in enumerate(ctx.friendly_team):
             if ally == unit:
@@ -793,7 +794,7 @@ def banner(ctx:CombatContext):
 def formation_break(ctx:CombatContext):
     unit, formation_break_level = setup_ability(ctx, "formation_break", unit=ctx.unit)
 
-    if ctx.round % 3 == 1:
+    if ctx.round % round(max(3-unit.synergies["warlord"]-unit.synergies["master_warlord"], 1)) == 1:
         taken = round(
             min(
                 len(ctx.enemy_team) - (10 - formation_break_level),
@@ -970,6 +971,28 @@ def Aragorn_westron_king(ctx:CombatContext):
             if random.random() < Aragorn_westron_king_level/10:
                 unit.add_ability("shieldwall", 0.5, temporary=True)
             count += 1
+
+@on_turn_start("Isildur_westron_king")
+def Isildur_westron_king(ctx:CombatContext):
+    Isildur, Isildur_westron_king_level = setup_ability(ctx, "Isildur_westron_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Isildur_westron_king_level*2.5:
+            break
+        if unit.inherits == "Gondorian":
+            if unit.health < unit.max_health:
+                unit.health += random.randint(1, 2) + Isildur_westron_king_level
+            else:
+                unit.power += Isildur_westron_king_level
+            unit.accuracy += 1
+            if random.random() < Isildur_westron_king_level/8:
+                unit.add_ability("block", 0.8, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{Isildur.display_name} fortified {round(Isildur_westron_king_level*3.5)} Gondorians!!",
+            )
 
 @on_turn_start("Eorl_rohan_king")
 def Eorl_rohan_king(ctx:CombatContext):

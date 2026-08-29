@@ -24,7 +24,7 @@ def spinning_choice(choices, choice_names=None, spin_multiplier=1, sleep_multipl
 
     return type
 
-powerful_aligned_units = {'BlackBeast': ['Balrog', 'DragonOfTheNorth'], 'BlackNumenorean': ['BlackGuard', 'BlackNumenoreanChampion'], 'Dunedain': ['Aragorn', 'DunedainChampion'], 'Edain': ['Turin', 'Hurin'], 'Eldar': ['Fingolfin', 'Elrond'], 'Ents': ['Fangorn', 'Ent'], 'Eorlingas': ['Helm', 'Eorl'], 'Goblin': ['GoblinBow', 'GoblinCaptain'], 'Gondorian': ['Boromir', 'Trebuchet'], 'HighElf': ['Gil-galad', 'HighElfChampion'], 'Hobbits': ['Bandobras', 'TookBow'], 'Meteors': ['Meteor'], 'MordorOrc': ['Gothmog', 'Grond'], 'MountainDwarf': ['Durin', 'Thorin'], 'Numenorean': ['Elendil', 'NumenoreanChampion'], 'Ringwraith': ['Witch-King', 'NazgulMounted'], 'Southrons': ['HaradrimMumakil', 'EasterlingKataphrakt'], 'Troll': ['TrollKing', 'OlogHai'], 'UrukHai': ['IsengardBallista', 'UrukHaiWarg'], 'VolcanoDwarf': ['VolcanoDwarfChampion', 'DwarvenFlamecaster'], 'WildBeasts': ['Beorn', 'GreatEagle'], 'Wizard': ['Gandalf', 'Saruman'], 'WoodElf': ['Thranduil', 'Legolas']}
+powerful_aligned_units = {'BlackBeast': ['Balrog', 'DragonOfTheNorth'], 'BlackNumenorean': ['BlackGuard', 'BlackNumenoreanChampion'], 'Dunedain': ['Aragorn', 'DunedainChampion'], 'Edain': ['Turin', 'Hurin'], 'Eldar': ['Fingolfin', 'Elrond'], 'Ents': ['Fangorn', 'Ent'], 'Eorlingas': ['Helm', 'Eorl'], 'Goblin': ['Azog', 'GoblinCaptain'], 'Gondorian': ['Boromir', 'Trebuchet'], 'HighElf': ['Gil-galad', 'HighElfChampion'], 'Hobbits': ['Bandobras', 'TookBow'], 'Meteors': ['Meteor'], 'MordorOrc': ['Gothmog', 'Grond'], 'MountainDwarf': ['Durin', 'Thorin'], 'Numenorean': ['Elendil', 'NumenoreanChampion'], 'Ringwraith': ['Witch-King', 'NazgulMounted'], 'Southrons': ['HaradrimMumakil', 'EasterlingKataphrakt'], 'Troll': ['TrollKing', 'OlogHai'], 'UrukHai': ['IsengardBallista', 'UrukHaiWarg'], 'VolcanoDwarf': ['VolcanoDwarfChampion', 'DwarvenFlamecaster'], 'WildBeasts': ['Beorn', 'GreatEagle'], 'Wizard': ['Gandalf', 'Saruman'], 'WoodElf': ['Thranduil', 'Legolas']}
 buffs_dict = {"Buff Armor": 1000, "Sharpen Weapons": 1000, "Healing": 300}
 
 def battle(stage_func, fight_dict, team):
@@ -235,13 +235,185 @@ def training(team):
 
 def rescue(player):
     """
-    Small battle.
+    Rescue a powerful warrior who has been captured.
+
+    The rescued unit is selected from powerful_aligned_units based
+    on the player's nation/alignment.
+
+    The player must win a small battle to rescue them.
 
     Reward:
-    - Unique hero
-    - Elite troop
-    - Permanent ally
+    - Powerful hero or elite troop
+    - Permanent addition to the army
     """
+
+    print("\n" + "=" * 60)
+    print("                    RESCUE")
+    print("=" * 60)
+
+    # ---------------------------------------------------------
+    # Find possible allies based on the player's alignment
+    # ---------------------------------------------------------
+
+    allowed_factions = player.nation if player.nation else NEUTRAL
+
+    possible_allies = []
+
+    for faction in allowed_factions:
+        possible_allies.extend(
+            powerful_aligned_units.get(faction, [])
+        )
+
+    # Remove duplicates while preserving the list.
+    possible_allies = list(dict.fromkeys(possible_allies))
+
+    # If the player's nation has no special powerful units,
+    # fall back to all available powerful units.
+    if not possible_allies:
+        for faction_units in powerful_aligned_units.values():
+            possible_allies.extend(faction_units)
+
+        possible_allies = list(dict.fromkeys(possible_allies))
+
+    if not possible_allies:
+        print("There is nobody you can rescue.")
+        return
+
+    # Don't offer someone already in the army.
+    existing_names = {unit.name for unit in player.units}
+
+    possible_allies = [
+        name for name in possible_allies
+        if name not in existing_names
+    ]
+
+    if not possible_allies:
+        print("There are no suitable allies left to rescue.")
+        return
+
+    rescued_name = random.choice(possible_allies)
+    rescued = crereturn(rescued_name)
+
+    # ---------------------------------------------------------
+    # Build the rescue encounter
+    # ---------------------------------------------------------
+
+    print(
+        f"\nYour scouts discover that {rescued.name} "
+        "has been captured by the enemy."
+    )
+
+    print(
+        f'"Free me, and I will fight beside you."'
+    )
+
+    input("\nPress Enter to attempt the rescue...")
+
+    # Create a small enemy force.
+    #
+    # The enemy is based around the value of the creature being
+    # rescued, rather than being completely random.
+    target_value = cre_dict[rescued_name]["value"]
+
+    candidates = [
+        name for name in final_creatures_list
+        if abs(cre_dict[name]["value"] - target_value * 0.6) < target_value * 0.25
+    ]
+
+    if not candidates:
+        candidates = [
+            name for name in final_creatures_list
+            if name not in possible_allies
+        ]
+
+    enemy_name = random.choice(candidates)
+    enemy = crereturn(enemy_name)
+
+    # A rescue battle should be dangerous, but much smaller than
+    # a normal campaign battle.
+    enemy_count = random.randint(1, 3)
+
+    enemy_team = {
+        crereturn(enemy_name)
+        for _ in range(enemy_count)
+    }
+
+    print(
+        f"\n{rescued.name} is being guarded by "
+        f"{enemy_count} enemy warrior(s)."
+    )
+
+    input("Press Enter to begin the rescue battle...")
+
+    # ---------------------------------------------------------
+    # Battle
+    # ---------------------------------------------------------
+
+    player.units, remaining_enemy = battlesetup(
+        player.units,
+        0,
+        enemy_team,
+        0,
+        allowed=player.allowed_units,
+        xp=1.5,
+        narration=True,
+        nation=player.nation,
+        extended_stats=True,
+        team1_formation_bonus=player.formation,
+        total_team_army_bonus=True,
+    )
+
+    # ---------------------------------------------------------
+    # Rescue successful
+    # ---------------------------------------------------------
+
+    if not remaining_enemy:
+        print("\n" + "=" * 60)
+        print("                    RESCUE SUCCESSFUL")
+        print("=" * 60)
+
+        print(
+            f"\n{rescued.name} has been freed!"
+        )
+
+        print(
+            f'"You have my sword. I shall stand with your army."'
+        )
+
+        # Make the rescued warrior a permanent member of the army.
+        player.units.add(rescued)
+
+        print(
+            f"\n{rescued.name} has permanently joined your army."
+        )
+
+        # Small bonus reward.
+        reward = round(target_value * 0.05)
+        player.gold += reward
+
+        if reward:
+            print(f"You also receive {reward:,} gold.")
+
+    # ---------------------------------------------------------
+    # Rescue failed
+    # ---------------------------------------------------------
+
+    else:
+        print("\n" + "=" * 60)
+        print("                    RESCUE FAILED")
+        print("=" * 60)
+
+        print(
+            f"\nThe enemy escapes with {rescued.name} "
+            "before you can reach them."
+        )
+
+        # Small consolation reward for surviving the encounter.
+        reward = round(target_value * 0.01)
+        player.gold += reward
+
+        if reward:
+            print(f"You recover {reward:,} gold from the battlefield.")
 
 
 def forge(player):

@@ -5,6 +5,7 @@ from simwars.ui.team_ui import team_ui
 from simwars.combat.battle_stats import stats
 from simwars.model.team_functions import flanking, testudo, wedge, square, regular
 from simwars.ui.formation_ui import set_formations_ui
+from math import floor
 
 formation_dict = {
     "flanking": flanking,
@@ -18,6 +19,44 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict, pc=1
         for _y in range(cre_num[x]):
             team.add(Monster.from_dict(inherit(x, full_dict), x, player_controlled=pc))
     return team
+
+def build_team(total_value, composition, default_add=None, team_set=False):
+    """
+    Build an army worth approximately total_value.
+
+    composition:
+        {
+            "CreatureName": percentage,
+            ...
+        }
+
+    default_add:
+        Creature used to spend any remaining value.
+
+    team_set:
+        If True, return a set of creature objects instead of a dictionary.
+    """
+
+    team_dict = {}
+
+    for creature, percent in composition.items():
+        spend = floor(total_value * percent)
+        number = spend // cre_dict[creature]["value"]
+
+        if number > 0:
+            team_dict[creature] = number
+
+        total_value -= number * cre_dict[creature]["value"]
+
+    # Spend whatever remains on the default unit.
+    if default_add and total_value >= cre_dict[default_add]["value"]:
+        number = total_value // cre_dict[default_add]["value"]
+        team_dict[default_add] = team_dict.get(default_add, 0) + number
+
+    if team_set:
+        return teamadd(set(), team_dict)
+
+    return team_dict
 
 def plural(name:str):
     if "man" in name:

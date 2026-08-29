@@ -6,41 +6,14 @@ import json
 import copy
 import unicodedata
 from simwars.ui.abilities_ui import AbilityPicker
+from simwars.model.real_creatures import HEROES_LONG
 
 def remove_accents(text):
     normalized = unicodedata.normalize("NFKD", text)
     return "".join(c for c in normalized if not unicodedata.combining(c))
 
 LEVEL_UP_DEFAULTS = {}
-HEROES = [
-    "Húrin Thalion Lord of Dor-lómin",
-    "Túrin Turambar Lord of Dor-Cúarthol",
-    "Tuor Lord of the House of the Wing",
-    "Beleg Strongbow",
-    "King Fingolfin of the Noldor",
-    "Glorfindel Golden-Flower",
-    "Gil-galad",
-    "Durin the Deathless",
-    "Eorl the Young",
-    "Helm Hammerhand",
-    "Thorin Oakenshield",
-    "Witch-King of Angmar",
-    "Aragorn Telcontar",
-    "Legolas Greenleaf",
-    "King Thranduil of Mirkwood",
-    "Fangorn",
-    "Grond",
-    "Rog Lord of the House of the Hammer",
-    "Ecthelion Lord of the House of the Fountain",
-    "Duilin Lord of the House of the Swallow",
-    "Dáin Ironfoot",
-    "Ar-Pharazôn the Golden",
-    "Elendil the Tall",
-    "Gothmog Lieutenant of Morgul",
-    "Shelob Ungoliant-spawn",
-    "Beorn Skinchanger",
-    "Azog the Defiler"
-]
+
 with open(DATA_DIR / "names.json") as cre_file:
     names = json.load(cre_file)
 with open(DATA_DIR / "sirnames.json") as cre_file:
@@ -99,7 +72,6 @@ def level_ranged_unit(unit, print_text=True):
 
 
 def namer(unit, print_text=True):
-    global HEROES
     base_name = remove_accents(unit.base_name)
     if "Oliphaunt" in unit.name:
         unit.name = oliphaunt_advancement(unit)
@@ -138,7 +110,7 @@ def namer(unit, print_text=True):
 
         return
 
-    elif unit.level == 20 and unit.name not in HEROES:
+    elif unit.level == 20 and unit.name not in HEROES_LONG:
         old = unit.name
         unit.name = random.choice(names.get(remove_accents(unit.inherits), names["GENERIC_NAMES"]))
         unit.display_name = unit.display_name.replace(
@@ -146,7 +118,7 @@ def namer(unit, print_text=True):
         if print_text:
             print(f"{unit.base_name} has become {unit.display_name}")
 
-    if unit.level == 24 and unit.name not in HEROES:
+    if unit.level == 24 and unit.name not in HEROES_LONG:
         old = unit.name
         unit.name = unit.name + " " + random.choice(sirnames.get(base_name, sirnames["GENERIC_SURNAMES"]))
         unit.display_name = unit.display_name.replace(

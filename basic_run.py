@@ -9,7 +9,7 @@ from simwars.ui.team_ui import team_ui
 import os
 import pathlib
 from simwars.ui.campaign_screen import CampaignSetupScreen, CampaignConfig
-from simwars.campaign.campaign_functions import gamble, shrine
+from simwars.campaign.campaign_functions import gamble, shrine, rescue
 from simwars.campaign.player_team import PlayerTeam
 from campaign_types.draft_army import build_evil_team
 
@@ -67,11 +67,13 @@ from campaign_types.draft_army import build_evil_team
 
 
 team = PlayerTeam("campaign", set_army=False, give_ring=False)
-team.gold = 5000
+team.gold = 10000
 for x in range(4):
     shrine(team)
     gamble(team)
+    rescue(team)
 
+team.gold = 5000
 bad = build_evil_team(20000, team_set=True)
 team.units, _trash_ = team_ui(team.gold/2, current_team=team.units, new_try=True, audio_level=team.audio_level, give_titles=True)
 team.gold = team.gold/2

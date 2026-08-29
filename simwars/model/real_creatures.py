@@ -1,5 +1,8 @@
 import json
 from pathlib import Path
+
+
+
 if __name__ == "__main__":
     DATA_DIR = "../data/"
 else:
@@ -187,3 +190,69 @@ tier2_descriptions =  {
         "archery, agility, accuracy, and assassination."
     ),
 }
+
+HEROES_LONG = [
+    "Húrin Thalion Lord of Dor-lómin",
+    "Túrin Turambar Lord of Dor-Cúarthol",
+    "Tuor Lord of the House of the Wing",
+    "Beleg Strongbow",
+    "King Fingolfin of the Noldor",
+    "Glorfindel Golden-Flower",
+    "Gil-galad",
+    "Durin the Deathless",
+    "Eorl the Young",
+    "Helm Hammerhand",
+    "Thorin Oakenshield",
+    "Witch-King of Angmar",
+    "Aragorn Telcontar",
+    "Legolas Greenleaf",
+    "King Thranduil of Mirkwood",
+    "Fangorn",
+    "Grond",
+    "Rog Lord of the House of the Hammer",
+    "Ecthelion Lord of the House of the Fountain",
+    "Duilin Lord of the House of the Swallow",
+    "Dáin Ironfoot",
+    "Ar-Pharazôn the Golden",
+    "Elendil the Tall",
+    "Gothmog Lieutenant of Morgul",
+    "Shelob Ungoliant-spawn",
+    "Beorn Skinchanger",
+    "Azog the Defiler",
+    "Isildur"
+]
+
+HEROES_SHORT = [
+    "Húrin",
+    "Túrin",
+    "Tuor",
+    "Beleg",
+    "Fingolfin",
+    "Glorfindeler",
+    "Gil-galad",
+    "Durin",
+    "Eorl",
+    "Helm",
+    "Thorin",
+    "Witch-King",
+    "Aragorn",
+    "Legolas",
+    "Thranduil",
+    "Fangorn",
+    "Grond",
+    "Elrond",
+    "Boromir",
+    "Imrahil",
+    "Rog",
+    "Ecthelion",
+    "Duilin",
+    "Dain",
+    "Ar-Pharazon",
+    "Elendil",
+    "Gothmog",
+    "Shelob",
+    "Oliphaunt",
+    "Beorn",
+    "Azog",
+    "Isildur"
+]

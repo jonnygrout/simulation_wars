@@ -1,8 +1,7 @@
-def missing_synergies(unit_abilities, synergies)-> list[list[str]]:
+def missing_synergies(unit_abilities, synergies) -> list[list[str]]:
     """
     Returns synergies where the unit has EXACTLY ONE
     of the required abilities.
-
     """
 
     try:
@@ -15,20 +14,23 @@ def missing_synergies(unit_abilities, synergies)-> list[list[str]]:
     for synergy in synergies:
         abilities = list(synergy)
 
-        # count how many abilities the unit has
-        matches = sum(1 for ability in abilities if ability in owned)
+        matches = sum(
+            1 for ability in abilities
+            if ability in owned
+        )
 
-        # exactly one ability present
         if matches == 1:
             result.append(abilities)
 
     return result
 
-
 ABILITY_SYNERGIES = {
     # -----------------------------
     # BURST DAMAGE
     # -----------------------------
+    frozenset(("headhunter", "execute", "assassinate")): {
+        "assassination_mastery_bonus": 0.25,
+    },
     frozenset(("crit", "execute")): {
         "crit_multiplier_bonus": 0.15
     },
@@ -54,26 +56,32 @@ ABILITY_SYNERGIES = {
     # -----------------------------
     # CROWD CONTROL
     # -----------------------------
+    frozenset(("charge", "berserk", "revenge")): {
+        "rage_momentum_bonus": 0.2,
+    },
+    frozenset(("dread", "fear", "terror")): {
+        "ultra_fear": 0.2,
+    },
     frozenset(("stun", "fear")): {"control_chance_bonus": 0.08},
-    frozenset(("terror", "dread")): {"mass_control_bonus": 0.3},
+    frozenset(("terror", "dread")): {"mass_control_bonus": 0.2},
     frozenset(("slow", "cripple")): {"debuff_stack_bonus": 1},
     frozenset(("banner", "warcry")): {
-        "command_bonus": 1,
+        "command_bonus": 0.6,
     },
     frozenset(("heal_army", "warcry")): {
-        "inspire_bonus": 3,
+        "inspire_bonus": 2,
     },
     frozenset(("banner", "shieldwall")): {
-        "formation_defense_bonus": 1,
+        "formation_defense_bonus": 0.7,
     },
     frozenset(("banner", "fortify")): {
-        "discipline_bonus": 1,
+        "discipline_bonus": 0.7,
     },
     frozenset(("fear", "dread")): {
-        "terror_duration_bonus": 1,
+        "terror_duration_bonus": 0.7,
     },
     frozenset(("formation_break", "terror")): {
-        "rout_bonus": 2,
+        "rout_bonus": 1.5,
     },
     frozenset(("explode", "terror")): {
         "death_terror_bonus": 2,
@@ -84,6 +92,12 @@ ABILITY_SYNERGIES = {
     # -----------------------------
     # TANK / FRONTLINE
     # -----------------------------
+    frozenset(("block", "fortify", "shieldwall")): {
+        "immovable_bonus": 0.15,
+    },
+    frozenset(("unyielding", "regenerate", "reincarnate")): {
+        "undying_bonus": 0.25,
+    },
     frozenset(("block", "shieldwall")): {"block_bonus": 0.1},
     frozenset(("unyielding", "regenerate")): {"survival_heal_bonus": 1.5},
     frozenset(("thorns", "revenge")): {"revenge_power_bonus": 1},
@@ -110,6 +124,12 @@ ABILITY_SYNERGIES = {
     # -----------------------------
     # SUSTAIN / SNOWBALL
     # -----------------------------
+    frozenset(("formation_break", "shieldwall", "warcry", "banner")): {
+                "warlord": 0.1,
+            },
+    frozenset(("heal_army", "formation_break", "shieldwall", "warcry", "banner")): {
+            "master_warlord": 0.15,
+        },
     frozenset(("lifesteal", "crit")): {"lifesteal_multiplier_bonus": 0.1},
     frozenset(("lifesteal", "berserk")): {"berserk_heal_bonus": 1},
     frozenset(("soul_harvest", "regenerate")): {"kill_heal_bonus": 1},
@@ -118,9 +138,15 @@ ABILITY_SYNERGIES = {
     # -----------------------------
     # ELITE / DUELIST
     # -----------------------------
-    frozenset(("duelist", "headhunter")): {"elite_damage_bonus": 0.2},
-    frozenset(("duelist", "focus")): {"duelist_accuracy_bonus": 2},
-    frozenset(("hunter", "headhunter")): {"wounded_target_bonus": 0.15},
+    frozenset(("armor_break", "cripple", "slow")): {
+            "master_debuff": 1.5,
+        },
+    frozenset(("duelist", "focus", "headhunter")): {
+        "master_duelist_bonus": 0.2,
+    },
+    frozenset(("duelist", "headhunter")): {"elite_damage_bonus": 0.15},
+    frozenset(("duelist", "focus")): {"duelist_accuracy_bonus": 1.5},
+    frozenset(("hunter", "headhunter")): {"wounded_target_bonus": 0.1},
     # -----------------------------
     # DISRUPTION
     # -----------------------------

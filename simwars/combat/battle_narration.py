@@ -1,7 +1,7 @@
 from collections import Counter, defaultdict
 import random
 from simwars.model.monster import Monster
-from simwars.model.real_creatures import inherit, cre_dict
+from simwars.model.real_creatures import inherit, cre_dict, HEROES_LONG
 from simwars.paths import SOUND_DIR
 from simwars.sounds.sound_manager import play_file, current_file
 
@@ -19,42 +19,14 @@ def plural(name:str):
     return name
 
 last_kill_index = 0
-HEROES = [
-    "Húrin Thalion Lord of Dor-lómin",
-    "Túrin Turambar Lord of Dor-Cúarthol",
-    "Tuor Lord of the House of the Wing",
-    "Beleg Strongbow",
-    "King Fingolfin of the Noldor",
-    "Glorfindel Golden-Flower",
-    "Gil-galad",
-    "Durin the Deathless",
-    "Eorl the Young",
-    "Helm Hammerhand",
-    "Thorin Oakenshield",
-    "Witch-King of Angmar",
-    "Aragorn Telcontar",
-    "Legolas Greenleaf",
-    "King Thranduil of Mirkwood",
-    "Fangorn",
-    "Grond",
-    "Rog Lord of the House of the Hammer",
-    "Ecthelion Lord of the House of the Fountain",
-    "Duilin Lord of the House of the Swallow",
-    "Dáin Ironfoot",
-    "Ar-Pharazôn the Golden",
-    "Elendil the Tall",
-    "Gothmog Lieutenant of Morgul",
-    "Shelob Ungoliant-spawn",
-    "Beorn Skinchanger",
-    "Azog the Defiler"
-]
+
 
 def summarize_round(
     battle,
     team1,
     team2,
 ):
-    global last_kill_index, HEROES
+    global last_kill_index
     """
     Creates cinematic narration for a battle round.
 
@@ -213,7 +185,7 @@ def summarize_round(
     ]
 
     for dead in list(team1.dead) + list(team2.dead):
-        if any(k in dead.display_name for k in important_keywords+HEROES):
+        if any(k in dead.display_name for k in important_keywords+HEROES_LONG):
             killer = None
 
             for e in damage_events:

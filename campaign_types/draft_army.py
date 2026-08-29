@@ -4,9 +4,6 @@ from simwars.model.real_creatures import tier2, cre_dict
 from simwars.model.crea_asbly import battlesetup, teamadd
 from math import floor
 
-
-
-
 def build_evil_team(total_value, team_set=False):
     team_dict = {}
     default_add = "MordorOrcSword"

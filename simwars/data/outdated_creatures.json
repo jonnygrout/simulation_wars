@@ -611,6 +611,29 @@
             "swordsman"
         ]
     },
+    "Isildur": {
+        "aainherits": "Gondorian",
+        "name": "Isildur King of the Two Kingdoms",
+        "power": 18,
+        "attacks": 3,
+        "armor": 17,
+        "health": 55,
+        "abilities": {
+            "banner": 2,
+            "block": 2,
+            "fear": 1,
+            "revenge": 1,
+            "warcry": 2,
+            "formation_break": 2.5,
+            "chain_attack": 2,
+            "duelist": 2,
+            "execute": 2
+        },
+        "value": 5686,
+        "speed": 1.3,
+        "accuracy": 11,
+        "final": true
+    },
     "Boromir": {
         "aainherits": "Gondorian",
         "name": "Boromir Captain of the White Tower",
@@ -624,7 +647,8 @@
             "fear": 1,
             "revenge": 1,
             "shieldwall": 2,
-            "warcry": 3
+            "warcry": 2.5,
+            "unyielding": 1
         },
         "value": 5686,
         "speed": 1.3,
@@ -2242,7 +2266,7 @@
             "revenge": 2,
             "dread": 0.7
         },
-        "value": 298615,
+        "value": 93268,
         "accuracy": 10,
         "final": true
     },

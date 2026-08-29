@@ -57,11 +57,12 @@
   },
 
   "Gondorian": {
+    "Isildur": 2.4,
     "Trebuchet": 1.0,
     "GondorianCitadelGuard": 1.4,
     "SwanKnight": 1.6,
-    "Boromir": 2.3,
-    "Imrahil": 2.1
+    "Boromir": 2.2,
+    "Imrahil": 2
   },
 
   "HighElf": {

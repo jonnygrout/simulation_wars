@@ -65,12 +65,12 @@ formation_explanations = {"flanking": "Both armies are forced to engage with mor
 
 def flanking(team):
     print("Your army will now engage with the enemy more.")
-    return 1.2
+    return 1.3
 
 def testudo(team):
     print("Your army now will be resistant to ranged attack.")
     for x in team:
-        if x.ranged is False and random.random() < 0.6:
+        if x.ranged is False:
             x.add_ability("deflect", 1)
             x.ability_changes["formation"]["deflect"] += 1
     return 0.95
@@ -86,7 +86,7 @@ def wedge(team):
 def square(team):
     print("Your army is more armored, and will engage with the enemy less.")
     for x in team:
-        if random.random() < 0.5:
+        if random.random() < 0.6:
             x.stat_changes["formation"]["armor"] += 1
             x.armor += 1
     return 0.75

@@ -4,7 +4,7 @@ from simwars.model.ability_progression import get_synergy_bonus
 from simwars.model.levels import level_up
 import unicodedata
 from collections import defaultdict
-from simwars.model.real_creatures import cre_dict
+from simwars.model.real_creatures import cre_dict, HEROES_SHORT
 from simwars.campaign.items import item_list
 from simwars.data.ability_info import ALL_ABILITIES
 
@@ -43,39 +43,6 @@ CROSSBOWMAN = ["crossbow"]
 ARCHER = ["bow", "archer", "yeoman"]
 SHIELD = ["shield"]
 SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor', "stone"]
-HEROES = [
-    "Húrin",
-    "Túrin",
-    "Tuor"
-    "Beleg",
-    "Fingolfin",
-    "Glorfindeler",
-    "Gil-galad",
-    "Durin",
-    "Eorl",
-    "Helm",
-    "Thorin",
-    "Witch-King",
-    "Aragorn",
-    "Legolas",
-    "Thranduil",
-    "Fangorn",
-    "Grond",
-    "Elrond",
-    "Boromir",
-    "Imrahil",
-    "Rog",
-    "Ecthelion",
-    "Duilin",
-    "Dain",
-    "Ar-Pharazon",
-    "Elendil",
-    "Gothmog",
-    "Shelob",
-    "Oliphaunt",
-    "Beorn",
-    "Azog"
-]
 
 title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Lucky": " (L)", " The Masterful": " (M)",
                " The Deadly": " (D)", " The Thorned": " (T)", " The Dread": " (D)"}
@@ -169,7 +136,7 @@ def tagger(unit):
             unit.tags.add("commander")
         if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits, "Monster")]["value"]*1.85) and unit.value > 120:
             unit.tags.add("elite")
-        if unit.is_hero or any(word in unit.base_name for word in HEROES):
+        if unit.is_hero or any(word in unit.base_name for word in HEROES_SHORT):
             unit.tags.add("hero")
         if any(word in name for word in SIEGE):
             unit.tags.add("siege")

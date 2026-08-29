@@ -5,6 +5,7 @@ import simwars.model.crea_asbly as ca
 from simwars.model.team_functions import flanking, testudo, wedge, square
 from simwars.campaign.player_team import PlayerTeam
 from simwars.sounds.sound_manager import background
+from simwars.campaign.items import region_items
 
 
 def campaign():
@@ -67,61 +68,6 @@ region_order = [
     (10, "Mordor"),
 ]
 
-region_items = {
-    "Goblin town": [
-        "Glamdring",
-        "The One Ring",
-    ],
-
-    "Harad": [
-        "Black Serpent Standard"
-    ],
-
-    "Mirkwood": [
-        "Nenya",
-        "The One Ring",
-    ],
-
-    "Isengard": [
-        "Horn of the Mark",  # captured from Rohan
-        "The Morgul Blade",   # servants of Sauron frequently allied with Saruman
-    ],
-
-    "Rohan": [
-        "Horn of the Mark",
-        "The Dragon-helm of Dor-lomin",
-    ],
-
-    "Gondor": [
-        "Anduril",
-        "The Banner of Elendil",
-        "White Tree Sapling",
-        "The Morgul Blade",
-    ],
-
-    "Khazad-dum": [
-        "The Axe of Durin",
-        "Glamdring",
-    ],
-
-    "Numenor": [
-        "Anduril",
-        "The Banner of Elendil",
-        "White Tree Sapling",
-        "Nenya",
-    ],
-
-    "Gondolin": [
-        "Glamdring",
-        "The Dragon-helm of Dor-lomin",
-        "Nenya",
-    ],
-
-    "Mordor": [
-        "The One Ring",
-        "The Morgul Blade",
-    ],
-}
 regiondict = {
     1: gs.Goblin_Town,
     2: gs.Harad,
@@ -164,7 +110,7 @@ if play_type == 1:
         team = PlayerTeam("campaign", set_army=False, give_ring=False)
         region_name = next(name for number, name in region_order if number == region)
         background(region_name)
-        team.start_region(gs.gamestages[next(x[1] for x in region_order if x[0] == region)]["forbidden"])
+        team.start_region(region_name, gs.gamestages[next(x[1] for x in region_order if x[0] == region)]["forbidden"])
         region_data = regiondict[region]()
         # starting money is not balenced
         team.units, gold = ca.team_ui(80000 * region, tier2, team.units, team.nation)

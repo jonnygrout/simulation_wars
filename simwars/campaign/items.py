@@ -14,30 +14,42 @@ ITEM_PREFIXES = {
     "Horn of the Mark": "horn_of_the_mark",
     "White Tree Sapling": "white_tree",
     "Black Serpent Standard": "black_serpent_standard",
+    "Gurthang": "gurthang",
+    "Dwarven Ring": "dwarven_ring",
+    "Lorien Cloak": "lorien_cloak",
+    "Shadowfax": "shadowfax",
+    "Staff of Saruman": "staff_of_saruman",
 }
 region_items = {
     "Goblin town": [
         "Glamdring",
         "The One Ring",
+        "Dwarven Ring"
     ],
 
     "Harad": [
-        "Black Serpent Standard"
+        "Black Serpent Standard",
+        "Gurthang"
     ],
 
     "Mirkwood": [
         "Nenya",
         "The One Ring",
+        "Lorien Cloak"
     ],
 
     "Isengard": [
         "Horn of the Mark",  # captured from Rohan
         "The Morgul Blade",   # servants of Sauron frequently allied with Saruman
+        "Staff of Saruman",
+        "Shadowfax"
     ],
 
     "Rohan": [
         "Horn of the Mark",
         "The Dragon-helm of Dor-lomin",
+        "Shadowfax",
+        "Staff of Saruman",
     ],
 
     "Gondor": [
@@ -45,11 +57,15 @@ region_items = {
         "The Banner of Elendil",
         "White Tree Sapling",
         "The Morgul Blade",
+        "Shadowfax",
+        "Staff of Saruman",
+        "Gurthang"
     ],
 
     "Khazad-dum": [
         "The Axe of Durin",
         "Glamdring",
+        "Dwarven Ring"
     ],
 
     "Numenor": [
@@ -57,17 +73,21 @@ region_items = {
         "The Banner of Elendil",
         "White Tree Sapling",
         "Nenya",
+        "Gurthang"
     ],
 
     "Gondolin": [
         "Glamdring",
         "The Dragon-helm of Dor-lomin",
         "Nenya",
+        "Gurthang",
+        "Lorien Cloak"
     ],
 
     "Mordor": [
         "The One Ring",
         "The Morgul Blade",
+        "Staff of Saruman"
     ],
 }
 
@@ -93,6 +113,71 @@ def morgul_blade_other_powers(team, stage):
 
 
 
+def staff_of_saruman_buff_user(user):
+    user.max_power *= 1.05
+    user.add_ability("Saruman_voice_of_saruman", 2)
+
+def staff_of_saruman_buff_army(team):
+    for unit in team.units:
+        if random.random() < 0.3:
+            unit.add_ability("fear", 1)
+            unit.ability_changes["Staff of Saruman"]["fear"] += 1
+
+def staff_of_saruman_other_powers(team, stage):
+    # Saruman's armies are highly organized and aggressively deployed.
+    team.keep_elite_ratio = min(
+        1,
+        team.keep_elite_ratio + 0.03,
+    )
+    team.tension_multiplier -= 0.03
+
+
+
+def shadowfax_buff_user(user):
+    user.max_power *= 1.2
+    user.max_accuracy *= 1.1
+    user.max_health *= 1.2
+
+    user.add_ability("charge", 3)
+    user.add_ability("disengage", 1)
+    user.add_ability("formation_break", 1)
+
+def shadowfax_buff_army(team):
+    for unit in team.units:
+        if "heavy cavalry" in unit.tags or "cavalry" in unit.tags:
+            unit.stat_changes["shadowfax"]["accuracy"] += 1
+            unit.accuracy += 1
+            unit.stat_changes["shadowfax"]["power"] += 2
+            unit.power += 1
+
+
+
+def lorien_cloak_buff_user(user):
+    user.add_ability("disengage", 2)
+    user.add_ability("dodge", 2)
+    user.max_accuracy += 2
+
+
+
+def gurthang_buff_user(user):
+    level = user.level
+    if user.top_inherits == "Westron Man":
+        level += 1.5
+    user.add_ability("Turin_Blacksword", level)
+    user.add_ability("execute", 1.5)
+
+
+
+def dwarven_ring_buff_user(user):
+    user.max_armor *= 1.1
+    user.max_power *= 1.1
+    user.add_ability("revenge", 2)
+
+def dwarven_ring_other_powers(team, stage):
+    team.gold *= 1.5
+
+
+
 def horn_of_the_mark_buff_user(user):
     user.add_ability("warcry", 2)
 
@@ -103,7 +188,7 @@ def horn_of_the_mark_buff_army(team):
             unit.add_ability("charge", 1.5)
 
 def horn_of_the_mark_other_powers(team, stage):
-    team.keep_chaff_ratio += 0.05
+    team.keep_chaff_ratio += 0.03
 
 
 
@@ -116,7 +201,7 @@ def white_tree_buff_army(team):
 
 def white_tree_other_powers(team, stage):
     for unit in team.units:
-        unit.health = min(unit.max_health, unit.health + 2)
+        unit.health = min(unit.max_health, unit.health + 1)
 
 
 
@@ -149,7 +234,7 @@ def black_serpent_standard_buff_army(team):
         unit.ability_changes["Black Serpent Standard"]["fear"] += 1
 
 def black_serpent_standard_other_powers(team, stage):
-    team.tension_multiplier *= 1.15
+    team.tension_multiplier += 0.05
 
 
 
@@ -162,8 +247,6 @@ def dragon_helm_buff_user(user):
 
 def dragon_helm_buff_army(team):
     abilifier(team.units, "focus", 0.5, "The Dragon-helm of Dor-lomin")
-
-def dragon_helm_other_powers(team, stage):
     for unit in team.units:
         if unit.ranged is False:
             unit.stat_changes["The Dragon-helm of Dor-lomin"]["armor"] += 1
@@ -222,6 +305,22 @@ def anduril_buff_army(team):
 
 def anduril_other_powers(team, stage):
     team.keep_elite_ratio = min(1, team.keep_elite_ratio + 0.05)
+
+
+
+def nenya_buff_user(user):
+    user.add_ability("regenerate", 1)
+    user.add_ability("reincarnate", 2)
+    user.add_ability("heal_army", 1)
+    user.add_ability("inspire", 2)
+    user.resist.append("necrotic")
+
+def nenya_buff_army(team):
+    team.keep_elite_ratio = 1
+    team.keep_chaff_ratio = 0.7
+
+def nenya_other_powers(team, stage):
+    team.tension_multiplier *= 0.7
 
 
 
@@ -327,19 +426,7 @@ def abilifier(team, ability, value, orgin="The One Ring", temperary=False):
         if not temperary:
             x.ability_changes[orgin][ability] += value
 
-def nenya_buff_user(user):
-    user.add_ability("regenerate", 1)
-    user.add_ability("reincarnate", 2)
-    user.add_ability("heal_army", 1)
-    user.add_ability("inspire", 2)
-    user.resist.append("necrotic")
 
-def nenya_buff_army(team):
-    team.keep_elite_ratio = 1
-    team.keep_chaff_ratio = 0.7
-
-def nenya_other_powers(team, stage):
-    team.tension_multiplier *= 0.6
 
 def none_buff_user(user):
     pass

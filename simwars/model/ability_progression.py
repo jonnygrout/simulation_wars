@@ -95,11 +95,14 @@ def get_synergy_bonus(unit):
 
     abilities = unit._abilities
 
-    for pair in combinations(abilities, 2):
-        effect = ABILITY_SYNERGIES.get(frozenset(pair))
+    # Check every possible combination of 2 or more abilities.
+    for synergy_size in range(2, len(abilities) + 1):
+        for combination in combinations(abilities, synergy_size):
 
-        if effect:
-            for k, v in effect.items():
-                bonuses[k] += v
+            effect = ABILITY_SYNERGIES.get(frozenset(combination))
+
+            if effect:
+                for key, value in effect.items():
+                    bonuses[key] += value
 
     return bonuses
