@@ -322,13 +322,18 @@ def add_event(round_logs, rond, text):
     round_logs[rond].append(text)
 
 def random_event(team1, team2):
+    # 0.5% chance
+    if random.random() < 0.005:
+        input("You find buried treasure!")
+        team1.gold += random.randint(5000, 30000)
+        
     # 0.3% chance
     if random.random() < 0.003 and any(unit.inherits == "MountainDwarf" for unit in team1.units):
         accendant_dwarf = random.choice([unit for unit in team1.units if unit.inherits == "MountainDwarf"])
         input(f"{accendant_dwarf.display_name} has become Durin the Deathless")
         accendant_dwarf.name = "Durin the Deathless"
         accendant_dwarf.base_name = "Durin the Deathless"
-        accendant_dwarf.display = "Durin the Deathless the ascended"
+        accendant_dwarf.display = "Durin the Deathless the Ascended"
         accendant_dwarf.id = "Durin"
         accendant_dwarf.max_health *= 3
         accendant_dwarf.max_armor *= 1.3
@@ -338,7 +343,20 @@ def random_event(team1, team2):
         for x in abilities:
             accendant_dwarf.add_ability(x)
         accendant_dwarf.unique_abilities["Durin_dwarf_king"] = 3
-        play_file(SOUND_DIR / "abilities/Durin_wakes.wav", no_overlap=True)
+        play_file(SOUND_DIR / "abilities/Durin_wakes.wav")
+
+    # 0.3% chance
+    if random.random() < 0.003 and any(unit.inherits == "Eldar" for unit in team1.units):
+        accendant_elf = random.choice([unit for unit in team1.units if unit.inherits == "Eldar"])
+        input(f"{accendant_elf.display_name} has been blessed by Manwe with great power")
+        accendant_elf.display += "Blessed by Manwe"
+        accendant_elf.max_health *= 1.3
+        accendant_elf.max_attacks += 1
+        accendant_elf.xp_multiplier *= 1.3
+        abilities = ["reincarnate", "dodge", "double_strike", "execute", "regenerate"]
+        for x in abilities:
+            accendant_elf.add_ability(x)
+        accendant_elf.unique_abilities["Fingolfin_eldar_king"] = 3
 
     # 0.3% chance
     elif random.random() < 0.003:
@@ -368,3 +386,18 @@ def random_event(team1, team2):
 
     elif random.random() < 0.01 and any(unit.top_inherits == "Dwarf" for unit in team1.units|team2.units) and any(unit.top_inherits == "Elf" for unit in team1.units|team2.units):
         input("An elf corrected a dwarf's pronunciation.")
+
+    elif random.random() < 0.01 and any(unit.top_inherits == "Dwarf" for unit in team1.units) and any(unit.top_inherits in ["Westron Man", "Southrons"] for unit in team2.units):
+        target = random.choice([x for x in team2.units if x.top_inherits in ["Westron Man", "Southrons"]])
+        shooter = random.choice([x for x in team1.units if x.top_inherits == "Dwarf"])
+        input(f"{shooter.display_name} has a grivence against {target.display_name}, and has decided to settle it the simple way.")
+        team2.units.remove(target)
+        team2.dead.add(target)
+        team2.frontline.discard(target)
+        shooter.kills += 1
+        gained_levels = random.randint(1, 6)
+        for x in range(gained_levels):
+            shooter.gain_xp(shooter.xp_to_next, 1)
+        shooter.power *= 1.2
+        shooter.display_name += "The Bombastic"
+        play_file(SOUND_DIR / "Gimli'sRevenge.wav")

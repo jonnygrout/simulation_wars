@@ -310,7 +310,7 @@ class Monster:
 
         while self.xp >= self.xp_to_next():
             self.xp -= self.xp_to_next()
-            level_up(self, num_unit, True if num_unit < 500 else False)
+            level_up(self, num_unit, num_unit < 500)
             tagger(self)
             self.level_value += self.value / 10 + 20 if self.level % 4 != 0 else self.value / 8 + 40
 
