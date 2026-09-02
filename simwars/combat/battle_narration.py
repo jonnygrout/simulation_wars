@@ -387,7 +387,7 @@ def random_event(team1, team2):
     elif random.random() < 0.01 and any(unit.top_inherits == "Dwarf" for unit in team1.units|team2.units) and any(unit.top_inherits == "Elf" for unit in team1.units|team2.units):
         input("An elf corrected a dwarf's pronunciation.")
 
-    elif random.random() < 0.01 and any(unit.top_inherits == "Dwarf" for unit in team1.units) and any(unit.top_inherits in ["Westron Man", "Southrons"] for unit in team2.units):
+    elif random.random() < 0.007 and any(unit.top_inherits == "Dwarf" for unit in team1.units) and any(unit.top_inherits in ["Westron Man", "Southrons"] for unit in team2.units):
         target = random.choice([x for x in team2.units if x.top_inherits in ["Westron Man", "Southrons"]])
         shooter = random.choice([x for x in team1.units if x.top_inherits == "Dwarf"])
         input(f"{shooter.display_name} has a grivence against {target.display_name}, and has decided to settle it the simple way.")
@@ -395,9 +395,13 @@ def random_event(team1, team2):
         team2.dead.add(target)
         team2.frontline.discard(target)
         shooter.kills += 1
+        shooter.xp_multiplier += 0.2
         gained_levels = random.randint(1, 6)
         for x in range(gained_levels):
-            shooter.gain_xp(shooter.xp_to_next, 1)
-        shooter.power *= 1.2
-        shooter.display_name += "The Bombastic"
+            shooter.gain_xp(shooter.xp_to_next(), 1)
+        shooter.power *= 1.3
+        shooter.add_ability("pierce", 2, ignore_max=True)
+        shooter.add_ability("execute", 1.5, ignore_max=True)
+        if "Bombastic" not in shooter.display_name:
+            shooter.display_name += " The Bombastic"
         play_file(SOUND_DIR / "Gimli'sRevenge.wav")

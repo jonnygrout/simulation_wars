@@ -1,17 +1,17 @@
 import json
 from pathlib import Path
-
-
-
-if __name__ == "__main__":
-    DATA_DIR = "../data/"
-else:
+if __name__ != "__main__":
     from simwars.paths import DATA_DIR
 import sys
 
 
-with open(DATA_DIR / "creatures.json") as cre_file:
-    cre_dict = json.load(cre_file)
+if __name__ != "__main__":
+    with open(DATA_DIR / "creatures.json") as cre_file:
+        cre_dict = json.load(cre_file)
+
+else:
+    with open("../data/creatures.json") as cre_file:
+            cre_dict = json.load(cre_file)
 
 
 def inherit(creature: str, data: dict[str, dict]) -> dict:
