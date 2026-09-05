@@ -65,8 +65,8 @@ def give_titles(unit):
         unit.display_name += " The Masterful"
 
     if random.random() < 0.03:
-        unit.add_ability("dodge", 3)
-        unit.add_ability("disengage", 3)
+        unit.add_ability("dodge", 3.5)
+        unit.add_ability("disengage", 3.5)
         unit.health *= 1.2
         unit.display_name += " The Lucky"
 
@@ -74,18 +74,19 @@ def give_titles(unit):
         unit.add_ability("revenge", 2)
         unit.add_ability("fortify", 2)
         unit.add_ability("deflect", 2)
-        unit.armor *= 1.2
+        unit.armor *= 1.3
         unit.display_name += " The Grim"
 
     if random.random() < 0.01:
-        unit.add_ability("splash", 1)
-        unit.power *= 1.2
-        unit.health *= 1.2
+        unit.add_ability("splash", 1.5)
+        unit.power *= 1.3
+        unit.health *= 1.5
         unit.display_name += " The Giant"
 
     if random.random() < 0.025:
         unit.power *= 1.15
         unit.add_ability("crit", 3)
+        unit.add_ability("charge", 1)
         unit.display_name += " The Deadly"
 
     if random.random() < 0.015:
@@ -95,8 +96,8 @@ def give_titles(unit):
 
     if random.random() < 0.008:
         unit.add_ability("fear", 2)
-        unit.add_ability("dread", 1)
-        unit.add_ability("terror", 2)
+        unit.add_ability("dread", 1.5)
+        unit.add_ability("terror", 3)
         unit.health *= 1.15
         unit.display_name += " The Dread"
 

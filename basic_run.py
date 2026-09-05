@@ -15,11 +15,11 @@ from campaign_types.draft_army import build_evil_team
 
 print(final_creatures_list)
 
-# team1 = teamadd(set(), {'UrukHaiSpear': 20, 'UrukHaiCrossbow': 10})
-# team2 = teamadd(set(), {'UrukHaiSpear': 20, 'UrukHaiCrossbow': 10})
+team1 = teamadd(set(), {'UrukHaiSpear': 10, 'UrukHaiCrossbow': 5}, pc=2)
+team2 = teamadd(set(), {'UrukHaiSpear': 10, 'UrukHaiCrossbow': 5}, pc=2)
 
 # team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
-# battlesetup(team1, 0, team2, 0, pause=True, narration=False, extended_stats=True, sleep=0.5, plot=True, immediate_show=True, titles=True)
+battlesetup(team1, 0, team2, 0, pause=True, narration=False, extended_stats=True, sleep=0.5, plot=True, immediate_show=True, titles=True)
 
 # finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 # final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}

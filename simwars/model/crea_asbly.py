@@ -15,6 +15,7 @@ formation_dict = {
 }
 
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict, pc=1) -> set[Monster]:
+    '''pc = 0 means all monster are the same, pc = 1 means stat randomization, pc=2 means chance of titles'''
     for x in cre_num:
         for _y in range(cre_num[x]):
             team.add(Monster.from_dict(inherit(x, full_dict), x, player_controlled=pc))
