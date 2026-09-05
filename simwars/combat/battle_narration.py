@@ -293,7 +293,6 @@ def build_narrative(round_logs, total_rounds):
         normal = [x for x in events if x not in deaths and x not in abilities]
 
         chosen = []
-
         chosen.extend(deaths[:2])
         chosen.extend(abilities[:2])
 
@@ -322,12 +321,8 @@ def add_event(round_logs, rond, text):
     round_logs[rond].append(text)
 
 def random_event(team1, team2):
-    # 0.5% chance
-    if random.random() < 0.005:
-        input("You find buried treasure!")
-        team1.gold += random.randint(5000, 30000)
         
-    # 0.3% chance
+    # 0.03% chance
     if random.random() < 0.003 and any(unit.inherits == "MountainDwarf" for unit in team1.units):
         accendant_dwarf = random.choice([unit for unit in team1.units if unit.inherits == "MountainDwarf"])
         input(f"{accendant_dwarf.display_name} has become Durin the Deathless")
@@ -345,11 +340,11 @@ def random_event(team1, team2):
         accendant_dwarf.unique_abilities["Durin_dwarf_king"] = 3
         play_file(SOUND_DIR / "abilities/Durin_wakes.wav")
 
-    # 0.3% chance
+    # 0.03% chance
     if random.random() < 0.003 and any(unit.inherits == "Eldar" for unit in team1.units):
         accendant_elf = random.choice([unit for unit in team1.units if unit.inherits == "Eldar"])
-        input(f"{accendant_elf.display_name} has been blessed by Manwe with great power")
-        accendant_elf.display += "Blessed by Manwe"
+        input(f"{accendant_elf.display_name} has been blessed by Manwë with great power")
+        accendant_elf.display += "Blessed by Manwë"
         accendant_elf.max_health *= 1.3
         accendant_elf.max_attacks += 1
         accendant_elf.xp_multiplier *= 1.3
@@ -358,13 +353,13 @@ def random_event(team1, team2):
             accendant_elf.add_ability(x)
         accendant_elf.unique_abilities["Fingolfin_eldar_king"] = 3
 
-    # 0.3% chance
+    # 0.03% chance
     elif random.random() < 0.003:
         input("The Eagles are comming! the Eagles are comming!")
         team1.units = teamadd(team1.units, {"GreatEagle": 15})
         play_file(SOUND_DIR / "abilities/Eagles.wav", no_overlap=True)
 
-    # 0.3% chance
+    # 0.03% chance
     elif random.random() < 0.003 and team1.dead:
         chosen = random.choice(list(team1.dead))
         input(f"{chosen.display_name} was favored by the Valar and returned to Middle Earth!")
@@ -380,13 +375,14 @@ def random_event(team1, team2):
         team1.dead.remove(chosen)
         team1.units.add(chosen)
 
-    # 1% chance
-    elif random.random() < 0.001:
+    # 0.1% chance
+    elif random.random() < 0.01:
         input("Somewhere, Tom Bombadil is laughing.")
 
     elif random.random() < 0.01 and any(unit.top_inherits == "Dwarf" for unit in team1.units|team2.units) and any(unit.top_inherits == "Elf" for unit in team1.units|team2.units):
         input("An elf corrected a dwarf's pronunciation.")
 
+    # 0.07% chance
     elif random.random() < 0.007 and any(unit.top_inherits == "Dwarf" for unit in team1.units) and any(unit.top_inherits in ["Westron Man", "Southrons"] for unit in team2.units):
         target = random.choice([x for x in team2.units if x.top_inherits in ["Westron Man", "Southrons"]])
         shooter = random.choice([x for x in team1.units if x.top_inherits == "Dwarf"])

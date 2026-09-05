@@ -419,10 +419,19 @@ def charge(ctx:CombatContext):
 
 @on_hit("self_destruct")
 def self_destruct(ctx:CombatContext):
-    attacker, _target, self_destruct_level = setup_ability(ctx, "self_destruct")
+    attacker, target, self_destruct_level = setup_ability(ctx, "self_destruct")
     attacker.health = 0
+    ctx.friendly_team.remove(attacker)
+    ctx.friendly_front.remove(attacker)
     ctx.friendly_dead.add(attacker)
-    ctx.value *= self_destruct_level/1.8
+    ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
+        target,
+        attacker,
+        ctx.tar_team,
+        ctx.atk_team,
+        ctx.battle
+    )
+    ctx.value += ctx.value * self_destruct_level * 0.5
 
 @on_hit("hunter")
 def hunter_attack(ctx:CombatContext):
@@ -1372,7 +1381,7 @@ def Dain_formation_head(ctx:CombatContext):
     add_event(
                 ctx.round_logs,
                 ctx.round,
-                f"{dain.display_name} fortified his {dain.formation_id[0].replace("_", "")}!!",
+                f"{dain.display_name} fortified his {dain.formation_id[0].replace("_", " ")}!!",
             )
     
 @on_turn_start("Hurin_last_stand")

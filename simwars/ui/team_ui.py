@@ -583,9 +583,9 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 with Vertical():
                     Troops = Tree("Troops", id="Troops")
                     nation_race = []
-                    if "Bombadil" in tier2 and random.random() < 0.8:
+                    if "Bombadil" in tier2 and random.random() < 0.85:
                         tier2.remove("Bombadil")
-                    if random.random() < 0.02:
+                    if random.random() < 0.03:
                         tier2.append("Bombadil")
                     for x in tier2:
                         tier_can_show = [w for w in cre_dict if cre_dict[w]["aainherits"] == x and (w not in forbidden_units and cre_dict[w]["aainherits"] not in forbidden_units)]
