@@ -1006,7 +1006,7 @@ def Eorl_rohan_king(ctx:CombatContext):
             if random.random() < Eorl_rohan_king_level/5:
                 unit.add_ability("charge", 1, temporary=True)
             count += 1
-    if random.random() < 0.6 and "Eorlingas" not in current_file.name:
+    if random.random() < 0.7 and "Eorlingas" not in current_file.name:
         play_file(SOUND_DIR / "abilities/Forth_Eorlingas.wav", no_overlap=True)
     add_event(
                 ctx.round_logs,
@@ -1022,8 +1022,8 @@ def Boromir_last_stand(ctx:CombatContext):
         boromir.accuracy += 1
         if Boromir_last_stand_level > 2:
             boromir.attacks += 1
-        if random.random() < 0.7 and "horn_of_gondor" not in current_file.name:
-                play_file(SOUND_DIR / "abilities/horn_of_gondor.wav", no_overlap=True)
+        if random.random() < 0.7 and "Horn_of_Gondor" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Horn_of_Gondor.wav", no_overlap=True)
         add_event(
                     ctx.round_logs,
                     ctx.round,
