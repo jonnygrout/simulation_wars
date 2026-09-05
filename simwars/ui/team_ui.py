@@ -117,7 +117,7 @@ def team_ui(
             "Hobbits": "#72d673",          # fresh meadow green
             "HaradrimMumakil": "#bdb1a0",  # sun-bleached tan
         }
-
+        FACTION_COLORS["Bombadil"] = random.choice(["#FFD700", "#FFEA00", "#00D2FF", "#FF3D00"])
         
         FADED_FACTION_COLORS = {
             k: emphasize(v, amount=0.1, saturation=0)
@@ -583,6 +583,10 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 with Vertical():
                     Troops = Tree("Troops", id="Troops")
                     nation_race = []
+                    if "Bombadil" in tier2 and random.random() < 0.8:
+                        tier2.remove("Bombadil")
+                    if random.random() < 0.02:
+                        tier2.append("Bombadil")
                     for x in tier2:
                         tier_can_show = [w for w in cre_dict if cre_dict[w]["aainherits"] == x and (w not in forbidden_units and cre_dict[w]["aainherits"] not in forbidden_units)]
                         if only_affordable:

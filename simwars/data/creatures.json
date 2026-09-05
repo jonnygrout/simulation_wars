@@ -2212,6 +2212,23 @@
         "accuracy": 8,
         "final": true
     },
+    "Bombadil": {
+        "aainherits": "Monster",
+        "name": "Bombadil",
+        "final": false
+    },
+    "TomBombadil": {
+        "aainherits": "Bombadil",
+        "name": "Tom Bombadil",
+        "armor": 8,
+        "health": 22,
+        "value": 1600,
+        "accuracy": 16,
+        "power": 5,
+        "abilities":{"regenerate":2, "reincarnate":1, "heal_army":2.5, "heal_elite":3.5,
+    "fear":3, "dodge":4, "disengage":3},
+        "final": true
+    },
     "Orc": {
         "aainherits": "Monster",
         "name": "Orcs",

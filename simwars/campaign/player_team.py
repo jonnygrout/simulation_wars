@@ -451,9 +451,27 @@ class PlayerTeam:
 
         if any(True for unit in self.units if unit.id == "Ghan-buri-Ghan"):
             for tier in self.tier_access:
-                self.tier_access[tier] += 0.1
+                self.tier_access[tier] += 0.05
             for unit in self.units:
-                if unit.xp_multiplier < 1.3:
+                if unit.xp_multiplier < 1.2:
+                    unit.xp_multiplier += 0.07
+            if any(unit.is_hero for unit in self.units):
+                self.hero = next(iter(unit for unit in self.units if unit.is_hero))
+                self.hero.xp_multiplier += 0.05
+                if self.hero.health < self.hero.max_health:
+                    self.hero.health = min(self.hero.health+3, self.hero.max_health)
+            elif any("hero" in unit.tags for unit in self.units):
+                hero = next(iter(sorted(self.units, key=lambda x: x.level_value)))
+                hero.xp_multiplier += 0.02
+                if hero.health < hero.max_health:
+                    hero.health = min(hero.health+1, hero.max_health)
+            
+
+        if any(unit.id == "TomBombadil" for unit in self.units):
+            for tier in self.tier_access:
+                self.tier_access[tier] += 0.12
+            for unit in self.units:
+                if unit.xp_multiplier < 1.4:
                     unit.xp_multiplier += 0.1
             if any(unit.is_hero for unit in self.units):
                 self.hero = next(iter(unit for unit in self.units if unit.is_hero))
@@ -462,18 +480,17 @@ class PlayerTeam:
                     self.hero.health = min(self.hero.health+5, self.hero.max_health)
             elif any("hero" in unit.tags for unit in self.units):
                 hero = next(iter(sorted(self.units, key=lambda x: x.level_value)))
-                hero.xp_multiplier += 0.05
+                hero.xp_multiplier += 0.07
+                hero.max_health += 1
                 if hero.health < hero.max_health:
                     hero.health = min(hero.health+3, hero.max_health)
             if any("Oliphaunt" in unit.name for unit in self.units):
                 oliphaunt = next(iter(unit for unit in self.units if "Oliphaunt" in unit.name))
-                oliphaunt.xp_multiplier += 0.05
+                oliphaunt.xp_multiplier += 0.07
+                oliphaunt.max_power += 1
+                oliphaunt.max_health += 2
                 if oliphaunt.health < oliphaunt.max_health:
                     oliphaunt.health = min(oliphaunt.health+5, oliphaunt.max_health)
-                oliphaunt.max_power += 1
-                oliphaunt.max_health += 1
-            self.gold = round(self.gold*1.1)
-            self.invested = round(self.invested*1.3)
 
     def random_event(self, number_of_events=1, better_ones=False):
         for event_num in range(number_of_events):

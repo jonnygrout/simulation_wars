@@ -1060,6 +1060,26 @@ def Gandalf_glamdring(ctx:CombatContext):
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += Gandalf_glamdring_level
 
+@on_turn_start("TomBombadil_Bombadil_is_Master")
+def TomBombadil_Bombadil_is_Master(ctx:CombatContext):
+    tom, level = setup_ability(ctx, "TomBombadil_Bombadil_is_Master", unit=ctx.unit)
+    stoped = 0
+    for wraith in [x.inherits == "Ringwraith" for x in ctx.enemy_front]:
+        if stoped >= level:
+            break
+        if wraith.level_value > 2000+1000*level:
+            wraith.resist = []
+            damage_unit(tom, wraith, round(wraith.health/2), ctx)
+            stoped += 1
+        else:
+            stoped += 0.3
+
+@on_hit("defender:TomBombadil_Eldest")
+def TomBombadil_Eldest(ctx:CombatContext):
+    attacker, tom, eldest_level = setup_ability(ctx, "TomBombadil_Eldest", defender=True)
+    if attacker.level_value < 3000+1000*eldest_level:
+        ctx.value *= 0.5
+
 @on_turn_start("Gandalf_white_rider")
 def Gandalf_white_rider(ctx:CombatContext):
     gandalf, level = setup_ability(ctx, "Gandalf_white_rider", unit=ctx.unit)

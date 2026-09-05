@@ -58,15 +58,6 @@ print(final_creatures_list)
 #         act = crereturn(creture)
 #         print(f"{act.name}: {act.tags}")
 
-# listt = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",
-#                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
-#                  "NazgulMounted", "Nazgul", "Shelob", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain"]
-# for name in listt:
-#     file = pathlib.Path(SOUND_DIR / f"on_buy/#{name}.wav")
-#     if file.exists():
-#         os.rename(SOUND_DIR / f"on_buy/#{name}.wav", SOUND_DIR / f"on_buy/{name}.wav")
-
-
 # team = PlayerTeam("campaign", set_army=False, give_ring=False)
 # team.gold = 10000
 # for x in range(4):

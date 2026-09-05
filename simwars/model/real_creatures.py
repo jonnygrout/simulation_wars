@@ -41,6 +41,7 @@ def tier2_maker(cre_dict: dict[str, dict]) -> list:
         if cre_dict[x]["final"] is True and cre_dict[x]["aainherits"]:
             tier2.add(cre_dict[x]["aainherits"])
     tier2.discard("HaradrimMumakil")
+    tier2.discard("Bombadil")
     return sorted(tier2)
 
 
@@ -87,6 +88,10 @@ tier2_descriptions =  {
         "The Rangers descended from the faithful Númenóreans. Dúnedain are highly "
         "skilled fighters with exceptional accuracy, versatility, and heroic champions "
         "such as Aragorn. They focus on crippling monsters and ranged warfare."
+    ),
+
+    "Bombadil": (
+        "Bright blue his jacket is, and his boots are yellow."
     ),
 
     "Edain": (
@@ -203,6 +208,7 @@ HEROES_LONG = [
     "Eorl the Young",
     "Helm Hammerhand",
     "Thorin Oakenshield",
+    "Tom Bombadil"
     "Witch-King of Angmar",
     "Aragorn Telcontar",
     "Legolas Greenleaf",
@@ -238,6 +244,7 @@ HEROES_SHORT = [
     "Aragorn",
     "Legolas",
     "Thranduil",
+    "TomBombadil"
     "Fangorn",
     "Grond",
     "Elrond",

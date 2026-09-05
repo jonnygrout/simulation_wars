@@ -167,7 +167,10 @@
     "Brand", "Baldor", "Hengest", "Folca", "Frumgar",
     "Eryndor", "Galdoril", "Calenor", "Aglaros", "Hathoron",
     "Maethor", "Rhovanor", "Aerion", "Silivor", "Belethor"
-],
+    ],
+    "Bombadil": [
+        "Dumbledoor", "Bob", "Fred", "Tom", "Bombbakaboom", "Bahootza", "Jerry", "Greg"
+    ],
     "GENERIC_NAMES": [
         "Aradan", "Thalion", "Morgrim", "Eldric", "Valdor",
         "Borin", "Dainor", "Rhunar", "Kharok", "Galdor",
