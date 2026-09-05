@@ -20,10 +20,5 @@ control added unit in stats showing
 
 group mass formations
 
-SOUNDS FOR:
-Gil-galad
-
 
 fix ability ui
-
-war speeches

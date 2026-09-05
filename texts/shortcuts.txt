@@ -1,0 +1,19 @@
+alias play='(cd "$HOME/Simulation Fight" && c && uv run game.py)'
+alias c="clear&&clear"
+alias gimli="afplay \"$HOME/Simulation Fight/simwars/sounds/Gimli'sRevenge.wav\""
+alias legolas="afplay \"$HOME/Simulation Fight/simwars/sounds/on_buy/#legolas.wav\""
+aplay() {
+    afplay "$HOME/Simulation Fight/simwars/sounds/$1.wav"
+}
+hobbit() {
+    afplay "$HOME/Simulation Fight/simwars/sounds/on_buy/hobbits/Hobbits-0$1.wav"
+}
+playbuy() {
+    afplay "$HOME/Simulation Fight/simwars/sounds/on_buy/$1.wav"
+}
+wizards() {
+    afplay "$HOME/Simulation Fight/simwars/sounds/on_buy/#Gandalf.wav"
+    afplay "$HOME/Simulation Fight/simwars/sounds/on_buy/#Saruman.wav"
+    afplay "$HOME/Simulation Fight/simwars/sounds/on_buy/#Gandalf.wav"
+    afplay "$HOME/Simulation Fight/simwars/sounds/on_buy/#Saruman.wav"
+}
