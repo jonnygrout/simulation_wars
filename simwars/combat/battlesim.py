@@ -23,7 +23,7 @@ from simwars.abilities.abilities import (
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
 from simwars.rewards import grant_battle_xp
 from random import uniform
-from simwars.combat.battle_titles import on_kill_titles
+from simwars.combat.battle_titles import on_kill_titles, on_round_end_titles, on_battle_end_titles
 from simwars.sounds.sound_manager import creature_battle_sounds, finish_audio
 
 
@@ -168,6 +168,7 @@ def check_dead(team: TeamState, guy=None) -> None:
             input(
                 f"Dead on frontline: {x.display_name}, Health: {x.health}, Marked dead: {x in team.dead}, In units: {x in team.units}"
             )
+            team.units.discard(x)
     return None
 
 def choose_combatants(team1:set, team2:set, specific1, specific2):
@@ -648,6 +649,10 @@ def simulate_battle(
 
         if battle.narration:
             summarize_round(battle, team1, team2)
+            for unit in team1.units:
+                on_round_end_titles(unit, team1, team2, battle)
+            for unit in team2.units:
+                on_round_end_titles(unit, team2, team1, battle)
 
     if stats:
         final_plots(plot_state)
@@ -656,7 +661,11 @@ def simulate_battle(
         grant_battle_xp(team1.units, team2_full, xp)
         grant_battle_xp(team2.units, team1_full, xp)
 
-    if narration:
+    if battle.narration:
+        for unit in team1.units:
+            on_battle_end_titles(unit, team1, team2, battle)
+        for unit in team2.units:
+            on_battle_end_titles(unit, team2, team1, battle)
         narrative = build_narrative(battle.round_logs, battle.round_num)
         print("\n=== BATTLE NARRATIVE ===\n")
         for line in narrative:

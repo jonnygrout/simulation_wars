@@ -228,6 +228,7 @@ class Monster:
     battle_ability_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
     title: str = ""
     tier: str = ""
+    assassinated: int = 0
 
 
     # derived stats

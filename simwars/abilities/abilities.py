@@ -649,6 +649,7 @@ def assassinate_attack(ctx:CombatContext):
                 ctx.round,
                 f"{attacker.display_name} assassinated {target.display_name}, doing {ctx.value} damage!!",
             )
+            attacker.assassinated += 1
 
 
 @on_turn_start("necromancy")
@@ -1073,7 +1074,7 @@ def Gandalf_glamdring(ctx:CombatContext):
 def TomBombadil_Bombadil_is_Master(ctx:CombatContext):
     tom, level = setup_ability(ctx, "TomBombadil_Bombadil_is_Master", unit=ctx.unit)
     stoped = 0
-    for wraith in [x.inherits == "Ringwraith" for x in ctx.enemy_front]:
+    for wraith in [x for x in ctx.enemy_front if x.inherits == "Ringwraith"]:
         if stoped >= level:
             break
         if wraith.level_value > 2000+1000*level:
