@@ -208,7 +208,7 @@ HEROES_LONG = [
     "Eorl the Young",
     "Helm Hammerhand",
     "Thorin Oakenshield",
-    "Tom Bombadil"
+    "Tom Bombadil",
     "Witch-King of Angmar",
     "Aragorn Telcontar",
     "Legolas Greenleaf",
@@ -244,7 +244,7 @@ HEROES_SHORT = [
     "Aragorn",
     "Legolas",
     "Thranduil",
-    "TomBombadil"
+    "TomBombadil",
     "Fangorn",
     "Grond",
     "Elrond",

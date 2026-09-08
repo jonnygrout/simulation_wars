@@ -1,4 +1,4 @@
-from simwars.model.real_creatures import cre_dict, tier2, final_creatures_list
+from simwars.model.real_creatures import cre_dict, tier2, final_creatures_list, HEROES_SHORT
 from simwars.model.crea_asbly import teamadd, battlesetup, crereturn
 import random
 from simwars.model.monster import ALL_ABILITIES
@@ -13,7 +13,7 @@ from simwars.campaign.campaign_functions import gamble, shrine, rescue
 from simwars.campaign.player_team import PlayerTeam
 from campaign_types.draft_army import build_evil_team
 
-print(final_creatures_list)
+# print(final_creatures_list)
 
 team1 = teamadd(set(), {'UrukHaiSpear': 10, 'UrukHaiCrossbow': 5}, pc=2)
 team2 = teamadd(set(), {'UrukHaiSpear': 10, 'UrukHaiCrossbow': 5}, pc=2)
@@ -71,3 +71,21 @@ battlesetup(team1, 0, team2, 0, pause=True, narration=False, extended_stats=True
 # team.gold = team.gold/2
 # team.spend_gold(team.allowed_units, invested=True)
 # battlesetup(team.units, 0, bad, 0, campaign_team=team)
+
+# for creature in ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",
+#                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
+#                  "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "WactcherOfTheWaters", "Thranduil",
+#                  "KhazadHearthguard", "RohirrimCaptain", 'Volcano', "Meteor", "DragonOfTheNorth", "SwanKnight", "Imrahil", "UrukHaiChampion", "UrukHaiBerserker", "MouthOfSauron",
+#                  "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil"]:
+#     file = pathlib.Path(SOUND_DIR / f"on_buy/{creature}.wav")
+#     if not file.exists():
+#         file = pathlib.Path(SOUND_DIR / f"on_buy/#{creature}.wav")
+#     if not file.exists():
+#         print(f"Missing sound file for {creature}")
+
+# for creature in HEROES_SHORT:
+#     file = pathlib.Path(SOUND_DIR / f"on_buy/{creature}.wav")
+#     if not file.exists():
+#         file = pathlib.Path(SOUND_DIR / f"on_buy/#{creature}.wav")
+#     if not file.exists():
+#         print(f"No sound file for {creature}")
