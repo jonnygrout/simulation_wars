@@ -1,6 +1,6 @@
 import pandas as pd
 import random
-from chat_test import balence, simulate_once
+from tests.chat_test import balence, simulate_once
 from simwars.model.real_creatures import cre_dict
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline

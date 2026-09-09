@@ -707,7 +707,7 @@
     "Fairbairn",
     "Whitfoot"
 ],
-"Took Yeomen": [
+"Took Yeoman": [
     "Longbarrel",
     "Swiftfoot",
     "Appleby",
@@ -726,6 +726,136 @@
     "Greatstride",
     "Longarm",
     "Battleborn"
+],
+"Ar-Pharazon the Golden": [
+    "Goldcrown",
+    "Sunking",
+    "Goldenhand",
+    "Westlord",
+    "Crownfire",
+    "Goldhelm",
+    "Brightking",
+    "Sea-Crown"
+],
+
+"Elendil the Tall": [
+    "Tallstar",
+    "Starhelm",
+    "Faithful",
+    "Highstride",
+    "Whitehelm",
+    "Seaking",
+    "Starhand",
+    "Longspear"
+],
+"Druadan Blower": [
+    "Hornblower",
+    "Woodwind",
+    "Wildhorn",
+    "Deephorn",
+    "Forestcall",
+    "Stonefoot",
+    "Greencloak",
+    "Whistlewood"
+],
+
+"Ghan-buri-Ghan": [
+    "Wildchief",
+    "Woodlord",
+    "Stonefoot",
+    "Forestborn",
+    "Greenhand",
+    "Wildwalker",
+    "Horncaller",
+    "Deepwood"
+],
+
+"Dain Ironfoot": [
+    "Ironfoot",
+    "Steelbeard",
+    "Orccleaver",
+    "Stonefist",
+    "Ironcrown",
+    "Axehand",
+    "Deepdelver",
+    "Redaxe"
+],
+
+"Volcano": [
+    "Firepeak",
+    "Ashcrown",
+    "Flameheart",
+    "Embermaw",
+    "Blackpeak",
+    "Worldfire",
+    "Ashmaker",
+    "Flameborn"
+],
+
+"Spider of Mirkwood": [
+    "Webfang",
+    "Silkclaw",
+    "Darkspinner",
+    "Blackweb",
+    "Fangfoot",
+    "Webstalker",
+    "Eightfang",
+    "Shadecrawler"
+],
+
+"Shelob Ungoliant-spawn": [
+    "Nightfang",
+    "Webmother",
+    "Blackspinner",
+    "Deepfang",
+    "Lightbane",
+    "Shadowweb",
+    "Dreadspinner",
+    "Silkmaw"
+],
+
+"Werewolf": [
+    "Moonfang",
+    "Bloodclaw",
+    "Nightstalker",
+    "Wolfbane",
+    "Darkmaw",
+    "Grimfang",
+    "Howler",
+    "Moonclaw"
+],
+
+"Azog the Defiler": [
+    "Whitefang",
+    "Skullcrusher",
+    "Dwarf-Bane",
+    "Palehand",
+    "Ironjaw",
+    "Bloodaxe",
+    "Goblin-King",
+    "Whiteclaw"
+],
+
+"Morgul King-Slayer": [
+    "Witchbane",
+    "Nazgulbane",
+    "Morgulbane",
+    "Blackhelm",
+    "Ringcleaver",
+    "Ninebane",
+    "Gravehand",
+    "Wraithslayer"
+],
+
+"Marshal of the Mark": [
+    "Horsebreaker",
+    "Goldmane",
+    "Markblade",
+    "Shieldmane",
+    "Riderborn",
+    "Horselord",
+    "Greenbanner",
+    "Swiftfoot"
 ],
 "Prince Imrahil of Dol Amroth": [
     "Silver Swan",
@@ -821,7 +951,7 @@
     "Redbolt",
     "Easteye"
 ],
-"Isildur": [
+"Isildur King of the Two Kingdoms": [
 "Starblade",
 "Whiteking",
 "Ringcutter",

@@ -1,12 +1,17 @@
+import json
 import simwars.campaign.gamestages as gs
 import simwars.model.nations as ns
 from simwars.model.real_creatures import tier2
 import simwars.model.crea_asbly as ca
 from simwars.model.team_functions import flanking, testudo, wedge, square
 from simwars.campaign.player_team import PlayerTeam
+from simwars.paths import DATA_DIR
 from simwars.sounds.sound_manager import background
 from simwars.campaign.items import region_items
+import random
 
+with open(DATA_DIR / "generic_faction_perc.json") as cre_file:
+    perc_dict = json.load(cre_file)
 
 def campaign():
     team = PlayerTeam("campaign")
@@ -23,10 +28,10 @@ def campaign():
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
             # running each stage in the region
-            for stage_func, text in region_data:
+            for stage_func, enumerate(text) in region_data:
                 team.start_stage(region_id)
                 # print what creatures you are fighting
-                input(text)
+                input(text[1])
 
                 # final "you won region" message
                 if stage_func is None:
@@ -34,6 +39,19 @@ def campaign():
 
                 # THIS is the only line that matters
                 stage_func(team)
+
+                if random.random() < 0.7:
+                    print(f"You are being attacked by a large scouting party from {region_name}!")
+                    value = region_costs[region_name][0]*0.4 if text[0] < 3 else region_costs[region_name][1]*0.4
+                    evil_team = ca.build_perc_team(value, perc_dict[region_name], "MordorOrcSword", True)
+                    gs.player_battle(team.units, evil_team, em_team_value=value)
+                    if text[0] < 3:
+                        team.random_event()
+                    elif text[0] == 3:
+                        team.random_event(better_ones=True)
+                    else:
+                        team.random_event(2, True)
+
                 team.end_stage()
             team.end_region(region_id, region_items[region_name], gs.gamestages[region_name]["forbidden"])
 
@@ -67,6 +85,17 @@ region_order = [
     (9, "Gondolin"),
     (10, "Mordor"),
 ]
+
+region_costs = {"Khazad-dum": (71700, 1183000),
+"Numenor": (295000, 3314000),
+"Gondor": (134900, 1835000),
+"Rohan": (68870, 614000),
+"Isengard": (45170, 394000),
+"Mordor": (132330, 2036000),
+"Gondolin": (214670, 2679000),
+"Mirkwood": (97670, 97670),
+"Harad": (25530, 145000),
+"Goblin town": (3600, 3600)}
 
 regiondict = {
     1: gs.Goblin_Town,

@@ -4,34 +4,27 @@ from simwars.model.real_creatures import tier2, cre_dict
 from simwars.model.crea_asbly import battlesetup, teamadd
 from math import floor
 
-def build_evil_team(total_value, team_set=False):
+def build_perc_team(total_value, perc_dict, default_add, team_set=False):
     team_dict = {}
-    default_add = "MordorOrcSword"
-    evil_perc_dict = {"MordorOrcSword":0.25,
-                      "MordorOrcSpear":0.1,
-                      "MountainTroll":0.15,
-                      "GoblinFanatic":0.05,
-                      "Grond":0.05,
-                      "MordorOrcBow":0.15,
-                      "MordorOrcWarg":0.1,
-                      "MordorOrcCaptain":0.075,
-                      "MorannonOrc":0.075}
-    for creature, percent in evil_perc_dict.items():
-        spend = floor(total_value*percent)
-        number = spend//cre_dict[creature]["value"]
-        team_dict[creature] = number
-        total_value -= number*cre_dict[creature]["value"]
 
+    for creature, percent in perc_dict.items():
+        spend = floor(total_value * percent)
+        number = spend // cre_dict[creature]["value"]
+
+        team_dict[creature] = number
+        total_value -= number * cre_dict[creature]["value"]
+
+    # Spend whatever remains on the default unit
     if total_value >= cre_dict[default_add]["value"]:
-        number = total_value//cre_dict[default_add]["value"]
+        number = total_value // cre_dict[default_add]["value"]
+
         if default_add in team_dict:
             team_dict[default_add] += number
         else:
             team_dict[default_add] = number
 
     if team_set:
-        team_set = teamadd(set(), team_dict)
-        return team_set
+        return teamadd(set(), team_dict)
 
     return team_dict
 
@@ -46,4 +39,12 @@ if __name__ == "__main__":
         total_cash += (x+1)*cash_amount
 
     enemy_value = total_cash * (1+(team.difficulty/6))
-    battlesetup(team.units, 1, teamadd(set(), build_evil_team(total_cash)), 0, narration=True, extended_stats=True, total_team_army_bonus=True)
+    battlesetup(team.units, 1, teamadd(set(), build_perc_team(total_cash, {"MordorOrcSword":0.25,
+                          "MordorOrcSpear":0.1,
+                          "MountainTroll":0.15,
+                          "GoblinFanatic":0.05,
+                          "Grond":0.05,
+                          "MordorOrcBow":0.15,
+                          "MordorOrcWarg":0.1,
+                          "MordorOrcCaptain":0.075,
+                          "MorannonOrc":0.075}, "MordorOrcSword", True)), 0, narration=True, extended_stats=True, total_team_army_bonus=True)

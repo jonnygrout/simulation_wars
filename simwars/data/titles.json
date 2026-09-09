@@ -714,7 +714,7 @@
     "The Unexpected Hero",
     "The Courageous Hobbit"
 ],
-"Took Yeomen": [
+"Took Yeoman": [
     "Sharpest Eye in the Shire",
     "Arrow of the Green Fields",
     "Marksman of Tuckborough",
@@ -743,6 +743,136 @@
     "Defender of the Southern Fiefs",
     "Lord of the White Haven",
     "The Swan Prince"
+],
+"Ar-Pharazon the Golden": [
+    "The Golden King of Númenor",
+    "Lord of the King's Men",
+    "The Great Admiral of the West",
+    "Breaker of the Eldar's Peace",
+    "The Pride of Númenor",
+    "King of the Westlands",
+    "The Golden Usurper",
+    "The King Who Challenged the West"
+],
+
+"Elendil the Tall": [
+    "High King of the Dúnedain",
+    "Faithful of Númenor",
+    "The Tall King of Arnor and Gondor",
+    "Bearer of the Line of Elros",
+    "Lord of the Exiles",
+    "The Star of the West",
+    "Father of Kings",
+    "The Last Hope of Númenor"
+],
+"Druadan Blower": [
+    "Hornblower of the Wild Men",
+    "Watcher of the Forest Paths",
+    "Voice of the Drúadan",
+    "Whisperer of the Deep Wood",
+    "Warden of the Hidden Ways",
+    "Horn of the Ancient Forest",
+    "Guardian of the Stone Paths",
+    "The Wild Herald"
+],
+
+"Ghan-buri-Ghan": [
+    "Chieftain of the Drúedain",
+    "Lord of the Wild Men",
+    "Guide of the Rohirrim",
+    "Warden of the Forest",
+    "Friend of the Horse Lords",
+    "Voice of the Ancient Wood",
+    "The Hidden Chieftain",
+    "Defender of the White Mountains"
+],
+
+"Dain Ironfoot": [
+    "Lord of the Iron Hills",
+    "King Under the Mountain",
+    "Ironfoot of the North",
+    "Hammer of the Orcs",
+    "Shield of Erebor",
+    "Defender of the Lonely Mountain",
+    "Breaker of the Goblin Host",
+    "Last King of Durin's Line"
+],
+
+"Volcano": [
+    "Fire-Mountain of the North",
+    "Furnace of the Earth",
+    "Wrath Beneath the Mountain",
+    "Crown of Flame",
+    "The Burning Peak",
+    "Fires of the Deep",
+    "Hammer of the Mountains",
+    "The Mountain That Burns"
+],
+
+"Spider of Mirkwood": [
+    "Web-Weaver of the Greenwood",
+    "Hunter of the Dark Wood",
+    "Fang of Mirkwood",
+    "Stalker Beneath the Boughs",
+    "Silken Death",
+    "Terror of the Forest Paths",
+    "Devourer of the Greenwood",
+    "The Eight-Legged Shadow"
+],
+
+"Shelob Ungoliant-spawn": [
+    "Daughter of Ungoliant",
+    "Great Spider of Cirith Ungol",
+    "Devourer of Light",
+    "Eater of the Unwary",
+    "Shadow of the Pass",
+    "Weaver of Endless Night",
+    "Terror of the Mountains",
+    "The Last Daughter of Ungoliant"
+],
+
+"Werewolf": [
+    "Beast of the Dark Power",
+    "Fang of the Shadow",
+    "Hunter Beneath the Moon",
+    "Dread Beast of Angband",
+    "Devourer of the Living",
+    "Claw of the Ancient Darkness",
+    "Terror of the Night",
+    "The Howling Shadow"
+],
+
+"Azog the Defiler": [
+    "Defiler of the White Council",
+    "Bane of the Dwarves",
+    "The Pale Orc",
+    "Murderer of Kings",
+    "Lord of the Gundabad Orcs",
+    "Breaker of Dwarven Hosts",
+    "Terror of the Misty Mountains",
+    "The White Death"
+],
+
+"Morgul King-Slayer": [
+    "Slayer of the Witch-King",
+    "Bane of the Lord of Morgul",
+    "Breaker of the Black Breath",
+    "Conqueror of the Nine",
+    "Champion of the Last Stand",
+    "Doom of the Witch-King",
+    "The Morgul Bane",
+    "He Who Felled the Nazgûl"
+],
+
+"Marshal of the Mark": [
+    "Marshal of the Riddermark",
+    "Sword of the Horse Lords",
+    "Shield of the Golden Hall",
+    "Rider of the Mark",
+    "Defender of the Westfold",
+    "Hammer of the Rohirrim",
+    "Champion of the Horse-Lords",
+    "Oathkeeper of Edoras"
 ],
 "Bard the Bowman": [
     "King of Dale",
@@ -919,7 +1049,7 @@
     "The Bronze Bolt",
     "The Eastern Eye"
 ],
-"Isildur": [
+"Isildur King of the Two Kingdoms": [
 "Heir of Elendil",
 "King of Gondor",
 "High King of Arnor",

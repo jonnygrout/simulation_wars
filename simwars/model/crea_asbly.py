@@ -14,6 +14,31 @@ formation_dict = {
     "square": square
 }
 
+
+def build_perc_team(total_value, perc_dict, default_add, team_set=False):
+    team_dict = {}
+
+    for creature, percent in perc_dict.items():
+        spend = floor(total_value * percent)
+        number = spend // cre_dict[creature]["value"]
+
+        team_dict[creature] = number
+        total_value -= number * cre_dict[creature]["value"]
+
+    # Spend whatever remains on the default unit
+    if total_value >= cre_dict[default_add]["value"]:
+        number = total_value // cre_dict[default_add]["value"]
+
+        if default_add in team_dict:
+            team_dict[default_add] += number
+        else:
+            team_dict[default_add] = number
+
+    if team_set:
+        return teamadd(set(), team_dict)
+
+    return team_dict
+
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict, pc=1) -> set[Monster]:
     '''pc = 0 means all monster are the same, pc = 1 means stat randomization, pc=2 means chance of titles'''
     for x in cre_num:
