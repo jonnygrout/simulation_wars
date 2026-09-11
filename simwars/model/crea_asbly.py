@@ -20,14 +20,14 @@ def build_perc_team(total_value, perc_dict, default_add, team_set=False):
 
     for creature, percent in perc_dict.items():
         spend = floor(total_value * percent)
-        number = spend // cre_dict[creature]["value"]
+        number = round(spend / cre_dict[creature]["value"])
 
         team_dict[creature] = number
         total_value -= number * cre_dict[creature]["value"]
 
     # Spend whatever remains on the default unit
     if total_value >= cre_dict[default_add]["value"]:
-        number = total_value // cre_dict[default_add]["value"]
+        number = round(total_value / cre_dict[default_add]["value"])
 
         if default_add in team_dict:
             team_dict[default_add] += number
@@ -67,7 +67,7 @@ def build_team(total_value, composition, default_add=None, team_set=False):
 
     for creature, percent in composition.items():
         spend = floor(total_value * percent)
-        number = spend // cre_dict[creature]["value"]
+        number = round(spend / cre_dict[creature]["value"])
 
         if number > 0:
             team_dict[creature] = number
@@ -76,7 +76,7 @@ def build_team(total_value, composition, default_add=None, team_set=False):
 
     # Spend whatever remains on the default unit.
     if default_add and total_value >= cre_dict[default_add]["value"]:
-        number = total_value // cre_dict[default_add]["value"]
+        number = round(total_value / cre_dict[default_add]["value"])
         team_dict[default_add] = team_dict.get(default_add, 0) + number
 
     if team_set:

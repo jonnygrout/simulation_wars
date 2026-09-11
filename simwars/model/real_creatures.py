@@ -253,7 +253,7 @@ HEROES_SHORT = [
     "Rog",
     "Ecthelion",
     "Duilin",
-    "Dain",
+    "Dáin",
     "Ar-Pharazon",
     "Elendil",
     "Gothmog",

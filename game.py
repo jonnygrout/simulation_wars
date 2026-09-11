@@ -28,10 +28,10 @@ def campaign():
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
             # running each stage in the region
-            for stage_func, enumerate(text) in region_data:
+            for stage, (stage_func, text) in enumerate(region_data, start=1):
                 team.start_stage(region_id)
                 # print what creatures you are fighting
-                input(text[1])
+                input(text)
 
                 # final "you won region" message
                 if stage_func is None:
@@ -41,13 +41,13 @@ def campaign():
                 stage_func(team)
 
                 if random.random() < 0.7:
-                    print(f"You are being attacked by a large scouting party from {region_name}!")
-                    value = region_costs[region_name][0]*0.4 if text[0] < 3 else region_costs[region_name][1]*0.4
+                    input(f"You are being attacked by a large scouting party from {region_name}!")
+                    value = region_costs[region_name][0]*0.4 if stage < 3 else region_costs[region_name][1]*0.4
                     evil_team = ca.build_perc_team(value, perc_dict[region_name], "MordorOrcSword", True)
-                    gs.player_battle(team.units, evil_team, em_team_value=value)
-                    if text[0] < 3:
+                    gs.player_battle(team, evil_team, em_team_value=value)
+                    if stage < 3:
                         team.random_event()
-                    elif text[0] == 3:
+                    elif stage == 3:
                         team.random_event(better_ones=True)
                     else:
                         team.random_event(2, True)

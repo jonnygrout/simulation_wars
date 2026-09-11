@@ -22,3 +22,6 @@ group mass formations
 
 
 fix ability ui
+
+
+Trebuchets or Meteors are leaving dead units unmarked on enemy team
