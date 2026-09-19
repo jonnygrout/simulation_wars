@@ -27,7 +27,8 @@ def creature_battle_sounds(units):
     for creature in creature_battle:
         if any(unit.id == creature for unit in units):
             chance = sum(0.005 for unit in units if unit.id == creature)
-            chance -= 0.1 if creature in current_file.name else -0.05 if current_file else 0
+            if current_file:
+                chance -= 0.1 if creature in current_file.name else -0.05 if current_file else 0
             if random.random() < chance and not playing:
                 play_file(SOUND_DIR / f"on_buy/{creature}.wav", False, True)
 

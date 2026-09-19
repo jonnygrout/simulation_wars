@@ -704,14 +704,9 @@ def gamble(team):
                 print(f"You win {winnings} gold!")
 
             elif reward == "unit":
-                ava = team.nation if team.nation else NEUTRAL
-
-                av = [
-                    unit
-                    for faction in ava
-                    for unit in powerful_aligned_units.get(faction, "WildBeasts")
-                ]
-                unit = random.choice(av)
+                ava = team.nation_2
+                ava = powerful_aligned_units.get(ava)
+                unit = random.choice(ava)
                 team.units.add(crereturn(unit))
                 print(f"You recruit a {unit}!")
 

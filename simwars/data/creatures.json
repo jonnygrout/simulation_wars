@@ -2353,9 +2353,6 @@
         "aainherits": "Goblin",
         "name": "Goblin Swordsman",
         "value": 19,
-        "abilities": {
-            "burn": 0.5
-        },
         "final": true
     },
     "Gothmog": {

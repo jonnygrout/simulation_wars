@@ -424,7 +424,7 @@ def self_destruct(ctx:CombatContext):
     ctx.friendly_team.remove(attacker)
     ctx.friendly_front.remove(attacker)
     ctx.friendly_dead.add(attacker)
-    ctx.friendly_dead, ctx.enemy_dead = apply_on_kill(
+    ctx.enemy_dead, ctx.friendly_dead = apply_on_kill(
         target,
         attacker,
         ctx.tar_team,

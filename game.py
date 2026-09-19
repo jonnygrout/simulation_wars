@@ -40,10 +40,16 @@ def campaign():
                 # THIS is the only line that matters
                 stage_func(team)
 
-                if random.random() < 0.7:
-                    input(f"You are being attacked by a large scouting party from {region_name}!")
-                    value = region_costs[region_name][0]*0.4 if stage < 3 else region_costs[region_name][1]*0.4
-                    evil_team = ca.build_perc_team(value, perc_dict[region_name], "MordorOrcSword", True)
+                if random.random() < 10.6:
+                    place = region_name
+                    if random.random() < 0.3:
+                        disloc = random.randint(-2, 2)
+                        disloc += region_id
+                        disloc = max(min(disloc, 10), 1)
+                        place = next(name for num, name in region_order if num == disloc)
+                    input(f"You are being attacked by a large scouting party from {place}!")
+                    value = region_costs[place][0]*0.4 if stage < 3 else region_costs[place][1]*0.4
+                    evil_team = ca.build_perc_team(value, perc_dict[place], region_units[place], True)
                     gs.player_battle(team, evil_team, em_team_value=value)
                     if stage < 3:
                         team.random_event()
@@ -96,6 +102,19 @@ region_costs = {"Khazad-dum": (71700, 1183000),
 "Mirkwood": (97670, 97670),
 "Harad": (25530, 145000),
 "Goblin town": (3600, 3600)}
+
+region_units = {
+    "Goblin town": "GoblinSword",
+    "Harad": "HaradrimSword",
+    "Mirkwood": "WoodElfBow",
+    "Isengard": "UrukHaiSword",
+    "Rohan": "Rohirrim",
+    "Gondor": "GondorianSpear",
+    "Khazad-dum": "MountainDwarfAxe",
+    "Numenor": "NumenoreanSword",
+    "Gondolin": "HighElfSword",
+    "Mordor": "MordorOrcSword"
+}
 
 regiondict = {
     1: gs.Goblin_Town,

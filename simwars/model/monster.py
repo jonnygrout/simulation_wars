@@ -9,7 +9,7 @@ from simwars.campaign.items import item_list
 from simwars.data.ability_info import ALL_ABILITIES
 
 base_units = {
-    "BlackBeast": "BlackBeast",
+    "BlackBeast": "Werewolf",
     "BlackNumenorean": "BlackNumenoreanSword",
     "Dunedain": "DunedainBow",
     "Edain": "Edain",

@@ -41,6 +41,7 @@ class PlayerTeam:
     heal_ratio = 0.7
     type:str
     forbidden:list
+    nation_2:str = None
 
     base_gold = 0
     base_difficulty = 0
@@ -93,8 +94,9 @@ class PlayerTeam:
             self.tier_access[self.hero.inherits] += 0.3
 
         if set_nation:
-            self.nation = cre_dict[self.hero.inherits]["aainherits"] if cre_dict[self.hero.inherits]["aainherits"] in tier1 else self.hero.inherits
+            self.nation = self.hero.top_inherits
             print(f"You have aligned with the {self.nation}, and they will fight willingly.")
+            self.nation_2 = self.hero.inherits
             nation_buffs(self.nation)
             self.align()
             if self.nation in tier2:
