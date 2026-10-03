@@ -48,7 +48,7 @@ def get_audio_length(filename):
 current_background = None
 current_background_list = None
 
-def play_background(file_path):
+def play_background(file_path, volume=85):
     global current_background, current_background_list
 
     if current_background:
@@ -61,12 +61,15 @@ def play_background(file_path):
     player.set_media_list(media_list)
     player.set_playback_mode(vlc.PlaybackMode.loop)
 
+    # Set the volume (0-100)
+    player.get_media_player().audio_set_volume(volume)
+
     current_background = player
     current_background_list = media_list
 
     player.play()
 
-def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False):
+def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False, pause_background=False):
     global current_track, current_file
     global current_background, current_background_media
 
@@ -86,6 +89,9 @@ def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False
         else:
             return
 
+    if pause_background and current_background:
+        current_background.pause()
+
     media = vlc_instance.media_new(str(file_path))
 
 
@@ -98,8 +104,10 @@ def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False
 
     player.play()
 
-    if sleep:
+    if sleep or pause_background:
         time.sleep(get_audio_length(file_path) * sleep)
+        if pause_background and current_background:
+            current_background.play()
 
 def play_gondor():
     hobbit_files = [f"on_buy/#Gondor-{num+1:02d}.wav" for num in range(2)]

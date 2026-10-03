@@ -1877,7 +1877,7 @@
         },
         "value": 1068,
         "accuracy": 9,
-        "final": false,
+        "final": true,
         "ranged": true
     },
     "Legolas": {

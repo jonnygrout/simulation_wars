@@ -328,7 +328,7 @@ def random_event(team1, team2):
         input(f"{accendant_dwarf.display_name} has become Durin the Deathless")
         accendant_dwarf.name = "Durin the Deathless"
         accendant_dwarf.base_name = "Durin the Deathless"
-        accendant_dwarf.display = "Durin the Deathless the Ascended"
+        accendant_dwarf.display_name = "Durin the Deathless the Ascended"
         accendant_dwarf.id = "Durin"
         accendant_dwarf.max_health *= 3
         accendant_dwarf.max_armor *= 1.3
@@ -344,7 +344,7 @@ def random_event(team1, team2):
     if random.random() < 0.003 and any(unit.inherits == "Eldar" for unit in team1.units):
         accendant_elf = random.choice([unit for unit in team1.units if unit.inherits == "Eldar"])
         input(f"{accendant_elf.display_name} has been blessed by Manwë with great power")
-        accendant_elf.display += "Blessed by Manwë"
+        accendant_elf.display_name += "Blessed by Manwë"
         accendant_elf.max_health *= 1.3
         accendant_elf.max_attacks += 1
         accendant_elf.xp_multiplier *= 1.3
@@ -400,4 +400,4 @@ def random_event(team1, team2):
         shooter.add_ability("execute", 1.5, ignore_max=True)
         if "Bombastic" not in shooter.display_name:
             shooter.display_name += " The Bombastic"
-        play_file(SOUND_DIR / "Gimli'sRevenge.wav")
+        play_file(SOUND_DIR / "Gimli'sRevenge.wav", pause_background=True)

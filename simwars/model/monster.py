@@ -58,43 +58,43 @@ def make_stat_block():
         dictionary[x] = defaultdict(float)
     return dictionary
 
-def give_titles(unit):
-    if random.random() < 0.02:
+def give_titles(unit, chance_multiplier=1):
+    if random.random() < 0.02 * chance_multiplier:
         unit.xp_multiplier = random.uniform(3, 6)
         unit.accuracy *= 1.2
         unit.display_name += " The Masterful"
 
-    if random.random() < 0.03:
+    if random.random() < 0.03 * chance_multiplier:
         unit.add_ability("dodge", 3.5)
         unit.add_ability("disengage", 3.5)
         unit.health *= 1.2
         unit.display_name += " The Lucky"
 
-    if random.random() < 0.015:
+    if random.random() < 0.015 * chance_multiplier:
         unit.add_ability("revenge", 2)
         unit.add_ability("fortify", 2)
         unit.add_ability("deflect", 2)
         unit.armor *= 1.3
         unit.display_name += " The Grim"
 
-    if random.random() < 0.01:
+    if random.random() < 0.01 * chance_multiplier:
         unit.add_ability("splash", 1.5)
         unit.power *= 1.3
         unit.health *= 1.5
         unit.display_name += " The Giant"
 
-    if random.random() < 0.025:
+    if random.random() < 0.025 * chance_multiplier:
         unit.power *= 1.15
         unit.add_ability("crit", 3)
         unit.add_ability("charge", 1)
         unit.display_name += " The Deadly"
 
-    if random.random() < 0.015:
+    if random.random() < 0.015 * chance_multiplier:
         unit.add_ability("thorns", 3)
         unit.health *= 1.25
         unit.display_name += " The Thorned"
 
-    if random.random() < 0.008:
+    if random.random() < 0.008 * chance_multiplier:
         unit.add_ability("fear", 2)
         unit.add_ability("dread", 1.5)
         unit.add_ability("terror", 3)

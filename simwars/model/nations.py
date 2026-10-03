@@ -32,6 +32,14 @@ def nation_buffs(nation):
         ):
             y["value"] = round(y["value"] * 0.9)
 
+def ajust_nation_values(nation, multiplier):
+    for x in rc.cre_dict:
+        y = rc.cre_dict[x]
+        if (
+            y["aainherits"] == nation
+            or rc.cre_dict.get(y["aainherits"], {}).get("aainherits") == nation
+        ):
+            y["value"] = round(y["value"] * multiplier)
 
 def alignment_buffs(alignment, tier_access_dict):
     print(f"You have chosen the path of {alignment}.")

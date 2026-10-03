@@ -70,6 +70,9 @@ final_creatures_list = [x for x in cre_dict if cre_dict[x]["final"] is True]
 tier2 = tier2_maker(cre_dict)
 units_by_faction = {tier: [x for x in cre_dict if cre_dict[x]["aainherits"] == tier] for tier in tier2}
 tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
+for tier in tier1:
+    if tier not in units_by_faction:
+        units_by_faction[tier] = [x for x in cre_dict if cre_dict[cre_dict[x]["aainherits"]]["aainherits"] == tier]
 if __name__ == "__main__":
     print(tier2)
 

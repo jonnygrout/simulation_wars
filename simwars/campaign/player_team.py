@@ -1,7 +1,7 @@
 from simwars.campaign.gamestages import final_battle
 from simwars.paths import DATA_DIR
 from simwars.model.nations import nation_buffs, alignment_buffs, GOOD, EVIL, buff_past
-from simwars.model.real_creatures import cre_dict, tier2, tier1, final_creatures_list
+from simwars.model.real_creatures import cre_dict, tier2, tier1, final_creatures_list, units_by_faction
 from simwars.model.crea_asbly import crereturn
 from simwars.ui.team_ui import team_ui
 import json
@@ -11,7 +11,7 @@ import sys
 from simwars.campaign.items import item_functions, region_items
 from collections import defaultdict
 from simwars.model.monster import Monster
-from simwars.campaign.campaign_functions import shrine, gamble, rest_stop, shop, relic, boss, merchant, training
+from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, boss, merchant, training
 from simwars.sounds.sound_manager import play_ring, buy_oliphaunt, pause_background
 
 
@@ -304,10 +304,17 @@ class PlayerTeam:
     def spend_gold(self, allowed:list|None=None, invested=False):
         if allowed is None:
             allowed = self.allowed_units
+        if allowed[0] == self.nation:
+            print("Wow, you are only allowed to buy units from your nation. That is a very limiting restriction.")
+        for thing in allowed:
+            if thing in tier2:
+                allowed.remove(thing)
+                allowed.extend(units_by_faction[thing])
+
         print("\n=== SHOP ===")
         self.gold = round(self.gold)
         print(f"You have {self.gold} gold.")
-        spend = self.gold if not invested else self.gold + self.invested
+        spend = self.gold if not invested else round(self.gold + self.invested)
         self.units, remaining_gold = team_ui(
             spend, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed], give_titles=True, audio_level=self.audio_level
         )
@@ -494,11 +501,13 @@ class PlayerTeam:
                 if oliphaunt.health < oliphaunt.max_health:
                     oliphaunt.health = min(oliphaunt.health+5, oliphaunt.max_health)
 
-    def random_event(self, number_of_events=1, better_ones=False):
+    def random_event(self, number_of_events=1, better_ones=False, scenario=False):
         for event_num in range(number_of_events):
-            event_func = random.choice([shrine, gamble, rest_stop, shop, relic, merchant, training])
+            event_func = random.choice([#shrine, gamble, rest_stop, shop, relic, merchant, training, 
+                personal_shrine])
             if better_ones:
-                event_func = random.choice([shrine, merchant, relic, training])
+                event_func = random.choice([#shrine, merchant, relic, training, personal_shrine, 
+                    recruitment])
             if event_func != relic:
                 event_func(self)
             else:

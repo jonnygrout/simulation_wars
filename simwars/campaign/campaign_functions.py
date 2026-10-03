@@ -9,6 +9,8 @@ from simwars.campaign.items import item_list
 from simwars.model.nations import NEUTRAL
 import time
 from simwars.campaign import team_benefits as benefits
+from simwars.model.monster import give_titles
+from simwars.model.nations import ajust_nation_values
 
 def spinning_choice(choices, choice_names=None, spin_multiplier=1, sleep_multiplier=1):
     random.shuffle(choices)
@@ -423,6 +425,23 @@ def forge(player):
     Reroll relic stats.
     """
 
+def recruitment(team):
+    input("Many warriors in your home region have heard of your deeds and want to join at little cost.")
+    multiplier = round(random.uniform(0.6, 0.95), 2)
+    ajust_nation_values(team.nation, multiplier)
+    team.spend_gold(allowed=[team.nation], invested=True)
+    ajust_nation_values(team.nation, 1/multiplier)
+
+def personal_shrine(team):
+    rarity = random.choices(["COMMON", "RARE", "EPIC"], weights=[0.7, 0.2, 0.1])[0]
+    value_threshold = {"COMMON": 0.3, "RARE": 0.5, "EPIC": 0.9}[rarity]
+    sor_team = sorted(team.units, key=lambda x: x.level_value, reverse=True)
+    place = max(0, round(len(sor_team) * value_threshold))
+    creature = sor_team[place]
+    print(f"You discover a {rarity.lower()} shrine dedicated to {creature.name}.")
+    for x in range(random.randint(1, 3)):
+        give_titles(creature, chance_multiplier=5)
+    creature.health, creature.max_health = creature.max_health*1.3, creature.max_health*1.3
 
 def shrine(team):
     """

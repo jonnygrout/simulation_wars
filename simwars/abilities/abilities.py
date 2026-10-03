@@ -243,6 +243,7 @@ def apply_on_turn_start(unit, atk_team, tar_team, battle):
     )
 
     ability_runner(unit, ctx, ON_TURN_START, unit=True)
+    unit.has_attacked = 0
 
     return ctx.friendly_dead, ctx.enemy_dead
 

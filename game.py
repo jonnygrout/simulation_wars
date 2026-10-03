@@ -42,15 +42,23 @@ def campaign():
 
                 if random.random() < 10.6:
                     place = region_name
+                    ambushed = 0
                     if random.random() < 0.3:
                         disloc = random.randint(-2, 2)
                         disloc += region_id
                         disloc = max(min(disloc, 10), 1)
                         place = next(name for num, name in region_order if num == disloc)
-                    input(f"You are being attacked by a large scouting party from {place}!")
+                    if random.random() < 0.1:
+                        ambushed = random.randint(1, 3)
+                        print(f"You are being ambushed by a scouting party from {place}!")
+                    else:
+                        fight = input(f"You are being attacked by a large scouting party from {place}!\nDo you want to fight them? (y/n) ")
+                        if fight.lower() not in ["y", ""]:
+                            print("You chose to avoid the fight.")
+                            continue
                     value = region_costs[place][0]*0.4 if stage < 3 else region_costs[place][1]*0.4
                     evil_team = ca.build_perc_team(value, perc_dict[place], region_units[place], True)
-                    gs.player_battle(team, evil_team, em_team_value=value)
+                    gs.player_battle(team, evil_team, ambushed=ambushed, em_team_value=value)
                     if stage < 3:
                         team.random_event()
                     elif stage == 3:

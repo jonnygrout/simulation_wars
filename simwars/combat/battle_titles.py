@@ -22,7 +22,7 @@ def on_kill_titles(attacker, killed, a_team, k_team, battle):
         attacker.max_power *= 1.2
 
 def on_round_end_titles(unit, a_team, k_team, battle):
-    if unit.has_attacked >= 10 and title_priority[unit.title] < title_priority["Lightning Striker"]:
+    if unit.has_attacked >= 10 and title_priority[unit.title] < title_priority["Lightning Striker"] and not unit.ranged:
         unit.title = "Lightning Striker"
         unit.display_name += " Lightning Striker"
         unit.add_ability("chain_attack", value=max(round(unit.level/2), 1), ignore_max=True)
