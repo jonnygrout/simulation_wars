@@ -503,11 +503,9 @@ class PlayerTeam:
 
     def random_event(self, number_of_events=1, better_ones=False, scenario=False):
         for event_num in range(number_of_events):
-            event_func = random.choice([#shrine, gamble, rest_stop, shop, relic, merchant, training, 
-                personal_shrine])
+            event_func = random.choice([shrine, gamble, rest_stop, shop, relic, merchant, training, personal_shrine])
             if better_ones:
-                event_func = random.choice([#shrine, merchant, relic, training, personal_shrine, 
-                    recruitment])
+                event_func = random.choice([shrine, merchant, relic, training, personal_shrine, recruitment])
             if event_func != relic:
                 event_func(self)
             else:

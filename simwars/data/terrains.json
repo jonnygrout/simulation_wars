@@ -1,0 +1,188 @@
+{
+    "OpenPlains": {
+        "lightinfantry": 1.00,
+        "mediuminfantry": 1.00,
+        "heavyinfantry": 1.00,
+
+        "lightranged": 1.05,
+        "mediumranged": 1.05,
+        "heavyranged": 1.10,
+
+        "lightcavalry": 1.20,
+        "heavycavalry": 1.20,
+
+        "beasts": 1.00,
+        "siege": 1.10,
+        "flying": 1.05
+    },
+
+    "RollingHills": {
+        "lightinfantry": 1.05,
+        "mediuminfantry": 1.05,
+        "heavyinfantry": 1.10,
+
+        "lightranged": 1.05,
+        "mediumranged": 1.10,
+        "heavyranged": 1.15,
+
+        "lightcavalry": 1.10,
+        "heavycavalry": 1.15,
+
+        "beasts": 1.00,
+        "siege": 0.95,
+        "flying": 1.05
+    },
+
+    "Forest": {
+        "lightinfantry": 1.10,
+        "mediuminfantry": 1.00,
+        "heavyinfantry": 0.90,
+
+        "lightranged": 1.15,
+        "mediumranged": 1.10,
+        "heavyranged": 0.95,
+
+        "lightcavalry": 0.85,
+        "heavycavalry": 0.85,
+
+        "beasts": 1.05,
+        "siege": 0.80,
+        "flying": 0.80
+    },
+
+    "DenseForest": {
+        "lightinfantry": 1.15,
+        "mediuminfantry": 1.05,
+        "heavyinfantry": 0.85,
+
+        "lightranged": 1.10,
+        "mediumranged": 1.00,
+        "heavyranged": 0.85,
+
+        "lightcavalry": 0.75,
+        "heavycavalry": 0.80,
+
+        "beasts": 1.10,
+        "siege": 0.75,
+        "flying": 0.70
+    },
+
+    "Mountain": {
+        "lightinfantry": 1.05,
+        "mediuminfantry": 1.10,
+        "heavyinfantry": 1.20,
+
+        "lightranged": 1.00,
+        "mediumranged": 1.05,
+        "heavyranged": 1.00,
+
+        "lightcavalry": 0.85,
+        "heavycavalry": 0.85,
+
+        "beasts": 1.05,
+        "siege": 1.00,
+        "flying": 0.95
+    },
+
+    "Rough": {
+        "lightinfantry": 1.05,
+        "mediuminfantry": 1.05,
+        "heavyinfantry": 1.10,
+
+        "lightranged": 1.05,
+        "mediumranged": 1.05,
+        "heavyranged": 1.00,
+
+        "lightcavalry": 0.95,
+        "heavycavalry": 0.95,
+
+        "beasts": 1.10,
+        "siege": 1.00,
+        "flying": 1.10
+    },
+
+    "Swamp": {
+        "lightinfantry": 1.00,
+        "mediuminfantry": 0.95,
+        "heavyinfantry": 0.85,
+
+        "lightranged": 1.00,
+        "mediumranged": 0.95,
+        "heavyranged": 0.85,
+
+        "lightcavalry": 0.70,
+        "heavycavalry": 0.70,
+
+        "beasts": 1.10,
+        "siege": 0.90,
+        "flying": 0.95
+    },
+
+    "Desert": {
+        "lightinfantry": 1.05,
+        "mediuminfantry": 1.00,
+        "heavyinfantry": 0.90,
+
+        "lightranged": 1.10,
+        "mediumranged": 1.10,
+        "heavyranged": 1.05,
+
+        "lightcavalry": 1.10,
+        "heavycavalry": 1.10,
+
+        "beasts": 1.05,
+        "siege": 1.10,
+        "flying": 1.05
+    },
+
+    "Volcanic": {
+        "lightinfantry": 0.95,
+        "mediuminfantry": 0.90,
+        "heavyinfantry": 0.85,
+
+        "lightranged": 1.00,
+        "mediumranged": 1.00,
+        "heavyranged": 0.95,
+
+        "lightcavalry": 0.90,
+        "heavycavalry": 0.90,
+
+        "beasts": 1.15,
+        "siege": 1.10,
+        "flying": 1.00
+    },
+
+    "Snow": {
+        "lightinfantry": 1.00,
+        "mediuminfantry": 0.95,
+        "heavyinfantry": 0.85,
+
+        "lightranged": 1.05,
+        "mediumranged": 1.05,
+        "heavyranged": 0.95,
+
+        "lightcavalry": 0.90,
+        "heavycavalry": 0.85,
+
+        "beasts": 1.00,
+        "siege": 1.00,
+        "flying": 1.00
+    },
+
+    "Cave": {
+        "lightinfantry": 1.10,
+        "mediuminfantry": 1.15,
+        "heavyinfantry": 1.20,
+
+        "lightranged": 0.85,
+        "mediumranged": 0.75,
+        "heavyranged": 0.60,
+
+        "lightcavalry": 0.70,
+        "heavycavalry": 0.75,
+
+        "beasts": 1.20,
+        "siege": 0.70,
+        "flying": 0.60
+    }
+}

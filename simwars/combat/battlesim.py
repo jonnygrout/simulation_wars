@@ -124,11 +124,11 @@ def unit_antis(at, de, dam):
     def check(unit, *tags):
         return any(True for x in tags if x in unit.tags)
 
-    if check(at, "spearman", "pikeman") and check(de, "heavy cavalry", "light cavalry"):
+    if check(at, "spearman", "pikeman") and check(de, "charge cavalry", "ranged cavalry"):
         dam *= 1.3
     if check(at, "archer", "crossbowman") and check(de, "spearman", "pikeman"):
         dam *= 1.2
-    if check(at, "heavy cavalry") and check(de, "archer", "crossbowman"):
+    if check(at, "charge cavalry") and check(de, "archer", "crossbowman"):
         dam *= 1.2
     if check(at, "axeman") and check(de, "spearman", "swordsman"):
         dam *= 1.1

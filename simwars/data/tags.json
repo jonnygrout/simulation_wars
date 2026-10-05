@@ -1,0 +1,131 @@
+{
+    "lightinfantry": [
+        "TookSword",
+        "DunedainSword",
+        "GondorianSpear",
+        "GondorianSword",
+        "NumenoreanSpear",
+        "NumenoreanSword",
+        "MountainDwarfAxe",
+        "MountainDwarfShield",
+        "HighElfSpear",
+        "HighElfSwords",
+        "WoodElfSwords",
+        "GoblinSword",
+        "MordorOrcSpear",
+        "MordorOrcSword",
+        "RhunAxe",
+        "RhunShield",
+        "HaradrimSpear",
+        "HaradrimSword",
+        "CorsairReaver",
+        "WestfoldMilitia"
+    ],
+
+    "mediuminfantry": [
+        "BlackNumenoreanAxe",
+        "BlackNumenoreanSword",
+        "DunedainChampion",
+        "DunedainCaptain",
+        "GondorianCaptain",
+        "GondorianShield",
+        "NumenoreanChampion",
+        "NumenoreanCaptain",
+        "NumenoreanShield",
+        "KhazadHearthguard",
+        "MountainDwarfChampion",
+        "MountainDwarfCaptain",
+        "IronHillsPikeman",
+        "MountainDwarfWarHorner",
+        "VolcanoDwarfCaptain",
+        "VolcanoDwarfChampion",
+        "VolcanoDwarfBroadsword",
+        "HighElfCaptain",
+        "HighElfChampion",
+        "HighElfSentinel",
+        "WoodElfCaptain",
+        "WoodElfChampion",
+        "GoblinCaptain",
+        "MordorOrcCaptain",
+        "MordorOrcChampion",
+        "MordorOrcDrummer",
+        "MorannonOrc",
+        "UrukHaiCaptain",
+        "UrukHaiSpear",
+        "UrukHaiSword",
+        "HaradrimSerpentGuard",
+        "HaradrimStandardBearer",
+        "HaradrimChampion",
+        "AngmarHexer",
+        "MorgulStalker"
+    ],
+
+    "heavyinfantry": [
+        "BlackGuard",
+        "BlackNumenoreanChampion",
+        "BlackNumenoreanCaptain",
+        "BlackNumenoreanDreadKnight",
+        "GondorianCitadelGuard",
+        "MountainDwarfIronbreaker",
+        "MountainDwarfDreadnought",
+        "VolcanoDwarfDemolisher",
+        "HouseOfTheHammer",
+        "HouseOfTheFountain",
+        "HouseOfTheSwallow",
+        "HouseOfTheWing",
+        "NoldorBlademaster",
+        "UrukHaiShield",
+        "UrukHaiChampion",
+        "UrukHaiBerserker",
+        "UrukHaiVanguard",
+        "MorgulKingSlayer"
+    ],
+    "lightranged": [
+        "TookBow",
+        "Druadan",
+        "Ghan-buri-Ghan",
+
+        "DunedainBow",
+        "GondorianBow",
+        "NumenoreanBow",
+
+        "WoodElfShadowArcher",
+        "WoodElfBow",
+
+        "GoblinBow",
+        "MordorOrcBow",
+
+        "HaradrimBow"
+    ],
+    "mediumranged": [
+        "BlackNumenoreanBow",
+        "HighElfBow",
+        "UrukHaiCrossbow"
+    ],
+
+    "heavyranged": [
+        "MountainDwarfCrossbow",
+        "RhunCrossbow",
+        "DwarvenFlamecaster"
+    ],
+    "lightcavalry": [
+        "NumenoreanCavalry",
+        "MordorOrcWarg",
+        "UrukHaiWarg",
+        "NazgulMounted",
+        "RoyalHorseArcher",
+        "OathboundRider",
+        "Rohirrim"
+    ],
+    "heavycavalry": [
+        "BlackNumenoreanDreadKnight",
+        "SwanKnight",
+        "MountainDwarfChariot",
+        "HighElfCavalry",
+        "EasterlingKataphrakt",
+        "MorgulKnight",
+        "RoyalGuard",
+        "RohirrimCaptain",
+        "RohirrimChampion"
+    ]
+}

@@ -58,7 +58,7 @@
         "accuracy": 6,
         "final": true,
         "tags": [
-            "heavy cavalry"
+            "charge cavalry"
         ]
     },
     "TookBow": {
@@ -673,7 +673,7 @@
         "accuracy": 10,
         "final": true,
         "tags": [
-            "heavy cavalry"
+            "charge cavalry"
         ]
     },
     "SwanKnight": {
@@ -2963,7 +2963,7 @@
         "accuracy": 6,
         "final": false,
         "tags": [
-            "heavy cavalry"
+            "charge cavalry"
         ]
     },
     "Helm": {

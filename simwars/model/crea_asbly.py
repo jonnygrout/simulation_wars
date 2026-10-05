@@ -39,11 +39,15 @@ def build_perc_team(total_value, perc_dict, default_add, team_set=False):
 
     return team_dict
 
-def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict, pc=1) -> set[Monster]:
+def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=None, pc=1) -> set[Monster]:
     '''pc = 0 means all monster are the same, pc = 1 means stat randomization, pc=2 means chance of titles'''
+    if full_dict is None:
+        full_dict = cre_dict
     for x in cre_num:
         for _y in range(cre_num[x]):
-            team.add(Monster.from_dict(inherit(x, full_dict), x, player_controlled=pc))
+            data = inherit(x, full_dict)
+
+            team.add(Monster.from_dict(data, x, player_controlled=pc))
     return team
 
 def build_team(total_value, composition, default_add=None, team_set=False):

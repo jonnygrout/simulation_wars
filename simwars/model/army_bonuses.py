@@ -21,8 +21,8 @@ UNIT_TAGS = [
     "pikeman",
     "archer",
     "crossbowman",
-    "heavy cavalry",
-    "light cavalry",
+    "charge cavalry",
+    "ranged cavalry",
     "beast",
 
     # Battlefield roles

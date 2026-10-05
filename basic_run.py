@@ -11,15 +11,19 @@ import pathlib
 from simwars.ui.campaign_screen import CampaignSetupScreen, CampaignConfig
 from simwars.campaign.campaign_functions import gamble, shrine, rescue
 from simwars.campaign.player_team import PlayerTeam
-from campaign_types.draft_army import build_evil_team
 
 # print(final_creatures_list)
 
 team1 = teamadd(set(), {'IronHillsPikeman': 30, 'UrukHaiCrossbow': 20}, pc=2)
 team2 = teamadd(set(), {'IronHillsPikeman': 30, 'UrukHaiCrossbow': 20}, pc=2)
 
+for unit in final_creatures_list:
+    r_unit = crereturn(unit)
+    if "ranged cavalry" in r_unit.tags or "charge cavalry" in r_unit.tags:
+        print(unit)
+
 # team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
-battlesetup(team1, 1000, team2, 1000, pause=True, narration=True, extended_stats=True, sleep=0.5, plot=True, immediate_show=True, titles=True, army_bonuses=True)
+# battlesetup(team1, 1000, team2, 1000, pause=True, narration=True, extended_stats=True, sleep=0.5, plot=True, immediate_show=True, titles=True, army_bonuses=True)
 
 # finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 # final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}

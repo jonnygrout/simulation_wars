@@ -10,7 +10,6 @@ arena (build 2 armies with equal value)
 Monster Hunt
 
 custom titles (earned) with bonuses
-random titles with bonuses
 faction reputation/upgrades
 different battle objectives
 
@@ -25,3 +24,4 @@ fix ability ui
 
 
 Trebuchets or Meteors are leaving dead units unmarked on enemy team
+make some kind of scout or learner to reveal possible formations, troop weaknesses, allow ambushing of enemy, or reveal future battles.

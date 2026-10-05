@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+import json
 import random
 from simwars.model.ability_progression import get_synergy_bonus
 from simwars.model.levels import level_up
@@ -6,7 +7,11 @@ import unicodedata
 from collections import defaultdict
 from simwars.model.real_creatures import cre_dict, HEROES_SHORT
 from simwars.campaign.items import item_list
+from simwars.paths import DATA_DIR
 from simwars.data.ability_info import ALL_ABILITIES
+
+with open(DATA_DIR / "tags.json") as cre_file:
+    tags = json.load(cre_file)
 
 base_units = {
     "BlackBeast": "Werewolf",
@@ -111,6 +116,15 @@ def ab_name(name:str, type:int=0):
     return name
 
 def tagger(unit):
+        for tag, units in tags.items():
+            if unit.id in units:
+                if "heavy" in tag:
+                    unit.tags.add("heavy")
+                if "light" in tag:
+                    unit.tags.add("light")
+                if "medium" in tag:
+                    unit.tags.add("medium")
+                unit.tags.add(tag)
         name = unit.base_name.lower()
         if any(word in name for word in SPEARMAN):
             unit.tags.add("spearman")
@@ -126,9 +140,9 @@ def tagger(unit):
             unit.tags.add("archer")
         if any(word in name for word in CAVALRY):
             if unit.ranged:
-                unit.tags.add("light cavalry")
+                unit.tags.add("ranged cavalry")
             else:
-                unit.tags.add("heavy cavalry")
+                unit.tags.add("charge cavalry")
         if any(word in name for word in SHIELD):
             unit.tags.add("shieldbearer")
         if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"] or "mumakil" in name:

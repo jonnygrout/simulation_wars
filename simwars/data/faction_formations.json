@@ -29,12 +29,12 @@
     "Riders_of_the_West": {
         "requirements": {
             "hero": 1,
-            "heavy cavalry": 40
+            "charge cavalry": 40
         },
-        "targets": ["heavy cavalry"],
+        "targets": ["charge cavalry"],
         "faction_requirements": {
             "hero": ["Gondorian", "Eorlingas"],
-            "heavy cavalry": ["Gondorian", "Eorlingas"]
+            "charge cavalry": ["Gondorian", "Eorlingas"]
         },
         "effects": {
             "power": 3,
@@ -52,14 +52,14 @@
         "requirements": {
             "hero": 1,
             "elite": 15,
-            "heavy cavalry": 10,
+            "charge cavalry": 10,
             "commander": 5
         },
-        "targets": ["hero", "elite", "heavy cavalry"],
+        "targets": ["hero", "elite", "charge cavalry"],
         "faction_requirements": {
             "hero": "BlackNumenorean",
             "elite": "BlackNumenorean",
-            "heavy cavalry": "BlackNumenorean",
+            "charge cavalry": "BlackNumenorean",
             "commander": "BlackNumenorean"
         },
         "effects": {
@@ -81,10 +81,10 @@
             "elite": 25,
             "axeman": 20,
             "archer": 10,
-            "heavy cavalry": 20,
+            "charge cavalry": 20,
             "commander": 15
         },
-        "targets": ["hero", "elite", "heavy cavalry", "commander", "archer", "axeman"],
+        "targets": ["hero", "elite", "charge cavalry", "commander", "archer", "axeman"],
         "faction_requirements": "BlackNumenorean",
         "effects": {
             "power": 3,
@@ -250,12 +250,12 @@
     },
     "Eored": {
         "requirements": {
-            "heavy cavalry": 20,
-            "light cavalry": 10,
+            "charge cavalry": 20,
+            "ranged cavalry": 10,
             "hero": 1,
             "commander": 2
         },
-        "targets": ["heavy cavalry", "light cavalry"],
+        "targets": ["charge cavalry", "ranged cavalry"],
         "faction_requirements": "Eorlingas",
         "effects": {
             "power": 2,
@@ -270,14 +270,14 @@
     },
     "Ride_of_the_Éothéod": {
         "requirements": {
-            "heavy cavalry": 50,
-            "light cavalry": 20,
+            "charge cavalry": 50,
+            "ranged cavalry": 20,
             "hero": 1,
             "commander": 15,
             "elite": 20,
             "axeman": 20
         },
-        "targets": ["heavy cavalry", "light cavalry", "commander", "elite", "axeman"],
+        "targets": ["charge cavalry", "ranged cavalry", "commander", "elite", "axeman"],
         "faction_requirements": "Eorlingas",
         "effects": {
             "power": 2,
@@ -337,7 +337,7 @@
         "requirements": {
             "shieldbearer": 15,
             "spearman": 15,
-            "heavy cavalry": 10,
+            "charge cavalry": 10,
             "pikeman": 10,
             "hero": 1,
             "commander": 3
@@ -360,7 +360,7 @@
         "requirements": {
             "shieldbearer": 20,
             "spearman": 25,
-            "heavy cavalry": 15,
+            "charge cavalry": 15,
             "hero": 1,
             "commander": 10,
             "siege": 3,
@@ -387,7 +387,7 @@
     "Lothlorian_Battle_Host": {
         "requirements": {
             "elite": 15,
-            "heavy cavalry": 10,
+            "charge cavalry": 10,
             "spearman": 20,
             "hero": 1
         },
@@ -407,7 +407,7 @@
     "Rivendell_Legion": {
         "requirements": {
             "elite": 25,
-            "heavy cavalry": 20,
+            "charge cavalry": 20,
             "spearman": 20,
             "swordsman": 20,
             "archer": 10,
@@ -430,7 +430,7 @@
         "requirements": {
             "archer": 20,
             "swordsman": 15,
-            "heavy cavalry": 5
+            "charge cavalry": 5
         },
         "targets": ["all"],
         "faction_requirements": "Hobbits",
@@ -448,7 +448,7 @@
         "requirements": {
             "archer": 30,
             "swordsman": 30,
-            "heavy cavalry": 20
+            "charge cavalry": 20
         },
         "targets": ["all"],
         "faction_requirements": "Hobbits",
@@ -481,7 +481,7 @@
     "Host_of_Barad_Dur": {
         "requirements": {
             "swordsman": 20,
-            "heavy cavalry": 10,
+            "charge cavalry": 10,
             "hero": 1,
             "commander": 5,
             "support": 10
@@ -504,7 +504,7 @@
             "spearman": 10,
             "axeman": 20,
             "elite": 20,
-            "heavy cavalry": 15,
+            "charge cavalry": 15,
             "hero": 1,
             "siege": 1,
             "archer": 15,
@@ -553,7 +553,7 @@
             "elite": 20,
             "support": 10,
             "axeman": 15,
-            "heavy cavalry": 15,
+            "charge cavalry": 15,
             "commander": 10,
             "spearman": 10,
             "hero": 1
@@ -576,7 +576,7 @@
     "Kings_Host": {
         "requirements": {
             "shieldbearer": 15,
-            "heavy cavalry": 15,
+            "charge cavalry": 15,
             "elite": 15,
             "hero": 1
         },
@@ -598,7 +598,7 @@
             "spearman": 15,
             "archer": 20,
             "shieldbearer": 10,
-            "heavy cavalry": 10,
+            "charge cavalry": 10,
             "elite": 30,
             "hero": 1
         },
@@ -674,7 +674,7 @@
     "Mumuk_Band": {
         "requirements": {
             "beast": 2,
-            "heavy cavalry": 15,
+            "charge cavalry": 15,
             "elite": 15,
             "archer": 15,
             "commander": 5,
@@ -755,7 +755,7 @@
     "The_Hand_of_Saruman": {
         "requirements": {
             "siege": 2,
-            "heavy cavalry": 20,
+            "charge cavalry": 20,
             "crossbowman": 20,
             "elite": 15,
             "commander": 15,

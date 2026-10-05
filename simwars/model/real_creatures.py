@@ -14,6 +14,27 @@ else:
             cre_dict = json.load(cre_file)
 
 
+def get_lowest_descendants(faction):
+    children = [
+        x for x in cre_dict
+        if cre_dict[x]["aainherits"] == faction
+    ]
+
+    if not children:
+        return []
+
+    lowest = []
+
+    for child in children:
+        grandchildren = get_lowest_descendants(child)
+
+        if grandchildren:
+            lowest.extend(grandchildren)
+        else:
+            lowest.append(child)
+
+    return lowest
+
 def inherit(creature: str, data: dict[str, dict]) -> dict:
     inher = []
     try:
@@ -32,6 +53,7 @@ def inherit(creature: str, data: dict[str, dict]) -> dict:
     cre = {}
     for x in inher:
         cre |= x
+    
     return cre
 
 
@@ -67,12 +89,23 @@ def build_full_cre_dict(raw_dict: dict[str, dict]) -> dict[str, dict]:
 
 cre_dict = build_full_cre_dict(cre_dict)
 final_creatures_list = [x for x in cre_dict if cre_dict[x]["final"] is True]
+final_creatures_list.remove("Monster")
 tier2 = tier2_maker(cre_dict)
 units_by_faction = {tier: [x for x in cre_dict if cre_dict[x]["aainherits"] == tier] for tier in tier2}
 tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
+
+
+
+units_by_faction = {
+    tier: [x for x in cre_dict if cre_dict[x]["aainherits"] == tier]
+    for tier in tier2
+}
+
+tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
+
 for tier in tier1:
     if tier not in units_by_faction:
-        units_by_faction[tier] = [x for x in cre_dict if cre_dict[cre_dict[x]["aainherits"]]["aainherits"] == tier]
+        units_by_faction[tier] = get_lowest_descendants(tier)
 if __name__ == "__main__":
     print(tier2)
 
@@ -228,7 +261,8 @@ HEROES_LONG = [
     "Shelob Ungoliant-spawn",
     "Beorn Skinchanger",
     "Azog the Defiler",
-    "Isildur"
+    "Isildur",
+    "Mouth of Sauron",
 ]
 
 HEROES_SHORT = [
@@ -264,5 +298,6 @@ HEROES_SHORT = [
     "Oliphaunt",
     "Beorn",
     "Azog",
-    "Isildur"
+    "Isildur",
+    "MouthOfSauron",
 ]

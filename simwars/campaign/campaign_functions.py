@@ -440,7 +440,8 @@ def personal_shrine(team):
     creature = sor_team[place]
     print(f"You discover a {rarity.lower()} shrine dedicated to {creature.name}.")
     for x in range(random.randint(1, 3)):
-        give_titles(creature, chance_multiplier=5)
+        give_titles(creature, chance_multiplier=7)
+    creature.xp_multiplier += 0.3
     creature.health, creature.max_health = creature.max_health*1.3, creature.max_health*1.3
 
 def shrine(team):

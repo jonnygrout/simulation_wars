@@ -144,7 +144,7 @@ def shadowfax_buff_user(user):
 
 def shadowfax_buff_army(team):
     for unit in team.units:
-        if "heavy cavalry" in unit.tags or "cavalry" in unit.tags:
+        if "charge cavalry" in unit.tags or "cavalry" in unit.tags:
             unit.stat_changes["shadowfax"]["accuracy"] += 1
             unit.accuracy += 1
             unit.stat_changes["shadowfax"]["power"] += 2
@@ -183,7 +183,7 @@ def horn_of_the_mark_buff_user(user):
 
 def horn_of_the_mark_buff_army(team):
     for unit in team.units:
-        if "heavy cavalry" in unit.tags:
+        if "charge cavalry" in unit.tags:
             unit.ability_changes["Horn of the Mark"]["charge"] += 1.5
             unit.add_ability("charge", 1.5)
 

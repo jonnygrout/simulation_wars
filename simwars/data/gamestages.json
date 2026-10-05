@@ -1,204 +1,319 @@
-{"Khazad-dum": {
-    "stages":
-[
-    {"MountainDwarfAxe":15, "MountainDwarfShield":10},
-    {"WactcherOfTheWaters": 1, "MountainDwarfAxe":25, "MountainDwarfCrossbow":10, "VolcanoDwarfBroadsword":15, "KhazadHearthguard":3, "IronHillsPikeman": 15},
-    {"Dain": 1, "MountainDwarfWarHorner":15, "MountainDwarfCaptain":10, "MountainDwarfChariot":20, "MountainDwarfAxe":70, "MountainDwarfCrossbow":25, "VolcanoDwarfBroadsword":25, "DwarvenFlamecaster":10, "IronHillsPikeman": 30, "KhazadHearthguard":5, "MountainDwarfChampion": 10, "VolcanoDwarfDemolisher": 12},
-    {
-    "Dain": 2, 
-    "MountainDwarfDreadnought":40,
-    "MountainDwarfIronbreaker":80,
-    "MountainDwarfWarHorner":40,
-    "Thorin":2,
-    "MountainDwarfChariot":50,
-    "MountainDwarfAxe":500,
-    "MountainDwarfCaptain":25,
-    "MountainDwarfCrossbow":80,
-    "VolcanoDwarfCaptain":20,
-    "VolcanoDwarfBroadsword":120,
-    "DwarvenFlamecaster":35,
-    "KhazadHearthguard":60,
-    "Durin":2,
-    "MountainDwarfChampion":20,
-    "VolcanoDwarfChampion":15,
-    "VolcanoDwarfDemolisher":45,
-    "IronHillsPikeman":120
-    }],
-"forbidden": ["MountainDwarf", "VolcanoDwarf"]},
+{
+"Khazad-dum": {
+    "terrains": {
+        "Mountain": 0.30,
+        "Rough": 0.15,
+        "Cave": 0.40,
+        "Volcanic": 0.10,
+        "Snow": 0.05
+    },
+    "stages": [
+        {"MountainDwarfAxe":15, "MountainDwarfShield":10},
 
+        {"WactcherOfTheWaters": 1, "MountainDwarfAxe":25, "MountainDwarfCrossbow":10, "VolcanoDwarfBroadsword":15, "KhazadHearthguard":3, "IronHillsPikeman": 15},
+
+        {"Dain": 1, "MountainDwarfWarHorner":15, "MountainDwarfCaptain":10, "MountainDwarfChariot":20, "MountainDwarfAxe":70, "MountainDwarfCrossbow":25, "VolcanoDwarfBroadsword":25, "DwarvenFlamecaster":10, "IronHillsPikeman": 30, "KhazadHearthguard":5, "MountainDwarfChampion": 10, "VolcanoDwarfDemolisher": 12},
+
+        {
+            "Dain": 2,
+            "MountainDwarfDreadnought":40,
+            "MountainDwarfIronbreaker":80,
+            "MountainDwarfWarHorner":40,
+            "Thorin":2,
+            "MountainDwarfChariot":50,
+            "MountainDwarfAxe":500,
+            "MountainDwarfCaptain":25,
+            "MountainDwarfCrossbow":80,
+            "VolcanoDwarfCaptain":20,
+            "VolcanoDwarfBroadsword":120,
+            "DwarvenFlamecaster":35,
+            "KhazadHearthguard":60,
+            "Durin":2,
+            "MountainDwarfChampion":20,
+            "VolcanoDwarfChampion":15,
+            "VolcanoDwarfDemolisher":45,
+            "IronHillsPikeman":120
+        }
+    ],
+    "forbidden": ["MountainDwarf", "VolcanoDwarf"]
+},
 
 "Numenor": {
-    "stages":
-[
-    {"NumenoreanBow": 5, "NumenoreanSpear": 15, "NumenoreanSword": 10}, 
-    {"NumenoreanCaptain": 1, "NumenoreanChampion": 1, "NumenoreanShield":25, "NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 35, "Hurin": 1}, 
-    {"NumenoreanShield":55, "NumenoreanCaptain": 5, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100, "NumenoreanChampion": 5}, 
-    {
-    "Elendil": 1,
-    "NumenoreanCaptain":15,
-    "NumenoreanBow":120,
-    "NumenoreanShield":200,
-    "NumenoreanCavalry":100,
-    "NumenoreanSpear":700,
-    "NumenoreanChampion":20,
-    "Hurin":2,
-    "Turin": 1
-    }
-],
-"forbidden": ["Numenorean"]},
+    "terrains": {
+        "OpenPlains": 0.30,
+        "RollingHills": 0.25,
+        "Forest": 0.15,
+        "Rough": 0.10,
+        "Mountain": 0.10,
+        "Desert": 0.05,
+        "Swamp": 0.05
+    },
+    "stages": [
+        {"NumenoreanBow": 5, "NumenoreanSpear": 15, "NumenoreanSword": 10},
 
+        {"NumenoreanCaptain": 1, "NumenoreanChampion": 1, "NumenoreanShield":25, "NumenoreanBow": 15, "NumenoreanCavalry": 15, "NumenoreanSword": 35, "Hurin": 1},
+
+        {"NumenoreanShield":55, "NumenoreanCaptain": 5, "NumenoreanBow": 20, "NumenoreanCavalry": 20, "NumenoreanSpear": 100, "NumenoreanChampion": 5},
+
+        {
+            "Elendil": 1,
+            "NumenoreanCaptain":15,
+            "NumenoreanBow":120,
+            "NumenoreanShield":200,
+            "NumenoreanCavalry":100,
+            "NumenoreanSpear":700,
+            "NumenoreanChampion":20,
+            "Hurin":2,
+            "Turin":1
+        }
+    ],
+    "forbidden": ["Numenorean"]
+},
 
 "Gondor": {
-    "stages":
-[
-    {"GondorianBow":10, "GondorianSpear":25, "GondorianSword":10, "GondorianShield":10},
-    {"GondorianShield":30, "GondorianBow":25, "GondorianSpear":100, "GondorianCitadelGuard": 10},
-    {"GondorianShield":50, "GondorianBow":30, "GondorianCaptain":5, "GondorianSword":300, "Trebuchet": 2, "Aragorn":1, "Imrahil": 1, "GondorianCitadelGuard": 25, "SwanKnight": 15, "DunedainBow": 20},
-    {
-    "GondorianCaptain":40,
-    "GondorianBow":180,
-    "GondorianShield":250,
-    "GondorianSpear":350,
-    "GondorianSword":900,
-    "Trebuchet":20,
-    "Turin":2,
-    "Boromir":2,
-    "DunedainCaptain":8,
-    "DunedainChampion":6,
-    "DunedainSword":120,
-    "SwanKnight":80,
-    "GondorianCitadelGuard":120
-    }],
-"forbidden": ["Gondorian"]},
+    "terrains": {
+        "OpenPlains": 0.25,
+        "RollingHills": 0.20,
+        "Forest": 0.15,
+        "Rough": 0.15,
+        "Mountain": 0.10,
+        "Swamp": 0.05,
+        "Desert": 0.05,
+        "DenseForest": 0.05
+    },
+    "stages": [
+        {"GondorianBow":10, "GondorianSpear":25, "GondorianSword":10, "GondorianShield":10},
 
+        {"GondorianShield":30, "GondorianBow":25, "GondorianSpear":100, "GondorianCitadelGuard":10},
+
+        {"GondorianShield":50, "GondorianBow":30, "GondorianCaptain":5, "GondorianSword":300, "Trebuchet":2, "Aragorn":1, "Imrahil":1, "GondorianCitadelGuard":25, "SwanKnight":15, "DunedainBow":20},
+
+        {
+            "GondorianCaptain":40,
+            "GondorianBow":180,
+            "GondorianShield":250,
+            "GondorianSpear":350,
+            "GondorianSword":900,
+            "Trebuchet":20,
+            "Turin":2,
+            "Boromir":2,
+            "DunedainCaptain":8,
+            "DunedainChampion":6,
+            "DunedainSword":120,
+            "SwanKnight":80,
+            "GondorianCitadelGuard":120
+        }
+    ],
+    "forbidden": ["Gondorian"]
+},
 
 "Rohan": {
-    "stages":
-[
-    {"Rohirrim":20, "WestfoldMilitia": 35},
-    {"Rohirrim":100, "RohirrimCaptain":3, "RoyalHorseArcher":15, "WestfoldMilitia": 25},
-    {"Rohirrim":300, "RohirrimCaptain":5, "Ent":2, "Eorl":1, "RoyalHorseArcher":20, "OathboundRider":20, "RoyalGuard": 10, "RohirrimChampion": 2, "WestfoldMilitia": 50},
-    {
-    "Rohirrim":900,
-    "RohirrimCaptain":20,
-    "Ent":4,
-    "Eorl":2,
-    "Helm":3,
-    "RoyalHorseArcher":75,
-    "OathboundRider":120,
-    "RoyalGuard":80,
-    "RohirrimChampion":15
-    }
-],
-"forbidden": ["Eorlingas", "Ents"]},
+    "terrains": {
+        "OpenPlains": 0.50,
+        "RollingHills": 0.30,
+        "Forest": 0.08,
+        "Rough": 0.05,
+        "Mountain": 0.03,
+        "Swamp": 0.02,
+        "Snow": 0.02
+    },
+    "stages": [
+        {"Rohirrim":20, "WestfoldMilitia":35},
 
+        {"Rohirrim":100, "RohirrimCaptain":3, "RoyalHorseArcher":15, "WestfoldMilitia":25},
+
+        {"Rohirrim":300, "RohirrimCaptain":5, "Ent":2, "Eorl":1, "RoyalHorseArcher":20, "OathboundRider":20, "RoyalGuard":10, "RohirrimChampion":2, "WestfoldMilitia":50},
+
+        {
+            "Rohirrim":900,
+            "RohirrimCaptain":20,
+            "Ent":4,
+            "Eorl":2,
+            "Helm":3,
+            "RoyalHorseArcher":75,
+            "OathboundRider":120,
+            "RoyalGuard":80,
+            "RohirrimChampion":15
+        }
+    ],
+    "forbidden": ["Eorlingas", "Ents"]
+},
 
 "Isengard": {
-    "stages":
-[
-    {"UrukHaiShield":20, "UrukHaiSpear":25, "UrukHaiSword":15},
-    {"UrukHaiSpear":35, "UrukHaiCrossbow":15, "UrukHaiShield":50, "UrukHaiWarg":15, "UrukHaiBerserker":10, "UrukHaiVanguard": 10, "UrukHaiSword":40},
-    {"OlogHai":5, "UrukHaiSpear":50, "UrukHaiSword":110, "UrukHaiCaptain":5, "UrukHaiCrossbow":25, "UrukHaiWarg":25, "UrukHaiBerserker":30, "Saruman":1, "UrukHaiChampion": 5, "UrukHaiVanguard": 25, "IsengardBallista": 2},
-    {
-    "UrukHaiCaptain":20,
-    "UrukHaiShield":250,
-    "UrukHaiWarg":100,
-    "UrukHaiCrossbow":120,
-    "UrukHaiSpear":700,
-    "UrukHaiBerserker":90,
-    "OlogHai":20,
-    "Saruman":2,
-    "UrukHaiChampion":15,
-    "UrukHaiVanguard":120,
-    "IsengardBallista":15
-    }
-],
-"forbidden": ["UrukHai"]},
+    "terrains": {
+        "Rough": 0.25,
+        "RollingHills": 0.20,
+        "OpenPlains": 0.15,
+        "Mountain": 0.15,
+        "Forest": 0.10,
+        "Volcanic": 0.10,
+        "Cave": 0.05
+    },
+    "stages": [
+        {"UrukHaiShield":20, "UrukHaiSpear":25, "UrukHaiSword":15},
 
+        {"UrukHaiSpear":35, "UrukHaiCrossbow":15, "UrukHaiShield":50, "UrukHaiWarg":15, "UrukHaiBerserker":10, "UrukHaiVanguard":10, "UrukHaiSword":40},
+
+        {"OlogHai":5, "UrukHaiSpear":50, "UrukHaiSword":110, "UrukHaiCaptain":5, "UrukHaiCrossbow":25, "UrukHaiWarg":25, "UrukHaiBerserker":30, "Saruman":1, "UrukHaiChampion":5, "UrukHaiVanguard":25, "IsengardBallista":2},
+
+        {
+            "UrukHaiCaptain":20,
+            "UrukHaiShield":250,
+            "UrukHaiWarg":100,
+            "UrukHaiCrossbow":120,
+            "UrukHaiSpear":700,
+            "UrukHaiBerserker":90,
+            "OlogHai":20,
+            "Saruman":2,
+            "UrukHaiChampion":15,
+            "UrukHaiVanguard":120,
+            "IsengardBallista":15
+        }
+    ],
+    "forbidden": ["UrukHai"]
+},
 
 "Mordor": {
-    "stages":
-[
-    {"MordorOrcSword":45, "MordorOrcSpear":25, "MordorOrcCaptain": 5, "MorgulStalker":3, "MouthOfSauron":1, "MorannonOrc": 20, "MordorOrcChampion": 15},
-    {"MordorOrcCaptain":10, "MordorOrcSword":100, "MordorOrcBow":30, "HillTroll": 5, "MordorOrcDrummer":15, "MorgulKnight":5, "MouthOfSauron":2, "Gothmog": 1, "MorannonOrc": 60, "BlackGuard": 15},
-    {"MorgulKingSlayer": 2, "Werewolf": 10, "MordorOrcCaptain":10, "MordorOrcBow":30, "MordorOrcSpear":500, "ColdDrake":3, "MordorOrcWarg":50, "FellBeast":10, "MountainTroll":10, "Grond":1, "MordorOrcDrummer":25, "MorgulStalker":10, "BlackNumenoreanSword": 60, "BlackNumenoreanChampion": 10, "MorannonOrc": 150},
-    {"Shelob": 2, "BlackNumenoreanAxe":25, "MordorOrcChampion": 35, "MordorOrcCaptain":25, "MordorOrcBow":70, "MordorOrcSword":1200, "MordorOrcSpear":600, "MorannonOrc":200, "MountainTroll":20, "HillTroll":25, "Grond":2, "Nazgul":3, "MordorOrcDrummer":35, "FellBeast": 7,"DragonOfTheNorth":1, "TrollSoulCrusher":5, "BlackNumenoreanDreadKnight":20, "OlogHai":10, "MorgulKnight":25, "AngmarHexer": 10, "BlackGuard": 40, "BlackNumenoreanChampion": 10},
-    {"MorgulKingSlayer": 8, "Werewolf": 20, "BlackNumenoreanAxe":80, "Witch-King":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollKing":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15, "OlogHai":20, "MorgulKnight":20, "Balrog":1,
-    "DragonOfTheNorth": 1, "ColdDrake": 5, "AngmarHexer": 5, "BlackGuard": 75, "BlackNumenoreanSword": 150, "BlackNumenoreanChampion": 10, "Gothmog": 2, "MorannonOrc": 500},
-    {
-"MorgulKingSlayer": 15, 
-"Werewolf": 25,
-"Witch-King":2,
-"MordorOrcCaptain":40,
-"MordorOrcBow":200,
-"Nazgul":12,
-"NazgulMounted":15,
-"MountainTroll":40,
-"MordorOrcSword":7000,
-"MordorOrcWarg":250,
-"TrollKing":8,
-"Grond":6,
-"MordorOrcDrummer":80,
-"MorgulStalker":40,
-"TrollSoulCrusher":40,
-"BlackNumenoreanDreadKnight":20,
-"BlackNumenoreanCaptain":12,
-"BlackNumenoreanBow":60,
-"BlackNumenoreanAxe":80,
-"BlackNumenoreanSword":300,
-"BlackNumenoreanChampion":20,
-"BlackGuard":180,
-"OlogHai":40,
-"MorgulKnight":40,
-"Balrog":2,
-"DragonOfTheNorth":2,
-"ColdDrake":15,
-"AngmarHexer":12,
-"Gothmog":4,
-"MorannonOrc":1500,
-"Meteor":2
-}
-],
-"forbidden": ["MordorOrc", "Troll", "Ringwraith", "Goblin", "UrukHai", "BlackNumenorean", "BlackBeast"]},
+    "terrains": {
+        "Rough": 0.25,
+        "Volcanic": 0.20,
+        "Mountain": 0.15,
+        "OpenPlains": 0.15,
+        "Desert": 0.10,
+        "RollingHills": 0.05,
+        "Swamp": 0.05,
+        "Cave": 0.05
+    },
+    "stages": [
+        {"MordorOrcSword":45, "MordorOrcSpear":25, "MordorOrcCaptain":5, "MorgulStalker":3, "MouthOfSauron":1, "MorannonOrc":20, "MordorOrcChampion":15},
 
+        {"MordorOrcCaptain":10, "MordorOrcSword":100, "MordorOrcBow":30, "HillTroll":5, "MordorOrcDrummer":15, "MorgulKnight":5, "MouthOfSauron":2, "Gothmog":1, "MorannonOrc":60, "BlackGuard":15},
+
+        {"MorgulKingSlayer":2, "Werewolf":10, "MordorOrcCaptain":10, "MordorOrcBow":30, "MordorOrcSpear":500, "ColdDrake":3, "MordorOrcWarg":50, "FellBeast":10, "MountainTroll":10, "Grond":1, "MordorOrcDrummer":25, "MorgulStalker":10, "BlackNumenoreanSword":60, "BlackNumenoreanChampion":10, "MorannonOrc":150},
+
+        {"Shelob":2, "BlackNumenoreanAxe":25, "MordorOrcChampion":35, "MordorOrcCaptain":25, "MordorOrcBow":70, "MordorOrcSword":1200, "MordorOrcSpear":600, "MorannonOrc":200, "MountainTroll":20, "HillTroll":25, "Grond":2, "Nazgul":3, "MordorOrcDrummer":35, "FellBeast":7, "DragonOfTheNorth":1, "TrollSoulCrusher":5, "BlackNumenoreanDreadKnight":20, "OlogHai":10, "MorgulKnight":25, "AngmarHexer":10, "BlackGuard":40, "BlackNumenoreanChampion":10},
+
+        {"MorgulKingSlayer":8, "Werewolf":20, "BlackNumenoreanAxe":80, "Witch-King":1, "MordorOrcCaptain":20, "MordorOrcBow":80, "Nazgul":9, "NazgulMounted":10, "MountainTroll":20, "MordorOrcSword":3000, "MordorOrcWarg":100, "TrollKing":3, "Grond":3, "MordorOrcDrummer":40, "MorgulStalker":15, "TrollSoulCrusher":20, "BlackNumenoreanDreadKnight":10, "BlackNumenoreanCaptain":5, "BlackNumenoreanBow":15, "OlogHai":20, "MorgulKnight":20, "Balrog":1, "DragonOfTheNorth":1, "ColdDrake":5, "AngmarHexer":5, "BlackGuard":75, "BlackNumenoreanSword":150, "BlackNumenoreanChampion":10, "Gothmog":2, "MorannonOrc":500},
+
+        {
+            "MorgulKingSlayer":15,
+            "Werewolf":25,
+            "Witch-King":2,
+            "MordorOrcCaptain":40,
+            "MordorOrcBow":200,
+            "Nazgul":12,
+            "NazgulMounted":15,
+            "MountainTroll":40,
+            "MordorOrcSword":7000,
+            "MordorOrcWarg":250,
+            "TrollKing":8,
+            "Grond":6,
+            "MordorOrcDrummer":80,
+            "MorgulStalker":40,
+            "TrollSoulCrusher":40,
+            "BlackNumenoreanDreadKnight":20,
+            "BlackNumenoreanCaptain":12,
+            "BlackNumenoreanBow":60,
+            "BlackNumenoreanAxe":80,
+            "BlackNumenoreanSword":300,
+            "BlackNumenoreanChampion":20,
+            "BlackGuard":180,
+            "OlogHai":40,
+            "MorgulKnight":40,
+            "Balrog":2,
+            "DragonOfTheNorth":2,
+            "ColdDrake":15,
+            "AngmarHexer":12,
+            "Gothmog":4,
+            "MorannonOrc":1500,
+            "Meteor":2
+        }
+    ],
+    "forbidden": ["MordorOrc", "Troll", "Ringwraith", "Goblin", "UrukHai", "BlackNumenorean", "BlackBeast"]
+},
 
 "Gondolin": {
-    "stages":
-[
-    {"HighElfSpear":25, "HighElfBow":10, "HighElfSentinel":10, "HouseOfTheSwallow": 5},
-    {"HighElfCaptain":5, "HighElfSwords":30, "HighElfBow":20, "HighElfCavalry":20, "HighElfBladeDancer":30, "HighElfChampion": 10, "NoldorBlademaster":5, "HouseOfTheSwallow": 12, "HouseOfTheFountain": 12, "Duilin": 1},
-    {"HighElfSpear":100, "HighElfBow":40, "HighElfCaptain":15, "HighElfSwords":80, "HighElfCavalry":50, "HighElfSentinel":40, "NoldorBlademaster":20, "Beleg": 1, "HighElfChampion": 20, "GreatEagle":5, "HouseOfTheSwallow": 20, "HouseOfTheFountain": 20, "HouseOfTheHammer": 15, "HouseOfTheWing": 15, "Duilin": 1, "Rog": 1},
-    {"Trebuchet":15, "Gandalf":1, "HighElfBow":200, "HighElfCaptain":40, "HighElfSwords":350, "HighElfCavalry":250, "HighElfSpear":400, "Gil-galad":1, "HighElfBladeDancer":150, "HighElfSentinel":200, "NoldorBlademaster":100, "Glorfindel":1, "Elrond": 1, "Fingolfin": 1, "HighElfChampion": 45, "HouseOfTheSwallow": 60, "HouseOfTheFountain": 100, "HouseOfTheHammer": 80, "HouseOfTheWing": 100, "Duilin": 1, "Ecthelion": 1, "Rog": 1, "Tuor": 1}
-],
-"forbidden": ["HighElf", "WoodElf"]},
+    "terrains": {
+        "Mountain": 0.25,
+        "Forest": 0.20,
+        "Rough": 0.15,
+        "DenseForest": 0.15,
+        "RollingHills": 0.10,
+        "OpenPlains": 0.05,
+        "Snow": 0.05,
+        "Cave": 0.05
+    },
+    "stages": [
+        {"HighElfSpear":25, "HighElfBow":10, "HighElfSentinel":10, "HouseOfTheSwallow":5},
 
+        {"HighElfCaptain":5, "HighElfSwords":30, "HighElfBow":20, "HighElfCavalry":20, "HighElfBladeDancer":30, "HighElfChampion":10, "NoldorBlademaster":5, "HouseOfTheSwallow":12, "HouseOfTheFountain":12, "Duilin":1},
+
+        {"HighElfSpear":100, "HighElfBow":40, "HighElfCaptain":15, "HighElfSwords":80, "HighElfCavalry":50, "HighElfSentinel":40, "NoldorBlademaster":20, "Beleg":1, "HighElfChampion":20, "GreatEagle":5, "HouseOfTheSwallow":20, "HouseOfTheFountain":20, "HouseOfTheHammer":15, "HouseOfTheWing":15, "Duilin":1, "Rog":1},
+
+        {"Trebuchet":15, "Gandalf":1, "HighElfBow":200, "HighElfCaptain":40, "HighElfSwords":350, "HighElfCavalry":250, "HighElfSpear":400, "Gil-galad":1, "HighElfBladeDancer":150, "HighElfSentinel":200, "NoldorBlademaster":100, "Glorfindel":1, "Elrond":1, "Fingolfin":1, "HighElfChampion":45, "HouseOfTheSwallow":60, "HouseOfTheFountain":100, "HouseOfTheHammer":80, "HouseOfTheWing":100, "Duilin":1, "Ecthelion":1, "Rog":1, "Tuor":1}
+    ],
+    "forbidden": ["HighElf", "WoodElf"]
+},
 
 "Mirkwood": {
-    "stages":
-[
-    {"WoodElfBow":12, "WoodElfSwords":13},
-    {"GiantSpider": 10, "WoodElfSwords":35, "WoodElfBow":20, "WoodElfCaptain": 2, "Ent": 2, "WoodElfShadowArcher":5, "Legolas":1, "Huorn": 10, "Bard":1},
-    {"Bard":1, "Beorn":1, "WoodElfBow":85, "WoodElfCaptain":6, "WoodElfSwords":60, "Fangorn": 2, "Ent": 15, "Legolas":2, "Thranduil":1, "WoodElfChampion": 3, "Huorn": 5, "GreatEagle": 2, "WoodElfShadowArcher":15}
-],
-"forbidden": ["WoodElf", "Ents", "HighElf"]},
+    "terrains": {
+        "DenseForest": 0.50,
+        "Forest": 0.25,
+        "Rough": 0.10,
+        "Swamp": 0.05,
+        "RollingHills": 0.05,
+        "Mountain": 0.03,
+        "OpenPlains": 0.02
+    },
+    "stages": [
+        {"WoodElfBow":12, "WoodElfSwords":13},
 
+        {"GiantSpider":10, "WoodElfSwords":35, "WoodElfBow":20, "WoodElfCaptain":2, "Ent":2, "WoodElfShadowArcher":5, "Legolas":1, "Huorn":10, "Bard":1},
+
+        {"Bard":1, "Beorn":1, "WoodElfBow":85, "WoodElfCaptain":6, "WoodElfSwords":60, "Fangorn":2, "Ent":15, "Legolas":2, "Thranduil":1, "WoodElfChampion":3, "Huorn":5, "GreatEagle":2, "WoodElfShadowArcher":15}
+    ],
+    "forbidden": ["WoodElf", "Ents", "HighElf"]
+},
 
 "Harad": {
-    "stages":
-[
-    {"HaradrimSword":30, "HaradrimSpear":20},
-    {"HaradrimSpear":40, "HaradrimSword":50, "HaradrimBow":20, "HaradrimSerpentGuard": 8, "RhunShield":15, "RhunAxe":10},
-    {"HaradrimSpear":50, "HaradrimBow":25, "HaradrimStandardBearer":3, "HaradrimMumakil":2, "HaradrimSword":90, "RhunShield":20, "RhunAxe":18, "RhunCrossbow":10},
-    {"HaradrimSpear":150, "HaradrimStandardBearer":7, "HaradrimBow":40, "HaradrimMumakil":4, "HaradrimSword":200, "EasterlingKataphrakt": 8, "HaradrimSerpentGuard": 25, "HaradrimChampion": 5, "CorsairReaver": 40, "RhunShield":30, "RhunAxe":40, "RhunCrossbow":20}
-],
-"forbidden": ["Southrons"]},
+    "terrains": {
+        "Desert": 0.55,
+        "OpenPlains": 0.20,
+        "Rough": 0.10,
+        "RollingHills": 0.05,
+        "Mountain": 0.05,
+        "Volcanic": 0.03,
+        "Swamp": 0.02
+    },
+    "stages": [
+        {"HaradrimSword":30, "HaradrimSpear":20},
+
+        {"HaradrimSpear":40, "HaradrimSword":50, "HaradrimBow":20, "HaradrimSerpentGuard":8, "RhunShield":15, "RhunAxe":10},
+
+        {"HaradrimSpear":50, "HaradrimBow":25, "HaradrimStandardBearer":3, "HaradrimMumakil":2, "HaradrimSword":90, "RhunShield":20, "RhunAxe":18, "RhunCrossbow":10},
+
+        {"HaradrimSpear":150, "HaradrimStandardBearer":7, "HaradrimBow":40, "HaradrimMumakil":4, "HaradrimSword":200, "EasterlingKataphrakt":8, "HaradrimSerpentGuard":25, "HaradrimChampion":5, "CorsairReaver":40, "RhunShield":30, "RhunAxe":40, "RhunCrossbow":20}
+    ],
+    "forbidden": ["Southrons"]
+},
 
 "Goblin town": {
-    "stages":
-[
-    {"GoblinSword": 15},
-    {"GoblinSword": 25, "GoblinBow": 5, "GoblinCaveBurrower":5, "GoblinFanatic": 5, "CaveTroll": 1},
-    {"GoblinCaptain": 3, "GoblinBow": 20, "GoblinSword": 90, "GoblinCaveBurrower":20, "GoblinFanatic": 15, "StoneGiant": 1, "CaveTroll": 2}
-],
-"forbidden": ["Goblin"]}
+    "terrains": {
+        "Cave": 0.35,
+        "Mountain": 0.25,
+        "Rough": 0.15,
+        "Forest": 0.10,
+        "DenseForest": 0.05,
+        "Snow": 0.05,
+        "RollingHills": 0.05
+    },
+    "stages": [
+        {"GoblinSword":15},
+
+        {"GoblinSword":25, "GoblinBow":5, "GoblinCaveBurrower":5, "GoblinFanatic":5, "CaveTroll":1},
+
+        {"GoblinCaptain":3, "GoblinBow":20, "GoblinSword":90, "GoblinCaveBurrower":20, "GoblinFanatic":15, "StoneGiant":1, "CaveTroll":2}
+    ],
+    "forbidden": ["Goblin"]
+}
 }
