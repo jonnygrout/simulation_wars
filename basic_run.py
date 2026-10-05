@@ -17,10 +17,7 @@ from simwars.campaign.player_team import PlayerTeam
 team1 = teamadd(set(), {'IronHillsPikeman': 30, 'UrukHaiCrossbow': 20}, pc=2)
 team2 = teamadd(set(), {'IronHillsPikeman': 30, 'UrukHaiCrossbow': 20}, pc=2)
 
-for unit in final_creatures_list:
-    r_unit = crereturn(unit)
-    if "ranged cavalry" in r_unit.tags or "charge cavalry" in r_unit.tags:
-        print(unit)
+print(tier2)
 
 # team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
 # battlesetup(team1, 1000, team2, 1000, pause=True, narration=True, extended_stats=True, sleep=0.5, plot=True, immediate_show=True, titles=True, army_bonuses=True)

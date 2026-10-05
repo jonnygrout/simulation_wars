@@ -6,7 +6,7 @@ from simwars.paths import DATA_DIR
 import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
-from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin
+from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin, terrain_applier
 
 def team_regain(team, regain=0.4):
     for x in team:
@@ -108,16 +108,20 @@ def text_assemble(country: str, fights: list, text: list):
     text.append(f"Wonderful, you have conquered {country}.")
 
 
-def make_region(name, fights, multipliers=None):
+def make_region(name, fights, terrains, multipliers=None):
     location_dict = {"Isengard": orthanc, "Gondor": minas_tirith, "Khazad-dum": kazad_dum, "Gondolin": gondolin, "Mordor": barad_dur}
     stronghold_dict = {"Isengard": "Orthanc", "Gondor": "Minas Tirith", "Khazad-dum": "Kazad-Dum", "Gondolin": "Gondolin", "Mordor": "Barad-Dur"}
     def make_stage(i):
         def stage(team):
+            terrain = random.choices(list(terrains.keys()), weights=list(terrains.values()), k=1)[0]
+            input(f"You are fighting in a {terrain} terrain.")
+            terrain_applier(team.units, terrain)
             enemy_team = teamadd(set(), fights[i])
+            terrain_applier(enemy_team, terrain)
             ambushed, chokepoint = 0, False
             if i == len(fights)-1 and name in location_dict:
                 enemy_team, chokepoint = location_dict[name](enemy_team, False)
-                ambushed = 1
+                ambushed = random.randint(1, 2)
                 input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]!s}")
             enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
             enemy_multiplier = min(1.0, enemy_multiplier)
@@ -136,7 +140,7 @@ def make_region(name, fights, multipliers=None):
                 ),
                 fights[i],
                 team
-            )
+            ), terrain
 
         return stage
     stages = [make_stage(i) for i in range(len(fights))]
@@ -157,6 +161,7 @@ def Mordor():
     return make_region(
         "Mordor",
         gamestages["Mordor"]["stages"],
+        gamestages["Mordor"]["terrains"],
     )
 
 
@@ -164,6 +169,7 @@ def Gondolin():
     return make_region(
         "Gondolin",
         gamestages["Gondolin"]["stages"],
+        gamestages["Gondolin"]["terrains"],
     )
 
 
@@ -171,6 +177,7 @@ def Numenor():
     return make_region(
         "Numenor",
         gamestages["Numenor"]["stages"],
+        gamestages["Numenor"]["terrains"]
     )
 
 
@@ -178,6 +185,7 @@ def Khazad_dum():
     return make_region(
         "Khazad-dum",
         gamestages["Khazad-dum"]["stages"],
+        gamestages["Khazad-dum"]["terrains"]
     )
 
 
@@ -188,6 +196,7 @@ def Gondor():
     return make_region(
         "Gondor",
         gamestages["Gondor"]["stages"],
+        gamestages["Gondor"]["terrains"]
     )
 
 
@@ -195,6 +204,7 @@ def Rohan():
     return make_region(
         "Rohan",
         gamestages["Rohan"]["stages"],
+        gamestages["Rohan"]["terrains"]
     )
 
 
@@ -202,6 +212,7 @@ def Isengard():
     return make_region(
         "Isengard",
         gamestages["Isengard"]["stages"],
+        gamestages["Isengard"]["terrains"]
     )
 
 
@@ -213,6 +224,7 @@ def Mirkwood():
     return make_region(
         "Mirkwood",
         gamestages["Mirkwood"]["stages"],
+        gamestages["Mirkwood"]["terrains"]
     )
 
 
@@ -220,6 +232,7 @@ def Harad():
     return make_region(
         "Harad",
         gamestages["Harad"]["stages"],
+        gamestages["Harad"]["terrains"]
     )
 
 
@@ -227,6 +240,7 @@ def Goblin_Town():
     return make_region(
         "Goblin town",
         gamestages["Goblin town"]["stages"],
+        gamestages["Goblin town"]["terrains"]
     )
 
 

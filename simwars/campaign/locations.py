@@ -1,5 +1,75 @@
+import json
+import math
 import random
 from simwars.model.nations import EVIL
+from simwars.paths import DATA_DIR
+
+with open(DATA_DIR / "terrains.json") as f:
+    terrains = json.load(f)
+
+terrain_suitability = {
+    "BlackBeast": ["Rough", "Mountain", "Desert"],
+
+    "BlackNumenorean": ["Rough", "OpenPlains"],
+
+    "Dunedain": ["Forest", "Rough", "RollingHills"],
+
+    "Edain": ["OpenPlains", "RollingHills", "Forest"],
+
+    "Eldar": ["Forest", "RollingHills"],
+
+    "Ents": ["Forest", "DenseForest"],
+
+    "Eorlingas": ["OpenPlains", "RollingHills"],
+
+    "Goblin": ["Cave", "Mountain", "Rough"],
+
+    "Gondorian": ["OpenPlains", "RollingHills"],
+
+    "HighElf": ["Mountain", "Forest", "RollingHills"],
+
+    "Hobbits": ["Forest", "RollingHills"],
+
+    "Meteors": ["Volcanic"],
+
+    "MordorOrc": ["Rough", "Volcanic", "Mountain"],
+
+    "MountainDwarf": ["Mountain", "Cave", "Rough"],
+
+    "Numenorean": ["OpenPlains", "RollingHills", "Mountain"],
+
+    "Ringwraith": ["Rough", "Swamp", "OpenPlains"],
+
+    "Southrons": ["Desert", "OpenPlains"],
+
+    "Troll": ["Mountain", "Rough", "Cave"],
+
+    "UrukHai": ["Rough", "OpenPlains", "Mountain"],
+
+    "VolcanoDwarf": ["Volcanic", "Mountain", "Cave"],
+
+    "WildBeasts": ["Forest", "Rough", "Mountain"],
+
+    "Wizard": ["Forest", "Mountain"],
+
+    "WoodElf": ["DenseForest", "Forest", "RollingHills"],
+}
+
+def terrain_applier(team, terrain):
+    mul_dict = terrains.get(terrain, {})
+    for unit in team:
+        for tag, mul in mul_dict.items():
+            if tag in unit.tags:
+                act_mul = round(math.sqrt(mul), 2)
+                unit.power *= act_mul
+                unit.stat_mul_changes["terrain"]["power"] *= act_mul
+                unit.accuracy *= act_mul
+                unit.stat_mul_changes["terrain"]["accuracy"] *= act_mul
+        if terrain in terrain_suitability.get(unit.inherits, []):
+            unit.power *= 1.1
+            unit.stat_mul_changes["terrain"]["power"] *= 1.1
+            unit.accuracy *= 1.1
+            unit.stat_mul_changes["terrain"]["accuracy"] *= 1.1
 
 def regular(team, player_team=True):
     army = team if not player_team else team.units
@@ -15,13 +85,13 @@ def base_location(team, chokepoint=0, not_units=False, player_team=True):
     for unit in army:
         if "cavalry" in unit.tags:
             unit.power *= 0.8
-            unit.stat_mul_changes["location"]["power"] += 0.8
+            unit.stat_mul_changes["location"]["power"] *= 0.8
         if unit.ranged:
             unit.power *= 1.25
-            unit.stat_mul_changes["location"]["power"] += 1.25
+            unit.stat_mul_changes["location"]["power"] *= 1.25
         if unit.ranged:
             unit.accuracy *= 1.25
-            unit.stat_mul_changes["location"]["accuracy"] += 1.25
+            unit.stat_mul_changes["location"]["accuracy"] *= 1.25
         if random.random() < 0.5:
             unit.add_ability("deflect", 1)
             unit.ability_changes["location"]["deflect"] += 1
@@ -77,10 +147,10 @@ def helms_deep(team, player_team=True) -> tuple[set, int]:
     for unit in army:
         if "cavalry" in unit.tags:
             unit.power *= 0.9
-            unit.stat_mul_changes["location"]["power"] += 0.9
+            unit.stat_mul_changes["location"]["power"] *= 0.9
         if unit.ranged:
             unit.power *= 1.25
-            unit.stat_mul_changes["location"]["power"] += 1.25
+            unit.stat_mul_changes["location"]["power"] *= 1.25
         if random.random() < 0.35:
             unit.add_ability("deflect", 1)
             unit.ability_changes["location"]["deflect"] += 1
@@ -102,12 +172,12 @@ def orthanc(team, player_team=True) -> tuple[set, int]:
     for unit in army:
         if "cavalry" in unit.tags:
             unit.power *= 0.8
-            unit.stat_mul_changes["location"]["power"] += 0.8
+            unit.stat_mul_changes["location"]["power"] *= 0.8
         if unit.ranged:
             unit.power *= 1.3
-            unit.stat_mul_changes["location"]["power"] += 1.3
+            unit.stat_mul_changes["location"]["power"] *= 1.3
             unit.accuracy *= 1.3
-            unit.stat_mul_changes["location"]["accuracy"] += 1.3
+            unit.stat_mul_changes["location"]["accuracy"] *= 1.3
         if random.random() < 0.05:
             unit.add_ability("explode", 1.5)
             unit.ability_changes["location"]["explode"] += 1.5
@@ -123,12 +193,12 @@ def barad_dur(team, player_team=True) -> tuple[set, int]:
     for unit in army:
         if "cavalry" in unit.tags:
             unit.power *= 0.8
-            unit.stat_mul_changes["location"]["power"] += 0.8
+            unit.stat_mul_changes["location"]["power"] *= 0.8
         if unit.ranged:
             unit.power *= 1.3
-            unit.stat_mul_changes["location"]["power"] += 1.3
+            unit.stat_mul_changes["location"]["power"] *= 1.3
             unit.accuracy *= 1.3
-            unit.stat_mul_changes["location"]["accuracy"] += 1.3
+            unit.stat_mul_changes["location"]["accuracy"] *= 1.3
         if random.random() < 0.05:
             unit.add_ability("assassinate", 1)
             unit.ability_changes["location"]["assassinate"] += 1
@@ -147,10 +217,10 @@ def dol_goldur(team, player_team=True) -> tuple[set, int]:
     for unit in army:
         if "cavalry" in unit.tags:
             unit.power *= 0.9
-            unit.stat_mul_changes["location"]["power"] += 0.9
+            unit.stat_mul_changes["location"]["power"] *= 0.9
         if unit.ranged:
             unit.power *= 1.15
-            unit.stat_mul_changes["location"]["power"] += 1.15
+            unit.stat_mul_changes["location"]["power"] *= 1.15
         if random.random() < 0.05:
             unit.add_ability("fear", 1)
             unit.ability_changes["location"]["fear"] += 1
@@ -203,10 +273,10 @@ def gondolin(team, player_team=True) -> tuple[set, int]:
             unit.ability_changes["location"]["deflect"] += 1
         if random.random() < 0.6:
             unit.accuracy *= 1.5
-            unit.stat_mul_changes["location"]["accuracy"] += 1.5
+            unit.stat_mul_changes["location"]["accuracy"] *= 1.5
         if random.random() < 0.5:
             unit.armor *= 1.5
-            unit.stat_mul_changes["location"]["armor"] += 1.5
+            unit.stat_mul_changes["location"]["armor"] *= 1.5
         if random.random() < 0.05:
             unit.attacks += 1
             unit.stat_changes["location"]["attacks"] += 1
@@ -222,10 +292,10 @@ def black_gate(team, player_team=True) -> tuple[set, int]:
     for unit in army:
         if "cavalry" in unit.tags:
             unit.power *= 0.9
-            unit.stat_mul_changes["location"]["power"] += 0.9
+            unit.stat_mul_changes["location"]["power"] *= 0.9
         if unit.ranged:
             unit.power *= 1.15
-            unit.stat_mul_changes["location"]["power"] += 1.15
+            unit.stat_mul_changes["location"]["power"] *= 1.15
         if random.random() < 0.05:
             unit.add_ability("fear", 1)
             unit.ability_changes["location"]["fear"] += 1

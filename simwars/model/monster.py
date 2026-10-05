@@ -58,6 +58,7 @@ def make_stat_block():
         "formation": defaultdict(float),
         "item": defaultdict(float),
         "location": defaultdict(float),
+        "terrain": defaultdict(float),
     }
     for x in item_list:
         dictionary[x] = defaultdict(float)
@@ -396,12 +397,15 @@ class Monster:
         self.started_turn = False
 
     def reset_battle_stat(self, max_stat, stat_name, health=False, health_mul=1):
-        self.stat_mul_changes["default"] = {"health": health/self.max_health if health else 1}
-        self.stat_mul_changes["default"]["health"] += health_mul
-        stat = max_stat+sum(x.get(stat_name, 0) for x in self.stat_changes.values())
-        for x in self.stat_mul_changes:
-            if x == stat_name:
-                stat *= self.stat_mul_changes[x]
+        stat = max_stat + sum(
+            x.get(stat_name, 0)
+            for x in self.stat_changes.values()
+        )
+
+        for bonus in self.stat_mul_changes.values():
+            if stat_name in bonus:
+                stat *= bonus[stat_name]
+
         return stat
 
     def reset_battle_stat_changes(self, regain, complete=False):
@@ -431,7 +435,11 @@ class Monster:
             setattr(self, stat, getattr(self, stat) - amount)
 
         for stat, mul_amount in self.stat_mul_changes[bonus].items():
-            setattr(self, stat, getattr(self, stat) * 1-mul_amount)
+            setattr(
+                self,
+                stat,
+                getattr(self, stat) / mul_amount
+            )
 
         # undo flat ability bonuses
         for ability, amount in self.ability_changes[bonus].items():
