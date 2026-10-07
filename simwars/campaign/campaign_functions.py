@@ -692,6 +692,9 @@ def gamble(team):
             print("Enter a number.")
             continue
 
+        if amount > team.gold:
+            amount = team.gold
+
         if 0 <= amount <= team.gold:
             break
 

@@ -48,7 +48,7 @@ def campaign():
                         disloc += region_id
                         disloc = max(min(disloc, 10), 1)
                         place = next(name for num, name in region_order if num == disloc)
-                    if random.random() < 0.1:
+                    if random.random() < 0.15:
                         ambushed = random.randint(1, 3)
                         print(f"You are being ambushed by a scouting party from {place}!")
                     else:
