@@ -16,6 +16,9 @@ import json
 
 terrain_tags = {"lightinfantry": 0, "mediuminfantry": 0, "heavyinfantry": 0, "lightranged": 0, "mediumranged": 0, 
                     "heavyranged": 0, "siege": 0, "lightcavalry": 0, "heavycavalry": 0, "beasts": 0}
+battle_tips = ["spearmen and pikemed are especially effective against cavalry.", "archers and crossbowmen are especially effective against spear and pike men.",
+               "cavalry is especially effective against archers and crossbowmen.", "axemen are especially effective against spearmen and swordsmen.",
+               "seige weapons are especially effective against fortifications.", "Gh\u00e2n-buri-Gh\u00e2n is really really awesome.", "it is the Mumakil's mating season."]
 
 with open(DATA_DIR / "gamestages.json") as cre_file:
     gamestages = json.load(cre_file)
@@ -829,9 +832,9 @@ def scout(team):
     Reduce next battle difficulty.
     Chance to avoid ambush.
     """
-    scout_types = {"terrain": 600, "formation": 450, "fortress": 300, "enemy": 600}
+    scout_types = {"terrain": 600, "formation": 450, "fortress": 250, "weaknesses": 400, "enemy": 600}
     print(f"You have {team.gold} gold available to spend on scouting.")
-    scout_choice = input(f"Would you like to scout the terrain, possible formations, enemy fortresses, or enemy positions (costs: {scout_types})? ")
+    scout_choice = input(f"Would you like to scout the terrain, possible formations, enemy fortresses, enemy weaknesses, or enemy positions (costs: {scout_types})? ")
     if scout_choice in scout_types:
         if team.gold >= scout_types[scout_choice]:
             team.gold -= scout_types[scout_choice]
@@ -867,6 +870,19 @@ def scout(team):
                 if team.region_name in stronghold_dict:
                     fortress = stronghold_dict[team.region_name]
                     input(f"At the end of this region, you will encounter the enemy fortress {fortress}.")
+
+            elif scout_choice == "weaknesses":
+                enemies = {enemy for stage in gamestages[team.region_name]["stages"] for enemy in stage}
+                incom = True
+                for enemy in enemies:
+                    enemy_unit = crereturn(enemy)
+                    if enemy_unit.weak_to:
+                        input(f"You have discovered that the enemy {enemy_unit.name} is weak to {enemy_unit.weak_to} damage.")
+                        incom = random.random() < 0.5
+                if incom or random.random() < 0.5:
+                    for x in range(random.randint(1, 3)):
+                        input(f"You have discovered that {random.choice(battle_tips)}")
+
 
             elif scout_choice == "enemy":
                 team.ambushing += random.randint(1, 2)
