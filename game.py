@@ -15,7 +15,7 @@ with open(DATA_DIR / "generic_faction_perc.json") as cre_file:
 
 def campaign():
     team = PlayerTeam("campaign")
-
+    
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
@@ -28,6 +28,8 @@ def campaign():
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
             # running each stage in the region
+            team.gold = 1000
+            team.random_event()
             for stage, (stage_func, text) in enumerate(region_data, start=1):
                 team.start_stage(region_id)
                 # print what creatures you are fighting

@@ -1,4 +1,5 @@
 from simwars.model.crea_asbly import teamadd, battlesetup, crereturn
+from simwars.paths import DATA_DIR
 from simwars.ui.team_ui import team_ui
 import random
 from simwars.campaign.gamestages import roundval
@@ -11,6 +12,17 @@ import time
 from simwars.campaign import team_benefits as benefits
 from simwars.model.monster import give_titles
 from simwars.model.nations import ajust_nation_values
+import json
+
+terrain_tags = {"lightinfantry": 0, "mediuminfantry": 0, "heavyinfantry": 0, "lightranged": 0, "mediumranged": 0, 
+                    "heavyranged": 0, "siege": 0, "lightcavalry": 0, "heavycavalry": 0, "beasts": 0}
+
+with open(DATA_DIR / "gamestages.json") as cre_file:
+    gamestages = json.load(cre_file)
+with open(DATA_DIR / "terrains.json") as cre_file:
+    terrains = json.load(cre_file)
+with open(DATA_DIR / "faction_formations.json") as cre_file:
+    faction_formations = json.load(cre_file)
 
 def spinning_choice(choices, choice_names=None, spin_multiplier=1, sleep_multiplier=1):
     random.shuffle(choices)
@@ -811,9 +823,53 @@ def gamble(team):
 
 
 
-def scout(player):
+def scout(team):
     """
     Reveal future nodes.
     Reduce next battle difficulty.
     Chance to avoid ambush.
     """
+    scout_types = {"terrain": 600, "formation": 450, "fortress": 300, "enemy": 600}
+    print(f"You have {team.gold} gold available to spend on scouting.")
+    scout_choice = input(f"Would you like to scout the terrain, possible formations, enemy fortresses, or enemy positions (costs: {scout_types})? ")
+    if scout_choice in scout_types:
+        if team.gold >= scout_types[scout_choice]:
+            team.gold -= scout_types[scout_choice]
+            print(f"You have scouted the {scout_choice}.")
+            if scout_choice == "terrain":
+                terrain_types = gamestages[team.region_name]["terrains"]
+                terrain_type = max(terrain_types, key=terrain_types.get)
+                input(f"The most common terrain type in this region is {terrain_type}.")
+                for unit in team.units:
+                    for tag in terrain_tags:
+                        if tag in unit.tags:
+                            terrain_tags[tag] += 1
+                terr_bonus = max(terrain_tags, key=terrain_tags.get)
+                input(f"{terrain_type} affects {terrain_tags[terr_bonus]} of your {terr_bonus}, making their capacity {terrains[terrain_type][terr_bonus]*100}%")
+            
+            elif scout_choice == "formation":
+                display_number = random.randint(1, 3)
+                team_factions = {x.inherits for x in team.units}
+                display_number = min(display_number, len(team_factions))
+                faction_numbers = {x: len([y for y in team.units if y.inherits == x]) for x in team_factions}
+                sorted_factions = sorted(faction_numbers.keys(), key=lambda x: faction_numbers[x], reverse=True)
+                sorted_formations = {faction_formations[x]["faction_requirements"]: (x, faction_formations[x]) for x in faction_formations if faction_formations[x]["faction_requirements"] in sorted_factions}
+                for x in range(display_number):
+                    formation_name, formation_info = sorted_formations[sorted_factions[x]]
+                    tag_requirements = [f"{number} {tag}s" for tag, number in formation_info["requirements"].items()]
+                    input(f"You have scouted the {formation_name} formation\nFaction: {formation_info['faction_requirements']}")
+                    input(f"To use this formation, you need {', '.join(tag_requirements)}")
+                    input(f"Each of these units will have a {formation_info['effect frequency']*100}% chance to get {[', '.join(f'+{number} {att}' for att, number in formation_info["effects"].items())]}.")
+                    input(f"Each of these units will have a {formation_info['ability frequency']*100}% chance to get {[', '.join(f'{abi} level {number}' for abi, number in formation_info['abilities'].items())]}.")
+
+            elif scout_choice == "fortress":
+                stronghold_dict = {"Isengard": "Orthanc", "Gondor": "Minas Tirith", "Khazad-dum": "Kazad-Dum", "Gondolin": "Gondolin", "Mordor": "Barad-Dur"}
+                if team.region_name in stronghold_dict:
+                    fortress = stronghold_dict[team.region_name]
+                    input(f"At the end of this region, you will encounter the enemy fortress {fortress}.")
+
+            elif scout_choice == "enemy":
+                team.ambushing += random.randint(1, 2)
+                input("You send many scouts out to find the enemy, and they will let you ambush the enemy in the next battle.")
+        else:
+            print("You do not have enough gold to scout that.")

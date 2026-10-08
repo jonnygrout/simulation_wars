@@ -251,6 +251,7 @@ def dragon_helm_buff_army(team):
         if unit.ranged is False:
             unit.stat_changes["The Dragon-helm of Dor-lomin"]["armor"] += 1
             unit.armor += 1
+    team.ambushing += random.randint(0, 2)
 
 
 
@@ -259,6 +260,7 @@ def glamdring_buff_user(user):
     user.max_power *= 1.15
     user.add_ability("cleave", 1)
     user.add_ability("fear", 1)
+    user.add_ability("Gandalf_glamdring", random.randint(1, 3))
 
 def glamdring_other_powers(team, stage):
     for unit in team.units:
@@ -283,6 +285,7 @@ def banner_of_elendil_buff_army(team):
     for unit in team.units:
         unit.stat_changes["The Banner of Elendil"]["accuracy"] += 1
         unit.accuracy += 1
+    team.ambushing += random.randint(0, 1)
 
 def banner_of_elendil_other_powers(team, stage):
     team.tension_multiplier *= 0.8
@@ -294,6 +297,7 @@ def anduril_buff_user(user):
     user.max_power *= 1.20
     user.add_ability("banner", 1)
     user.add_ability("duelist", 1)
+    user.add_ability("Aragorn_anduril", random.randint(1, 3))
 
 def anduril_buff_army(team):
     for unit in team.units:
@@ -343,7 +347,7 @@ def one_ring_other_powers(team, stage):
         return None
     trigger_one_ring = not trigger_one_ring
     powers = [fearify, avenge, strengthen, greed, weaken, fearify, dwindle, greed, allure, sicken, corrupt]
-    ring_power = random.randint(round(min(max(stage*1.2-2, 0), len(powers)-2)), round(min(stage*1.25+2, len(powers)-1)))
+    ring_power = random.randint(round(min(max(stage*1.2-2, 0), len(powers)-1)), round(min(stage*1.4+2, len(powers)-1)))
     power = powers[ring_power]
     team.gold = power(team.units, round(team.gold))
 

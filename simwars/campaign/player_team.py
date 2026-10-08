@@ -11,7 +11,7 @@ import sys
 from simwars.campaign.items import item_functions, region_items
 from collections import defaultdict
 from simwars.model.monster import Monster
-from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, boss, merchant, training
+from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, boss, merchant, training, scout
 from simwars.sounds.sound_manager import play_ring, buy_oliphaunt, pause_background
 
 
@@ -44,6 +44,7 @@ class PlayerTeam:
     nation_2:str = None
 
     base_gold = 0
+    ambushing = 0
     base_difficulty = 0
     total_team_kills = 0
     total_team_victories = 0
@@ -184,13 +185,15 @@ class PlayerTeam:
         if rest == "pause":
             pause_background()
         self.resting = rest == "y"
-        self.surprised = False if not self.resting else random.random() < 0.3
+        self.surprised = False if not self.resting and not self.ambushing else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
 
         self.update_tier_access()
 
     def end_stage(self):
         self.total_team_victories += 1
+        if self.ambushing > 0:
+            self.ambushing -= 1
         self.update_team_stats()
         self.heal_army()
         tribes_tension(self.units, self.tension_multiplier)
@@ -503,9 +506,9 @@ class PlayerTeam:
 
     def random_event(self, number_of_events=1, better_ones=False, scenario=False):
         for event_num in range(number_of_events):
-            event_func = random.choice([shrine, gamble, rest_stop, shop, relic, merchant, training, personal_shrine])
+            event_func = random.choice([shrine, gamble, rest_stop, shop, relic, merchant, training, personal_shrine, scout])
             if better_ones:
-                event_func = random.choice([shrine, merchant, relic, training, personal_shrine, recruitment])
+                event_func = random.choice([shrine, merchant, relic, training, personal_shrine, recruitment, scout])
             if event_func != relic:
                 event_func(self)
             else:

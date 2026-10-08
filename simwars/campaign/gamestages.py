@@ -125,6 +125,12 @@ def make_region(name, fights, terrains, multipliers=None):
                 input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]!s}")
             enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
             enemy_multiplier = min(1.0, enemy_multiplier)
+            if team.ambushing > 0:
+                if ambushed > 0:
+                    input(f"Your scouts have spotted the enemy seeking to ambush you and thwarted the attempt.")
+                else:
+                    input(f"Your scouts have spotted the enemy and you have the advantage of ambushing them.")
+                ambushed, team.ambushing = 0, team.ambushing - 1
             team.gold += round(roundval(teamadd(set(), fights[i]), (0.77-((team.difficulty-2)/14) - (i * 0.1))*enemy_multiplier))
             # tm is defined in run_stage
             return run_stage(
@@ -135,6 +141,7 @@ def make_region(name, fights, terrains, multipliers=None):
                     0,
                     chokepoint=chokepoint,
                     team1_ambushed=ambushed,
+                    team2_ambushed=team.ambushing,
                     campaign_team=team,
                     sleep = team.time
                 ),

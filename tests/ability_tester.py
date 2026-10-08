@@ -2,7 +2,7 @@ import json
 import copy
 
 from simwars.paths import DATA_DIR
-from tests.chat_test import run_balancer, build_full_cre_dict, resolve_units
+from chat_test import run_balancer, build_full_cre_dict, resolve_units
 
 
 # -----------------------------------

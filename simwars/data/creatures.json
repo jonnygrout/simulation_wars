@@ -1620,7 +1620,7 @@
     },
     "Fingolfin": {
         "aainherits": "Eldar",
-        "name": "King Fingolfin of the Noldor",
+        "name": "High King Fingolfin of the Noldor",
         "power": 18,
         "attacks": 6,
         "armor": 18,
@@ -1630,15 +1630,15 @@
             "double_strike": 4,
             "chain_attack": 4,
             "block": 2,
-            "duelist": 5,
-            "disengage": 1,
-            "formation_break": 1,
-            "fear": 2.5,
+            "duelist": 6,
+            "disengage": 1.5,
+            "formation_break": 1.5,
+            "fear": 3,
             "stun": 2,
             "warcry": 3,
             "deflect": 2
         },
-        "value": 175601,
+        "value": 215249,
         "accuracy": 14,
         "speed": 1.3,
         "tags": [
@@ -2225,8 +2225,15 @@
         "value": 1600,
         "accuracy": 16,
         "power": 5,
-        "abilities":{"regenerate":2, "reincarnate":1, "heal_army":2.5, "heal_elite":3.5,
-    "fear":3, "dodge":4, "disengage":3},
+        "abilities": {
+            "regenerate": 2,
+            "reincarnate": 1,
+            "heal_army": 2.5,
+            "heal_elite": 3.5,
+            "fear": 3,
+            "dodge": 4,
+            "disengage": 3
+        },
         "final": true
     },
     "Orc": {
