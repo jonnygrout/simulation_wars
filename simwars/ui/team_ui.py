@@ -268,7 +268,7 @@ def team_ui(
             if kind == "shop":
                 pc = 1 if randomized_stats else 2 if give_titles else 0
                 try:
-                    m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=pc)
+                    m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=0)
                     m.display_name = cre_dict[title].get("display_name", m.name)
                 except KeyError:
                     return "No Stats"

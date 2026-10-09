@@ -43,7 +43,7 @@ def campaign():
                 if random.random() < 10.6:
                     place = region_name
                     ambushed = 0
-                    if random.random() < 0.3:
+                    if random.random() < 1.3:
                         disloc = random.randint(-2, 2)
                         disloc += region_id
                         disloc = max(min(disloc, 10), 1)
@@ -56,6 +56,8 @@ def campaign():
                         if fight.lower() not in ["y", ""]:
                             print("You chose to avoid the fight.")
                             continue
+                    if place != region_name and team.audio_level > 0:
+                        background(place)
                     value = region_costs[place][0]*0.4 if stage < 3 else region_costs[place][1]*0.4
                     evil_team = ca.build_perc_team(value, perc_dict[place], region_units[place], True)
                     gs.player_battle(team, evil_team, ambushed=ambushed, em_team_value=value)
@@ -65,6 +67,8 @@ def campaign():
                         team.random_event(better_ones=True)
                     else:
                         team.random_event(2, True)
+                    if place != region_name and team.audio_level > 0:
+                        background(region_name)
 
                 team.end_stage()
             team.end_region(region_id, region_items[region_name], gs.gamestages[region_name]["forbidden"])

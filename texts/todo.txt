@@ -25,4 +25,4 @@ fix ability ui
 
 Trebuchets or Meteors are leaving dead units unmarked on enemy team?
 
-Find out why units are randomly getting 0 power and 0 accuracy
+Find out why units are randomly getting 0 power and 0 accuracy <-- Fixed (needs confirming)

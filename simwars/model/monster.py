@@ -13,6 +13,9 @@ from simwars.data.ability_info import ALL_ABILITIES
 with open(DATA_DIR / "tags.json") as cre_file:
     tags = json.load(cre_file)
 
+def one(z=1):
+    return 1
+
 base_units = {
     "BlackBeast": "Werewolf",
     "BlackNumenorean": "BlackNumenoreanSword",
@@ -52,16 +55,16 @@ SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor', "stone"]
 title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Lucky": " (L)", " The Masterful": " (M)",
                " The Deadly": " (D)", " The Thorned": " (T)", " The Dread": " (D)"}
 
-def make_stat_block():
+def make_stat_block(default= float):
     dictionary = {
-        "block": defaultdict(float),
-        "formation": defaultdict(float),
-        "item": defaultdict(float),
-        "location": defaultdict(float),
-        "terrain": defaultdict(float),
+        "block": defaultdict(default),
+        "formation": defaultdict(default),
+        "item": defaultdict(default),
+        "location": defaultdict(default),
+        "terrain": defaultdict(default),
     }
     for x in item_list:
-        dictionary[x] = defaultdict(float)
+        dictionary[x] = defaultdict(default)
     return dictionary
 
 def give_titles(unit, chance_multiplier=1):
@@ -238,9 +241,9 @@ class Monster:
     front_first: int = 0
     towards_ranged:int = 0
     battle_stat_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
-    battle_stat_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
+    battle_stat_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(one))
     battle_ability_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
-    battle_ability_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
+    battle_ability_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(one))
     title: str = ""
     tier: str = ""
     assassinated: int = 0
@@ -305,9 +308,9 @@ class Monster:
         tagger(self)
 
         self.ability_changes = make_stat_block()
-        self.ability_mul_changes = make_stat_block()
+        self.ability_mul_changes = make_stat_block(default=one)
         self.stat_changes = make_stat_block()
-        self.stat_mul_changes = make_stat_block()
+        self.stat_mul_changes = make_stat_block(default=one)
 
         if self.ranged and self.range == 0:
             self.range = 2
