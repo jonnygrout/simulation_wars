@@ -4,7 +4,6 @@
 # ///
 
 from dataclasses import dataclass, field
-
 from simwars.combat.battle_plotting import init_plot_state, update_plots, final_plots
 import time
 import random
@@ -25,6 +24,7 @@ from simwars.rewards import grant_battle_xp
 from random import uniform
 from simwars.combat.battle_titles import on_kill_titles, on_round_end_titles, on_battle_end_titles
 from simwars.sounds.sound_manager import creature_battle_sounds, finish_audio
+from simwars.combat.battle_stats import stats
 
 
 @dataclass
@@ -421,6 +421,7 @@ def ranged_team_attack(
         if battle.round_num % 3 != 1:
             continue
         start_turn(attacker, ateam, dteam, battle)
+        attacker.reset_battle_round()
         if returning:
             continue
         for _ in range(round(attacker.attacks)):
@@ -489,6 +490,7 @@ def simulate_battle(
     random_stuff: bool = False,
     unit_titles: bool = False
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
+    
     if not team_1 or not team_2:
         print("There was no contest\n")
         return (

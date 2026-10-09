@@ -28,8 +28,6 @@ def campaign():
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
             # running each stage in the region
-            team.gold = 1000
-            team.random_event()
             for stage, (stage_func, text) in enumerate(region_data, start=1):
                 team.start_stage(region_id)
                 # print what creatures you are fighting

@@ -240,7 +240,7 @@ def training(team):
         if units == []:
             print("You did not enter a valid unit. Try again.")
             continue
-        xp_per_units = round((amount/len(units))/4)
+        xp_per_units = round((amount/len(units))/5)
         number_of_units = len([x for x in team.units if x.name == units[0].name])
         for unit in units:
             unit.gain_xp(xp_per_units, number_of_units)

@@ -159,6 +159,23 @@ def battlesetup(
     titles=False,
     audio_level=0
 ) -> tuple[set[Monster], set[Monster]]:
+    def battle(battle_function, sleep):
+            team1, team2, team1f, rond, team1fh, team2fh, team2f = battle_function(sleep)
+            if stat:
+                    if not immediate_show:
+                        input("Stats:")
+                    if team1:
+                        print(f"{'team 1' if not team1_name else team1_name} won!")
+                        stats(team1, team1f, rond, 2, 2, team1fh, team2f) if not extended_stats else stats(team1, team1f, rond, 2, 2, team1fh, team2f, True)
+                        team2 = set()
+                    if team2:
+                        print("team 2 won!")
+                        stats(team2, team2f, rond, 2, 2, team2fh, team1f) if not extended_stats else stats(team2, team2f, rond, 2, 2, team2fh, team1f, True)
+                        team1 = set()
+            
+                    update_team(team1)
+                    update_team(team2)
+            return team1, team2
     cant_buy = []
     pc = 1
     if campaign_team:
@@ -215,23 +232,35 @@ def battlesetup(
     if pause:
         input("press enter to start battle")
 
-    team1, team2, team1f, rond, team1fh, team2fh, team2f = battlesim.simulate_battle(
-        team1, team2, stats=plot, xp=xp, sleep=sleep, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus,
-        team_1_ambushed=team1_ambushed, team_2_ambushed=team2_ambushed, random_stuff=random_stuff, unit_titles=titles)
-    if stat:
-        if not immediate_show:
-            input("Stats:")
-        if team1:
-            print(f"{'team 1' if not team1_name else team1_name} won!")
-            stats(team1, team1f, rond, 2, 2, team1fh, team2f) if not extended_stats else stats(team1, team1f, rond, 2, 2, team1fh, team2f, True)
-            team2 = set()
-        if team2:
-            print("team 2 won!")
-            stats(team2, team2f, rond, 2, 2, team2fh, team1f) if not extended_stats else stats(team2, team2f, rond, 2, 2, team2fh, team1f, True)
-            team1 = set()
+    if any("Fingolfin" in x.id for x in team1|team2) and narration:
+        fingolfins1 = [x for x in team1 if x.id == "Fingolfin"]
+        fingolfins2 = [x for x in team2 if x.id == "Fingolfin"]
+        pack = [(fingolfins1, team1, team2), (fingolfins2, team2, team1)]
+        for fin_group, fri_team, emy_team in pack:
+            for fingolfin in fin_group:
+                if len(emy_team) == 1:
+                    break
+                if fingolfin.health <= 0:
+                    continue
+                enemy = sorted(emy_team, key=lambda x: x.level_value, reverse=True)[0]
+                input(f"High King Fingolfin of the Noldor challenges {enemy.display_name} to a duel of single combat.")
+                fingolfin_team, enemy_team = battle(lambda x: battlesim.simulate_battle({fingolfin}, {enemy}, stats=plot, xp=xp, sleep=x, narration=narration,
+                                                           random_stuff=random_stuff, unit_titles=titles), sleep)
+                if not enemy_team:
+                    emy_team.remove(enemy)
+                    input(f"High King Fingolfin of the Noldor has beated {enemy.display_name} in single combat.")
+                else:
+                    fri_team.remove(fingolfin)
+                    input(f"{enemy.display_name} has beated Fingolfin in single combat! Wow.")
+                
 
-        update_team(team1)
-        update_team(team2)
+
+    
+
+
+    team1, team2 = battle(lambda x: battlesim.simulate_battle(
+        team1, team2, stats=plot, xp=xp, sleep=x, narration=narration, Chokepoint=chokepoint, formation_1_bonus=team1_formation_bonus, formation_2_bonus=team2_formation_bonus,
+        team_1_ambushed=team1_ambushed, team_2_ambushed=team2_ambushed, random_stuff=random_stuff, unit_titles=titles), sleep)
 
     if want_gold:
         return team1, team2, team1v, team2v

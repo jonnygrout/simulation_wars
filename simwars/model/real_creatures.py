@@ -233,6 +233,7 @@ tier2_descriptions =  {
 }
 
 HEROES_LONG = [
+    "Captain Lurtz of Isengard",
     "Húrin Thalion Lord of Dor-lómin",
     "Túrin Turambar Lord of Dor-Cúarthol",
     "Tuor Lord of the House of the Wing",
@@ -266,6 +267,7 @@ HEROES_LONG = [
 ]
 
 HEROES_SHORT = [
+    "Lurtx",
     "Húrin",
     "Túrin",
     "Tuor",

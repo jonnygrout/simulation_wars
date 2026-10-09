@@ -29,7 +29,7 @@ def on_round_end_titles(unit, a_team, k_team, battle):
         unit.accuracy *= 1.2
         unit.max_accuracy *= 1.2
 
-    if unit.ranged and unit.has_attacked >= 7 and title_priority[unit.title] < title_priority["Arrowstorm"]:
+    if unit.ranged and unit.has_attacked >= 8 and title_priority[unit.title] < title_priority["Arrowstorm"]:
         unit.title = "Arrowstorm"
         unit.display_name += " Arrowstorm"
         unit.add_ability("double_strike", value=max(round(unit.level/2), 1), ignore_max=True)

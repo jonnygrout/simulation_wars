@@ -28,10 +28,11 @@ def grant_battle_xp(team, enemy_team, multiplier):
         if unit.health > 0:
             xp_gain += 10
             if unit.kills != unit.total_kills:
-                xp_gain += unit.max_health / unit.health * 35
+                health_ratio = max(0.1, unit.max_health / unit.health)
+                xp_gain += health_ratio * 35
 
         if unit.in_block:
-            xp_gain += 8
+            xp_gain += 10
 
         # scale slightly by enemy value
         xp_gain += int(sum(e.value for e in enemy_team) / max(1, len(team)) * 0.065 * multiplier)

@@ -1132,8 +1132,12 @@ def Fingolfin_eldar_king(ctx:CombatContext):
     add_event(
                 ctx.round_logs,
                 ctx.round,
-                f"{fingolfin.display_name} inspired {round(Fingolfin_eldar_king_level*3.5)} eldar!!",
+                f"{fingolfin.display_name} commanded {round(Fingolfin_eldar_king_level*3.5)} eldar!!",
             )
+
+@on_turn_start("Fingolfin_challenge")
+def Fingolfin_challenge(ctx:CombatContext):
+    fingolfin, Fingolfin_challenge_level = setup_ability(ctx, "Fingolfin_challenge", unit=ctx.unit)
     
 @on_round_start("Gil-galad_high_elf_king")
 def Gil_galad_high_elf_king(ctx:CombatContext):

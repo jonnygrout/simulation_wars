@@ -23,5 +23,6 @@ group mass formations
 fix ability ui
 
 
-Trebuchets or Meteors are leaving dead units unmarked on enemy team
-make some kind of scout or learner to reveal possible formations, troop weaknesses, allow ambushing of enemy, or reveal future battles.
+Trebuchets or Meteors are leaving dead units unmarked on enemy team?
+
+Find out why units are randomly getting 0 power and 0 accuracy
