@@ -190,5 +190,37 @@
     "CaveTroll": 0.015,
     "GoblinCaptain": 0.015,
     "StoneGiant": 0.005
+  },
+
+  "the Wild-lands": {
+    "Druadan": 0.3,
+    "GreatEagle": 0.1,
+    "WactcherOfTheWaters": 0.1,
+    "Beorn": 0.1,
+    "Ghan-buri-Ghan": 0.1,
+    "Ent": 0.1,
+    "Huorn": 0.2
+  },
+
+  "the Dark-lands": {
+    "GoblinSword": 0.15,
+    "HillTroll": 0.08,
+    "TrollKing": 0.05,
+    "Werewolf": 0.2,
+    "GiantSpider": 0.1,
+    "DragonOfTheNorth": 0.08,
+    "ColdDrake": 0.08,
+    "FellBeast": 0.1,
+    "Shelob": 0.08,
+    "WolfoftheNorth": 0.08
+  },
+  
+  "the Wild North": {
+    "WolfoftheNorth": 0.2,
+    "CaveTroll": 0.1,
+    "DunedainChampion": 0.1,
+    "DunedainCaptain": 0.1,
+    "DunedainBow": 0.2,
+    "DunedainSword": 0.3
   }
 }

@@ -43,11 +43,11 @@ def campaign():
                 if random.random() < 10.6:
                     place = region_name
                     ambushed = 0
-                    if random.random() < 1.3:
-                        disloc = random.randint(-2, 2)
-                        disloc += region_id
-                        disloc = max(min(disloc, 10), 1)
-                        place = next(name for num, name in region_order if num == disloc)
+                    if random.random() < 0.5:
+                        index = region_id - 1
+                        index += random.randint(-2, 2)
+                        index = max(min(index, len(scouting_order)-1), 0)
+                        place = scouting_order[index]
                     if random.random() < 0.15:
                         ambushed = random.randint(1, 3)
                         print(f"You are being ambushed by a scouting party from {place}!")
@@ -104,6 +104,25 @@ region_order = [
     (10, "Mordor"),
 ]
 
+# non-region scouting places to add: BlackBeasts, BlackNumenoreans, Dunedain
+# Blacklands, Wildlands
+scouting_order = [
+    "Goblin town",
+    "Harad",
+    #"the Wild-lands",
+    "Mirkwood",
+    "Isengard",
+    "Rohan",
+    #"the Wild North"
+    "Gondor",
+    "Khazad-dum",
+    #"the Dark-lands",
+    "Numenor",
+    "Gondolin",
+    "Mordor"
+]
+
+# needs to be updated with scouting regions.
 region_costs = {"Khazad-dum": (71700, 1183000),
 "Numenor": (295000, 3314000),
 "Gondor": (134900, 1835000),
@@ -118,6 +137,9 @@ region_costs = {"Khazad-dum": (71700, 1183000),
 region_units = {
     "Goblin town": "GoblinSword",
     "Harad": "HaradrimSword",
+    "the Wild-lands": "Druadan",
+    "the Dark-lands": "WolfoftheNorth",
+    "the Wild North": "DunedainSword",
     "Mirkwood": "WoodElfBow",
     "Isengard": "UrukHaiSword",
     "Rohan": "Rohirrim",

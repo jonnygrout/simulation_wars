@@ -904,6 +904,24 @@
         "final": false,
         "ranged": false
     },
+    "WolfoftheNorth": {
+        "aainherits": "WildBeasts",
+        "name": "Wolf of the North",
+        "power": 3.5,
+        "attacks": 1,
+        "armor": 6,
+        "health": 5,
+        "value": 46,
+        "accuracy": 5,
+        "abilities": {
+            "chain_attack": 0.8,
+            "hunter": 1,
+            "crit": 1,
+            "charge": 0.8
+        },
+        "ranged": false,
+        "final": true
+    },
     "WactcherOfTheWaters": {
         "aainherits": "WildBeasts",
         "name": "The Watcher in the Water",
