@@ -541,11 +541,13 @@ def simulate_battle(
 
     battle.round_logs = defaultdict(list)
     no_kills = []
+    broke = False
 
     while war is True:
         for unit in team1.units:
-            if unit.power < 2 or unit.accuracy < 2:
+            if (unit.power < 1 or unit.accuracy < 1) and not broke:
                 input(f"This May Be Broken\nRound {battle.round_num}")
+                broke = True
         if unit_titles:
             creature_battle_sounds(team1.units)
             creature_battle_sounds(team2.units)

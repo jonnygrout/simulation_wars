@@ -776,20 +776,28 @@ def gamble(team):
                     print(f"No relics remained, so you receive {winnings} gold instead.")
 
     if gamble_type == "fight":
-        value_target = random.randint(1000, 2000)
+        value_target = random.randint(300, 3000)
         try:
-            combatant1 = random.choice([x for x in final_creatures_list if abs(cre_dict[x]["value"]-value_target)<200])
-            combatant2 = random.choice([x for x in final_creatures_list if abs(cre_dict[x]["value"]-value_target)<200])
+            combatant1 = random.choice([x for x in final_creatures_list if abs(cre_dict[x]["value"]-value_target)<value_target/10])
+            combatant2 = random.choice([x for x in final_creatures_list if abs(cre_dict[x]["value"]-value_target)<value_target/10])
         except Exception:
             combatant1, combatant2 = "HaradrimSerpentGuard", "HaradrimSerpentGuard"
         combatant1 = crereturn(combatant1)
         combatant2 = crereturn(combatant2)
-        player_choice = input(f"Would you like to bet on 1: a {combatant1.name} or 2: a {combatant2.name}? ")
-        try:
-            player_choice = int(player_choice)
-        except Exception:
-            player_choice = 1
-            print(f"{combatant1.name} has been chosen for you.")
+        while True:
+            player_choice = input(f"Would you like to bet on 1: a {combatant1.name} or 2: a {combatant2.name} (or 3: spend 200 gold to research the combatants)? ")
+            try:
+                player_choice = int(player_choice)
+            except Exception:
+                player_choice = 1
+                print(f"{combatant1.name} has been chosen for you.")
+            if player_choice == 3 and team.gold >= 200:
+                team.gold -= 200
+                for combatant in [combatant1, combatant2]:
+                    print(combatant.name)
+                    print(f"Health: {combatant.health}, Armor: {combatant.armor}, Damage: {combatant.power}, Accuracy: {combatant.accuracy}\nTotal ability levels: {sum(combatant.abilities.values())}")
+                    continue
+            break
         team1, team2 = battlesetup({combatant1}, 0, {combatant2}, 0, sleep=0.2, narration=True, extended_stats=True)
         if (team1 and player_choice == 1) or (team2 and player_choice == 2):
             print("You won the bet, congratulations.")

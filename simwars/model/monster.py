@@ -110,13 +110,16 @@ def give_titles(unit, chance_multiplier=1):
         unit.health *= 1.15
         unit.display_name += " The Dread"
 
-def ab_name(name:str, type:int=0):
+def ab_name(name:str, type:int=0, number:int=1):
+    titles = []
     for title in title_short:
         if title in name:
-            if type == 0:
-                name = name.replace(title, "")
-            if type == 1:
-                name = name.replace(title, title_short[title])
+            titles.append(title)
+    for title in titles:
+        if type == 0 or (number > 30 and len(titles) < 2):
+            name = name.replace(title, "")
+        if type == 1:
+            name = name.replace(title, title_short[title])
     return name
 
 def tagger(unit):

@@ -63,6 +63,8 @@ def play_background(file_path, volume=85):
 
     # Set the volume (0-100)
     player.get_media_player().audio_set_volume(volume)
+    if random.random() < 0.5:
+        player.set_rate(random.uniform(0.8, 1.7))
 
     current_background = player
     current_background_list = media_list
@@ -124,6 +126,9 @@ def background(region_name):
     global current_background
     if current_background:
         current_background.stop()
+    background = Path(SOUND_DIR / f"backgrounds/{region_name.replace("-", "_").replace(" ", "_")}_background.wav")
+    if not background.exists():
+        return None
     play_background(SOUND_DIR / f"backgrounds/{region_name.replace("-", "_").replace(" ", "_")}_background.wav")
 
 def play_ring():
