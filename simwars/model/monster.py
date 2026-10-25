@@ -53,7 +53,7 @@ SHIELD = ["shield"]
 SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor', "stone"]
 
 title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Lucky": " (L)", " The Masterful": " (M)",
-               " The Deadly": " (D)", " The Thorned": " (T)", " The Dread": " (D)"}
+               " The Deadly": " (D)", " The Thorned": " (T)", " The Dread": " (D)", " The Legend": " (L)"}
 
 def make_stat_block(default= float):
     dictionary = {
@@ -109,6 +109,16 @@ def give_titles(unit, chance_multiplier=1):
         unit.add_ability("terror", 3)
         unit.health *= 1.15
         unit.display_name += " The Dread"
+
+    if random.random() < 0.003 * chance_multiplier:
+        unit.xp_multiplier = random.uniform(3, 6)
+        for x in range(random.randint(2, 5)):
+            ability = random.choice(list(ALL_ABILITIES.keys()))
+            unit.add_ability(ability, random.randint(3, 7), ignore_max=True)
+        unit.health *= 1.3
+        unit.armor *= 1.2
+        unit.attacks += random.randint(1, 2)
+        unit.display_name += " The Legend"
 
 def ab_name(name:str, type:int=0, number:int=1):
     titles = []

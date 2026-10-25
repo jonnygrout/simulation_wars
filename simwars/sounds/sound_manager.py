@@ -61,15 +61,22 @@ def play_background(file_path, volume=85):
     player.set_media_list(media_list)
     player.set_playback_mode(vlc.PlaybackMode.loop)
 
+    # Get the underlying MediaPlayer
+    media_player = player.get_media_player()
+
     # Set the volume (0-100)
-    player.get_media_player().audio_set_volume(volume)
-    if random.random() < 0.5:
-        player.set_rate(random.uniform(0.8, 1.7))
+    media_player.audio_set_volume(volume)
 
     current_background = player
     current_background_list = media_list
 
+    # Start playback
     player.play()
+
+    # Apply a random playback speed
+    if random.random() < 0.5:
+        rate = random.uniform(0.8, 1.7)
+        media_player.set_rate(rate)
 
 def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False, pause_background=False):
     global current_track, current_file

@@ -6,23 +6,10 @@ alt campaigns:
 Hero's path (including fellowship)
 defend a fortress
 random expeditions (cave, city, camp, ...)
-arena (build 2 armies with equal value)
 Monster Hunt
 
-custom titles (earned) with bonuses
-faction reputation/upgrades
 different battle objectives
-
-hidden unit interactions
-
-control added unit in stats showing
 
 group mass formations
 
-
-fix ability ui
-
-
-Trebuchets or Meteors are leaving dead units unmarked on enemy team?
-
-Find out why units are randomly getting 0 power and 0 accuracy <-- Fixed (needs confirming)
+simplify tag displays for formations

@@ -105,7 +105,7 @@ ON_ROUND_START = {}
 
 
 def register_ability(name, trigger):
-    ai.ALL_ABILITIES.setdefault(name, []).append(trigger)
+    ai.ALL_ABILITIES.setdefault(name.replace("defender:", ""), []).append(trigger)
 
 
 def on_attack(name):
