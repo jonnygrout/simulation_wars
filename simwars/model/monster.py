@@ -52,8 +52,8 @@ ARCHER = ["bow", "archer", "yeoman"]
 SHIELD = ["shield"]
 SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor', "stone"]
 
-title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Lucky": " (L)", " The Masterful": " (M)",
-               " The Deadly": " (D)", " The Thorned": " (T)", " The Dread": " (D)", " The Legend": " (L)"}
+title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Large": " (Lr)", " The Colossal": " (CO)", " The Lucky": " (Lu)", " The Masterful": " (M)",
+               " The Deadly": " (D)", " The Thorned": " (T)", " The Dread": " (Dr)", " The Legend": " (LE)", " The Dragon Reborn": " (DR)"}
 
 def make_stat_block(default= float):
     dictionary = {
@@ -68,6 +68,13 @@ def make_stat_block(default= float):
     return dictionary
 
 def give_titles(unit, chance_multiplier=1):
+    if unit.key in HEROES_SHORT:
+        chance_multiplier *= 1.15
+    if unit.value > 5000:
+        chance_multiplier *= 1.1
+    if unit.value > 50000:
+        chance_multiplier *= 1.1
+
     if random.random() < 0.02 * chance_multiplier:
         unit.xp_multiplier = random.uniform(3, 6)
         unit.accuracy *= 1.2
@@ -87,10 +94,18 @@ def give_titles(unit, chance_multiplier=1):
         unit.display_name += " The Grim"
 
     if random.random() < 0.01 * chance_multiplier:
-        unit.add_ability("splash", 1.5)
-        unit.power *= 1.3
-        unit.health *= 1.5
-        unit.display_name += " The Giant"
+        size_dict = {" The Large": 0.8, " The Giant": 1, " The Colossal": 2}
+        size_chances = [0.6, 0.3, 0.1]
+        size = random.choices(list(size_dict.keys()), weights=size_chances)
+        mul = size_dict[size]
+        unit.add_ability("splash", 1.6*mul)
+        unit.add_ability("berserk", 0.8*mul)
+        unit.add_ability("crit", 1*mul)
+        unit.power *= 1.3*mul
+        unit.health *= 1.5*mul
+        unit.armor -= unit.armor*0.15*mul
+        unit.accuracy -= unit.armor*0.15*mul
+        unit.display_name += size
 
     if random.random() < 0.025 * chance_multiplier:
         unit.power *= 1.15
@@ -119,6 +134,15 @@ def give_titles(unit, chance_multiplier=1):
         unit.armor *= 1.2
         unit.attacks += random.randint(1, 2)
         unit.display_name += " The Legend"
+
+    if random.random() < 0.001 * chance_multiplier:
+        unit.attacks += 1
+        unit.ranged = True
+        unit.accuracy *= 1.3
+        unit.add_ability("splash", 5, ignore_max=True)
+        unit.damage_type = "fire"
+        unit.health *= 2
+        unit.display_name += " The Dragon Reborn"
 
 def ab_name(name:str, type:int=0, number:int=1):
     titles = []
@@ -212,6 +236,7 @@ class Monster:
     _abilities: dict
     level_value: float
     id: str
+    key: str
     # Temperary abilities are reset every battle
     temp_abilities: dict = field(default_factory=dict)
     stat_changes: dict = field(default_factory=dict)
@@ -519,7 +544,8 @@ class Monster:
             item=data.get("item", None),
             _abilities=dict(),
             level_value=data.get("value"),
-            id=id
+            id=id,
+            key=id
         )
 
     def to_dict(self):

@@ -9,9 +9,13 @@ from simwars.paths import DATA_DIR
 from simwars.sounds.sound_manager import background
 from simwars.campaign.items import region_items
 import random
+import json
 
 with open(DATA_DIR / "generic_faction_perc.json") as cre_file:
     perc_dict = json.load(cre_file)
+
+with open(DATA_DIR / "end_region_data.json") as rou_data:
+    region_end_data = json.load(rou_data)
 
 def campaign():
     team = PlayerTeam("campaign")
@@ -22,12 +26,18 @@ def campaign():
             if team.audio_level > 0:
                 background(region_name)
             team.start_region(region_name, gs.gamestages[region_name]["forbidden"])
+            #record how much value each region on-average starts at.
+            if region_id != 1:
+                region_end_data[region_order[region_id-1]].append(sum([x.level_value for x in team.units]))
+                with open(DATA_DIR / "region_end_data.json", "w", encoding="utf-8") as file:
+                    json.dump(region_end_data, file, indent=4)
 
             if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):
                 ns.goblin_buffs()
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
             # running each stage in the region
+
             for stage, (stage_func, text) in enumerate(region_data, start=1):
                 team.start_stage(region_id)
                 # print what creatures you are fighting

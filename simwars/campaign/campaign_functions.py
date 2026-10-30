@@ -223,6 +223,8 @@ def training(team):
     print("You now have the chance to pay for the training of your units.")
     options = {x.display_name for x in team.units}
     while True:
+        if team.gold == 0:
+            break
         cre = input("Which group would you like to spend money to train (or none)? " \
         f"Choices: {options}" \
         " Choose one, you can select others later: ")
