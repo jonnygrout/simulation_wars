@@ -96,7 +96,7 @@ def give_titles(unit, chance_multiplier=1):
     if random.random() < 0.01 * chance_multiplier:
         size_dict = {" The Large": 0.8, " The Giant": 1, " The Colossal": 2}
         size_chances = [0.6, 0.3, 0.1]
-        size = random.choices(list(size_dict.keys()), weights=size_chances)
+        size = random.choices(list(size_dict.keys()), weights=size_chances)[0]
         mul = size_dict[size]
         unit.add_ability("splash", 1.6*mul)
         unit.add_ability("berserk", 0.8*mul)
