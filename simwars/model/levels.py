@@ -41,6 +41,7 @@ def level_melee_unit(unit, print_text=True):
     level_dict["tough"] += len([x for x in ap.tough_factions if x == unit.inherits])
     level_dict["damaging"] += len([x for x in ap.damaging_factions if x == unit.inherits])
     best_path = max(level_dict, key=level_dict.get)
+    unit.level_up_type= best_path
     best_path = level_function_dict[best_path]
     best_path(unit, print_text)
 
@@ -67,6 +68,7 @@ def level_ranged_unit(unit, print_text=True):
     level_dict["assassin"] += 2 * len([x for x in ap.assassin_factions if x == unit.inherits])
     level_dict["damaging"] += 2 * len([x for x in ap.damaging_factions if x == unit.inherits])
     best_path = max(level_dict, key=level_dict.get)
+    unit.level_up_type = best_path
     best_path = level_function_dict[best_path]
     best_path(unit, print_text)
 
@@ -159,7 +161,7 @@ def hero_powers(hero) -> bool:
     return False
 
 
-def level_up(unit, num_unit: int, print_text=True):
+def level_up(unit, num_unit: int, print_text=True, auto_choose=False):
     global LEVEL_UP_DEFAULTS
     unit.level += 1
 
@@ -191,16 +193,17 @@ def level_up(unit, num_unit: int, print_text=True):
         for x in nono:
             ability_prices.pop(x)
         can_choose = "focus"
-        if unit.value < 200 and num_unit < 3 and not print_text:
+        if (unit.value < 200 and num_unit < 3 and not print_text) or auto_choose:
             # Auto choose of the highest level
-            maxv = 0
-            for x in ability_prices:
-                if ability_level >= ability_prices[x] > maxv:
-                    can_choose = x
-            if can_choose in unit.abilities:
-                unit.add_ability(can_choose, 1)
+            chosen = []
+            if ability_level < 24:
+                chosen.append(next(iter(sorted(ability_prices.keys(), key=lambda abi: app.ability_values[abi] if ability_prices[abi] <= ability_level else 0))))
             else:
-                unit.add_ability("crit", 1)
+                chosen.append(next(iter(sorted(ability_prices.keys(), key=lambda abi: app.ability_values[abi] if ability_prices[abi] <= ability_level/2 else 0))))
+                used_val = ability_prices[chosen[0]]
+                chosen.append(next(iter(sorted(ability_prices.keys(), key=lambda abi: app.ability_values[abi] if (ability_prices[abi] <= ability_level-used_val and abi not in chosen) else 0))))
+
+
         elif print_text:
             # custom choose
             print(f"{unit.display_name} currently has {unit._abilities}")

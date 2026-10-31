@@ -90,7 +90,7 @@ class PlayerTeam:
 
         if set_hero:
             hero_budget = round(20000/(self.difficulty*0.7))
-            hero_budget = 200000000
+            hero_budget = 50000
             self.units = {self.make_hero(hero_budget)}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3

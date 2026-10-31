@@ -48,14 +48,17 @@ def get_audio_length(filename):
 current_background = None
 current_background_list = None
 
-def play_background(file_path, volume=85):
+def play_backgrounds(path_list, volume=85):
     global current_background, current_background_list
 
     if current_background:
         current_background.stop()
 
-    media = vlc_instance.media_new(str(file_path))
-    media_list = vlc_instance.media_list_new([media])
+    media_list = vlc_instance.media_list_new()
+    random.shuffle(path_list)
+    for path in path_list:
+        media = vlc_instance.media_new(str(path))
+        media_list.add_media(media)
 
     player = vlc_instance.media_list_player_new()
     player.set_media_list(media_list)
@@ -74,8 +77,8 @@ def play_background(file_path, volume=85):
     player.play()
 
     # Apply a random playback speed
-    if random.random() < 0.5:
-        rate = random.uniform(0.8, 1.7)
+    if random.random() < 0.3:
+        rate = random.uniform(0.8, 1.2)
         media_player.set_rate(rate)
 
 def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False, pause_background=False):
@@ -133,10 +136,17 @@ def background(region_name):
     global current_background
     if current_background:
         current_background.stop()
-    background = Path(SOUND_DIR / f"backgrounds/{region_name.replace("-", "_").replace(" ", "_")}_background.wav")
-    if not background.exists():
+    region_name = region_name.replace("-", "_").replace(" ", "_")
+    background_files = []
+    for x in range(10):
+        background = Path(SOUND_DIR / f"backgrounds/{region_name}_background{x+1}.wav")
+        if not background.exists():
+            break
+        else:
+            background_files.append(background)
+    if not background_files:
         return None
-    play_background(SOUND_DIR / f"backgrounds/{region_name.replace("-", "_").replace(" ", "_")}_background.wav")
+    play_backgrounds(background_files)
 
 def play_ring():
     play_file(SOUND_DIR / "Ring_Intro.wav", False)

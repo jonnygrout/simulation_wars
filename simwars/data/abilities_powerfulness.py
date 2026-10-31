@@ -24,7 +24,7 @@ ability_values =  {
   "fortify": 20.4,
   "headhunter": 6.0,
   "hunter": 27.0,
-  "lifesteal": 8.1,
+  "lifesteal": 9.1,
   "pierce": 21.1,
   "poison": 29.8,
   "regenerate": 37.8,

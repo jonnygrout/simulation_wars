@@ -680,9 +680,11 @@ def simulate_battle(
 
     if unit_titles:
         finish_audio()
+    tom = False
     for unit in team1.units:
-        if unit.power < 2 or unit.accuracy < 2:
+        if (unit.power < 2 or unit.accuracy < 2) and tom == False:
             input("End of Battle is Broken.")
+            tom = True
     return (
         team1.units,
         team2.units,

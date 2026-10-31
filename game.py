@@ -28,8 +28,8 @@ def campaign():
             team.start_region(region_name, gs.gamestages[region_name]["forbidden"])
             #record how much value each region on-average starts at.
             if region_id != 1:
-                region_end_data[region_order[region_id-1]].append(sum([x.level_value for x in team.units]))
-                with open(DATA_DIR / "region_end_data.json", "w", encoding="utf-8") as file:
+                region_end_data[region_order[region_id-2][1]].append(sum([x.level_value for x in team.units]))
+                with open(DATA_DIR / "end_region_data.json", "w", encoding="utf-8") as file:
                     json.dump(region_end_data, file, indent=4)
 
             if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):
@@ -114,8 +114,6 @@ region_order = [
     (10, "Mordor"),
 ]
 
-# non-region scouting places to add: BlackBeasts, BlackNumenoreans, Dunedain
-# Blacklands, Wildlands
 scouting_order = [
     "Goblin town",
     "Harad",

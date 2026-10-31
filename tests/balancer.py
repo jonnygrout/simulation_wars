@@ -68,10 +68,16 @@ def get_subunits_of(parent_name, raw_dict, full_dict):
 # -------------------------------
 
 
-def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test, extended_return=False):
+def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test, extended_return=False, team_a=None, team_b=None):
 
-    a = ca.teamadd(set(), {unit_a: n_a}, full_base)  # baseline stats
-    b = ca.teamadd(set(), {unit_b: max(n_b, 1)}, full_test)  # test stats
+    if team_a:
+        a = team_a
+    else:
+        a = ca.teamadd(set(), {unit_a: n_a}, full_base)  # baseline stats
+    if team_b:
+        b = team_b
+    else:
+        b = ca.teamadd(set(), {unit_b: max(n_b, 1)}, full_test)  # test stats
 
     _t, _t, r1, _t, _t, _t, r2, = bs.simulate_battle(a, b, stats=False, sleep=False, xp=0)
 
@@ -101,16 +107,18 @@ def simulate_once(unit_a, unit_b, n_a, n_b, seed, full_base, full_test, extended
 SIM_CACHE = {}
 
 
-def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_test):
+def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_test, s_unit=None):
 
     def score(n_b):
         key = (unit_a, unit_b, base_n, n_b, id(full_base), id(full_test))
+        if s_unit:
+            key = (unit_a, s_unit, base_n, n_b, id(full_base), id(full_test))
 
         if key in SIM_CACHE:
             return SIM_CACHE[key]
 
         total = 0
-        trials = 13
+        trials = 11
         for i in range(trials):
             total += simulate_once(
                 unit_a,
@@ -120,6 +128,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
                 seed=i,
                 full_base=full_base,
                 full_test=full_test,
+                team_b=None if not s_unit else set(s_unit.copy(n_b, copy_exact=True))
             )
 
             if i >= 2:
@@ -129,22 +138,27 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
                     return avg
 
                 if abs(avg) < 0.08:
-                    trials = 18
+                    trials = 13
 
         result = total / trials
         SIM_CACHE[key] = result
         return result
 
     # target: HP difference ≈ 0 (balanced)
-    low = max(round((base_n * full_test[unit_a]["value"]) / max(full_test[unit_b]["value"], 1) / 4), 1)
+    a_val = full_test[unit_a]["value"]
+    if s_unit:
+        b_val = s_unit.level_value
+    else:
+        b_val = full_test[unit_b]["value"]
+    low = max(round((base_n * a_val) / max(b_val, 1) / 4), 1)
     high = max(
         10,
-        round((base_n * full_test[unit_a]["value"]) / max(full_test[unit_b]["value"], 1) * 3),
+        round((base_n * a_val) / max(b_val, 1) * 3),
     )
 
     best = high
 
-    for _ in range(13):
+    for _ in range(11):
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -164,12 +178,13 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
     return best
 
 
-def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
+def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test, s_unit=None, no_print=False):
 
     estimates = []
 
     for base_name, base_count in baselines:
-        print(f"  - vs {base_name}", end="")
+        if not no_print:
+            print(f"  - vs {base_name}", end="")
         needed = solve_unit_value(
             base_name,
             unit,
@@ -177,6 +192,7 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
             raw_base[base_name]["value"],  # 👈 baseline value comes from baseline file
             full_base,
             full_test,
+            s_unit=s_unit
         )
 
         if needed <= 0:
@@ -184,7 +200,8 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 
         value = (base_count / needed) * raw_base[base_name]["value"]
         estimates.append(value)
-        print(f" → value ≈ {round(value)}")
+        if not no_print:
+            print(f" → value ≈ {round(value)}")
 
     return sum(estimates) / len(estimates) if estimates else 0
 
@@ -194,40 +211,45 @@ def evaluate_unit(raw_base, raw_test, unit, baselines, full_base, full_test):
 # -------------------------------
 
 
-def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, change_dict=None, no_print=False):
+def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, change_dict=None, no_print=False, specific_unit=None):
     if change_dict is None:
         change_dict = {}
 
     results = {}
     changes = []
-
+    if specific_unit:
+        units = [specific_unit.name]
     for unit in units:
         try:
             if not no_print:
                 print(f"Balancing {unit} ...")
-            if "goblin" in full_test[unit].get("name", "Monster").lower():
+            if not specific_unit and "goblin" in full_test[unit].get("name", "Monster").lower():
                 mod_baselines = {(k, round(v/4)) for k, v in baselines}
             else:
                 mod_baselines = baselines
-            if full_test[unit].get("value", 100) < 5000:
+            if specific_unit:
+                val = specific_unit.level_value
+            else:
+                val = full_test[unit].get("value", 100)
+            if val < 5000:
                 mod_baselines = {(k, round(v/2)) for k, v in baselines}
-            if full_test[unit].get("value", 100) < 100:
+            if val < 100:
                 mod_baselines = {(k, round(v/2)) for k, v in baselines}
-            if full_test[unit].get("value", 100) < 50:
+            if val < 50:
                 mod_baselines = {(k, round(v*0.75)) for k, v in baselines}
-            value = evaluate_unit(raw_base, raw_test, unit, mod_baselines, full_base, full_test)
+            value = evaluate_unit(raw_base, raw_test, unit, mod_baselines, full_base, full_test, s_unit=specific_unit, no_print=no_print)
 
             results[unit] = round(value)
             # How much value change is there per 100 units of value
             change = round(
-                ((results[unit] - full_test[unit]["value"]) - change_dict.get(unit, 0))
-                / (full_test[unit]["value"] / 100)
+                ((results[unit] - val) - change_dict.get(unit, 0))
+                / (val / 100)
             )
             changes.append(change)
 
             if not no_print:
                 print(
-                    f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - full_test[unit]['value'] - change_dict.get(unit, 0))}"
+                    f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - val - change_dict.get(unit, 0))}"
                 )
         except KeyboardInterrupt:
             input("Interrupted by user. Saving results...")
@@ -239,7 +261,8 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
 # -------------------------------
 # ENTRY POINT
 # -------------------------------
-def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, full_test=None, no_print=False):
+def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, full_test=None, no_print=False, specific_unit=None):
+
     if not not_creatures:
         not_creatures = []
     with open(DATA_DIR / "creatures.json") as f:
@@ -254,10 +277,13 @@ def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, 
     # --------------------------------
     # CHOOSE WHAT TO TEST
     # --------------------------------
+    if not specific_unit:
+        TEST_SELECTION = creatures
 
-    TEST_SELECTION = creatures
+        units = resolve_units(TEST_SELECTION, not_creatures, raw_test, FULL_TEST)
 
-    units = resolve_units(TEST_SELECTION, not_creatures, raw_test, FULL_TEST)
+    else:
+        units = [specific_unit]
 
     baselines = [
         ("MordorOrcSword", 5000),
@@ -276,12 +302,13 @@ def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, 
     updated = copy.deepcopy(raw_base)
     # try:
     if True:
-        results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print)
+        results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print, specific_unit=specific_unit)
         # -------------------------------
         # SAVE RESULTS TO JSON
         # -------------------------------
 
-        r = print("Ready to update file? ")
+        if not no_print:
+            r = print("Ready to update file? ")
 
 
         for unit, value in results.items():

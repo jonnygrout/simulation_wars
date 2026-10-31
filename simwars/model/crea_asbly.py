@@ -99,11 +99,11 @@ def update_team(team:set[Monster]):
     for x in team:
         x.reset_battle_stat_changes(0)
 
-def crereturn(cre: str) -> Monster:
+def crereturn(cre: str, pc=1) -> Monster:
     if cre in cre_dict:
-        return Monster.from_dict(inherit(cre, cre_dict), cre, player_controlled=1)
+        return Monster.from_dict(inherit(cre, cre_dict), cre, player_controlled=pc)
     else:
-        return Monster.from_dict(inherit("HighElf", cre_dict), "HighElf", player_controlled=1)
+        return Monster.from_dict(inherit("HighElf", cre_dict), "HighElf", player_controlled=pc)
 
 
 def test_team(team: set[Monster]) -> int:

@@ -9,6 +9,7 @@ from simwars.model.real_creatures import cre_dict, HEROES_SHORT
 from simwars.campaign.items import item_list
 from simwars.paths import DATA_DIR
 from simwars.data.ability_info import ALL_ABILITIES
+import sys
 
 with open(DATA_DIR / "tags.json") as cre_file:
     tags = json.load(cre_file)
@@ -156,6 +157,29 @@ def ab_name(name:str, type:int=0, number:int=1):
             name = name.replace(title, title_short[title])
     return name
 
+def inherit(creature: str, data: dict[str, dict]) -> dict:
+    inher = []
+    try:
+        if creature not in data:
+            print(creature)
+        cre = data[creature]
+    except KeyError as e:
+        print(f"You misspelled {e} (it is on one of your teams)")
+        #sys.exit()
+    inher.append(cre)
+    while True:
+        if cre["aainherits"]:
+            cre = data[cre["aainherits"]]
+            inher.append(cre)
+        else:
+            break
+    inher.reverse()
+    cre = {}
+    for x in inher:
+        cre |= x
+    
+    return cre
+
 def tagger(unit):
         for tag, units in tags.items():
             if unit.id in units:
@@ -248,6 +272,7 @@ class Monster:
     top_inherits: str = ""
     template_unit: bool = False
     player_controlled: int = 0
+    level_up_type: str = ""
 
     # optional/default fields
     is_hero: bool = False
@@ -361,14 +386,12 @@ class Monster:
 
 
 # XP section
-    def gain_xp(self, amount, num_unit):
+    def gain_xp(self, amount, num_unit, auto_choose=False, print_text=True):
         self.xp += amount * self.xp_multiplier
-
-
 
         while self.xp >= self.xp_to_next():
             self.xp -= self.xp_to_next()
-            level_up(self, num_unit, num_unit < 500)
+            level_up(self, num_unit, num_unit < 500 and print_text, auto_choose)
             tagger(self)
             self.level_value += self.value / 10 + 20 if self.level % 4 != 0 else self.value / 8 + 40
 
@@ -501,6 +524,20 @@ class Monster:
 
 
 # Dictionary section
+    def copy(self, number, copy_xp=False, copy_exact=False):
+        '''Returns a list of copies of the creature.'''
+        copies = []
+        attr_list = ["power", "accuracy", "health", "armor", "xp", "level", "abilities", "xp_multiplier", "name", "display_name", "level_value"]
+        for iteration in range(number):
+            new_copy = Monster.from_dict(inherit(self.key, cre_dict), self.key, template_unit=True)
+            if copy_exact:
+                for attr in attr_list:
+                    new_copy.__setattr__(attr, self.__getattribute__(attr))
+            elif copy_xp:
+                new_copy.gain_xp(self.xp, 1)
+            copies.append(new_copy)
+        return copies
+
     @classmethod
     def from_dict(cls, data: dict, id:str, template_unit=False, player_controlled=0):
         top_inherits = cre_dict[data["aainherits"]]["aainherits"] if cre_dict[data["aainherits"]]["aainherits"] != "Monster" else data["aainherits"]
