@@ -44,7 +44,7 @@ def test_levels(cre_name, levels:range=range(1, 5), number=3, incremental_print=
 
     if end_print:
         print("----Results----")
-        print(f"Type of levels: {level_type}", end="")
+        print(f"Type of levels: {level_type}")
         print("--Value of "+creature.name+" Levels--")
         dict_printer(level_values)
         print("--Value gained at each level--")

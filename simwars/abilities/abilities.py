@@ -1191,7 +1191,7 @@ def Elendil_last_alliance(ctx:CombatContext):
                     unit.power += 1
                     count += 1
 
-        if random.random() < 0.5 and "Last_Alliance" not in current_file.name:
+        if "Last_Alliance" not in current_file.name:
             play_file(SOUND_DIR / "abilities/Last_Alliance.wav", no_overlap=True)
 
 @on_round_start("Ar-Pharazon_golden_king")
@@ -1616,7 +1616,7 @@ def Saruman_voice_of_saruman(ctx:CombatContext):
             ctx.friendly_front.add(victim)
             ctx.friendly_team.add(victim)
 
-            if random.random() < 0.9 and "Saruman" not in current_file.name:
+            if "Saruman" not in current_file.name:
                 play_file(SOUND_DIR / "abilities/Saruman.wav", no_overlap=True)
 
             add_event(
@@ -1665,7 +1665,7 @@ def Balrog_Flame_and_Shadow(ctx:CombatContext):
             balrog.form = "shadow"
             swicth_abilities(balrog, level, shadow_abilities, flame_abilities, ("fire", "necrotic"), "flame_form", "shadow_form")
             balrog.armor += 1.5
-            if random.random() < 0.8 and "Balrog_shadow" not in current_file.name:
+            if "Balrog_shadow" not in current_file.name:
                 play_file(SOUND_DIR / "abilities/Balrog_shadow.wav", no_overlap=True)
             add_event(
                 ctx.round_logs,
@@ -1676,7 +1676,7 @@ def Balrog_Flame_and_Shadow(ctx:CombatContext):
             balrog.form = "flame"
             swicth_abilities(balrog, level, flame_abilities, shadow_abilities, ("necrotic", "fire"), "shadow_form", "flame_form")
             balrog.power += 2
-            if random.random() < 0.8 and "Balrog_flame" not in current_file.name:
+            if "Balrog_flame" not in current_file.name:
                 play_file(SOUND_DIR / "abilities/Balrog_flame.wav", no_overlap=True)
             add_event(
                 ctx.round_logs,
@@ -1698,12 +1698,12 @@ def Legolas_master_of_weapons(ctx: CombatContext):
         desired = "knives"
 
     # Plenty of room to shoot
-    elif len(ctx.enemy_front) <= 2:
+    elif len(ctx.enemy_front) >= 2:
         desired = "bow"
 
     # swicth from knives to bow
     if desired == "bow" and legolas.form == "knives":
-        if random.random() < 0.6 and "Legolas_bow" not in current_file.name:
+        if "Legolas_bow" not in current_file.name:
             play_file(SOUND_DIR / "abilities/Legolas_bow.wav", no_overlap=True)
         legolas.accuracy += 1
         legolas.ranged = True
@@ -1712,7 +1712,7 @@ def Legolas_master_of_weapons(ctx: CombatContext):
 
     # swicth from bow to knives
     if desired == "knives" and legolas.form == "bow":
-        if random.random() < 0.6 and "Legolas_knives" not in current_file.name:
+        if "Legolas_knives" not in current_file.name:
             play_file(SOUND_DIR / "abilities/Legolas_knives.wav", no_overlap=True)
         legolas.ranged = False
         legolas.attacks += 1
@@ -1726,3 +1726,45 @@ def Legolas_master_of_weapons(ctx: CombatContext):
             ctx.round,
             f"{legolas.display_name} switched to his {desired}!!",
         )
+
+@on_turn_start("Elladan_Elrohir")
+def Elladan_Elrohir(ctx: CombatContext):
+    character, level = setup_ability(ctx, "Elladan_Elrohir", unit=ctx.unit)
+    bow_abilities = ["pierce", "hunter", "headhunter", "heal_elite", "disengage", "assassinate"]
+    sword_abilities = ["chain_attack", "block", "execute", "duelist", "crit", "armor_break"]
+
+    elladan = next(iter(char for char in ctx.friendly_team if char.key == "Elladan"))
+    elrohir = next(iter(char for char in ctx.friendly_team if char.key == "Elrohir"))
+
+    def bow_to_sword(elf):
+        if "Legolas_knives" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Legolas_knives.wav", no_overlap=True)
+        elf.ranged = False
+        elf.attacks += 1
+        elf.armor += 1
+        elf.power += 2
+        elf.accuracy -= 3
+        elf.form = "sword"
+        swicth_abilities(elf, level, sword_abilities, bow_abilities)
+
+    def sword_to_bow(elf):
+        if "Legolas_bow" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Legolas_bow.wav", no_overlap=True)
+        elf.accuracy += 3
+        elf.ranged = True
+        elf.health = min(elf.max_health, round(elf.health*1.15))
+        elf.attacks -= 1
+        elf.armor -= 1
+        elf.power -= 2
+        elf.form = "bow"
+        swicth_abilities(elf, level, bow_abilities, sword_abilities)
+
+    if elladan.form == "sword":
+        bow_to_sword(elrohir)
+        sword_to_bow(elladan)
+    else:
+        sword_to_bow(elrohir)
+        bow_to_sword(elladan)
+
+    add_event(ctx.round_logs,ctx.round,
+                f"{elladan.display_name} and {elrohir.display_name} switched weapons!!",)

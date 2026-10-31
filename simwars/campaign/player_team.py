@@ -436,6 +436,11 @@ class PlayerTeam:
     def unit_interactions(self):
         # key is the key for the cre_dict for that creature
         unit_names = [x.id for x in self.units]
+
+        if all(elf in unit_names for elf in ["Elladan", "Elrohir"]):
+            self.ambushing += 2
+            input("You have combined Elladan and Elrohir, who will scout for you the dangerous roads ahead.")
+
         if (len([True for z in self.units if "Mumakil" in z.name]) >= 2
             and len([True for z in self.units if "Oliphaunt" in z.name]) == 0):
             self.units.add(crereturn("Mumakil_baby"))
@@ -445,7 +450,7 @@ class PlayerTeam:
         if all(hunter in unit_names for hunter in ["Aragorn", "Legolas", "Thorin"]):
             input("The Three great hunters have gathered together: Elf, Dwarf, and Man.")
             for hunter in ["Aragorn", "Legolas", "Thorin"]:
-                hunter = random.choice([unit for unit in self.units if unit.id == hunter])
+                hunter = random.choice([unit for unit in self.units if unit.key == hunter])
                 hunter.add_ability("orc_hunter")
 
         if all(men_king in unit_names for men_king in ["Aragorn", "Elendil", "Turin"]):

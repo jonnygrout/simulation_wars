@@ -233,6 +233,8 @@ tier2_descriptions =  {
 }
 
 HEROES_LONG = [
+    "Elladan",
+    "Elrohir",
     "Captain Lurtz of Isengard",
     "Húrin Thalion Lord of Dor-lómin",
     "Túrin Turambar Lord of Dor-Cúarthol",
@@ -267,6 +269,8 @@ HEROES_LONG = [
 ]
 
 HEROES_SHORT = [
+    "Elladan",
+    "Elrohir",
     "Lurtx",
     "Húrin",
     "Túrin",
