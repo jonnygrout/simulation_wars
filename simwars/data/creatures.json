@@ -1800,7 +1800,7 @@
         "accuracy": 16,
         "speed": 1.4,
         "range": 6,
-        "value": 120000,
+        "value": 42491,
         "final": true,
         "ranged": true
     },
@@ -1829,7 +1829,7 @@
         "accuracy": 11,
         "speed": 1.4,
         "range": 4,
-        "value": 115000,
+        "value": 42331,
         "final": true
     },
     "HighElfCaptain": {
@@ -1976,7 +1976,7 @@
             "double_strike": 2,
             "headhunter": 1.5
         },
-        "value": 23491,
+        "value": 40526,
         "range": 5,
         "accuracy": 16,
         "tags": [
