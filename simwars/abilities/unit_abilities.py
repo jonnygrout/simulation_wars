@@ -1,0 +1,875 @@
+from simwars.abilities.abilities import (
+    on_attack,
+    on_hit,
+    on_kill,
+    swicth_abilities,
+    damage_unit,
+    on_round_start,
+    on_turn_start,
+    CombatContext,
+    setup_ability,
+)
+from simwars.combat.battle_narration import add_event
+from simwars.sounds.sound_manager import play_file, current_file
+from simwars.paths import SOUND_DIR
+from pathlib import Path
+import random
+import simwars.model.crea_asbly as ca
+from simwars.model.real_creatures import cre_dict
+
+
+if not current_file:
+    current_file = Path(SOUND_DIR / "Gimli'sRevenge.mp3")
+
+@on_hit("blank")
+def blank(ctx:CombatContext):
+    attacker, target, blank_level = setup_ability(ctx, "blank")
+
+@on_hit("defender:blank")
+def blank(ctx:CombatContext):
+    attacker, target, blank_level = setup_ability(ctx, "blank", defender=True)
+
+@on_turn_start("blank")
+def blank(ctx:CombatContext):
+    unit, blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
+
+@on_hit("Aragorn_anduril")
+def Aragorn_anduril(ctx:CombatContext):
+    aragorn, target, anduril_level = setup_ability(ctx, "Aragorn_anduril")
+    if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
+        ctx.value += anduril_level
+
+@on_turn_start("Aragorn_stand_westron_men")
+def Aragorn_stand_westron_men(ctx:CombatContext):
+    aragorn, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
+    called = 0
+    for y in range(round(Aragorn_stand_westron_men_level*1.6)):
+        if len([x for x in ctx.friendly_team if not x.ranged]) > len(ctx.friendly_front):
+            ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
+            called += 1
+    if called:
+        if random.random() < 0.6 and "westron_men" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Stand_westron_men.wav", no_overlap=True)
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{aragorn.display_name} called {called} men to battle!!",
+                )
+
+@on_kill("Aragorn_battle_inspire")
+def Aragorn_battle_inspire(ctx:CombatContext):
+    aragorn, target, Aragorn_battle_inspire_level = setup_ability(ctx, "Aragorn_battle_inspire")
+    inspir = [x for x in ctx.friendly_team if x.stunned]
+    for x in range(round(Aragorn_battle_inspire_level*2)):
+        if inspir:
+            unit = inspir[0]
+            unit.stunned_duration -= 1
+            if unit.stunned_duration == 0:
+                inspir.pop(0)
+
+@on_round_start("Aragorn_westron_king")
+def Aragorn_westron_king(ctx:CombatContext):
+    aragorn, Aragorn_westron_king_level = setup_ability(ctx, "Aragorn_westron_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Aragorn_westron_king_level*2.5:
+            break
+        if unit.top_inherits == "Westron Man" and unit != aragorn:
+            if unit.health != unit.max_health:
+                unit.health = min(unit.max_health, unit.health + 1)
+            else:
+                unit.accuracy += 1
+            if random.random() < Aragorn_westron_king_level/10:
+                unit.add_ability("shieldwall", 0.5, temporary=True)
+            count += 1
+
+@on_turn_start("Isildur_westron_king")
+def Isildur_westron_king(ctx:CombatContext):
+    Isildur, Isildur_westron_king_level = setup_ability(ctx, "Isildur_westron_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Isildur_westron_king_level*2.5:
+            break
+        if unit.inherits == "Gondorian":
+            if unit.health < unit.max_health:
+                unit.health += random.randint(1, 2) + Isildur_westron_king_level
+            else:
+                unit.power += Isildur_westron_king_level
+            unit.accuracy += 1
+            if random.random() < Isildur_westron_king_level/8:
+                unit.add_ability("block", 0.8, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{Isildur.display_name} fortified {round(Isildur_westron_king_level*3.5)} Gondorians!!",
+            )
+
+@on_turn_start("Eorl_rohan_king")
+def Eorl_rohan_king(ctx:CombatContext):
+    eorl, Eorl_rohan_king_level = setup_ability(ctx, "Eorl_rohan_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Eorl_rohan_king_level*3.5:
+            break
+        if unit.top_inherits == "Eorlingas":
+            unit.attack_counter += random.randint(1, max(round(Eorl_rohan_king_level), 2))
+            if random.random() < Eorl_rohan_king_level/5:
+                unit.add_ability("charge", 1, temporary=True)
+            count += 1
+    if random.random() < 0.7 and "Eorlingas" not in current_file.name:
+        play_file(SOUND_DIR / "abilities/Forth_Eorlingas.wav", no_overlap=True)
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{eorl.display_name} charged with {round(Eorl_rohan_king_level*3.5)} men!!",
+            )
+
+@on_turn_start("Boromir_last_stand")
+def Boromir_last_stand(ctx:CombatContext):
+    boromir, Boromir_last_stand_level = setup_ability(ctx, "Boromir_last_stand", unit=ctx.unit)
+    if boromir.health < round(boromir.max_health/10):
+        boromir.power += Boromir_last_stand_level
+        boromir.accuracy += 1
+        if Boromir_last_stand_level > 2:
+            boromir.attacks += 1
+        if random.random() < 0.7 and "Horn_of_Gondor" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Horn_of_Gondor.wav", no_overlap=True)
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{boromir.display_name} takes a last stand!!",
+                )
+
+@on_turn_start("Boromir_gondor_horn")
+def Boromir_gondor_horn(ctx:CombatContext):
+    boromir, Boromir_gondor_horn_level = setup_ability(ctx, "Boromir_gondor_horn", unit=ctx.unit)
+    if ctx.round % 4 == 0:
+        for x in range(round(Boromir_gondor_horn_level*1)):
+            if len([x for x in ctx.friendly_team if not x.ranged]) > len(ctx.friendly_front):
+                ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
+        taken = round(
+                    min(
+                        len(ctx.enemy_team) - (10 - Boromir_gondor_horn_level),
+                        round(Boromir_gondor_horn_level * 1.5),
+                    )
+                )
+        if taken > 0:
+            scared = random.sample(list(ctx.enemy_front), min(taken, len(ctx.enemy_front)))
+            for x in scared:
+                ctx.enemy_front.remove(x)
+                x.front_first -= 1
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{boromir.display_name} blows the Horn of Gondor!!",
+                )
+        
+@on_hit("Gandalf_glamdring")
+def Gandalf_glamdring(ctx:CombatContext):
+    gandalf, target, Gandalf_glamdring_level = setup_ability(ctx, "Gandalf_glamdring")
+    if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
+        ctx.value += Gandalf_glamdring_level
+
+@on_turn_start("TomBombadil_Bombadil_is_Master")
+def TomBombadil_Bombadil_is_Master(ctx:CombatContext):
+    tom, level = setup_ability(ctx, "TomBombadil_Bombadil_is_Master", unit=ctx.unit)
+    stoped = 0
+    for wraith in [x for x in ctx.enemy_front if x.inherits == "Ringwraith"]:
+        if stoped >= level:
+            break
+        if wraith.level_value > 2000+1000*level:
+            wraith.resist = []
+            damage_unit(tom, wraith, round(wraith.health/2), ctx)
+            stoped += 1
+        else:
+            stoped += 0.3
+
+@on_hit("defender:TomBombadil_Eldest")
+def TomBombadil_Eldest(ctx:CombatContext):
+    attacker, tom, eldest_level = setup_ability(ctx, "TomBombadil_Eldest", defender=True)
+    if attacker.level_value < 3000+1000*eldest_level:
+        ctx.value *= 0.5
+
+@on_turn_start("Gandalf_white_rider")
+def Gandalf_white_rider(ctx:CombatContext):
+    gandalf, level = setup_ability(ctx, "Gandalf_white_rider", unit=ctx.unit)
+
+    count = 0
+
+    for unit in ctx.friendly_team:
+        if count >= level * 3:
+            break
+
+        unit.stunned_duration = max(0, unit.stunned_duration - 1)
+        unit.health = min(unit.max_health, unit.health + 1)
+        unit.attack_counter += 1
+
+        count += 1
+
+    if "White_Rider" not in current_file.name:
+        play_file(SOUND_DIR / "abilities/White_Rider.wav", no_overlap=True)
+
+    add_event(
+        ctx.round_logs,
+        ctx.round,
+        f"{gandalf.display_name} renewed the courage of his allies!!",
+    )
+
+@on_round_start("Fingolfin_eldar_king")
+def Fingolfin_eldar_king(ctx:CombatContext):
+    fingolfin, Fingolfin_eldar_king_level = setup_ability(ctx, "Fingolfin_eldar_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Fingolfin_eldar_king_level*3.5:
+            break
+        if unit.inherits == "Eldar":
+            unit.attack_counter += random.randint(1, max(round(Fingolfin_eldar_king_level), 2))
+            unit.power += random.randint(1, 2)
+            if random.random() < Fingolfin_eldar_king_level/5:
+                unit.add_ability("double_strike", 0.5, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{fingolfin.display_name} commanded {round(Fingolfin_eldar_king_level*3.5)} eldar!!",
+            )
+
+@on_turn_start("Fingolfin_challenge")
+def Fingolfin_challenge(ctx:CombatContext):
+    fingolfin, Fingolfin_challenge_level = setup_ability(ctx, "Fingolfin_challenge", unit=ctx.unit)
+    
+@on_round_start("Gil-galad_high_elf_king")
+def Gil_galad_high_elf_king(ctx:CombatContext):
+    gil_galad, Gil_galad_high_elf_king_level = setup_ability(ctx, "Gil-galad_high_elf_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Gil_galad_high_elf_king_level*3.5:
+            break
+        if unit.inherits == "HighElf":
+            unit.attack_counter += random.randint(1, max(round(Gil_galad_high_elf_king_level), 2))
+            unit.power += random.randint(1, 2)
+            if random.random() < Gil_galad_high_elf_king_level/20:
+                unit.add_ability("reincarnate", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{gil_galad.display_name} inspired {round(Gil_galad_high_elf_king_level*3.5)} High Elves!!",
+            )
+    
+@on_round_start("Elendil_westron_men_king")
+def Elendil_westron_men_king(ctx:CombatContext):
+    elendil, Elendil_westron_men_king_level = setup_ability(ctx, "Elendil_westron_men_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Elendil_westron_men_king_level*3.5:
+            break
+        if unit.top_inherits == "Westron Man":
+            unit.accuracy += random.randint(1, max(round(Elendil_westron_men_king_level), 2))
+            unit.armor += random.randint(1, 2)
+            if random.random() < Elendil_westron_men_king_level/10:
+                unit.add_ability("block", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{elendil.display_name} inspired {round(Elendil_westron_men_king_level*3.5)} Westron Men!!",
+            )
+    
+@on_round_start("Elendil_last_alliance")
+def Elendil_last_alliance(ctx:CombatContext):
+    elendil, Elendil_last_alliance_level = setup_ability(ctx, "Elendil_last_alliance", unit=ctx.unit)
+    count = 0
+    needed = len(ctx.friendly_team) / (3+Elendil_last_alliance_level)
+    if len([x for x in ctx.friendly_team if x.top_inherits == "Elf"]) >= needed and len([x for x in ctx.friendly_team if x.top_inherits == "Westron Man"]) >= needed:
+        for unit in ctx.friendly_team:
+            if count >= 8:
+                break
+            if unit.top_inherits in ["Westron Man", "Elf"]:
+                if unit.power + 1 <= unit.max_power:
+                    unit.power += 1
+                    count += 1
+
+        if "Last_Alliance" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Last_Alliance.wav", no_overlap=True)
+
+@on_round_start("Ar-Pharazon_golden_king")
+def Ar_Pharazon_golden_king(ctx:CombatContext):
+    ar_pharazon, Ar_Pharazon_golden_king_level = setup_ability(ctx, "Ar-Pharazon_golden_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Ar_Pharazon_golden_king_level*3:
+            break
+        if unit.inherits == "BlackNumenorean":
+            unit.power += random.randint(1, max(round(Ar_Pharazon_golden_king_level), 2))
+
+            if random.random() < Ar_Pharazon_golden_king_level/10:
+                unit.add_ability("assassinate", 1, temporary=True)
+
+            if random.random() < Ar_Pharazon_golden_king_level/10:
+                unit.add_ability("headhunter", 1, temporary=True)
+
+            if random.random() < Ar_Pharazon_golden_king_level/10:
+                unit.add_ability("hunter", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{ar_pharazon.display_name} encuraged {round(Ar_Pharazon_golden_king_level*3.5)} Black Numenoreans!!",
+            )
+    
+@on_kill("Turin_Blacksword")
+def Turin_Blacksword(ctx:CombatContext):
+    turin, target, Turin_Blacksword_level = setup_ability(ctx, "Turin_Blacksword")
+    if target.value > 500 and random.random() < Turin_Blacksword_level/10:
+        turin.attacks += 1
+    turin.power += Turin_Blacksword_level/10
+    turin.accuracy += Turin_Blacksword_level/15
+    if random.random() < Turin_Blacksword_level/10:
+        turin.add_ability("execute", 1, True)
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{turin.display_name} gained power from the Blacksword!!",
+            )
+    
+@on_round_start("Turin_captain_of_the_Gaurwaith")
+def Turin_captain_of_the_Gaurwaith(ctx:CombatContext):
+    turin, Turin_captain_of_the_Gaurwaith_level = setup_ability(ctx, "Turin_captain_of_the_Gaurwaith", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Turin_captain_of_the_Gaurwaith_level*3.5:
+            break
+        if unit.top_inherits == "Westron Man":
+            unit.accuracy += random.randint(1, max(round(Turin_captain_of_the_Gaurwaith_level), 2))
+            unit.armor += random.randint(1, 2)
+            if random.random() < Turin_captain_of_the_Gaurwaith_level/10:
+                unit.add_ability("block", 1, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{turin.display_name} inspired {round(Turin_captain_of_the_Gaurwaith_level*3.5)} Westron Men!!",
+            )
+    
+@on_hit("Trebuchet_bulder")
+def Trebuchet_bulder(ctx:CombatContext):
+    attacker, target, Trebuchet_bulder_level = setup_ability(ctx, "Trebuchet_bulder")
+    count = 0
+    if ctx.battle.chokepoint:
+        ctx.battle.chokepoint = round(ctx.battle.chokepoint*1.2)
+    for unit in ctx.enemy_front:
+        if count >= Trebuchet_bulder_level*3:
+            break
+        if unit.armor > unit.max_armor:
+            unit.armor -= 1
+            count += 1
+    if count or ctx.battle.chokepoint:
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{attacker.display_name} {"broke the walls open and " if ctx.battle.chokepoint else ""} {f"destroyed {count} enemies shieldwalls"}!!",
+                )
+    
+@on_kill("Bandobras_charge")
+def Bandobras_charge(ctx:CombatContext):
+    bandobras, target, Bandobras_charge_level = setup_ability(ctx, "Bandobras_charge")
+    if target.top_inherits == "Orc" and target.value < 90 + Bandobras_charge_level*10:
+        taken = round(
+            min(
+                len(ctx.enemy_team) - (10 - Bandobras_charge_level),
+                bandobras.synergies["formation_panic_bonus"] + Bandobras_charge_level * 3 + bandobras.synergies["rout_bonus"],
+            )
+        )
+        if taken > 0:
+            can_scare = [x for x in ctx.enemy_front if x.top_inherits == "Orc" and x.value < 90 + Bandobras_charge_level*10]
+            scared = random.sample(can_scare, min(taken, len(ctx.enemy_front), len(can_scare)))
+            for x in scared:
+                ctx.enemy_front.remove(x)
+                x.front_first -= 1.5
+        add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{bandobras.display_name} broke the enemy orcs formation!!",
+            )
+        
+@on_turn_start("Bandobras_took_king")
+def Bandobras_took_king(ctx:CombatContext):
+    bandobras, Bandobras_took_king_level = setup_ability(ctx, "Bandobras_took_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Bandobras_took_king_level*3.5:
+            break
+        if unit.inherits == "Hobbits":
+            if unit.health < unit.max_health:
+                unit.health += random.uniform(1, Bandobras_took_king_level)
+            unit.accuracy += 1
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{bandobras.display_name} inspired {round(Bandobras_took_king_level*3.5)} Tooks!!",
+            )
+    
+@on_hit("Grond_hammer_of_the_underworld")
+def Grond_hammer_of_the_underworld(ctx:CombatContext):
+    grond, target, Grond_hammer_of_the_underworld_level = setup_ability(ctx, "Grond_hammer_of_the_underworld")
+    count = 0
+    if ctx.battle.chokepoint:
+        ctx.battle.chokepoint = round(ctx.battle.chokepoint*1.4)
+    for unit in ctx.enemy_front:
+        if count >= Grond_hammer_of_the_underworld_level*3:
+            break
+        if unit.armor > unit.max_armor:
+            unit.armor -= 2
+            count += 1
+    if count or ctx.battle.chokepoint:
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{grond.display_name} {"broke the walls open and " if ctx.battle.chokepoint else ""} {f"destroyed {count} enemies shieldwalls"}!!",
+                )
+        
+@on_round_start("Durin_dwarf_king")
+def Durin_dwarf_king(ctx:CombatContext):
+    durin, Durin_dwarf_king_level = setup_ability(ctx, "Durin_dwarf_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Durin_dwarf_king_level*3.5:
+            break
+        if unit.top_inherits == "Dwarf":
+            unit.armor += random.uniform(1, max(Durin_dwarf_king_level, 2))
+            if unit.health < unit.max_health:
+                unit.health += random.randint(1, 2)
+            if random.random() < Durin_dwarf_king_level/5:
+                unit.add_ability("shieldwall", 0.5, temporary=True)
+            if random.random() < Durin_dwarf_king_level/3:
+                unit.add_ability("deflect", 1.5, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{durin.display_name} fortified {round(Durin_dwarf_king_level*3.5)} dwarves!!",
+            )
+    
+@on_turn_start("Thorin_dwarf_king")
+def Thorin_dwarf_king(ctx:CombatContext):
+    Thorin, Thorin_dwarf_king_level = setup_ability(ctx, "Thorin_dwarf_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Thorin_dwarf_king_level*2:
+            break
+        if unit.inherits == "MountainDwarf":
+            unit.power += random.randint(1, 2)
+            unit.armor += 1
+            if random.random() < Thorin_dwarf_king_level/8:
+                unit.add_ability("revenge", 0.5, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{Thorin.display_name} fortified {round(Thorin_dwarf_king_level*3.5)} dwarves!!",
+            )
+    
+@on_turn_start("Dain_formation_head")
+def Dain_formation_head(ctx:CombatContext):
+    dain, Dain_formation_head_level = setup_ability(ctx, "Dain_formation_head", unit=ctx.unit)
+    count = 0
+    if not dain.formation_id[1]:
+        return None
+    for unit in ctx.friendly_team:
+        if unit.formation_id[1] == dain.formation_id[1]:
+            unit.armor += Dain_formation_head_level*0.7
+            unit.power += Dain_formation_head_level*0.7
+            if random.random() < Dain_formation_head_level/10:
+                unit.add_ability("shieldwall", 1, temporary=True)
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{dain.display_name} fortified his {dain.formation_id[0].replace("_", " ")}!!",
+            )
+    
+@on_turn_start("Hurin_last_stand")
+def Hurin_last_stand(ctx:CombatContext):
+    Hurin, Hurin_last_stand_level = setup_ability(ctx, "Hurin_last_stand", unit=ctx.unit)
+    if Hurin.health < round(Hurin.max_health/10):
+        Hurin.power += Hurin_last_stand_level
+        Hurin.accuracy += 1
+        if random.random() < Hurin_last_stand_level/10:
+            Hurin.attacks += 1
+        Hurin.armor += Hurin_last_stand_level/2
+        Hurin.add_ability("deflect", Hurin_last_stand_level/10, True)
+        Hurin.add_ability("thorns", Hurin_last_stand_level/10, True)
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{Hurin.display_name} takes a last stand!!",
+                )
+    if len(ctx.friendly_team) * 5 < len(ctx.enemy_team):
+        count = 0
+        for unit in ctx.friendly_team:
+            if count >= Hurin_last_stand_level*3:
+                break
+            unit.armor += Hurin_last_stand_level/2
+            unit.health += 1
+            count += 1
+        add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{Hurin.display_name} fortified {round(Hurin_last_stand_level*3.5)} outnumbered men!!",
+                )
+
+@on_attack("Bard_black_arrow")
+def Bard_black_arrow(ctx:CombatContext):
+    bard, target, Bard_black_arrow_level = setup_ability(ctx, "Bard_black_arrow")
+    if bard.has_attacked == 0:
+        ctx.value += target.armor/(5-Bard_black_arrow_level)
+
+@on_hit("Bard_black_arrow")
+def Bard_black_arrow(ctx:CombatContext):
+    bard, target, Bard_black_arrow_level = setup_ability(ctx, "Bard_black_arrow")
+    if bard.has_attacked == 0 and target.value > 1000:
+        ctx.value *= 1.4+Bard_black_arrow_level/10
+    add_event(
+                    ctx.round_logs,
+                    ctx.round,
+                    f"{bard.display_name} shot {target} with the Black Arrow!!",)
+
+@on_turn_start("Witch-King_morgul_lord")
+def Witch_King_morgul_lord(ctx:CombatContext):
+    witch_king, Witch_King_morgul_lord_level = setup_ability(ctx, "Witch-King_morgul_lord", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Witch_King_morgul_lord_level*2:
+            break
+        if unit.top_inherits in ["BlackBeast", "Orc", "Ringwraith"]:
+            unit.power += random.randint(1, 2)
+            if random.random() < Witch_King_morgul_lord_level/15:
+                unit.add_ability("dread", 0.8, temporary=True)
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{witch_king.display_name} empowered {round(Witch_King_morgul_lord_level*3.5)} evil creatures!!",
+            )
+    
+@on_turn_start("Witch_King_lord_of_the_nazgul")
+def Witch_King_lord_of_the_nazgul(ctx:CombatContext):
+    witch_king, level = setup_ability(ctx, "Witch_King_lord_of_the_nazgul", unit=ctx.unit)
+
+    affected = 0
+    for unit in ctx.enemy_team:
+        if affected >= level * 2:
+            break
+
+        resist = unit.value * 0.0005
+        if random.random() < (level / 8) - resist:
+            unit.power = max(1, unit.power - 1)
+            unit.accuracy = max(1, unit.accuracy - 1)
+            affected += 1
+
+    if affected:
+        add_event(
+            ctx.round_logs,
+            ctx.round,
+            f"{witch_king.display_name} spread terror across the battlefield!!",
+        )
+    
+@on_turn_start("WactcherOfTheWaters_tentacle_ambush")
+def WactcherOfTheWaters_tentacle_ambush(ctx:CombatContext):
+    WactcherOfTheWaters, level = setup_ability(ctx, "WactcherOfTheWaters_tentacle_ambush", unit=ctx.unit)
+
+    if ctx.round % max(5 - round(level / 2), 2):
+        return
+
+    if not ctx.enemy_team:
+        return
+
+    victim = random.choice(list(ctx.enemy_team))
+
+    victim.stunned_duration += round(level)
+
+    if victim not in ctx.enemy_front:
+        ctx.enemy_front.add(victim)
+
+    victim.front_first += 3
+    damage_unit(WactcherOfTheWaters, victim, level, ctx)
+
+    add_event(
+        ctx.round_logs,
+        ctx.round,
+        f"{WactcherOfTheWaters.display_name} dragged {victim.display_name} into its grasp!!",
+    )
+
+@on_turn_start("Beorn_bear_mode")
+def Beorn_bear_mode(ctx:CombatContext):
+    beorn, level = setup_ability(ctx, "Beorn_bear_mode", unit=ctx.unit)
+
+    if beorn.health > beorn.max_health / 3:
+        return
+
+    if beorn.form == "bear":
+        return
+    
+    beorn.form = "bear"
+
+    beorn.max_health += level * 5
+    beorn.health += level * 5
+    beorn.power += level * 2
+    beorn.attacks += 1
+    beorn.add_ability("splash", level, True)
+    beorn.add_ability("fear", level, True)
+
+    add_event(
+        ctx.round_logs,
+        ctx.round,
+        f"{beorn.display_name} transformed into a mighty bear!!",
+    )
+
+@on_attack("GreatEagle_flyover")
+def GreatEagle_flyover(ctx:CombatContext):
+    eagle, target, GreatEagle_flyover_level = setup_ability(ctx, "GreatEagle_flyover")
+    if random.random() < GreatEagle_flyover_level/10:
+        ctx.target = sorted(ctx.enemy_team, key= lambda unit: unit.value * (1 if unit.ranged else 0))[0]
+
+@on_turn_start("GreatEagle_lord_of_the_skies")
+def Great_Eagle_lord_of_the_skies(ctx:CombatContext):
+    eagle, level = setup_ability(ctx, "Great_Eagle_lord_of_the_skies", unit=ctx.unit)
+
+    if ctx.round % 4:
+        return
+
+    archers = [u for u in ctx.enemy_team if u.ranged]
+
+    if archers:
+        victim = max(archers, key=lambda x: x.value)
+        victim.front_first += 4
+        victim.stunned_duration += 1
+        ctx.enemy_front.add(victim)
+
+    add_event(
+        ctx.round_logs,
+        ctx.round,
+        f"{eagle.display_name} swept across the battlefield!!",
+    )
+
+@on_turn_start("Thranduil_wood_elf_king")
+def Thranduil_wood_elf_king(ctx:CombatContext):
+    Thranduil, Thranduil_wood_elf_king_level = setup_ability(ctx, "Thranduil_wood_elf_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Thranduil_wood_elf_king_level*2.5:
+            break
+        if unit.inherits == "WoodElf":
+            unit.accuracy += random.randint(1, max(round(Thranduil_wood_elf_king_level), 2))
+            if unit.ranged:
+                unit.range += 0.5
+
+            if random.random() < Thranduil_wood_elf_king_level/7:
+                unit.add_ability("pierce", 1, temporary=True)
+            if random.random() < Thranduil_wood_elf_king_level/10:
+                unit.add_ability("disengage", 1, temporary=True)
+
+            count += 1
+    add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{Thranduil.display_name} inspired {round(Thranduil_wood_elf_king_level*3.5)} wood elves!!",
+            )
+    
+@on_hit("blank")
+def blank(ctx:CombatContext):
+    attacker, target, blank_level = setup_ability(ctx, "blank")
+
+@on_hit("defender:blank")
+def blank(ctx:CombatContext):
+    attacker, target, blank_level = setup_ability(ctx, "blank", defender=True)
+
+@on_turn_start("blank")
+def blank(ctx:CombatContext):
+    unit, blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
+
+@on_attack("defender:Thranduil_elven_grace")
+def Thranduil_elven_grace(ctx:CombatContext):
+    attacker, thranduil, Thranduil_elven_grace_level = setup_ability(ctx, "Thranduil_elven_grace", defender=True)
+    ctx.value -= Thranduil_elven_grace_level
+
+@on_attack("defender:Legolas_elven_grace")
+def Thranduil_elven_grace(ctx:CombatContext):
+    attacker, legolas, Legolas_elven_grace_level = setup_ability(ctx, "Legolas_elven_grace", defender=True)
+    ctx.value -= Legolas_elven_grace_level
+
+@on_turn_start("Saruman_voice_of_saruman")
+def Saruman_voice_of_saruman(ctx:CombatContext):
+    saruman, level = setup_ability(ctx, "Saruman_voice_of_saruman", unit=ctx.unit)
+
+
+    candidates = [u for u in ctx.enemy_front if u.level_value < 700 and u.health > 0 and u not in ctx.enemy_dead]
+
+    if candidates:
+        victim = random.choice(candidates)
+
+        if random.random() < level / 5:
+            ctx.enemy_front.discard(victim)
+            ctx.enemy_team.discard(victim)
+            ctx.friendly_front.add(victim)
+            ctx.friendly_team.add(victim)
+
+            if "Saruman" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Saruman.wav", no_overlap=True)
+
+            add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{victim.display_name} was seduced by the Voice of Saruman!!",
+            )
+
+@on_round_start("Volcano_erupt")
+def Volcano_erupt(ctx:CombatContext):
+    volcano, Volcano_erupt_level = setup_ability(ctx, "Volcano_erupt", unit=ctx.unit)
+    create_num = random.randint(0, round(Volcano_erupt_level+1))
+    new_units = ca.teamadd(set(), {"Meteor": create_num}, cre_dict)
+    for meteor in new_units:
+        meteor.front_first = 200
+    ctx.friendly_team.update(new_units)
+
+@on_turn_start("Balrog_Flame_and_Shadow")
+def Balrog_Flame_and_Shadow(ctx:CombatContext):
+    balrog, level = setup_ability(ctx, "Balrog_Flame_and_Shadow", unit=ctx.unit)
+    shadow_abilities = ["assassinate", "fear", "deflect"]
+    flame_abilities = ["splash", "burn"]
+    
+    # Initialize
+    if not balrog.form:
+        balrog.form = "flame"
+        swicth_abilities(balrog, level, flame_abilities, shadow_abilities, (None, "flame"), False, "flame_form")
+        balrog.next_shift = 3
+
+    hp = balrog.health / balrog.max_health
+
+    # Escalation
+    if hp > 0.70:
+        interval = 3
+    elif hp > 0.30:
+        interval = 2
+    else:
+        interval = 1
+
+    
+
+    # Time to switch?
+    if ctx.round >= balrog.next_shift:
+
+        if balrog.form == "flame":
+            balrog.form = "shadow"
+            swicth_abilities(balrog, level, shadow_abilities, flame_abilities, ("fire", "necrotic"), "flame_form", "shadow_form")
+            balrog.armor += 1.5
+            if "Balrog_shadow" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Balrog_shadow.wav", no_overlap=True)
+            add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"Darkness engulfed {balrog.display_name}!!",
+            )
+        else:
+            balrog.form = "flame"
+            swicth_abilities(balrog, level, flame_abilities, shadow_abilities, ("necrotic", "fire"), "shadow_form", "flame_form")
+            balrog.power += 2
+            if "Balrog_flame" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Balrog_flame.wav", no_overlap=True)
+            add_event(
+                ctx.round_logs,
+                ctx.round,
+                f"{balrog.display_name} erupted into living flame!!",
+            )
+
+        balrog.next_shift = ctx.round + interval
+
+@on_turn_start("Legolas_master_of_weapons")
+def Legolas_master_of_weapons(ctx: CombatContext):
+    legolas, level = setup_ability(ctx, "Legolas_master_of_weapons", unit=ctx.unit)
+    bow_abilities = ["pierce", "hunter", "headhunter"]
+    knives_abilities = ["double_strike", "block", "execute"]
+    desired = "bow"
+
+    # Enemy is in melee with Legolas
+    if legolas in ctx.friendly_front:
+        desired = "knives"
+
+    # Plenty of room to shoot
+    elif len(ctx.enemy_front) >= 2:
+        desired = "bow"
+
+    # swicth from knives to bow
+    if desired == "bow" and legolas.form == "knives":
+        if "Legolas_bow" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Legolas_bow.wav", no_overlap=True)
+        legolas.accuracy += 1
+        legolas.ranged = True
+        legolas.power += 1
+        swicth_abilities(legolas, level, bow_abilities, knives_abilities)
+
+    # swicth from bow to knives
+    if desired == "knives" and legolas.form == "bow":
+        if "Legolas_knives" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Legolas_knives.wav", no_overlap=True)
+        legolas.ranged = False
+        legolas.attacks += 1
+        swicth_abilities(legolas, level, knives_abilities, bow_abilities)
+
+    if desired != legolas.form:
+        legolas.form = desired
+
+        add_event(
+            ctx.round_logs,
+            ctx.round,
+            f"{legolas.display_name} switched to his {desired}!!",
+        )
+
+@on_turn_start("Elladan_Elrohir")
+def Elladan_Elrohir(ctx: CombatContext):
+    character, level = setup_ability(ctx, "Elladan_Elrohir", unit=ctx.unit)
+    bow_abilities = ["pierce", "hunter", "headhunter", "heal_elite", "disengage", "assassinate"]
+    sword_abilities = ["chain_attack", "block", "execute", "duelist", "crit", "armor_break"]
+
+    try:
+        elladan = next(iter(char for char in ctx.friendly_team if char.key == "Elladan"))
+        elrohir = next(iter(char for char in ctx.friendly_team if char.key == "Elrohir"))
+    except Exception:
+        return None
+
+    def bow_to_sword(elf):
+        if "Legolas_knives" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Legolas_knives.wav", no_overlap=True)
+        elf.ranged = False
+        elf.attacks += 1
+        elf.attack_counter += 1
+        elf.armor += 1
+        elf.power += 2
+        elf.accuracy -= 3
+        elf.form = "sword"
+        swicth_abilities(elf, level, sword_abilities, bow_abilities)
+
+    def sword_to_bow(elf):
+        if "Legolas_bow" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/Legolas_bow.wav", no_overlap=True)
+        elf.accuracy += 3
+        elf.ranged = True
+        elf.health = min(elf.max_health, round(elf.health*1.15))
+        elf.attacks -= 1
+        elf.armor -= 1
+        elf.power -= 2
+        elf.form = "bow"
+        swicth_abilities(elf, level, bow_abilities, sword_abilities)
+
+    if random.random() < 0.3+level/10:
+        if elladan.form == "sword":
+            bow_to_sword(elrohir)
+            sword_to_bow(elladan)
+        else:
+            sword_to_bow(elrohir)
+            bow_to_sword(elladan)
+
+        add_event(ctx.round_logs,ctx.round,
+                    f"{elladan.display_name} and {elrohir.display_name} switched weapons!!")
