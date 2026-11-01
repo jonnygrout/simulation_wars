@@ -105,7 +105,11 @@ ON_ROUND_START = {}
 
 
 def register_ability(name, trigger):
-    ai.ALL_ABILITIES.setdefault(name.replace("defender:", ""), []).append(trigger)
+    name = name.replace("defender:", "")
+    triggers = ai.ALL_ABILITIES.setdefault(name, [])
+
+    if trigger not in triggers:
+        triggers.append(trigger)
 
 
 def on_attack(name):
@@ -146,6 +150,21 @@ def on_round_start(name):
         return func
     return decorator
 
+def get_all_abilities():
+    abilities = set()
+
+    abilities.update(ON_ATTACK.keys())
+    abilities.update(ON_HIT.keys())
+    abilities.update(ON_KILL.keys())
+    abilities.update(ON_TURN_START.keys())
+    abilities.update(ON_ROUND_START.keys())
+
+    abilities = {
+        x.replace("defender:", "")
+        for x in abilities
+    }
+
+    return sorted(abilities)
 
 class CombatContext:
     def __init__(
@@ -879,21 +898,7 @@ def cleave(ctx:CombatContext):
             )
         return remaining_damage
 
-def get_all_abilities():
-    abilities = set()
 
-    abilities.update(ON_ATTACK.keys())
-    abilities.update(ON_HIT.keys())
-    abilities.update(ON_KILL.keys())
-    abilities.update(ON_TURN_START.keys())
-
-    # remove defender versions if you don't want them as separate abilities
-    abilities = {
-        x.replace("defender:", "")
-        for x in abilities
-    }
-
-    return sorted(abilities)
 
 @on_hit("dragon-slayer")
 def dragon_slayer_attack(ctx:CombatContext):
@@ -1733,14 +1738,18 @@ def Elladan_Elrohir(ctx: CombatContext):
     bow_abilities = ["pierce", "hunter", "headhunter", "heal_elite", "disengage", "assassinate"]
     sword_abilities = ["chain_attack", "block", "execute", "duelist", "crit", "armor_break"]
 
-    elladan = next(iter(char for char in ctx.friendly_team if char.key == "Elladan"))
-    elrohir = next(iter(char for char in ctx.friendly_team if char.key == "Elrohir"))
+    try:
+        elladan = next(iter(char for char in ctx.friendly_team if char.key == "Elladan"))
+        elrohir = next(iter(char for char in ctx.friendly_team if char.key == "Elrohir"))
+    except Exception:
+        return None
 
     def bow_to_sword(elf):
         if "Legolas_knives" not in current_file.name:
             play_file(SOUND_DIR / "abilities/Legolas_knives.wav", no_overlap=True)
         elf.ranged = False
         elf.attacks += 1
+        elf.attack_counter += 1
         elf.armor += 1
         elf.power += 2
         elf.accuracy -= 3
@@ -1759,12 +1768,13 @@ def Elladan_Elrohir(ctx: CombatContext):
         elf.form = "bow"
         swicth_abilities(elf, level, bow_abilities, sword_abilities)
 
-    if elladan.form == "sword":
-        bow_to_sword(elrohir)
-        sword_to_bow(elladan)
-    else:
-        sword_to_bow(elrohir)
-        bow_to_sword(elladan)
+    if random.random() < 0.3+level/10:
+        if elladan.form == "sword":
+            bow_to_sword(elrohir)
+            sword_to_bow(elladan)
+        else:
+            sword_to_bow(elrohir)
+            bow_to_sword(elladan)
 
-    add_event(ctx.round_logs,ctx.round,
-                f"{elladan.display_name} and {elrohir.display_name} switched weapons!!",)
+        add_event(ctx.round_logs,ctx.round,
+                    f"{elladan.display_name} and {elrohir.display_name} switched weapons!!")

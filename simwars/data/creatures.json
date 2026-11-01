@@ -1794,7 +1794,8 @@
             "heal_elite": 1,
             "disengage": 1,
             "assassinate": 1,
-            "orc_hunter": 2
+            "orc_hunter": 2,
+            "reincarnate": 0.5
         },
         "accuracy": 16,
         "speed": 1.4,
@@ -1822,7 +1823,8 @@
             "execute": 1.5,
             "block": 1,
             "chain_attack": 1,
-            "orc_hunter": 2
+            "orc_hunter": 2,
+            "reincarnate": 0.5
         },
         "accuracy": 11,
         "speed": 1.4,

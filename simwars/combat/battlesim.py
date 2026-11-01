@@ -546,7 +546,7 @@ def simulate_battle(
     while war is True:
         for unit in team1.units:
             if (unit.power < 1 or unit.accuracy < 1) and not broke:
-                input(f"This May Be Broken\nRound {battle.round_num}")
+                #input(f"This May Be Broken\nRound {battle.round_num}")
                 broke = True
         if unit_titles:
             creature_battle_sounds(team1.units)
@@ -683,7 +683,8 @@ def simulate_battle(
     tom = False
     for unit in team1.units:
         if (unit.power < 2 or unit.accuracy < 2) and tom == False:
-            input("End of Battle is Broken.")
+            #print(f"{unit.name} has exceedingly low stats")
+            #input("End of Battle is Broken.")
             tom = True
     return (
         team1.units,

@@ -261,7 +261,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
 # -------------------------------
 # ENTRY POINT
 # -------------------------------
-def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, full_test=None, no_print=False, specific_unit=None):
+def balance(creatures:list, not_creatures:list=None, save=True, full_base=None, full_test=None, no_print=False, specific_unit=None):
 
     if not not_creatures:
         not_creatures = []
@@ -334,4 +334,4 @@ def balence(creatures:list, not_creatures:list=None, save=True, full_base=None, 
 if __name__ == "__main__":
     not_done_units = []
     to_not_to = []
-    balence(["WolfoftheNorth"], to_not_to)
+    balance(["WolfoftheNorth"], to_not_to)

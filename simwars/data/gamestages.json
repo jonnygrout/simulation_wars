@@ -248,7 +248,7 @@
 
         {"HighElfCaptain":5, "HighElfSwords":30, "HighElfBow":20, "HighElfCavalry":20, "HighElfBladeDancer":30, "HighElfChampion":10, "NoldorBlademaster":5, "HouseOfTheSwallow":12, "HouseOfTheFountain":12, "Duilin":1},
 
-        {"HighElfSpear":100, "HighElfBow":40, "HighElfCaptain":15, "HighElfSwords":80, "HighElfCavalry":50, "HighElfSentinel":40, "NoldorBlademaster":20, "Beleg":1, "HighElfChampion":20, "GreatEagle":5, "HouseOfTheSwallow":20, "HouseOfTheFountain":20, "HouseOfTheHammer":15, "HouseOfTheWing":15, "Duilin":1, "Rog":1},
+        {"HighElfSpear":100, "HighElfBow":40, "HighElfCaptain":15, "HighElfSwords":80, "HighElfCavalry":50, "HighElfSentinel":40, "NoldorBlademaster":20, "Beleg":1, "HighElfChampion":20, "GreatEagle":5, "HouseOfTheSwallow":20, "HouseOfTheFountain":20, "HouseOfTheHammer":15, "HouseOfTheWing":15, "Duilin":1, "Rog":1, "Elladan": 1, "Elrohir": 1},
 
         {"Trebuchet":15, "Gandalf":1, "HighElfBow":200, "HighElfCaptain":40, "HighElfSwords":350, "HighElfCavalry":250, "HighElfSpear":400, "Gil-galad":1, "HighElfBladeDancer":150, "HighElfSentinel":200, "NoldorBlademaster":100, "Glorfindel":1, "Elrond":1, "Fingolfin":1, "HighElfChampion":45, "HouseOfTheSwallow":60, "HouseOfTheFountain":100, "HouseOfTheHammer":80, "HouseOfTheWing":100, "Duilin":1, "Ecthelion":1, "Rog":1, "Tuor":1}
     ],

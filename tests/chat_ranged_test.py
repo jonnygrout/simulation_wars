@@ -129,25 +129,22 @@ def evaluate_unit(unit, full, baselines):
     return sum(estimates) / len(estimates) if estimates else 0
 
 
-# -------------------------
-# ENTRY POINT
-# -------------------------
-
-if __name__ == "__main__":
+def balance_ranged(units, save=True, all_ranged=False, no_print=False):
     with open(DATA_DIR / "creatures.json") as f:
         raw = json.load(f)
 
     full = build_full_cre_dict(raw)
 
     results = {}
-    test = ["Lurtz"]
+    test = units
 
     for unit in full:
 
         if not is_ranged(unit, full, test):
             continue
 
-        print(f"\nBalancing ranged unit: {unit}...")
+        if not no_print:
+            print(f"\nBalancing ranged unit: {unit}...")
 
         estimates = []
 
@@ -166,26 +163,28 @@ if __name__ == "__main__":
                 value *= 1.3
 
             estimates.append(value)
-
-            print(f"  vs {base_name}: needed={needed}, value={round(value, 1)}")
+            if not no_print:
+                print(f"  vs {base_name}: needed={needed}, value={round(value, 1)}")
 
         # average across baselines
         final_value = sum(estimates) / len(estimates) if estimates else 0
 
         results[unit] = round(final_value)
+        if not no_print:
+            print(f"→ FINAL: {results[unit]}")
 
-        print(f"→ FINAL: {results[unit]}")
+    if save:
 
-    # -------------------------
-    # SAVE RESULTS
-    # -------------------------
+        for unit, value in results.items():
+            raw[unit]["value"] = int(value)
 
-    for unit, value in results.items():
-        raw[unit]["value"] = int(value)
+        if not no_print:
+            input("update file? ")
 
-    input("update file? ")
+        with open(DATA_DIR / "creatures.json", "w") as f:
+            json.dump(raw, f, indent=4)
 
-    with open(DATA_DIR / "creatures.json", "w") as f:
-        json.dump(raw, f, indent=4)
+        if not no_print:
+            print("\nDone: creatures.json written")
 
-    print("\nDone: creatures.json written")
+    return results
