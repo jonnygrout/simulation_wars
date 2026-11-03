@@ -2,6 +2,7 @@ from tests.balancer import balance
 from simwars.model.crea_asbly import crereturn
 import random
 import statistics
+from simwars.model.real_creatures import cre_dict
 
 def level_unit(unit, target_level, num_unit=1):
     """
@@ -28,7 +29,7 @@ def test_creature(creature, number=3, print_text=True):
         print(f"Lvl {creature.level} {creature.name}: {final_value}")
     return final_value
 
-def test_levels(cre_name, levels:range=range(1, 5), number=3, incremental_print=True, end_print=True):
+def test_levels(cre_name, levels:range=range(1, 6), number=3, incremental_print=True, end_print=True):
     level_values = {x: 0 for x in levels}
     for level in levels:
         creature = crereturn(cre_name, 0)
@@ -41,12 +42,11 @@ def test_levels(cre_name, levels:range=range(1, 5), number=3, incremental_print=
 
     level_gain = {level: round(level_values[level]-level_values.get(level-1, 0)) for level in level_values}
     perc_level_gain = {level: round((value/creature.raw_value)*100) for level, value in level_gain.items()}
-    level_type = max(set(creature.level_up_type), key=creature.level_up_type.count)
 
     if end_print:
         print("----Results----")
-        print(f"Type of levels: {level_type}")
-        print("--Value of "+creature.name+" Levels--")
+        print(f"Type of levels: {creature.level_up_type}")
+        print(f"--Value of {creature.base_name} Levels--")
         dict_printer(level_values)
         print("--Value gained at each level--")
         dict_printer(level_gain)
@@ -56,10 +56,8 @@ def test_levels(cre_name, levels:range=range(1, 5), number=3, incremental_print=
 
 
 
-tough = ['Bandobras', 'BlackGuard', 'BlackNumenoreanChampion', 'BlackNumenoreanDreadKnight', 'Hurin', 'Boromir', 'Imrahil', 'SwanKnight', 'GondorianCaptain', 'GondorianSpear', 'GondorianSword', 'GondorianShield', 'NumenoreanChampion', 'NumenoreanShield', 'NumenoreanSword', 'GreatEagle', 'Durin', 'Dain', 'KhazadHearthguard', 'MountainDwarfChampion', 'MountainDwarfCaptain', 'IronHillsPikeman', 'MountainDwarfChariot', 'MountainDwarfIronbreaker', 'MountainDwarfDreadnought', 'MountainDwarfAxe', 'MountainDwarfWarHorner', 'MountainDwarfShield', 'HouseOfTheHammer', 'Glorfindel', 'Elrond', 'HighElfSentinel', 'Huorn', 'Shelob', 'GoblinCaveBurrower', 'GoblinSword', 'MordorOrcCaptain', 'MordorOrcChampion', 'MordorOrcSpear', 'MordorOrcSword', 'UrukHaiShield', 'UrukHaiCaptain', 'UrukHaiChampion', 'UrukHaiVanguard', 'UrukHaiSpear', 'UrukHaiSword', 'RhunShield', 'HaradrimMumakil', 'EasterlingKataphrakt', 'HaradrimSpear', 'HaradrimSword', 'Mumakil_baby', 'Gandalf', 'MorgulKnight', 'Helm', 'RoyalGuard']
 def test_level_type(level_testing_population:list, level_testing_range:range=range(1, 6), number_iterations=2, number_tested=10, incremental_print=False, end_print_unit=False, total_prints=True):
     '''first return a list of how much value each level was worth total, then a dictionary for each creature of each level tested'''
-    level_testing_range = range(1, 21)
     level_gains = {x: [] for x in level_testing_range}
     perc_level_gains = {x: [] for x in level_testing_range}
     level_values = {x: [] for x in level_testing_range}
@@ -67,7 +65,7 @@ def test_level_type(level_testing_population:list, level_testing_range:range=ran
     for x in range(number_tested):
         subject = random.choice(level_testing_population)
         creature_level_values[subject] = {x: 0 for x in level_testing_range}
-        values, gains, perc_gains = test_levels(random.choice(level_testing_population), levels=level_testing_range, number=number_iterations, incremental_print=incremental_print, end_print=end_print_unit)
+        values, gains, perc_gains = test_levels(subject, levels=level_testing_range, number=number_iterations, incremental_print=incremental_print, end_print=end_print_unit)
         for level in values:
             creature_level_values[subject][level] = values[level]
             level_gains[level].append(values[level])
@@ -99,26 +97,27 @@ avg_perc_gains_8 = {1:118, 2:37, 3:26, 4:50}
 #higher level units genraly have much less perc gain. avg perc gain and actual gain?
 
 LEVEL_GAINS = {
-    2:  {"percent": 0.3700, "flat": 3525.571},
-    3:  {"percent": 0.310714, "flat": 1076.0},
-    4:  {"percent": 0.5450, "flat": 949.571},
-    5:  {"percent": 3.07, "flat": 7482},
-    6:  {"percent": 1.15, "flat": 2161},
-    7:  {"percent": 0.58, "flat": 1216},
-    8:  {"percent": 1.27, "flat": 2485},
-    9:  {"percent": 0.97, "flat": 1552},
-    10: {"percent": 1.51, "flat": 2645},
-    11: {"percent": 0.8642, "flat": 1134.75},
-    12: {"percent": 1.3533, "flat": 4753.75},
-    13: {"percent": 0.6775, "flat": 1187.25},
-    14: {"percent": 0.9900, "flat": 3870.08},
-    15: {"percent": 0.6692, "flat": 2239.67},
-    16: {"percent": 0.8500, "flat": 2873.42},
-    17: {"percent": 0.5075, "flat": 1327.00},
-    18: {"percent": 0.5950, "flat": 3621.50},
-    19: {"percent": 0.5542, "flat": 1062.50},
-    20: {"percent": 0.7642, "flat": 2062.25},
+    2:  {"percent": 0.380625, "flat": 2898.053},
+    3:  {"percent": 0.323036, "flat": 999.000},
+    4:  {"percent": 0.553325, "flat": 967.303},
+    5:  {"percent": 2.407925, "flat": 5806.175},
+    6:  {"percent": 1.195000, "flat": 2179.375},
+    7:  {"percent": 0.506675, "flat": 1063.750},
+    8:  {"percent": 1.292500, "flat": 2491.950},
+    9:  {"percent": 0.905425, "flat": 1364.250},
+    10: {"percent": 1.575425, "flat": 2627.875},
+    11: {"percent": 0.856520, "flat": 1452.530},
+    12: {"percent": 1.437980, "flat": 3643.370},
+    13: {"percent": 0.892500, "flat": 1060.630},
+    14: {"percent": 1.101320, "flat": 2864.848},
+    15: {"percent": 0.882840, "flat": 1825.082},
+    16: {"percent": 1.080000, "flat": 2500.772},
+    17: {"percent": 0.573180, "flat": 1176.080},
+    18: {"percent": 0.703000, "flat": 2824.220},
+    19: {"percent": 0.621200, "flat": 1085.820},
+    20: {"percent": 0.843840, "flat": 1638.550},
 }
+tough = ['Bandobras', 'BlackGuard', 'BlackNumenoreanChampion', 'BlackNumenoreanDreadKnight', 'Boromir', 'Imrahil', 'SwanKnight', 'GondorianCaptain', 'GondorianSpear', 'GondorianSword', 'GondorianShield', 'NumenoreanChampion', 'NumenoreanShield', 'NumenoreanSword', 'GreatEagle', 'Durin', 'Dain', 'KhazadHearthguard', 'MountainDwarfChampion', 'MountainDwarfCaptain', 'IronHillsPikeman', 'MountainDwarfChariot', 'MountainDwarfIronbreaker', 'MountainDwarfDreadnought', 'MountainDwarfAxe', 'MountainDwarfWarHorner', 'MountainDwarfShield', 'HouseOfTheHammer', 'Glorfindel', 'Elrond', 'HighElfSentinel', 'Huorn', 'Shelob', 'GoblinCaveBurrower', 'GoblinSword', 'MordorOrcCaptain', 'MordorOrcChampion', 'MordorOrcSpear', 'MordorOrcSword', 'UrukHaiShield', 'UrukHaiCaptain', 'UrukHaiChampion', 'UrukHaiVanguard', 'UrukHaiSpear', 'UrukHaiSword', 'RhunShield', 'HaradrimMumakil', 'EasterlingKataphrakt', 'HaradrimSpear', 'HaradrimSword', 'Mumakil_baby', 'Gandalf', 'MorgulKnight', 'Helm', 'RoyalGuard']
 
 def calculate_level_value(base_value, level):
     """Calculate a unit's value at a given level from its Level 1 value."""
@@ -131,11 +130,27 @@ def calculate_level_value(base_value, level):
         gains = LEVEL_GAINS[current_level]
 
         total_gain = (
-            (2 / 3) * value * gains["percent"]
-            + (1 / 3) * gains["flat"]
+            0.9 * value * gains["percent"]
+            + 0.1 * gains["flat"]
         )
 
         value = round(value + total_gain)
 
     return value
 
+_use, creature_level_values = test_level_type(tough, range(1, 21), number_tested=10, end_print_unit=True, number_iterations=2)
+all_perc_off = []
+for creature, values in creature_level_values.items():
+    perc_off_total = []
+    print("\n\n")
+    print(creature)
+    for level, value in values.items():
+        estimated = calculate_level_value(cre_dict[creature]["value"], level)
+        perc_off = ((estimated-value)/value)
+        perc_off_total.append(perc_off)
+        print(f"Level {level}: est: {estimated} cal: {value} perc off: {perc_off*100}")
+    avg_perc_off = sum(perc_off_total)/len(perc_off_total)
+    all_perc_off.append(avg_perc_off)
+    print(f"\nAverage Percent Off: {avg_perc_off*100}")
+print(f"\n\n\n---Total Average Percent Off---")
+print(sum(all_perc_off)*100/len(all_perc_off))

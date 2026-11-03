@@ -7,7 +7,7 @@ import json
 
 with open(DATA_DIR / "army_formations.json") as cre_file:
     ARMY_BONUSES = json.load(cre_file)
-with open(DATA_DIR / "faction_formations.json") as cre_file:
+with open(DATA_DIR / "factions/faction_formations.json") as cre_file:
     faction_formations = json.load(cre_file)
 
 for name, info in faction_formations.items():

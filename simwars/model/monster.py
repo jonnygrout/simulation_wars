@@ -11,7 +11,7 @@ from simwars.paths import DATA_DIR
 from simwars.data.ability_info import ALL_ABILITIES
 import sys
 
-with open(DATA_DIR / "tags.json") as cre_file:
+with open(DATA_DIR / "naming/tags.json") as cre_file:
     tags = json.load(cre_file)
 
 def one(z=1):

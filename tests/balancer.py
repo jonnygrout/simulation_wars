@@ -118,7 +118,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
             return SIM_CACHE[key]
 
         total = 0
-        trials = 11
+        trials = 11 #!! 11
         for i in range(trials):
             total += simulate_once(
                 unit_a,
@@ -158,7 +158,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     best = high
 
-    for _ in range(11):
+    for _ in range(11): #!! 11
         mid = (low + high) // 2
         diff = score(mid)
 
@@ -252,7 +252,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
                     f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - val - change_dict.get(unit, 0))}"
                 )
         except KeyboardInterrupt:
-            input("Interrupted by user. Saving results...")
+            input(f"Interrupted by user. Saving results...")
             break
 
     return results, changes

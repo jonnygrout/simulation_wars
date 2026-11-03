@@ -24,7 +24,7 @@ with open(DATA_DIR / "gamestages.json") as cre_file:
     gamestages = json.load(cre_file)
 with open(DATA_DIR / "terrains.json") as cre_file:
     terrains = json.load(cre_file)
-with open(DATA_DIR / "faction_formations.json") as cre_file:
+with open(DATA_DIR / "factions/faction_formations.json") as cre_file:
     faction_formations = json.load(cre_file)
 
 def spinning_choice(choices, choice_names=None, spin_multiplier=1, sleep_multiplier=1):

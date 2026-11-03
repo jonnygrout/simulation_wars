@@ -11,7 +11,7 @@ from simwars.campaign.items import region_items
 import random
 import json
 
-with open(DATA_DIR / "generic_faction_perc.json") as cre_file:
+with open(DATA_DIR / "factions/generic_faction_perc.json") as cre_file:
     perc_dict = json.load(cre_file)
 
 with open(DATA_DIR / "end_region_data.json") as rou_data:

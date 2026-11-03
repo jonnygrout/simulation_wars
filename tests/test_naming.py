@@ -4,13 +4,13 @@ import json
 from simwars.campaign.gamestages import gamestages
 import unicodedata
 
-with open(DATA_DIR / "sirnames.json") as cre_file:
+with open(DATA_DIR / "naming/sirnames.json") as cre_file:
     sirnames = json.load(cre_file)
-with open(DATA_DIR / "titles.json") as cre_file:
+with open(DATA_DIR / "naming/name_titles.json") as cre_file:
     titles = json.load(cre_file)
-with open(DATA_DIR / "names.json") as cre_file:
+with open(DATA_DIR / "naming/names.json") as cre_file:
     names = json.load(cre_file)
-with open(DATA_DIR / "tags.json") as cre_file:
+with open(DATA_DIR / "naming/tags.json") as cre_file:
     tags = json.load(cre_file)
 all_used = {
     unit
