@@ -83,6 +83,8 @@ def start_turn(
 ) -> None:
     attacker.chained = False
     attacker.started_turn = True
+    if attacker in ateam.frontline:
+        attacker.rounds_on_front += 1
 
     if attacker.stunned_duration > 0:
         attacker.stunned_duration -= 1 + attacker.abilities.get("focus", 0)
@@ -165,9 +167,9 @@ def check_dead(team: TeamState, guy=None) -> None:
         team.frontline -= team.dead
     for x in team.frontline:
         if x.health <= 0:
-            input(
-                f"Dead on frontline: {x.display_name}, Health: {x.health}, Marked dead: {x in team.dead}, In units: {x in team.units}"
-            )
+            #input(
+            #    f"Dead on frontline: {x.display_name}, Health: {x.health}, Marked dead: {x in team.dead}, In units: {x in team.units}"
+            #)
             team.units.discard(x)
     return None
 
@@ -450,8 +452,8 @@ def ranged_team_attack(
                 ranged_size=len(arange),
             )
 
-            if target not in alive:
-                input(f"{id(target)} {target.display_name} {target in alive} {target in dteam.units} {target.health}")
+            #if target not in alive:
+                #input(f"{id(target)} {target.display_name} {target in alive} {target in dteam.units} {target.health}")
             
             ateam.damages.append(result)
             if target.health <= 0:

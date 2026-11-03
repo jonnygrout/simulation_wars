@@ -109,7 +109,7 @@ def summarize_round(
     for x in events.copy():
         if "!!" in x:
             events.remove(x)
-            events.append(x)
+            events.append(x.replace("!!", ""))
 
     # -------------------------------------------------
     # HEROIC KILL STREAKS

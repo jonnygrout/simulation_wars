@@ -10,7 +10,7 @@ from tests.balancer import run_balancer, build_full_cre_dict, resolve_units
 # -----------------------------------
 
 ABILITY_POOL = [
-    "dodge"
+    "shock-charge"
 ]
 
 

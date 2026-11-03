@@ -8,8 +8,8 @@ from simwars.abilities.abilities import (
     on_turn_start,
     CombatContext,
     setup_ability,
+    add_ability_event
 )
-from simwars.combat.battle_narration import add_event
 from simwars.sounds.sound_manager import play_file, current_file
 from simwars.paths import SOUND_DIR
 from pathlib import Path
@@ -20,6 +20,20 @@ from simwars.model.real_creatures import cre_dict
 
 if not current_file:
     current_file = Path(SOUND_DIR / "Gimli'sRevenge.mp3")
+
+def break_chokepoint(perc_break, ctx:CombatContext):
+    if ctx.battle.chokepoint:
+        ctx.battle.chokepoint = round(ctx.battle.chokepoint*(1+perc_break))
+        for unit in ctx.enemy_team:
+            unit.delete_bonus_change("location", perc_break)
+        return True
+
+def break_formation(perc_break, unit, ctx:CombatContext):
+    if unit.in_block:
+        for creature in ctx.enemy_team:
+            if creature.formation_id == unit.formation_id:
+                creature.delete_bonus_change("block", perc_break)
+        return True
 
 @on_hit("blank")
 def blank(ctx:CombatContext):
@@ -38,6 +52,8 @@ def Aragorn_anduril(ctx:CombatContext):
     aragorn, target, anduril_level = setup_ability(ctx, "Aragorn_anduril")
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += anduril_level
+        if random.random() < 0.5 and "anduril" not in current_file.name:
+            play_file(SOUND_DIR / f"abilities/{random.choice(["anduril", "anduril_goes_to_war"])}.wav", no_overlap=True)
 
 @on_turn_start("Aragorn_stand_westron_men")
 def Aragorn_stand_westron_men(ctx:CombatContext):
@@ -48,13 +64,9 @@ def Aragorn_stand_westron_men(ctx:CombatContext):
             ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
             called += 1
     if called:
-        if random.random() < 0.6 and "westron_men" not in current_file.name:
+        if random.random() < 0.8 and "westron_men" not in current_file.name:
             play_file(SOUND_DIR / "abilities/Stand_westron_men.wav", no_overlap=True)
-        add_event(
-                    ctx.round_logs,
-                    ctx.round,
-                    f"{aragorn.display_name} called {called} men to battle!!",
-                )
+        add_ability_event(ctx,f"{aragorn.display_name} summoned {called} men to the battle.")
 
 @on_kill("Aragorn_battle_inspire")
 def Aragorn_battle_inspire(ctx:CombatContext):
@@ -82,6 +94,7 @@ def Aragorn_westron_king(ctx:CombatContext):
             if random.random() < Aragorn_westron_king_level/10:
                 unit.add_ability("shieldwall", 0.5, temporary=True)
             count += 1
+    add_ability_event(ctx, f"{aragorn.name} inspired {count} of his leige-men")
 
 @on_turn_start("Isildur_westron_king")
 def Isildur_westron_king(ctx:CombatContext):
@@ -99,11 +112,7 @@ def Isildur_westron_king(ctx:CombatContext):
             if random.random() < Isildur_westron_king_level/8:
                 unit.add_ability("block", 0.8, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{Isildur.display_name} fortified {round(Isildur_westron_king_level*3.5)} Gondorians!!",
-            )
+    add_ability_event(ctx, f"{Isildur.display_name} fortified {count} of his men.")
 
 @on_turn_start("Eorl_rohan_king")
 def Eorl_rohan_king(ctx:CombatContext):
@@ -117,13 +126,9 @@ def Eorl_rohan_king(ctx:CombatContext):
             if random.random() < Eorl_rohan_king_level/5:
                 unit.add_ability("charge", 1, temporary=True)
             count += 1
-    if random.random() < 0.7 and "Eorlingas" not in current_file.name:
+    if random.random() < 0.8 and "Eorlingas" not in current_file.name:
         play_file(SOUND_DIR / "abilities/Forth_Eorlingas.wav", no_overlap=True)
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{eorl.display_name} charged with {round(Eorl_rohan_king_level*3.5)} men!!",
-            )
+    add_ability_event(ctx, f"{eorl.display_name} led a {count} man charge.")
 
 @on_turn_start("Boromir_last_stand")
 def Boromir_last_stand(ctx:CombatContext):
@@ -133,13 +138,9 @@ def Boromir_last_stand(ctx:CombatContext):
         boromir.accuracy += 1
         if Boromir_last_stand_level > 2:
             boromir.attacks += 1
-        if random.random() < 0.7 and "Horn_of_Gondor" not in current_file.name:
+        if random.random() < 0.9 and "Horn_of_Gondor" not in current_file.name:
                 play_file(SOUND_DIR / "abilities/Horn_of_Gondor.wav", no_overlap=True)
-        add_event(
-                    ctx.round_logs,
-                    ctx.round,
-                    f"{boromir.display_name} takes a last stand!!",
-                )
+        add_ability_event(ctx,f"{boromir.display_name} took a final stand.")
 
 @on_turn_start("Boromir_gondor_horn")
 def Boromir_gondor_horn(ctx:CombatContext):
@@ -151,30 +152,29 @@ def Boromir_gondor_horn(ctx:CombatContext):
         taken = round(
                     min(
                         len(ctx.enemy_team) - (10 - Boromir_gondor_horn_level),
-                        round(Boromir_gondor_horn_level * 1.5),
-                    )
-                )
+                        round(Boromir_gondor_horn_level * 1.5),))
         if taken > 0:
             scared = random.sample(list(ctx.enemy_front), min(taken, len(ctx.enemy_front)))
             for x in scared:
                 ctx.enemy_front.remove(x)
                 x.front_first -= 1
-        add_event(
-                    ctx.round_logs,
-                    ctx.round,
-                    f"{boromir.display_name} blows the Horn of Gondor!!",
-                )
+            if random.random() < 0.9 and "Horn_of_Gondor" not in current_file.name:
+                play_file(SOUND_DIR / "abilities/Horn_of_Gondor.wav", no_overlap=True)
+        add_ability_event(ctx,f"{boromir.display_name} blew the Horn of Gondor.")
         
 @on_hit("Gandalf_glamdring")
 def Gandalf_glamdring(ctx:CombatContext):
     gandalf, target, Gandalf_glamdring_level = setup_ability(ctx, "Gandalf_glamdring")
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += Gandalf_glamdring_level
+        if random.random() < 0.9 and "glamdring" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/glamdring.wav", no_overlap=True)
 
 @on_turn_start("TomBombadil_Bombadil_is_Master")
 def TomBombadil_Bombadil_is_Master(ctx:CombatContext):
     tom, level = setup_ability(ctx, "TomBombadil_Bombadil_is_Master", unit=ctx.unit)
     stoped = 0
+    act_stopped = 0
     for wraith in [x for x in ctx.enemy_front if x.inherits == "Ringwraith"]:
         if stoped >= level:
             break
@@ -182,8 +182,12 @@ def TomBombadil_Bombadil_is_Master(ctx:CombatContext):
             wraith.resist = []
             damage_unit(tom, wraith, round(wraith.health/2), ctx)
             stoped += 1
+            act_stopped += 1
         else:
             stoped += 0.3
+    add_ability_event(ctx,f"{tom.display_name} rebuked {act_stopped} wraiths.")
+    if random.random() < 0.9 and "banishing" not in current_file.name:
+        play_file(SOUND_DIR / "abilities/banishing.wav", no_overlap=True)
 
 @on_hit("defender:TomBombadil_Eldest")
 def TomBombadil_Eldest(ctx:CombatContext):
@@ -194,27 +198,18 @@ def TomBombadil_Eldest(ctx:CombatContext):
 @on_turn_start("Gandalf_white_rider")
 def Gandalf_white_rider(ctx:CombatContext):
     gandalf, level = setup_ability(ctx, "Gandalf_white_rider", unit=ctx.unit)
-
     count = 0
-
     for unit in ctx.friendly_team:
         if count >= level * 3:
             break
-
         unit.stunned_duration = max(0, unit.stunned_duration - 1)
         unit.health = min(unit.max_health, unit.health + 1)
         unit.attack_counter += 1
-
         count += 1
-
     if "White_Rider" not in current_file.name:
         play_file(SOUND_DIR / "abilities/White_Rider.wav", no_overlap=True)
 
-    add_event(
-        ctx.round_logs,
-        ctx.round,
-        f"{gandalf.display_name} renewed the courage of his allies!!",
-    )
+    add_ability_event(ctx,f"{gandalf.display_name} renewed the vigor of his army.")
 
 @on_round_start("Fingolfin_eldar_king")
 def Fingolfin_eldar_king(ctx:CombatContext):
@@ -229,11 +224,7 @@ def Fingolfin_eldar_king(ctx:CombatContext):
             if random.random() < Fingolfin_eldar_king_level/5:
                 unit.add_ability("double_strike", 0.5, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{fingolfin.display_name} commanded {round(Fingolfin_eldar_king_level*3.5)} eldar!!",
-            )
+    add_ability_event(ctx, f"{fingolfin.display_name} commanded {round(Fingolfin_eldar_king_level*3.5)} of his Eldar.")
 
 @on_turn_start("Fingolfin_challenge")
 def Fingolfin_challenge(ctx:CombatContext):
@@ -252,11 +243,7 @@ def Gil_galad_high_elf_king(ctx:CombatContext):
             if random.random() < Gil_galad_high_elf_king_level/20:
                 unit.add_ability("reincarnate", 1, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{gil_galad.display_name} inspired {round(Gil_galad_high_elf_king_level*3.5)} High Elves!!",
-            )
+    add_ability_event(ctx, f"{gil_galad.display_name} inspired {round(Gil_galad_high_elf_king_level*3.5)} High Elves.")
     
 @on_round_start("Elendil_westron_men_king")
 def Elendil_westron_men_king(ctx:CombatContext):
@@ -271,11 +258,9 @@ def Elendil_westron_men_king(ctx:CombatContext):
             if random.random() < Elendil_westron_men_king_level/10:
                 unit.add_ability("block", 1, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{elendil.display_name} inspired {round(Elendil_westron_men_king_level*3.5)} Westron Men!!",
-            )
+    if "elendil!" not in current_file.name:
+        play_file(SOUND_DIR / "abilities/elendil!.wav", no_overlap=True)
+    add_ability_event(ctx, f"{elendil.display_name} inspired {round(Elendil_westron_men_king_level*3.5)} Westron Men.")
     
 @on_round_start("Elendil_last_alliance")
 def Elendil_last_alliance(ctx:CombatContext):
@@ -290,9 +275,9 @@ def Elendil_last_alliance(ctx:CombatContext):
                 if unit.power + 1 <= unit.max_power:
                     unit.power += 1
                     count += 1
-
         if "Last_Alliance" not in current_file.name:
             play_file(SOUND_DIR / "abilities/Last_Alliance.wav", no_overlap=True)
+    add_ability_event(ctx, f"{elendil.display_name} reforged the Last Alliance.")
 
 @on_round_start("Ar-Pharazon_golden_king")
 def Ar_Pharazon_golden_king(ctx:CombatContext):
@@ -303,21 +288,14 @@ def Ar_Pharazon_golden_king(ctx:CombatContext):
             break
         if unit.inherits == "BlackNumenorean":
             unit.power += random.randint(1, max(round(Ar_Pharazon_golden_king_level), 2))
-
             if random.random() < Ar_Pharazon_golden_king_level/10:
                 unit.add_ability("assassinate", 1, temporary=True)
-
             if random.random() < Ar_Pharazon_golden_king_level/10:
                 unit.add_ability("headhunter", 1, temporary=True)
-
             if random.random() < Ar_Pharazon_golden_king_level/10:
                 unit.add_ability("hunter", 1, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{ar_pharazon.display_name} encuraged {round(Ar_Pharazon_golden_king_level*3.5)} Black Numenoreans!!",
-            )
+    add_ability_event(ctx, f"{ar_pharazon.display_name} encuraged {round(Ar_Pharazon_golden_king_level*3.5)} Black Numenoreans.")
     
 @on_kill("Turin_Blacksword")
 def Turin_Blacksword(ctx:CombatContext):
@@ -328,11 +306,7 @@ def Turin_Blacksword(ctx:CombatContext):
     turin.accuracy += Turin_Blacksword_level/15
     if random.random() < Turin_Blacksword_level/10:
         turin.add_ability("execute", 1, True)
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{turin.display_name} gained power from the Blacksword!!",
-            )
+    add_ability_event(ctx, f"{turin.display_name} gained power from the Blacksword.")
     
 @on_round_start("Turin_captain_of_the_Gaurwaith")
 def Turin_captain_of_the_Gaurwaith(ctx:CombatContext):
@@ -347,30 +321,22 @@ def Turin_captain_of_the_Gaurwaith(ctx:CombatContext):
             if random.random() < Turin_captain_of_the_Gaurwaith_level/10:
                 unit.add_ability("block", 1, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{turin.display_name} inspired {round(Turin_captain_of_the_Gaurwaith_level*3.5)} Westron Men!!",
-            )
+    add_ability_event(ctx, f"{turin.display_name} inspired {round(Turin_captain_of_the_Gaurwaith_level*3.5)} Westron Men.")
     
-@on_hit("Trebuchet_bulder")
-def Trebuchet_bulder(ctx:CombatContext):
-    attacker, target, Trebuchet_bulder_level = setup_ability(ctx, "Trebuchet_bulder")
+@on_hit("Trebuchet_boulder")
+def Trebuchet_boulder(ctx:CombatContext):
+    attacker, target, Trebuchet_boulder_level = setup_ability(ctx, "Trebuchet_boulder")
     count = 0
-    if ctx.battle.chokepoint:
-        ctx.battle.chokepoint = round(ctx.battle.chokepoint*1.2)
+    cho = break_chokepoint(0.1, ctx)
+    break_formation(0.3, target, ctx)
     for unit in ctx.enemy_front:
-        if count >= Trebuchet_bulder_level*3:
+        if count >= Trebuchet_boulder_level*3:
             break
         if unit.armor > unit.max_armor:
-            unit.armor -= 1
+            unit.armor -= 1.5
             count += 1
     if count or ctx.battle.chokepoint:
-        add_event(
-                    ctx.round_logs,
-                    ctx.round,
-                    f"{attacker.display_name} {"broke the walls open and " if ctx.battle.chokepoint else ""} {f"destroyed {count} enemies shieldwalls"}!!",
-                )
+        add_ability_event(ctx,f"{attacker.display_name} {"broke the walls open and " if cho else ""} {f"destroyed {count} enemies shieldwalls"}.")
     
 @on_kill("Bandobras_charge")
 def Bandobras_charge(ctx:CombatContext):
@@ -379,20 +345,14 @@ def Bandobras_charge(ctx:CombatContext):
         taken = round(
             min(
                 len(ctx.enemy_team) - (10 - Bandobras_charge_level),
-                bandobras.synergies["formation_panic_bonus"] + Bandobras_charge_level * 3 + bandobras.synergies["rout_bonus"],
-            )
-        )
+                bandobras.synergies["formation_panic_bonus"] + Bandobras_charge_level * 3 + bandobras.synergies["rout_bonus"]))
         if taken > 0:
             can_scare = [x for x in ctx.enemy_front if x.top_inherits == "Orc" and x.value < 90 + Bandobras_charge_level*10]
             scared = random.sample(can_scare, min(taken, len(ctx.enemy_front), len(can_scare)))
             for x in scared:
                 ctx.enemy_front.remove(x)
                 x.front_first -= 1.5
-        add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{bandobras.display_name} broke the enemy orcs formation!!",
-            )
+        add_ability_event(ctx, f"{bandobras.display_name} broke the enemy orcs' formation.")
         
 @on_turn_start("Bandobras_took_king")
 def Bandobras_took_king(ctx:CombatContext):
@@ -406,30 +366,28 @@ def Bandobras_took_king(ctx:CombatContext):
                 unit.health += random.uniform(1, Bandobras_took_king_level)
             unit.accuracy += 1
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{bandobras.display_name} inspired {round(Bandobras_took_king_level*3.5)} Tooks!!",
-            )
+    add_ability_event(ctx, f"{bandobras.display_name} bravely led {round(Bandobras_took_king_level*3.5)} Tooks.")
     
 @on_hit("Grond_hammer_of_the_underworld")
 def Grond_hammer_of_the_underworld(ctx:CombatContext):
     grond, target, Grond_hammer_of_the_underworld_level = setup_ability(ctx, "Grond_hammer_of_the_underworld")
     count = 0
-    if ctx.battle.chokepoint:
-        ctx.battle.chokepoint = round(ctx.battle.chokepoint*1.4)
+    cho = break_chokepoint(1.2, ctx)
+    forma = break_formation(0.7, target, ctx)
     for unit in ctx.enemy_front:
         if count >= Grond_hammer_of_the_underworld_level*3:
             break
         if unit.armor > unit.max_armor:
             unit.armor -= 2
             count += 1
-    if count or ctx.battle.chokepoint:
-        add_event(
-                    ctx.round_logs,
-                    ctx.round,
-                    f"{grond.display_name} {"broke the walls open and " if ctx.battle.chokepoint else ""} {f"destroyed {count} enemies shieldwalls"}!!",
-                )
+    if count or ctx.battle.chokepoint or forma:
+        if random.random() < 0.8 and "grond" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/grond.wav", no_overlap=True)
+        grond_text = f"{grond.display_name}"
+        grond_text += " destroyed an enemy formations and" if forma else ""
+        grond_text += "broke the walls open and" if cho else ""
+        grond_text += f"destroyed {count} enemies shieldwalls."
+        add_ability_event(ctx,grond_text)
         
 @on_round_start("Durin_dwarf_king")
 def Durin_dwarf_king(ctx:CombatContext):
@@ -447,11 +405,7 @@ def Durin_dwarf_king(ctx:CombatContext):
             if random.random() < Durin_dwarf_king_level/3:
                 unit.add_ability("deflect", 1.5, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{durin.display_name} fortified {round(Durin_dwarf_king_level*3.5)} dwarves!!",
-            )
+    add_ability_event(ctx, f"{durin.display_name} fortified {round(Durin_dwarf_king_level*3.5)} loyal dwarves.")
     
 @on_turn_start("Thorin_dwarf_king")
 def Thorin_dwarf_king(ctx:CombatContext):
@@ -466,11 +420,7 @@ def Thorin_dwarf_king(ctx:CombatContext):
             if random.random() < Thorin_dwarf_king_level/8:
                 unit.add_ability("revenge", 0.5, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{Thorin.display_name} fortified {round(Thorin_dwarf_king_level*3.5)} dwarves!!",
-            )
+    add_ability_event(ctx, f"{Thorin.display_name} strengthened {round(Thorin_dwarf_king_level*3.5)} loyal dwarves.")
     
 @on_turn_start("Dain_formation_head")
 def Dain_formation_head(ctx:CombatContext):
@@ -484,11 +434,7 @@ def Dain_formation_head(ctx:CombatContext):
             unit.power += Dain_formation_head_level*0.7
             if random.random() < Dain_formation_head_level/10:
                 unit.add_ability("shieldwall", 1, temporary=True)
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{dain.display_name} fortified his {dain.formation_id[0].replace("_", " ")}!!",
-            )
+    add_ability_event(ctx, f"{dain.display_name} fortified his {dain.formation_id[0].replace("_", " ")}.")
     
 @on_turn_start("Hurin_last_stand")
 def Hurin_last_stand(ctx:CombatContext):
@@ -501,10 +447,7 @@ def Hurin_last_stand(ctx:CombatContext):
         Hurin.armor += Hurin_last_stand_level/2
         Hurin.add_ability("deflect", Hurin_last_stand_level/10, True)
         Hurin.add_ability("thorns", Hurin_last_stand_level/10, True)
-        add_event(
-                    ctx.round_logs,
-                    ctx.round,
-                    f"{Hurin.display_name} takes a last stand!!",
+        add_ability_event(ctx,f"{Hurin.display_name} takes a last stand.",
                 )
     if len(ctx.friendly_team) * 5 < len(ctx.enemy_team):
         count = 0
@@ -514,10 +457,7 @@ def Hurin_last_stand(ctx:CombatContext):
             unit.armor += Hurin_last_stand_level/2
             unit.health += 1
             count += 1
-        add_event(
-                    ctx.round_logs,
-                    ctx.round,
-                    f"{Hurin.display_name} fortified {round(Hurin_last_stand_level*3.5)} outnumbered men!!",
+        add_ability_event(ctx,f"{Hurin.display_name} fortified {round(Hurin_last_stand_level*3.5)} outnumbered men.",
                 )
 
 @on_attack("Bard_black_arrow")
@@ -531,10 +471,7 @@ def Bard_black_arrow(ctx:CombatContext):
     bard, target, Bard_black_arrow_level = setup_ability(ctx, "Bard_black_arrow")
     if bard.has_attacked == 0 and target.value > 1000:
         ctx.value *= 1.4+Bard_black_arrow_level/10
-    add_event(
-                    ctx.round_logs,
-                    ctx.round,
-                    f"{bard.display_name} shot {target} with the Black Arrow!!",)
+    add_ability_event(ctx,f"{bard.display_name} shot {target} with the Black Arrow.",)
 
 @on_turn_start("Witch-King_morgul_lord")
 def Witch_King_morgul_lord(ctx:CombatContext):
@@ -548,11 +485,7 @@ def Witch_King_morgul_lord(ctx:CombatContext):
             if random.random() < Witch_King_morgul_lord_level/15:
                 unit.add_ability("dread", 0.8, temporary=True)
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{witch_king.display_name} empowered {round(Witch_King_morgul_lord_level*3.5)} evil creatures!!",
-            )
+    add_ability_event(ctx, f"{witch_king.display_name} empowered {round(Witch_King_morgul_lord_level*3.5)} evil creatures.")
     
 @on_turn_start("Witch_King_lord_of_the_nazgul")
 def Witch_King_lord_of_the_nazgul(ctx:CombatContext):
@@ -570,11 +503,7 @@ def Witch_King_lord_of_the_nazgul(ctx:CombatContext):
             affected += 1
 
     if affected:
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{witch_king.display_name} spread terror across the battlefield!!",
-        )
+        add_ability_event(ctx,f"{witch_king.display_name} spread terror across the battlefield.")
     
 @on_turn_start("WactcherOfTheWaters_tentacle_ambush")
 def WactcherOfTheWaters_tentacle_ambush(ctx:CombatContext):
@@ -596,10 +525,7 @@ def WactcherOfTheWaters_tentacle_ambush(ctx:CombatContext):
     victim.front_first += 3
     damage_unit(WactcherOfTheWaters, victim, level, ctx)
 
-    add_event(
-        ctx.round_logs,
-        ctx.round,
-        f"{WactcherOfTheWaters.display_name} dragged {victim.display_name} into its grasp!!",
+    add_ability_event(ctx,f"{WactcherOfTheWaters.display_name} dragged {victim.display_name} into its grasp.",
     )
 
 @on_turn_start("Beorn_bear_mode")
@@ -621,10 +547,7 @@ def Beorn_bear_mode(ctx:CombatContext):
     beorn.add_ability("splash", level, True)
     beorn.add_ability("fear", level, True)
 
-    add_event(
-        ctx.round_logs,
-        ctx.round,
-        f"{beorn.display_name} transformed into a mighty bear!!",
+    add_ability_event(ctx,f"{beorn.display_name} transformed into a mighty bear.",
     )
 
 @on_attack("GreatEagle_flyover")
@@ -648,10 +571,7 @@ def Great_Eagle_lord_of_the_skies(ctx:CombatContext):
         victim.stunned_duration += 1
         ctx.enemy_front.add(victim)
 
-    add_event(
-        ctx.round_logs,
-        ctx.round,
-        f"{eagle.display_name} swept across the battlefield!!",
+    add_ability_event(ctx,f"{eagle.display_name} swept across the battlefield.",
     )
 
 @on_turn_start("Thranduil_wood_elf_king")
@@ -672,11 +592,7 @@ def Thranduil_wood_elf_king(ctx:CombatContext):
                 unit.add_ability("disengage", 1, temporary=True)
 
             count += 1
-    add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{Thranduil.display_name} inspired {round(Thranduil_wood_elf_king_level*3.5)} wood elves!!",
-            )
+    add_ability_event(ctx, f"{Thranduil.display_name} inspired {round(Thranduil_wood_elf_king_level*3.5)} wood elves.")
     
 @on_hit("blank")
 def blank(ctx:CombatContext):
@@ -719,11 +635,7 @@ def Saruman_voice_of_saruman(ctx:CombatContext):
             if "Saruman" not in current_file.name:
                 play_file(SOUND_DIR / "abilities/Saruman.wav", no_overlap=True)
 
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{victim.display_name} was seduced by the Voice of Saruman!!",
-            )
+            add_ability_event(ctx, f"{victim.display_name} was seduced by the Voice of Saruman.")
 
 @on_round_start("Volcano_erupt")
 def Volcano_erupt(ctx:CombatContext):
@@ -767,22 +679,14 @@ def Balrog_Flame_and_Shadow(ctx:CombatContext):
             balrog.armor += 1.5
             if "Balrog_shadow" not in current_file.name:
                 play_file(SOUND_DIR / "abilities/Balrog_shadow.wav", no_overlap=True)
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"Darkness engulfed {balrog.display_name}!!",
-            )
+            add_ability_event(ctx, f"Darkness engulfed {balrog.display_name}.")
         else:
             balrog.form = "flame"
             swicth_abilities(balrog, level, flame_abilities, shadow_abilities, ("necrotic", "fire"), "shadow_form", "flame_form")
             balrog.power += 2
             if "Balrog_flame" not in current_file.name:
                 play_file(SOUND_DIR / "abilities/Balrog_flame.wav", no_overlap=True)
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{balrog.display_name} erupted into living flame!!",
-            )
+            add_ability_event(ctx, f"{balrog.display_name} erupted into living flame.")
 
         balrog.next_shift = ctx.round + interval
 
@@ -821,11 +725,7 @@ def Legolas_master_of_weapons(ctx: CombatContext):
     if desired != legolas.form:
         legolas.form = desired
 
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{legolas.display_name} switched to his {desired}!!",
-        )
+        add_ability_event(ctx,f"{legolas.display_name} switched to his {desired}.")
 
 @on_turn_start("Elladan_Elrohir")
 def Elladan_Elrohir(ctx: CombatContext):
@@ -871,5 +771,4 @@ def Elladan_Elrohir(ctx: CombatContext):
             sword_to_bow(elrohir)
             bow_to_sword(elladan)
 
-        add_event(ctx.round_logs,ctx.round,
-                    f"{elladan.display_name} and {elrohir.display_name} switched weapons!!")
+        add_ability_event(ctx,f"{elladan.display_name} and {elrohir.display_name} switched weapons.")

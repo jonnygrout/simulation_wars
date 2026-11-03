@@ -137,7 +137,10 @@
     "UrukHaiVanguard": 1.0,
     "UrukHaiCrossbow": 0.5,
     "UrukHaiChampion": 1.2,
-    "IsengardBallista": 2.0
+    "IsengardBallista": 1.8,
+    "UrukHaiTorchbearer": 1.3,
+    "FireofOrthanc": 2.0,
+    "DarknessofOrthanc": 2.3
   },
 
   "VolcanoDwarf": {

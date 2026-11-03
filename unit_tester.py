@@ -15,4 +15,5 @@ def balance_any(units:list, save=True, print_text=False):
 
 not_done_units = []
 to_not_to = []
-balance_any(["Elladan", "Elrohir", "Legolas"], print_text=True, save=False)
+balance_any(["VolcanoDwarfDemolisher"], print_text=True, save=True)
+#The demolisher leaves dead units on frontline, as do other exploding creatures and flaming ones.

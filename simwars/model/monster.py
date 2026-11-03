@@ -302,6 +302,7 @@ class Monster:
     next_shift: int = 0
     form: str = ""
     front_first: int = 0
+    rounds_on_front: int = 0
     towards_ranged:int = 0
     battle_stat_changes: defaultdict = field(default_factory=lambda: defaultdict(float))
     battle_stat_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(one))
@@ -486,41 +487,46 @@ class Monster:
         self.chained = False
         self.total_kills = self.kills
         self.battle_damage = 0
+        self.rounds_on_front = 0
         self.towards_ranged = 0
         if complete:
             self.reincarnated = False
         
 
 
-    def delete_bonus_change(self, bonus):
+    def delete_bonus_change(self, bonus, perc_delete=1):
 
         # undo flat stat bonuses
         for stat, amount in self.stat_changes[bonus].items():
-            setattr(self, stat, getattr(self, stat) - amount)
+            setattr(self, stat, getattr(self, stat) - perc_delete*amount)
+            self.stat_changes[bonus][stat] -= perc_delete*amount
 
         for stat, mul_amount in self.stat_mul_changes[bonus].items():
             setattr(
                 self,
                 stat,
-                getattr(self, stat) / mul_amount
+                getattr(self, stat) / (1+(mul_amount-1)*perc_delete)
             )
+            self.stat_mul_changes[bonus][stat] -= (mul_amount-1)*perc_delete
 
         # undo flat ability bonuses
         for ability, amount in self.ability_changes[bonus].items():
-            self.base_abilities[ability] -= amount
+            self.base_abilities[ability] -= amount*perc_delete
+            self.ability_changes[bonus][ability] -= amount*perc_delete
             if self.base_abilities[ability] <= 0:
                 del self.base_abilities[ability]
 
         for ability, mul_amount in self.ability_mul_changes[bonus].items():
-            self.base_abilities[ability] *= 1-mul_amount
+            self.base_abilities[ability] = self.base_abilities[ability]/(1+(mul_amount-1)*perc_delete)
             self.base_abilities[ability] = round(self.base_abilities[ability], 1)
+            self.ability_mul_changes[bonus][ability] -= (mul_amount-1)*perc_delete
             if self.base_abilities[ability] <= 0:
                 del self.base_abilities[ability]
 
-        self.stat_changes[bonus] = defaultdict(float)
-        self.ability_changes[bonus] = defaultdict(float)
-        self.stat_mul_changes[bonus] = defaultdict(float)
-        self.ability_mul_changes[bonus] = defaultdict(float)
+        # self.stat_changes[bonus] = defaultdict(float)
+        # self.ability_changes[bonus] = defaultdict(float)
+        # self.stat_mul_changes[bonus] = defaultdict(one)
+        # self.ability_mul_changes[bonus] = defaultdict(one)
 
 
 # Dictionary section

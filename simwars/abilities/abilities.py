@@ -11,6 +11,10 @@ from pathlib import Path
 if not current_file:
     current_file = Path(SOUND_DIR / "Gimli'sRevenge.mp3")
 
+def add_ability_event(ctx, text):
+    if " 0 " in text:
+        return None
+    add_event(ctx.round_logs, ctx.round, text+"!!")
 
 def swicth_abilities(creature, level, add_abilities, remove_abilities, resist_t=None, old_kw=None, new_kw=None):
         if old_kw:
@@ -48,8 +52,18 @@ def damage_num(attacker, defender, damage) -> int:
         dam *= 1.2
     return dam
 
-def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, targeting_attackers=False):
-    damage = damage_num(attacker, target, damage)
+def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, on_hit_abilities=False, targeting_attackers=False):
+    damage = damage if damage <= 2 else damage_num(attacker, target, damage)
+    if on_hit_abilities:
+        damage, ctx.friendly_dead, ctx.enemy_dead = apply_on_hit(
+                    attacker,
+                    target,
+                    damage,
+                    ctx.atk_team,
+                    ctx.tar_team,
+                    ctx.battle,
+                    in_ability=True
+                )
     attacker.battle_damage += max(min(target.health, damage), 0)
     target.health -= damage
     if target.health <= 0:
@@ -176,6 +190,7 @@ class CombatContext:
         tar_team,
         battle,
         is_cleave=False,
+        in_ability=False,
         unit=False,
     ):
 
@@ -195,6 +210,7 @@ class CombatContext:
         self.atk_team = atk_team
         self.tar_team = tar_team
         self.is_cleave = is_cleave
+        self.in_ability = in_ability
         self.unit = unit
 
 
@@ -206,6 +222,7 @@ def apply_on_hit(
     tar_team,
     battle,
     is_cleave=False,
+    in_ability=False
 ):
 
     ctx = CombatContext(
@@ -216,6 +233,7 @@ def apply_on_hit(
         tar_team,
         battle,
         is_cleave,
+        in_ability
     )
 
     ability_runner(attacker, ctx, ON_HIT)
@@ -359,11 +377,7 @@ def reincarnate(ctx:CombatContext):
         target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
     if random.random() > reincarnate_level/8+target.synergies["undying_bonus"]:
         target.reincarnated = True
-    add_event(
-        ctx.round_logs,
-        ctx.round,
-        f"{target.display_name} reincarnated and came back to life at {target.health} health!!",
-    )
+    add_ability_event(ctx,f"{target.display_name} reincarnated and came back to life at {target.health} health.")
 
 @on_kill("defender:terror")
 def terror(ctx:CombatContext):
@@ -373,11 +387,7 @@ def terror(ctx:CombatContext):
         if i >= max_targets:
             break
         unit.stunned_duration = 1 + round(terror_level / 2.5)+ target.synergies["terror_duration_bonus"] + target.synergies["ultra_fear"]*2
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{target.display_name} terrified the enemies as he died!!",
-        )
+        add_ability_event(ctx, f"{target.display_name} terrified the enemies as he died.")
 
 
 @on_kill("chain_attack")
@@ -404,11 +414,7 @@ def explode(ctx:CombatContext):
         damage_unit(target, unit, damage, ctx, False, True)
 
     if dam_count > 15:
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{target.display_name} exploded violently, dealing {damage} damage!!",
-        )
+        add_ability_event(ctx, f"{target.display_name} exploded violently, dealing {damage} damage.")
 
 
 @on_kill("dread")
@@ -424,11 +430,7 @@ def dread(ctx:CombatContext):
         x.stunned_duration = 1 + round(dread_level / 6) + attacker.synergies["terror_duration_bonus"]
         tot_hit = i + 1
     if tot_hit >= 8:
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{attacker.display_name} struck dread into {tot_hit} enemies hearts!!",
-        )
+        add_ability_event(ctx, f"{attacker.display_name} struck dread into {tot_hit} enemies hearts.")
 
 
 @on_hit("charge")
@@ -469,11 +471,7 @@ def lifesteal(ctx:CombatContext):
         attacker.health = min(attacker.max_health, attacker.health + heal)
         ctx.value -= min(min(round(max(heal / (lifesteal_level / 4), 1)), heal*2), ctx.value)
         if heal >= 10 or attacker.health - heal < 5:
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{attacker.display_name} healed for {heal}!!",
-            )
+            add_ability_event(ctx, f"{attacker.display_name} healed for {heal}.")
 
 
 @on_hit("duelist")
@@ -481,11 +479,7 @@ def duelist_attack(ctx:CombatContext):
     attacker, _target, duelist_level = setup_ability(ctx, "duelist")
     if len(ctx.enemy_team) < 4 + duelist_level * 2 + attacker.synergies["master_duelist_bonus"]*3:
         ctx.value *= 1.3 + duelist_level / 5 + attacker.synergies["elite_damage_bonus"] + attacker.synergies["master_duelist_bonus"]
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{attacker.display_name}'s skill at dueling comes to bear!!",
-        )
+        add_ability_event(ctx, f"{attacker.display_name}'s skill at dueling comes to bear.")
 
 
 @on_hit("headhunter")
@@ -574,9 +568,24 @@ def cripple(ctx:CombatContext):
     attacker, target, cripple_level = setup_ability(ctx, "cripple")
     target.power = max(1, target.power - (cripple_level + attacker.synergies["debuff_stack_bonus"] + attacker.synergies["master_debuff"]))
 
+@on_hit("spread")
+def spread(ctx:CombatContext):
+    if ctx.in_ability:
+        return None
+    attacker, target, spread_level = setup_ability(ctx, "spread")
+    if random.random() < 0.4 + spread_level / 10:
+        max_targets = round(spread_level*2)
+        for i, enemy in enumerate(prioritized_targets(ctx.enemy_front, ctx.enemy_team)):
+            if i == max_targets:
+                break
+            if enemy != target and enemy not in ctx.enemy_dead and enemy.health > 0:
+                damage = max(1.5 * spread_level, 1)
+                damage_unit(attacker, enemy, damage, ctx, on_hit_abilities=True)
 
 @on_hit("splash")
 def splash(ctx:CombatContext):
+    if ctx.in_ability:
+        return None
     attacker, target, splash_level = setup_ability(ctx, "splash")
     if random.random() < 0.2 + splash_level / 10:
         max_targets = round(splash_level*2)
@@ -587,6 +596,14 @@ def splash(ctx:CombatContext):
                 damage = max(round(ctx.value * splash_level / 12), 1)
                 damage_unit(attacker, enemy, damage, ctx)
 
+@on_hit("shock-charge")
+def shock_charge(ctx:CombatContext):
+    attacker, target, shock_charge_level = setup_ability(ctx, "shock-charge")
+    if attacker.rounds_on_front <= round(shock_charge_level*1.5):
+        shock_power = round(shock_charge_level*1.25, 1) - (attacker.rounds_on_front-1) + attacker.synergies["charging_bonus"]
+        ctx.value *= 1+shock_power*0.1
+        if attacker.rounds_on_front < round(shock_charge_level*0.8):
+            attacker.attack_counter += 1
 
 @on_hit("defender:berserk")
 def berserk(ctx:CombatContext):
@@ -612,11 +629,7 @@ def thorns(ctx:CombatContext):
         damage_unit(target, attacker, damage, ctx, targeting_attackers=True)
 
         if attacker.health <= 0:
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{attacker.display_name} was killed by {target.display_name}'s thorns!!",
-            )
+            add_ability_event(ctx, f"{attacker.display_name} was killed by {target.display_name}'s thorns.")
 
 
 @on_hit("defender:unyielding")
@@ -624,11 +637,7 @@ def unyielding(ctx:CombatContext):
     _attacker, target, unyielding_level = setup_ability(ctx, "unyielding", defender=True)
     if ctx.value >= target.health and random.random() < unyielding_level / 6 + target.synergies["undying_bonus"]:
         ctx.value = target.health - unyielding_level * 2 + target.synergies["last_stand_bonus"]
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{target.display_name} barly survived because he was unyielding!!",
-        )
+        add_ability_event(ctx, f"{target.display_name} barly survived because he was unyielding.")
 
 
 @on_hit("defender:revenge")
@@ -642,11 +651,7 @@ def revenge(ctx:CombatContext):
             + target.synergies["rage_scaling_bonus"]
         )
         target.power = min(target.power, target.max_power + revenge_level*3)
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{target.display_name} got hit by {attacker.display_name}, and will seek revenge!!",
-        )
+        add_ability_event(ctx, f"{target.display_name} got hit by {attacker.display_name}, and will seek revenge.")
 
 
 @on_hit("assassinate")
@@ -664,11 +669,7 @@ def assassinate_attack(ctx:CombatContext):
             1,
         )
         if ctx.value > target.health:
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{attacker.display_name} assassinated {target.display_name}, doing {ctx.value} damage!!",
-            )
+            add_ability_event(ctx, f"{attacker.display_name} assassinated {target.display_name}, doing {ctx.value} damage.")
             attacker.assassinated += 1
 
 
@@ -731,11 +732,7 @@ def disengage(ctx:CombatContext):
         if random.random() < 0.5+disengage_level/10:
             ctx.friendly_front.remove(unit)
             unit.front_first = 0
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{unit.display_name} was wounded, but retreated to the back lines!!",
-            )
+            add_ability_event(ctx, f"{unit.display_name} was wounded, but retreated to the back lines.")
 
 
 @on_turn_start("warcry")
@@ -751,12 +748,7 @@ def warcry(ctx:CombatContext):
             x.attack_counter += 1 + unit.synergies["frontline_buff_bonus"]
             if warcry_level >= 2:
                 x.stunned_duration = max(x.stunned_duration - (1+unit.synergies["inspire_bonus"]), 0)
-        if total_units != 0:
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{unit.display_name} let out an inspiring battle cry to {i} of his allies!!",
-            )
+        add_ability_event(ctx, f"{unit.display_name} let out an inspiring battle cry to {i} of his allies.")
 
 @on_turn_start("inspire")
 def inspire(ctx:CombatContext):
@@ -785,13 +777,8 @@ def shieldwall(ctx:CombatContext):
             x.armor += 1 + unit.synergies["fortification_bonus"]
             x.armor = min(
                     was,
-                    x.max_armor + round(shieldwall_level*1.1)
-                )
-        add_event(
-            ctx.round_logs,
-            ctx.round,
-            f"{unit.display_name} reinforced {round(min(total_units, len(ctx.friendly_front)))} of his allies!!",
-        )
+                    x.max_armor + round(shieldwall_level*1.1))
+        add_ability_event(ctx, f"{unit.display_name} reinforced {round(min(total_units, len(ctx.friendly_front)))} of his allies.")
 
 
 @on_turn_start("fortify")
@@ -836,12 +823,7 @@ def formation_break(ctx:CombatContext):
             for x in scared:
                 ctx.enemy_front.remove(x)
                 x.front_first -= 1.5
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{unit.display_name} frightened his enemies, and {taken} enemies broke and fled!!",
-            )
-
+            add_ability_event(ctx, f"{unit.display_name} frightened his enemies, and {taken} enemies broke and fled.")
 
 @on_hit("cleave")
 def cleave(ctx:CombatContext):
@@ -891,11 +873,7 @@ def cleave(ctx:CombatContext):
 
         killed = attacker.kills - old_killed_count
         if killed > 5:
-            add_event(
-                ctx.round_logs,
-                ctx.round,
-                f"{attacker.display_name} cleaved through the front lines, killing {killed} enemies!!",
-            )
+            add_ability_event(ctx, f"{attacker.display_name} cleaved through the front lines, killing {killed} enemies.")
         return remaining_damage
 
 
@@ -927,8 +905,4 @@ def dodge(ctx:CombatContext):
         ctx.value -= dodge_level*1.5
     if random.random() < 0.05*dodge_level:
         ctx.value = 0
-        add_event(ctx.round_logs,ctx.round,f"{target.display_name} got lucky and dodged!!",)
-
-
-
-import simwars.abilities.unit_abilities
+        add_ability_event(ctx,f"{attacker.name} dodged.")

@@ -6,7 +6,7 @@ import wave
 from pathlib import Path
 from simwars.model.real_creatures import tier2
 
-vlc_instance = vlc.Instance()
+vlc_instance = vlc.Instance("--quiet")
 
 current_background = None
 current_background_media = None

@@ -347,6 +347,44 @@
         "effect frequency": 0.5,
         "ability frequency": 0.4
     },
+    "Gondorian_Infantry_Block": {
+        "requirements": {
+            "mediuminfantry": 10,
+            "lightinfantry": 10,
+            "commander": 1
+        },
+        "targets": ["all"],
+        "faction_requirements": "Gondorian",
+        "effects": {
+            "armor": 1.5,
+            "accuracy": 1
+        },
+        "abilities": {
+            "block": 1.5,
+            "focus": 1
+        },
+        "effect frequency": 0.4,
+        "ability frequency": 0.3
+    },
+    "Gondorian_Dense_Infantry_Block": {
+        "requirements": {
+            "mediuminfantry": 10,
+            "shieldbearer": 5,
+            "heavyinfantry": 5,
+            "commander": 1
+        },
+        "targets": ["all"],
+        "faction_requirements": "Gondorian",
+        "effects": {
+            "armor": 2
+        },
+        "abilities": {
+            "shieldwall": 1,
+            "focus": 1
+        },
+        "effect frequency": 0.4,
+        "ability frequency": 0.2
+    },
     "Defenders_of_the_White_Tree": {
         "requirements": {
             "shieldbearer": 20,

@@ -14,8 +14,8 @@ from simwars.campaign.player_team import PlayerTeam
 
 # print(final_creatures_list)
 
-team1 = teamadd(set(), {'Gandalf': 3}, pc=2)
-team2 = teamadd(set(), {'IronHillsPikeman': 30, 'UrukHaiCrossbow': 20}, pc=2)
+team1 = teamadd(set(), {'Volcano': 3}, pc=2)
+team2 = teamadd(set(), {'IronHillsPikeman': 40, 'UrukHaiCrossbow': 10}, pc=2)
 
 # print(tier2)
 

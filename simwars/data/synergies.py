@@ -47,6 +47,9 @@ ABILITY_SYNERGIES = {
     frozenset(("duelist", "charge")): {
         "opening_burst_bonus": 0.2,
     },
+    frozenset(("shock-charge", "charge")): {
+            "charging_bonus": 2,
+        },
     frozenset(("berserk", "charge")): {
         "momentum_bonus": 1,
     },
