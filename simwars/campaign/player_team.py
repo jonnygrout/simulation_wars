@@ -17,6 +17,8 @@ from simwars.sounds.sound_manager import play_ring, buy_oliphaunt, pause_backgro
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
+accessable = tier2
+accessable.append("Bombadil")
 
 difficulty_dict = {"0": 0.5, "": 2}
 
@@ -62,8 +64,8 @@ class PlayerTeam:
     base_surprised = False
     chokepoint = False
     # 0.6 from alignment, 0.7 from nation, 0.3 from hero, 0.6 for leveled up units, 0.4 for many units, 0.4 for expensive units
-    tier_access = {t: 0 for t in tier2}
-    tier_access_temp = {t: 0 for t in tier2}
+    tier_access = {t: 0 for t in accessable}
+    tier_access_temp = {t: 0 for t in accessable}
     allowed_units:list
 
     team_items:list

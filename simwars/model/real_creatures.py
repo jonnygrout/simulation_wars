@@ -38,7 +38,6 @@ def get_lowest_descendants(faction):
 def inherit(creature: str, data: dict[str, dict]) -> dict:
     inher = []
     try:
-        tom = creature
         cre = data[creature]
     except KeyError as e:
         print(f"You misspelled {e} (it is on one of your teams)")

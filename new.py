@@ -24,10 +24,9 @@ ranged_damaging = []
 for creature in final_creatures_list:
     cre = crereturn(creature, pc=0)
     level_unit(cre, 18)
-    level_type = max(set(cre.level_up_type), key=cre.level_up_type.count)
-    lvl_type = ("r" if cre.ranged else "m") + "_"+level_type
+    lvl_type = ("r" if cre.ranged else "m") + "_"+cre.level_up_type
     type_dict[lvl_type].append(cre.key)
 
 for type in type_dict:
     print(type+": "+str(len(type_dict[type])))
-print(type_dict["m_tough"])
+print(type_dict["m_damaging"])

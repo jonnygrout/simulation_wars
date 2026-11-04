@@ -11,8 +11,92 @@ from simwars.paths import DATA_DIR
 from simwars.data.ability_info import ALL_ABILITIES
 import sys
 
+import random
+
+
+def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None):
+    """Randomly apply titles and their effects to a unit.
+
+    Args:
+        unit: The unit being modified.
+        title_dict: Dictionary containing title definitions.
+        chance_multiplier: Multiplier applied to each title's chance.
+        all_abilities: Dictionary of all available abilities, used for
+                       titles with random_abilities.
+
+    Returns:
+        list[str]: Names of titles applied.
+    """
+
+    if all_abilities is None:
+        all_abilities = globals().get("ALL_ABILITIES", {})
+
+    applied_titles = []
+
+    def valuer(value, multiplier):
+        """Resolve a fixed value or [minimum, maximum] range."""
+        if isinstance(value, list):
+            minimum, maximum = value
+            return round(random.uniform(minimum*multiplier, maximum*multiplier), 1)
+        return value*multiplier
+
+    def set_unit_attr(unit:Monster, attr, data):
+        unit.__setattr__(attr, unit.__getattribute__(attr) if data.get(attr, None) is None else data.get(attr, None))
+
+    def add_stat(stat, amount, multiplier):
+        setattr(unit, stat, getattr(unit, stat) + amount*multiplier)
+
+    def multiply_stat(stat, multiplier):
+        setattr(unit, stat, getattr(unit, stat) * multiplier)
+
+    def add_ability(ability, level, ignore_max=True):
+        unit.add_ability(ability, level, ignore_max=ignore_max)
+
+    def apply_title_bonuses(title, info, multiplier=1):
+        for stat, amount in info.get("stat_changes_add", {}).items():
+            add_stat(stat, valuer(amount, stat, multiplier))
+
+        for stat, mul in info.get("stat_changes_multiply", {}).items():
+            multiply_stat(stat, mul*multiplier)
+
+        for ability, level in info.get("abilities", {}).items():
+            add_ability(ability, level*multiplier)
+
+        random_abilities = info.get("random_abilities")
+        if random_abilities:
+            number = valuer(random_abilities["number"])
+            for _ in range(number):
+                ability = random.choice(list(all_abilities.keys()))
+                add_ability(ability, valuer(random_abilities["level"]), ignore_max=True)
+
+        for attr in ["ranged", "damage_type"]:
+            set_unit_attr(unit, attr, info)
+
+        unit.display_name += " " + title
+        applied_titles.append(title)
+
+    for title_name, data in title_dict.items():
+        if random.random() < data.get("chance")*chance_multiplier:
+            # Family titles have one shared chance and select a weighted variant.
+            if data.get("family", False):
+                variants = data["types"]
+                variant_weights = data["type_chances"]
+                chosen_title = random.choices(
+                    list(variants.keys()),
+                    weights=variant_weights,
+                    k=1)[0]
+                multiplier = variants[chosen_title]
+                apply_title_bonuses(title_name, data, multiplier)
+            else:
+                apply_title_bonuses(title_name, data)
+
+        return applied_titles
+
 with open(DATA_DIR / "naming/tags.json") as cre_file:
     tags = json.load(cre_file)
+with open(DATA_DIR / "titles.json") as cre_file:
+    titles = json.load(cre_file)
+
 
 def one(z=1):
     return 1
@@ -52,9 +136,13 @@ CROSSBOWMAN = ["crossbow"]
 ARCHER = ["bow", "archer", "yeoman"]
 SHIELD = ["shield"]
 SIEGE = ["trebuchet", "ballista", "grond", "mumakil", 'meteor', "stone"]
-
-title_short = {" The Grim": " (Gr)", " The Giant": " (Gi)", " The Large": " (Lr)", " The Colossal": " (CO)", " The Lucky": " (Lu)", " The Masterful": " (M)",
-               " The Deadly": " (D)", " The Thorned": " (T)", " The Dread": " (Dr)", " The Legend": " (LE)", " The Dragon Reborn": " (DR)"}
+title_short = {}
+for title, data in titles.items():
+    if data.get("family", False):
+        for type, short in data.get("types_short", {}).items():
+            title_short[" "+type] = " "+short
+    else:
+        title_short[" "+title] = " "+data.get("short", "(__)")
 
 def make_stat_block(default= float):
     dictionary = {
@@ -75,75 +163,7 @@ def give_titles(unit, chance_multiplier=1):
         chance_multiplier *= 1.1
     if unit.value > 50000:
         chance_multiplier *= 1.1
-
-    if random.random() < 0.02 * chance_multiplier:
-        unit.xp_multiplier = random.uniform(3, 6)
-        unit.accuracy *= 1.2
-        unit.display_name += " The Masterful"
-
-    if random.random() < 0.03 * chance_multiplier:
-        unit.add_ability("dodge", 3.5)
-        unit.add_ability("disengage", 3.5)
-        unit.health *= 1.2
-        unit.display_name += " The Lucky"
-
-    if random.random() < 0.015 * chance_multiplier:
-        unit.add_ability("revenge", 2)
-        unit.add_ability("fortify", 2)
-        unit.add_ability("deflect", 2)
-        unit.armor *= 1.3
-        unit.display_name += " The Grim"
-
-    if random.random() < 0.01 * chance_multiplier:
-        size_dict = {" The Large": 0.8, " The Giant": 1, " The Colossal": 2}
-        size_chances = [0.6, 0.3, 0.1]
-        size = random.choices(list(size_dict.keys()), weights=size_chances)[0]
-        mul = size_dict[size]
-        unit.add_ability("splash", 1.6*mul)
-        unit.add_ability("berserk", 0.8*mul)
-        unit.add_ability("crit", 1*mul)
-        unit.power *= 1.3*mul
-        unit.health *= 1.5*mul
-        unit.armor -= unit.armor*0.15*mul
-        unit.accuracy -= unit.armor*0.15*mul
-        unit.display_name += size
-
-    if random.random() < 0.025 * chance_multiplier:
-        unit.power *= 1.15
-        unit.add_ability("crit", 3)
-        unit.add_ability("charge", 1)
-        unit.display_name += " The Deadly"
-
-    if random.random() < 0.015 * chance_multiplier:
-        unit.add_ability("thorns", 3)
-        unit.health *= 1.25
-        unit.display_name += " The Thorned"
-
-    if random.random() < 0.008 * chance_multiplier:
-        unit.add_ability("fear", 2)
-        unit.add_ability("dread", 1.5)
-        unit.add_ability("terror", 3)
-        unit.health *= 1.15
-        unit.display_name += " The Dread"
-
-    if random.random() < 0.003 * chance_multiplier:
-        unit.xp_multiplier = random.uniform(3, 6)
-        for x in range(random.randint(2, 5)):
-            ability = random.choice(list(ALL_ABILITIES.keys()))
-            unit.add_ability(ability, random.randint(3, 7), ignore_max=True)
-        unit.health *= 1.3
-        unit.armor *= 1.2
-        unit.attacks += random.randint(1, 2)
-        unit.display_name += " The Legend"
-
-    if random.random() < 0.001 * chance_multiplier:
-        unit.attacks += 1
-        unit.ranged = True
-        unit.accuracy *= 1.3
-        unit.add_ability("splash", 5, ignore_max=True)
-        unit.damage_type = "fire"
-        unit.health *= 2
-        unit.display_name += " The Dragon Reborn"
+    apply_titles(unit, titles, chance_multiplier)
 
 def ab_name(name:str, type:int=0, number:int=1):
     titles = []

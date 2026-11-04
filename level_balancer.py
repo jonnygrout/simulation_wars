@@ -96,7 +96,7 @@ def test_level_type(level_testing_population:list, level_testing_range:range=ran
 avg_perc_gains_8 = {1:118, 2:37, 3:26, 4:50}
 #higher level units genraly have much less perc gain. avg perc gain and actual gain?
 
-LEVEL_GAINS = {
+TOUGH_LEVEL_GAINS = {
     2:  {"percent": 0.380625, "flat": 2898.053},
     3:  {"percent": 0.323036, "flat": 999.000},
     4:  {"percent": 0.553325, "flat": 967.303},
@@ -117,8 +117,14 @@ LEVEL_GAINS = {
     19: {"percent": 0.621200, "flat": 1085.820},
     20: {"percent": 0.843840, "flat": 1638.550},
 }
+DAMAGING_LEVEL_GAINS = {
+    2: {"percent": 0.17, "flat": 3966.5},
+    3: {"percent": 0.25, "flat": 5061.0},
+    4: {"percent": 0.205, "flat": 5451.0},
+    5: {"percent": 0.465, "flat": 6389.0},
+}
 tough = ['Bandobras', 'BlackGuard', 'BlackNumenoreanChampion', 'BlackNumenoreanDreadKnight', 'Boromir', 'Imrahil', 'SwanKnight', 'GondorianCaptain', 'GondorianSpear', 'GondorianSword', 'GondorianShield', 'NumenoreanChampion', 'NumenoreanShield', 'NumenoreanSword', 'GreatEagle', 'Durin', 'Dain', 'KhazadHearthguard', 'MountainDwarfChampion', 'MountainDwarfCaptain', 'IronHillsPikeman', 'MountainDwarfChariot', 'MountainDwarfIronbreaker', 'MountainDwarfDreadnought', 'MountainDwarfAxe', 'MountainDwarfWarHorner', 'MountainDwarfShield', 'HouseOfTheHammer', 'Glorfindel', 'Elrond', 'HighElfSentinel', 'Huorn', 'Shelob', 'GoblinCaveBurrower', 'GoblinSword', 'MordorOrcCaptain', 'MordorOrcChampion', 'MordorOrcSpear', 'MordorOrcSword', 'UrukHaiShield', 'UrukHaiCaptain', 'UrukHaiChampion', 'UrukHaiVanguard', 'UrukHaiSpear', 'UrukHaiSword', 'RhunShield', 'HaradrimMumakil', 'EasterlingKataphrakt', 'HaradrimSpear', 'HaradrimSword', 'Mumakil_baby', 'Gandalf', 'MorgulKnight', 'Helm', 'RoyalGuard']
-
+damaging = ['TookSword', 'Ar-Pharazon', 'BlackNumenoreanAxe', 'BlackNumenoreanCaptain', 'BlackNumenoreanSword', 'Tuor', 'Turin', 'Aragorn', 'Elendil', 'DunedainChampion', 'DunedainSword', 'Isildur', 'GondorianCitadelGuard', 'NumenoreanCaptain', 'NumenoreanCavalry', 'NumenoreanSpear','WolfoftheNorth', 'WactcherOfTheWaters', 'Beorn', 'Thorin', 'VolcanoDwarfCaptain', 'VolcanoDwarfChampion', 'VolcanoDwarfDemolisher', 'VolcanoDwarfBroadsword', 'Rog', 'HouseOfTheFountain', 'Ecthelion', 'HouseOfTheWing', 'Fingolfin', 'NoldorBlademaster', 'Gil-galad', 'Elrohir', 'HighElfCaptain', 'HighElfChampion', 'HighElfCavalry', 'HighElfSpear', 'HighElfBladeDancer', 'HighElfSwords', 'Thranduil', 'WoodElfSwords', 'GiantSpider', 'Werewolf', 'Azog', 'GoblinCaptain', 'Gothmog', 'MordorOrcWarg', 'MorannonOrc', 'MordorOrcDrummer', 'UrukHaiWarg', 'UrukHaiBerserker', 'RhunAxe', 'RhunCrossbow', 'CorsairReaver', 'HaradrimSerpentGuard', 'HaradrimStandardBearer', 'HaradrimChampion', 'Eorl', 'RohirrimCaptain', 'OathboundRider', 'Rohirrim', 'WestfoldMilitia']
 def calculate_level_value(base_value, level):
     """Calculate a unit's value at a given level from its Level 1 value."""
     if level < 1 or level > 20:
@@ -127,7 +133,8 @@ def calculate_level_value(base_value, level):
     value = base_value
 
     for current_level in range(2, level + 1):
-        gains = LEVEL_GAINS[current_level]
+        #needs flexibility
+        gains = TOUGH_LEVEL_GAINS[current_level]
 
         total_gain = (
             0.9 * value * gains["percent"]
@@ -138,19 +145,19 @@ def calculate_level_value(base_value, level):
 
     return value
 
-_use, creature_level_values = test_level_type(tough, range(1, 21), number_tested=10, end_print_unit=True, number_iterations=2)
-all_perc_off = []
-for creature, values in creature_level_values.items():
-    perc_off_total = []
-    print("\n\n")
-    print(creature)
-    for level, value in values.items():
-        estimated = calculate_level_value(cre_dict[creature]["value"], level)
-        perc_off = ((estimated-value)/value)
-        perc_off_total.append(perc_off)
-        print(f"Level {level}: est: {estimated} cal: {value} perc off: {perc_off*100}")
-    avg_perc_off = sum(perc_off_total)/len(perc_off_total)
-    all_perc_off.append(avg_perc_off)
-    print(f"\nAverage Percent Off: {avg_perc_off*100}")
-print(f"\n\n\n---Total Average Percent Off---")
-print(sum(all_perc_off)*100/len(all_perc_off))
+_use, creature_level_values = test_level_type(damaging, range(1, 6), number_tested=6, end_print_unit=True, number_iterations=1)
+# all_perc_off = []
+# for creature, values in creature_level_values.items():
+#     perc_off_total = []
+#     print("\n\n")
+#     print(creature)
+#     for level, value in values.items():
+#         estimated = calculate_level_value(cre_dict[creature]["value"], level)
+#         perc_off = ((estimated-value)/value)
+#         perc_off_total.append(perc_off)
+#         print(f"Level {level}: est: {estimated} cal: {value} perc off: {perc_off*100}")
+#     avg_perc_off = sum(perc_off_total)/len(perc_off_total)
+#     all_perc_off.append(avg_perc_off)
+#     print(f"\nAverage Percent Off: {avg_perc_off*100}")
+# print(f"\n\n\n---Total Average Percent Off---")
+# print(sum(all_perc_off)*100/len(all_perc_off))

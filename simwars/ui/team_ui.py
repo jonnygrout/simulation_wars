@@ -229,7 +229,7 @@ def team_ui(
     def group_by_display_name(team_set, army_display=False):
         groups = {}
         for unit in team_set:
-            num = len([x for x in team_set if x.name == unit.name])
+            num = len([x for x in team_set if x.name == unit.name and abs(x.level-unit.level) < 4])
             name = unit.display_name
             if army_display:
                 name = ab_name(name, 1, num)
