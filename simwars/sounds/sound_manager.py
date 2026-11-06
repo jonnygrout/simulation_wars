@@ -122,8 +122,8 @@ def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False
             current_background.play()
 
 def play_gondor():
-    hobbit_files = [f"on_buy/#Gondor-{num+1:02d}.wav" for num in range(2)]
-    play_file(SOUND_DIR / random.choice(hobbit_files), False)
+    gondor_files = [f"on_buy/#Gondor-{num+1:02d}.wav" for num in range(2)]
+    play_file(SOUND_DIR / random.choice(gondor_files), False)
 
 def play_hobbit():
     hobbit_files = [f"on_buy/hobbits/Hobbits-{num:02d}.wav" for num in range(11)]
@@ -152,7 +152,14 @@ def play_ring():
     play_file(SOUND_DIR / "Ring_Intro.wav", False)
 
 def buy_unit(unit, short=False, sleep=False):
-    play_file(SOUND_DIR / f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}.wav", sleep)
+    sound_files = []
+    for x in range(5):
+        sound = Path(SOUND_DIR / f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}{f"-0{x}" if x > 0 else ""}.wav")
+        if not sound.exists():
+            break
+        else:
+            sound_files.append(sound.name)
+    play_file(random.choice(sound_files), sleep)
 
 creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",
                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",

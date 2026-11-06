@@ -6,15 +6,33 @@ from simwars.model.levels import level_up
 import unicodedata
 from collections import defaultdict
 from simwars.model.real_creatures import cre_dict, HEROES_SHORT
-from simwars.campaign.items import item_list
 from simwars.paths import DATA_DIR
 from simwars.data.ability_info import ALL_ABILITIES
 import sys
 
 import random
 
+ITEM_PREFIXES = {
+    "The One Ring": "one_ring",
+    "Nenya": "nenya",
+    "Anduril": "anduril",
+    "The Banner of Elendil": "banner_of_elendil",
+    "The Dragon-helm of Dor-lomin": "dragon_helm",
+    "Glamdring": "glamdring",
+    "The Axe of Durin": "axe_of_durin",
+    "The Morgul Blade": "morgul_blade",
+    "Horn of the Mark": "horn_of_the_mark",
+    "White Tree Sapling": "white_tree",
+    "Black Serpent Standard": "black_serpent_standard",
+    "Gurthang": "gurthang",
+    "Dwarven Ring": "dwarven_ring",
+    "Lorien Cloak": "lorien_cloak",
+    "Shadowfax": "shadowfax",
+    "Staff of Saruman": "staff_of_saruman",
+}
+item_list = [x for x in ITEM_PREFIXES]
 
-def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None):
+def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, specific_add=[]):
     """Randomly apply titles and their effects to a unit.
 
     Args:
@@ -37,13 +55,13 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None):
         """Resolve a fixed value or [minimum, maximum] range."""
         if isinstance(value, list):
             minimum, maximum = value
-            return round(random.uniform(minimum*multiplier, maximum*multiplier), 1)
+            return round(random.uniform(float(minimum*multiplier), float(maximum*multiplier)), 1)
         return value*multiplier
 
     def set_unit_attr(unit:Monster, attr, data):
         unit.__setattr__(attr, unit.__getattribute__(attr) if data.get(attr, None) is None else data.get(attr, None))
 
-    def add_stat(stat, amount, multiplier):
+    def add_stat(stat, amount, multiplier=1):
         setattr(unit, stat, getattr(unit, stat) + amount*multiplier)
 
     def multiply_stat(stat, multiplier):
@@ -54,20 +72,20 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None):
 
     def apply_title_bonuses(title, info, multiplier=1):
         for stat, amount in info.get("stat_changes_add", {}).items():
-            add_stat(stat, valuer(amount, stat, multiplier))
+            add_stat(stat, valuer(amount, multiplier))
 
         for stat, mul in info.get("stat_changes_multiply", {}).items():
-            multiply_stat(stat, mul*multiplier)
+            multiply_stat(stat, valuer(mul, multiplier))
 
         for ability, level in info.get("abilities", {}).items():
-            add_ability(ability, level*multiplier)
+            add_ability(ability, valuer(level, multiplier))
 
         random_abilities = info.get("random_abilities")
         if random_abilities:
-            number = valuer(random_abilities["number"])
+            number = valuer(random_abilities["number"], multiplier)
             for _ in range(number):
                 ability = random.choice(list(all_abilities.keys()))
-                add_ability(ability, valuer(random_abilities["level"]), ignore_max=True)
+                add_ability(ability, valuer(random_abilities["level"], multiplier), ignore_max=True)
 
         for attr in ["ranged", "damage_type"]:
             set_unit_attr(unit, attr, info)
@@ -76,7 +94,7 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None):
         applied_titles.append(title)
 
     for title_name, data in title_dict.items():
-        if random.random() < data.get("chance")*chance_multiplier:
+        if random.random() < data.get("chance")*chance_multiplier or title_name in specific_add:
             # Family titles have one shared chance and select a weighted variant.
             if data.get("family", False):
                 variants = data["types"]
@@ -171,7 +189,7 @@ def ab_name(name:str, type:int=0, number:int=1):
         if title in name:
             titles.append(title)
     for title in titles:
-        if type == 0 or (number > 30 and len(titles) < 2):
+        if (type == 0 or (number > 30 and len(titles) < 2)) and titles[title]["value"] < 80:
             name = name.replace(title, "")
         if type == 1:
             name = name.replace(title, title_short[title])

@@ -10,6 +10,7 @@ import os
 from simwars.model.real_creatures import build_full_cre_dict
 import copy
 from simwars.paths import DATA_DIR
+import time
 
 
 # -------------------------------
@@ -218,7 +219,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
     results = {}
     changes = []
     if specific_unit:
-        units = [specific_unit.name]
+        units = [specific_unit.key]
     for unit in units:
         try:
             if not no_print:
@@ -252,7 +253,8 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
                     f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - val - change_dict.get(unit, 0))}"
                 )
         except KeyboardInterrupt:
-            input(f"Interrupted by user. Saving results...")
+            print(f"\nInterrupted by user.")
+            time.sleep(1)
             break
 
     return results, changes

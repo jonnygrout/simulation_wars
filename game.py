@@ -5,8 +5,8 @@ from simwars.model.real_creatures import tier2
 import simwars.model.crea_asbly as ca
 from simwars.model.team_functions import flanking, testudo, wedge, square
 from simwars.campaign.player_team import PlayerTeam
-from simwars.paths import DATA_DIR
-from simwars.sounds.sound_manager import background
+from simwars.paths import DATA_DIR, SOUND_DIR
+from simwars.sounds.sound_manager import background, play_file
 from simwars.campaign.items import region_items
 import random
 import json
@@ -34,6 +34,8 @@ def campaign():
 
             if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):
                 ns.goblin_buffs()
+            if region_name == "Mordor":
+                play_file(SOUND_DIR / "Mordor.wav")
 
             region_data = regiondict[region_id]()  # list of (stage_func, text)
             # running each stage in the region

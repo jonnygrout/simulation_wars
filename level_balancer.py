@@ -23,7 +23,10 @@ def test_creature(creature, number=3, print_text=True):
             print(f"{((x)/number)*100}%  ", end="\r")
         use_creature = creature.copy(1, copy_exact=True)[0]
         value = balance([], save=False, specific_unit=use_creature, no_print=True)
-        values.append(value[creature.name])
+        try:
+            values.append(value[creature.name])
+        except KeyError:
+            ...
     final_value = round(sum(values)/len(values), 2)
     if print_text:
         print(f"Lvl {creature.level} {creature.name}: {final_value}")
@@ -63,9 +66,13 @@ def test_level_type(level_testing_population:list, level_testing_range:range=ran
     level_values = {x: [] for x in level_testing_range}
     creature_level_values = {}
     for x in range(number_tested):
-        subject = random.choice(level_testing_population)
-        creature_level_values[subject] = {x: 0 for x in level_testing_range}
-        values, gains, perc_gains = test_levels(subject, levels=level_testing_range, number=number_iterations, incremental_print=incremental_print, end_print=end_print_unit)
+        try:
+            subject = random.choice(level_testing_population)
+            creature_level_values[subject] = {x: 0 for x in level_testing_range}
+            values, gains, perc_gains = test_levels(subject, levels=level_testing_range, number=number_iterations, incremental_print=incremental_print, end_print=end_print_unit)
+        except KeyboardInterrupt as k:
+            del creature_level_values[subject]
+            break
         for level in values:
             creature_level_values[subject][level] = values[level]
             level_gains[level].append(values[level])
@@ -118,10 +125,25 @@ TOUGH_LEVEL_GAINS = {
     20: {"percent": 0.843840, "flat": 1638.550},
 }
 DAMAGING_LEVEL_GAINS = {
-    2: {"percent": 0.17, "flat": 3966.5},
-    3: {"percent": 0.25, "flat": 5061.0},
-    4: {"percent": 0.205, "flat": 5451.0},
-    5: {"percent": 0.465, "flat": 6389.0},
+    2:  {"percent": 0.1200, "flat": 118.0},
+    3:  {"percent": 0.2150, "flat": 194.5},
+    4:  {"percent": 0.1450, "flat": 91.0},
+    5:  {"percent": 0.4150, "flat": 333.5},
+    6:  {"percent": 0.1750, "flat": 216.0},
+    7:  {"percent": 0.2650, "flat": 325.5},
+    8:  {"percent": 0.2050, "flat": 162.0},
+    9:  {"percent": 0.4950, "flat": 609.5},
+    10: {"percent": 0.6650, "flat": 519.5},
+    11: {"percent": 0.3900, "flat": 432.0},
+    12: {"percent": 0.3100, "flat": 491.5},
+    13: {"percent": 0.5400, "flat": 591.5},
+    14: {"percent": 0.5300, "flat": 351.5},
+    15: {"percent": 1.4550, "flat": 1346.5},
+    16: {"percent": 0.3650, "flat": 467.5},
+    17: {"percent": 0.7000, "flat": 500.5},
+    18: {"percent": 0.4050, "flat": 379.0},
+    19: {"percent": 0.8500, "flat": 588.0},
+    20: {"percent": 0.9500, "flat": 898.0},
 }
 tough = ['Bandobras', 'BlackGuard', 'BlackNumenoreanChampion', 'BlackNumenoreanDreadKnight', 'Boromir', 'Imrahil', 'SwanKnight', 'GondorianCaptain', 'GondorianSpear', 'GondorianSword', 'GondorianShield', 'NumenoreanChampion', 'NumenoreanShield', 'NumenoreanSword', 'GreatEagle', 'Durin', 'Dain', 'KhazadHearthguard', 'MountainDwarfChampion', 'MountainDwarfCaptain', 'IronHillsPikeman', 'MountainDwarfChariot', 'MountainDwarfIronbreaker', 'MountainDwarfDreadnought', 'MountainDwarfAxe', 'MountainDwarfWarHorner', 'MountainDwarfShield', 'HouseOfTheHammer', 'Glorfindel', 'Elrond', 'HighElfSentinel', 'Huorn', 'Shelob', 'GoblinCaveBurrower', 'GoblinSword', 'MordorOrcCaptain', 'MordorOrcChampion', 'MordorOrcSpear', 'MordorOrcSword', 'UrukHaiShield', 'UrukHaiCaptain', 'UrukHaiChampion', 'UrukHaiVanguard', 'UrukHaiSpear', 'UrukHaiSword', 'RhunShield', 'HaradrimMumakil', 'EasterlingKataphrakt', 'HaradrimSpear', 'HaradrimSword', 'Mumakil_baby', 'Gandalf', 'MorgulKnight', 'Helm', 'RoyalGuard']
 damaging = ['TookSword', 'Ar-Pharazon', 'BlackNumenoreanAxe', 'BlackNumenoreanCaptain', 'BlackNumenoreanSword', 'Tuor', 'Turin', 'Aragorn', 'Elendil', 'DunedainChampion', 'DunedainSword', 'Isildur', 'GondorianCitadelGuard', 'NumenoreanCaptain', 'NumenoreanCavalry', 'NumenoreanSpear','WolfoftheNorth', 'WactcherOfTheWaters', 'Beorn', 'Thorin', 'VolcanoDwarfCaptain', 'VolcanoDwarfChampion', 'VolcanoDwarfDemolisher', 'VolcanoDwarfBroadsword', 'Rog', 'HouseOfTheFountain', 'Ecthelion', 'HouseOfTheWing', 'Fingolfin', 'NoldorBlademaster', 'Gil-galad', 'Elrohir', 'HighElfCaptain', 'HighElfChampion', 'HighElfCavalry', 'HighElfSpear', 'HighElfBladeDancer', 'HighElfSwords', 'Thranduil', 'WoodElfSwords', 'GiantSpider', 'Werewolf', 'Azog', 'GoblinCaptain', 'Gothmog', 'MordorOrcWarg', 'MorannonOrc', 'MordorOrcDrummer', 'UrukHaiWarg', 'UrukHaiBerserker', 'RhunAxe', 'RhunCrossbow', 'CorsairReaver', 'HaradrimSerpentGuard', 'HaradrimStandardBearer', 'HaradrimChampion', 'Eorl', 'RohirrimCaptain', 'OathboundRider', 'Rohirrim', 'WestfoldMilitia']
@@ -145,7 +167,7 @@ def calculate_level_value(base_value, level):
 
     return value
 
-_use, creature_level_values = test_level_type(damaging, range(1, 6), number_tested=6, end_print_unit=True, number_iterations=1)
+_use, creature_level_values = test_level_type(damaging, range(1, 21), number_tested=25, end_print_unit=True, number_iterations=3)
 # all_perc_off = []
 # for creature, values in creature_level_values.items():
 #     perc_off_total = []

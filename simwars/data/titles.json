@@ -7,7 +7,8 @@
         "stat_changes_multiply": {
             "accuracy": 1.2
         },
-        "chance": 0.02
+        "chance": 0.02,
+        "value": 180
     },
     "the Lucky": {
         "short": "(Lu)",
@@ -18,7 +19,8 @@
             "dodge": 3.5,
             "disengage": 3.5
         },
-        "chance": 0.03
+        "chance": 0.03,
+        "value": 95
     },
     "the Grim": {
         "short": "(Gr)",
@@ -30,7 +32,8 @@
         "stat_changes_multiply": {
             "armor": 1.3
         },
-        "chance": 0.015
+        "chance": 0.015,
+        "value": 63
     },
     "the Deadly": {
         "short": "(De)",
@@ -41,7 +44,8 @@
             "crit": 3,
             "charge": 1
         },
-        "chance": 0.025
+        "chance": 0.025,
+        "value": 48
     },
     "the Thorned": {
         "short": "(Th)",
@@ -51,11 +55,13 @@
         "stat_changes_multiply": {
             "health": 1.25
         },
-        "chance": 0.015
+        "chance": 0.015,
+        "value": 38
     },
     "the Giant": {
         "family": true,
         "chance": 0.01,
+        "value": 31,
         "types": {"the Large": 0.8, "the Giant": 1, "the Colossal": 2},
         "types_short": {"the Large": "(La)", "the Giant": "(Gi)", "the Colossal": "(CO)"},
         "type_chances": [0.6, 0.3, 0.1],
@@ -81,7 +87,8 @@
         "stat_changes_multiply": {
             "health": 1.15
         },
-        "chance": 0.008
+        "chance": 0.008,
+        "value": 26
     },
     "the Legend": {
         "short": "(LE)",
@@ -90,14 +97,15 @@
             "armor": 1.2
         },
         "random_abilities": {
-            "number": [2, 5],
-            "level": [3, 7]
+            "number": [3, 5],
+            "level": [3, 8]
         },
         "stat_changes_add": {
-            "xp_multiplier": [2, 5],
+            "xp_multiplier": [4, 6],
             "attacks": [1, 2]
         },
-        "chance": 0.003
+        "chance": 0.003,
+        "value": 100
     },
     "the Dragon Reborn": {
         "short": "(DR)",
@@ -108,11 +116,13 @@
             "accuracy": 1.3,
             "health": 2
         },
-        "ranged": true,
         "damage_type": "fire",
         "abilities": {
-            "splash": 5
+            "splash": 6,
+            "burn": 3,
+            "spread": 1
         },
-        "chance": 0.001
+        "chance": 0.001,
+        "value": 100
     }
 }
