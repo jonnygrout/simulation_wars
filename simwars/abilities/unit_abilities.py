@@ -123,8 +123,9 @@ def Eorl_rohan_king(ctx:CombatContext):
             break
         if unit.top_inherits == "Eorlingas":
             unit.attack_counter += random.randint(1, max(round(Eorl_rohan_king_level), 2))
+            unit.initiative += 0.2
             if random.random() < Eorl_rohan_king_level/5:
-                unit.add_ability("charge", 1, temporary=True)
+                unit.add_ability("shock-charge", 2, temporary=True)
             count += 1
     if random.random() < 0.8 and "Eorlingas" not in current_file.name:
         play_file(SOUND_DIR / "abilities/Forth_Eorlingas.wav", no_overlap=True)
@@ -434,6 +435,8 @@ def Dain_formation_head(ctx:CombatContext):
             unit.power += Dain_formation_head_level*0.7
             if random.random() < Dain_formation_head_level/10:
                 unit.add_ability("shieldwall", 1, temporary=True)
+    if random.random() < 0.8 and "Dain" not in current_file.name:
+        play_file(SOUND_DIR / "abilities/Dain_formation.wav", no_overlap=True)
     add_ability_event(ctx, f"{dain.display_name} fortified his {dain.formation_id[0].replace("_", " ")}.")
     
 @on_turn_start("Hurin_last_stand")
@@ -485,11 +488,13 @@ def Witch_King_morgul_lord(ctx:CombatContext):
             if random.random() < Witch_King_morgul_lord_level/15:
                 unit.add_ability("dread", 0.8, temporary=True)
             count += 1
+    if random.random() < 0.8:
+        play_file(SOUND_DIR / "abilities/Witch_Kingship.wav", no_overlap=True)
     add_ability_event(ctx, f"{witch_king.display_name} empowered {round(Witch_King_morgul_lord_level*3.5)} evil creatures.")
     
-@on_turn_start("Witch_King_lord_of_the_nazgul")
-def Witch_King_lord_of_the_nazgul(ctx:CombatContext):
-    witch_king, level = setup_ability(ctx, "Witch_King_lord_of_the_nazgul", unit=ctx.unit)
+@on_turn_start("Witch_King_Intimidation")
+def Witch_King_Intimidation(ctx:CombatContext):
+    witch_king, level = setup_ability(ctx, "Witch_King_Intimidation", unit=ctx.unit)
 
     affected = 0
     for unit in ctx.enemy_team:
@@ -501,6 +506,8 @@ def Witch_King_lord_of_the_nazgul(ctx:CombatContext):
             unit.power = max(1, unit.power - 1)
             unit.accuracy = max(1, unit.accuracy - 1)
             affected += 1
+    if random.random() < 0.8:
+        play_file(SOUND_DIR / "abilities/Witch_intimidation.wav", no_overlap=True)
 
     if affected:
         add_ability_event(ctx,f"{witch_king.display_name} spread terror across the battlefield.")

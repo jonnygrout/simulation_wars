@@ -348,6 +348,7 @@ class Monster:
     battle_ability_mul_changes: defaultdict = field(default_factory=lambda: defaultdict(one))
     title: str = ""
     tier: str = ""
+    initiative: float = 0.0
     assassinated: int = 0
 
 
@@ -527,6 +528,7 @@ class Monster:
         self.battle_damage = 0
         self.rounds_on_front = 0
         self.towards_ranged = 0
+        self.initiative = 0
         if complete:
             self.reincarnated = False
         

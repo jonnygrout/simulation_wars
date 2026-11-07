@@ -3,6 +3,7 @@ from simwars.model.crea_asbly import teamadd, battlesetup, crereturn
 import random
 from simwars.model.monster import ALL_ABILITIES
 from simwars.abilities.abilities import ON_ROUND_START, ON_TURN_START
+import simwars.abilities.unit_abilities as u_abilities
 import json
 from simwars.paths import DATA_DIR, SOUND_DIR
 from simwars.ui.team_ui import team_ui
@@ -11,6 +12,7 @@ import pathlib
 from simwars.ui.campaign_screen import CampaignSetupScreen, CampaignConfig
 from simwars.campaign.campaign_functions import gamble, shrine, rescue
 from simwars.campaign.player_team import PlayerTeam
+import types
 
 # print(final_creatures_list)
 random.seed(9)
@@ -18,11 +20,24 @@ team1 = teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2)
 team2 = teamadd(set(), {'IronHillsPikeman': 100}, pc=2)
 
 # print(tier2)
+import types
 
+functions = [
+    name
+    for name, obj in u_abilities.__dict__.items()
+    if isinstance(obj, types.FunctionType)
+]
+print([
+    name
+    for name, obj in u_abilities.__dict__.items()
+    if isinstance(obj, types.FunctionType)
+])
 # team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
-battlesetup(team1, 0, team2, 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
-input("again?")
-battlesetup(teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2), 0, teamadd(set(), {'IronHillsPikeman': 100}, pc=2), 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
+
+# battlesetup(team1, 0, team2, 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
+# input("again?")
+# battlesetup(teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2), 0, teamadd(set(), {'IronHillsPikeman': 100}, pc=2), 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
+
 # finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 # final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 

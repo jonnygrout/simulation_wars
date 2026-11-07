@@ -364,6 +364,11 @@ def melee_attack(
     if not unit_2.started_turn:
         start_turn(unit_2, team2, team1, battle)
 
+    # Engaged units should not have moved forward
+    if not (unit_1.ranged or unit_2.ranged) and (unit_1.towards_ranged):
+        unit_1.towards_ranged -= unit_1.speed
+    if not (unit_2.ranged or unit_1.ranged) and (unit_2.towards_ranged):
+        unit_2.towards_ranged -= unit_2.speed
 
     while True:
         # Checking if they are both still alive
@@ -384,22 +389,16 @@ def melee_attack(
         elif unit_2.ranged and not unit_1.ranged and unit_1.towards_ranged < unit_2.range:
             break
 
-        # Engaged units should not have moved forward
-        if not (unit_1.ranged or unit_2.ranged) and (unit_1.towards_ranged):
-            unit_1.towards_ranged -= unit_1.speed
-        if not (unit_2.ranged or unit_1.ranged) and (unit_2.towards_ranged):
-            unit_2.towards_ranged -= unit_2.speed
-
         # Loading next attacks
-        unit_1.attack_readiness += unit_1.attack_ratio
-        unit_2.attack_readiness += unit_2.attack_ratio
+        unit_1.attack_readiness += unit_1.attack_ratio + unit_1.initiative
+        unit_2.attack_readiness += unit_2.attack_ratio + unit_2.initiative
 
         attack_order = [
             (unit_1, unit_2, team1, team2),
             (unit_2, unit_1, team2, team1)
         ]
         first = random.choice([1,2])
-        if first == 2:
+        if first == 2 and unit_2.initiative >= unit_1.initiative:
             attack_order.reverse()
 
         for attacker, defender, ateam, dteam in attack_order:
