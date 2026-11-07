@@ -549,6 +549,9 @@ class Monster:
 
         # undo flat ability bonuses
         for ability, amount in self.ability_changes[bonus].items():
+            if ability not in self.base_abilities:
+                input("Problem in monster.py line 553")
+                continue
             self.base_abilities[ability] -= amount*perc_delete
             self.ability_changes[bonus][ability] -= amount*perc_delete
             if self.base_abilities[ability] <= 0:

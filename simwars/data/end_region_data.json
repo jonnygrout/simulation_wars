@@ -1,8 +1,11 @@
 {
     "Goblin town": [
-        27901.0
+        27901.0,
+        12052.0
     ],
-    "Harad": [],
+    "Harad": [
+        54552.25
+    ],
     "Mirkwood": [],
     "Isengard": [],
     "Rohan": [],

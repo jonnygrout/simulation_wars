@@ -65,7 +65,7 @@ def campaign():
                         print(f"You are being ambushed by a scouting party from {place}!")
                     else:
                         fight = input(f"You are being attacked by a large scouting party from {place}!\nDo you want to fight them? (y/n) ")
-                        if fight.lower() not in ["y", ""]:
+                        if fight.lower() in ["n", ""]:
                             print("You chose to avoid the fight.")
                             continue
                     if place != region_name and team.audio_level > 0:

@@ -20,8 +20,9 @@ team2 = teamadd(set(), {'IronHillsPikeman': 100}, pc=2)
 # print(tier2)
 
 # team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
-battlesetup(team1, 0, team2, 0, narration=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True, titles=True)
-
+battlesetup(team1, 0, team2, 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
+input("again?")
+battlesetup(teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2), 0, teamadd(set(), {'IronHillsPikeman': 100}, pc=2), 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
 # finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 # final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 

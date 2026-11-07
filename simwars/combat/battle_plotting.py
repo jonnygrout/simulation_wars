@@ -5,10 +5,14 @@
 
 import plotext as plt
 from collections import defaultdict
+import os
 
 def pad(x):
     return int(x * 1.1) + 1
 
+def get_terminal_size():
+    size = os.get_terminal_size()
+    return size.columns, size.lines
 
 def group_by_name(team):
     groups = defaultdict(list)
@@ -91,6 +95,9 @@ def update_plots(state, team1, team2, t1d, t2d):
     state["max_value"] = max(state["max_value"], max(bar_v), max(bar_v2))
 
     # rendering
+    plt.terminal_size()
+    width, height = get_terminal_size()
+    plt.plot_size(width, height - 3)
     plt.clear_data()
     if state["vertical"]:
         plt.subplots(1, 2)
