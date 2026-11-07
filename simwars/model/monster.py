@@ -184,12 +184,12 @@ def give_titles(unit, chance_multiplier=1):
     apply_titles(unit, titles, chance_multiplier)
 
 def ab_name(name:str, type:int=0, number:int=1):
-    titles = []
+    titles_have = []
     for title in title_short:
         if title in name:
-            titles.append(title)
-    for title in titles:
-        if (type == 0 or (number > 30 and len(titles) < 2)) and titles[title]["value"] < 80:
+            titles_have.append(title)
+    for title in titles_have:
+        if (type == 0 or (number > 30 and len(titles_have) < 2)) and titles[title.lstrip()]["value"] < 80:
             name = name.replace(title, "")
         if type == 1:
             name = name.replace(title, title_short[title])

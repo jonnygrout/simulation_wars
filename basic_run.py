@@ -13,14 +13,14 @@ from simwars.campaign.campaign_functions import gamble, shrine, rescue
 from simwars.campaign.player_team import PlayerTeam
 
 # print(final_creatures_list)
-
-team1 = teamadd(set(), {'Volcano': 3}, pc=2)
-team2 = teamadd(set(), {'IronHillsPikeman': 40, 'UrukHaiCrossbow': 10}, pc=2)
+random.seed(9)
+team1 = teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2)
+team2 = teamadd(set(), {'IronHillsPikeman': 100}, pc=2)
 
 # print(tier2)
 
 # team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
-battlesetup(team1, 0, team2, 0, pause=True, narration=True, extended_stats=True, sleep=0.5, plot=True, immediate_show=True, titles=True, army_bonuses=True)
+battlesetup(team1, 0, team2, 0, narration=True, extended_stats=True, sleep=0.1, plot=True, immediate_show=True, titles=True)
 
 # finals = {cre_dict[x]["name"]: cre_dict[x]["value"] for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}
 # final_keys = {x for x in cre_dict if cre_dict[x]["final"] and "Oliphaunt" not in x}

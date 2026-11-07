@@ -165,11 +165,13 @@ def check_dead(team: TeamState, guy=None) -> None:
     else:
         team.units -= team.dead
         team.frontline -= team.dead
+    # if sum(x.kills for x in team.units) > 100:
+    #     input("BROKEN!")
     for x in team.frontline:
         if x.health <= 0:
-            #input(
-            #    f"Dead on frontline: {x.display_name}, Health: {x.health}, Marked dead: {x in team.dead}, In units: {x in team.units}"
-            #)
+            input(
+               f"Dead on frontline: {x.display_name}, Health: {x.health}, Marked dead: {x in team.dead}, In units: {x in team.units}"
+            )
             team.units.discard(x)
     return None
 

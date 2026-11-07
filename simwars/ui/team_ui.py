@@ -178,8 +178,10 @@ def team_ui(
         # -------------------
         if num > 0:
             if audio_level > 0:
-                if (cre in creature_keys or cre_dict[cre]["aainherits"] in creature_keys) and not any(cre == unit.id for unit in full_team):
-                    buy_unit(cre if cre in creature_keys else cre_dict[cre]["aainherits"], short= audio_level < 2)
+                if cre in creature_keys and not any(cre == unit.id for unit in full_team):
+                    buy_unit(cre, short= audio_level < 2)
+                elif cre_dict[cre]["aainherits"] in creature_keys and not any(cre == unit.id for unit in full_team):
+                    buy_unit(cre_dict[cre]["aainherits"], short= audio_level < 2)
                 elif cre_dict[cre]["aainherits"] == "Hobbits":
                     play_hobbit()
             for _ in range(num):

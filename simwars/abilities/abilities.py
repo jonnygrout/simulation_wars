@@ -69,9 +69,13 @@ def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, on_h
     if target.health <= 0:
         attacker.kills += 1
         if targeting_attackers:
-            ctx.friendly_dead.add(target)
+            team_stuff = (ctx.friendly_dead, ctx.friendly_front, ctx.friendly_team)
         else:
-            ctx.enemy_dead.add(target)
+            team_stuff = (ctx.enemy_dead, ctx.enemy_front, ctx.enemy_team)
+        team_stuff[0].add(target)
+        team_stuff[1].discard(target)
+        team_stuff[2].remove(target)
+
         if trigger_kill_abilities:
             if targeting_attackers:
                 ctx.enemy_dead, ctx.friendly_dead = apply_on_kill(
@@ -406,14 +410,14 @@ def explode(ctx:CombatContext):
     damage = 2 + round(explode_level * 2, 1)
     hit_total = explode_level*2 + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
 
-    for i, unit in enumerate(ctx.friendly_front):
+    for i, unit in enumerate(prioritized_targets(ctx.friendly_front, ctx.friendly_team)):
 
         if i >= hit_total:
             break
         dam_count += 1
-        damage_unit(target, unit, damage, ctx, False, True)
+        damage_unit(target, unit, damage, ctx, targeting_attackers=True)
 
-    if dam_count > 15:
+    if dam_count > 10:
         add_ability_event(ctx, f"{target.display_name} exploded violently, dealing {damage} damage.")
 
 
