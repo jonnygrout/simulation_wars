@@ -158,13 +158,13 @@ def buy_unit(unit, short=False, sleep=False):
         if not sound.exists():
             break
         else:
-            sound_files.append(sound.name)
+            sound_files.append(sound._str)
     play_file(random.choice(sound_files), sleep)
 
 creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",
                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
                  "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "WactcherOfTheWaters", "Thranduil",
                  "KhazadHearthguard", "RohirrimCaptain", 'Volcano', "Meteor", "DragonOfTheNorth", "SwanKnight", "Imrahil", "UrukHaiChampion", "UrukHaiBerserker", "MouthOfSauron",
-                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil"]
+                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil", "BlackBeast"]
 creature_battle = ["MordorOrcDrummer", "Druadan", "GreatEagle", "HaradrimMumakil", "CaveTroll", "MountainDwarfWarHorner", "KhazadHearthguard", "RohirrimCaptain", "Volcano", "Meteor", "GoblinFanatic"]
 playing = ""
