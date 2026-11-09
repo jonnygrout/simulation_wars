@@ -59,17 +59,18 @@ def run_stage(stage_func, fight_dict, team):
     team.reward(reward)
 
 
-def player_battle(pl_team, enemy_team, ambushed=0, chokepoint=False, give_money=True, em_team_value=0, rewards=True):
+def player_battle(pl_team, enemy_team, ambushed=0, chokepoint=False, give_money=True, em_team_value=0, rewards=True, scouts_fighting=False):
+    pl_fighting = pl_team.units if not scouts_fighting else random.choice(pl_team.scout_groups)
     if give_money:
         enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
         enemy_multiplier = min(1.0, enemy_multiplier)
         pl_team.gold += round(em_team_value * (0.77-((pl_team.difficulty-2)/14) - (0.2))*enemy_multiplier)
     reward = roundval(enemy_team, 0.35-((pl_team.difficulty-2)/30))
-    amount = reward_xp(pl_team.units, enemy_team, 1.4-((pl_team.difficulty-1)/8), return_number=True)
-    battlesetup(pl_team.units, pl_team.gold, enemy_team, 0, chokepoint=chokepoint, team1_ambushed=ambushed, campaign_team=pl_team, sleep = pl_team.time)
+    amount = reward_xp(pl_fighting, enemy_team, 1.4-((pl_team.difficulty-1)/8), return_number=True)
+    battlesetup(pl_fighting, pl_team.gold, enemy_team, 0, chokepoint=chokepoint, team1_ambushed=ambushed, campaign_team=pl_team, sleep = pl_team.time)
 
     if rewards:
-        for unit in pl_team.units:
+        for unit in pl_fighting:
             if unit.health > 0:
                 unit.gain_xp(amount, len([x for x in pl_team.units if x.name == unit.base_name]))
 

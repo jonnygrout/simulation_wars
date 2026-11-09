@@ -31,36 +31,43 @@ def region_special_effects(region_name, team):
 
 def encounter_scouts(region_name, region_id, stage, team):
     if random.random() < 0.7:
-        place = region_name
-        ambushed = 0
-        if random.random() < 0.5:
-            index = region_id - 1
-            index += random.randint(-2, 2)
-            index = max(min(index, len(scouting_order)-1), 0)
-            place = scouting_order[index]
-        if random.random() < 0.15:
-            ambushed = random.randint(1, 3)
-            print(f"You are being ambushed by a scouting party from {place}!")
-        else:
+        pl_scouts = False
+    elif random.random() < team.scouting_score*0.5:
+        pl_scouts = True
+    else:
+        return
+    place = region_name
+    ambushed = 0
+    if random.random() < 0.5:
+        index = region_id - 1
+        index += random.randint(-2, 2)
+        index = max(min(index, len(scouting_order)-1), 0)
+        place = scouting_order[index]
+    if random.random() < 0.15:
+        ambushed = random.randint(1, 3)
+        print(f"You are being ambushed by a scouting party from {place}!")
+    else:
+        if not pl_scouts:
             fight = input(f"You are being attacked by a large scouting party from {place}!\nDo you want to fight them? (y/n) ")
-            if fight.lower() in ["n", ""]:
-                print("You chose to avoid the fight.")
-                return None
-        team.scouts_beaten += 1
-        if place != region_name and team.audio_level > 0:
-            background(place)
-        value = region_costs[place][0]*0.4 if stage < 3 else region_costs[place][1]*0.4
-        evil_team = ca.build_perc_team(value, perc_dict[place], region_units[place], True)
-        gs.player_battle(team, evil_team, ambushed=ambushed, em_team_value=value)
-        if stage < 3:
-            team.random_event()
-        elif stage == 3:
-            team.random_event(better_ones=True)
         else:
-            team.random_event(2, True)
-        if place != region_name and team.audio_level > 0:
-            background(region_name)
-    return None
+            fight = input(f"One of your scouting parties encountered a large scouting party from {place}!\nDo you want to fight them? (y/n) ")
+        if fight.lower() in ["n", ""]:
+            print("You chose to avoid the fight.")
+            return None
+    team.scouts_beaten += 1
+    if place != region_name and team.audio_level > 0:
+        background(place)
+    value = region_costs[place][0]*0.4 if stage < 3 else region_costs[place][1]*0.4
+    evil_team = ca.build_perc_team(value, perc_dict[place], region_units[place], True)
+    gs.player_battle(team, evil_team, ambushed=ambushed, em_team_value=value, scouts_fighting=pl_scouts)
+    if stage < 3:
+        team.random_event()
+    elif stage == 3:
+        team.random_event(better_ones=True)
+    else:
+        team.random_event(2, True)
+    if place != region_name and team.audio_level > 0:
+        background(region_name)
 
 def campaign():
     team = PlayerTeam("campaign")

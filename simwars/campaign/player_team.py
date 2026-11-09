@@ -236,7 +236,7 @@ class PlayerTeam:
         self.trigger_ring = True
 
     def end_region(self, region_number:int, possible_items:list, beaten:list):
-        self.units = self.units.update([unit for group in self.scout_groups for unit in group])
+        self.units.update([unit for group in self.scout_groups for unit in group])
         self.scout_groups = []
         self.scouting_score = 0
         self.in_stronghold = False
@@ -329,7 +329,7 @@ class PlayerTeam:
         if allowed[0] == self.nation:
             print("Wow, you are only allowed to buy units from your nation. That is a very limiting restriction.")
         for thing in allowed:
-            if thing in tier2:
+            if thing in units_by_faction:
                 allowed.remove(thing)
                 allowed.extend(units_by_faction[thing])
 
@@ -556,4 +556,3 @@ class PlayerTeam:
         else:
             for tier in [x for x in tier2 if cre_dict[x]["aainherits"] == self.nation]:
                 self.tier_access[tier] += 0.7
-            
