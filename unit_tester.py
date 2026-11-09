@@ -11,9 +11,9 @@ def balance_any(units:list, save=True, print_text=False):
         else:
             melee.append(unit)
     balance(melee, save=save, no_print=not print_text)
-    balance_ranged(ranged, save=save, no_print=not print_text)
+    if ranged:
+        balance_ranged(ranged, save=save, no_print=not print_text)
 
 not_done_units = []
 to_not_to = []
-balance_any(["VolcanoDwarfDemolisher"], print_text=True, save=True)
-#The demolisher leaves dead units on frontline, as do other exploding creatures and flaming ones.
+balance_any(["Azog"], print_text=True, save=True)

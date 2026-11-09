@@ -82,13 +82,6 @@ print([
 #     gamble(team)
 #     rescue(team)
 
-# team.gold = 5000
-# bad = build_evil_team(20000, team_set=True)
-# team.units, _trash_ = team_ui(team.gold/2, current_team=team.units, new_try=True, audio_level=team.audio_level, give_titles=True)
-# team.gold = team.gold/2
-# team.spend_gold(team.allowed_units, invested=True)
-# battlesetup(team.units, 0, bad, 0, campaign_team=team)
-
 # for creature in ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",
 #                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
 #                  "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "WactcherOfTheWaters", "Thranduil",

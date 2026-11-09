@@ -87,11 +87,11 @@ def base_location(team, chokepoint=0, not_units=False, player_team=True):
             unit.power *= 0.8
             unit.stat_mul_changes["location"]["power"] *= 0.8
         if unit.ranged:
-            unit.power *= 1.25
-            unit.stat_mul_changes["location"]["power"] *= 1.25
+            unit.power *= 1.2
+            unit.stat_mul_changes["location"]["power"] *= 1.2
         if unit.ranged:
-            unit.accuracy *= 1.25
-            unit.stat_mul_changes["location"]["accuracy"] *= 1.25
+            unit.accuracy *= 1.15
+            unit.stat_mul_changes["location"]["accuracy"] *= 1.15
         if random.random() < 0.5:
             unit.add_ability("deflect", 1)
             unit.ability_changes["location"]["deflect"] += 1
@@ -149,8 +149,8 @@ def helms_deep(team, player_team=True) -> tuple[set, int]:
             unit.power *= 0.9
             unit.stat_mul_changes["location"]["power"] *= 0.9
         if unit.ranged:
-            unit.power *= 1.25
-            unit.stat_mul_changes["location"]["power"] *= 1.25
+            unit.power *= 1.2
+            unit.stat_mul_changes["location"]["power"] *= 1.2
         if random.random() < 0.35:
             unit.add_ability("deflect", 1)
             unit.ability_changes["location"]["deflect"] += 1
@@ -174,10 +174,10 @@ def orthanc(team, player_team=True) -> tuple[set, int]:
             unit.power *= 0.8
             unit.stat_mul_changes["location"]["power"] *= 0.8
         if unit.ranged:
-            unit.power *= 1.3
-            unit.stat_mul_changes["location"]["power"] *= 1.3
-            unit.accuracy *= 1.3
-            unit.stat_mul_changes["location"]["accuracy"] *= 1.3
+            unit.power *= 1.15
+            unit.stat_mul_changes["location"]["power"] *= 1.15
+            unit.accuracy *= 1.1
+            unit.stat_mul_changes["location"]["accuracy"] *= 1.1
         if random.random() < 0.05:
             unit.add_ability("explode", 1.5)
             unit.ability_changes["location"]["explode"] += 1.5
@@ -195,10 +195,10 @@ def barad_dur(team, player_team=True) -> tuple[set, int]:
             unit.power *= 0.8
             unit.stat_mul_changes["location"]["power"] *= 0.8
         if unit.ranged:
-            unit.power *= 1.3
-            unit.stat_mul_changes["location"]["power"] *= 1.3
-            unit.accuracy *= 1.3
-            unit.stat_mul_changes["location"]["accuracy"] *= 1.3
+            unit.power *= 1.15
+            unit.stat_mul_changes["location"]["power"] *= 1.15
+            unit.accuracy *= 1.1
+            unit.stat_mul_changes["location"]["accuracy"] *= 1.1
         if random.random() < 0.05:
             unit.add_ability("assassinate", 1)
             unit.ability_changes["location"]["assassinate"] += 1

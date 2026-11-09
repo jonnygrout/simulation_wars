@@ -23,7 +23,12 @@ accessable.append("Bombadil")
 difficulty_dict = {"0": 0.5, "": 2}
 
 class PlayerTeam:
+    # units are all the units in the team
     units:set
+    # army are all non-scouting units
+    army: set
+    # scout_groups are a list of the groups of scouts
+    scout_groups: list[set] = []
     gold = 0
     difficulty = 2
     hero = 0
@@ -44,6 +49,7 @@ class PlayerTeam:
     type:str
     forbidden:list
     nation_2:str = None
+    in_stronghold:bool = False
 
     base_gold = 0
     ambushing = 0
@@ -57,16 +63,17 @@ class PlayerTeam:
     base_resting = False
     base_formation = None
     time = 1
-    base_keep_elite_ratio=0.9
+    base_keep_elite_ratio=0.93
     region_name="None"
     region_number=0
-    base_keep_chaff_ratio=0.35
+    base_keep_chaff_ratio=0.45
     base_surprised = False
     chokepoint = False
     # 0.6 from alignment, 0.7 from nation, 0.3 from hero, 0.6 for leveled up units, 0.4 for many units, 0.4 for expensive units
     tier_access = {t: 0 for t in accessable}
     tier_access_temp = {t: 0 for t in accessable}
     allowed_units:list
+    scouts_beaten = 0
 
     team_items:list
     location_changes = {}
@@ -83,6 +90,9 @@ class PlayerTeam:
         if set_difficulty:
             diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
             diff = diff if diff else "2"
+            if diff == "test":
+                self.set_testing()
+                return
             self.difficulty = difficulty_dict.get(diff, float(diff))
         audio = input("How much audio do you want(1,2,3)? ")
         try:
@@ -91,8 +101,7 @@ class PlayerTeam:
             self.audio_level = 1
 
         if set_hero:
-            hero_budget = round(20000/(self.difficulty*0.7))
-            hero_budget = 50000
+            hero_budget = round(40000/(self.difficulty*0.7))
             self.units = {self.make_hero(hero_budget)}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3
@@ -193,6 +202,13 @@ class PlayerTeam:
 
         self.update_tier_access()
 
+    def add_units(self, units:set, scouting=False):
+        self.units = self.units.union(units)
+        if scouting:
+            self.scout_groups[scouting] = self.scout_groups[scouting].union(units)
+        else:
+            self.army = self.army.union(units)
+
     def end_stage(self):
         self.total_team_victories += 1
         if self.ambushing > 0:
@@ -224,7 +240,8 @@ class PlayerTeam:
         self.trigger_ring = True
 
     def end_region(self, region_number:int, possible_items:list, beaten:list):
-
+        self.in_stronghold = False
+        self.scouts_beaten = 0
         self.tension_multiplier *= 0.8
 
         keep_chaff = self.keep_chaff_ratio
@@ -234,8 +251,8 @@ class PlayerTeam:
         # sort by strength (level + value)
         sorted_units = sorted(self.units, key=lambda u: u.level_value, reverse=True)
 
-        # top 25% are elites
-        elite_ratio = max(0.45 - region_number * (0.1+((self.difficulty-1)/10)), 0.04-((self.difficulty-1)/70))
+        # top % are elites
+        elite_ratio = max(0.5 - region_number * (0.1+((self.difficulty-1)/10)), 0.04-((self.difficulty-1)/70))
         cutoff = max(1, int(len(sorted_units) * elite_ratio))
         elites = set(sorted_units[:cutoff])
         chaff = set(sorted_units[cutoff:])
@@ -394,9 +411,9 @@ class PlayerTeam:
 
 
 
-    def align(self):
+    def align(self, auto_choose=False):
         self.aligned = "1" if self.hero.inherits in GOOD else "2" if self.hero.inherits in EVIL else "3"
-        alignment = input("Choose your alignment: 1: Good, 2: Evil, 3: Neutral ")
+        alignment = input("Choose your alignment: 1: Good, 2: Evil, 3: Neutral ") if not auto_choose else False
         alignment = self.aligned if not alignment else alignment
         alignment = alignment_buffs("Good", self.tier_access) if alignment == "1" else alignment_buffs("Evil", self.tier_access) if alignment == "2" else ([], [])
         self.aligned, self.anti_aligned = alignment[0], alignment[1]
@@ -521,3 +538,23 @@ class PlayerTeam:
                 event_func(self)
             else:
                 event_func(self, region_items[self.region_name])
+
+    def set_testing(self):
+        self.difficulty = 2
+        self.audio_level = 1
+        self.hero = crereturn("Aragorn", pc=2)
+        self.units = {self.hero}
+        self.nation = self.hero.top_inherits
+        self.nation_2 = self.hero.inherits
+        self.time = 2
+        self.gold = round(80000000/self.difficulty)
+        self.hero.item = "The One Ring"
+        self.add_item("The One Ring", self.hero)
+        nation_buffs(self.nation)
+        self.align(auto_choose=True)
+        if self.nation in tier2:
+            self.tier_access[self.nation] += 0.7
+        else:
+            for tier in [x for x in tier2 if cre_dict[x]["aainherits"] == self.nation]:
+                self.tier_access[tier] += 0.7
+            

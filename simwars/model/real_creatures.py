@@ -279,7 +279,7 @@ HEROES_SHORT = [
     "Tuor",
     "Beleg",
     "Fingolfin",
-    "Glorfindeler",
+    "Glorfindel",
     "Gil-galad",
     "Durin",
     "Eorl",

@@ -1388,7 +1388,7 @@
             "burn": 2,
             "shock-charge": 1.5
         },
-        "value": 842,
+        "value": 1600,
         "tags": [
             "axeman"
         ],
@@ -2356,24 +2356,23 @@
     "Azog": {
         "aainherits": "Goblin",
         "name": "Azog the Defiler",
-        "power": 14,
+        "power": 15,
         "attacks": 2,
         "armor": 14,
         "health": 46,
         "speed": 1.2,
         "abilities": {
             "execute": 1,
-            "berserk": 2,
-            "warcry": 1.5,
+            "berserk": 1.8,
+            "warcry": 1,
             "fear": 1.5,
-            "formation_break": 2,
-            "chain_attack": 1.5,
+            "formation_break": 1,
+            "chain_attack": 2,
             "crit": 2,
-            "revenge": 2,
-            "dread": 0.7
+            "revenge": 1.5
         },
-        "value": 93268,
-        "accuracy": 10,
+        "value": 4092,
+        "accuracy": 9,
         "final": true
     },
     "GoblinBow": {
@@ -3375,7 +3374,7 @@
             "formation_break": 2,
             "charge": 3
         },
-        "value": 44398,
+        "value": 23348,
         "accuracy": 13,
         "final": true
     },

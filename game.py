@@ -17,6 +17,51 @@ with open(DATA_DIR / "factions/generic_faction_perc.json") as cre_file:
 with open(DATA_DIR / "end_region_data.json") as rou_data:
     region_end_data = json.load(rou_data)
 
+def save_data(region_id, team):
+    if region_id != 1:
+        region_end_data[region_order[region_id-2][1]].append(sum([x.level_value for x in team.units]))
+        with open(DATA_DIR / "end_region_data.json", "w", encoding="utf-8") as file:
+            json.dump(region_end_data, file, indent=4)
+
+def region_special_effects(region_name, team):
+    if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):
+        ns.goblin_buffs()
+    if region_name == "Mordor":
+        play_file(SOUND_DIR / "Mordor.wav")
+
+def encounter_scouts(region_name, region_id, stage, team):
+    if random.random() < 0.7:
+        place = region_name
+        ambushed = 0
+        if random.random() < 0.5:
+            index = region_id - 1
+            index += random.randint(-2, 2)
+            index = max(min(index, len(scouting_order)-1), 0)
+            place = scouting_order[index]
+        if random.random() < 0.15:
+            ambushed = random.randint(1, 3)
+            print(f"You are being ambushed by a scouting party from {place}!")
+        else:
+            fight = input(f"You are being attacked by a large scouting party from {place}!\nDo you want to fight them? (y/n) ")
+            if fight.lower() in ["n", ""]:
+                print("You chose to avoid the fight.")
+                return None
+        team.scouts_beaten += 1
+        if place != region_name and team.audio_level > 0:
+            background(place)
+        value = region_costs[place][0]*0.4 if stage < 3 else region_costs[place][1]*0.4
+        evil_team = ca.build_perc_team(value, perc_dict[place], region_units[place], True)
+        gs.player_battle(team, evil_team, ambushed=ambushed, em_team_value=value)
+        if stage < 3:
+            team.random_event()
+        elif stage == 3:
+            team.random_event(better_ones=True)
+        else:
+            team.random_event(2, True)
+        if place != region_name and team.audio_level > 0:
+            background(region_name)
+    return None
+
 def campaign():
     team = PlayerTeam("campaign")
     
@@ -27,62 +72,32 @@ def campaign():
                 background(region_name)
             team.start_region(region_name, gs.gamestages[region_name]["forbidden"])
             #record how much value each region on-average starts at.
-            if region_id != 1:
-                region_end_data[region_order[region_id-2][1]].append(sum([x.level_value for x in team.units]))
-                with open(DATA_DIR / "end_region_data.json", "w", encoding="utf-8") as file:
-                    json.dump(region_end_data, file, indent=4)
+            save_data(region_id, team)
+            region_special_effects(region_name, team)
 
-            if region_name == "Mirkwood" and all(("goblin" in x.base_name.lower() or x.is_hero) for x in team.units):
-                ns.goblin_buffs()
-            if region_name == "Mordor":
-                play_file(SOUND_DIR / "Mordor.wav")
+            stage_number = 1
 
-            region_data = regiondict[region_id]()  # list of (stage_func, text)
-            # running each stage in the region
+            while True:
 
-            for stage, (stage_func, text) in enumerate(region_data, start=1):
-                team.start_stage(region_id)
-                # print what creatures you are fighting
-                input(text)
+                stage_func, text = regiondict[region_id](stage_number, team)
 
-                # final "you won region" message
+                # Check if the region is finished
                 if stage_func is None:
+                    input(text)
                     break
 
-                # THIS is the only line that matters
-                stage_func(team)
+                team.start_stage(region_id)
+                input(text)
 
-                if random.random() < 10.6:
-                    place = region_name
-                    ambushed = 0
-                    if random.random() < 0.5:
-                        index = region_id - 1
-                        index += random.randint(-2, 2)
-                        index = max(min(index, len(scouting_order)-1), 0)
-                        place = scouting_order[index]
-                    if random.random() < 0.15:
-                        ambushed = random.randint(1, 3)
-                        print(f"You are being ambushed by a scouting party from {place}!")
-                    else:
-                        fight = input(f"You are being attacked by a large scouting party from {place}!\nDo you want to fight them? (y/n) ")
-                        if fight.lower() in ["n", ""]:
-                            print("You chose to avoid the fight.")
-                            continue
-                    if place != region_name and team.audio_level > 0:
-                        background(place)
-                    value = region_costs[place][0]*0.4 if stage < 3 else region_costs[place][1]*0.4
-                    evil_team = ca.build_perc_team(value, perc_dict[place], region_units[place], True)
-                    gs.player_battle(team, evil_team, ambushed=ambushed, em_team_value=value)
-                    if stage < 3:
-                        team.random_event()
-                    elif stage == 3:
-                        team.random_event(better_ones=True)
-                    else:
-                        team.random_event(2, True)
-                    if place != region_name and team.audio_level > 0:
-                        background(region_name)
+                # Run the battle
+                battle_result = stage_func(stage_number, team)
+
+                encounter_scouts(region_name, region_id, stage_number, team)
 
                 team.end_stage()
+
+                stage_number += 1
+
             team.end_region(region_id, region_items[region_name], gs.gamestages[region_name]["forbidden"])
 
         except Exception as e:

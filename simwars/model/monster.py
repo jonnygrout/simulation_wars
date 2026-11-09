@@ -438,7 +438,7 @@ class Monster:
     def xp_to_next(self):
         return (
             26 * round(self.level**2) # higher values decrease high level units
-            + 56 * self.level # higher values decrease high and low level units
+            + 53 * self.level # higher values decrease high and low level units
             + 85 # higher values decrease low level units
             + round(self.value / 90) # higher values increase high value units' levels
 

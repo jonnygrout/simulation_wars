@@ -154,11 +154,22 @@ def play_ring():
 def buy_unit(unit, short=False, sleep=False):
     sound_files = []
     for x in range(5):
-        sound = Path(SOUND_DIR / f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}{f"-0{x}" if x > 0 else ""}.wav")
+        if x == 0:
+            t_path = f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}.wav"
+        t_path = f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}-0{x}.wav"
+        sound = Path(SOUND_DIR / t_path)
         if not sound.exists():
-            break
+            if x == 0:
+                t_path = f"on_buy/{"#" if not (short and unit not in tier2) else ""}{unit}.wav"
+                sound = Path(SOUND_DIR / t_path)
+                if not sound.exists():
+                    break
+            else:
+                break
         else:
             sound_files.append(sound._str)
+    if not sound_files:
+        return None
     play_file(random.choice(sound_files), sleep)
 
 creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",

@@ -18,8 +18,8 @@ def run_stage(stage_func, fight_dict, team):
 
     # build enemy
     enemy_team = teamadd(set(), fight_dict)
-    reward = roundval(enemy_team, 0.3-((team.difficulty-2)/30))
-    amount = reward_xp(team.units, enemy_team, 1-((team.difficulty-1)/10), return_number=True)
+    reward = roundval(enemy_team, 0.43-((team.difficulty-2)/30))
+    amount = reward_xp(team.units, enemy_team, 1.1-((team.difficulty-1)/10), return_number=True)
 
     if team.surprised and len(team.units) >= 3:
         input("You were taken by surprise while resting, and your army was disorganized, some charging, others hanging back.")
@@ -64,8 +64,8 @@ def player_battle(pl_team, enemy_team, ambushed=0, chokepoint=False, give_money=
         enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
         enemy_multiplier = min(1.0, enemy_multiplier)
         pl_team.gold += round(em_team_value * (0.77-((pl_team.difficulty-2)/14) - (0.2))*enemy_multiplier)
-    reward = roundval(enemy_team, 0.3-((pl_team.difficulty-2)/30))
-    amount = reward_xp(pl_team.units, enemy_team, 1.2-((pl_team.difficulty-1)/8), return_number=True)
+    reward = roundval(enemy_team, 0.35-((pl_team.difficulty-2)/30))
+    amount = reward_xp(pl_team.units, enemy_team, 1.4-((pl_team.difficulty-1)/8), return_number=True)
     battlesetup(pl_team.units, pl_team.gold, enemy_team, 0, chokepoint=chokepoint, team1_ambushed=ambushed, campaign_team=pl_team, sleep = pl_team.time)
 
     if rewards:
@@ -89,73 +89,138 @@ def roundval(team, mult):
 
     return round(val, -3)
 
+def text_assemble(country: str, fight: dict):
+    erase = random.randint(1, 15)
+    if erase != 1:
+        erase = 0
 
-def text_assemble(country: str, fights: list, text: list):
-    for x in fights:
-        erase = random.randint(1, 15)
-        if erase != 1:
-            erase = 0
-        hide = random.sample(list(x), erase)
-        tad = ""
-        for y in x:
-            if y in hide:
-                tad += f"{x[y]} mysterious others, "
-            else:
-                tad += f"{x[y]} {crename(y)}, "
-        tad = tad[:-2]
-        tad += "."
-        text.append(f"Great job, now fight {tad}")
-    text.append(f"Wonderful, you have conquered {country}.")
+    hide = random.sample(list(fight), erase)
+    tad = ""
+
+    for creature in fight:
+        if creature in hide:
+            tad += f"{fight[creature]} mysterious others, "
+        else:
+            tad += f"{fight[creature]} {crename(creature)}, "
+
+    tad = tad[:-2] + "."
+
+    return f"Great job, now fight {tad}"
+
+def ambush_logic(ambushed, ambushing):
+    if ambushing > 0:
+        if ambushed > 0:
+            input("Your scouts have spotted the enemy seeking to ambush you and thwarted the attempt.")
+        else:
+            input("Your scouts have spotted the enemy and you have the advantage of ambushing them.")
+        return 0, ambushing - 1
+    return ambushed, ambushing
+
+def terrainer(terrains, p_team, e_team):
+    terrain = random.choices(
+        list(terrains.keys()),
+        weights=list(terrains.values()),
+        k=1
+    )[0]
+    input(f"You are fighting in a {terrain} terrain.")
+    terrain_applier(p_team, terrain)
+    terrain_applier(e_team, terrain)
+
+def make_region(name, fights, terrains, stage_number, team, multipliers=None):
+    '''
+    Generates and returns one stage.
+
+    stage_number: The stage number to generate (starts at 1).
+    team: The player's team, allowing fights to depend on previous results.
+    '''
+
+    i = stage_number - 1  # Convert to zero-based index
+
+    # Check whether the region has been completed
+    if i >= len(fights):
+        return None, f"Wonderful, you have conquered {name}."
+
+    stronghold_index = len(fights) - (1 if team.scouts_beaten < 2 else 2)
+    last_fight = i == len(fights) - 1
+
+    location_dict = {
+        "Isengard": orthanc,
+        "Gondor": minas_tirith,
+        "Khazad-dum": kazad_dum,
+        "Gondolin": gondolin,
+        "Mordor": barad_dur
+    }
+
+    stronghold_dict = {
+        "Isengard": "Orthanc",
+        "Gondor": "Minas Tirith",
+        "Khazad-dum": "Kazad-Dum",
+        "Gondolin": "Gondolin",
+        "Mordor": "Barad-Dur"
+    }
+
+    # Select this stage's fight
+    fight = fights[i]
+
+    # You can modify fight here based on previous battle results
+    # For example:
+    # if team.destroyed_isengard_supplies and stage_number == 2:
+    #     fight = fight.copy()
+    #     fight.pop("Siege_Engine", None)
+
+    text = text_assemble(name, fight)
+
+    def stage(stage_number, team):
+        enemy_team = teamadd(set(), fight)
+        ambushed, chokepoint = 0, False
+
+        terrainer(terrains, team.units, enemy_team)
 
 
-def make_region(name, fights, terrains, multipliers=None):
-    location_dict = {"Isengard": orthanc, "Gondor": minas_tirith, "Khazad-dum": kazad_dum, "Gondolin": gondolin, "Mordor": barad_dur}
-    stronghold_dict = {"Isengard": "Orthanc", "Gondor": "Minas Tirith", "Khazad-dum": "Kazad-Dum", "Gondolin": "Gondolin", "Mordor": "Barad-Dur"}
-    def make_stage(i):
-        def stage(team):
-            terrain = random.choices(list(terrains.keys()), weights=list(terrains.values()), k=1)[0]
-            input(f"You are fighting in a {terrain} terrain.")
-            terrain_applier(team.units, terrain)
-            enemy_team = teamadd(set(), fights[i])
-            terrain_applier(enemy_team, terrain)
-            ambushed, chokepoint = 0, False
-            if i == len(fights)-1 and name in location_dict:
-                enemy_team, chokepoint = location_dict[name](enemy_team, False)
-                ambushed = random.randint(1, 2)
-                input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]!s}")
-            enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
-            enemy_multiplier = min(1.0, enemy_multiplier)
-            if team.ambushing > 0:
-                if ambushed > 0:
-                    input(f"Your scouts have spotted the enemy seeking to ambush you and thwarted the attempt.")
-                else:
-                    input(f"Your scouts have spotted the enemy and you have the advantage of ambushing them.")
-                ambushed, team.ambushing = 0, team.ambushing - 1
-            team.gold += round(roundval(teamadd(set(), fights[i]), (0.77-((team.difficulty-2)/14) - (i * 0.1))*enemy_multiplier))
-            # tm is defined in run_stage
-            return run_stage(
-                lambda tm: battlesetup(
-                    tm,
-                    team.gold,
-                    enemy_team,
-                    0,
-                    chokepoint=chokepoint,
-                    team1_ambushed=ambushed,
-                    team2_ambushed=team.ambushing,
-                    campaign_team=team,
-                    sleep = team.time
-                ),
-                fights[i],
-                team
-            ), terrain
+        # Strongholds
+        if i == stronghold_index and name in location_dict:
+            enemy_team, chokepoint = location_dict[name](enemy_team, False)
+            ambushed = random.randint(1, 2)
 
-        return stage
-    stages = [make_stage(i) for i in range(len(fights))]
+            input(f"You are fighting {name} at their stronghold of {stronghold_dict[name]}")
+            if team.scouts_beaten >= 2:
+                input(f"They had no warning of your comming, and many of their forces are not yet gathered to {stronghold_dict[name]}")
+                team.in_stronghold = True
+        if last_fight and team.in_stronghold:
+            team.units, chokepoint = location_dict[name](team)
+            team.ambushing += 1
+            input(f"You have taken the fortress of {stronghold_dict[name]} and are now using it to your advantage while you finish conquoring {name}.")
 
-    text = []
-    text_assemble(name, fights, text)
+        # Money
+        enemy_multiplier = (10000 / sum(x.value for x in enemy_team)) ** 0.3
+        enemy_multiplier = min(1.0, enemy_multiplier)
+        team.gold += round(roundval(teamadd(set(), fight),
+                (0.8 - ((team.difficulty - 2) / 14) - (i * 0.1))
+                * enemy_multiplier))
 
-    return [(stages[i], text[i]) for i in range(len(stages))] + [(None, text[-1])]
+        # Ambushing
+        ambushed, team.ambushing = ambush_logic(ambushed, team.ambushing)
+        
+        # Returning
+        return run_stage(
+            lambda tm: battlesetup(
+                tm,
+                team.gold,
+                enemy_team,
+                0,
+                chokepoint=chokepoint,
+                team1_ambushed=ambushed,
+                team2_ambushed=team.ambushing,
+                campaign_team=team,
+                sleep=team.time,
+                pause=True
+            ),
+            fight,
+            team
+        )
+
+    return stage, text
+
 
 
 with open(DATA_DIR / "gamestages.json") as f:
@@ -164,91 +229,101 @@ with open(DATA_DIR / "gamestages.json") as f:
 # tier 3 regions
 
 
-def Mordor():
+def Mordor(stage_number, team):
     return make_region(
         "Mordor",
         gamestages["Mordor"]["stages"],
         gamestages["Mordor"]["terrains"],
-    )
+        stage_number,
+        team)
 
 
-def Gondolin():
+def Gondolin(stage_number, team):
     return make_region(
         "Gondolin",
         gamestages["Gondolin"]["stages"],
         gamestages["Gondolin"]["terrains"],
-    )
+        stage_number,
+        team)
 
 
-def Numenor():
+def Numenor(stage_number, team):
     return make_region(
         "Numenor",
         gamestages["Numenor"]["stages"],
-        gamestages["Numenor"]["terrains"]
-    )
+        gamestages["Numenor"]["terrains"],
+        stage_number,
+        team)
 
 
-def Khazad_dum():
+def Khazad_dum(stage_number, team):
     return make_region(
         "Khazad-dum",
         gamestages["Khazad-dum"]["stages"],
-        gamestages["Khazad-dum"]["terrains"]
-    )
+        gamestages["Khazad-dum"]["terrains"],
+        stage_number,
+        team)
 
 
 # tier 2 regions
 
 
-def Gondor():
+def Gondor(stage_number, team):
     return make_region(
         "Gondor",
         gamestages["Gondor"]["stages"],
-        gamestages["Gondor"]["terrains"]
-    )
+        gamestages["Gondor"]["terrains"],
+        stage_number,
+        team)
 
 
-def Rohan():
+def Rohan(stage_number, team):
     return make_region(
         "Rohan",
         gamestages["Rohan"]["stages"],
-        gamestages["Rohan"]["terrains"]
-    )
+        gamestages["Rohan"]["terrains"],
+        stage_number,
+        team)
 
 
-def Isengard():
+def Isengard(stage_number, team):
     return make_region(
         "Isengard",
         gamestages["Isengard"]["stages"],
-        gamestages["Isengard"]["terrains"]
-    )
+        gamestages["Isengard"]["terrains"],
+        stage_number,
+        team)
 
 
 # tier 1 regions
 
 
-def Mirkwood():
+def Mirkwood(stage_number, team):
     rs.cre_dict["GoblinFanatic"]["value"] = 20
     return make_region(
         "Mirkwood",
         gamestages["Mirkwood"]["stages"],
-        gamestages["Mirkwood"]["terrains"]
-    )
+        gamestages["Mirkwood"]["terrains"],
+        stage_number,
+        team)
 
 
-def Harad():
+def Harad(stage_number, team):
     return make_region(
         "Harad",
         gamestages["Harad"]["stages"],
-        gamestages["Harad"]["terrains"]
-    )
+        gamestages["Harad"]["terrains"],
+        stage_number,
+        team)
 
 
-def Goblin_Town():
+def Goblin_Town(stage_number, team):
     return make_region(
         "Goblin town",
         gamestages["Goblin town"]["stages"],
-        gamestages["Goblin town"]["terrains"]
-    )
+        gamestages["Goblin town"]["terrains"],
+        stage_number,
+        team)
 
 
 # Battles
