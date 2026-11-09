@@ -1,4 +1,4 @@
-from simwars.model.crea_asbly import teamadd, battlesetup, crereturn
+from simwars.model.crea_asbly import teamadd, battlesetup, crereturn, make_number
 from simwars.paths import DATA_DIR
 from simwars.ui.team_ui import team_ui
 import random
@@ -899,3 +899,18 @@ def scout(team):
                 input("You send many scouts out to find the enemy, and they will let you ambush the enemy in the next battle.")
         else:
             print("You do not have enough gold to scout that.")
+
+def units_scout(team):
+    scout_number = make_number(input("How many scouting parties would you like to deploy? (0-3) "))
+    if scout_number == 0 or len(team.units) < scout_number*2:
+        return None
+    group_num = make_number(input("How many units would you like in each group? "), round(len(team.units)/30), 1, round(len(team.units)/3))
+    for number in range(scout_number):
+        scout_group = set()
+        scout_group.update(random.sample(team.units, group_num))
+        if any(unit.is_hero for unit in scout_group):
+            scout_group.remove(next(x for x in scout_group if x.is_hero))
+            scout_group.add(random.sample(team.units, 1))
+        team.scout_groups.append(scout_group)
+        team.units.difference_update(scout_group)
+    team.scouting_score = len(number)*(1 if group_num < 10 else 2)*0.1*team.scouting_bonus

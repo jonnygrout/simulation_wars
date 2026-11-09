@@ -11,7 +11,7 @@ import sys
 from simwars.campaign.items import item_functions, region_items
 from collections import defaultdict
 from simwars.model.monster import Monster
-from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, boss, merchant, training, scout
+from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, boss, merchant, training, scout, units_scout
 from simwars.sounds.sound_manager import play_ring, buy_oliphaunt, pause_background
 
 
@@ -25,8 +25,6 @@ difficulty_dict = {"0": 0.5, "": 2}
 class PlayerTeam:
     # units are all the units in the team
     units:set
-    # army are all non-scouting units
-    army: set
     # scout_groups are a list of the groups of scouts
     scout_groups: list[set] = []
     gold = 0
@@ -50,6 +48,8 @@ class PlayerTeam:
     forbidden:list
     nation_2:str = None
     in_stronghold:bool = False
+    scouting_score:float = 0
+    scouting_bonus:float = 1
 
     base_gold = 0
     ambushing = 0
@@ -186,6 +186,8 @@ class PlayerTeam:
 # Stage functions
 
     def start_stage(self, region_number:int):
+        if random.random() < len(self.scout_groups)*(1 if len(self.scout_groups[0]) < 10 else 2)*0.1*self.scouting_bonus:
+            self.ambushing += 1
         for item in self.team_items:
             for unit in self.units:
                 unit.delete_bonus_change(item)
@@ -201,13 +203,6 @@ class PlayerTeam:
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
 
         self.update_tier_access()
-
-    def add_units(self, units:set, scouting=False):
-        self.units = self.units.union(units)
-        if scouting:
-            self.scout_groups[scouting] = self.scout_groups[scouting].union(units)
-        else:
-            self.army = self.army.union(units)
 
     def end_stage(self):
         self.total_team_victories += 1
@@ -225,6 +220,7 @@ class PlayerTeam:
 # Region functions
 
     def start_region(self, region_name, forbidden):
+        units_scout(self)
         self.region_name = region_name
         self.region_number += 1
         self.forbidden = forbidden
@@ -240,6 +236,9 @@ class PlayerTeam:
         self.trigger_ring = True
 
     def end_region(self, region_number:int, possible_items:list, beaten:list):
+        self.units = self.units.update([unit for group in self.scout_groups for unit in group])
+        self.scout_groups = []
+        self.scouting_score = 0
         self.in_stronghold = False
         self.scouts_beaten = 0
         self.tension_multiplier *= 0.8

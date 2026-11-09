@@ -14,6 +14,15 @@ formation_dict = {
     "square": square
 }
 
+def make_number(thing: str, default:int|float=0, mini=0, maxi=None):
+    try:
+        turn = int(thing)
+    except Exception:
+        turn = default
+    turn = max(turn, mini)
+    if maxi:
+        turn = min(turn, maxi)
+    return round(turn)
 
 def build_perc_team(total_value, perc_dict, default_add, team_set=False):
     team_dict = {}
