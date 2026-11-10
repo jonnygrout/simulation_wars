@@ -2295,7 +2295,7 @@
         "final": true
     },
     "Bombadil": {
-        "aainherits": "Monster",
+        "aainherits": "Secret",
         "name": "Bombadil",
         "final": false
     },
@@ -3040,8 +3040,18 @@
         "value": 100,
         "final": true
     },
+    "Secret": {
+        "aainherits": "Monster",
+        "name": "Secret Units",
+        "final": false
+    },
+    "Mumuk": {
+        "aainherits": "Secret",
+        "name": "Mumuk",
+        "final": false
+    },
     "Mumakil_baby": {
-        "aainherits": "HaradrimMumakil",
+        "aainherits": "Mumuk",
         "name": "Baby Oliphaunt",
         "power": 7,
         "attacks": 1,
@@ -3082,7 +3092,8 @@
         "skirmish_power": 0,
         "skirmish_attacks": 0,
         "skirmisher": false,
-        "range": 0
+        "range": 0,
+        "secret": false
     },
     "Wizard": {
         "aainherits": "Monster",

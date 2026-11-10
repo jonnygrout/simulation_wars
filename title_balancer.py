@@ -1,9 +1,7 @@
 from simwars.model.monster import apply_titles
 from simwars.model.crea_asbly import crereturn
-from simwars.model.real_creatures import final_creatures_list, cre_dict
 from tests.balancer import balance
 from simwars.paths import DATA_DIR
-import random
 import json
 
 with open(DATA_DIR / "titles.json") as cre_file:

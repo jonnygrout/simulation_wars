@@ -1,7 +1,4 @@
-from simwars.campaign.player_team import PlayerTeam
-from simwars.ui.team_ui import team_ui
-from simwars.model.real_creatures import tier2, cre_dict
-from simwars.model.crea_asbly import battlesetup, teamadd
+from simwars.model.crea_asbly import battlesetup
 
 
 while True:

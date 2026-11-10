@@ -5,7 +5,7 @@ import random
 from simwars.campaign.gamestages import roundval
 from simwars.rewards import reward_xp
 # from simwars.campaign.player_team import PlayerTeam
-from simwars.model.real_creatures import tier2, final_creatures_list, cre_dict
+from simwars.model.real_creatures import final_creatures_list, cre_dict
 from simwars.campaign.items import item_list
 from simwars.model.nations import NEUTRAL
 import time
@@ -14,7 +14,7 @@ from simwars.model.monster import give_titles
 from simwars.model.nations import ajust_nation_values
 import json
 
-terrain_tags = {"lightinfantry": 0, "mediuminfantry": 0, "heavyinfantry": 0, "lightranged": 0, "mediumranged": 0, 
+terrain_tags = {"lightinfantry": 0, "mediuminfantry": 0, "heavyinfantry": 0, "lightranged": 0, "mediumranged": 0,
                     "heavyranged": 0, "siege": 0, "lightcavalry": 0, "heavycavalry": 0, "beasts": 0}
 battle_tips = ["spearmen and pikemed are especially effective against cavalry.", "archers and crossbowmen are especially effective against spear and pike men.",
                "cavalry is especially effective against archers and crossbowmen.", "axemen are especially effective against spearmen and swordsmen.",
@@ -323,7 +323,7 @@ def rescue(player):
     )
 
     print(
-        f'"Free me, and I will fight beside you."'
+        '"Free me, and I will fight beside you."'
     )
 
     input("\nPress Enter to attempt the rescue...")
@@ -396,7 +396,7 @@ def rescue(player):
         )
 
         print(
-            f'"You have my sword. I shall stand with your army."'
+            '"You have my sword. I shall stand with your army."'
         )
 
         # Make the rescued warrior a permanent member of the army.
@@ -859,7 +859,7 @@ def scout(team):
                             terrain_tags[tag] += 1
                 terr_bonus = max(terrain_tags, key=terrain_tags.get)
                 input(f"{terrain_type} affects {terrain_tags[terr_bonus]} of your {terr_bonus}, making their capacity {terrains[terrain_type][terr_bonus]*100}%")
-            
+
             elif scout_choice == "formation":
                 display_number = random.randint(1, 3)
                 team_factions = {x.inherits for x in team.units}

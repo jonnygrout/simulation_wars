@@ -1,4 +1,3 @@
-import random
 
 title_priority = {"": 0, "Dragon-Slayer": 2, "The Flaming": 1,  "The Assassin": 1, "Lightning Striker": 1.5, "Arrowstorm": 1, "The Survivor": 0.8}
 

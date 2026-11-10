@@ -29,4 +29,4 @@ for creature in final_creatures_list:
 
 for type in type_dict:
     print(type+": "+str(len(type_dict[type])))
-print(type_dict["m_damaging"])
+print(type_dict["m_crowd_control"])

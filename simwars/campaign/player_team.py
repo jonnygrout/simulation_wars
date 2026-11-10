@@ -1,7 +1,7 @@
 from simwars.campaign.gamestages import final_battle
 from simwars.paths import DATA_DIR
 from simwars.model.nations import nation_buffs, alignment_buffs, GOOD, EVIL, buff_past
-from simwars.model.real_creatures import cre_dict, tier2, tier1, final_creatures_list, units_by_faction
+from simwars.model.real_creatures import cre_dict, tier2, final_creatures_list, units_by_faction
 from simwars.model.crea_asbly import crereturn
 from simwars.ui.team_ui import team_ui
 import json
@@ -9,16 +9,13 @@ from simwars.model.team_functions import team_recover, tribes_tension, regular, 
 import random
 import sys
 from simwars.campaign.items import item_functions, region_items
-from collections import defaultdict
-from simwars.model.monster import Monster
-from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, boss, merchant, training, scout, units_scout
+from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, merchant, training, scout, units_scout
 from simwars.sounds.sound_manager import play_ring, buy_oliphaunt, pause_background
 
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
-accessable = tier2
-accessable.append("Bombadil")
+accessable = tier2+["Bombadil"]
 
 difficulty_dict = {"0": 0.5, "": 2}
 
@@ -70,8 +67,8 @@ class PlayerTeam:
     base_surprised = False
     chokepoint = False
     # 0.6 from alignment, 0.7 from nation, 0.3 from hero, 0.6 for leveled up units, 0.4 for many units, 0.4 for expensive units
-    tier_access = {t: 0 for t in accessable}
-    tier_access_temp = {t: 0 for t in accessable}
+    tier_access = dict.fromkeys(accessable, 0)
+    tier_access_temp = dict.fromkeys(accessable, 0)
     allowed_units:list
     scouts_beaten = 0
 
@@ -263,13 +260,13 @@ class PlayerTeam:
         for u in elites:
             # 0.1 for every 500 value and for every 8 levels, auto-transfer for being a hero or for having an item
             keeping_bonus = u.value/5000 + u.level/8
-            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)+keeping_bonus) or u.item or "Oliphaunt" in u.name:
+            if u.is_hero or (u.health > 0 and random.random() < keep_elite-((self.difficulty-1)/10)+keeping_bonus) or u.item:
                 self.units.add(u)
 
         # weak units mostly leave
         for u in chaff:
             keeping_bonus = u.value/5000 + u.level/8
-            if u.is_hero or random.random() < keep_chaff-((self.difficulty-1)/6)+keeping_bonus or u.item or "Oliphaunt" in u.name:
+            if u.is_hero or random.random() < keep_chaff-((self.difficulty-1)/6)+keeping_bonus or u.item:
                 self.units.add(u)
 
         self.gold = round(1.3*self.gold)
@@ -322,7 +319,7 @@ class PlayerTeam:
                 self.tier_access_temp[tier] += 0.4
             if any("hero" in x.tags and not x.is_hero for x in tier_units):
                 self.tier_access_temp[tier] += 0.2
-        
+
 
     def spend_gold(self, allowed:list|None=None, invested=False):
         if allowed is None:
@@ -462,7 +459,7 @@ class PlayerTeam:
             input("You have combined Elladan and Elrohir, who will scout for you the dangerous roads ahead.")
 
         if (len([True for z in self.units if "Mumakil" in z.name]) >= 2
-            and len([True for z in self.units if "Oliphaunt" in z.name]) == 0):
+            and all("Oliphaunt" not in z.name for z in self.units)):
             self.units.add(crereturn("Mumakil_baby"))
             input("You now have a baby Oliphaunt on your team. Keep him alive, and he might grow up someday.")
             buy_oliphaunt()
@@ -503,7 +500,7 @@ class PlayerTeam:
                 hero.xp_multiplier += 0.02
                 if hero.health < hero.max_health:
                     hero.health = min(hero.health+1, hero.max_health)
-            
+
 
         if any(unit.id == "TomBombadil" for unit in self.units):
             for tier in self.tier_access:

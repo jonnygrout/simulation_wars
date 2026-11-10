@@ -253,7 +253,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
                     f"{results[unit]}   |   {round(results[unit] / 100, 2)}   |   {round(results[unit] - val - change_dict.get(unit, 0))}"
                 )
         except KeyboardInterrupt:
-            print(f"\nInterrupted by user.")
+            print("\nInterrupted by user.")
             time.sleep(1)
             break
 
@@ -299,7 +299,7 @@ def balance(creatures:list, not_creatures:list=None, save=True, full_base=None, 
     ]
     output_file = "creatures.json"
 
-        
+
 
     updated = copy.deepcopy(raw_base)
     # try:

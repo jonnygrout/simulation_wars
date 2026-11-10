@@ -24,7 +24,6 @@ from simwars.rewards import grant_battle_xp
 from random import uniform
 from simwars.combat.battle_titles import on_kill_titles, on_round_end_titles, on_battle_end_titles
 from simwars.sounds.sound_manager import creature_battle_sounds, finish_audio
-from simwars.combat.battle_stats import stats
 
 
 @dataclass
@@ -70,7 +69,7 @@ class TeamState:
     def melee(self):
         try:
             return any(not unit.ranged for unit in self.units)
-        except AttributeError as Error:
+        except AttributeError:
             input(x for x in self.units if isinstance(x, set))
 
 def team_num_to_round_print(team_num: int) -> int:
@@ -116,7 +115,7 @@ def start_turn(
         ateam.dead, dteam.dead = apply_on_turn_start(
             attacker, ateam, dteam, battle
         )
-    return None        
+    return None
 
 def sleep_time(am: int, multiplier: int = 1) -> None:
     time.sleep((50 / (am + 15)) * multiplier)
@@ -179,7 +178,7 @@ def choose_combatants(team1:set, team2:set, specific1, specific2):
     # Choosing units to fight
 
     exceptions = {1: False, 2: False}
-    
+
     def select(frontline, determiner, start):
         valid = False
         n = len(frontline)
@@ -220,7 +219,7 @@ def choose_combatants(team1:set, team2:set, specific1, specific2):
         return None, None, True
 
     # If one unit is ranged
-    
+
     if sum(1 for item in exceptions.values() if item == "ranged") == 1:
         # If it is on team 1
         if exceptions[1] == "ranged":
@@ -384,9 +383,7 @@ def melee_attack(
             return False
 
         # Checking if they are in range (melee vs. ranged)
-        if unit_1.ranged and not unit_2.ranged and unit_2.towards_ranged < unit_1.range:
-            break
-        elif unit_2.ranged and not unit_1.ranged and unit_1.towards_ranged < unit_2.range:
+        if (unit_1.ranged and not unit_2.ranged and unit_2.towards_ranged < unit_1.range) or (unit_2.ranged and not unit_1.ranged and unit_1.towards_ranged < unit_2.range):
             break
 
         # Loading next attacks
@@ -455,7 +452,7 @@ def ranged_team_attack(
 
             #if target not in alive:
                 #input(f"{id(target)} {target.display_name} {target in alive} {target in dteam.units} {target.health}")
-            
+
             ateam.damages.append(result)
             if target.health <= 0:
                 if target not in alive:
@@ -493,7 +490,7 @@ def simulate_battle(
     random_stuff: bool = False,
     unit_titles: bool = False
 ) -> tuple[set, set, frozenset, int, int, int, frozenset]:
-    
+
     if not team_1 or not team_2:
         print("There was no contest\n")
         return (
@@ -555,7 +552,7 @@ def simulate_battle(
             creature_battle_sounds(team1.units)
             creature_battle_sounds(team2.units)
         if battle.narration:
-            battle.damage_events = [] 
+            battle.damage_events = []
         team1.dead = set()
         team2.dead = set()
         if stats:

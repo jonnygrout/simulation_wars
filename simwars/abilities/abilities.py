@@ -4,7 +4,7 @@ import simwars.model.crea_asbly as ca
 from simwars.model.real_creatures import cre_dict
 from simwars.model.monster import Monster
 import simwars.data.ability_info as ai
-from simwars.sounds.sound_manager import play_file, current_file
+from simwars.sounds.sound_manager import current_file
 from simwars.paths import SOUND_DIR
 from pathlib import Path
 

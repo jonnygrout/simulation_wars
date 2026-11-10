@@ -8,9 +8,7 @@ from collections import defaultdict
 from simwars.model.real_creatures import cre_dict, HEROES_SHORT
 from simwars.paths import DATA_DIR
 from simwars.data.ability_info import ALL_ABILITIES
-import sys
 
-import random
 
 ITEM_PREFIXES = {
     "The One Ring": "one_ring",
@@ -215,7 +213,7 @@ def inherit(creature: str, data: dict[str, dict]) -> dict:
     cre = {}
     for x in inher:
         cre |= x
-    
+
     return cre
 
 def tagger(unit):
@@ -422,6 +420,7 @@ class Monster:
         self.level_value = self.value
 
         if "Oliphaunt" in self.name:
+            self.is_hero = True
             self.xp_multiplier *= 2
 
 
@@ -465,7 +464,7 @@ class Monster:
             merged[k] += v
 
         return dict(merged)
-    
+
     @abilities.setter
     def abilities(self, value):
         self.base_abilities = dict(value)
@@ -531,7 +530,7 @@ class Monster:
         self.initiative = 0
         if complete:
             self.reincarnated = False
-        
+
 
 
     def delete_bonus_change(self, bonus, perc_delete=1):
@@ -627,7 +626,7 @@ class Monster:
             front_first=data.get("front_first", 0),
             template_unit=template_unit,
             player_controlled=player_controlled,
-            item=data.get("item", None),
+            item=data.get("item"),
             _abilities=dict(),
             level_value=data.get("value"),
             id=id,

@@ -428,7 +428,7 @@ class DeploymentScreen(Screen):
 
         # 2. apply formation effects (safe now)
         apply_formation(formation, choice.name)
-        
+
         # 3. REMOVE units from ALL groups (single unified pass)
         new_order = []
         ratio = selected_index / max(total_choices - 1, 1)

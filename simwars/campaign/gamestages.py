@@ -201,7 +201,7 @@ def make_region(name, fights, terrains, stage_number, team, multipliers=None):
 
         # Ambushing
         ambushed, team.ambushing = ambush_logic(ambushed, team.ambushing)
-        
+
         # Returning
         return run_stage(
             lambda tm: battlesetup(

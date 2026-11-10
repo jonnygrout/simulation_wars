@@ -77,7 +77,7 @@ def namer(unit, print_text=True):
     base_name = remove_accents(unit.base_name)
     if "Oliphaunt" in unit.name:
         unit.name = oliphaunt_advancement(unit)
-        
+
     prefix = {
         4: "Veteran ",
         8: "Elite ",
@@ -132,7 +132,7 @@ def namer(unit, print_text=True):
 
     if unit.level == 35:
         unit.display_name += " " + random.choice(titles.get(base_name, titles["GENERIC_TITLES"]))
-        
+
 
 
 def oliphaunt_advancement(oli):

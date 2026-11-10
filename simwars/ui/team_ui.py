@@ -23,7 +23,7 @@ from collections import Counter
 import random
 import colorsys
 import textwrap
-from simwars.sounds.sound_manager import buy_unit, creature_keys, play_gondor, play_hobbit
+from simwars.sounds.sound_manager import buy_unit, creature_keys, play_hobbit
 
 
 def emphasize(color, amount=0.15, saturation=0.2):
@@ -118,12 +118,12 @@ def team_ui(
             "HaradrimMumakil": "#bdb1a0",  # sun-bleached tan
         }
         FACTION_COLORS["Bombadil"] = random.choice(["#FFD700", "#FFEA00", "#00D2FF", "#FF3D00"])
-        
+
         FADED_FACTION_COLORS = {
             k: emphasize(v, amount=0.1, saturation=0)
             for k, v in FACTION_COLORS.items()
         }
-        
+
         FACTION_COLORS = {
             k: emphasize(v, amount=0.2, saturation=0.1)
             for k, v in FACTION_COLORS.items()
@@ -210,7 +210,7 @@ def team_ui(
     def format_abilities(abilities):
         if not abilities:
             return "None"
-        
+
         parts = [f"{ability} {smart_round(level)}" for ability, level in abilities.items()]
 
         # group into chunks of 2
@@ -630,7 +630,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                     )
                 with Vertical(id="middle_panel"):
                     yield RichLog(id="stats_panel", markup=True, wrap=True, auto_scroll=False)
-                    
+
                     with Horizontal(id="values"):
                         with Vertical():
                             yield Label("Total Value")
@@ -966,7 +966,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 self.query_one("#buy_input", Input).clear()
 
 
-    
+
     if not new_try:
 
         hi = Team_Pick(tot_value=tot_value, current_team=current_team)

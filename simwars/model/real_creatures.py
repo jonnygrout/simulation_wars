@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 if __name__ != "__main__":
     from simwars.paths import DATA_DIR
 import sys
@@ -55,17 +54,16 @@ def inherit(creature: str, data: dict[str, dict]) -> dict:
     cre = {}
     for x in inher:
         cre |= x
-    
+
     return cre
 
 
 def tier2_maker(cre_dict: dict[str, dict]) -> list:
     tier2 = set()
     for x in cre_dict:
-        if cre_dict[x]["final"] is True and cre_dict[x]["aainherits"]:
-            tier2.add(cre_dict[x]["aainherits"])
-    tier2.discard("HaradrimMumakil")
-    tier2.discard("Bombadil")
+        inherits_from = cre_dict[x].get("aainherits", None)
+        if cre_dict[x]["final"] is True and inherits_from and inherits_from.get("aainherits", None)!="Secret":
+            tier2.add(inherits_from)
     return sorted(tier2)
 
 
@@ -94,7 +92,6 @@ final_creatures_list = [x for x in cre_dict if cre_dict[x]["final"] is True]
 final_creatures_list.remove("Monster")
 tier2 = tier2_maker(cre_dict)
 units_by_faction = {tier: [x for x in cre_dict if cre_dict[x]["aainherits"] == tier] for tier in tier2}
-tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
 
 
 
@@ -110,6 +107,15 @@ for tier in tier1:
         units_by_faction[tier] = get_lowest_descendants(tier)
 if __name__ == "__main__":
     print(tier2)
+
+# Places you need to add a teir 2 creature: access_dict.json, names.json, below, team_ui line 120
+
+# Places where exceptions are made for secret units (tom bombadil, mumukail baby, ...)
+# player_team line 20
+# team_ui line 586, 997
+# monster.py line 424
+# levels.py line 78, 172
+
 
 tier2_descriptions =  {
     "BlackBeast": (

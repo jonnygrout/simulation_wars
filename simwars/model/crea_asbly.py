@@ -1,5 +1,5 @@
 from simwars.combat import battlesim
-from simwars.model.real_creatures import cre_dict, tier2, inherit, tier1, final_creatures_list
+from simwars.model.real_creatures import cre_dict, tier2, inherit, final_creatures_list
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.combat.battle_stats import stats
@@ -181,7 +181,7 @@ def battlesetup(
                         print("team 2 won!")
                         stats(team2, team2f, rond, 2, 2, team2fh, team1f) if not extended_stats else stats(team2, team2f, rond, 2, 2, team2fh, team1f, True)
                         team1 = set()
-            
+
                     update_team(team1)
                     update_team(team2)
             return team1, team2
@@ -261,10 +261,10 @@ def battlesetup(
                 else:
                     fri_team.remove(fingolfin)
                     input(f"{enemy.display_name} has beated Fingolfin in single combat! Wow.")
-                
 
 
-    
+
+
 
 
     team1, team2 = battle(lambda x: battlesim.simulate_battle(

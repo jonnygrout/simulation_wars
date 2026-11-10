@@ -3,7 +3,7 @@ import random
 from simwars.model.monster import Monster
 from simwars.model.real_creatures import inherit, cre_dict, HEROES_LONG
 from simwars.paths import SOUND_DIR
-from simwars.sounds.sound_manager import play_file, current_file
+from simwars.sounds.sound_manager import play_file
 
 def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> set[Monster]:
     for x in cre_num:
@@ -321,7 +321,7 @@ def add_event(round_logs, rond, text):
     round_logs[rond].append(text)
 
 def random_event(team1, team2):
-        
+
     # 0.03% chance
     if random.random() < 0.003 and any(unit.inherits == "MountainDwarf" for unit in team1.units):
         accendant_dwarf = random.choice([unit for unit in team1.units if unit.inherits == "MountainDwarf"])

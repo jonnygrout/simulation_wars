@@ -2,7 +2,6 @@ from tests.balancer import balance
 from simwars.model.crea_asbly import crereturn
 import random
 import statistics
-from simwars.model.real_creatures import cre_dict
 
 def level_unit(unit, target_level, num_unit=1):
     """
@@ -33,7 +32,7 @@ def test_creature(creature, number=3, print_text=True):
     return final_value
 
 def test_levels(cre_name, levels:range=range(1, 6), number=3, incremental_print=True, end_print=True):
-    level_values = {x: 0 for x in levels}
+    level_values = dict.fromkeys(levels, 0)
     for level in levels:
         creature = crereturn(cre_name, 0)
         level_unit(creature, level)
@@ -68,9 +67,9 @@ def test_level_type(level_testing_population:list, level_testing_range:range=ran
     for x in range(number_tested):
         try:
             subject = random.choice(level_testing_population)
-            creature_level_values[subject] = {x: 0 for x in level_testing_range}
+            creature_level_values[subject] = dict.fromkeys(level_testing_range, 0)
             values, gains, perc_gains = test_levels(subject, levels=level_testing_range, number=number_iterations, incremental_print=incremental_print, end_print=end_print_unit)
-        except KeyboardInterrupt as k:
+        except KeyboardInterrupt:
             del creature_level_values[subject]
             break
         for level in values:
@@ -147,6 +146,7 @@ DAMAGING_LEVEL_GAINS = {
 }
 tough = ['Bandobras', 'BlackGuard', 'BlackNumenoreanChampion', 'BlackNumenoreanDreadKnight', 'Boromir', 'Imrahil', 'SwanKnight', 'GondorianCaptain', 'GondorianSpear', 'GondorianSword', 'GondorianShield', 'NumenoreanChampion', 'NumenoreanShield', 'NumenoreanSword', 'GreatEagle', 'Durin', 'Dain', 'KhazadHearthguard', 'MountainDwarfChampion', 'MountainDwarfCaptain', 'IronHillsPikeman', 'MountainDwarfChariot', 'MountainDwarfIronbreaker', 'MountainDwarfDreadnought', 'MountainDwarfAxe', 'MountainDwarfWarHorner', 'MountainDwarfShield', 'HouseOfTheHammer', 'Glorfindel', 'Elrond', 'HighElfSentinel', 'Huorn', 'Shelob', 'GoblinCaveBurrower', 'GoblinSword', 'MordorOrcCaptain', 'MordorOrcChampion', 'MordorOrcSpear', 'MordorOrcSword', 'UrukHaiShield', 'UrukHaiCaptain', 'UrukHaiChampion', 'UrukHaiVanguard', 'UrukHaiSpear', 'UrukHaiSword', 'RhunShield', 'HaradrimMumakil', 'EasterlingKataphrakt', 'HaradrimSpear', 'HaradrimSword', 'Mumakil_baby', 'Gandalf', 'MorgulKnight', 'Helm', 'RoyalGuard']
 damaging = ['TookSword', 'Ar-Pharazon', 'BlackNumenoreanAxe', 'BlackNumenoreanCaptain', 'BlackNumenoreanSword', 'Tuor', 'Turin', 'Aragorn', 'Elendil', 'DunedainChampion', 'DunedainSword', 'Isildur', 'GondorianCitadelGuard', 'NumenoreanCaptain', 'NumenoreanCavalry', 'NumenoreanSpear','WolfoftheNorth', 'WactcherOfTheWaters', 'Beorn', 'Thorin', 'VolcanoDwarfCaptain', 'VolcanoDwarfChampion', 'VolcanoDwarfDemolisher', 'VolcanoDwarfBroadsword', 'Rog', 'HouseOfTheFountain', 'Ecthelion', 'HouseOfTheWing', 'Fingolfin', 'NoldorBlademaster', 'Gil-galad', 'Elrohir', 'HighElfCaptain', 'HighElfChampion', 'HighElfCavalry', 'HighElfSpear', 'HighElfBladeDancer', 'HighElfSwords', 'Thranduil', 'WoodElfSwords', 'GiantSpider', 'Werewolf', 'Azog', 'GoblinCaptain', 'Gothmog', 'MordorOrcWarg', 'MorannonOrc', 'MordorOrcDrummer', 'UrukHaiWarg', 'UrukHaiBerserker', 'RhunAxe', 'RhunCrossbow', 'CorsairReaver', 'HaradrimSerpentGuard', 'HaradrimStandardBearer', 'HaradrimChampion', 'Eorl', 'RohirrimCaptain', 'OathboundRider', 'Rohirrim', 'WestfoldMilitia']
+crowd_control = ['Meteor', 'TrollKing', 'OlogHai', 'MountainTroll', 'CaveTroll', 'HillTroll', 'TrollSoulCrusher', 'Fangorn', 'Ent', 'Balrog', 'DragonOfTheNorth', 'ColdDrake', 'FellBeast', 'GoblinFanatic', 'Grond', 'MouthOfSauron', 'Witch-King', 'NazgulMounted', 'Nazgul', 'MorgulStalker', 'MorgulKingSlayer', 'RohirrimChampion']
 def calculate_level_value(base_value, level):
     """Calculate a unit's value at a given level from its Level 1 value."""
     if level < 1 or level > 20:
@@ -159,15 +159,15 @@ def calculate_level_value(base_value, level):
         gains = TOUGH_LEVEL_GAINS[current_level]
 
         total_gain = (
-            0.9 * value * gains["percent"]
-            + 0.1 * gains["flat"]
+            0.95 * value * gains["percent"]
+            + 0.05 * gains["flat"]
         )
 
         value = round(value + total_gain)
 
     return value
 
-_use, creature_level_values = test_level_type(damaging, range(1, 21), number_tested=25, end_print_unit=True, number_iterations=3)
+_use, creature_level_values = test_level_type(crowd_control, range(1, 21), number_tested=25, end_print_unit=True, number_iterations=3)
 # all_perc_off = []
 # for creature, values in creature_level_values.items():
 #     perc_off_total = []

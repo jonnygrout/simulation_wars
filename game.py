@@ -9,7 +9,6 @@ from simwars.paths import DATA_DIR, SOUND_DIR
 from simwars.sounds.sound_manager import background, play_file
 from simwars.campaign.items import region_items
 import random
-import json
 
 with open(DATA_DIR / "factions/generic_faction_perc.json") as cre_file:
     perc_dict = json.load(cre_file)
@@ -71,7 +70,7 @@ def encounter_scouts(region_name, region_id, stage, team):
 
 def campaign():
     team = PlayerTeam("campaign")
-    
+
     for region_id, region_name in region_order:
         print(f"\n=== Entering {region_name} ===")
         try:
