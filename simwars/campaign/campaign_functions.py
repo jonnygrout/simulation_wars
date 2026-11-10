@@ -901,6 +901,8 @@ def scout(team):
             print("You do not have enough gold to scout that.")
 
 def units_scout(team):
+    if len(team.units) < 5:
+        return None
     scout_number = make_number(input("How many scouting parties would you like to deploy? (0-3) "))
     if scout_number == 0 or len(team.units) < scout_number*2:
         return None

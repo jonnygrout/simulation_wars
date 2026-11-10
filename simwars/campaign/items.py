@@ -149,6 +149,7 @@ def shadowfax_buff_army(team):
             unit.accuracy += 1
             unit.stat_changes["shadowfax"]["power"] += 2
             unit.power += 1
+    team.scouting_bonus += 0.15
 
 
 
@@ -164,7 +165,7 @@ def gurthang_buff_user(user):
     if user.top_inherits == "Westron Man":
         level += 1.5
     user.add_ability("Turin_Blacksword", level)
-    user.add_ability("execute", 1.5)
+    user.add_ability("execute", 2)
 
 
 
@@ -252,6 +253,7 @@ def dragon_helm_buff_army(team):
             unit.stat_changes["The Dragon-helm of Dor-lomin"]["armor"] += 1
             unit.armor += 1
     team.ambushing += random.randint(0, 2)
+    team.scouting_bonus += 0.15
 
 
 

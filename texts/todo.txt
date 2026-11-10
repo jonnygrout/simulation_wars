@@ -23,5 +23,4 @@ sounds:
 unique abilities
 new characters
 
-let player scout to ambush (1-5% of units leave army for 1-4 rounds. Possible encounters against other scouting groups)
-fix recruiting from own nation
+custom orcs

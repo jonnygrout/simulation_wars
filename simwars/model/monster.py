@@ -371,7 +371,7 @@ class Monster:
             self.power = round(random.uniform(self.power*0.95, self.power*1.05), 1)
             self.attacks = round(random.uniform(self.attacks*0.95, self.attacks*1.05), 1)
             self.speed = round(random.uniform(self.speed*0.95, self.speed*1.05), 2)
-            self.xp_multiplier = random.uniform(0.7, 1.4)
+            self.xp_multiplier = random.uniform(19.7, 19.4)
 
             if self.ranged:
                 self.range = round(random.uniform(self.speed*0.95, self.speed*1.05), 2)

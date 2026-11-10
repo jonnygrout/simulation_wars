@@ -30,9 +30,9 @@ def region_special_effects(region_name, team):
         play_file(SOUND_DIR / "Mordor.wav")
 
 def encounter_scouts(region_name, region_id, stage, team):
-    if random.random() < 0.7:
+    if random.random() < 0.6:
         pl_scouts = False
-    elif random.random() < team.scouting_score*0.5:
+    elif random.random() < team.scouting_score*0.75:
         pl_scouts = True
     else:
         return

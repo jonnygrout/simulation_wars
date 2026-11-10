@@ -186,8 +186,9 @@ class PlayerTeam:
 # Stage functions
 
     def start_stage(self, region_number:int):
-        if random.random() < len(self.scout_groups)*(1 if len(self.scout_groups[0]) < 10 else 2)*0.1*self.scouting_bonus:
-            self.ambushing += 1
+        if self.scout_groups:
+            if random.random() < len(self.scout_groups)*(1 if len(self.scout_groups[0]) < 10 else 2)*0.08*self.scouting_bonus:
+                self.ambushing += 1
         for item in self.team_items:
             for unit in self.units:
                 unit.delete_bonus_change(item)
@@ -199,7 +200,7 @@ class PlayerTeam:
         if rest == "pause":
             pause_background()
         self.resting = rest == "y"
-        self.surprised = False if not self.resting and not self.ambushing else random.random() < 0.3
+        self.surprised = False if not self.resting or self.ambushing else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
 
         self.update_tier_access()
@@ -456,7 +457,8 @@ class PlayerTeam:
         unit_names = [x.id for x in self.units]
 
         if all(elf in unit_names for elf in ["Elladan", "Elrohir"]):
-            self.ambushing += 2
+            self.ambushing += 1
+            self.scouting_bonus += 0.1
             input("You have combined Elladan and Elrohir, who will scout for you the dangerous roads ahead.")
 
         if (len([True for z in self.units if "Mumakil" in z.name]) >= 2

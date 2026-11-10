@@ -52,33 +52,35 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
 
         with Horizontal():
 
-            with Vertical():
-
+            with Vertical(id="abilities-panel"):
                 yield Label("Abilities")
 
                 yield SelectionList(
-                *[
-                    (
-                        f"{ability.replace('_', ' '):20} Cost {cost:<5} Lv {smart_round(self.unit_abilities_levels.get(ability, 0))}",
-                        ability,
-                        False,
-                    )
-                    for ability, cost in sorted(self.ability_values.items())
-                ],
-                id="abilities",
-            )
+                    *[
+                        (
+                            f"{ability.replace('_', ' '):20} Cost {cost:<5} Lv {smart_round(self.unit_abilities_levels.get(ability, 0))}",
+                            ability,
+                            False,
+                        )
+                        for ability, cost in sorted(self.ability_values.items())
+                    ],
+                    id="abilities",
+                )
 
-            with Vertical():
+            with Vertical(id="details-panel"):
                 yield Label(f"Choose Abilities for {self.unit_name}", id="name")
 
-                yield Label("Reachable Synergies", classes="tier2")
-                yield Static(id="synergies")
+                with Vertical(id="synergies-panel"):
+                    yield Label("Reachable Synergies", classes="tier2")
+                    yield Static(id="synergies")
 
-                yield Label("Current Abilities", classes="tier2")
-                yield Static(id="current_abilities")
+                with Vertical(id="current-panel"):
+                    yield Label("Current Abilities", classes="tier2")
+                    yield Static(id="current_abilities")
 
-                yield Label("Abilities with Most Synergies", classes="tier2")
-                yield RichLog(id="most_synergies")
+                with Vertical(id="most-panel"):
+                    yield Label("Abilities with Most Synergies", classes="tier2")
+                    yield RichLog(id="most_synergies")
 
         yield Checkbox("Make default", id="default")
 
