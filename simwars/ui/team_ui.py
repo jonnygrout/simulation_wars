@@ -680,16 +680,18 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
 
             if self.search_open:
                 panel.remove_class("hidden")
+                self.run_search(True)
             else:
                 panel.add_class("hidden")
 
-        def run_search(self):
+        def run_search(self, place_value=False):
 
             stat_widget = self.query_one("#search_stat", Select)
             input_widget = self.query_one("#search_input", Input)
             table = self.query_one("#search_results", DataTable)
 
-            input_widget.value = self.rem.value
+            if place_value:
+                input_widget.value = self.rem.value
 
             stat = stat_widget.value
 
