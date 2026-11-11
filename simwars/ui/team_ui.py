@@ -247,60 +247,94 @@ def team_ui(
 
         return cur
 
-    def format_abilities(unit):
-        abilities = unit.abilities
-        if not abilities:
-            return Text("None", style="dim")
-
-        def colorer(ability, level):
+    def format_abilities(units):
+        def get_category(ability):
+            try:
+                return next(catagory for catagory, matching in ability_categories.items() if ability in matching)
+            except StopIteration:
+                return "other"
+            
+        def colorer(ability, level, unit, dim=False):
             colors = {
                 "offensive": "#F68181",
                 "defensive": "#81B7EE",
                 "affector": "#DD88DD",
                 "control":"#84C888",
             }
-            try:
-                category = next(catagory for catagory, matching in ability_categories.items() if ability in matching)
-            except StopIteration:
-                category = None
+            category = get_category(ability)
             color = colors.get(category, "#FFFFFF")
             if unit.key in ability:
                 color = get_faction_color(unit.inherits, tier2=True)
             if level >= 3:
                 color = emphasize(color, amount=0.3)
+            if dim:
+                color = emphasize(color, -0.15, -0.2)
             return color
 
-
-        result = Text()
         def sort_abilities(abili_level):
             categories = {"offensive": 4,"defensive": 3,"affector": 2,"control":1,"other":0}
-            try:
-                category = next(catagory for catagory, matching in ability_categories.items() if abili_level[0] in matching)
-            except StopIteration:
-                category = "other"
+            category = get_category(abili_level[0])
             points = categories[category]*100
             points += abili_level[1]
             return points
-        parts = sorted(list(abilities.items()), key=sort_abilities, reverse=True)
+
+        
+        if len(units) == 1:
+            unit = units[0]
+            abilities = unit.abilities
+            if not abilities:
+                return Text("None", style="dim")
+            result = Text()
+            parts = sorted(list(abilities.items()), key=sort_abilities, reverse=True)
+
+            for i in range(0, len(parts), 2):
+                line = Text()
+
+                for j, (ability, level) in enumerate(parts[i:i + 2]):
+                    if j > 0:
+                        line.append(", ")
+
+                    line.append(
+                        f"{ability.replace(f"{unit.id}_", "").replace("_", " ").title()} {smart_round(level)}",
+                        style=colorer(ability, level, unit)
+                    )
+
+                result.append(line)
+
+                if i + 2 < len(parts):
+                    result.append("\n")
+
+            return result
 
 
-        for i in range(0, len(parts), 2):
+
+        ability_data = {}
+        for u in units:
+            for ability, level in u.abilities.items():
+                if ability not in ability_data:
+                    ability_data[ability] = {"count": 0, "total_level": 0}
+                ability_data[ability]["count"] += 1
+                ability_data[ability]["total_level"] += smart_round(level)
+
+        if not ability_data:
+            return Text("None", style="dim")
+        
+        result = Text()
+        ability_lines = []
+
+        # sort by most common
+        sorted_abilities = sorted(
+            ability_data.items(), key=lambda x: (x[1]["count"], sort_abilities((x[0], x[1]["total_level"] / x[1]["count"]))),
+            reverse=True)
+
+        for ability, data in sorted_abilities:
             line = Text()
-
-            for j, (ability, level) in enumerate(parts[i:i + 2]):
-                if j > 0:
-                    line.append(", ")
-
-                line.append(
-                    f"{ability.replace(f"{unit.id}_", "").replace("_", " ").title()} {smart_round(level)}",
-                    style=colorer(ability, level)
-                )
-
+            avg_level = data["total_level"] / data["count"]
+            line.append(
+                        f"{ability.replace(f"{units[0].id}_", "").replace("_", " ").title()}",
+                        style=colorer(ability, avg_level, units[0]))
+            line.append(f" (Units: {data['count']}, Lv: {avg_level:.1f})\n", style=colorer(ability, avg_level, units[0], dim=True))
             result.append(line)
-
-            if i + 2 < len(parts):
-                result.append("\n")
-
         return result
 
     def remove_cretures(cre, team, cur):
@@ -366,12 +400,12 @@ def team_ui(
                 panel.write(make_stat_bar("Power", m.power, 50))
                 panel.write(make_stat_bar("Accuracy", m.accuracy, 18))
                 panel.write(make_stat_bar("Attacks", m.attacks, 8))
-                panel.write(f"""{checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")} {checker(m.tags, "Tags")}
+                panel.write(f"""{checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")}
 Ranged: {m.ranged} {checker(m.range, "Range")}
 Damage Type: {m.damage_type}
 
 Abilities: """)
-                panel.write(format_abilities(m))
+                panel.write(format_abilities([m]))
 
 
         CSS_PATH = "team.tcss"
@@ -522,26 +556,16 @@ Abilities: """)
             # stores:
             # "fear": {"count": 7, "total_level": 11}
             ability_data = {}
-
             for u in units:
-                raw = getattr(u, "abilities", {}) or {}
+                for ability, level in u.abilities.items():
+                    ability = ability.replace(f"{u.id}", "").replace("_", " ").title()
 
-                # new dict format support
-                if isinstance(raw, dict):
-                    for ability, level in raw.items():
-                        if any(True for word in u.name.split() if word in ability):
-                            ability = ability.replace(f"{u.id}", "").replace("_", " ")
-                        ability = str(ability)
+                    if ability not in ability_data:
+                        ability_data[ability] = {"count": 0, "total_level": 0}
 
-                        if ability not in ability_data:
-                            ability_data[ability] = {"count": 0, "total_level": 0}
+                    ability_data[ability]["count"] += 1
+                    ability_data[ability]["total_level"] += smart_round(level)
 
-                        ability_data[ability]["count"] += 1
-                        ability_data[ability]["total_level"] += smart_round(level)
-
-            # -----------------------------------
-            # Build ability text
-            # -----------------------------------
 
             if ability_data:
                 ability_lines = []
@@ -586,15 +610,14 @@ Abilities: """)
             panel.write(make_stat_bar("Accuracy", avg("accuracy"), 150))
             panel.write(make_stat_bar("Power", avg("power"), 150))
             panel.write(make_stat_bar("Attacks", avg("attacks"), 150))
-            panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")} {checker(units[0].tags, "Tags")}
+            panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
 Ranged: {units[0].ranged}
 Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
 {"Avg " if count > 1 else ""}Level: {avg("level"):.1f}""")
             panel.write(make_stat_bar("XP", avg("xp"), avg("xp_to_next")))
-            panel.write(f"""Abilities:
-{abilities_str}
-        """)
+            panel.write(f"Abilities:")
+            panel.write(format_abilities(units))
 
         def on_unmount(self):
             if not hasattr(self, "_result"):

@@ -7,7 +7,7 @@ from simwars.ui.team_ui import team_ui
 
 # print(final_creatures_list)
 random.seed(9)
-team1 = teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2)
+team1 = teamadd(set(), {'VolcanoDwarfDemolisher': 100, "Aragorn": 1}, pc=2)
 team2 = teamadd(set(), {'IronHillsPikeman': 100}, pc=2)
 team_ui(500000000, current_team=team1, new_try=False)
 
