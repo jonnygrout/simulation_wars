@@ -302,24 +302,19 @@ def balance(creatures:list, not_creatures:list=None, save=True, full_base=None, 
 
 
     updated = copy.deepcopy(raw_base)
-    # try:
-    if True:
-        results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print, specific_unit=specific_unit)
-        # -------------------------------
-        # SAVE RESULTS TO JSON
-        # -------------------------------
+    results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print, specific_unit=specific_unit)
+    # -------------------------------
+    # SAVE RESULTS TO JSON
+    # -------------------------------
 
-        if not no_print:
-            r = print("Ready to update file? ")
+    if not no_print:
+        r = print("Ready to update file? ")
 
 
-        for unit, value in results.items():
-            if unit in updated:
-                updated[unit]["value"] = int(value)
+    for unit, value in results.items():
+        if unit in updated:
+            updated[unit]["value"] = int(value)
 
-    # except Exception as e:
-    #     input(e)
-    #     pass
 
     if save:
 

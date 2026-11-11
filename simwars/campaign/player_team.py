@@ -74,6 +74,7 @@ class PlayerTeam:
 
     team_items:list
     location_changes = {}
+    team_value:int = 0
 
 
 # Init functions
@@ -199,6 +200,7 @@ class PlayerTeam:
         self.resting = rest == "y"
         self.surprised = False if not self.resting or self.ambushing else random.random() < 0.3
         self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
+        self.update_team_value()
 
         self.update_tier_access()
 
@@ -213,6 +215,7 @@ class PlayerTeam:
         if random.random() < 0.7:
             self.random_event()
         self.invested *= 1.3
+        self.update_team_value()
 
 
 # Region functions
@@ -427,6 +430,11 @@ class PlayerTeam:
 
     def update_team_stats(self):
         self.total_team_kills += 0
+
+    def update_team_value(self):
+        all_units = self.units
+        all_units.update(x for group in self.scout_groups for x in group)
+        self.team_value = sum(x.level_value for x in all_units)
 
     def store_team(self):
         team_dict = [x.to_dict() for x in self.units]

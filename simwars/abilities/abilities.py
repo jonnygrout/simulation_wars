@@ -68,13 +68,15 @@ def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, on_h
     target.health -= damage
     if target.health <= 0:
         attacker.kills += 1
+        if target.level_value > 2500:
+            attacker.his_stats["imp_kil"].append(target.display_name)
         if targeting_attackers:
             team_stuff = (ctx.friendly_dead, ctx.friendly_front, ctx.friendly_team)
         else:
             team_stuff = (ctx.enemy_dead, ctx.enemy_front, ctx.enemy_team)
         team_stuff[0].add(target)
         team_stuff[1].discard(target)
-        team_stuff[2].remove(target)
+        team_stuff[2].discard(target)
 
         if trigger_kill_abilities:
             if targeting_attackers:

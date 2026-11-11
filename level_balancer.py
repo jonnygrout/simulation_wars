@@ -23,9 +23,11 @@ def test_creature(creature, number=3, print_text=True):
         use_creature = creature.copy(1, copy_exact=True)[0]
         value = balance([], save=False, specific_unit=use_creature, no_print=True)
         try:
-            values.append(value[creature.name])
-        except KeyError:
-            ...
+            values.append(value[creature.key])
+        except KeyError as e:
+            print(creature.name)
+            print(values)
+            raise e
     final_value = round(sum(values)/len(values), 2)
     if print_text:
         print(f"Lvl {creature.level} {creature.name}: {final_value}")

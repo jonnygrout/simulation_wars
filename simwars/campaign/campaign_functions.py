@@ -87,10 +87,15 @@ def battle(stage_func, fight_dict, team):
         # run battle
         team.units, remaining_enemy, team.gold, _trash = stage_func(team.units)
 
-    while remaining_enemy:
+    if remaining_enemy:
         input("You have failed, try again.")
+        team.gold = round(team.team_value/2)
         result = stage_func(team.units)
         team.units, remaining_enemy, team.gold, _trash = result
+
+    if remaining_enemy:
+        input("You lost.")
+        
 
     # reward
 

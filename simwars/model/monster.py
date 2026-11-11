@@ -348,6 +348,8 @@ class Monster:
     tier: str = ""
     initiative: float = 0.0
     assassinated: int = 0
+    battle_start_health: int = 0
+    his_stats: defaultdict = field(default_factory=int)
 
 
     # derived stats
@@ -369,7 +371,7 @@ class Monster:
             self.power = round(random.uniform(self.power*0.95, self.power*1.05), 1)
             self.attacks = round(random.uniform(self.attacks*0.95, self.attacks*1.05), 1)
             self.speed = round(random.uniform(self.speed*0.95, self.speed*1.05), 2)
-            self.xp_multiplier = random.uniform(19.7, 19.4)
+            self.xp_multiplier = random.uniform(0.8, 1.3)
 
             if self.ranged:
                 self.range = round(random.uniform(self.speed*0.95, self.speed*1.05), 2)
@@ -412,6 +414,7 @@ class Monster:
         self.ability_mul_changes = make_stat_block(default=one)
         self.stat_changes = make_stat_block()
         self.stat_mul_changes = make_stat_block(default=one)
+        self.his_stats = {"tot_dam_don":0, "tot_dam_rec":0, "tot_fig":0, "bat_his": [], "imp_kil": []}
 
         if self.ranged and self.range == 0:
             self.range = 2
@@ -493,6 +496,8 @@ class Monster:
 
 # Reset section
     def reset_battle_round(self):
+        if self.battle_start_health == 0:
+            self.battle_start_health = round(self.health)
         self.attack_counter = round(self.attacks)
         self.has_attacked = 0
         self.attack_ratio = 0
@@ -512,6 +517,9 @@ class Monster:
         return stat
 
     def reset_battle_stat_changes(self, regain, complete=False):
+        self.his_stats["tot_dam_don"] += self.battle_damage
+        self.his_stats["tot_dam_rec"] += self.battle_start_health-self.health
+        self.his_stats["tot_fig"] += 1
         self.armor = self.reset_battle_stat(self.max_armor, "armor")
         self.power = self.reset_battle_stat(self.max_power, "power")
         self.accuracy = self.reset_battle_stat(self.max_accuracy, "accuracy")
@@ -528,6 +536,7 @@ class Monster:
         self.rounds_on_front = 0
         self.towards_ranged = 0
         self.initiative = 0
+        self.battle_start_health = 0
         if complete:
             self.reincarnated = False
 

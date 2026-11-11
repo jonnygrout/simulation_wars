@@ -62,7 +62,7 @@ def tier2_maker(cre_dict: dict[str, dict]) -> list:
     tier2 = set()
     for x in cre_dict:
         inherits_from = cre_dict[x].get("aainherits", None)
-        if cre_dict[x]["final"] is True and inherits_from and inherits_from.get("aainherits", None)!="Secret":
+        if cre_dict[x]["final"] is True and inherits_from and cre_dict.get(inherits_from).get("aainherits", None)!="Secret":
             tier2.add(inherits_from)
     return sorted(tier2)
 
