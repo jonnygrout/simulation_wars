@@ -2,6 +2,8 @@ from simwars.model.crea_asbly import teamadd
 import random
 import simwars.abilities.unit_abilities as u_abilities
 import types
+from simwars.model.crea_asbly import battlesetup
+from simwars.ui.team_ui import team_ui
 
 # print(final_creatures_list)
 random.seed(9)
@@ -10,19 +12,7 @@ team2 = teamadd(set(), {'IronHillsPikeman': 100}, pc=2)
 
 # print(tier2)
 
-functions = [
-    name
-    for name, obj in u_abilities.__dict__.items()
-    if isinstance(obj, types.FunctionType)
-]
-print([
-    name
-    for name, obj in u_abilities.__dict__.items()
-    if isinstance(obj, types.FunctionType)
-])
-# team1, _trash = team_ui(50000000, current_team=team1, new_try=False, audio_level=1)
-
-# battlesetup(team1, 0, team2, 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
+battlesetup(team1, 500000000, team2, 500000000, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, army_bonuses=True, audio_level=2)
 # input("again?")
 # battlesetup(teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2), 0, teamadd(set(), {'IronHillsPikeman': 100}, pc=2), 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
 

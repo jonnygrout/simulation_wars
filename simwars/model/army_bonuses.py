@@ -4,6 +4,8 @@ from simwars.model.monster import Monster
 from dataclasses import dataclass
 from simwars.paths import DATA_DIR
 import json
+from collections import defaultdict
+
 
 with open(DATA_DIR / "army_formations.json") as cre_file:
     ARMY_BONUSES = json.load(cre_file)
@@ -71,21 +73,31 @@ class FormationChoice:
     max_blocks: int = 0
     preview: list[Monster] | None = None
 
+
 def available_formations(remaining: set[Monster]):
+
     available = []
+
+    # Build the tag index ONCE
+    tag_index = defaultdict(set)
+
+    for unit in remaining:
+        for tag in unit.tags:
+            tag_index[tag].add(unit)
 
     for name in ARMY_BONUSES:
 
         temp_remaining = set(remaining)
 
-        formation = FormationChoice(
-            name=name,
-            max_blocks=0,
-            preview=None
-        )
+        formation = FormationChoice(name=name)
 
         while True:
-            formation_units = build_formation(temp_remaining, name)
+
+            formation_units = build_formation(
+                temp_remaining,
+                name,
+                tag_index
+            )
 
             if formation_units is None:
                 break
@@ -95,131 +107,109 @@ def available_formations(remaining: set[Monster]):
             if formation.preview is None:
                 formation.preview = formation_units
 
-            temp_remaining -= set(formation_units)
+            temp_remaining.difference_update(formation_units)
 
-        if formation.max_blocks > 0:
+        if formation.max_blocks:
             available.append(formation)
 
     return available
 
 
-def build_formation(remaining: set[Monster], formation_name: str):
+
+def build_formation(remaining: set[Monster], formation_name: str, tag_index=None):
     """
-    Returns a list of units forming ONE formation, or None if impossible.
-    Uses backtracking so units with multiple tags are assigned optimally.
+    Find one valid formation using bipartite matching.
+
+    Each unit can fulfil only ONE requirement.
+    Units with multiple tags can fulfil whichever requirement
+    needs them most.
     """
 
-    requirements = list(ARMY_BONUSES[formation_name]["requirements"].items())
-    faction_requirements = ARMY_BONUSES[formation_name].get("faction_requirements", {})
-    if isinstance(faction_requirements, str):
-        if not any(x.inherits == faction_requirements for x in remaining):
+    bonus = ARMY_BONUSES[formation_name]
+    requirements = bonus["requirements"]
+    faction_requirements = bonus.get("faction_requirements", {})
+
+    units = list(remaining)
+
+    # --------------------------------
+    # Build candidate lists only once
+    # --------------------------------
+
+    candidates = {}
+
+    for tag, needed in requirements.items():
+
+        if isinstance(faction_requirements, dict):
+            allowed = faction_requirements.get(tag)
+        else:
+            allowed = faction_requirements
+
+        if isinstance(allowed, str):
+            allowed = {allowed}
+        else:
+            allowed = set(allowed or ())
+
+        pool = tag_index[tag] & remaining if tag_index is not None else units
+
+        valid = [
+            unit for unit in pool
+            if (
+                not allowed
+                or unit.inherits in allowed
+                or unit.top_inherits in allowed
+            )
+        ]
+
+        if len(valid) < needed:
             return None
 
-    # Work on the hardest requirements first (fewest candidates).
-    requirements.sort(
-        key=lambda req: sum(req[0] in u.tags for u in remaining)
-    )
+        candidates[tag] = valid
 
-    remaining = list(remaining)
-    return search(requirements, remaining, [], ARMY_BONUSES[formation_name].get("faction_requirements", {}))
+    # --------------------------------
+    # Expand requirements into slots
+    # --------------------------------
 
-def search(requirements, available_units, chosen, faction_requirements):
+    slots = [
+        tag
+        for tag, needed in requirements.items()
+        for _ in range(needed)
+    ]
 
-    # Finished every requirement
-    if not requirements:
-        return chosen
+    # Hardest requirements first
+    slots.sort(key=lambda tag: len(candidates[tag]))
 
-    # Solve the hardest requirement first.
-    # Priority = smallest (available - needed)
-    requirements = sorted(
-        requirements,
-        key=lambda req: (
-            sum(req[0] in u.tags for u in available_units) - req[1],
-            sum(req[0] in u.tags for u in available_units),
-        )
-    )
+    # --------------------------------
+    # Bipartite matching
+    # --------------------------------
 
-    tag, needed = requirements[0]
-    remaining_requirements = requirements[1:]
+    matched = {}
 
-    if isinstance(faction_requirements, dict):
-        allowed_factions = faction_requirements.get(tag)
-    else:
-        allowed_factions = faction_requirements
+    def assign(slot, seen):
 
-    if isinstance(allowed_factions, str):
-        allowed_factions = {allowed_factions}
-    elif allowed_factions is None:
-        allowed_factions = set()
-    else:
-        allowed_factions = set(allowed_factions)
+        tag = slots[slot]
 
-    remaining_tags = {tag for tag, _ in requirements}
+        for unit in candidates[tag]:
 
-    def flexibility(unit):
-        return sum(tag in unit.tags for tag in remaining_tags)
+            if unit in seen:
+                continue
 
-    candidates = sorted(
-        (
-            u for u in available_units
-            if tag in u.tags
-            and (
-                not allowed_factions
-                or u.inherits in allowed_factions
-                or u.top_inherits in allowed_factions
-            )
-        ),
-        key=lambda u: flexibility(u),
-    )
+            seen.add(unit)
 
-    candidates.sort(
-    key=lambda u: (
-        sum(tag in u.tags for tag in remaining_tags),
-        len(u.tags)
-    )
-)
+            previous = matched.get(unit)
 
-    if len(candidates) < needed:
-        return None
+            if previous is None or assign(previous, seen):
 
-    def choose(start, picked):
+                matched[unit] = slot
+                return True
 
-        if len(picked) == needed:
+        return False
 
-            new_available = [
-                u for u in available_units
-                if u not in picked
-            ]
+    for slot in range(len(slots)):
 
-            if not can_finish(
-                remaining_requirements,
-                new_available,
-                faction_requirements
-            ):
-                return None
-
-            result = search(
-                remaining_requirements,
-                new_available,
-                chosen + picked,
-                faction_requirements
-            )
-
-            if result is not None:
-                return result
-
+        if not assign(slot, set()):
             return None
 
-        for i in range(start, len(candidates)):
-
-            result = choose(i + 1, picked + [candidates[i]])
-
-            if result is not None:
-                return result
-
-        return None
-
-    return choose(0, [])
+    return list(matched)
 
 
 def apply_formation(formation, formation_name):

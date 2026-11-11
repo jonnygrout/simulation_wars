@@ -272,7 +272,7 @@ def level_crowd_control_melee(unit, print_t):
     if unit.level % 7 == 0:
         unit.attacks += 1
 
-    if unit.level % 5 == 1:
+    if unit.level % 4 == 1:
         unit.accuracy += 1
 
     if print_t:

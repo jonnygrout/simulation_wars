@@ -156,11 +156,12 @@ def buy_unit(unit, short=False, sleep=False):
     for x in range(5):
         if x == 0:
             t_path = f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}.wav"
-        t_path = f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}-0{x}.wav"
+        else:
+            t_path = f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}-0{x}.wav"
         sound = Path(SOUND_DIR / t_path)
         if not sound.exists():
             if x == 0:
-                t_path = f"on_buy/{"#" if not (short and unit not in tier2) else ""}{unit}.wav"
+                t_path = f"on_buy/{"#" if "#" not in t_path else ""}{unit}.wav"
                 sound = Path(SOUND_DIR / t_path)
                 if not sound.exists():
                     break

@@ -146,6 +146,28 @@ DAMAGING_LEVEL_GAINS = {
     19: {"percent": 0.8500, "flat": 588.0},
     20: {"percent": 0.9500, "flat": 898.0},
 }
+
+CROWD_CONTROL_LEVEL_GAINS = {
+    2:  {"percent": 0.123544, "flat": 777.429},
+    3:  {"percent": 0.219591, "flat": 1151.286},
+    4:  {"percent": 0.048970, "flat": 692.000},
+    5:  {"percent": 0.090767, "flat": 878.857},
+    6:  {"percent": 0.404819, "flat": 1546.286},
+    7:  {"percent": 0.061759, "flat": 1065.429},
+    8:  {"percent": 0.103488, "flat": 529.143},
+    9:  {"percent": 0.254084, "flat": 2224.000},
+    10: {"percent": 0.069842, "flat": 321.714},
+    11: {"percent": 0.223731, "flat": 1986.000},
+    12: {"percent": 0.258097, "flat": 3384.857},
+    13: {"percent": 0.114485, "flat": 1128.571},
+    14: {"percent": 0.044626, "flat": 1303.714},
+    15: {"percent": 0.213537, "flat": 4242.571},
+    16: {"percent": 0.160355, "flat": 2751.286},
+    17: {"percent": 0.025647, "flat": 604.000},
+    18: {"percent": 0.122361, "flat": 3791.143},
+    19: {"percent": 0.042445, "flat": 1240.571},
+    20: {"percent": 0.051831, "flat": 1808.286},
+}
 tough = ['Bandobras', 'BlackGuard', 'BlackNumenoreanChampion', 'BlackNumenoreanDreadKnight', 'Boromir', 'Imrahil', 'SwanKnight', 'GondorianCaptain', 'GondorianSpear', 'GondorianSword', 'GondorianShield', 'NumenoreanChampion', 'NumenoreanShield', 'NumenoreanSword', 'GreatEagle', 'Durin', 'Dain', 'KhazadHearthguard', 'MountainDwarfChampion', 'MountainDwarfCaptain', 'IronHillsPikeman', 'MountainDwarfChariot', 'MountainDwarfIronbreaker', 'MountainDwarfDreadnought', 'MountainDwarfAxe', 'MountainDwarfWarHorner', 'MountainDwarfShield', 'HouseOfTheHammer', 'Glorfindel', 'Elrond', 'HighElfSentinel', 'Huorn', 'Shelob', 'GoblinCaveBurrower', 'GoblinSword', 'MordorOrcCaptain', 'MordorOrcChampion', 'MordorOrcSpear', 'MordorOrcSword', 'UrukHaiShield', 'UrukHaiCaptain', 'UrukHaiChampion', 'UrukHaiVanguard', 'UrukHaiSpear', 'UrukHaiSword', 'RhunShield', 'HaradrimMumakil', 'EasterlingKataphrakt', 'HaradrimSpear', 'HaradrimSword', 'Mumakil_baby', 'Gandalf', 'MorgulKnight', 'Helm', 'RoyalGuard']
 damaging = ['TookSword', 'Ar-Pharazon', 'BlackNumenoreanAxe', 'BlackNumenoreanCaptain', 'BlackNumenoreanSword', 'Tuor', 'Turin', 'Aragorn', 'Elendil', 'DunedainChampion', 'DunedainSword', 'Isildur', 'GondorianCitadelGuard', 'NumenoreanCaptain', 'NumenoreanCavalry', 'NumenoreanSpear','WolfoftheNorth', 'WactcherOfTheWaters', 'Beorn', 'Thorin', 'VolcanoDwarfCaptain', 'VolcanoDwarfChampion', 'VolcanoDwarfDemolisher', 'VolcanoDwarfBroadsword', 'Rog', 'HouseOfTheFountain', 'Ecthelion', 'HouseOfTheWing', 'Fingolfin', 'NoldorBlademaster', 'Gil-galad', 'Elrohir', 'HighElfCaptain', 'HighElfChampion', 'HighElfCavalry', 'HighElfSpear', 'HighElfBladeDancer', 'HighElfSwords', 'Thranduil', 'WoodElfSwords', 'GiantSpider', 'Werewolf', 'Azog', 'GoblinCaptain', 'Gothmog', 'MordorOrcWarg', 'MorannonOrc', 'MordorOrcDrummer', 'UrukHaiWarg', 'UrukHaiBerserker', 'RhunAxe', 'RhunCrossbow', 'CorsairReaver', 'HaradrimSerpentGuard', 'HaradrimStandardBearer', 'HaradrimChampion', 'Eorl', 'RohirrimCaptain', 'OathboundRider', 'Rohirrim', 'WestfoldMilitia']
 crowd_control = ['Meteor', 'TrollKing', 'OlogHai', 'MountainTroll', 'CaveTroll', 'HillTroll', 'TrollSoulCrusher', 'Fangorn', 'Ent', 'Balrog', 'DragonOfTheNorth', 'ColdDrake', 'FellBeast', 'GoblinFanatic', 'Grond', 'MouthOfSauron', 'Witch-King', 'NazgulMounted', 'Nazgul', 'MorgulStalker', 'MorgulKingSlayer', 'RohirrimChampion']
@@ -169,7 +191,7 @@ def calculate_level_value(base_value, level):
 
     return value
 
-_use, creature_level_values = test_level_type(crowd_control, range(1, 21), number_tested=25, end_print_unit=True, number_iterations=3)
+_use, creature_level_values = test_level_type(crowd_control, range(1, 21), number_tested=15, end_print_unit=True, number_iterations=2)
 # all_perc_off = []
 # for creature, values in creature_level_values.items():
 #     perc_off_total = []
