@@ -29,6 +29,7 @@ from textual.widgets import ProgressBar, Label
 from textual.containers import Horizontal
 from rich.progress_bar import ProgressBar
 from rich.text import Text
+from simwars.data.abilities_powerfulness import ability_categories
 
 
 
@@ -91,6 +92,10 @@ def checker(attribute, name):
 from rich.table import Table
 from rich.progress_bar import ProgressBar
 from rich.text import Text
+from rich.panel import Panel
+from rich.columns import Columns
+from rich.text import Text
+from rich import box
 
 def make_stat_bar(name, value, maximum, width=15):
     bar = ProgressBar(
@@ -104,14 +109,14 @@ def make_stat_bar(name, value, maximum, width=15):
     )
 
     result = Table.grid(padding=(0, 1))
-    result.add_column(width=9)
+    result.add_column(width=8)
     result.add_column(width=width)
     result.add_column(justify="right")
 
     result.add_row(
         Text(name),
         bar,
-        Text(f"{value:g}")
+        Text(f"{round(value, 1):g}")
     )
 
     return result
@@ -242,16 +247,61 @@ def team_ui(
 
         return cur
 
-    def format_abilities(abilities):
+    def format_abilities(unit):
+        abilities = unit.abilities
         if not abilities:
-            return "None"
+            return Text("None", style="dim")
 
-        parts = [f"{ability} {smart_round(level)}" for ability, level in abilities.items()]
+        def colorer(ability, level):
+            colors = {
+                "offensive": "#F68181",
+                "defensive": "#81B7EE",
+                "affector": "#DD88DD",
+                "control":"#84C888",
+            }
+            try:
+                category = next(catagory for catagory, matching in ability_categories.items() if ability in matching)
+            except StopIteration:
+                category = None
+            color = colors.get(category, "#FFFFFF")
+            if unit.key in ability:
+                color = get_faction_color(unit.inherits, tier2=True)
+            if level >= 3:
+                color = emphasize(color, amount=0.3)
+            return color
 
-        # group into chunks of 2
-        lines = [", ".join(parts[i : i + 2]) for i in range(0, len(parts), 2)]
 
-        return "\n".join(lines)
+        result = Text()
+        def sort_abilities(abili_level):
+            categories = {"offensive": 4,"defensive": 3,"affector": 2,"control":1,"other":0}
+            try:
+                category = next(catagory for catagory, matching in ability_categories.items() if abili_level[0] in matching)
+            except StopIteration:
+                category = "other"
+            points = categories[category]*100
+            points += abili_level[1]
+            return points
+        parts = sorted(list(abilities.items()), key=sort_abilities, reverse=True)
+
+
+        for i in range(0, len(parts), 2):
+            line = Text()
+
+            for j, (ability, level) in enumerate(parts[i:i + 2]):
+                if j > 0:
+                    line.append(", ")
+
+                line.append(
+                    f"{ability.replace(f"{unit.id}_", "").replace("_", " ").title()} {smart_round(level)}",
+                    style=colorer(ability, level)
+                )
+
+            result.append(line)
+
+            if i + 2 < len(parts):
+                result.append("\n")
+
+        return result
 
     def remove_cretures(cre, team, cur):
         cur -= team[cre] * round(cre_dict[cre]["value"], -1)
@@ -309,7 +359,6 @@ def team_ui(
                 except KeyError:
                     panel.write("No Stats")
 
-                abilities = format_abilities({name.replace(f"{m.id}_", "").replace("_", " "): level for name, level in m.abilities.items()})
                 panel.write(f"Name: {m.display_name}")
                 panel.write(make_stat_bar("Value", m.value, 500000))
                 panel.write(make_stat_bar("Health", m.health, 150))
@@ -321,8 +370,8 @@ def team_ui(
 Ranged: {m.ranged} {checker(m.range, "Range")}
 Damage Type: {m.damage_type}
 
-Abilities: {abilities}
-""")
+Abilities: """)
+                panel.write(format_abilities(m))
 
 
         CSS_PATH = "team.tcss"
@@ -537,16 +586,13 @@ Abilities: {abilities}
             panel.write(make_stat_bar("Accuracy", avg("accuracy"), 150))
             panel.write(make_stat_bar("Power", avg("power"), 150))
             panel.write(make_stat_bar("Attacks", avg("attacks"), 150))
-            panel.write(f"""{averager_and_differencer("armor")}
-{averager_and_differencer("power")}
-{averager_and_differencer("accuracy")}
-{averager_and_differencer("attacks")} {checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")} {checker(units[0].tags, "Tags")}
+            panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")} {checker(units[0].tags, "Tags")}
 Ranged: {units[0].ranged}
 Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
-{"Avg " if count > 1 else ""}Level: {avg("level"):.1f} {"" if avg("xp") <= 0 else f"({round((avg("xp")/avg("xp_to_next"))*100, 1)}% to next lvl)"}
-
-    Abilities:
+{"Avg " if count > 1 else ""}Level: {avg("level"):.1f}""")
+            panel.write(make_stat_bar("XP", avg("xp"), avg("xp_to_next")))
+            panel.write(f"""Abilities:
 {abilities_str}
         """)
 

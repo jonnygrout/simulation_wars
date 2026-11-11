@@ -47,9 +47,9 @@ def blank(ctx:CombatContext):
 def blank(ctx:CombatContext):
     unit, blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
 
-@on_hit("Aragorn_anduril")
-def Aragorn_anduril(ctx:CombatContext):
-    aragorn, target, anduril_level = setup_ability(ctx, "Aragorn_anduril")
+@on_hit("Aragorn_Anduril")
+def Aragorn_Anduril(ctx:CombatContext):
+    aragorn, target, anduril_level = setup_ability(ctx, "Aragorn_Anduril")
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += anduril_level
         if random.random() < 0.5 and "anduril" not in current_file.name:

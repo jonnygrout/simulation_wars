@@ -299,7 +299,7 @@ def anduril_buff_user(user):
     user.max_power *= 1.20
     user.add_ability("banner", 1)
     user.add_ability("duelist", 1)
-    user.add_ability("Aragorn_anduril", random.randint(1, 3))
+    user.add_ability("Aragorn_Anduril", random.randint(1, 3))
 
 def anduril_buff_army(team):
     for unit in team.units:

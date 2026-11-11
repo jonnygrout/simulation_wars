@@ -44,3 +44,60 @@ ability_values =  {
   "heal_elite": 35
 }
 # formula: round(("raw value" + 19.8) * 0.675, 1)
+ability_categories = {
+    "offensive": [
+        "assassinate",
+        "burn",
+        "berserk",
+        "chain_attack",
+        "cleave",
+        "crit",
+        "double_strike",
+        "execute",
+        "explode",
+        "headhunter",
+        "hunter",
+        "pierce",
+        "poison",
+        "revenge",
+        "shock-charge",
+        "soul_harvest",
+        "splash",
+        "thorns",
+        "charge",
+        "duelist",
+    ],
+
+    "defensive": [
+        "block",
+        "deflect",
+        "dodge",
+        "fortify",
+        "lifesteal",
+        "regenerate",
+        "reincarnate",
+        "unyielding",
+        "fear",
+        "disengage",
+        "focus",
+    ],
+
+    "affector": [
+        "stun",
+        "cripple",
+        "armor_break",
+        "slow",
+        "spread"
+    ],
+
+    "control": [
+        "shieldwall",
+        "banner",
+        "dread",
+        "formation_break",
+        "heal_army",
+        "heal_elite",
+        "terror",
+        "warcry",
+    ],
+}
