@@ -191,3 +191,24 @@ Notification {
 
 .faction-haradrim { color: #ffcc66; }
 .faction-nazgul { color: #888888; }
+
+#stat_bars {
+    height: auto;
+    width: 100%;
+    padding: 1;
+}
+
+.stat_row {
+    height: 1;
+    width: 100%;
+}
+
+.stat_name {
+    width: 12;
+}
+
+.stat_row ProgressBar {
+    width: 1fr;
+    height: 1;
+    padding: 0;
+}

@@ -12,7 +12,7 @@ team2 = teamadd(set(), {'IronHillsPikeman': 100}, pc=2)
 
 # print(tier2)
 
-battlesetup(team1, 500000000, team2, 500000000, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, army_bonuses=True, audio_level=2)
+battlesetup(team1, 500000000, team2, 0, narration=True, pause=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, army_bonuses=True, audio_level=2)
 # input("again?")
 # battlesetup(teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2), 0, teamadd(set(), {'IronHillsPikeman': 100}, pc=2), 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
 

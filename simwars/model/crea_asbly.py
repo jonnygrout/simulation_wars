@@ -239,7 +239,10 @@ def battlesetup(
         set_formations_ui(team1)
 
     if pause:
-        input("press enter to start battle")
+        try:
+            input("press enter to start battle")
+        except KeyboardInterrupt as k:
+            exit()
 
     if any("Fingolfin" in x.id for x in team1|team2) and narration:
         fingolfins1 = [x for x in team1 if x.id == "Fingolfin"]

@@ -15,7 +15,8 @@ from textual.widgets import (
     Digits,
     Label,
     RichLog,
-    Select,)
+    Select,
+    Static)
 from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions, final_creatures_list
 from simwars.model.monster import Monster, ab_name
 from rich.text import Text
@@ -24,6 +25,12 @@ import random
 import colorsys
 import textwrap
 from simwars.sounds.sound_manager import buy_unit, creature_keys, play_hobbit
+from textual.widgets import ProgressBar, Label
+from textual.containers import Horizontal
+from rich.progress_bar import ProgressBar
+from rich.text import Text
+
+
 
 
 def emphasize(color, amount=0.15, saturation=0.2):
@@ -80,6 +87,34 @@ def checker(attribute, name):
         return (f"\n{name}: " + ", ".join(attribute)) if attribute else ""
     else:
         return f"\n{name}: " + str(attribute) if attribute else ""
+
+from rich.table import Table
+from rich.progress_bar import ProgressBar
+from rich.text import Text
+
+def make_stat_bar(name, value, maximum, width=15):
+    bar = ProgressBar(
+        total=maximum,
+        completed=min(value, maximum),
+        width=width,
+        animation_time=0.2,
+
+        complete_style="green",
+        finished_style="green",
+    )
+
+    result = Table.grid(padding=(0, 1))
+    result.add_column(width=9)
+    result.add_column(width=width)
+    result.add_column(justify="right")
+
+    result.add_row(
+        Text(name),
+        bar,
+        Text(f"{value:g}")
+    )
+
+    return result
 
 def team_ui(
     tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None, only_affordable=False, randomized_stats=True, give_titles=False, audio_level=0
@@ -237,6 +272,7 @@ def team_ui(
         return groups
 
     class Team_Pick(App):
+        
         def get_full_team(self):
             result = self.base_team.copy()
             for k, v in self.purchased_team.items():
@@ -259,7 +295,7 @@ def team_ui(
         def get_units(self, key):
             return [u for u in self.all_units if u.key == key]
 
-        def stats(self, title, kind="shop"):
+        def stats(self, title, panel, kind="shop"):
             if title == "Troops":
                 return "No Stats"
 
@@ -271,70 +307,23 @@ def team_ui(
                 try:
                     m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=0)
                 except KeyError:
-                    return "No Stats"
+                    panel.write("No Stats")
 
                 abilities = format_abilities({name.replace(f"{m.id}_", "").replace("_", " "): level for name, level in m.abilities.items()})
-
-                return f"""Name: {m.display_name}
-Value: {m.value}
-Health: {m.health}
-Armor: {m.armor}
-Power: {m.power}
-Accuracy: {m.accuracy}
-Attacks: {m.attacks} {checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")} {checker(m.tags, "Tags")}
+                panel.write(f"Name: {m.display_name}")
+                panel.write(make_stat_bar("Value", m.value, 500000))
+                panel.write(make_stat_bar("Health", m.health, 150))
+                panel.write(make_stat_bar("Armor", m.armor, 20))
+                panel.write(make_stat_bar("Power", m.power, 50))
+                panel.write(make_stat_bar("Accuracy", m.accuracy, 18))
+                panel.write(make_stat_bar("Attacks", m.attacks, 8))
+                panel.write(f"""{checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")} {checker(m.tags, "Tags")}
 Ranged: {m.ranged} {checker(m.range, "Range")}
 Damage Type: {m.damage_type}
 
 Abilities: {abilities}
-"""
-# Offensive Score: {round((m.power/6)*(m.accuracy/4)*(m.attacks), 1)}
-# Defensive Score: {round((m.health/11)*(m.accuracy/9.5)*(1.2 if any(x for x in ["stab", "slash", "smash"] if x in m.resist) else 1)*(0.7 if any(x for x in ["stab", "slash", "smash"] if x in m.weak_to) else 1), 1)}
-# """
+""")
 
-            # -------------------------
-            # OWNED VIEW (instances)
-            # -------------------------
-            units = self.get_units(title)
-            if not units:
-                return "No Stats"
-
-            # format displayed abilities
-            ability_data = Counter()
-            level_sum = {}
-
-            for u in units:
-                raw = getattr(u, "abilities", {}) or {}
-                for ability, level in raw.items():
-                    ability_data[ability] += 1
-                    level_sum[ability] = level_sum.get(ability, 0) + smart_round(level)
-
-            ability_lines = []
-
-            for ability in ability_data:
-                avg_level = level_sum[ability] / ability_data[ability]
-                ability = ability.replace(units[0].id, "").replace("_", " ")
-                ability_lines.append(
-                    f"{ability} (Units: {ability_data[ability]}, Lv: {avg_level:.1f})"
-                )
-
-            abilities = "\n".join(ability_lines) if ability_lines else "None"
-            sample = units[0]
-            return f"""Name: {sample.display_name}
-{"Former Name: " + sample.base_name if sample.name != sample.base_name else ""}
-Value: {sample.value}
-Health: {sample.health}
-Armor: {sample.armor}
-Damage: {sample.power}
-Accuracy: {sample.accuracy}
-Attacks: {sample.attacks} {checker(sample.weak_to, "Weak To")} {checker(sample.resist, "Resistant To")} {checker(sample.tags, "Tags")}
-Ranged: {sample.ranged} {checker(sample.range, "Range")}
-Damage Type: {sample.damage_type}
-
-Level: {sample.level} ({sample.xp_to_next()/sample.xp} to next lvl)
-Kills: {sample.kills}
-
-Abilities: {abilities}
-"""
 
         CSS_PATH = "team.tcss"
         selected = "None"
@@ -466,7 +455,7 @@ Abilities: {abilities}
             # optionally auto-submit:
             self.sub(Input.Submitted(input=inp, value=str(max_units), validation_result=None))
 
-        def group_stats(self, units):
+        def group_stats(self, units, panel):
             if not units:
                 return "No Units"
 
@@ -538,11 +527,17 @@ Abilities: {abilities}
                     perc_gained = round(more / reg.get(att) * 100, 1)
                     perc_gained = "+"+str(perc_gained)+"%" if perc_gained >= 0 else str(perc_gained)+"%"
                     return perc_gained
-            def averager_and_differencer(stat:str):
+            def averager_and_differencer(stat:str, only_value=False):
+                if only_value:
+                    return
                 return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
-            return f"""{f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}
-{averager_and_differencer("health")}
-{averager_and_differencer("armor")}
+            panel.write(f"""{f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}""")
+            panel.write(make_stat_bar("Health", avg("health"), 150))
+            panel.write(make_stat_bar("Armor", avg("armor"), 150))
+            panel.write(make_stat_bar("Accuracy", avg("accuracy"), 150))
+            panel.write(make_stat_bar("Power", avg("power"), 150))
+            panel.write(make_stat_bar("Attacks", avg("attacks"), 150))
+            panel.write(f"""{averager_and_differencer("armor")}
 {averager_and_differencer("power")}
 {averager_and_differencer("accuracy")}
 {averager_and_differencer("attacks")} {checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")} {checker(units[0].tags, "Tags")}
@@ -553,7 +548,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
 
     Abilities:
 {abilities_str}
-        """
+        """)
 
         def on_unmount(self):
             if not hasattr(self, "_result"):
@@ -723,7 +718,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
 
             matches.sort(key=lambda x: x[0])
 
-            best = matches[:5]
+            best = matches[:10]
 
             table.clear()
 
@@ -792,7 +787,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
 
             panel = self.query_one("#stats_panel", RichLog)
             panel.clear()
-            panel.write(self.group_stats(units))
+            self.group_stats(units, panel)
 
             color = get_faction_color(units[0].key)
             panel.border_title = f"{len(units)} {plural(units[0].display_name) if len(units) > 1 else units[0].display_name}"
@@ -903,7 +898,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 self.buy_mode = True
                 self.selected_shop_unit = value
                 panel.clear()
-                panel.write(self.stats(value, kind="shop"))
+                panel.write(self.stats(value, panel=panel, kind="shop"))
 
                 color = get_faction_color(value)
                 panel.border_title = cre_dict[value].get("display_name", cre_dict[value]["name"])
@@ -912,7 +907,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 panel.styles.border_right = ("heavy", color)
                 panel.styles.border_top = ("heavy", color)
                 panel.styles.border_bottom = ("heavy", color)
-
+                
                 self.call_after_refresh(panel.scroll_home, animate=False)
                 inp = self.query_one("#buy_input", Input)
                 inp.clear()
@@ -924,7 +919,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 units = grouped.get(value, [])
 
                 panel.clear()
-                panel.write(self.group_stats(units))
+                self.group_stats(units, panel)
 
                 if units:
                     color = get_faction_color(units[0].key)
