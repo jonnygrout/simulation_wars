@@ -39,8 +39,8 @@ def emphasize(color, amount=0.15, saturation=0.2):
 
     h, s, v = colorsys.rgb_to_hsv(r/255, g/255, b/255)
 
-    s = min(1.0, s * (1 + saturation * amount))
-    v = min(1.0, v * (1 + amount))
+    s = max(0.0, min(1.0, s * (1 + saturation * amount)))
+    v = max(0.0, min(1.0, v * (1 + amount)))
 
     r, g, b = colorsys.hsv_to_rgb(h, s, v)
 
@@ -97,15 +97,15 @@ from rich.columns import Columns
 from rich.text import Text
 from rich import box
 
-def make_stat_bar(name, value, maximum, width=15):
+def make_stat_bar(name, value, maximum, color, width=15):
     bar = ProgressBar(
         total=maximum,
         completed=min(value, maximum),
         width=width,
         animation_time=0.2,
 
-        complete_style="green",
-        finished_style="green",
+        complete_style=color,
+        finished_style=emphasize(color, 0.25, 0.2),
     )
 
     result = Table.grid(padding=(0, 1))
@@ -394,15 +394,14 @@ def team_ui(
                     panel.write("No Stats")
 
                 panel.write(f"Name: {m.display_name}")
-                panel.write(make_stat_bar("Value", m.value, 500000))
-                panel.write(make_stat_bar("Health", m.health, 150))
-                panel.write(make_stat_bar("Armor", m.armor, 20))
-                panel.write(make_stat_bar("Power", m.power, 50))
-                panel.write(make_stat_bar("Accuracy", m.accuracy, 18))
-                panel.write(make_stat_bar("Attacks", m.attacks, 8))
+                panel.write(make_stat_bar("Value", m.value, 500000, "#B88A27"))
+                panel.write(make_stat_bar("Health", m.health, 150, "#A83238"))
+                panel.write(make_stat_bar("Armor", m.armor, 20, "#386F9B"))
+                panel.write(make_stat_bar("Power", m.power, 50, "#75439D"))
+                panel.write(make_stat_bar("Accuracy", m.accuracy, 18, "#328267"))
+                panel.write(make_stat_bar("Attacks", m.attacks, 8, "#B85B28"))
                 panel.write(f"""{checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")}
 Ranged: {m.ranged} {checker(m.range, "Range")}
-Damage Type: {m.damage_type}
 
 Abilities: """)
                 panel.write(format_abilities([m]))
@@ -549,46 +548,6 @@ Abilities: """)
             def avg(attr):
                 return sum(get_value(u, attr) for u in units) / count
 
-            # -----------------------------------
-            # Ability collection
-            # -----------------------------------
-
-            # stores:
-            # "fear": {"count": 7, "total_level": 11}
-            ability_data = {}
-            for u in units:
-                for ability, level in u.abilities.items():
-                    ability = ability.replace(f"{u.id}", "").replace("_", " ").title()
-
-                    if ability not in ability_data:
-                        ability_data[ability] = {"count": 0, "total_level": 0}
-
-                    ability_data[ability]["count"] += 1
-                    ability_data[ability]["total_level"] += smart_round(level)
-
-
-            if ability_data:
-                ability_lines = []
-
-                # sort by most common
-                sorted_abilities = sorted(
-                    ability_data.items(), key=lambda x: (-x[1]["count"], x[0])
-                )
-
-                for ability, data in sorted_abilities:
-                    ability = ability.replace(f"{units[0].id}", "").replace("_", " ")
-                    avg_level = data["total_level"] / data["count"]
-                    if len(units) == 1:
-                        ability_lines.append(f"{ability} {avg_level:.1f}")
-
-                    else:
-                        ability_lines.append(f"{ability} (Units: {data['count']}, Lv: {avg_level:.1f})")
-
-                abilities_str = "\n".join(ability_lines)
-
-            else:
-                abilities_str = "None"
-
             regular = next(
             (x for x in cre_dict if cre_dict[x]["name"] == units[0].base_name),
             None
@@ -605,17 +564,18 @@ Abilities: """)
                     return
                 return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
             panel.write(f"""{f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}""")
-            panel.write(make_stat_bar("Health", avg("health"), 150))
-            panel.write(make_stat_bar("Armor", avg("armor"), 150))
-            panel.write(make_stat_bar("Accuracy", avg("accuracy"), 150))
-            panel.write(make_stat_bar("Power", avg("power"), 150))
-            panel.write(make_stat_bar("Attacks", avg("attacks"), 150))
+            panel.write(make_stat_bar("Value", avg("value"), 500000, "#B88A27"))
+            panel.write(make_stat_bar("Health", avg("health"), 150, "#A83238"))
+            panel.write(make_stat_bar("Armor", avg("armor"), 20, "#386F9B"))
+            panel.write(make_stat_bar("Power", avg("power"), 50, "#75439D"))
+            panel.write(make_stat_bar("Accuracy", avg("accuracy"), 18, "#328267"))
+            panel.write(make_stat_bar("Attacks", avg("attacks"), 8, "#B85B28"))
             panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
 Ranged: {units[0].ranged}
-Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
+{"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
 {"Avg " if count > 1 else ""}Level: {avg("level"):.1f}""")
-            panel.write(make_stat_bar("XP", avg("xp"), avg("xp_to_next")))
+            panel.write(make_stat_bar("XP", avg("xp"), avg("xp_to_next"), "#627DF6"))
             panel.write(f"Abilities:")
             panel.write(format_abilities(units))
 
@@ -967,7 +927,7 @@ Damage Type: {units[0].damage_type} {"\nItems: "+", ".join(sorted({x.item for x 
                 self.buy_mode = True
                 self.selected_shop_unit = value
                 panel.clear()
-                panel.write(self.stats(value, panel=panel, kind="shop"))
+                self.stats(value, panel=panel, kind="shop")
 
                 color = get_faction_color(value)
                 panel.border_title = cre_dict[value].get("display_name", cre_dict[value]["name"])

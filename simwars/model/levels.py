@@ -377,6 +377,7 @@ def level_assassin_ranged(unit, print_t):
     if unit.level % 5 == 0:
         unit.max_health += max(round(unit.max_health * 0.03), 1)
         unit.health = unit.max_health
+        unit.range += 1
 
     if unit.level % 6 == 0:
         unit.armor += 1
