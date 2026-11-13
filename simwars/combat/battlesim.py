@@ -98,6 +98,7 @@ def start_turn(
         cdamage = damage_set[1]
         damage_type = damage_set[2]
         if duration > 0:
+            cdamage = max(attacker.abilities.get(f"resist_{damage_type}", 0), 0.3)
             attacker.health -= damage(None, attacker, cdamage, damage_type)
             if attacker.health <= 0:
                 if attacker in ateam.units:
@@ -168,7 +169,7 @@ def check_dead(team: TeamState, guy=None) -> None:
     #     input("BROKEN!")
     for x in team.frontline:
         if x.health <= 0:
-            input(
+            print(
                f"Dead on frontline: {x.display_name}, Health: {x.health}, Marked dead: {x in team.dead}, In units: {x in team.units}"
             )
             team.units.discard(x)

@@ -456,6 +456,36 @@ def Dain_formation_head(ctx:CombatContext):
         play_file(SOUND_DIR / "abilities/Dain_formation.wav", no_overlap=True)
     add_ability_event(ctx, f"{dain.display_name} fortified his {dain.formation_id[0].replace("_", " ")}.")
 
+@on_turn_start("Azaghal_fortify_formation")
+def Azaghal_fortify_formation(ctx:CombatContext):
+    azaghal, Azaghal_fortify_formation_level = setup_ability(ctx, "Azaghal_fortify_formation", unit=ctx.unit)
+    count = 0
+    if not azaghal.formation_id[1]:
+        return None
+    for unit in ctx.friendly_team:
+        if unit.formation_id[1] == azaghal.formation_id[1]:
+            unit.add_ability("resist_fire", 1.5, True)
+            if random.random() < Azaghal_fortify_formation_level/5:
+                unit.add_ability("shock-charge", 1, True)
+                unit.add_ability("dragon-slayer", 1, True)
+            unit.power += Azaghal_fortify_formation_level*0.7
+    add_ability_event(ctx, f"{azaghal.display_name} fortified his {azaghal.formation_id[0].replace("_", " ")}.")
+
+@on_turn_start("Azaghal_dwarf_king")
+def Azaghal_dwarf_king(ctx:CombatContext):
+    Azaghal, Azaghal_dwarf_king_level = setup_ability(ctx, "Azaghal_dwarf_king", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Azaghal_dwarf_king_level*2:
+            break
+        if unit.inherits == "MountainDwarf":
+            unit.power += 1
+            unit.armor += 1
+            if random.random() < Azaghal_dwarf_king_level/8:
+                unit.add_ability("unyielding", 1, temporary=True)
+            count += 1
+    add_ability_event(ctx, f"{Azaghal.display_name} strengthened {round(Azaghal_dwarf_king_level*3.5)} loyal dwarves.")
+
 @on_turn_start("Hurin_last_stand")
 def Hurin_last_stand(ctx:CombatContext):
     Hurin, Hurin_last_stand_level = setup_ability(ctx, "Hurin_last_stand", unit=ctx.unit)

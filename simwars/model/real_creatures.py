@@ -241,6 +241,7 @@ tier2_descriptions =  {
 }
 
 HEROES_LONG = [
+    "Azaghâl King of Belegost",
     "Saruman",
     "Gandalf",
     "Bard the Bowman",
@@ -277,17 +278,19 @@ HEROES_LONG = [
     "Azog the Defiler",
     "Isildur",
     "Mouth of Sauron",
-    "Elrond Half-elven"
+    "Elrond Half-elven",
+    "Captain Lurtz of Isengard"
 ]
 
 HEROES_SHORT = [
+    "Azaghal"
     "Elrond"
     "Saruman",
     "Gandalf",
     "Bard",
     "Elladan",
     "Elrohir",
-    "Lurtx",
+    "Lurtz",
     "Húrin",
     "Túrin",
     "Tuor",

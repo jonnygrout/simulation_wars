@@ -99,12 +99,13 @@ from rich.columns import Columns
 from rich.text import Text
 from rich import box
 
-def make_stat_bar(name, value, maximum, color, width=18):
+def make_stat_bar(name, value, color, width=18, maximum=False):
     maximums = {"Power": 28, "Armor": 24, "Health": 100, "Value": 291600**0.4, "Attacks": 8, "Accuracy": 16}
     dis_value = value**0.4 if name == "Value" else value
+    maxi = maximum if maximum else maximums[name]
     bar = ProgressBar(
-        total=maximum,
-        completed=min(dis_value, maximums[name]),
+        total=maxi,
+        completed=min(dis_value, maxi),
         width=width,
         animation_time=0.2,
 
@@ -402,12 +403,12 @@ def team_ui(
                 except KeyError:
                     panel.write("No Stats")
 
-                panel.write(make_stat_bar("Value", m.value, 500000, "#B88A27"))
-                panel.write(make_stat_bar("Health", m.health, 150, "#A83238"))
-                panel.write(make_stat_bar("Armor", m.armor, 20, "#386F9B"))
-                panel.write(make_stat_bar("Power", m.power, 50, "#75439D"))
-                panel.write(make_stat_bar("Accuracy", m.accuracy, 18, "#328267"))
-                panel.write(make_stat_bar("Attacks", m.attacks, 8, "#B85B28"))
+                panel.write(make_stat_bar("Value", m.value, "#B88A27"))
+                panel.write(make_stat_bar("Health", m.health, "#A83238"))
+                panel.write(make_stat_bar("Armor", m.armor, "#386F9B"))
+                panel.write(make_stat_bar("Power", m.power, "#75439D"))
+                panel.write(make_stat_bar("Accuracy", m.accuracy, "#328267"))
+                panel.write(make_stat_bar("Attacks", m.attacks, "#B85B28"))
                 panel.write(f"""{checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")}
 Ranged: {m.ranged} {checker(m.range, "Range")}
 
@@ -573,18 +574,18 @@ Abilities: """)
                 return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
             panel.write(Text(units[0].display_name, style=get_faction_color(units[0].inherits, True, tint=2)))
             panel.write(f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else "")
-            panel.write(make_stat_bar("Value", avg("value"), 500000, "#B88A27"))
-            panel.write(make_stat_bar("Health", avg("health"), 150, "#A83238"))
-            panel.write(make_stat_bar("Armor", avg("armor"), 20, "#386F9B"))
-            panel.write(make_stat_bar("Power", avg("power"), 50, "#75439D"))
-            panel.write(make_stat_bar("Accuracy", avg("accuracy"), 18, "#328267"))
-            panel.write(make_stat_bar("Attacks", avg("attacks"), 8, "#B85B28"))
+            panel.write(make_stat_bar("Value", avg("value"), "#B88A27"))
+            panel.write(make_stat_bar("Health", avg("health"), "#A83238"))
+            panel.write(make_stat_bar("Armor", avg("armor"), "#386F9B"))
+            panel.write(make_stat_bar("Power", avg("power"), "#75439D"))
+            panel.write(make_stat_bar("Accuracy", avg("accuracy"), "#328267"))
+            panel.write(make_stat_bar("Attacks", avg("attacks"), "#B85B28"))
             panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
 Ranged: {units[0].ranged}
 {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
 {"Avg " if count > 1 else ""}Level: {avg("level"):.1f}""")
-            panel.write(make_stat_bar("XP", avg("xp"), avg("xp_to_next"), "#627DF6"))
+            panel.write(make_stat_bar("XP", avg("xp"), "#627DF6", maximum = avg("xp_to_next")))
             panel.write(f"Abilities:")
             panel.write(format_abilities(units))
 

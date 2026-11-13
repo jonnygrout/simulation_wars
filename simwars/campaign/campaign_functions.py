@@ -131,6 +131,7 @@ def relic(team, possible_items):
         item = random.choice([x for x in possible_items if x not in team.team_items])
         input(f"You will recive {item}")
         names = {x.name for x in team.units if not x.item}
+        unit = False
         while names:
             unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
             try:

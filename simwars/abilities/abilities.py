@@ -62,7 +62,8 @@ def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, on_h
                     ctx.atk_team,
                     ctx.tar_team,
                     ctx.battle,
-                    in_ability=True
+                    in_ability=True,
+                    is_cleave=ctx.is_cleave
                 )
     attacker.battle_damage += max(min(target.health, damage), 0)
     target.health -= damage
@@ -888,13 +889,13 @@ def cleave(ctx:CombatContext):
 @on_hit("dragon-slayer")
 def dragon_slayer_attack(ctx:CombatContext):
     attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer")
-    if "dragon" in target.name.lower():
+    if any(word in target.name.lower() for word in ["Dragon", "Glaurung"]):
         ctx.value *= 1+dragon_slayer_level/5
 
 @on_hit("defender:dragon-slayer")
 def dragon_slayer_defense(ctx:CombatContext):
     attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer", defender=True)
-    if "dragon" in attacker.name.lower():
+    if any(word in target.name.lower() for word in ["Dragon", "Glaurung"]):
         ctx.value *= 1-dragon_slayer_level/5
 
 @on_attack("orc_hunter")

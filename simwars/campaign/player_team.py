@@ -63,7 +63,7 @@ class PlayerTeam:
     base_keep_elite_ratio=0.93
     region_name="None"
     region_number=0
-    base_keep_chaff_ratio=0.45
+    base_keep_chaff_ratio=0.4
     base_surprised = False
     chokepoint = False
     # 0.6 from alignment, 0.7 from nation, 0.3 from hero, 0.6 for leveled up units, 0.4 for many units, 0.4 for expensive units
@@ -99,7 +99,7 @@ class PlayerTeam:
             self.audio_level = 1
 
         if set_hero:
-            hero_budget = round(40000/(self.difficulty*0.7))
+            hero_budget = round(300000/(self.difficulty*0.7))
             self.units = {self.make_hero(hero_budget)}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3
@@ -283,6 +283,7 @@ class PlayerTeam:
                 item = random.choice([x for x in possible_items if x not in self.team_items])
                 input(f"You will recive {item}")
                 names = {x.name for x in self.units if not x.item}
+                unit = False
                 while names:
                     unit = input(f"Who do you want to recive the item: {", ".join(sorted(names))}? ")
                     try:

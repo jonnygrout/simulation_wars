@@ -84,8 +84,10 @@ class ArmyHallOfFameScreen(Screen):
             if isinstance(value, list):
                 value = "\n".join(str(kill) for kill in value)
 
-            rows.append((unit, round(abs(value))))
-
+            if isinstance(value, int|float):
+                rows.append((unit, round(abs(value))))
+            else:
+                rows.append((unit, value))
         rows.sort(
             key=lambda x: x[1],
             reverse=True

@@ -1337,6 +1337,34 @@
         "damage_type": "smash",
         "final": true
     },
+    "Azaghal": {
+        "aainherits": "VolcanoDwarf",
+        "name": "Azagh\u00e2l King of Belegost",
+        "power": 17,
+        "attacks": 3,
+        "armor": 20,
+        "health": 48,
+        "abilities": {
+            "deflect": 3,
+            "fortify": 2,
+            "crit": 1,
+            "revenge": 1,
+            "unyielding": 2,
+            "berserk": 1,
+            "warcry": 2,
+            "shieldwall": 3,
+            "focus": 1,
+            "disengage": 1,
+            "formation_break": 2,
+            "chain_attack": 2,
+            "shock-charge": 3,
+            "burn": 2.5,
+            "splash": 2
+        },
+        "value": 29620,
+        "accuracy": 11,
+        "final": true
+    },
     "VolcanoDwarfCaptain": {
         "aainherits": "VolcanoDwarf",
         "name": "Volcano Dwarven Captain",
@@ -1630,9 +1658,9 @@
     "Duilin": {
         "aainherits": "Eldar",
         "name": "Duilin Lord of the House of the Swallow",
-        "power": 17,
-        "attacks": 5,
-        "armor": 15,
+        "power": 15,
+        "attacks": 4,
+        "armor": 14,
         "health": 43,
         "range": 6,
         "abilities": {
@@ -1650,7 +1678,7 @@
             "banner": 5,
             "reincarnate": 2
         },
-        "value": 22925,
+        "value": 42925,
         "accuracy": 15,
         "ranged": true,
         "final": true
@@ -1761,9 +1789,9 @@
     "Beleg": {
         "aainherits": "Eldar",
         "name": "Beleg Strongbow",
-        "power": 17,
-        "attacks": 6,
-        "armor": 16,
+        "power": 14,
+        "attacks": 5,
+        "armor": 15,
         "health": 43,
         "abilities": {
             "focus": 2,
@@ -1771,8 +1799,8 @@
             "chain_attack": 3,
             "hunter": 4,
             "pierce": 3,
-            "headhunter": 4,
-            "assassinate": 3,
+            "headhunter": 3,
+            "assassinate": 2,
             "execute": 3,
             "cripple": 2,
             "slow": 2,
@@ -1780,9 +1808,9 @@
             "dread": 3,
             "duelist": 2,
             "disengage": 4,
-            "heal_elite": 3
+            "heal_elite": 2
         },
-        "value": 37835,
+        "value": 57835,
         "accuracy": 16,
         "range": 7,
         "tags": [
@@ -3206,22 +3234,22 @@
     "Saruman": {
         "aainherits": "Wizard",
         "name": "Saruman",
-        "power": 17,
+        "power": 14,
         "attacks": 3,
         "armor": 14,
         "health": 51,
         "range": 3,
         "abilities": {
             "warcry": 2,
-            "assassinate": 3,
+            "assassinate": 1,
             "headhunter": 1,
             "hunter": 2,
             "focus": 2.5,
             "fear": 3,
             "terror": 2,
-            "formation_break": 4,
+            "formation_break": 3,
             "reincarnate": 2,
-            "splash": 4,
+            "splash": 2,
             "dread": 2,
             "chain_attack": 3,
             "banner": 1,
@@ -3229,10 +3257,10 @@
             "slow": 2,
             "cripple": 2,
             "armor_break": 2,
-            "spread": 4,
+            "spread": 3,
             "burn": 2
         },
-        "value": 20253,
+        "value": 40253,
         "accuracy": 15.5,
         "damage_type": "radiant",
         "final": true,
