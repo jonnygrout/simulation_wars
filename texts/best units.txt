@@ -1,0 +1,43 @@
+Baselines: Orc: 90, Man: 100, Troll/Numenoreans: 1000 (all heroes are *100, Lurtz is 2000)
+* Fingolfin: 350000
+* Turin: 280000
+* Hurin: 250000
+* Elendil: 225000
+* Glaurung: 210000
+* Gil-galad: 198584
+* Gandalf: 175000
+* Glorfindel: 167000
+* Witch-King: 158000
+* Durin: 150000
+* Ecthelion: 135000
+* Tuor: 128000
+* Rog: 118000
+* Balrog: 108000
+* Aragorn: 93000
+Saruman: 82000
+-----------------------------
+Beleg: 71000
+Duilin: 65000
+* Ar-Pharazon: 59688
+* Eorl: 48103
+* DragonOfTheNorth: 40107
+* NazgulMounted: 38613
+* Isildur: 35000
+* Helm: 23964
+* Thranduil: 33373
+* Nazgul: 20779
+* MouthOfSauron: 19543
+* Thorin: 22550
+---------------------------
+* Shelob: 13518
+* Legolas: 13556
+* Boromir: 11226
+* Fangorn: 9165
+* Grond: 10409
+* Gothmog: 3290
+* Elrohir/Elladan: 14500
+* Dain: 6812
+* Beorn: 4228
+* Azog: 4309
+* Bard: 2938
+Lurtz: 2000

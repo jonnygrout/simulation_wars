@@ -52,14 +52,14 @@ def Aragorn_Anduril(ctx:CombatContext):
     aragorn, target, anduril_level = setup_ability(ctx, "Aragorn_Anduril")
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += anduril_level
-        if random.random() < 0.5 and "anduril" not in current_file.name:
+        if random.random() < 0.8 and "anduril" not in current_file.name:
             play_file(SOUND_DIR / f"abilities/{random.choice(["anduril", "anduril_goes_to_war"])}.wav", no_overlap=True)
 
 @on_turn_start("Aragorn_stand_westron_men")
 def Aragorn_stand_westron_men(ctx:CombatContext):
     aragorn, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
     called = 0
-    for y in range(round(Aragorn_stand_westron_men_level*1.6)):
+    for y in range(round(Aragorn_stand_westron_men_level*1.3)):
         if len([x for x in ctx.friendly_team if not x.ranged]) > len(ctx.friendly_front):
             ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
             called += 1
@@ -119,12 +119,14 @@ def Eorl_rohan_king(ctx:CombatContext):
     eorl, Eorl_rohan_king_level = setup_ability(ctx, "Eorl_rohan_king", unit=ctx.unit)
     count = 0
     for unit in ctx.friendly_team:
-        if count >= Eorl_rohan_king_level*3.5:
+        if count >= Eorl_rohan_king_level*4:
             break
         if unit.top_inherits == "Eorlingas":
             unit.attack_counter += random.randint(1, max(round(Eorl_rohan_king_level), 2))
             unit.initiative += 0.2
-            if random.random() < Eorl_rohan_king_level/5:
+            if random.random() < Eorl_rohan_king_level/3:
+                if random.random() < 0.5:
+                    unit.add_ability("disengage", 1, temporary=True)
                 unit.add_ability("shock-charge", 2, temporary=True)
             count += 1
     if random.random() < 0.8 and "Eorlingas" not in current_file.name:
@@ -206,6 +208,8 @@ def Gandalf_white_rider(ctx:CombatContext):
         unit.stunned_duration = max(0, unit.stunned_duration - 1)
         unit.health = min(unit.max_health, unit.health + 1)
         unit.attack_counter += 1
+        if random.random() < 0.8:
+            unit.add_ability("banner", 0.5, True)
         count += 1
     if "White_Rider" not in current_file.name:
         play_file(SOUND_DIR / "abilities/White_Rider.wav", no_overlap=True)
@@ -236,11 +240,11 @@ def Gil_galad_high_elf_king(ctx:CombatContext):
     gil_galad, Gil_galad_high_elf_king_level = setup_ability(ctx, "Gil-galad_high_elf_king", unit=ctx.unit)
     count = 0
     for unit in ctx.friendly_team:
-        if count >= Gil_galad_high_elf_king_level*3.5:
+        if count >= Gil_galad_high_elf_king_level*2.5:
             break
         if unit.inherits == "HighElf":
             unit.attack_counter += random.randint(1, max(round(Gil_galad_high_elf_king_level), 2))
-            unit.power += random.randint(1, 2)
+            unit.power += 1
             if random.random() < Gil_galad_high_elf_king_level/20:
                 unit.add_ability("reincarnate", 1, temporary=True)
             count += 1
@@ -298,6 +302,7 @@ def Ar_Pharazon_golden_king(ctx:CombatContext):
             count += 1
     add_ability_event(ctx, f"{ar_pharazon.display_name} encuraged {round(Ar_Pharazon_golden_king_level*3.5)} Black Numenoreans.")
 
+
 @on_kill("Turin_Blacksword")
 def Turin_Blacksword(ctx:CombatContext):
     turin, target, Turin_Blacksword_level = setup_ability(ctx, "Turin_Blacksword")
@@ -305,8 +310,8 @@ def Turin_Blacksword(ctx:CombatContext):
         turin.attacks += 1
     turin.power += Turin_Blacksword_level/10
     turin.accuracy += Turin_Blacksword_level/15
-    if random.random() < Turin_Blacksword_level/10:
-        turin.add_ability("execute", 1, True)
+    if random.random() < Turin_Blacksword_level/8:
+        turin.add_ability("execute", 1, True, True)
     add_ability_event(ctx, f"{turin.display_name} gained power from the Blacksword.")
 
 @on_round_start("Turin_captain_of_the_Gaurwaith")
@@ -368,6 +373,18 @@ def Bandobras_took_king(ctx:CombatContext):
             unit.accuracy += 1
             count += 1
     add_ability_event(ctx, f"{bandobras.display_name} bravely led {round(Bandobras_took_king_level*3.5)} Tooks.")
+
+
+@on_turn_start("Glaurung_Hypnotism")
+def Glaurung_Hypnotism(ctx:CombatContext):
+    Glaurung, Glaurung_Hypnotism_level = setup_ability(ctx, "Glaurung_Hypnotism", unit=ctx.unit)
+    target = sorted(ctx.enemy_front, key= lambda x: x.level_value, reverse= True)[0]
+    resist = target.level_value * 0.00025
+    if random.random() < (Glaurung_Hypnotism_level / 5) - 0.08*(len(str(round(target.level_value)))-3):
+        target.stunned_duration = Glaurung_Hypnotism_level
+        target.add_ability("confusion", Glaurung_Hypnotism_level/3, True)
+    add_ability_event(ctx, f"{Glaurung.display_name} hypnotized {target.display_name} during battle.")
+
 
 @on_hit("Grond_hammer_of_the_underworld")
 def Grond_hammer_of_the_underworld(ctx:CombatContext):
@@ -445,7 +462,7 @@ def Hurin_last_stand(ctx:CombatContext):
     if Hurin.health < round(Hurin.max_health/10):
         Hurin.power += Hurin_last_stand_level
         Hurin.accuracy += 1
-        if random.random() < Hurin_last_stand_level/10:
+        if random.random() < Hurin_last_stand_level/8:
             Hurin.attacks += 1
         Hurin.armor += Hurin_last_stand_level/2
         Hurin.add_ability("deflect", Hurin_last_stand_level/10, True)
@@ -459,6 +476,7 @@ def Hurin_last_stand(ctx:CombatContext):
                 break
             unit.armor += Hurin_last_stand_level/2
             unit.health += 1
+            unit.power += Hurin_last_stand_level/2
             count += 1
         add_ability_event(ctx,f"{Hurin.display_name} fortified {round(Hurin_last_stand_level*3.5)} outnumbered men.",
                 )
@@ -501,8 +519,8 @@ def Witch_King_Intimidation(ctx:CombatContext):
         if affected >= level * 2:
             break
 
-        resist = unit.value * 0.0005
-        if random.random() < (level / 8) - resist:
+        resist = unit.level_value * 0.0004
+        if random.random() < (level / 7) - 0.1*(len(str(round(unit.level_value)))-2):
             unit.power = max(1, unit.power - 1)
             unit.accuracy = max(1, unit.accuracy - 1)
             affected += 1
@@ -595,7 +613,7 @@ def Thranduil_wood_elf_king(ctx:CombatContext):
 
             if random.random() < Thranduil_wood_elf_king_level/7:
                 unit.add_ability("pierce", 1, temporary=True)
-            if random.random() < Thranduil_wood_elf_king_level/10:
+            if random.random() < Thranduil_wood_elf_king_level/7:
                 unit.add_ability("disengage", 1, temporary=True)
 
             count += 1
@@ -623,17 +641,17 @@ def Thranduil_elven_grace(ctx:CombatContext):
     attacker, legolas, Legolas_elven_grace_level = setup_ability(ctx, "Legolas_elven_grace", defender=True)
     ctx.value -= Legolas_elven_grace_level
 
-@on_turn_start("Saruman_voice_of_saruman")
+@on_round_start("Saruman_voice_of_saruman")
 def Saruman_voice_of_saruman(ctx:CombatContext):
     saruman, level = setup_ability(ctx, "Saruman_voice_of_saruman", unit=ctx.unit)
 
 
-    candidates = [u for u in ctx.enemy_front if u.level_value < 700 and u.health > 0 and u not in ctx.enemy_dead]
+    candidates = [u for u in ctx.enemy_front if u.level_value < (5+level)*100 and u.health > 0 and u not in ctx.enemy_dead]
 
     if candidates:
         victim = random.choice(candidates)
 
-        if random.random() < level / 5:
+        if random.random() < level / 6:
             ctx.enemy_front.discard(victim)
             ctx.enemy_team.discard(victim)
             ctx.friendly_front.add(victim)
@@ -657,12 +675,12 @@ def Volcano_erupt(ctx:CombatContext):
 def Balrog_Flame_and_Shadow(ctx:CombatContext):
     balrog, level = setup_ability(ctx, "Balrog_Flame_and_Shadow", unit=ctx.unit)
     shadow_abilities = ["assassinate", "fear", "deflect"]
-    flame_abilities = ["splash", "burn"]
+    flame_abilities = ["splash", "burn", "spread"]
 
     # Initialize
     if not balrog.form:
         balrog.form = "flame"
-        swicth_abilities(balrog, level, flame_abilities, shadow_abilities, (None, "flame"), False, "flame_form")
+        swicth_abilities(balrog, level*1.3, flame_abilities, shadow_abilities, (None, "flame"), False, "flame_form")
         balrog.next_shift = 3
 
     hp = balrog.health / balrog.max_health

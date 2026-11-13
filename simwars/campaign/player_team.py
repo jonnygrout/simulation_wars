@@ -425,7 +425,6 @@ class PlayerTeam:
             for tier, access in self.tier_access.items():
                 access += 0.2 if tier in GOOD+EVIL else 0.3
 
-
 # Saving functions
 
     def update_team_stats(self):

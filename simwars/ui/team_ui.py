@@ -16,7 +16,8 @@ from textual.widgets import (
     Label,
     RichLog,
     Select,
-    Static)
+    Static,
+    Button)
 from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions, final_creatures_list
 from simwars.model.monster import Monster, ab_name
 from rich.text import Text
@@ -30,6 +31,7 @@ from textual.containers import Horizontal
 from rich.progress_bar import ProgressBar
 from rich.text import Text
 from simwars.data.abilities_powerfulness import ability_categories
+from simwars.ui.unit_leaderboard_ui import ArmyHallOfFameScreen
 
 
 
@@ -97,10 +99,12 @@ from rich.columns import Columns
 from rich.text import Text
 from rich import box
 
-def make_stat_bar(name, value, maximum, color, width=15):
+def make_stat_bar(name, value, maximum, color, width=18):
+    maximums = {"Power": 28, "Armor": 24, "Health": 100, "Value": 291600**0.4, "Attacks": 8, "Accuracy": 16}
+    dis_value = value**0.4 if name == "Value" else value
     bar = ProgressBar(
         total=maximum,
-        completed=min(value, maximum),
+        completed=min(dis_value, maximums[name]),
         width=width,
         animation_time=0.2,
 
@@ -121,13 +125,7 @@ def make_stat_bar(name, value, maximum, color, width=15):
 
     return result
 
-def team_ui(
-    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None, only_affordable=False, randomized_stats=True, give_titles=False, audio_level=0
-) -> tuple[set[Monster], int]:
-    if forbidden_units is None:
-        forbidden_units = []
-
-    def get_faction_color(cre_key, tier2=False, tint=1):
+def get_faction_color(cre_key, tier2=False, tint=1):
         tier2 = cre_key if tier2 else get_tier2(cre_key)
 
         # 🎨 Muted palette (not neon, not harsh)
@@ -177,6 +175,23 @@ def team_ui(
 
         return tint_dict[tint].get(tier2, "#aaaaaa")  # fallback neutral
 
+def get_tier2(cre_key):
+    cur = cre_dict.get(cre_key)
+    if cur and cur.get("aainherits"):
+        parent = cur["aainherits"]
+        if parent not in cre_dict:
+            return parent
+        cur = cre_dict[parent]
+    return parent
+
+def team_ui(
+    tot_value: int, tier2: list=tier2, current_team=None, nation="None", only_purchased=False, new_try=True, forbidden_units=None, only_affordable=False, randomized_stats=True, give_titles=False, audio_level=0
+) -> tuple[set[Monster], int]:
+    if forbidden_units is None:
+        forbidden_units = []
+
+    
+
     def teamadd(team: set, cre_num: dict, full_dict=cre_dict, pc=1):
         for creature in cre_num:
             for _y in range(cre_num[creature]):
@@ -198,14 +213,7 @@ def team_ui(
                         break
         return counts
 
-    def get_tier2(cre_key):
-        cur = cre_dict.get(cre_key)
-        if cur and cur.get("aainherits"):
-            parent = cur["aainherits"]
-            if parent not in cre_dict:
-                return parent
-            cur = cre_dict[parent]
-        return parent
+
 
     def add_cretures(cre, num, tot, cur, team, full_team):
 
@@ -248,6 +256,7 @@ def team_ui(
         return cur
 
     def format_abilities(units):
+        # rewrite groups to only show units: - if it is not all the units. Simplify.
         def get_category(ability):
             try:
                 return next(catagory for catagory, matching in ability_categories.items() if ability in matching)
@@ -393,7 +402,6 @@ def team_ui(
                 except KeyError:
                     panel.write("No Stats")
 
-                panel.write(f"Name: {m.display_name}")
                 panel.write(make_stat_bar("Value", m.value, 500000, "#B88A27"))
                 panel.write(make_stat_bar("Health", m.health, 150, "#A83238"))
                 panel.write(make_stat_bar("Armor", m.armor, 20, "#386F9B"))
@@ -563,7 +571,8 @@ Abilities: """)
                 if only_value:
                     return
                 return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
-            panel.write(f"""{f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else ""}""")
+            panel.write(Text(units[0].display_name, style=get_faction_color(units[0].inherits, True, tint=2)))
+            panel.write(f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else "")
             panel.write(make_stat_bar("Value", avg("value"), 500000, "#B88A27"))
             panel.write(make_stat_bar("Health", avg("health"), 150, "#A83238"))
             panel.write(make_stat_bar("Armor", avg("armor"), 20, "#386F9B"))
@@ -602,6 +611,10 @@ Ranged: {units[0].ranged}
 
         def compose(self):
             yield Header()
+            yield Button(
+        "Army Hall of Fame",
+        id="hall_of_fame"
+    )
             yield Footer()
             with Horizontal():
                 with Vertical():
@@ -695,6 +708,12 @@ Ranged: {units[0].ranged}
                 results.add_column("Creature")
                 results.add_column("Stat")
                 yield results
+
+        @on(Button.Pressed, "#hall_of_fame")
+        def open_hall_of_fame(self, event):
+            self.push_screen(
+                ArmyHallOfFameScreen(self.all_units)
+            )
 
         def action_toggle_search(self):
 

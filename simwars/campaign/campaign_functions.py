@@ -711,6 +711,8 @@ def gamble(team):
         try:
             amount = int(amount)
         except ValueError:
+            if amount == "":
+                return
             print("Enter a number.")
             continue
 

@@ -19,15 +19,15 @@ def add_ability_event(ctx, text):
 def swicth_abilities(creature, level, add_abilities, remove_abilities, resist_t=None, old_kw=None, new_kw=None):
         if old_kw:
             for k in list(creature.temp_abilities.keys()):
-                creature.add_ability(k, -1*level, True)
+                creature.add_ability(k, -1*level, True, True)
         if new_kw:
             for x in ai.ALL_ABILITIES:
                 if new_kw in x:
-                    creature.add_ability(x, level, True)
+                    creature.add_ability(x, level, True, True)
         for x in add_abilities:
-            creature.add_ability(x, level, True)
+            creature.add_ability(x, level, True, True)
         for x in remove_abilities:
-            creature.add_ability(x, -1*level, True)
+            creature.add_ability(x, -1*level, True, True)
         if resist_t:
             if resist_t[0] in creature.resist:
                 creature.resist.remove(resist_t[0])
@@ -625,6 +625,7 @@ def block(ctx:CombatContext):
     _attacker, target, block_level = setup_ability(ctx, "block", defender=True)
     if random.random() < block_level / 6 + target.synergies["block_bonus"]+ target.synergies["fortified_block_bonus"]+target.synergies["immovable_bonus"]:
         ctx.value = int(ctx.value * (1 - block_level / 5.5))
+
 
 
 @on_hit("defender:thorns")

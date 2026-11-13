@@ -4,13 +4,13 @@ import simwars.abilities.unit_abilities as u_abilities
 import types
 from simwars.model.crea_asbly import battlesetup
 from simwars.ui.team_ui import team_ui
+from simwars.ui.unit_leaderboard_ui import ArmyHallOfFameScreen
 
 # print(final_creatures_list)
 random.seed(9)
 team1 = teamadd(set(), {'VolcanoDwarfDemolisher': 100, "Aragorn": 1}, pc=2)
 team2 = teamadd(set(), {'IronHillsPikeman': 100}, pc=2)
-team_ui(500000000, current_team=team1, new_try=False)
-
+team1, _gold = team_ui(500000000, current_team=team1, new_try=False)
 # print(tier2)
 
 # battlesetup(team1, 500000000, team2, 0, narration=True, pause=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, audio_level=2)

@@ -86,7 +86,7 @@ def start_turn(
         attacker.rounds_on_front += 1
 
     if attacker.stunned_duration > 0:
-        attacker.stunned_duration -= 1 + attacker.abilities.get("focus", 0)
+        attacker.stunned_duration -= max(1+attacker.abilities.get("focus", 0)-attacker.abilities.get("confusion", 0), 0.5)
         attacker.stunned = True
         attacker.attacked = True
         attacker.attack_counter = 0
