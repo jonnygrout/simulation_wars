@@ -875,8 +875,8 @@ def scout(team):
                 faction_numbers = {x: len([y for y in team.units if y.inherits == x]) for x in team_factions}
                 sorted_factions = sorted(faction_numbers.keys(), key=lambda x: faction_numbers[x], reverse=True)
                 sorted_formations = {faction_formations[x]["faction_requirements"]: (x, faction_formations[x]) for x in faction_formations if faction_formations[x]["faction_requirements"] in sorted_factions}
-                for x in range(display_number):
-                    formation_name, formation_info = sorted_formations[sorted_factions[x]]
+                for x in range(min(display_number, len(sorted_factions))):
+                    formation_name, formation_info = sorted_formations.get(sorted_factions[x])
                     tag_requirements = [f"{number} {tag}s" for tag, number in formation_info["requirements"].items()]
                     input(f"You have scouted the {formation_name} formation\nFaction: {formation_info['faction_requirements']}")
                     input(f"To use this formation, you need {', '.join(tag_requirements)}")

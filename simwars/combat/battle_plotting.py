@@ -25,9 +25,9 @@ def group_by_name(team):
 
 def init_plot_state(team1, team2):
 
-    t1names = {x.name for x in team1}
-    t2names = {x.name for x in team2}
-    vertical = len(t2names | t2names) >= 15
+    t1names = sorted({x.name for x in team1})
+    t2names = sorted({x.name for x in team2})
+    vertical = len(t1names)+len(t2names) >= 15
 
     state = {
         "t1names": t1names,
@@ -89,76 +89,99 @@ def update_plots(state, team1, team2, t1d, t2d):
 
     state["rounds"].append(len(state["rounds"]) + 1)
 
-    state["max_health"] = max(state["max_health"], max(bar_h), max(bar_h2))
-    state["max_damage"] = max(state["max_damage"], max(bar_d), max(bar_d2))
-    state["max_units"] = max(state["max_units"], max(bar_n), max(bar_n2))
-    state["max_value"] = max(state["max_value"], max(bar_v), max(bar_v2))
+    state["max_health"] = max(state["max_health"], max(bar_h, default=0), max(bar_h2, default=0))
+    state["max_damage"] = max(state["max_damage"], max(bar_d, default=0), max(bar_d2, default=0))
+    state["max_units"] = max(state["max_units"], max(bar_n, default=0), max(bar_n2, default=0))
+    state["max_value"] = max(state["max_value"], max(bar_v, default=0), max(bar_v2, default=0))
 
-    # rendering
-    plt.terminal_size()
-    width, height = get_terminal_size()
-    plt.plot_size(width, height - 3)
-    plt.clear_data()
+    # Rendering
+    width, height = plt.terminal.size(update=True)
+
+    fig = plt.figure
+    fig.clear()
+    fig.plot_size(width, height - 2)
+
     if state["vertical"]:
-        plt.subplots(1, 2)
+        fig.subplots(1, 2)
     else:
-        plt.subplots(2, 1)
+        fig.subplots(2, 1)
 
     labels = state["labels"]
 
-    plt.subplot(1, 1)
-    plt.bar(labels, bar_h + bar_h2, orientation="h")
-    plt.xlim(0, pad(state["max_health"]))
-    plt.title("Health")
+    # Health graph
+    health_plot = fig.subplot(1, 1)
 
+    health_plot.draw(
+        health_plot.bar(
+            labels,
+            bar_h + bar_h2,
+            orientation="horizontal",
+            marker="brick",
+            width=0.3,
+        )
+    )
+
+    health_plot.ruler("x").lim(0, pad(state["max_health"]))
+    health_plot.title("Health")
+
+    # Number graph
     if state["vertical"]:
-        plt.subplot(1, 2)
+        number_plot = fig.subplot(1, 2)
     else:
-        plt.subplot(2, 1)
-    plt.bar(labels, bar_n + bar_n2, orientation="h")
-    plt.xlim(0, pad(state["max_units"]))
-    plt.title("Number")
+        number_plot = fig.subplot(2, 1)
 
-    # plt.subplot(1, 2)
-    # plt.bar(labels, bar_d + bar_d2, orientation="h")
-    # plt.xlim(0, pad(state["max_damage"]))
-    # plt.title("Damage")
+    number_plot.draw(
+        number_plot.bar(
+            labels,
+            bar_n + bar_n2,
+            orientation="horizontal",
+            marker="brick",
+            width=0.3,
+        )
+    )
 
-    # plt.subplot(2, 2)
-    # plt.bar(labels, bar_v + bar_v2, orientation="h")
-    # plt.xlim(0, pad(state["max_value"]))
-    # plt.title("Value")
+    number_plot.ruler("x").lim(0, pad(state["max_units"]))
+    number_plot.title("Number")
 
-    plt.clear_terminal()
-    plt.show()
+    plt.terminal.clean()
+    fig.show(flush=True)
 
 
 def final_plots(state):
+    fig = plt.figure
 
-    plt.clear_data()
-    plt.subplots(2, 2)
+    # Reset previous plot data and subplot configuration
+    fig.clear()
 
     r = state["rounds"]
 
-    plt.subplot(1, 1)
-    plt.plot(r, state["b1hc"])
-    plt.plot(r, state["b2hc"])
-    plt.title("Health")
+    # Create 2x2 subplot grid
+    fig.subplots(2, 2)
 
-    plt.subplot(1, 2)
-    plt.plot(r, state["b1dc"])
-    plt.plot(r, state["b2dc"])
-    plt.title("Power")
+    # Health
+    sub = fig.subplot(1, 1)
+    sub.draw(sub.signal(r, state["b1hc"]).lines())
+    sub.draw(sub.signal(r, state["b2hc"]).lines())
+    sub.title("Health")
 
-    plt.subplot(2, 1)
-    plt.plot(r, state["b1nc"])
-    plt.plot(r, state["b2nc"])
-    plt.title("Units")
+    # Power
+    sub = fig.subplot(1, 2)
+    sub.draw(sub.signal(r, state["b1dc"]).lines())
+    sub.draw(sub.signal(r, state["b2dc"]).lines())
+    sub.title("Power")
 
-    plt.subplot(2, 2)
-    plt.plot(r, state["b1adc"])
-    plt.plot(r, state["b2adc"])
-    plt.title("Damage")
+    # Units
+    sub = fig.subplot(2, 1)
+    sub.draw(sub.signal(r, state["b1nc"]).lines())
+    sub.draw(sub.signal(r, state["b2nc"]).lines())
+    sub.title("Units")
 
-    plt.clear_terminal()
-    plt.show()
+    # Damage
+    sub = fig.subplot(2, 2)
+    sub.draw(sub.signal(r, state["b1adc"]).lines())
+    sub.draw(sub.signal(r, state["b2adc"]).lines())
+    sub.title("Damage")
+
+    # Display
+    plt.terminal.clear()
+    fig.show()

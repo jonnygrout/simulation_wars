@@ -235,38 +235,3 @@ def apply_formation(formation, formation_name):
                 if random.random() < bonus["ability frequency"]:
                     unit.add_ability(ability, level)
                     unit.ability_changes["block"][ability] += level
-
-def can_finish(requirements, available_units, faction_requirements):
-
-    for tag, needed in requirements:
-
-        if isinstance(faction_requirements, dict):
-            allowed = faction_requirements.get(tag)
-        else:
-            allowed = faction_requirements
-
-        if isinstance(allowed, str):
-            allowed = {allowed}
-        elif allowed is None:
-            allowed = set()
-        else:
-            allowed = set(allowed)
-
-        count = 0
-
-        for u in available_units:
-            if tag not in u.tags:
-                continue
-
-            if allowed and (
-                u.inherits not in allowed
-                and u.top_inherits not in allowed
-            ):
-                continue
-
-            count += 1
-
-        if count < needed:
-            return False
-
-    return True

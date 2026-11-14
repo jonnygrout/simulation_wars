@@ -26,11 +26,10 @@ new characters
 custom orcs
 have there be ways that people can get the campaign function they want.
 
-redo top unit expesivness
+Fix Formation Making
 
 demi-ui:
 campaign history (biggest battles, most losses, total money, ...)
 Unit performance graphs
 Unit type performance graphs
-Unit leaderboards
 Individual unit performance
