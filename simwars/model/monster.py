@@ -181,18 +181,6 @@ def give_titles(unit, chance_multiplier=1):
         chance_multiplier *= 1.1
     apply_titles(unit, titles, chance_multiplier)
 
-def ab_name(name:str, type:int=0, number:int=1):
-    titles_have = []
-    for title in title_short:
-        if title in name:
-            titles_have.append(title)
-    for title in titles_have:
-        if (type == 0 or (number > 30 and len(titles_have) < 2)) and titles[title.lstrip()]["value"] < 80:
-            name = name.replace(title, "")
-        if type == 1:
-            name = name.replace(title, title_short[title])
-    return name
-
 def inherit(creature: str, data: dict[str, dict]) -> dict:
     inher = []
     try:
@@ -414,7 +402,7 @@ class Monster:
         self.ability_mul_changes = make_stat_block(default=one)
         self.stat_changes = make_stat_block()
         self.stat_mul_changes = make_stat_block(default=one)
-        self.his_stats = {"tot_dam_don":0, "tot_dam_rec":0, "tot_fig":0, "bat_his": [], "imp_kil": []}
+        self.his_stats = {"tot_dam_don":0, "tot_dam_rec":0, "tot_fig":0, "bat_his": [], "imp_kil": [], "abi_trg_rnd": []}
 
         if self.ranged and self.range == 0:
             self.range = 2
@@ -503,6 +491,7 @@ class Monster:
         self.attack_ratio = 0
         self.attacked = False
         self.started_turn = False
+        self.his_stats["abi_trg_rnd"] = []
 
     def reset_battle_stat(self, max_stat, stat_name, health=False, health_mul=1):
         stat = max_stat + sum(

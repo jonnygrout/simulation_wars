@@ -1,7 +1,7 @@
 from collections import Counter, defaultdict
 import random
 from simwars.model.monster import Monster
-from simwars.model.real_creatures import inherit, cre_dict, HEROES_LONG
+from simwars.model.real_creatures import inherit, cre_dict, HEROES_LONG, plural
 from simwars.paths import SOUND_DIR
 from simwars.sounds.sound_manager import play_file
 
@@ -10,13 +10,6 @@ def teamadd(team: set[Monster], cre_num: dict[str:int], full_dict=cre_dict) -> s
         for _y in range(cre_num[x]):
             team.add(Monster.from_dict(inherit(x, full_dict), x, player_controlled=1))
     return team
-
-def plural(name:str):
-    if "man" in name:
-        name = name.replace("man", "men")
-    else:
-        name = name + "s"
-    return name
 
 last_kill_index = 0
 
@@ -75,11 +68,11 @@ def summarize_round(
 
     for name, count in t1_losses.items():
         if count >= 5:
-            events.append(f"{count} {plural(name)} are cut down in brutal fighting.")
+            events.append(f"{count} {plural(name, count)} are cut down in brutal fighting.")
 
     for name, count in t2_losses.items():
         if count >= 5:
-            events.append(f"{count} {plural(name)} fall beneath the assault.")
+            events.append(f"{count} {plural(name, count)} fall beneath the assault.")
 
     # -------------------------------------------------
     # ARCHER VOLLEYS
@@ -140,7 +133,7 @@ def summarize_round(
             text = random.choice(
                 [
                     f"{attacker.display_name} devastates {defender.display_name} with a crushing blow.",
-                    f"{defender.display_name} is nearly destroyed by a massive strike from {attacker.display_name}.",
+                    f"{defender.display_name} is crushed by a massive strike from {attacker.display_name}.",
                     f"{attacker.display_name} lands a catastrophic hit.",
                 ]
             )
@@ -154,8 +147,8 @@ def summarize_round(
     ability_triggers = defaultdict(int)
 
     for e in damage_events:
-        if e.get("ability"):
-            ability_triggers[e["ability"]] += 1
+        for ability in e["abilities_triggered"]:
+            ability_triggers[ability] += 1
 
     if ability_triggers["explode"] >= 2:
         events.append("Explosions erupt across the battlefield.")
@@ -174,7 +167,7 @@ def summarize_round(
     # -------------------------------------------------
 
     important_keywords = [
-        "Captain",
+        "Champion",
         "King",
         "Nazgul",
         "Witch",

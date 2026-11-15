@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from simwars.model.monster import Monster
 from simwars.model.army_bonuses import ARMY_BONUSES, apply_formation, available_formations, build_formation
 from textual.widgets import ListItem, Label
+from simwars.model.real_creatures import plural
 from collections import Counter
 from textual.app import App
 
@@ -39,13 +40,6 @@ def set_formations_ui(army=None, order=True, keep_formations=True):
             flattened.add(x)
 
     return flattened
-
-def plural(name:str):
-    if "man" in name:
-        name = name.replace("man", "men")
-    else:
-        name = name + "s"
-    return name
 
 @dataclass
 class DeploymentGroup:
@@ -98,7 +92,7 @@ class DeploymentScreen(Screen):
         ("=", "create_selected", "Create Formation"),
         ("a", "create_all", "Create All Selected")
     ]
-    CSS_PATH = "formation.tcss"
+    CSS_PATH = "tcss/formation.tcss"
 
     def __init__(self, army, heroes=None, campaign_state=None):
         super().__init__()
@@ -421,7 +415,8 @@ class DeploymentScreen(Screen):
 
     def make_formation(self, choice, selected_index, total_choices):
         # 1. build formation first (NO mutation yet)
-        formation = build_formation(self.remaining_units(), choice.name)
+        formation = choice.preview
+        # formation = build_formation(self.remaining_units(), choice.name)
 
         if formation is None:
             return

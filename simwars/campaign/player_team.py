@@ -16,7 +16,7 @@ from simwars.sounds.sound_manager import play_ring, buy_oliphaunt, pause_backgro
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
 accessable = tier2+["Bombadil"]
-
+side_bonus_dict = {personal_shrine:1, recruitment:1, shrine:1, gamble:1, rest_stop:1, shop:1, relic:1, merchant:1, training:1, scout:1}
 difficulty_dict = {"0": 0.5, "": 2}
 
 class PlayerTeam:
@@ -99,7 +99,7 @@ class PlayerTeam:
             self.audio_level = 1
 
         if set_hero:
-            hero_budget = round(300000/(self.difficulty*0.7))
+            hero_budget = round(150000/(self.difficulty*0.7))
             self.units = {self.make_hero(hero_budget)}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3
@@ -496,8 +496,8 @@ class PlayerTeam:
             for tier in self.tier_access:
                 self.tier_access[tier] += 0.05
             for unit in self.units:
-                if unit.xp_multiplier < 1.2:
-                    unit.xp_multiplier += 0.07
+                if unit.xp_multiplier < 1.3:
+                    unit.xp_multiplier += 0.06
             if any(unit.is_hero for unit in self.units):
                 self.hero = next(iter(unit for unit in self.units if unit.is_hero))
                 self.hero.xp_multiplier += 0.05
@@ -514,8 +514,8 @@ class PlayerTeam:
             for tier in self.tier_access:
                 self.tier_access[tier] += 0.12
             for unit in self.units:
-                if unit.xp_multiplier < 1.4:
-                    unit.xp_multiplier += 0.1
+                if unit.xp_multiplier < 1.5:
+                    unit.xp_multiplier += 0.08
             if any(unit.is_hero for unit in self.units):
                 self.hero = next(iter(unit for unit in self.units if unit.is_hero))
                 self.hero.xp_multiplier += 0.1

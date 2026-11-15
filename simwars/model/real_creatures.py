@@ -12,6 +12,15 @@ else:
     with open("../data/creatures.json") as cre_file:
             cre_dict = json.load(cre_file)
 
+with open(DATA_DIR / "titles.json") as cre_file:
+    titles = json.load(cre_file)
+title_short = {}
+for title, data in titles.items():
+    if data.get("family", False):
+        for type, short in data.get("types_short", {}).items():
+            title_short[" "+type] = " "+short
+    else:
+        title_short[" "+title] = " "+data.get("short", "(__)")
 
 def get_lowest_descendants(faction):
     children = [
@@ -33,6 +42,26 @@ def get_lowest_descendants(faction):
             lowest.append(child)
 
     return lowest
+
+def plural(name:str, number:int=2):
+    if number != 1:
+        if "man" in name and "Saruman" not in name:
+            name = name.replace("man", "men")
+        else:
+            name = name + "s"
+    return name
+
+def ab_name(name:str, type:int=0, number:int=1):
+    titles_have = []
+    for title in title_short:
+        if title in name:
+            titles_have.append(title)
+    for title in titles_have:
+        if (type == 0 or (number > 30 and len(titles_have) < 2)) and titles[title.lstrip()]["value"] < 190:
+            name = name.replace(title, "")
+        if type == 1:
+            name = name.replace(title, title_short[title])
+    return name
 
 def inherit(creature: str, data: dict[str, dict]) -> dict:
     inher = []

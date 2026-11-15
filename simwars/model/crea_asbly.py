@@ -1,5 +1,5 @@
 from simwars.combat import battlesim
-from simwars.model.real_creatures import cre_dict, tier2, inherit, final_creatures_list
+from simwars.model.real_creatures import cre_dict, tier2, inherit, final_creatures_list, plural
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.combat.battle_stats import stats
@@ -96,13 +96,6 @@ def build_team(total_value, composition, default_add=None, team_set=False):
         return teamadd(set(), team_dict)
 
     return team_dict
-
-def plural(name:str):
-    if "man" in name:
-        name = name.replace("man", "men")
-    else:
-        name = name + "s"
-    return name
 
 def update_team(team:set[Monster]):
     for x in team:

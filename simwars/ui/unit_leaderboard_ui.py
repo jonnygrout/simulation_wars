@@ -21,7 +21,7 @@ class ArmyHallOfFameScreen(Screen):
     BINDINGS = [
         ("escape", "app.pop_screen", "Back"),
     ]
-    CSS_PATH = "hof.tcss"
+    CSS_PATH = "tcss/hof.tcss"
     HORIZONTAL_BREAKPOINTS = [
         (0, "-narrow"),
         (80, "-wide"),

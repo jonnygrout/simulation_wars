@@ -260,14 +260,13 @@ def level_up(unit, num_unit: int, print_text=True, auto_choose=False):
 
 def level_crowd_control_melee(unit, print_t):
     # Focuses on raw power and health
-    unit.max_health += min(max(round(unit.max_health * 0.1), 2), 10)
+    unit.max_health += min(max(round(unit.max_health * 0.08, 1), 2), 10)
     unit.health = unit.max_health
 
-    unit.power += min(max(round(unit.power * 0.08), 1), 5)
+    unit.power += min(max(round(unit.power * 0.06, 1), 1), 5)
 
     if unit.level % 3 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 24)
 
     if unit.level % 7 == 0:
         unit.attacks += 1
@@ -281,30 +280,30 @@ def level_crowd_control_melee(unit, print_t):
 
 def level_tough_melee(unit, print_t):
     # Focuses on armor and health
-    unit.max_health += min(max(round(unit.max_health * 0.13), 2), 10)
+    unit.max_health += min(max(round(unit.max_health * 0.11, 1), 2), 10)
     unit.health = unit.max_health
 
-    unit.power += min(max(round(unit.power * 0.04), 1), 3)
+    unit.power += min(max(round(unit.power * 0.035, 1), 1), 3)
 
     if unit.level % 2 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 26)
 
     if unit.level % 7 == 0:
         unit.attacks += 1
 
     if unit.level % 5 == 0:
         unit.accuracy += 1
+
     if print_t:
         print(f"{unit.display_name} leveled up to {unit.level}! (tough)")
 
 
 def level_damaging_melee(unit, print_t):
     # Focuses on accuracy and attacks
-    unit.max_health += min(max(round(unit.max_health * 0.05), 1), 7)
+    unit.max_health += min(max(round(unit.max_health * 0.04, 1), 1), 7)
     unit.health = unit.max_health
 
-    unit.power += min(max(round(unit.power * 0.08), 1), 5)
+    unit.power += min(max(round(unit.power * 0.06, 1), 1), 5)
 
     if unit.level % 2 == 1:
         unit.accuracy += 1
@@ -314,7 +313,7 @@ def level_damaging_melee(unit, print_t):
 
     if unit.level % 5 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 24)
+
     if print_t:
         print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
 
@@ -326,12 +325,12 @@ def level_damaging_melee(unit, print_t):
 
 def level_crowd_control_ranged(unit, print_t):
     # Focuses on damage and attacks
-    unit.power += min(max(round(unit.power * 0.08), 1), 5)
+    unit.power += min(max(round(unit.power * 0.06, 1), 1), 5)
 
     if unit.level % 5 == 0:
         unit.attacks += 1
 
-    unit.accuracy += min(max(round(unit.accuracy * 0.04), 1), 2)
+    unit.accuracy += min(max(round(unit.accuracy * 0.02, 1), 1), 2)
 
     if unit.level % 4 == 0:
         unit.max_health += max(round(unit.max_health * 0.06), 1)
@@ -339,14 +338,14 @@ def level_crowd_control_ranged(unit, print_t):
 
     if unit.level % 6 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 22)
+
     if print_t:
         print(f"{unit.display_name} leveled up to {unit.level}! (crowd control)")
 
 
 def level_damaging_ranged(unit, print_t):
     # Focuses on accuracy and attacks
-    unit.accuracy += min(max(round(unit.accuracy * 0.09), 1), 2)
+    unit.accuracy += min(max(round(unit.accuracy * 0.07, 1), 1), 2)
 
     if unit.level % 4 == 0:
         unit.attacks += 1
@@ -360,16 +359,16 @@ def level_damaging_ranged(unit, print_t):
 
     if unit.level % 6 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 20)
+
     if print_t:
         print(f"{unit.display_name} leveled up to {unit.level}! (damaging)")
 
 
 def level_assassin_ranged(unit, print_t):
     # Focuses on damage and accuracy
-    unit.accuracy += min(max(round(unit.accuracy * 0.1), 1), 3)
+    unit.accuracy += min(max(round(unit.accuracy * 0.08, 1), 1), 3)
 
-    unit.power += min(max(round(unit.power * 0.1), 1), 3)
+    unit.power += min(max(round(unit.power * 0.08, 1), 1), 3)
 
     if unit.level % 8 == 0:
         unit.attacks += 1
@@ -381,6 +380,6 @@ def level_assassin_ranged(unit, print_t):
 
     if unit.level % 6 == 0:
         unit.armor += 1
-        unit.armor = min(unit.armor, 20)
+
     if print_t:
         print(f"{unit.display_name} leveled up to {unit.level}! (assassin)")

@@ -18,8 +18,8 @@ from textual.widgets import (
     Select,
     Static,
     Button)
-from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions, final_creatures_list
-from simwars.model.monster import Monster, ab_name
+from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions, final_creatures_list, plural, ab_name
+from simwars.model.monster import Monster
 from rich.text import Text
 from collections import Counter
 import random
@@ -72,13 +72,6 @@ def fade_to_gray(color, amount=0.35):
     b = clamp(b * (1 - amount) + gray * amount)
 
     return rgb_to_hex((r, g, b))
-
-def plural(name:str):
-    if "man" in name:
-        name = name.replace("man", "men")
-    else:
-        name = name + "s"
-    return name
 
 def smart_round(x):
     if isinstance(x, float):
@@ -416,7 +409,7 @@ Abilities: """)
                 panel.write(format_abilities([m]))
 
 
-        CSS_PATH = "team.tcss"
+        CSS_PATH = "tcss/team.tcss"
         selected = "None"
         selected_node = None
         team = team_to_counts(current_team) if current_team else {}

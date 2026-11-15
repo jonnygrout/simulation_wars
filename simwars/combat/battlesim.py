@@ -337,8 +337,7 @@ def attack(
                     "defender": defender,
                     "damage": tdamage,
                     "kill": defender.health <= 0,
-                    # fix?
-                    "ability": "cleave",
+                    "abilities_triggered": attacker.his_stats["abi_trg_rnd"],
                 }
             )
 

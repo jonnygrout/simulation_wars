@@ -27,7 +27,7 @@ def smart_round(value):
         return round(value, 1)
 
 class AbilityPickerScreen(ModalScreen[list[str]]):
-    CSS_PATH = "abilities.tcss"
+    CSS_PATH = "tcss/abilities.tcss"
     def __init__(
         self,
         ability_values,
@@ -80,7 +80,7 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
 
                 with Vertical(id="most-panel"):
                     yield Label("Abilities with Most Synergies", classes="tier2")
-                    yield RichLog(id="most_synergies")
+                    yield RichLog(id="most_synergies", auto_scroll=False)
 
         yield Checkbox("Make default", id="default")
 

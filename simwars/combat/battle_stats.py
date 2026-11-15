@@ -1,6 +1,6 @@
 from collections import Counter
 import statistics
-from simwars.model.monster import ab_name
+from simwars.model.real_creatures import ab_name
 
 
 # sort by display_name

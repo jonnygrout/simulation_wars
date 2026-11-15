@@ -3479,31 +3479,6 @@
             "charge cavalry"
         ]
     },
-    "Helm": {
-        "aainherits": "Eorlingas",
-        "name": "Helm Hammerhand",
-        "power": 18,
-        "attacks": 3,
-        "armor": 16,
-        "health": 60,
-        "abilities": {
-            "splash": 2,
-            "berserk": 3,
-            "thorns": 2,
-            "fear": 3,
-            "unyielding": 4,
-            "stun": 2,
-            "crit": 3,
-            "disengage": 1,
-            "shock-charge": 4,
-            "charge": 3,
-            "formation_break": 3,
-            "cleave": 2
-        },
-        "value": 23964,
-        "accuracy": 11,
-        "final": true
-    },
     "Eorl": {
         "aainherits": "Eorlingas",
         "name": "Eorl the Young",
@@ -3529,6 +3504,32 @@
         "accuracy": 13,
         "final": true
     },
+    "Helm": {
+        "aainherits": "Eorlingas",
+        "name": "Helm Hammerhand",
+        "power": 18,
+        "attacks": 3,
+        "armor": 16,
+        "health": 60,
+        "abilities": {
+            "splash": 2,
+            "berserk": 3,
+            "thorns": 2,
+            "fear": 3,
+            "unyielding": 4,
+            "stun": 2,
+            "crit": 3,
+            "disengage": 1,
+            "shock-charge": 4,
+            "charge": 3,
+            "formation_break": 3,
+            "cleave": 2
+        },
+        "value": 23964,
+        "accuracy": 11,
+        "final": true
+    },
+    
     "RoyalGuard": {
         "aainherits": "Eorlingas",
         "name": "Royal Guard of Rohan",

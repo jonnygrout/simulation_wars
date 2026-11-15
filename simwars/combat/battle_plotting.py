@@ -110,14 +110,17 @@ def update_plots(state, team1, team2, t1d, t2d):
 
     # Health graph
     health_plot = fig.subplot(1, 1)
-
+    markers = (
+    [plt.marker("brick", pixel="blue") for _ in bar_h]
+    + [plt.marker("brick", pixel="red") for _ in bar_h2]
+)
     health_plot.draw(
         health_plot.bar(
             labels,
             bar_h + bar_h2,
             orientation="horizontal",
-            marker="brick",
-            width=0.3,
+            marker=markers,
+            width=0.2,
         )
     )
 
@@ -129,14 +132,17 @@ def update_plots(state, team1, team2, t1d, t2d):
         number_plot = fig.subplot(1, 2)
     else:
         number_plot = fig.subplot(2, 1)
-
+    markers = (
+        [plt.marker("brick", pixel="blue") for _ in bar_n]
+        + [plt.marker("brick", pixel="red") for _ in bar_n2]
+    )
     number_plot.draw(
         number_plot.bar(
             labels,
             bar_n + bar_n2,
             orientation="horizontal",
-            marker="brick",
-            width=0.3,
+            marker=markers,
+            width=0.2,
         )
     )
 
@@ -160,28 +166,28 @@ def final_plots(state):
 
     # Health
     sub = fig.subplot(1, 1)
-    sub.draw(sub.signal(r, state["b1hc"]).lines())
-    sub.draw(sub.signal(r, state["b2hc"]).lines())
+    sub.draw(sub.signal(r, state["b1hc"], marker=plt.marker("brick", pixel="blue")).lines())
+    sub.draw(sub.signal(r, state["b2hc"], marker=plt.marker("brick", pixel="red")).lines())
     sub.title("Health")
 
     # Power
     sub = fig.subplot(1, 2)
-    sub.draw(sub.signal(r, state["b1dc"]).lines())
-    sub.draw(sub.signal(r, state["b2dc"]).lines())
+    sub.draw(sub.signal(r, state["b1dc"], marker=plt.marker("brick", pixel="blue")).lines())
+    sub.draw(sub.signal(r, state["b2dc"], marker=plt.marker("brick", pixel="red")).lines())
     sub.title("Power")
 
     # Units
     sub = fig.subplot(2, 1)
-    sub.draw(sub.signal(r, state["b1nc"]).lines())
-    sub.draw(sub.signal(r, state["b2nc"]).lines())
+    sub.draw(sub.signal(r, state["b1nc"], marker=plt.marker("brick", pixel="blue")).lines())
+    sub.draw(sub.signal(r, state["b2nc"], marker=plt.marker("brick", pixel="red")).lines())
     sub.title("Units")
 
     # Damage
     sub = fig.subplot(2, 2)
-    sub.draw(sub.signal(r, state["b1adc"]).lines())
-    sub.draw(sub.signal(r, state["b2adc"]).lines())
+    sub.draw(sub.signal(r, state["b1adc"], marker=plt.marker("brick", pixel="blue")).lines())
+    sub.draw(sub.signal(r, state["b2adc"], marker=plt.marker("brick", pixel="red")).lines())
     sub.title("Damage")
 
     # Display
-    plt.terminal.clear()
-    fig.show()
+    plt.terminal.clean()
+    fig.show(flush=True)
