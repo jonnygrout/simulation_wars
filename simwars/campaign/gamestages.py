@@ -1,6 +1,6 @@
 import random
 from simwars.model.crea_asbly import teamadd, battlesetup, test_team, crename
-from simwars.rewards import reward_xp
+from simwars.campaign.rewards import reward_xp
 import simwars.model.nations as ns
 from simwars.paths import DATA_DIR
 import json

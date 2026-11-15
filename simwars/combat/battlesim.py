@@ -20,7 +20,7 @@ from simwars.abilities.abilities import (
     ON_TURN_START
 )
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
-from simwars.rewards import grant_battle_xp
+from simwars.campaign.rewards import grant_battle_xp
 from random import uniform
 from simwars.combat.battle_titles import on_kill_titles, on_round_end_titles, on_battle_end_titles
 from simwars.sounds.sound_manager import creature_battle_sounds, finish_audio

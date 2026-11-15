@@ -3,7 +3,7 @@ from simwars.paths import DATA_DIR
 from simwars.ui.team_ui import team_ui
 import random
 from simwars.campaign.gamestages import roundval
-from simwars.rewards import reward_xp
+from simwars.campaign.rewards import reward_xp
 # from simwars.campaign.player_team import PlayerTeam
 from simwars.model.real_creatures import final_creatures_list, cre_dict
 from simwars.campaign.items import item_list

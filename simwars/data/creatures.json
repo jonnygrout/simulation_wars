@@ -663,7 +663,7 @@
             "revenge": 1,
             "shieldwall": 2,
             "warcry": 3,
-            "unyielding": 1
+            "unyielding": 1.5
         },
         "value": 11226,
         "speed": 1.3,
