@@ -10,13 +10,16 @@ import random
 import sys
 from simwars.campaign.items import item_functions, region_items
 from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, merchant, training, scout, units_scout
-from simwars.sounds.sound_manager import play_ring, buy_oliphaunt, pause_background
+from simwars.sounds.sound_manager import buy_oliphaunt, pause_background
 
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
 accessable = tier2+["Bombadil"]
 side_bonus_dict = {personal_shrine:1, recruitment:1, shrine:1, gamble:1, rest_stop:1, shop:1, relic:1, merchant:1, training:1, scout:1}
+better = [shrine, merchant, relic, training, personal_shrine, recruitment, scout]
+worse = [shrine, gamble, rest_stop, shop, relic, merchant, training, personal_shrine, scout]
+
 difficulty_dict = {"0": 0.5, "": 2}
 
 class PlayerTeam:
@@ -27,6 +30,7 @@ class PlayerTeam:
     gold = 0
     difficulty = 2
     hero = 0
+    # tension can cause units to be injured and leave the team.
     tension_multiplier = 1
     resting = False
     nation = None
@@ -136,7 +140,6 @@ class PlayerTeam:
                 if ring:
                     self.hero.item = "The One Ring"
                     self.add_item("The One Ring", self.hero)
-                    play_ring()
 
         self.name = input("Name your army: ")
         if self.name == "saved army":
@@ -537,9 +540,9 @@ class PlayerTeam:
 
     def random_event(self, number_of_events=1, better_ones=False, scenario=False):
         for event_num in range(number_of_events):
-            event_func = random.choice([shrine, gamble, rest_stop, shop, relic, merchant, training, personal_shrine, scout])
+            event_func = random.choices(worse, weights=[side_bonus_dict[x] for x in worse])
             if better_ones:
-                event_func = random.choice([shrine, merchant, relic, training, personal_shrine, recruitment, scout])
+                event_func = random.choices(better, weights=[side_bonus_dict[x] for x in better])
             if event_func != relic:
                 event_func(self)
             else:

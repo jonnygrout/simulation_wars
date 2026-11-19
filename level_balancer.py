@@ -1,5 +1,6 @@
 from tests.balancer import balance
 from simwars.model.crea_asbly import crereturn
+from simwars.model.real_creatures import cre_dict
 import random
 import statistics
 
@@ -60,15 +61,25 @@ def test_levels(cre_name, levels:range=range(1, 6), number=3, incremental_print=
 
 
 
-def test_level_type(level_testing_population:list, level_testing_range:range=range(1, 6), number_iterations=2, number_tested=10, incremental_print=False, end_print_unit=False, total_prints=True):
+def test_level_type(level_testing_population:list, level_testing_range:range=range(1, 6), number_iterations=2, number_tested=10, incremental_print=False, end_print_unit=False, total_prints=True, only_low_level=1500):
     '''first return a list of how much value each level was worth total, then a dictionary for each creature of each level tested'''
     level_gains = {x: [] for x in level_testing_range}
     perc_level_gains = {x: [] for x in level_testing_range}
     level_values = {x: [] for x in level_testing_range}
     creature_level_values = {}
     for x in range(number_tested):
+        level_pop = level_testing_population.copy()
         try:
-            subject = random.choice(level_testing_population)
+            subject = random.choice(level_pop)
+            while cre_dict[subject]["value"] > only_low_level:
+                level_pop.remove(subject)
+                if not level_pop:
+                    print("There arn't enough units to test.")
+                    subject = False
+                    break
+                subject = random.choice(level_pop)
+            if not subject:
+                break
             creature_level_values[subject] = dict.fromkeys(level_testing_range, 0)
             values, gains, perc_gains = test_levels(subject, levels=level_testing_range, number=number_iterations, incremental_print=incremental_print, end_print=end_print_unit)
         except KeyboardInterrupt:
@@ -101,7 +112,6 @@ def test_level_type(level_testing_population:list, level_testing_range:range=ran
 
     return values, creature_level_values
 
-avg_perc_gains_8 = {1:118, 2:37, 3:26, 4:50}
 #higher level units genraly have much less perc gain. avg perc gain and actual gain?
 
 TOUGH_LEVEL_GAINS = {
@@ -191,7 +201,7 @@ def calculate_level_value(base_value, level):
 
     return value
 
-_use, creature_level_values = test_level_type(crowd_control, range(1, 21), number_tested=15, end_print_unit=True, number_iterations=2)
+_use, creature_level_values = test_level_type(tough, range(1, 21), number_tested=15, end_print_unit=True, number_iterations=2)
 # all_perc_off = []
 # for creature, values in creature_level_values.items():
 #     perc_off_total = []

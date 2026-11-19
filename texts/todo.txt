@@ -33,3 +33,6 @@ campaign history (biggest battles, most losses, total money, ...)
 Unit performance graphs
 Unit type performance graphs
 Individual unit performance
+
+Add more audio for unit interactions and some heroes
+Do audio for items

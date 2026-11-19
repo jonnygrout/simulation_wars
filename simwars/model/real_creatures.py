@@ -307,8 +307,7 @@ HEROES_LONG = [
     "Azog the Defiler",
     "Isildur",
     "Mouth of Sauron",
-    "Elrond Half-elven",
-    "Captain Lurtz of Isengard"
+    "Elrond Half-elven"
 ]
 
 HEROES_SHORT = [

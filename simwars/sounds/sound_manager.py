@@ -90,16 +90,8 @@ def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False
 
     file_path = Path(file_path)
 
-    hasnt_worked = 0
-    while not file_path.exists():
-        if "#" not in file_path.name:
-            file_path = file_path.parent / ("#" + file_path.name)
-            hasnt_worked += 1
-        elif hasnt_worked < 2:
-            file_path = file_path.parent / file_path.name.replace("#", "")
-            hasnt_worked += 1
-        else:
-            return
+    if not file_path.exists():
+        return
 
     if pause_background and current_background:
         current_background.pause()
@@ -121,14 +113,6 @@ def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False
         if pause_background and current_background:
             current_background.play()
 
-def play_gondor():
-    gondor_files = [f"on_buy/#Gondor-{num+1:02d}.wav" for num in range(2)]
-    play_file(SOUND_DIR / random.choice(gondor_files), False)
-
-def play_hobbit():
-    hobbit_files = [f"on_buy/hobbits/Hobbits-{num:02d}.wav" for num in range(11)]
-    play_file(SOUND_DIR / random.choice(hobbit_files), False)
-
 def buy_oliphaunt(sleep=False):
     play_file(SOUND_DIR / "on_buy/#Oliphaunt.wav", sleep)
 
@@ -148,19 +132,19 @@ def background(region_name):
         return None
     play_backgrounds(background_files)
 
-def play_ring():
-    play_file(SOUND_DIR / "Ring_Intro.wav", False)
+def play_item(item_name):
+    play_file(SOUND_DIR / f"items/{item_name}_intro.wav", False)
 
-def buy_unit(unit, short=False, sleep=False):
+def buy_unit(unit, short=False, sleep=False, teir2cre=False, first_faction_buy=None):
     sound_files = []
-    for x in range(5):
+    for x in range(15):
         if x == 0:
-            t_path = f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}.wav"
+            t_path = f"on_buy/{"#" if ((short or teir2cre) and not first_faction_buy) else ""}{unit}.wav"
         else:
-            t_path = f"on_buy/{"#" if (short and unit not in tier2) else ""}{unit}-0{x}.wav"
+            t_path = f"on_buy/{"#" if ((short or teir2cre) and not first_faction_buy) else ""}{unit}-0{x}.wav"
         sound = Path(SOUND_DIR / t_path)
         if not sound.exists():
-            if x == 0:
+            if x == 0 and not teir2cre:
                 t_path = f"on_buy/{"#" if "#" not in t_path else ""}{unit}.wav"
                 sound = Path(SOUND_DIR / t_path)
                 if not sound.exists():
@@ -177,6 +161,6 @@ creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", 
                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
                  "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "WactcherOfTheWaters", "Thranduil",
                  "KhazadHearthguard", "RohirrimCaptain", 'Volcano', "Meteor", "DragonOfTheNorth", "SwanKnight", "Imrahil", "UrukHaiChampion", "UrukHaiBerserker", "MouthOfSauron",
-                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil", "BlackBeast"]
+                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil", "BlackBeast", "Hobbits", "VolcanoDwarf"]
 creature_battle = ["MordorOrcDrummer", "Druadan", "GreatEagle", "HaradrimMumakil", "CaveTroll", "MountainDwarfWarHorner", "KhazadHearthguard", "RohirrimCaptain", "Volcano", "Meteor", "GoblinFanatic"]
 playing = ""

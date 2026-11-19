@@ -1,7 +1,7 @@
 import random
 import simwars.model.crea_asbly as ca
+from simwars.sounds.sound_manager import play_item
 
-trigger_one_ring = True
 ITEM_PREFIXES = {
     "The One Ring": "one_ring",
     "Nenya": "nenya",
@@ -98,6 +98,7 @@ item_list = [x for x in ITEM_PREFIXES]
 
 
 def morgul_blade_buff_user(user):
+    play_item("morgul_blade")
     user.add_ability("cripple", 2)
     user.add_ability("armor_break", 2),
     user.add_ability("slow", 2)
@@ -114,6 +115,7 @@ def morgul_blade_other_powers(team, stage):
 
 
 def staff_of_saruman_buff_user(user):
+    play_item("staff_of_saruman")
     user.max_power *= 1.05
     user.add_ability("Saruman_voice_of_saruman", 2)
 
@@ -134,6 +136,7 @@ def staff_of_saruman_other_powers(team, stage):
 
 
 def shadowfax_buff_user(user):
+    play_item("shadowfax")
     user.max_power *= 1.2
     user.max_accuracy *= 1.1
     user.max_health *= 1.2
@@ -154,6 +157,7 @@ def shadowfax_buff_army(team):
 
 
 def lorien_cloak_buff_user(user):
+    play_item("lorien_cloak")
     user.add_ability("disengage", 2)
     user.add_ability("dodge", 2)
     user.max_accuracy += 2
@@ -161,6 +165,7 @@ def lorien_cloak_buff_user(user):
 
 
 def gurthang_buff_user(user):
+    play_item("gurthang")
     level = user.level
     if user.top_inherits == "Westron Man":
         level += 1.5
@@ -170,6 +175,7 @@ def gurthang_buff_user(user):
 
 
 def dwarven_ring_buff_user(user):
+    play_item("dwarven_ring")
     user.max_armor *= 1.1
     user.max_power *= 1.1
     user.add_ability("revenge", 2)
@@ -180,6 +186,7 @@ def dwarven_ring_other_powers(team, stage):
 
 
 def horn_of_the_mark_buff_user(user):
+    play_item("horn_of_the_mark")
     user.add_ability("warcry", 2)
 
 def horn_of_the_mark_buff_army(team):
@@ -194,6 +201,7 @@ def horn_of_the_mark_other_powers(team, stage):
 
 
 def white_tree_buff_user(user):
+    play_item("white_tree")
     user.add_ability("heal_army", 1.5)
 
 def white_tree_buff_army(team):
@@ -207,6 +215,7 @@ def white_tree_other_powers(team, stage):
 
 
 def axe_of_durin_buff_user(user):
+    play_item("axe_of_durin")
     user.max_power *= 1.15
     user.add_ability("cleave", 1)
 
@@ -223,6 +232,7 @@ def axe_of_durin_buff_army(team):
 
 
 def black_serpent_standard_buff_user(user):
+    play_item("black_serpent_standard")
     user.add_ability("dread", 2)
     user.add_ability("banner", 1)
     user.max_power *= 1.1
@@ -240,6 +250,7 @@ def black_serpent_standard_other_powers(team, stage):
 
 
 def dragon_helm_buff_user(user):
+    play_item("dragon_helm")
     user.max_armor *= 1.20
     user.max_health *= 1.15
     user.add_ability("unyielding", 1)
@@ -258,6 +269,7 @@ def dragon_helm_buff_army(team):
 
 
 def glamdring_buff_user(user):
+    play_item("glamdring")
     user.max_accuracy *= 1.15
     user.max_power *= 1.15
     user.add_ability("cleave", 1)
@@ -276,6 +288,7 @@ def glamdring_other_powers(team, stage):
 
 
 def banner_of_elendil_buff_user(user):
+    play_item("banner_of_elendil")
     user.add_ability("banner", 2)
     user.add_ability("warcry", 1)
     user.add_ability("inspire", 3)
@@ -295,6 +308,7 @@ def banner_of_elendil_other_powers(team, stage):
 
 
 def anduril_buff_user(user):
+    play_item("anduril")
     user.max_accuracy *= 1.10
     user.max_power *= 1.20
     user.add_ability("banner", 1)
@@ -315,6 +329,7 @@ def anduril_other_powers(team, stage):
 
 
 def nenya_buff_user(user):
+    play_item("nenya")
     user.add_ability("regenerate", 1)
     user.add_ability("reincarnate", 2)
     user.add_ability("heal_army", 1)
@@ -331,11 +346,12 @@ def nenya_other_powers(team, stage):
 
 
 def one_ring_buff_user(user):
-    user.max_accuracy *= 1.1
-    user.max_armor *= 1.15
+    play_item("one_ring")
     user.max_attacks = round(user.max_attacks*1.2)
     user.max_power *= 1.2
-    user.max_health *= 1.2
+    user.max_health *= 1.1
+    for ability in user.abilities.keys():
+        user.add_ability(ability, 1, ignore_max=True)
     user.accuracy = user.max_accuracy
     user.armor = user.max_armor
     user.attacks = user.max_attacks
@@ -343,13 +359,9 @@ def one_ring_buff_user(user):
     user.health = user.max_health
 
 def one_ring_other_powers(team, stage):
-    global trigger_one_ring
-    team.tension_multiplier *= 1.1+stage/11
-    if not trigger_one_ring:
-        return None
-    trigger_one_ring = not trigger_one_ring
+    team.tension_multiplier *= 1.2+stage/10
     powers = [fearify, avenge, strengthen, greed, weaken, fearify, dwindle, greed, allure, sicken, corrupt]
-    ring_power = random.randint(round(min(max(stage*1.2-2, 0), len(powers)-1)), round(min(stage*1.4+2, len(powers)-1)))
+    ring_power = random.randint(round(min(max(stage*1.2-2, 0), len(powers)-1)), round(min(stage*1.5+2, len(powers)-1)))
     power = powers[ring_power]
     team.gold = power(team.units, round(team.gold))
 

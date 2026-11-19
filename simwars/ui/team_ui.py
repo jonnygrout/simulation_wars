@@ -25,7 +25,7 @@ from collections import Counter
 import random
 import colorsys
 import textwrap
-from simwars.sounds.sound_manager import buy_unit, creature_keys, play_hobbit
+from simwars.sounds.sound_manager import buy_unit, creature_keys
 from textual.widgets import ProgressBar, Label
 from textual.containers import Horizontal
 from rich.progress_bar import ProgressBar
@@ -223,9 +223,7 @@ def team_ui(
                 if cre in creature_keys and not any(cre == unit.id for unit in full_team):
                     buy_unit(cre, short= audio_level < 2)
                 elif cre_dict[cre]["aainherits"] in creature_keys and not any(cre == unit.id for unit in full_team):
-                    buy_unit(cre_dict[cre]["aainherits"], short= audio_level < 2)
-                elif cre_dict[cre]["aainherits"] == "Hobbits":
-                    play_hobbit()
+                    buy_unit(cre_dict[cre]["aainherits"], short= audio_level < 2, teir2cre=True, first_faction_buy=not any(cre_dict[cre]["aainherits"] == unit.inherits for unit in full_team))
             for _ in range(num):
 
                 if val + cur <= tot:

@@ -227,7 +227,11 @@ if play_type == 1:
         team.start_region(region_name, gs.gamestages[next(x[1] for x in region_order if x[0] == region)]["forbidden"])
         region_data = regiondict[region]()
         # starting money is not balenced
-        team.units, gold = ca.team_ui(80000 * region, tier2, team.units, team.nation)
+        if region_end_data[region-1]:
+            gold = len(region_end_data[region-1])/sum(region_end_data[region-1])
+        else:
+            gold = 8500 * region
+        team.units, gold = ca.team_ui(gold, tier2, team.units, team.nation)
         for stage_func, text in region_data:
             if stage_func is None:
                 break
