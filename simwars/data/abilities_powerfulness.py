@@ -66,6 +66,7 @@ ability_categories = {
         "thorns",
         "charge",
         "duelist",
+        "orc_hunter"
     ],
 
     "defensive": [
@@ -99,5 +100,6 @@ ability_categories = {
         "heal_elite",
         "terror",
         "warcry",
+        "inspire",
     ],
 }

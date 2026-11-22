@@ -19,6 +19,8 @@ ITEM_PREFIXES = {
     "Lorien Cloak": "lorien_cloak",
     "Shadowfax": "shadowfax",
     "Staff of Saruman": "staff_of_saruman",
+    "Ring of Power": "ring_of_power",
+    "Palantir": "palantir",
 }
 region_items = {
     "Goblin town": [
@@ -29,7 +31,9 @@ region_items = {
 
     "Harad": [
         "Black Serpent Standard",
-        "Gurthang"
+        "Gurthang",
+        "Ring of Power",
+        "Palantir"
     ],
 
     "Mirkwood": [
@@ -59,13 +63,16 @@ region_items = {
         "The Morgul Blade",
         "Shadowfax",
         "Staff of Saruman",
-        "Gurthang"
+        "Gurthang",
+        "Ring of Power",
+        "Palantir"
     ],
 
     "Khazad-dum": [
         "The Axe of Durin",
         "Glamdring",
-        "Dwarven Ring"
+        "Dwarven Ring",
+        "Palantir"
     ],
 
     "Numenor": [
@@ -73,7 +80,9 @@ region_items = {
         "The Banner of Elendil",
         "White Tree Sapling",
         "Nenya",
-        "Gurthang"
+        "Gurthang",
+        "Ring of Power",
+        "Palantir"
     ],
 
     "Gondolin": [
@@ -81,13 +90,15 @@ region_items = {
         "The Dragon-helm of Dor-lomin",
         "Nenya",
         "Gurthang",
-        "Lorien Cloak"
+        "Lorien Cloak",
+        "Palantir"
     ],
 
     "Mordor": [
         "The One Ring",
         "The Morgul Blade",
-        "Staff of Saruman"
+        "Staff of Saruman",
+        "Ring of Power"
     ],
 }
 
@@ -110,7 +121,28 @@ def morgul_blade_buff_army(team):
 def morgul_blade_other_powers(team, stage):
     user = next((u for u in team.units if u.item == "The Morgul Blade"), None)
     if user:
-        user.health = max(1, user.health - 1)
+        user.health = max(1, user.health - 3)
+
+
+
+def ring_of_power_buff_user(user):
+    play_item("ring_of_power")
+    user.add_ability("lifesteal", 1.5)
+    user.add_ability("dread", 1.5),
+    user.add_ability("thorns", 2)
+    user.add_ability("reincarnate", 1)
+    user.resist.extend(["smash","stab","slash","necrotic"])
+    user.weak_to.append("fire")
+
+def ring_of_power_buff_army(team):
+    team.keep_elite_ratio = 1
+    team.keep_chaff_ratio -= 0.05
+    team.tension_multiplier *= 1.2
+
+def ring_of_power_other_powers(team, stage):
+    user = next((u for u in team.units if u.item == "Ring of Power"), None)
+    if user:
+        user.armor = max(5, user.armor - 2)
 
 
 
@@ -171,6 +203,7 @@ def gurthang_buff_user(user):
         level += 1.5
     user.add_ability("Turin_Blacksword", level)
     user.add_ability("execute", 2)
+    user.add_ability("soul_harvest", 1.5)
 
 
 
@@ -197,6 +230,20 @@ def horn_of_the_mark_buff_army(team):
 
 def horn_of_the_mark_other_powers(team, stage):
     team.keep_chaff_ratio += 0.03
+
+
+
+
+def palantir_buff_user(user):
+    play_item("palantir")
+    user.add_ability("inspire", 2)
+
+def palantir_buff_army(team):
+    input("The Palantir has effectivly scouted for you. You get the benefits of scouting, but do not really lose the money.")
+    gold = team.gold
+    team.gold += 300
+    team.random_event(specific_event="scout")
+    team.gold = gold
 
 
 

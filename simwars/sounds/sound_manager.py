@@ -6,6 +6,8 @@ import wave
 from pathlib import Path
 from simwars.model.real_creatures import tier2
 
+shorter_audio = False
+
 vlc_instance = vlc.Instance("--quiet")
 
 current_background = None
@@ -133,7 +135,14 @@ def background(region_name):
     play_backgrounds(background_files)
 
 def play_item(item_name):
-    play_file(SOUND_DIR / f"items/{item_name}_intro.wav", False)
+    t_path = f"{"#" if shorter_audio else ""}items/{item_name}.wav"
+    sound = Path(SOUND_DIR / t_path)
+    if not sound.exists():
+        t_path = f"{"#" if not shorter_audio else ""}items/{item_name}.wav"
+        sound = Path(SOUND_DIR / t_path)
+        if not sound.exists():
+            return None
+    play_file(SOUND_DIR / t_path, False)
 
 def buy_unit(unit, short=False, sleep=False, teir2cre=False, first_faction_buy=None):
     sound_files = []

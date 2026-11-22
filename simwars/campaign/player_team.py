@@ -11,6 +11,7 @@ import sys
 from simwars.campaign.items import item_functions, region_items
 from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, merchant, training, scout, units_scout
 from simwars.sounds.sound_manager import buy_oliphaunt, pause_background
+import simwars.sounds.sound_manager as sound_manager
 
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
@@ -101,6 +102,9 @@ class PlayerTeam:
             self.audio_level = int(audio)-1
         except Exception:
             self.audio_level = 1
+        if self.audio_level >= 2:
+            sound_manager.shorter_audio = True
+        
 
         if set_hero:
             hero_budget = round(150000/(self.difficulty*0.7))
@@ -538,11 +542,14 @@ class PlayerTeam:
                 if oliphaunt.health < oliphaunt.max_health:
                     oliphaunt.health = min(oliphaunt.health+5, oliphaunt.max_health)
 
-    def random_event(self, number_of_events=1, better_ones=False, scenario=False):
+    def random_event(self, number_of_events=1, better_ones=False, scenario=False, specific_event=None):
         for event_num in range(number_of_events):
-            event_func = random.choices(worse, weights=[side_bonus_dict[x] for x in worse])
-            if better_ones:
-                event_func = random.choices(better, weights=[side_bonus_dict[x] for x in better])
+            if specific_event:
+                event_func = globals()[specific_event]()
+            else:
+                event_func = random.choices(worse, weights=[side_bonus_dict[x] for x in worse])
+                if better_ones:
+                    event_func = random.choices(better, weights=[side_bonus_dict[x] for x in better])
             if event_func != relic:
                 event_func(self)
             else:

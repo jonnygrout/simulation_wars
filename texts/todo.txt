@@ -36,3 +36,7 @@ Individual unit performance
 
 Add more audio for unit interactions and some heroes
 Do audio for items
+
+add items:
+bow of galadriel?
+palantir
