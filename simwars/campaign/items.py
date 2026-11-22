@@ -20,7 +20,7 @@ ITEM_PREFIXES = {
     "Shadowfax": "shadowfax",
     "Staff of Saruman": "staff_of_saruman",
     "Ring of Power": "ring_of_power",
-    "Palantir": "palantir",
+    "Palantír": "palantir",
 }
 region_items = {
     "Goblin town": [
@@ -33,7 +33,7 @@ region_items = {
         "Black Serpent Standard",
         "Gurthang",
         "Ring of Power",
-        "Palantir"
+        "Palantír"
     ],
 
     "Mirkwood": [
@@ -65,14 +65,14 @@ region_items = {
         "Staff of Saruman",
         "Gurthang",
         "Ring of Power",
-        "Palantir"
+        "Palantír"
     ],
 
     "Khazad-dum": [
         "The Axe of Durin",
         "Glamdring",
         "Dwarven Ring",
-        "Palantir"
+        "Palantír"
     ],
 
     "Numenor": [
@@ -82,7 +82,7 @@ region_items = {
         "Nenya",
         "Gurthang",
         "Ring of Power",
-        "Palantir"
+        "Palantír"
     ],
 
     "Gondolin": [
@@ -91,7 +91,7 @@ region_items = {
         "Nenya",
         "Gurthang",
         "Lorien Cloak",
-        "Palantir"
+        "Palantír"
     ],
 
     "Mordor": [

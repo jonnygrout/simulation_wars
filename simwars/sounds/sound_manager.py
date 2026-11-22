@@ -153,11 +153,12 @@ def buy_unit(unit, short=False, sleep=False, teir2cre=False, first_faction_buy=N
             t_path = f"on_buy/{"#" if ((short or teir2cre) and not first_faction_buy) else ""}{unit}-0{x}.wav"
         sound = Path(SOUND_DIR / t_path)
         if not sound.exists():
-            if x == 0 and not teir2cre:
+            if x == 0 and ((not teir2cre) or ("#" not in t_path)):
                 t_path = f"on_buy/{"#" if "#" not in t_path else ""}{unit}.wav"
                 sound = Path(SOUND_DIR / t_path)
                 if not sound.exists():
                     break
+                sound_files.append(sound._str)
             else:
                 break
         else:
@@ -168,8 +169,9 @@ def buy_unit(unit, short=False, sleep=False, teir2cre=False, first_faction_buy=N
 
 creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", "Witch-King", "Elrond", "Elendil", "Ghan-buri-Ghan", "Boromir",
                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
-                 "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "WactcherOfTheWaters", "Thranduil",
+                 "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "Thranduil",
                  "KhazadHearthguard", "RohirrimCaptain", 'Volcano', "Meteor", "DragonOfTheNorth", "SwanKnight", "Imrahil", "UrukHaiChampion", "UrukHaiBerserker", "MouthOfSauron",
-                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil", "BlackBeast", "Hobbits", "VolcanoDwarf"]
+                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil", "BlackBeast", "Hobbits", "VolcanoDwarf", "Elladan", "Elrohir", "Lurtz", "Azaghal", "Thranduil", "WactcherOfTheWaters",
+                 "MordorOrc", "Edain", "Hurin", "Eldar", "Fingolfin"]
 creature_battle = ["MordorOrcDrummer", "Druadan", "GreatEagle", "HaradrimMumakil", "CaveTroll", "MountainDwarfWarHorner", "KhazadHearthguard", "RohirrimCaptain", "Volcano", "Meteor", "GoblinFanatic"]
 playing = ""

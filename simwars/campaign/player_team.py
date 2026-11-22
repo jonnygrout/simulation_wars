@@ -101,13 +101,13 @@ class PlayerTeam:
         try:
             self.audio_level = int(audio)-1
         except Exception:
-            self.audio_level = 1
+            self.audio_level = 2
         if self.audio_level >= 2:
             sound_manager.shorter_audio = True
         
 
         if set_hero:
-            hero_budget = round(150000/(self.difficulty*0.7))
+            hero_budget = round(15000000/(self.difficulty*0.7))
             self.units = {self.make_hero(hero_budget)}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3
