@@ -21,6 +21,7 @@ ITEM_PREFIXES = {
     "Staff of Saruman": "staff_of_saruman",
     "Ring of Power": "ring_of_power",
     "Palantír": "palantir",
+    "Bow of Galadriel": "bow_of_galadriel"
 }
 region_items = {
     "Goblin town": [
@@ -39,7 +40,8 @@ region_items = {
     "Mirkwood": [
         "Nenya",
         "The One Ring",
-        "Lorien Cloak"
+        "Lorien Cloak",
+        "Bow of Galadriel"
     ],
 
     "Isengard": [
@@ -193,6 +195,18 @@ def lorien_cloak_buff_user(user):
     user.add_ability("disengage", 2)
     user.add_ability("dodge", 2)
     user.max_accuracy += 2
+
+
+
+def bow_of_galadriel_buff_user(user):
+    play_item("bow_of_galadriel")
+    user.ranged = True
+    user.range = 5 if user.range == 0 else user.range+2
+    user.accuracy += 2
+    user.attacks += 1
+    user.add_ability("Bard_black_arrow", 2, ignore_max=True)
+    user.add_ability("pierce", 2),
+    user.add_ability("double_strike", 2)
 
 
 

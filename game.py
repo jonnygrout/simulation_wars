@@ -141,14 +141,14 @@ region_order = [
 scouting_order = [
     "Goblin town",
     "Harad",
-    #"the Wild-lands",
+    "the Wild-lands",
     "Mirkwood",
     "Isengard",
     "Rohan",
-    #"the Wild North"
+    "the Wild North"
     "Gondor",
     "Khazad-dum",
-    #"the Dark-lands",
+    "the Dark-lands",
     "Numenor",
     "Gondolin",
     "Mordor"

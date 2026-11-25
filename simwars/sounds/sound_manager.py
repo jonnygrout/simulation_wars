@@ -172,6 +172,6 @@ creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", 
                  "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "Thranduil",
                  "KhazadHearthguard", "RohirrimCaptain", 'Volcano', "Meteor", "DragonOfTheNorth", "SwanKnight", "Imrahil", "UrukHaiChampion", "UrukHaiBerserker", "MouthOfSauron",
                  "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil", "BlackBeast", "Hobbits", "VolcanoDwarf", "Elladan", "Elrohir", "Lurtz", "Azaghal", "Thranduil", "WactcherOfTheWaters",
-                 "MordorOrc", "Edain", "Hurin", "Eldar", "Fingolfin"]
+                 "MordorOrc", "Edain", "Hurin", "Eldar", "Fingolfin", "Tuor", "HouseOfTheWing", "HouseOfTheSwallow", "Duilin", "HouseOfTheHammer", "Rog", "Glorfindel", "HouseOfTheGoldonFlower"]
 creature_battle = ["MordorOrcDrummer", "Druadan", "GreatEagle", "HaradrimMumakil", "CaveTroll", "MountainDwarfWarHorner", "KhazadHearthguard", "RohirrimCaptain", "Volcano", "Meteor", "GoblinFanatic"]
 playing = ""
