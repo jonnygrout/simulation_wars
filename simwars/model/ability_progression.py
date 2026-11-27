@@ -86,7 +86,7 @@ damaging_abilities = [
 assassin_abilities = ["assassinate", "headhunter", "soul_harvest", "disengage"]
 crowd_control_factions = ["Ringwraith", "Troll", "Ents"]
 tough_factions = ["Gondorian", "MountainDwarf", "UrukHai"]
-damaging_factions = ["BlackNumenorean", "Eldar", "HighElf", "VolcanoDwarf", "WoodElf"]
+damaging_factions = ["BlackNumenorean", "Eldar", "HighElf", "BelegostDwarf", "WoodElf"]
 assassin_factions = ["BlackNumenorean", "WoodElf", "Dunedain", "Ringwraith"]
 
 

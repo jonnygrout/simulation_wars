@@ -10,9 +10,9 @@
     "stages": [
         {"MountainDwarfAxe":15, "MountainDwarfShield":10},
 
-        {"WactcherOfTheWaters": 1, "MountainDwarfAxe":25, "MountainDwarfCrossbow":10, "VolcanoDwarfBroadsword":15, "KhazadHearthguard":3, "IronHillsPikeman": 15},
+        {"WactcherOfTheWaters": 1, "MountainDwarfAxe":25, "MountainDwarfCrossbow":10, "BelegostDwarfBroadsword":15, "KhazadHearthguard":3, "IronHillsPikeman": 15},
 
-        {"Dain": 1, "MountainDwarfWarHorner":15, "MountainDwarfCaptain":10, "MountainDwarfChariot":20, "MountainDwarfAxe":70, "MountainDwarfCrossbow":25, "VolcanoDwarfBroadsword":25, "DwarvenFlamecaster":10, "IronHillsPikeman": 30, "KhazadHearthguard":5, "MountainDwarfChampion": 10, "VolcanoDwarfDemolisher": 12},
+        {"Dain": 1, "MountainDwarfWarHorner":15, "MountainDwarfCaptain":10, "MountainDwarfChariot":20, "MountainDwarfAxe":70, "MountainDwarfCrossbow":25, "BelegostDwarfBroadsword":25, "DwarvenFlamecaster":10, "IronHillsPikeman": 30, "KhazadHearthguard":5, "MountainDwarfChampion": 10, "BelegostDwarfDemolisher": 12},
 
         {
             "Dain": 2,
@@ -24,18 +24,18 @@
             "MountainDwarfAxe":500,
             "MountainDwarfCaptain":25,
             "MountainDwarfCrossbow":80,
-            "VolcanoDwarfCaptain":20,
-            "VolcanoDwarfBroadsword":120,
+            "BelegostDwarfCaptain":20,
+            "BelegostDwarfBroadsword":120,
             "DwarvenFlamecaster":35,
             "KhazadHearthguard":60,
             "Durin":2,
             "MountainDwarfChampion":20,
-            "VolcanoDwarfChampion":15,
-            "VolcanoDwarfDemolisher":45,
+            "BelegostDwarfChampion":15,
+            "BelegostDwarfDemolisher":45,
             "IronHillsPikeman":120
         }
     ],
-    "forbidden": ["MountainDwarf", "VolcanoDwarf"]
+    "forbidden": ["MountainDwarf", "BelegostDwarf"]
 },
 
 "Numenor": {

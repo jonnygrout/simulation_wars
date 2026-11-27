@@ -15,7 +15,7 @@
     "Ringwraith": ["burn", "shieldwall", "block", "double_strike", "regenerate", "heal_army", "heal_elite"],
     "Troll": ["poison", "burn", "assassinate", "focus", "headhunter", "disengage", "shieldwall", "duelist", "reincarnate", "heal_army", "heal_elite"],
     "UrukHai": ["poison", "regenerate", "reincarnate", "headhunter", "assassinate", "heal_army", "heal_elite"],
-    "VolcanoDwarf": ["poison", "assassinate", "reincarnate", "soul_harvest", "heal_army", "heal_elite"],
+    "BelegostDwarf": ["poison", "assassinate", "reincarnate", "soul_harvest", "heal_army", "heal_elite"],
     "Wizard": [],
     "WoodElf": ["burn", "shieldwall", "berserk", "explode", "splash", "unyielding", "terror", "dread", "soul_harvest", "thorns", "reincarnate", "lifesteal"],
     "HaradrimMumakil": [],

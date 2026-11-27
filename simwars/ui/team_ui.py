@@ -134,7 +134,7 @@ def get_faction_color(cre_key, tier2=False, tint=1):
             "MordorOrc": "#9c8282",        # dusty red
             "UrukHai": "#866767",          # dark maroon
             "MountainDwarf": "#b6a986",    # aged bronze
-            "VolcanoDwarf": "#967763",     # volcanic brown
+            "BelegostDwarf": "#967763",     # volcanic brown
             "Gondorian": "#a5aec4",        # steel blue
             "Numenorean": "#8893b1",       # royal blue
             "Dunedain": "#829db5",         # weathered blue

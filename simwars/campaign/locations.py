@@ -46,7 +46,7 @@ terrain_suitability = {
 
     "UrukHai": ["Rough", "OpenPlains", "Mountain"],
 
-    "VolcanoDwarf": ["Volcanic", "Mountain", "Cave"],
+    "BelegostDwarf": ["Volcanic", "Mountain", "Cave"],
 
     "WildBeasts": ["Forest", "Rough", "Mountain"],
 

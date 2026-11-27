@@ -248,7 +248,7 @@ tier2_descriptions =  {
         "and better disciplined than ordinary Orcs, making them formidable assault troops."
     ),
 
-    "VolcanoDwarf": (
+    "BelegostDwarf": (
         "Dwarves who forge their weapons in the heat of volcanic mountains. Volcano "
         "Dwarves combine heavy armor with fiery weapons and exceptional craftsmanship."
     ),

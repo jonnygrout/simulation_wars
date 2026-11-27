@@ -181,7 +181,7 @@ Notification {
 .faction-uruk { color: #cc3333; }
 
 .faction-dwarf { color: #ffaa33; }
-.faction-volcanodwarf { color: #ff6633; }
+.faction-BelegostDwarf { color: #ff6633; }
 
 .faction-gondor { color: #ccccff; }
 .faction-rohan { color: #ffee88; }

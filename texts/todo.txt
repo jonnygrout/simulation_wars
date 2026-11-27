@@ -34,9 +34,6 @@ Unit performance graphs
 Unit type performance graphs
 Individual unit performance
 
-Add more audio for unit interactions and some heroes
-Do audio for items
 
-add items:
-bow of galadriel?
-palantir
+add unit orcobal? (orc in fall on gondolin, killed by ecthelion)
+Isildur audio

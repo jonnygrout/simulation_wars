@@ -14,7 +14,7 @@ team2 = teamadd(set(), {'IronHillsPikeman': 100, "WactcherOfTheWaters": 1, "Moun
 
 battlesetup(team1, 0, team2, 0, narration=True, pause=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, audio_level=2)
 # input("again?")
-# battlesetup(teamadd(set(), {'VolcanoDwarfDemolisher': 100}, pc=2), 0, teamadd(set(), {'IronHillsPikeman': 100}, pc=2), 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
+# battlesetup(teamadd(set(), {'BelegostDwarfDemolisher': 100}, pc=2), 0, teamadd(set(), {'IronHillsPikeman': 100}, pc=2), 0, narration=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True)
 
 # with open(DATA_DIR / "gamestages.json") as cre_file:
 #     gamestages = json.load(cre_file)

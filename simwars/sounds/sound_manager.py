@@ -171,7 +171,7 @@ creature_keys = ["Gandalf", "Aragorn", "Balrog", "Saruman", "Fangorn", "Grond", 
                  "Legolas", "Durin", "HaradrimMumakil", "CaveTroll", "TrollKing", "Ar-Pharazon", "HaradrimStandardBearer", "Helm", "MountainDwarfWarHorner", "Eorl",
                  "NazgulMounted", "Nazgul", "Shelob", "GreatEagle", "GoblinFanatic", "MordorOrcDrummer", "Druadan", "Eorlingas", "Ents", "Dunedain", "Thranduil",
                  "KhazadHearthguard", "RohirrimCaptain", 'Volcano', "Meteor", "DragonOfTheNorth", "SwanKnight", "Imrahil", "UrukHaiChampion", "UrukHaiBerserker", "MouthOfSauron",
-                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil", "BlackBeast", "Hobbits", "VolcanoDwarf", "Elladan", "Elrohir", "Lurtz", "Azaghal", "Thranduil", "WactcherOfTheWaters",
-                 "MordorOrc", "Edain", "Hurin", "Eldar", "Fingolfin", "Tuor", "HouseOfTheWing", "HouseOfTheSwallow", "Duilin", "HouseOfTheHammer", "Rog", "Glorfindel", "HouseOfTheGoldonFlower"]
+                 "Gil-galad", "Bard", "ColdDrake", "Azog", "Dain", "Thorin", "TomBombadil", "BlackBeast", "Hobbits", "BelegostDwarf", "Elladan", "Elrohir", "Lurtz", "Azaghal", "Thranduil", "WactcherOfTheWaters",
+                 "MordorOrc", "Edain", "Hurin", "Eldar", "Fingolfin", "Tuor", "HouseOfTheFountain", "HouseOfTheWing", "HouseOfTheSwallow", "Duilin", "HouseOfTheHammer", "Rog", "Glorfindel", "HouseOfTheGoldonFlower"]
 creature_battle = ["MordorOrcDrummer", "Druadan", "GreatEagle", "HaradrimMumakil", "CaveTroll", "MountainDwarfWarHorner", "KhazadHearthguard", "RohirrimCaptain", "Volcano", "Meteor", "GoblinFanatic"]
 playing = ""

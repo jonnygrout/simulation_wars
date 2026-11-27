@@ -812,7 +812,7 @@
             "commander": 5
         },
         "targets": ["all"],
-        "faction_requirements": "VolcanoDwarf",
+        "faction_requirements": "BelegostDwarf",
         "effects": {
             "health": 1,
             "power": 2
@@ -831,7 +831,7 @@
             "commander": 15
         },
         "targets": ["all"],
-        "faction_requirements": "VolcanoDwarf",
+        "faction_requirements": "BelegostDwarf",
         "effects": {
             "health": 1,
             "power": 2

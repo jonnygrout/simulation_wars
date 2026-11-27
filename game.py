@@ -164,7 +164,10 @@ region_costs = {"Khazad-dum": (71700, 1183000),
 "Gondolin": (214670, 2679000),
 "Mirkwood": (97670, 97670),
 "Harad": (25530, 145000),
-"Goblin town": (3600, 3600)}
+"Goblin town": (3600, 3600),
+"the Wild-lands": (40000, 80000),
+"the Wild North": (50000, 250000),
+"the Dark-lands": (100000, 1200000)}
 
 region_units = {
     "Goblin town": "GoblinSword",

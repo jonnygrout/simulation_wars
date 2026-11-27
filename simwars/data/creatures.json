@@ -1066,9 +1066,9 @@
         "value": 60,
         "final": false
     },
-    "VolcanoDwarf": {
+    "BelegostDwarf": {
         "aainherits": "Dwarf",
-        "name": "Volcano Dwarves",
+        "name": "Dwarves of Belegost",
         "power": 10,
         "attacks": 2,
         "armor": 12,
@@ -1338,7 +1338,7 @@
         "final": true
     },
     "Azaghal": {
-        "aainherits": "VolcanoDwarf",
+        "aainherits": "BelegostDwarf",
         "name": "Azagh\u00e2l King of Belegost",
         "power": 17,
         "attacks": 3,
@@ -1365,9 +1365,9 @@
         "accuracy": 11,
         "final": true
     },
-    "VolcanoDwarfCaptain": {
-        "aainherits": "VolcanoDwarf",
-        "name": "Volcano Dwarven Captain",
+    "BelegostDwarfCaptain": {
+        "aainherits": "BelegostDwarf",
+        "name": "Belegost Dwarf Captain",
         "power": 13,
         "armor": 16,
         "health": 19,
@@ -1387,9 +1387,9 @@
         "damage_type": "fire",
         "final": true
     },
-    "VolcanoDwarfChampion": {
-        "aainherits": "VolcanoDwarf",
-        "name": "Volcano Dwarven Champion",
+    "BelegostDwarfChampion": {
+        "aainherits": "BelegostDwarf",
+        "name": "Belegost Dwarf Champion",
         "power": 14,
         "attacks": 3,
         "armor": 16,
@@ -1411,8 +1411,8 @@
         "final": true
     },
     "DwarvenFlamecaster": {
-        "aainherits": "VolcanoDwarf",
-        "name": "Dwarven Flamecaster",
+        "aainherits": "BelegostDwarf",
+        "name": "Belegost Flamecaster",
         "power": 13,
         "armor": 11,
         "health": 16,
@@ -1428,9 +1428,9 @@
         "final": true,
         "ranged": true
     },
-    "VolcanoDwarfDemolisher": {
-        "aainherits": "VolcanoDwarf",
-        "name": "Volcano Dwarven Demolisher",
+    "BelegostDwarfDemolisher": {
+        "aainherits": "BelegostDwarf",
+        "name": "Belegost Dwarf Demolisher",
         "power": 12,
         "armor": 10,
         "health": 16,
@@ -1448,9 +1448,9 @@
         "damage_type": "fire",
         "final": true
     },
-    "VolcanoDwarfBroadsword": {
-        "aainherits": "VolcanoDwarf",
-        "name": "Volcano Dwarven Berserker",
+    "BelegostDwarfBroadsword": {
+        "aainherits": "BelegostDwarf",
+        "name": "Belegost Dwarf Berserker",
         "value": 621,
         "speed": 1.3,
         "damage_type": "fire",
@@ -1460,7 +1460,7 @@
         "final": true
     },
     "Volcano": {
-        "aainherits": "VolcanoDwarf",
+        "aainherits": "BelegostDwarf",
         "name": "Volcano",
         "power": 6,
         "armor": 16,

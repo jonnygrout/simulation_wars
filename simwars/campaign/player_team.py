@@ -547,9 +547,9 @@ class PlayerTeam:
             if specific_event:
                 event_func = globals()[specific_event]()
             else:
-                event_func = random.choices(worse, weights=[side_bonus_dict[x] for x in worse])
+                event_func = random.choices(worse, weights=[side_bonus_dict[x] for x in worse])[0]
                 if better_ones:
-                    event_func = random.choices(better, weights=[side_bonus_dict[x] for x in better])
+                    event_func = random.choices(better, weights=[side_bonus_dict[x] for x in better])[0]
             if event_func != relic:
                 event_func(self)
             else:

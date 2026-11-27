@@ -4,7 +4,7 @@
     "MountainDwarfShield": 0.006,
     "WactcherOfTheWaters": 0.001,
     "MountainDwarfCrossbow": 0.073,
-    "VolcanoDwarfBroadsword": 0.101,
+    "BelegostDwarfBroadsword": 0.101,
     "KhazadHearthguard": 0.043,
     "IronHillsPikeman": 0.104,
     "Dain": 0.002,
@@ -13,13 +13,13 @@
     "MountainDwarfChariot": 0.044,
     "DwarvenFlamecaster": 0.028,
     "MountainDwarfChampion": 0.019,
-    "VolcanoDwarfDemolisher": 0.036,
+    "BelegostDwarfDemolisher": 0.036,
     "MountainDwarfDreadnought": 0.025,
     "MountainDwarfIronbreaker": 0.051,
     "Thorin": 0.001,
-    "VolcanoDwarfCaptain": 0.013,
+    "BelegostDwarfCaptain": 0.013,
     "Durin": 0.001,
-    "VolcanoDwarfChampion": 0.010
+    "BelegostDwarfChampion": 0.010
   },
 
   "Numenor": {

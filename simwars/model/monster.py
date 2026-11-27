@@ -137,7 +137,7 @@ base_units = {
     "Southrons": "HaradrimSword",
     "Troll": "HillTroll",
     "UrukHai": "UrukHaiSword",
-    "VolcanoDwarf": "VolcanoDwarfBroadsword",
+    "BelegostDwarf": "BelegostDwarfBroadsword",
     "WildBeasts": "WildBeasts",
     "Wizard": "Wizard",
     "WoodElf": "WoodElfBow",
@@ -550,6 +550,7 @@ class Monster:
         for ability, amount in self.ability_changes[bonus].items():
             if ability not in self.base_abilities:
                 input("Problem in monster.py line 553")
+                # broken right after power of fear from one ring?
                 continue
             self.base_abilities[ability] -= amount*perc_delete
             self.ability_changes[bonus][ability] -= amount*perc_delete
