@@ -3324,7 +3324,7 @@
             "thorns": 2
         },
         "value": 158210,
-        "accuracy": 12,
+        "accuracy": 13,
         "tags": [
             "wraith"
         ],
@@ -3333,7 +3333,7 @@
     "NazgulMounted": {
         "aainherits": "Ringwraith",
         "name": "Mounted Nazg\u00fbl",
-        "power": 16,
+        "power": 16.5,
         "health": 40,
         "speed": 2,
         "abilities": {

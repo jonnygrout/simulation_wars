@@ -6,7 +6,7 @@ from simwars.paths import DATA_DIR
 import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
-from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin, terrain_applier
+from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin, terrain_applier, location_dict, stronghold_dict
 
 def team_regain(team, regain=0.4):
     for x in team:
@@ -150,21 +150,6 @@ def make_region(name, fights, terrains, stage_number, team, multipliers=None):
     stronghold_index = len(fights) - (1 if team.scouts_beaten < 2 else 2)
     last_fight = i == len(fights) - 1
 
-    location_dict = {
-        "Isengard": orthanc,
-        "Gondor": minas_tirith,
-        "Khazad-dum": kazad_dum,
-        "Gondolin": gondolin,
-        "Mordor": barad_dur
-    }
-
-    stronghold_dict = {
-        "Isengard": "Orthanc",
-        "Gondor": "Minas Tirith",
-        "Khazad-dum": "Kazad-Dum",
-        "Gondolin": "Gondolin",
-        "Mordor": "Barad-Dur"
-    }
 
     # Select this stage's fight
     fight = fights[i]

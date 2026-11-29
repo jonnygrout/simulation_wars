@@ -84,30 +84,33 @@ class PlayerTeam:
 
 # Init functions
 
-    def __init__(self, type, set_difficulty=True, set_hero=True, set_nation=True, set_army=True, give_ring=True):
+    def __init__(self, type, set_difficulty=True, set_hero=True, set_nation=True, set_army=True, give_ring=True, set_name=True):
         self.type = type
         self.team_items = []
         self.aligned = []
         self.anti_aligned = []
         self.forbidden = []
-        if set_difficulty:
+        if type == "generic":
+            set_difficulty, set_hero, set_nation, set_army, give_ring, set_name = False, False, False, False, False, False
+        if set_difficulty and type != "2_player":
             diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
             diff = diff if diff else "2"
             if diff == "test":
                 self.set_testing()
                 return
             self.difficulty = difficulty_dict.get(diff, float(diff))
-        audio = input("How much audio do you want(1,2,3)? ")
-        try:
-            self.audio_level = int(audio)-1
-        except Exception:
-            self.audio_level = 2
-        if self.audio_level >= 2:
-            sound_manager.shorter_audio = True
+        if type not in ["2_player", "generic"]:
+            audio = input("How much audio do you want(1,2,3)? ")
+            try:
+                self.audio_level = int(audio)-1
+            except Exception:
+                self.audio_level = 2
+            if self.audio_level >= 2:
+                sound_manager.shorter_audio = True
         
 
         if set_hero:
-            hero_budget = round(15000000/(self.difficulty*0.7))
+            hero_budget = round(10000000/(self.difficulty*0.7))
             self.units = {self.make_hero(hero_budget)}
             self.hero.xp_multiplier -= self.difficulty/8 - 2/8
             self.tier_access[self.hero.inherits] += 0.3
@@ -145,12 +148,13 @@ class PlayerTeam:
                     self.hero.item = "The One Ring"
                     self.add_item("The One Ring", self.hero)
 
-        self.name = input("Name your army: ")
-        if self.name == "saved army":
-            self.saved_army()
-        elif type == "campaign" and set_army:
-            print("\nBuild your starting army:")
-            self.spend_gold(self.allowed_units)
+        if set_name:
+            self.name = input("Name your army: ")
+            if self.name == "saved army":
+                self.saved_army()
+            elif type == "campaign" and set_army:
+                print("\nBuild your starting army:")
+                self.spend_gold(self.allowed_units)
 
     def __post_init__(self):
         self.base_gold = self.gold
@@ -386,7 +390,7 @@ class PlayerTeam:
     def make_hero(self, amount:int):
         input("\nChoose a hero to lead your army")
 
-        while self.type == "campaign":
+        while self.type in ["campaign", "2_player"]:
             hero_set, _cash = team_ui(amount, tier2, new_try=False, only_affordable=True, give_titles=True, audio_level=self.audio_level)
             if len(hero_set) == 1:
                 break

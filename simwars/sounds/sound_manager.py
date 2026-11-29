@@ -50,7 +50,7 @@ def get_audio_length(filename):
 current_background = None
 current_background_list = None
 
-def play_backgrounds(path_list, volume=85):
+def play_backgrounds(path_list, volume=70):
     global current_background, current_background_list
 
     if current_background:

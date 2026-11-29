@@ -476,7 +476,7 @@ def lifesteal(ctx:CombatContext):
         heal = int(min(ctx.value, target.health) * mul)
         heal += attacker.synergies["berserk_heal_bonus"]
         attacker.health = min(attacker.max_health, attacker.health + heal)
-        ctx.value -= min(min(round(max(heal / (lifesteal_level / 4), 1)), heal*2), ctx.value)
+        ctx.value -= 1
         if heal >= 10 or attacker.health - heal < 5:
             add_ability_event(ctx, f"{attacker.display_name} healed for {heal}.")
 
