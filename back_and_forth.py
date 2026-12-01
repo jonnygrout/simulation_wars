@@ -262,7 +262,7 @@ def resolve_move(state, army, dest_index):
     dest.owner = state.current
     state.moved.add(army)
     state.log.append(f"Army moved to tile {dest.index + 1}.")
-    if dest_index in [0, len(state.tile_map)-1]:
+    if dest.start_of not in [None, state.current]:
         state.won = state.current
 
 
