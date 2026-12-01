@@ -12,7 +12,7 @@ from simwars.campaign.items import item_functions, region_items
 from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, merchant, training, scout, units_scout
 from simwars.sounds.sound_manager import buy_oliphaunt, pause_background
 import simwars.sounds.sound_manager as sound_manager
-
+from dataclasses import field
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
@@ -27,7 +27,7 @@ class PlayerTeam:
     # units are all the units in the team
     units:set
     # scout_groups are a list of the groups of scouts
-    scout_groups: list[set] = []
+    scout_groups: list[set] = field(default_factory=list)
     gold = 0
     difficulty = 2
     hero = 0
@@ -52,6 +52,7 @@ class PlayerTeam:
     in_stronghold:bool = False
     scouting_score:float = 0
     scouting_bonus:float = 1
+    sub_armies:list[PlayerTeam]
 
     base_gold = 0
     ambushing = 0
@@ -78,13 +79,14 @@ class PlayerTeam:
     scouts_beaten = 0
 
     team_items:list
-    location_changes = {}
+    location_changes:dict
     team_value:int = 0
 
 
 # Init functions
 
     def __init__(self, type, set_difficulty=True, set_hero=True, set_nation=True, set_army=True, give_ring=True, set_name=True):
+        self.sub_armies: list["PlayerTeam"] = []
         self.type = type
         self.team_items = []
         self.aligned = []
@@ -99,6 +101,9 @@ class PlayerTeam:
                 self.set_testing()
                 return
             self.difficulty = difficulty_dict.get(diff, float(diff))
+        if type == "test":
+            self.set_testing()
+            return
         if type not in ["2_player", "generic"]:
             audio = input("How much audio do you want(1,2,3)? ")
             try:
@@ -336,7 +341,7 @@ class PlayerTeam:
                 self.tier_access_temp[tier] += 0.2
 
 
-    def spend_gold(self, allowed:list|None=None, invested=False):
+    def spend_gold(self, allowed:list|None=None, invested=False, spend_limit=None, return_units=False):
         if allowed is None:
             allowed = self.allowed_units
         if allowed[0] == self.nation:
@@ -350,11 +355,19 @@ class PlayerTeam:
         self.gold = round(self.gold)
         print(f"You have {self.gold} gold.")
         spend = self.gold if not invested else round(self.gold + self.invested)
-        self.units, remaining_gold = team_ui(
-            spend, tier2, current_team=self.units, nation=self.nation, new_try=False, forbidden_units=[x for x in final_creatures_list if x not in allowed], give_titles=True, audio_level=self.audio_level
+        if spend_limit:
+            spend = min(spend, spend_limit)
+        units_bought, remaining_gold = team_ui(
+            spend, tier2, current_team=self.units, nation=self.nation, new_try=False, only_purchased=True, forbidden_units=[x for x in final_creatures_list if x not in allowed], give_titles=True, audio_level=self.audio_level
         )
+        self.units.update(units_bought)
         print(f"Spent {self.gold - remaining_gold} gold. Remaining: {remaining_gold}")
         self.gold = remaining_gold
+        self.invested = 0
+        if spend_limit:
+            self.gold += max(0, spend-spend_limit)
+        if return_units:
+            return units_bought
 
     def heal_army(self, complete:bool=False):
         for x in self.units:
@@ -562,12 +575,12 @@ class PlayerTeam:
     def set_testing(self):
         self.difficulty = 2
         self.audio_level = 1
-        self.hero = crereturn("Aragorn", pc=2)
+        self.hero = crereturn(random.choice(["Aragorn", "Durin", "Fingolfin", "Gil-galad", "Bard"]), pc=2)
         self.units = {self.hero}
         self.nation = self.hero.top_inherits
         self.nation_2 = self.hero.inherits
         self.time = 2
-        self.gold = round(80000000/self.difficulty)
+        self.gold = round(8000)
         self.hero.item = "The One Ring"
         self.add_item("The One Ring", self.hero)
         nation_buffs(self.nation)

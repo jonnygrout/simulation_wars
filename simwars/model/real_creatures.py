@@ -337,7 +337,7 @@ HEROES_SHORT = [
     "TomBombadil",
     "Fangorn",
     "Grond",
-    "Elrond",
+    "Glaurung",
     "Boromir",
     "Imrahil",
     "Rog",

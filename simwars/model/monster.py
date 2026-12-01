@@ -549,13 +549,19 @@ class Monster:
         # undo flat ability bonuses
         for ability, amount in self.ability_changes[bonus].items():
             if ability not in self.base_abilities:
-                input("Problem in monster.py line 553")
+                input(f"Problem in monster.py line 553\ncreature: {self.name}\nbonus: {bonus}\nability, amount: {ability} {amount}")
+                del self.ability_changes[bonus][ability]
                 # broken right after power of fear from one ring?
                 continue
             self.base_abilities[ability] -= amount*perc_delete
             self.ability_changes[bonus][ability] -= amount*perc_delete
             if self.base_abilities[ability] <= 0:
                 del self.base_abilities[ability]
+
+        if perc_delete == 1:
+            self.ability_changes[bonus] = defaultdict(float)
+
+
 
         for ability, mul_amount in self.ability_mul_changes[bonus].items():
             self.base_abilities[ability] = self.base_abilities[ability]/(1+(mul_amount-1)*perc_delete)

@@ -156,6 +156,7 @@ def battlesetup(
     team2_fortress=False,
     random_stuff=False,
     team1_name=None,
+    team2_name=None,
     campaign_team=None,
     pause=False,
     titles=False,
@@ -171,7 +172,7 @@ def battlesetup(
                         stats(team1, team1f, rond, 2, 2, team1fh, team2f) if not extended_stats else stats(team1, team1f, rond, 2, 2, team1fh, team2f, True)
                         team2 = set()
                     if team2:
-                        print("team 2 won!")
+                        print(f"{'team 2' if not team2_name else team2_name} won!")
                         stats(team2, team2f, rond, 2, 2, team2fh, team1f) if not extended_stats else stats(team2, team2f, rond, 2, 2, team2fh, team1f, True)
                         team1 = set()
 
