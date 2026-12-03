@@ -38,15 +38,16 @@ Individual unit performance
 add unit orcobal? (orc in fall on gondolin, killed by ecthelion)
 Isildur audio
 
-Two player thingy next: why players are recruiting so many times
+Two player thingy
 
 BACK AND FORTH--------------
 single line game
 extended 2d controls for armies
 multi-lined
+armies extended controls
 fortress extended control
 supply stations
-armies extended controls
+
 heroes' powers
 hexagon?
 different boards

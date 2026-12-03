@@ -17,8 +17,13 @@ from textual.containers import Horizontal
 from textual.widgets import Static, Input, RichLog
 from simwars.campaign.rewards import reward_xp
 import sys
+import math
 
 class GameState:
+    tile_map: list[list[Tile]]
+    current: PlayerTeam
+    moved: set
+    log: list
     def __init__(self, tile_map, team1, team2):
         self.tile_map = tile_map
         self.team1, self.team2 = team1, team2
@@ -29,7 +34,7 @@ class GameState:
         self.buying_time = 0
     
     def tile_of(self, army):
-        return next((t for t in self.tile_map if t.army is army), None)
+        return next((t for r in self.tile_map for t in r if t.army is army), None)
 
     def all_moved(self) -> bool:
         return all(a in self.moved for a in self.current.sub_armies if self.tile_of(a))
@@ -40,20 +45,58 @@ with open(DATA_DIR / "terrains.json") as cre_file:
 with open(DATA_DIR / "gamestages.json") as f:
     gamestages = json.load(f)
 
+army_catagories = {
+    (0, 100): 1, # Affects 1 square radius (itself)
+    (101, 700): 2,
+    (701, 1500): 3,
+    (1501, 10000000000): 4
+}
+
 class Tile:
-    army = None
+    army:PlayerTeam = None
     function = None
     terrain = None
-    owner = None
-    index = None
+    owner:PlayerTeam = None
+    not_owner:PlayerTeam = None
+    index:tuple[int, int] = None
     fortress = None
-    text = None
-    start_of = None
+    text:str = None
+    start_of:PlayerTeam = None
+    turned_perc:float
+    turned: dict[PlayerTeam: float]
+    def __init__(self):
+        self.turned = {}
     def load(self):
-        if self.army:
-            if self.fortress:
-                self.fortress(self.army)
-            loc.terrain_applier(self.army.units, self.terrain)
+        for team, value in self.turned.items():
+            if self.owner:
+                if value > max(100, self.turned[self.owner]):
+                    self.not_owner = self.owner
+                    self.owner = team
+                if value > 150:
+                    self.turned[team] = 130 + ((value-130)/3)
+            else:
+                if value > 100:
+                    self.owner = team
+                    self.not_owner = next(arm for arm in self.turned if arm != team)
+        for team in self.turned:
+            if not (self.army in team.sub_armies):
+                self.turned[team] *= 0.8
+
+    @property
+    def turned_perc(self):
+        if not self.owner or not self.not_owner:
+            return "?"
+        if self.owner:
+            en_am = self.turned[self.not_owner]
+            fr_am = max(self.turned[self.owner], 100)
+            perc = round(en_am/fr_am, 1)
+        else:
+            am = max(self.turned.values())
+            perc = round(am/100, 1)
+        return perc
+        
+    def get_distance_from(self, dest_index):
+        return sum([abs(self.index[ind]-dest_index[ind]) for ind in range(2)])
 
 def roundval(team, mult):
     def test_team(team: set) -> int:
@@ -84,45 +127,45 @@ def create_sub_army(team, units):
     sub_army.audio_level = team.audio_level
     return sub_army
 
-input("Welcome to the Back and Forth Campaign! In this campaign, you will be moving back and forth between two regions, fighting for control. Press Enter to continue...")
-tile_number = input("How many tiles do you want in this campaign? (Default is 5, must be odd and over 3) ")
-try:
-    tile_number = int(tile_number)
-    if tile_number % 2 == 0:
-        print("You entered an even number, so 1 has been added to make it odd.")
-        tile_number += 1
-    if tile_number < 3:
-        print("You entered a number less than 3, so 3 has been chosen.")
-        tile_number = 3
-except Exception:
-    tile_number = 5
-# Combined settings
-audio = input("How much audio do you want in this game(1,2,3)? ")
-try:
-    audio_level = int(audio)-1
-except Exception:
-    audio_level = 2
-if audio_level >= 2:
-    sound_manager.shorter_audio = True
-time = input("How fast do you want battles to go? 1: fast, 2: medium, 3: slow ")
-if time == "":
-    time = 2
-try:
-    time = float(time)
-except Exception:
-    time = 2
-    print("You did not enter a valid option, medium has been chosen.")
-time = time / 2
+# input("Welcome to the Back and Forth Campaign! In this campaign, you will be moving back and forth between two regions, fighting for control. Press Enter to continue...")
+# tile_number = input("How many tiles do you want in this campaign? (Default is 5, must be odd and over 3) ")
+# try:
+#     tile_number = int(tile_number)
+#     if tile_number % 2 == 0:
+#         print("You entered an even number, so 1 has been added to make it odd.")
+#         tile_number += 1
+#     if tile_number < 3:
+#         print("You entered a number less than 3, so 3 has been chosen.")
+#         tile_number = 3
+# except Exception:
+#     tile_number = 5
+# # Combined settings
+# audio = input("How much audio do you want in this game(1,2,3)? ")
+# try:
+#     audio_level = int(audio)-1
+# except Exception:
+#     audio_level = 2
+# if audio_level >= 2:
+#     sound_manager.shorter_audio = True
+# time = input("How fast do you want battles to go? 1: fast, 2: medium, 3: slow ")
+# if time == "":
+#     time = 2
+# try:
+#     time = float(time)
+# except Exception:
+#     time = 2
+#     print("You did not enter a valid option, medium has been chosen.")
+# time = time / 2
 # Team creation
 input("\nPlayer 1, make your army! First you will select one commander.")
-# time = 1
-# audio_level = 0
-# tile_number = 5
-team1 = PlayerTeam("2_player", False, set_army=False, give_ring=False)
+time = 1
+audio_level = 0
+tile_number = 5
+team1 = PlayerTeam("test", False, set_army=False, give_ring=False)
 if not team1.name:
     team1.name = "Player 1"
 input("\nPlayer 2, make your army! First you will select one commander.")
-team2 = PlayerTeam("2_player", False, set_army=False, give_ring=False)
+team2 = PlayerTeam("test", False, set_army=False, give_ring=False)
 if not team2.name:
     team2.name = "Player 2"
 for team in [team1, team2]:
@@ -133,140 +176,191 @@ print("")
 tile_map = []
 half_way = floor(tile_number / 2)
 used_forts = []
-console = Console()
-grid = Table.grid(expand=True, padding=(0, 1))
-grid.add_column(ratio=2)
-for x in range(tile_number):
-    tile = Tile()
-    tile.index = x
-    tile.owner = team1 if x < half_way else team2 if x > half_way else None
-    if tile.owner:
-        tile.terrain = random.choice(loc.terrain_suitability.get(tile.owner.nation, list(terrains)))
-    else:
-        tile.terrain = random.choice(list(terrains))
-    
-    if x == 0:
-        grid.add_column(ratio=2)
-        tile.army = create_sub_army(team1, team1.units)
-        loc.terrain_applier(tile.army.units, tile.terrain)
-        tile.start_of = team1
-        tile.fortress = random.choice(loc.creature_fortresses.get(team1.nation_2, [loc.fortress]))
-        tile.fortress(tile.army)
-        used_forts.append(tile.fortress)
-    elif x == tile_number - 1:
-        grid.add_column(ratio=2)
-        tile.army = create_sub_army(team2, team2.units)
-        loc.terrain_applier(tile.army.units, tile.terrain)
-        tile.start_of = team2
-        tile.fortress = random.choice(loc.creature_fortresses.get(team2.nation_2, [loc.fortress]))
-        tile.fortress(tile.army)
-        used_forts.append(tile.fortress)
-    if x == half_way:
-        grid.add_column(ratio=2)
-        while tile.fortress in used_forts or tile.fortress is None:
-            tile.fortress = random.choice(loc.all_forts)
-    else:
-        grid.add_column(ratio=2)
-    tile_map.append(tile)
-grid.add_column(ratio=2)
+row_number = 3
+for row in range(row_number):
+    tile_row = []
+    for x in range(tile_number):
+        tile = Tile()
+        tile.index = (row, x)
+        tile.owner = team1 if x < half_way else team2 if x > half_way else None
+        tile.not_owner = team2 if x < half_way else team1 if x > half_way else None
+        if tile.owner:
+            tile.terrain = random.choice(loc.terrain_suitability.get(tile.owner.nation, list(terrains)))
+            tile.turned[tile.owner] = 100
+            tile.turned[tile.not_owner] = 0
+        else:
+            tile.terrain = random.choice(list(terrains))
+            tile.turned[team1] = 0
+            tile.turned[team2] = 0
+
+        if row == round((row_number-1)/2):
+        
+            if x == 0:
+                tile.army = create_sub_army(team1, team1.units)
+                loc.terrain_applier(tile.army.units, tile.terrain)
+                tile.start_of = team1
+                tile.fortress = random.choice(loc.creature_fortresses.get(team1.nation_2, [loc.fortress]))
+                tile.fortress(tile.army)
+                used_forts.append(tile.fortress)
+            elif x == tile_number - 1:
+                tile.army = create_sub_army(team2, team2.units)
+                loc.terrain_applier(tile.army.units, tile.terrain)
+                tile.start_of = team2
+                tile.fortress = random.choice(loc.creature_fortresses.get(team2.nation_2, [loc.fortress]))
+                tile.fortress(tile.army)
+                used_forts.append(tile.fortress)
+            if x == half_way:
+                while tile.fortress in used_forts or tile.fortress is None:
+                    tile.fortress = random.choice(loc.all_forts)
+
+        tile_row.append(tile)
+    tile_map.append(tile_row)
+
 
 
 def generate_money(state, team):
     owned_tiles = 0
-    for tile in state.tile_map:
-        if tile.owner is team:
-            owned_tiles += 1
-            if tile.fortress:
+    for row in state.tile_map:
+        for tile in row:
+            if tile.owner is team:
                 owned_tiles += 1
+                if tile.fortress:
+                    owned_tiles += 1
     bonus_money = owned_tiles * 200
     team.gold += bonus_money
 
 def end_turn(state):
+    state.buying_time = floor(state.buying_time)
     if state.won:
         print(f"{state.current.name} Won!!")
         sys.exit()
     for s_army in state.current.sub_armies:
         state.current.gold += s_army.gold
         s_army.gold = 0
+        state.current.units.update(s_army.units)
     state.moved = set()
     state.current = state.team2 if state.current is state.team1 else state.team1
-
-    for tile in state.tile_map:
-        tile.load()
+    calculate_control(state, tile_map)
+    for row in state.tile_map:
+        for tile in row:
+            tile.load()
     generate_money(state, state.current)
     state.buying_time += 1
     state.log.append(f"[bold]{state.current.name}'s turn.[/bold]")
 
-def resolve_move(state, army, dest_index):
+def tile_battle(state, tile_1, tile_2):
+    '''tile_1 is the invading tile, tile_2 is the defending tile'''
+    state.log.append(f"[bold]Battle at tile {tile_2.index}![/bold]")
+    army = tile_1.army
+    src_reward = (roundval(tile_2.army.units, 0.5), reward_xp(tile_1.owner.units, tile_2.army.units, 1, return_number=True))
+    dest_reward = (roundval(tile_1.army.units, 0.5), reward_xp(tile_2.owner.units, tile_1.army.units, 1, return_number=True))
+
+    tile_1.army.units, tile_2.army.units = battlesetup(tile_1.army.units, 0, tile_2.army.units, 0, sleep=tile_2.army.time, xp=1.8, narration=True, extended_stats=True
+                , team1_ambushed=tile_2.army.ambushing, chokepoint=tile_2.army.chokepoint, army_bonuses=True, team2_ambushed=tile_1.army.ambushing
+                ,random_stuff=False, team1_name=tile_1.army.name, team2_name=tile_2.army.name, titles=True, audio_level=tile_2.army.audio_level)
+    
+    if not tile_2.army.units: # Invading army wins
+        tile_1.army = None
+        tile_2.army = army
+        for unit in army.units:
+            if unit.health > 0:
+                unit.gain_xp(src_reward[1], len([x for x in army.units if x.name == unit.base_name]))
+        army.reward(src_reward[0])
+        return tile_1
+    else: # Defending army wins
+        tile_1.army = None
+        for unit in tile_2.army.units:
+            if unit.health > 0:
+                unit.gain_xp(dest_reward[1], len([x for x in tile_2.army.units if x.name == unit.base_name]))
+        tile_2.army.reward(dest_reward[0])
+        return tile_2
+
+
+
+def calculate_control(state:GameState, tile_map:list[list[Tile]]):
+    for row in tile_map:
+        for tile in row:
+            if tile.army:
+                army_owner = next(sup_army for sup_army in [state.team1, state.team2] if tile.army in sup_army.sub_armies)
+                for catagory in army_catagories:
+                    if catagory[0] <= len(tile.army.units) <= catagory[1]:
+                        range_of_effect = army_catagories[catagory]
+                tile_ranges = {tile2: tile.get_distance_from(tile2.index) for row in tile_map for tile2 in row}
+                for c_tile, dist in tile_ranges.items(): # Dist is the distance from the center tile
+                    if dist < range_of_effect:
+                        control = len(tile.army.units)**0.8+40
+                        if tile.fortress:
+                            control *= 2
+                        control = control*0.5**dist
+                        c_tile.turned[army_owner] += control
+
+
+
+def resolve_move(state:GameState, army, dest_index):
     if army is None:
         state.log.append("[yellow]Click one of your armies first.[/yellow]")
         return
 
+    # Current tile
     src = state.tile_of(army)
-    if not 0 <= dest_index < len(state.tile_map):
+    # If they are trying to move off the board
+    if not 0 <= dest_index[0] < len(state.tile_map) or not 0 <= dest_index[1] < len(state.tile_map[dest_index[0]]):
         state.log.append("[yellow]Can't move off the board.[/yellow]")
         return
 
-    dest = state.tile_map[dest_index]
+    # Destenation tile
+    dest = state.tile_map[dest_index[0]][dest_index[1]]
 
+    # Combining armies (you already have an army on destenation tile)
     if dest.army in state.current.sub_armies:
         state.log.append("[yellow]You have combined two of your armies.[/yellow]")
-        for unit in army.units:
-            unit.delete_bonus_change("terrain")
-            unit.delete_bonus_change("location")
-        if dest.fortress:
-            units_pur = state.current.spend_gold(spend_limit=round(state.current.gold / 3), return_units=True)
-            army.units.update(units_pur)
-            dest.fortress(army)
-        loc.terrain_applier(army.units, dest.terrain)
+        move_to_tile(state, army, dest)
         dest.army.units.update(army.units)
         army.units = set()
         src.army = None
+        state.current.sub_armies.remove(army)
         state.moved.add(dest.army)
         return
 
-    if dest.army:
-        state.log.append(f"[bold]Battle at tile {dest.index + 1}![/bold]")
-        src_reward = (roundval(dest.army.units, 0.5), reward_xp(team.units, dest.army.units, 1, return_number=True))
-        dest_reward = (roundval(src.army.units, 0.5), reward_xp(team.units, src.army.units, 1, return_number=True))
-
-        src.army.units, dest.army.units = battlesetup(src.army.units, 0, dest.army.units, 0, sleep=dest.army.time, xp=1.8, narration=True, extended_stats=True
-                    , team1_ambushed=dest.army.ambushing, chokepoint=dest.army.chokepoint, army_bonuses=True, team2_ambushed=src.army.ambushing
-                    ,random_stuff=False, team1_name=src.army.name, team2_name=dest.army.name, titles=True, audio_level=dest.army.audio_level)
-        
-        if not dest.army.units:
-            src.army = None
-            dest.army = army
-            for unit in army.units:
-                if unit.health > 0:
-                    unit.gain_xp(src_reward[1], len([x for x in army.units if x.name == unit.base_name]))
-            army.reward(src_reward[0])
+    if dest.start_of not in [None, state.current]: # If the destination is the player's fortress
+        despr = next(team for team in [state.team1, state.team2] if team != state.current)
+        despr.gold += 1000
+        units_pur = despr.spend_gold(return_units=True)
+        if dest.army:
+            dest.army.update(units_pur)
         else:
-            src.army = None
-            for unit in dest.army.units:
-                if unit.health > 0:
-                    unit.gain_xp(dest_reward[1], len([x for x in dest.army.units if x.name == unit.base_name]))
-            dest.army.reward(dest_reward[0])
-    else:
+            new_army = create_sub_army(despr, units_pur)
+            dest.army = new_army
+        winner = tile_battle(state, src, dest)
+        if winner == src:
+            state.won = state.current
+
+    # Other person's army is there - fight
+    elif dest.army:
+        winner = tile_battle(state, src, dest)
+        if winner == dest:
+            return
+    else: # Nobody is there - you move in
         src.army = None
         dest.army = army
 
+    move_to_tile(state, army, dest)
+
+def move_to_tile(state:GameState, army:PlayerTeam, tile:Tile):
+    '''tile should be destination tile'''
+    # Applying/deleting bonuses
     for unit in army.units:
         unit.delete_bonus_change("terrain")
         unit.delete_bonus_change("location")
-    if dest.fortress:
+    if tile.fortress:
         units_pur = state.current.spend_gold(spend_limit=round(state.current.gold / 3), return_units=True)
         army.units.update(units_pur)
-        dest.fortress(army)
-    loc.terrain_applier(army.units, dest.terrain)
-    dest.owner = state.current
+        tile.fortress(army)
+    if tile.function:
+        tile.function(army)
+    loc.terrain_applier(army.units, tile.terrain)
     state.moved.add(army)
-    state.log.append(f"Army moved to tile {dest.index + 1}.")
-    if dest.start_of not in [None, state.current]:
-        state.won = state.current
-
-
-
+    state.log.append(f"Army moved to tile {tile.index}.")
 
 
 def player_panel(team, title):
@@ -280,7 +374,7 @@ def player_panel(team, title):
 
 from textual.app import App, ComposeResult
 from textual.binding import Binding
-from textual.containers import Horizontal
+from textual.containers import Horizontal, Vertical
 from textual.widgets import Static, RichLog, Footer
 from rich.panel import Panel
 from concurrent.futures import ThreadPoolExecutor
@@ -297,34 +391,53 @@ class TileWidget(Static):
         self.app.select_tile(self.tile)
 
 
-def tile_panel(tile, selected=False, moved=False):
-    fort = tile.fortress.__name__ if tile.fortress else "None"
+def tile_panel(tile:Tile, selected=False, moved=False):
+    army_color = "bold red" if not tile.owner else get_faction_color(tile.owner.nation_2, True, 2)
+    FORT = "[bold yellow]♜[/]"
+    ARMY = f"[{army_color}]✕[/]"
+    HERO = "[bold cyan]★[/]"
+    MOVED = "[green]✓[/]"
+    icons = []
+    if tile.fortress:
+        icons.append(FORT)
+    if tile.army:
+        icons.append(ARMY)
+        if any(u.is_hero for u in tile.army.units):
+            icons.append(HERO)
+    if moved:
+        icons.append(MOVED)
     body = (
-        f"Terrain: {tile.terrain}\n"
-        f"Fortress: {fort}\n"
-        f"Army: {bool(tile.army)}"
-        f"{' (moved)' if moved else ''}\n"
+        f"{tile.terrain}\n"
+        f"Turned: {tile.turned_perc if tile.turned_perc == "?" else tile.turned_perc*100}%\n"
+        f"{" ".join(icons)}\n"
         f"{tile.text or ''}"
     )
-    if tile.owner:
-        border = get_faction_color(tile.owner.nation_2, True, 0)
-    elif selected:
-        border = get_faction_color(tile.owner.nation_2, True, 2)
+    if selected:
+        default = "#EAC41C"
     else:
-        border = "#ffffff"
-    return Panel(body, title=f"Tile {tile.index + 1}", border_style=border)
+        default = "#ffffff"
+
+    if tile.owner and not selected:
+        border = get_faction_color(tile.owner.nation_2, True, 0)
+    else:
+        border = default
+    return Panel(body, title=f"Tile {tile.index}", border_style=border)
 
 
 class BoardApp(App):
     CSS = """
-    #board { height: auto; }
-    #board > Static { width: 1fr; height: auto; }
-    #log { height: 8; }
-    """
+#outer { height: auto; }
+#p1, #p2 { width: 24; height: auto; }
+#board_col { width: 1fr; height: auto; }
+#board_col > Horizontal { height: auto; }
+TileWidget { width: 1fr; height: auto; }
+"""
 
     BINDINGS = [
-        Binding("left", "move(-1)", "Move left"),
-        Binding("right", "move(1)", "Move right"),
+        Binding("left", "move((0, -1))", "Move left", priority=True),
+        Binding("right", "move((0, 1))", "Move right", priority=True),
+        Binding("up", "move((-1, 0))", "Move up", priority=True),
+        Binding("down", "move((1, 0))", "Move down", priority=True),
         Binding("e", "end_turn", "End turn"),
         Binding("q", "quit", "Quit"),
     ]
@@ -335,10 +448,13 @@ class BoardApp(App):
         self.selected_army = None
 
     def compose(self) -> ComposeResult:
-        with Horizontal(id="board"):
+        with Horizontal(id="outer"):
             yield Static(id="p1")
-            for tile in self.state.tile_map:
-                yield TileWidget(tile, id=f"tile{tile.index}")
+            with Vertical(id="board_col"):
+                for num, row in enumerate(self.state.tile_map):
+                    with Horizontal(id=f"board{num}"):
+                        for tile in row:
+                            yield TileWidget(tile, id=f"tile{tile.index[0]}-{tile.index[1]}")
             yield Static(id="p2")
         yield RichLog(id="log", markup=True)
         yield Footer()
@@ -353,11 +469,11 @@ class BoardApp(App):
         self.query_one(RichLog).write(text)
 
     def tile_of(self, army):
-        return next((t for t in self.state.tile_map if t.army is army), None)
+        return next((t for r in self.state.tile_map for t in r if t.army is army), None)
 
     def refresh_board(self) -> None:
-        self.query_one("#p1", Static).update(player_panel(self.state.team1, "Player 1"))
-        self.query_one("#p2", Static).update(player_panel(self.state.team2, "Player 2"))
+        self.query_one("#p1", Static).update(player_panel(self.state.team1, self.state.team1.name))
+        self.query_one("#p2", Static).update(player_panel(self.state.team2, self.state.team2.name))
         for widget in self.query(TileWidget):
             t = widget.tile
             widget.update(tile_panel(
@@ -378,18 +494,17 @@ class BoardApp(App):
             self.log_msg("[yellow]That army has already moved this turn.[/yellow]")
             return
         self.selected_army = tile.army
-        self.log_msg(f"Selected army on tile {tile.index + 1}. Use left/right to move it.")
+        self.log_msg(f"Selected army on tile {tile.index}. Use left/right/up/down to move it.")
         self.refresh_board()
 
     # ---------- moving ----------
-    def action_move(self, direction: int) -> None:
+    def action_move(self, direction: tuple[int, int]) -> None:
         army = self.selected_army
         if army is None:
             return
-        src = next(t for t in self.state.tile_map if t.army is army)
-        dest_index = src.index + direction
-        if 0 <= dest_index < len(self.state.tile_map):
-            self.exit(("move", army, dest_index))    # board closes here
+        src = next(t for r in self.state.tile_map for t in r if t.army is army)
+        dest_index = (src.index[0] + direction[0], src.index[1] + direction[1])
+        self.exit(("move", army, dest_index))    # board closes here
         
 
     def all_moved(self) -> bool:
@@ -405,16 +520,17 @@ state = GameState(tile_map, team1, team2)
 while True:
     if state.buying_time % 5 == 0:
         for team in [team1, team2]:
+            start_tile = next(tile for row in state.tile_map for tile in row if tile.start_of == team)
             input(f"{team.name}, you get to recruit more units!")
             units_pur = team.spend_gold(return_units=True)
             new_army = create_sub_army(team, units_pur)
-            start_tile = next(tile for tile in state.tile_map if tile.start_of == team)
             if start_tile.fortress:
                 start_tile.fortress(new_army)
             loc.terrain_applier(new_army.units, start_tile.terrain)
+
             if start_tile.army:
-                if start_tile.fortress:
-                    start_tile.fortress(new_army)
+                start_tile.army.units.update(new_army.units)
+                team.sub_armies.remove(new_army)
             else:
                 start_tile.army = new_army
                 
@@ -423,9 +539,11 @@ while True:
     if action is None or action[0] == "quit":
         break
     elif action[0] == "end_turn":
+        
         end_turn(state)
     elif action[0] == "move":
         _, army, dest_index = action
+        state.buying_time += 0.01
         resolve_move(state, army, dest_index)   # plain code
         if state.all_moved():
             state.log.append("All armies have moved.")
