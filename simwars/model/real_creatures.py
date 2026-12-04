@@ -9,18 +9,19 @@ if __name__ != "__main__":
         cre_dict = json.load(cre_file)
 
 else:
-    with open("../data/creatures.json") as cre_file:
+    with open("simwars/data/creatures.json") as cre_file:
             cre_dict = json.load(cre_file)
 
-with open(DATA_DIR / "titles.json") as cre_file:
-    titles = json.load(cre_file)
-title_short = {}
-for title, data in titles.items():
-    if data.get("family", False):
-        for type, short in data.get("types_short", {}).items():
-            title_short[" "+type] = " "+short
-    else:
-        title_short[" "+title] = " "+data.get("short", "(__)")
+if __name__ != "__main__":
+    with open(DATA_DIR / "titles.json") as cre_file:
+        titles = json.load(cre_file)
+    title_short = {}
+    for title, data in titles.items():
+        if data.get("family", False):
+            for type, short in data.get("types_short", {}).items():
+                title_short[" "+type] = " "+short
+        else:
+            title_short[" "+title] = " "+data.get("short", "(__)")
 
 def get_lowest_descendants(faction):
     children = [
@@ -145,6 +146,110 @@ if __name__ == "__main__":
 # monster.py line 424
 # levels.py line 78, 172
 
+nation_troops = {
+    "Goblin town": [
+        "Goblin",
+        "Troll",
+        "WildBeasts",
+    ],
+
+    "Harad": [
+        "Southrons",
+        "BlackBeast",
+        "WildBeasts",
+        "Troll",
+    ],
+
+    "the Wild-lands": [
+        "Goblin",
+        "Hobbits",
+        "Dunedain",
+        "Edain",
+        "WildBeasts",
+        "Troll",
+    ],
+
+    "Mirkwood": [
+        "WoodElf",
+        "Goblin",
+        "WildBeasts",
+        "Ents",
+    ],
+
+    "Isengard": [
+        "UrukHai",
+        "Orc",
+        "Troll",
+        "WildBeasts",
+        "Wizard",
+    ],
+
+    "Rohan": [
+        "Eorlingas",
+        "Dunedain",
+        "Ents",
+        "WildBeasts",
+    ],
+
+    "the Wild North": [
+        "Dunedain",
+        "Edain",
+        "MountainDwarf",
+        "BelegostDwarf",
+        "Goblin",
+        "Troll",
+        "WildBeasts",
+    ],
+
+    "Gondor": [
+        "Gondorian",
+        "Dunedain",
+        "BlackNumenorean",
+        "Ringwraith",
+        "WildBeasts",
+    ],
+
+    "Khazad-dum": [
+        "MountainDwarf",
+        "BelegostDwarf",
+        "Goblin",
+        "Troll",
+    ],
+
+    "the Dark-lands": [
+        "MordorOrc",
+        "Ringwraith",
+        "BlackNumenorean",
+        "Troll",
+        "BlackBeast",
+        "WildBeasts",
+        "Wizard",
+    ],
+
+    "Numenor": [
+        "Numenorean",
+        "Edain",
+        "Dunedain",
+        "HighElf",
+        "Eldar",
+    ],
+
+    "Gondolin": [
+        "Eldar",
+        "HighElf",
+        "Ents",
+    ],
+
+    "Mordor": [
+        "MordorOrc",
+        "UrukHai",
+        "Troll",
+        "Ringwraith",
+        "BlackNumenorean",
+        "BlackBeast",
+        "WildBeasts",
+    ],
+}
 
 tier2_descriptions =  {
     "BlackBeast": (

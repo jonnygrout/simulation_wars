@@ -536,8 +536,8 @@ def Witch_King_morgul_lord(ctx:CombatContext):
             if random.random() < Witch_King_morgul_lord_level/15:
                 unit.add_ability("dread", 0.8, temporary=True)
             count += 1
-    if random.random() < 0.8:
-        play_file(SOUND_DIR / "abilities/Witch_Kingship.wav", no_overlap=True)
+    if random.random() < 0.7:
+        play_file(SOUND_DIR / f"abilities/Witch_Kingship{random.randint(1, 2)}.wav", no_overlap=True)
     add_ability_event(ctx, f"{witch_king.display_name} empowered {round(Witch_King_morgul_lord_level*3.5)} evil creatures.")
 
 @on_turn_start("Witch_King_Intimidation")
@@ -555,7 +555,7 @@ def Witch_King_Intimidation(ctx:CombatContext):
             unit.accuracy = max(1, unit.accuracy - 1)
             affected += 1
     if random.random() < 0.8:
-        play_file(SOUND_DIR / "abilities/Witch_intimidation.wav", no_overlap=True)
+        play_file(SOUND_DIR / "abilities/Witch_Intimidation.wav", no_overlap=True)
 
     if affected:
         add_ability_event(ctx,f"{witch_king.display_name} spread terror across the battlefield.")

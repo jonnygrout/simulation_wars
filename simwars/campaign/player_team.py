@@ -7,6 +7,7 @@ from simwars.ui.team_ui import team_ui
 import json
 from simwars.model.team_functions import team_recover, tribes_tension, regular, formation_explanations, formation_dict
 import random
+import math
 import sys
 from simwars.campaign.items import item_functions, region_items
 from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, merchant, training, scout, units_scout
@@ -27,7 +28,7 @@ class PlayerTeam:
     # units are all the units in the team
     units:set
     # scout_groups are a list of the groups of scouts
-    scout_groups: list[set] = field(default_factory=list)
+    scout_groups: list[set] = []
     gold = 0
     difficulty = 2
     hero = 0
@@ -91,9 +92,12 @@ class PlayerTeam:
         self.team_items = []
         self.aligned = []
         self.anti_aligned = []
+        self.scout_groups = []
         self.forbidden = []
         if type == "generic":
             set_difficulty, set_hero, set_nation, set_army, give_ring, set_name = False, False, False, False, False, False
+            self.move_limit = 1
+            self.moved = 0
         if set_difficulty and type != "2_player":
             diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
             diff = diff if diff else "2"
@@ -174,6 +178,17 @@ class PlayerTeam:
 
 
 # Team items at suff
+
+    @property
+    def control_power(self):
+        control = len(self.units)**0.8+20
+        for unit in self.units:
+            control += round(sum(unit.abilities.get(x, 0) for x in ["banner", "shieldwall", "warcry", "heal_army"])/2)
+            if unit.level_value > 400:
+                control += max(math.log(unit.level_value)*1.5, 2)
+            if unit.is_hero:
+                control += max(math.log(unit.level_value)*3, 10)
+        return round(control)
 
     @property
     def allowed_units(self):
@@ -400,33 +415,36 @@ class PlayerTeam:
 
 # Init helper functions
 
-    def make_hero(self, amount:int):
-        input("\nChoose a hero to lead your army")
-
-        while self.type in ["campaign", "2_player"]:
-            hero_set, _cash = team_ui(amount, tier2, new_try=False, only_affordable=True, give_titles=True, audio_level=self.audio_level)
-            if len(hero_set) == 1:
-                break
-            input("Select exactly ONE hero.")
-
-        if self.type == "hero":
-            heros = ["Aragorn", "Thorin", "Gandalf"]
-            hero = input("Would you like to be 1: Aragorn fighting various monsters in the defense and safty of hobbits" \
-"2: Thorin on his quest to retake Erebor" \
-"3: Gandalf striving to stop Sauron (with the fellowship)" \
-"")
-            hero = 3 if not hero else heros[hero-1]
+    def make_hero(self, amount:int, hero:str=False):
+        if hero:
             self.hero = crereturn(hero)
+        else:
+            input("\nChoose a hero to lead your army")
+
+            while self.type in ["campaign", "2_player"]:
+                hero_set, _cash = team_ui(amount, tier2, new_try=False, only_affordable=True, give_titles=True, audio_level=self.audio_level)
+                if len(hero_set) == 1:
+                    break
+                input("Select exactly ONE hero.")
+            self.hero = next(iter(hero_set))
+
+            if self.type == "hero":
+                heros = ["Aragorn", "Thorin", "Gandalf"]
+                herop = input("Would you like to be 1: Aragorn fighting various monsters in the defense and safty of hobbits" \
+    "2: Thorin on his quest to retake Erebor" \
+    "3: Gandalf striving to stop Sauron (with the fellowship)" \
+    "")
+                herop = 3 if not herop else heros[hero-1]
+                self.hero = crereturn(herop)
 
 
-        # pick ONE unit only
-        self.hero = next(iter(hero_set))
+        
 
         self.hero.is_hero = True
-
-        new_name = input(f"Name your hero ({self.hero.name}): ")
-        new_name = self.hero.name if not new_name else new_name
-        self.hero.name, self.hero.display_name = new_name, new_name
+        if not hero:
+            new_name = input(f"Name your hero ({self.hero.name}): ")
+            new_name = self.hero.name if not new_name else new_name
+            self.hero.name, self.hero.display_name = new_name, new_name
 
         self.hero.health += max(round(self.hero.health * 0.5-(self.difficulty/10)), 2)
         self.hero.max_health = self.hero.health
@@ -559,7 +577,7 @@ class PlayerTeam:
                 if oliphaunt.health < oliphaunt.max_health:
                     oliphaunt.health = min(oliphaunt.health+5, oliphaunt.max_health)
 
-    def random_event(self, number_of_events=1, better_ones=False, scenario=False, specific_event=None):
+    def random_event(self, number_of_events=1, better_ones=False, scenario=False, specific_event=None, not_relic=False):
         for event_num in range(number_of_events):
             if specific_event:
                 event_func = globals()[specific_event]()
@@ -569,7 +587,7 @@ class PlayerTeam:
                     event_func = random.choices(better, weights=[side_bonus_dict[x] for x in better])[0]
             if event_func != relic:
                 event_func(self)
-            else:
+            elif not not_relic:
                 event_func(self, region_items[self.region_name])
 
     def set_testing(self):

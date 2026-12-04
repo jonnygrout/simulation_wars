@@ -41,6 +41,7 @@ for y in input_program:
             input_letters[letter] -= 1
             break
 
+
 for dest in sorted_program:
     tot_dist += get_letter_distance(pattern[current_index], dest)
     current_index = pattern.find(dest)

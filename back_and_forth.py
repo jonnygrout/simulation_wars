@@ -2,6 +2,7 @@ from simwars.campaign.player_team import PlayerTeam
 from simwars.model.crea_asbly import battlesetup, teamadd
 from simwars.paths import DATA_DIR
 from simwars.sounds import sound_manager
+from simwars.model.nations import nation_buffs
 from simwars.ui.team_ui import team_ui, get_faction_color
 from math import floor
 from simwars.model.real_creatures import cre_dict
@@ -18,15 +19,38 @@ from textual.widgets import Static, Input, RichLog
 from simwars.campaign.rewards import reward_xp
 import sys
 import math
+from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, merchant, training, scout, powerful_aligned_units
+from simwars.model.crea_asbly import build_perc_team
+from simwars.model.real_creatures import nation_troops
+
+side_bonus_dict = [personal_shrine, recruitment, shrine, gamble, rest_stop, shop, merchant, training, scout]
+with open(DATA_DIR / "factions/generic_faction_perc.json") as cre_file:
+    perc_dict = json.load(cre_file)
+nations = [
+    "Goblin town",
+    "Harad",
+    "the Wild-lands",
+    "Mirkwood",
+    "Isengard",
+    "Rohan",
+    "the Wild North"
+    "Gondor",
+    "Khazad-dum",
+    "the Dark-lands",
+    "Numenor",
+    "Gondolin",
+    "Mordor"
+]
 
 class GameState:
     tile_map: list[list[Tile]]
     current: PlayerTeam
     moved: set
     log: list
-    def __init__(self, tile_map, team1, team2):
+    def __init__(self, tile_map, team1, team2, team3):
         self.tile_map = tile_map
         self.team1, self.team2 = team1, team2
+        self.middle_team = team3
         self.current = team1
         self.moved = set()      # armies that have moved this turn
         self.log = []           # messages to show on the next launch
@@ -46,10 +70,10 @@ with open(DATA_DIR / "gamestages.json") as f:
     gamestages = json.load(f)
 
 army_catagories = {
-    (0, 100): 1, # Affects 1 square radius (itself)
-    (101, 700): 2,
-    (701, 1500): 3,
-    (1501, 10000000000): 4
+    (0, 60): 1, # Affects 1 square radius (itself)
+    (61, 300): 2,
+    (301, 1000): 3,
+    (1001, 10000000000): 4
 }
 
 class Tile:
@@ -66,9 +90,12 @@ class Tile:
     turned: dict[PlayerTeam: float]
     def __init__(self):
         self.turned = {}
+        if random.random() < 0.2:
+            self.function = True
+
     def load(self):
         for team, value in self.turned.items():
-            if self.owner:
+            if self.owner in self.turned:
                 if value > max(100, self.turned[self.owner]):
                     self.not_owner = self.owner
                     self.owner = team
@@ -84,9 +111,7 @@ class Tile:
 
     @property
     def turned_perc(self):
-        if not self.owner or not self.not_owner:
-            return "?"
-        if self.owner:
+        if self.not_owner:
             en_am = self.turned[self.not_owner]
             fr_am = max(self.turned[self.owner], 100)
             perc = round(en_am/fr_am, 1)
@@ -159,8 +184,8 @@ def create_sub_army(team, units):
 # Team creation
 input("\nPlayer 1, make your army! First you will select one commander.")
 time = 1
-audio_level = 0
-tile_number = 5
+audio_level = 1
+tile_number = 7
 team1 = PlayerTeam("test", False, set_army=False, give_ring=False)
 if not team1.name:
     team1.name = "Player 1"
@@ -173,25 +198,29 @@ for team in [team1, team2]:
     team.audio_level = audio_level
 
 print("")
+team3 = PlayerTeam("generic")
+team3.name = "Neutral Team"
+team3.make_hero(0, random.choice([cre for list in powerful_aligned_units.values() for cre in list]))
+team3.align(True)
+team3.nation = team3.hero.top_inherits
+team3.nation_2 = team3.hero.inherits
+nation_buffs(team3.nation)
 tile_map = []
 half_way = floor(tile_number / 2)
+half_nation = next(nation for nation, cres in nation_troops.items() if team3.nation_2 in cres)
 used_forts = []
-row_number = 3
+row_number = 5
 for row in range(row_number):
     tile_row = []
     for x in range(tile_number):
         tile = Tile()
         tile.index = (row, x)
-        tile.owner = team1 if x < half_way else team2 if x > half_way else None
-        tile.not_owner = team2 if x < half_way else team1 if x > half_way else None
+        tile.owner = team1 if x < half_way else team2 if x > half_way else team3
+        tile.not_owner = team2 if x < half_way else team1 if x > half_way else team3
         if tile.owner:
             tile.terrain = random.choice(loc.terrain_suitability.get(tile.owner.nation, list(terrains)))
             tile.turned[tile.owner] = 100
             tile.turned[tile.not_owner] = 0
-        else:
-            tile.terrain = random.choice(list(terrains))
-            tile.turned[team1] = 0
-            tile.turned[team2] = 0
 
         if row == round((row_number-1)/2):
         
@@ -210,9 +239,11 @@ for row in range(row_number):
                 tile.fortress(tile.army)
                 used_forts.append(tile.fortress)
             if x == half_way:
-                while tile.fortress in used_forts or tile.fortress is None:
-                    tile.fortress = random.choice(loc.all_forts)
-
+                tile.fortress = random.choice(loc.creature_fortresses.get(team3.nation_2, [loc.fortress]))
+                tile.army = create_sub_army(team3, build_perc_team(4000, perc_dict[half_nation], "HaradrimSword", True))
+        else:
+            if x == half_way and random.random() < 0.2:
+                tile.army = create_sub_army(team3, build_perc_team(4000, perc_dict[half_nation], "HaradrimSword", True))
         tile_row.append(tile)
     tile_map.append(tile_row)
 
@@ -225,8 +256,8 @@ def generate_money(state, team):
             if tile.owner is team:
                 owned_tiles += 1
                 if tile.fortress:
-                    owned_tiles += 1
-    bonus_money = owned_tiles * 200
+                    owned_tiles += 2
+    bonus_money = owned_tiles * 250
     team.gold += bonus_money
 
 def end_turn(state):
@@ -238,6 +269,7 @@ def end_turn(state):
         state.current.gold += s_army.gold
         s_army.gold = 0
         state.current.units.update(s_army.units)
+        s_army.moved = 0
     state.moved = set()
     state.current = state.team2 if state.current is state.team1 else state.team1
     calculate_control(state, tile_map)
@@ -252,8 +284,8 @@ def tile_battle(state, tile_1, tile_2):
     '''tile_1 is the invading tile, tile_2 is the defending tile'''
     state.log.append(f"[bold]Battle at tile {tile_2.index}![/bold]")
     army = tile_1.army
-    src_reward = (roundval(tile_2.army.units, 0.5), reward_xp(tile_1.owner.units, tile_2.army.units, 1, return_number=True))
-    dest_reward = (roundval(tile_1.army.units, 0.5), reward_xp(tile_2.owner.units, tile_1.army.units, 1, return_number=True))
+    src_reward = (roundval(tile_2.army.units, 0.5), reward_xp(tile_1.army.units, tile_2.army.units, 1, return_number=True))
+    dest_reward = (roundval(tile_1.army.units, 0.5), reward_xp(tile_2.army.units, tile_1.army.units, 1, return_number=True))
 
     tile_1.army.units, tile_2.army.units = battlesetup(tile_1.army.units, 0, tile_2.army.units, 0, sleep=tile_2.army.time, xp=1.8, narration=True, extended_stats=True
                 , team1_ambushed=tile_2.army.ambushing, chokepoint=tile_2.army.chokepoint, army_bonuses=True, team2_ambushed=tile_1.army.ambushing
@@ -280,19 +312,26 @@ def tile_battle(state, tile_1, tile_2):
 def calculate_control(state:GameState, tile_map:list[list[Tile]]):
     for row in tile_map:
         for tile in row:
-            if tile.army:
-                army_owner = next(sup_army for sup_army in [state.team1, state.team2] if tile.army in sup_army.sub_armies)
+            if tile.army and tile.not_owner:
+                control_power = tile.army.control_power
+                army_owner = next(sup_army for sup_army in [state.team1, state.team2, state.middle_team] if tile.army in sup_army.sub_armies)
+                if army_owner == state.middle_team:
+                    continue
                 for catagory in army_catagories:
-                    if catagory[0] <= len(tile.army.units) <= catagory[1]:
+                    if catagory[0] <= control_power <= catagory[1]:
                         range_of_effect = army_catagories[catagory]
                 tile_ranges = {tile2: tile.get_distance_from(tile2.index) for row in tile_map for tile2 in row}
                 for c_tile, dist in tile_ranges.items(): # Dist is the distance from the center tile
                     if dist < range_of_effect:
-                        control = len(tile.army.units)**0.8+40
+                        control = control_power
                         if tile.fortress:
                             control *= 2
                         control = control*0.5**dist
-                        c_tile.turned[army_owner] += control
+                        if tile.army not in state.middle_team.sub_armies:
+                            if army_owner in c_tile.turned:
+                                c_tile.turned[army_owner] += control
+                            else:
+                                c_tile.turned[army_owner] = control
 
 
 
@@ -327,7 +366,7 @@ def resolve_move(state:GameState, army, dest_index):
         despr.gold += 1000
         units_pur = despr.spend_gold(return_units=True)
         if dest.army:
-            dest.army.update(units_pur)
+            dest.army.units.update(units_pur)
         else:
             new_army = create_sub_army(despr, units_pur)
             dest.army = new_army
@@ -353,11 +392,11 @@ def move_to_tile(state:GameState, army:PlayerTeam, tile:Tile):
         unit.delete_bonus_change("terrain")
         unit.delete_bonus_change("location")
     if tile.fortress:
-        units_pur = state.current.spend_gold(spend_limit=round(state.current.gold / 3), return_units=True)
+        units_pur = state.current.spend_gold(spend_limit=round(state.current.gold / 5), return_units=True)
         army.units.update(units_pur)
         tile.fortress(army)
     if tile.function:
-        tile.function(army)
+        army.random_event(better_ones=random.random()<0.5, not_relic=True)
     loc.terrain_applier(army.units, tile.terrain)
     state.moved.add(army)
     state.log.append(f"Army moved to tile {tile.index}.")
@@ -392,20 +431,27 @@ class TileWidget(Static):
 
 
 def tile_panel(tile:Tile, selected=False, moved=False):
-    army_color = "bold red" if not tile.owner else get_faction_color(tile.owner.nation_2, True, 2)
+    try:
+        army_color = get_faction_color(next(teamm.nation_2 for teamm in [team1, team2] if tile.army in teamm.sub_armies), True, 2)
+    except StopIteration:
+        army_color = "bold red"
+
     FORT = "[bold yellow]♜[/]"
     ARMY = f"[{army_color}]✕[/]"
     HERO = "[bold cyan]★[/]"
     MOVED = "[green]✓[/]"
+    FUNCTION = "[bold red]★[/]"
     icons = []
     if tile.fortress:
         icons.append(FORT)
     if tile.army:
         icons.append(ARMY)
-        if any(u.is_hero for u in tile.army.units):
+        if tile.army.hero in tile.army.units:
             icons.append(HERO)
     if moved:
         icons.append(MOVED)
+    if tile.function:
+        icons.append(FUNCTION)
     body = (
         f"{tile.terrain}\n"
         f"Turned: {tile.turned_perc if tile.turned_perc == "?" else tile.turned_perc*100}%\n"
@@ -417,7 +463,7 @@ def tile_panel(tile:Tile, selected=False, moved=False):
     else:
         default = "#ffffff"
 
-    if tile.owner and not selected:
+    if tile.not_owner and not selected:
         border = get_faction_color(tile.owner.nation_2, True, 0)
     else:
         border = default
@@ -434,10 +480,10 @@ TileWidget { width: 1fr; height: auto; }
 """
 
     BINDINGS = [
-        Binding("left", "move((0, -1))", "Move left", priority=True),
-        Binding("right", "move((0, 1))", "Move right", priority=True),
-        Binding("up", "move((-1, 0))", "Move up", priority=True),
-        Binding("down", "move((1, 0))", "Move down", priority=True),
+        Binding("a", "move((0, -1))", "Move left", priority=True),
+        Binding("d", "move((0, 1))", "Move right", priority=True),
+        Binding("w", "move((-1, 0))", "Move up", priority=True),
+        Binding("s", "move((1, 0))", "Move down", priority=True),
         Binding("e", "end_turn", "End turn"),
         Binding("q", "quit", "Quit"),
     ]
@@ -515,7 +561,7 @@ TileWidget { width: 1fr; height: auto; }
         self.exit(("end_turn", None))    # board closes here
 
 
-state = GameState(tile_map, team1, team2)
+state = GameState(tile_map, team1, team2, team3)
 
 while True:
     if state.buying_time % 5 == 0:

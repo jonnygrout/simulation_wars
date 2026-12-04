@@ -27,6 +27,9 @@ ITEM_PREFIXES = {
     "Lorien Cloak": "lorien_cloak",
     "Shadowfax": "shadowfax",
     "Staff of Saruman": "staff_of_saruman",
+    "Ring of Power": "ring_of_power",
+    "Palantír": "palantir",
+    "Bow of Galadriel": "bow_of_galadriel"
 }
 item_list = [x for x in ITEM_PREFIXES]
 
