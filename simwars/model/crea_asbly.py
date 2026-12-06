@@ -131,8 +131,8 @@ def battlesetup(
     team1v: int,
     team2: set[Monster],
     team2v: int,
-    allowed:list= None,
-    forbidden:list = None,
+    allowed:list | None= None,
+    forbidden:list | None = None,
     plot: bool = True,
     stat: bool = True,
     sleep: int = 1,
@@ -168,11 +168,11 @@ def battlesetup(
                     if not immediate_show:
                         input("Stats:")
                     if team1:
-                        print(f"{'team 1' if not team1_name else team1_name} won!")
+                        print(f"{team1_name if team1_name else 'team 1'} won!")
                         stats(team1, team1f, rond, 2, 2, team1fh, team2f) if not extended_stats else stats(team1, team1f, rond, 2, 2, team1fh, team2f, True)
                         team2 = set()
                     if team2:
-                        print(f"{'team 2' if not team2_name else team2_name} won!")
+                        print(f"{team2_name if team2_name else 'team 2'} won!")
                         stats(team2, team2f, rond, 2, 2, team2fh, team1f) if not extended_stats else stats(team2, team2f, rond, 2, 2, team2fh, team1f, True)
                         team1 = set()
 
@@ -206,7 +206,7 @@ def battlesetup(
                 cant_buy.append(x)
 
     if team1v != 0:
-        new_units, team1v = team_ui(team1v, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy, give_titles=(True if pc == 2 else False), audio_level=audio_level)
+        new_units, team1v = team_ui(team1v, tier2, current_team=team1, nation=nation, only_purchased=True, new_try=False, forbidden_units=cant_buy, give_titles=(pc == 2), audio_level=audio_level)
         team1 |= new_units
     if team1_fortress:
         team1, chokepoint = team1_fortress(team1)
@@ -250,7 +250,7 @@ def battlesetup(
                     continue
                 enemy = sorted(emy_team, key=lambda x: x.level_value, reverse=True)[0]
                 input(f"High King Fingolfin of the Noldor challenges {enemy.display_name} to a duel of single combat.")
-                fingolfin_team, enemy_team = battle(lambda x: battlesim.simulate_battle({fingolfin}, {enemy}, stats=plot, xp=xp, sleep=x, narration=narration,
+                _fingolfin_team, enemy_team = battle(lambda x: battlesim.simulate_battle({fingolfin}, {enemy}, stats=plot, xp=xp, sleep=x, narration=narration,
                                                            random_stuff=random_stuff, unit_titles=titles), sleep)
                 if not enemy_team:
                     emy_team.remove(enemy)

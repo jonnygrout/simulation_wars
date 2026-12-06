@@ -147,10 +147,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
 
     # target: HP difference ≈ 0 (balanced)
     a_val = full_test[unit_a]["value"]
-    if s_unit:
-        b_val = s_unit.level_value
-    else:
-        b_val = full_test[unit_b]["value"]
+    b_val = s_unit.level_value if s_unit else full_test[unit_b]["value"]
     low = max(round((base_n * a_val) / max(b_val, 1) / 4), 1)
     high = max(
         10,
@@ -228,10 +225,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
                 mod_baselines = {(k, round(v/4)) for k, v in baselines}
             else:
                 mod_baselines = baselines
-            if specific_unit:
-                val = specific_unit.level_value
-            else:
-                val = full_test[unit].get("value", 100)
+            val = specific_unit.level_value if specific_unit else full_test[unit].get("value", 100)
             if val < 5000:
                 mod_baselines = {(k, round(v/2)) for k, v in baselines}
             if val < 100:
@@ -263,7 +257,7 @@ def run_balancer(raw_base, raw_test, full_base, full_test, units, baselines, cha
 # -------------------------------
 # ENTRY POINT
 # -------------------------------
-def balance(creatures:list, not_creatures:list=None, save=True, full_base=None, full_test=None, no_print=False, specific_unit=None):
+def balance(creatures:list, not_creatures:list | None=None, save=True, full_base=None, full_test=None, no_print=False, specific_unit=None):
 
     if not not_creatures:
         not_creatures = []
@@ -302,13 +296,13 @@ def balance(creatures:list, not_creatures:list=None, save=True, full_base=None, 
 
 
     updated = copy.deepcopy(raw_base)
-    results, changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print, specific_unit=specific_unit)
+    results, _changes = run_balancer(raw_base, raw_test, FULL_BASE, FULL_TEST, units, baselines, no_print=no_print, specific_unit=specific_unit)
     # -------------------------------
     # SAVE RESULTS TO JSON
     # -------------------------------
 
     if not no_print:
-        r = print("Ready to update file? ")
+        print("Ready to update file? ")
 
 
     for unit, value in results.items():

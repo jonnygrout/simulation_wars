@@ -354,7 +354,7 @@ def rescue(player):
         ]
 
     enemy_name = random.choice(candidates)
-    enemy = crereturn(enemy_name)
+    crereturn(enemy_name)
 
     # A rescue battle should be dangerous, but much smaller than
     # a normal campaign battle.
@@ -464,7 +464,7 @@ def personal_shrine(team):
     place = max(0, round((len(sor_team)-1) * value_threshold))
     creature = sor_team[place]
     print(f"You discover a {rarity.lower()} shrine dedicated to {creature.name}.")
-    for x in range(random.randint(1, 3)):
+    for _x in range(random.randint(1, 3)):
         give_titles(creature, chance_multiplier=7)
     creature.xp_multiplier += 0.3
     creature.health, creature.max_health = creature.max_health*1.3, creature.max_health*1.3
@@ -917,7 +917,7 @@ def units_scout(team):
     if scout_number == 0 or len(team.units) < scout_number*2:
         return None
     group_num = make_number(input(f"How many units would you like in each group? (1-{round(len(team.units)/scout_number)}) "), round(len(team.units)/30), 1, round(len(team.units)/scout_number))
-    for number in range(scout_number):
+    for _number in range(scout_number):
         scout_group = set()
         choosable = list(team.units)
         random.shuffle(choosable)

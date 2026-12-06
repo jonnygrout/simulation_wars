@@ -31,9 +31,9 @@ ITEM_PREFIXES = {
     "Palantír": "palantir",
     "Bow of Galadriel": "bow_of_galadriel"
 }
-item_list = [x for x in ITEM_PREFIXES]
+item_list = list(ITEM_PREFIXES)
 
-def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, specific_add=[]):
+def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, specific_add=None):
     """Randomly apply titles and their effects to a unit.
 
     Args:
@@ -47,6 +47,8 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
         list[str]: Names of titles applied.
     """
 
+    if specific_add is None:
+        specific_add = []
     if all_abilities is None:
         all_abilities = globals().get("ALL_ABILITIES", {})
 
@@ -584,7 +586,7 @@ class Monster:
         '''Returns a list of copies of the creature.'''
         copies = []
         attr_list = ["power", "accuracy", "health", "armor", "xp", "level", "abilities", "xp_multiplier", "name", "display_name", "level_value"]
-        for iteration in range(number):
+        for _iteration in range(number):
             new_copy = Monster.from_dict(inherit(self.key, cre_dict), self.key, template_unit=True)
             if copy_exact:
                 for attr in attr_list:
@@ -635,7 +637,7 @@ class Monster:
             template_unit=template_unit,
             player_controlled=player_controlled,
             item=data.get("item"),
-            _abilities=dict(),
+            _abilities={},
             level_value=data.get("value"),
             id=id,
             key=id
@@ -673,7 +675,7 @@ class Monster:
             "speed": self.speed,
             "range": self.range,
             "item": self.item,
-            "_abilities":dict(),
+            "_abilities":{},
             "level_value": self.level_value,
             "id": self.id
         }

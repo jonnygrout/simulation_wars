@@ -95,7 +95,7 @@ class ArmyHallOfFameScreen(Screen):
 
         rows = rows[:10]
 
-        highest = max(
+        max(
             (value for _, value in rows),
             default=1
         ) or 1

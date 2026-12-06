@@ -128,10 +128,7 @@ def update_plots(state, team1, team2, t1d, t2d):
     health_plot.title("Health")
 
     # Number graph
-    if state["vertical"]:
-        number_plot = fig.subplot(1, 2)
-    else:
-        number_plot = fig.subplot(2, 1)
+    number_plot = fig.subplot(1, 2) if state["vertical"] else fig.subplot(2, 1)
     markers = (
         [plt.marker("brick", pixel="blue") for _ in bar_n]
         + [plt.marker("brick", pixel="red") for _ in bar_n2]

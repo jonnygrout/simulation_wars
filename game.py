@@ -96,7 +96,7 @@ def campaign():
                 input(text)
 
                 # Run the battle
-                battle_result = stage_func(stage_number, team)
+                stage_func(stage_number, team)
 
                 encounter_scouts(region_name, region_id, stage_number, team)
 

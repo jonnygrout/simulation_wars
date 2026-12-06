@@ -17,7 +17,7 @@ for title in ["the Dragon Reborn", "the Legend"]:
     print(f"Testing {title}")
     rangee = 1 if title != "the Legend" else 4
     for creature in test:
-        for x in range(rangee):
+        for _x in range(rangee):
             cre = crereturn(creature, pc=0)
             apply_titles(cre, titles, 0, specific_add=[title])
             value_dict = balance([], save=False, specific_unit=cre, no_print=True)

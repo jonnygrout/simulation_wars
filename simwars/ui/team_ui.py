@@ -75,7 +75,7 @@ def smart_round(x):
     return x
 
 def checker(attribute, name):
-    if isinstance(attribute, list) or isinstance(attribute, set) or isinstance(attribute, dict):
+    if isinstance(attribute, (list, set, dict)):
         return (f"\n{name}: " + ", ".join(attribute)) if attribute else ""
     else:
         return f"\n{name}: " + str(attribute) if attribute else ""
@@ -276,7 +276,7 @@ def team_ui(
             if not abilities:
                 return Text("None", style="dim")
             result = Text()
-            parts = sorted(list(abilities.items()), key=sort_abilities, reverse=True)
+            parts = sorted(abilities.items(), key=sort_abilities, reverse=True)
 
             for i in range(0, len(parts), 2):
                 line = Text()
@@ -311,7 +311,6 @@ def team_ui(
             return Text("None", style="dim")
 
         result = Text()
-        ability_lines = []
 
         # sort by most common
         sorted_abilities = sorted(
@@ -378,7 +377,6 @@ def team_ui(
             # SHOP VIEW (template data)
             # -------------------------
             if kind == "shop":
-                pc = 1 if randomized_stats else 2 if give_titles else 0
                 try:
                     m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=0)
                 except KeyError:
@@ -1030,7 +1028,7 @@ Ranged: {units[0].ranged}
             final_unit = unit
             first = True
             while number == 0 and havnt:
-                final_unit = unit if first == True else random.choice(havnt)
+                final_unit = unit if first else random.choice(havnt)
                 number = temp_val//cre_dict[final_unit]["value"]
                 # If you are at least 75% of the way to the next unit, you get it.
                 if temp_val - number*cre_dict[final_unit]["value"] >= 0.75*cre_dict[final_unit]["value"]:

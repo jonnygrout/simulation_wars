@@ -16,7 +16,7 @@ import simwars.sounds.sound_manager as sound_manager
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
-accessable = tier2+["Bombadil"]
+accessable = [*tier2, "Bombadil"]
 side_bonus_dict = {personal_shrine:1, recruitment:1, shrine:1, gamble:1, rest_stop:1, shop:1, relic:1, merchant:1, training:1, scout:1}
 better = [shrine, merchant, relic, training, personal_shrine, recruitment, scout]
 worse = [shrine, gamble, rest_stop, shop, relic, merchant, training, personal_shrine, scout]
@@ -197,9 +197,8 @@ class PlayerTeam:
         can = [x for x in cre_dict if cre_dict[x]["final"] and cre_dict[x]["aainherits"] not in cant]
         for tier in access_dict:
             for unit, access_needed in access_dict[tier].items():
-                if self.tier_access_temp[tier] < access_needed:
-                    if unit in can:
-                        can.remove(unit)
+                if self.tier_access_temp[tier] < access_needed and unit in can:
+                    can.remove(unit)
         return can
 
     @property
@@ -442,7 +441,7 @@ class PlayerTeam:
         self.hero.is_hero = True
         if not hero:
             new_name = input(f"Name your hero ({self.hero.name}): ")
-            new_name = self.hero.name if not new_name else new_name
+            new_name = new_name if new_name else self.hero.name
             self.hero.name, self.hero.display_name = new_name, new_name
 
         self.hero.health += max(round(self.hero.health * 0.5-(self.difficulty/10)), 2)
@@ -456,12 +455,12 @@ class PlayerTeam:
     def align(self, auto_choose=False):
         self.aligned = "1" if self.hero.inherits in GOOD else "2" if self.hero.inherits in EVIL else "3"
         alignment = input("Choose your alignment: 1: Good, 2: Evil, 3: Neutral ") if not auto_choose else False
-        alignment = self.aligned if not alignment else alignment
+        alignment = alignment if alignment else self.aligned
         alignment = alignment_buffs("Good", self.tier_access) if alignment == "1" else alignment_buffs("Evil", self.tier_access) if alignment == "2" else ([], [])
         self.aligned, self.anti_aligned = alignment[0], alignment[1]
         if self.aligned == []:
             for tier, unit_dict in access_dict.items():
-                for unit, access in unit_dict.items():
+                for _unit, access in unit_dict.items():
                     if access > 2.6:
                         access = 2.6
             for tier, access in self.tier_access.items():

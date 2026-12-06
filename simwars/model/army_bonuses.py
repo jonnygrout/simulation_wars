@@ -144,10 +144,7 @@ def build_formation(remaining: set[Monster], formation_name: str, tag_index=None
         else:
             allowed = faction_requirements
 
-        if isinstance(allowed, str):
-            allowed = {allowed}
-        else:
-            allowed = set(allowed or ())
+        allowed = {allowed} if isinstance(allowed, str) else set(allowed or ())
 
         pool = tag_index[tag] & remaining if tag_index is not None else units
 
@@ -221,7 +218,7 @@ def apply_formation(formation, formation_name):
 
         unit.in_block = True
         unit.formation_id = (formation_name, id)
-        tags_list = [tag for tag in unit.tags]
+        tags_list = list(unit.tags)
         tags_list.append("all")
         if any(tag in bonus.get("targets", ["all"]) for tag in tags_list):
             for stat, value in bonus["effects"].items():

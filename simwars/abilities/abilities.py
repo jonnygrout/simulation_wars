@@ -605,7 +605,7 @@ def splash(ctx:CombatContext):
 
 @on_hit("shock-charge")
 def shock_charge(ctx:CombatContext):
-    attacker, target, shock_charge_level = setup_ability(ctx, "shock-charge")
+    attacker, _target, shock_charge_level = setup_ability(ctx, "shock-charge")
     if attacker.rounds_on_front <= round(shock_charge_level*1.5):
         shock_power = round(shock_charge_level*1.25, 1) - (attacker.rounds_on_front-1) + attacker.synergies["charging_bonus"]
         ctx.value *= 1+shock_power*0.1
@@ -736,11 +736,10 @@ def disengage(ctx:CombatContext):
         unit.health / unit.max_health < 0.3
         and len(ctx.friendly_team) > 11 - disengage_level
         and unit in ctx.friendly_front
-    ):
-        if random.random() < 0.5+disengage_level/10:
-            ctx.friendly_front.remove(unit)
-            unit.front_first = 0
-            add_ability_event(ctx, f"{unit.display_name} was wounded, but retreated to the back lines.")
+    ) and random.random() < 0.5+disengage_level/10:
+        ctx.friendly_front.remove(unit)
+        unit.front_first = 0
+        add_ability_event(ctx, f"{unit.display_name} was wounded, but retreated to the back lines.")
 
 
 @on_turn_start("warcry")
@@ -888,13 +887,13 @@ def cleave(ctx:CombatContext):
 
 @on_hit("dragon-slayer")
 def dragon_slayer_attack(ctx:CombatContext):
-    attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer")
+    _attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer")
     if any(word in target.name.lower() for word in ["Dragon", "Glaurung"]):
         ctx.value *= 1+dragon_slayer_level/5
 
 @on_hit("defender:dragon-slayer")
 def dragon_slayer_defense(ctx:CombatContext):
-    attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer", defender=True)
+    _attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer", defender=True)
     if any(word in target.name.lower() for word in ["Dragon", "Glaurung"]):
         ctx.value *= 1-dragon_slayer_level/5
 
@@ -908,7 +907,7 @@ def orc_hunter(ctx:CombatContext):
 
 @on_attack("defender:dodge")
 def dodge(ctx:CombatContext):
-    attacker, target, dodge_level = setup_ability(ctx, "dodge", defender=True)
+    attacker, _target, dodge_level = setup_ability(ctx, "dodge", defender=True)
     if random.random() < dodge_level/5:
         ctx.value -= dodge_level*1.5
     if random.random() < 0.05*dodge_level:

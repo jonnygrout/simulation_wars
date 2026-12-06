@@ -104,7 +104,7 @@ region_items = {
     ],
 }
 
-item_list = [x for x in ITEM_PREFIXES]
+item_list = list(ITEM_PREFIXES)
 
 # buff_user and buff_army are called at the time you get the item, buff_army is also called at the start of each stage, along with other_powers
 
@@ -411,7 +411,7 @@ def one_ring_buff_user(user):
     user.max_attacks = round(user.max_attacks*1.2)
     user.max_power *= 1.2
     user.max_health *= 1.1
-    for ability in user.abilities.keys():
+    for ability in user.abilities:
         user.add_ability(ability, 1, ignore_max=True)
     user.accuracy = user.max_accuracy
     user.armor = user.max_armor

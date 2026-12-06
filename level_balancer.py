@@ -65,9 +65,9 @@ def test_level_type(level_testing_population:list, level_testing_range:range=ran
     '''first return a list of how much value each level was worth total, then a dictionary for each creature of each level tested'''
     level_gains = {x: [] for x in level_testing_range}
     perc_level_gains = {x: [] for x in level_testing_range}
-    level_values = {x: [] for x in level_testing_range}
+    {x: [] for x in level_testing_range}
     creature_level_values = {}
-    for x in range(number_tested):
+    for _x in range(number_tested):
         level_pop = level_testing_population.copy()
         try:
             subject = random.choice(level_pop)

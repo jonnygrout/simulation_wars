@@ -46,10 +46,7 @@ def get_lowest_descendants(faction):
 
 def plural(name:str, number:int=2):
     if number != 1:
-        if "man" in name and "Saruman" not in name:
-            name = name.replace("man", "men")
-        else:
-            name = name + "s"
+        name = name.replace("man", "men") if "man" in name and "Saruman" not in name else name + "s"
     return name
 
 def ab_name(name:str, type:int=0, number:int=1):

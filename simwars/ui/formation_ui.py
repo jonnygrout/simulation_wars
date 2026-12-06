@@ -71,10 +71,7 @@ TAG_PRIORITY = {
 def unit_priority(unit):
     tags = [TAG_PRIORITY.get(t, 99) for t in unit.tags]
 
-    if not tags:
-        base = 99
-    else:
-        base = min(tags)
+    base = 99 if not tags else min(tags)
 
     if unit.in_block:
         base -= 0.5
@@ -463,7 +460,7 @@ class DeploymentScreen(Screen):
         selected_index = listview.index
         total_choices = len(listview.children)
 
-        for x in range(choice.max_blocks):
+        for _x in range(choice.max_blocks):
             self.make_formation(choice, selected_index, total_choices)
         # 5. refresh UI
         self.refresh_formations()

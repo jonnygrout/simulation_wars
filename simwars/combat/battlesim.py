@@ -190,7 +190,7 @@ def choose_combatants(team1:set, team2:set, specific1, specific2):
                 break
         return valid
 
-    def choose_unit(team_units:set, def_frontline:list=None, threshold:int=0):
+    def choose_unit(team_units:set, def_frontline:list | None=None, threshold:int=0):
         frontline = list(team_units)
         if def_frontline:
             frontline = def_frontline
@@ -578,10 +578,7 @@ def simulate_battle(
                 apply_on_round_start(unit, team2, team1, battle)
 
         if team1.ranged or team2.ranged:
-            if battle.round_num % 2 == 0:
-                teams = (team2, team1)
-            else:
-                teams = (team1, team2)
+            teams = (team2, team1) if battle.round_num % 2 == 0 else (team1, team2)
             if battle.round_num > team1.ambushed:
                 ranged_team_attack(
                     teams[0],
@@ -682,7 +679,7 @@ def simulate_battle(
         finish_audio()
     tom = False
     for unit in team1.units:
-        if (unit.power < 2 or unit.accuracy < 2) and tom == False:
+        if (unit.power < 2 or unit.accuracy < 2) and not tom:
             #print(f"{unit.name} has exceedingly low stats")
             #input("End of Battle is Broken.")
             tom = True

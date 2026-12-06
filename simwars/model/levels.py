@@ -192,7 +192,6 @@ def level_up(unit, num_unit: int, print_text=True, auto_choose=False):
                 nono.append(x)
         for x in nono:
             ability_prices.pop(x)
-        can_choose = "focus"
         if (unit.value < 200 and num_unit < 3 and not print_text) or auto_choose:
             # Auto choose of the highest level
             chosen = []
@@ -244,7 +243,7 @@ def level_up(unit, num_unit: int, print_text=True, auto_choose=False):
     else:
         level_ranged_unit(unit, print_text)
     if unit.unique_abilities and unit.level % random.randint(1, 2) == 0:
-        for ability, level in unit.unique_abilities.items():
+        for ability, _level in unit.unique_abilities.items():
             unit.unique_abilities[ability] += 1
     namer(unit, print_text)
     unit.max_armor = unit.armor

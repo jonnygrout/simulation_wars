@@ -37,19 +37,19 @@ def break_formation(perc_break, unit, ctx:CombatContext):
 
 @on_hit("blank")
 def blank(ctx:CombatContext):
-    attacker, target, blank_level = setup_ability(ctx, "blank")
+    _attacker, _target, _blank_level = setup_ability(ctx, "blank")
 
 @on_hit("defender:blank")
 def blank(ctx:CombatContext):
-    attacker, target, blank_level = setup_ability(ctx, "blank", defender=True)
+    _attacker, _target, _blank_level = setup_ability(ctx, "blank", defender=True)
 
 @on_turn_start("blank")
 def blank(ctx:CombatContext):
-    unit, blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
+    _unit, _blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
 
 @on_hit("Aragorn_Anduril")
 def Aragorn_Anduril(ctx:CombatContext):
-    aragorn, target, anduril_level = setup_ability(ctx, "Aragorn_Anduril")
+    _aragorn, target, anduril_level = setup_ability(ctx, "Aragorn_Anduril")
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += anduril_level
         if random.random() < 0.8 and "anduril" not in current_file.name:
@@ -59,7 +59,7 @@ def Aragorn_Anduril(ctx:CombatContext):
 def Aragorn_stand_westron_men(ctx:CombatContext):
     aragorn, Aragorn_stand_westron_men_level = setup_ability(ctx, "Aragorn_stand_westron_men", unit=ctx.unit)
     called = 0
-    for y in range(round(Aragorn_stand_westron_men_level*1.3)):
+    for _y in range(round(Aragorn_stand_westron_men_level*1.3)):
         if len([x for x in ctx.friendly_team if not x.ranged]) > len(ctx.friendly_front):
             ctx.friendly_front.add(max([x for x in ctx.friendly_team if not x.ranged], key=lambda x: x.value))
             called += 1
@@ -70,9 +70,9 @@ def Aragorn_stand_westron_men(ctx:CombatContext):
 
 @on_kill("Aragorn_battle_inspire")
 def Aragorn_battle_inspire(ctx:CombatContext):
-    aragorn, target, Aragorn_battle_inspire_level = setup_ability(ctx, "Aragorn_battle_inspire")
+    _aragorn, _target, Aragorn_battle_inspire_level = setup_ability(ctx, "Aragorn_battle_inspire")
     inspir = [x for x in ctx.friendly_team if x.stunned]
-    for x in range(round(Aragorn_battle_inspire_level*2)):
+    for _x in range(round(Aragorn_battle_inspire_level*2)):
         if inspir:
             unit = inspir[0]
             unit.stunned_duration -= 1
@@ -167,7 +167,7 @@ def Boromir_gondor_horn(ctx:CombatContext):
 
 @on_hit("Gandalf_glamdring")
 def Gandalf_glamdring(ctx:CombatContext):
-    gandalf, target, Gandalf_glamdring_level = setup_ability(ctx, "Gandalf_glamdring")
+    _gandalf, target, Gandalf_glamdring_level = setup_ability(ctx, "Gandalf_glamdring")
     if target.top_inherits in ["Ringwraith", "Orc", "BlackNumenorean"]:
         ctx.value += Gandalf_glamdring_level
         if random.random() < 0.9 and "glamdring" not in current_file.name:
@@ -194,7 +194,7 @@ def TomBombadil_Bombadil_is_Master(ctx:CombatContext):
 
 @on_hit("defender:TomBombadil_Eldest")
 def TomBombadil_Eldest(ctx:CombatContext):
-    attacker, tom, eldest_level = setup_ability(ctx, "TomBombadil_Eldest", defender=True)
+    attacker, _tom, eldest_level = setup_ability(ctx, "TomBombadil_Eldest", defender=True)
     if attacker.level_value < 3000+1000*eldest_level:
         ctx.value *= 0.5
 
@@ -233,7 +233,7 @@ def Fingolfin_eldar_king(ctx:CombatContext):
 
 @on_turn_start("Fingolfin_challenge")
 def Fingolfin_challenge(ctx:CombatContext):
-    fingolfin, Fingolfin_challenge_level = setup_ability(ctx, "Fingolfin_challenge", unit=ctx.unit)
+    _fingolfin, _Fingolfin_challenge_level = setup_ability(ctx, "Fingolfin_challenge", unit=ctx.unit)
 
 @on_round_start("Gil-galad_high_elf_king")
 def Gil_galad_high_elf_king(ctx:CombatContext):
@@ -379,7 +379,7 @@ def Bandobras_took_king(ctx:CombatContext):
 def Glaurung_Hypnotism(ctx:CombatContext):
     Glaurung, Glaurung_Hypnotism_level = setup_ability(ctx, "Glaurung_Hypnotism", unit=ctx.unit)
     target = sorted(ctx.enemy_front, key= lambda x: x.level_value, reverse= True)[0]
-    resist = target.level_value * 0.00025
+    target.level_value * 0.00025
     if random.random() < (Glaurung_Hypnotism_level / 5) - 0.08*(len(str(round(target.level_value)))-3):
         target.stunned_duration = Glaurung_Hypnotism_level
         target.add_ability("confusion", Glaurung_Hypnotism_level/3, True)
@@ -443,7 +443,6 @@ def Thorin_dwarf_king(ctx:CombatContext):
 @on_turn_start("Dain_formation_head")
 def Dain_formation_head(ctx:CombatContext):
     dain, Dain_formation_head_level = setup_ability(ctx, "Dain_formation_head", unit=ctx.unit)
-    count = 0
     if not dain.formation_id[1]:
         return None
     for unit in ctx.friendly_team:
@@ -459,7 +458,6 @@ def Dain_formation_head(ctx:CombatContext):
 @on_turn_start("Azaghal_fortify_formation")
 def Azaghal_fortify_formation(ctx:CombatContext):
     azaghal, Azaghal_fortify_formation_level = setup_ability(ctx, "Azaghal_fortify_formation", unit=ctx.unit)
-    count = 0
     if not azaghal.formation_id[1]:
         return None
     for unit in ctx.friendly_team:
@@ -549,7 +547,7 @@ def Witch_King_Intimidation(ctx:CombatContext):
         if affected >= level * 2:
             break
 
-        resist = unit.level_value * 0.0004
+        unit.level_value * 0.0004
         if random.random() < (level / 7) - 0.1*(len(str(round(unit.level_value)))-2):
             unit.power = max(1, unit.power - 1)
             unit.accuracy = max(1, unit.accuracy - 1)
@@ -607,13 +605,13 @@ def Beorn_bear_mode(ctx:CombatContext):
 
 @on_attack("GreatEagle_flyover")
 def GreatEagle_flyover(ctx:CombatContext):
-    eagle, target, GreatEagle_flyover_level = setup_ability(ctx, "GreatEagle_flyover")
+    _eagle, _target, GreatEagle_flyover_level = setup_ability(ctx, "GreatEagle_flyover")
     if random.random() < GreatEagle_flyover_level/10:
         ctx.target = sorted(ctx.enemy_team, key= lambda unit: unit.value * (1 if unit.ranged else 0))[0]
 
 @on_turn_start("GreatEagle_lord_of_the_skies")
 def Great_Eagle_lord_of_the_skies(ctx:CombatContext):
-    eagle, level = setup_ability(ctx, "Great_Eagle_lord_of_the_skies", unit=ctx.unit)
+    eagle, _level = setup_ability(ctx, "Great_Eagle_lord_of_the_skies", unit=ctx.unit)
 
     if ctx.round % 4:
         return
@@ -651,29 +649,29 @@ def Thranduil_wood_elf_king(ctx:CombatContext):
 
 @on_hit("blank")
 def blank(ctx:CombatContext):
-    attacker, target, blank_level = setup_ability(ctx, "blank")
+    _attacker, _target, _blank_level = setup_ability(ctx, "blank")
 
 @on_hit("defender:blank")
 def blank(ctx:CombatContext):
-    attacker, target, blank_level = setup_ability(ctx, "blank", defender=True)
+    _attacker, _target, _blank_level = setup_ability(ctx, "blank", defender=True)
 
 @on_turn_start("blank")
 def blank(ctx:CombatContext):
-    unit, blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
+    _unit, _blank_level = setup_ability(ctx, "blank", unit=ctx.unit)
 
 @on_attack("defender:Thranduil_elven_grace")
 def Thranduil_elven_grace(ctx:CombatContext):
-    attacker, thranduil, Thranduil_elven_grace_level = setup_ability(ctx, "Thranduil_elven_grace", defender=True)
+    _attacker, _thranduil, Thranduil_elven_grace_level = setup_ability(ctx, "Thranduil_elven_grace", defender=True)
     ctx.value -= Thranduil_elven_grace_level
 
 @on_attack("defender:Legolas_elven_grace")
 def Thranduil_elven_grace(ctx:CombatContext):
-    attacker, legolas, Legolas_elven_grace_level = setup_ability(ctx, "Legolas_elven_grace", defender=True)
+    _attacker, _legolas, Legolas_elven_grace_level = setup_ability(ctx, "Legolas_elven_grace", defender=True)
     ctx.value -= Legolas_elven_grace_level
 
 @on_round_start("Saruman_voice_of_saruman")
 def Saruman_voice_of_saruman(ctx:CombatContext):
-    saruman, level = setup_ability(ctx, "Saruman_voice_of_saruman", unit=ctx.unit)
+    _saruman, level = setup_ability(ctx, "Saruman_voice_of_saruman", unit=ctx.unit)
 
 
     candidates = [u for u in ctx.enemy_front if u.level_value < (5+level)*100 and u.health > 0 and u not in ctx.enemy_dead]
@@ -694,7 +692,7 @@ def Saruman_voice_of_saruman(ctx:CombatContext):
 
 @on_round_start("Volcano_erupt")
 def Volcano_erupt(ctx:CombatContext):
-    volcano, Volcano_erupt_level = setup_ability(ctx, "Volcano_erupt", unit=ctx.unit)
+    _volcano, Volcano_erupt_level = setup_ability(ctx, "Volcano_erupt", unit=ctx.unit)
     create_num = random.randint(0, round(Volcano_erupt_level+1))
     new_units = ca.teamadd(set(), {"Meteor": create_num}, cre_dict)
     for meteor in new_units:
@@ -784,7 +782,7 @@ def Legolas_master_of_weapons(ctx: CombatContext):
 
 @on_turn_start("Elladan_Elrohir")
 def Elladan_Elrohir(ctx: CombatContext):
-    character, level = setup_ability(ctx, "Elladan_Elrohir", unit=ctx.unit)
+    _character, level = setup_ability(ctx, "Elladan_Elrohir", unit=ctx.unit)
     bow_abilities = ["pierce", "hunter", "headhunter", "heal_elite", "disengage", "assassinate"]
     sword_abilities = ["chain_attack", "block", "execute", "duelist", "crit", "armor_break"]
 

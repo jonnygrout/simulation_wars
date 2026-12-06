@@ -449,10 +449,7 @@ def tile_panel(tile:Tile, selected=False, moved=False):
         f"{" ".join(icons)}\n"
         f"{tile.text or ''}"
     )
-    if selected:
-        default = "#EAC41C"
-    else:
-        default = "#ffffff"
+    default = "#EAC41C" if selected else "#ffffff"
 
     if tile.not_owner and not selected:
         border = get_faction_color(tile.owner.nation_2, True, 0)

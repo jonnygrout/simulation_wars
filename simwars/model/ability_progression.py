@@ -48,7 +48,7 @@ bonus_keys = (
     "rout_bonus",
     "terror_duration_bonus",
 )
-bonus_keys = [key for inner_dict in ABILITY_SYNERGIES.values() for key in inner_dict.keys()]
+bonus_keys = [key for inner_dict in ABILITY_SYNERGIES.values() for key in inner_dict]
 
 
 crowd_control_abilities = [
