@@ -95,7 +95,7 @@ def battle(stage_func, fight_dict, team):
 
     if remaining_enemy:
         input("You lost.")
-        
+
 
     # reward
 

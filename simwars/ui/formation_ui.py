@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from simwars.model.monster import Monster
-from simwars.model.army_bonuses import ARMY_BONUSES, apply_formation, available_formations, build_formation
+from simwars.model.army_bonuses import ARMY_BONUSES, apply_formation, available_formations
 from textual.widgets import ListItem, Label
 from simwars.model.real_creatures import plural
 from collections import Counter

@@ -1,10 +1,6 @@
 from simwars.model.crea_asbly import teamadd
 import random
-import simwars.abilities.unit_abilities as u_abilities
-import types
 from simwars.model.crea_asbly import battlesetup
-from simwars.ui.team_ui import team_ui
-from simwars.ui.unit_leaderboard_ui import ArmyHallOfFameScreen
 
 # print(final_creatures_list)
 random.seed(9)

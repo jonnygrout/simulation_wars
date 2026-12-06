@@ -1,7 +1,7 @@
 
 from textual.screen import Screen
 from textual.app import ComposeResult
-from textual.containers import Vertical, Horizontal
+from textual.containers import Vertical
 from textual.widgets import Header, Footer, Static, Select, DataTable
 from textual import on
 from rich.text import Text

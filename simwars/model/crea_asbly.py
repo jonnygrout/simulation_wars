@@ -1,5 +1,5 @@
 from simwars.combat import battlesim
-from simwars.model.real_creatures import cre_dict, tier2, inherit, final_creatures_list, plural
+from simwars.model.real_creatures import cre_dict, tier2, inherit, final_creatures_list
 from simwars.model.monster import Monster
 from simwars.ui.team_ui import team_ui
 from simwars.combat.battle_stats import stats
@@ -235,7 +235,7 @@ def battlesetup(
     if pause:
         try:
             input("press enter to start battle")
-        except KeyboardInterrupt as k:
+        except KeyboardInterrupt:
             exit()
 
     if any("Fingolfin" in x.id for x in team1|team2) and narration:

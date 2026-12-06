@@ -4,7 +4,6 @@ from simwars.paths import SOUND_DIR
 import random
 import wave
 from pathlib import Path
-from simwars.model.real_creatures import tier2
 
 shorter_audio = False
 

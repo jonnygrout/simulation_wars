@@ -13,7 +13,6 @@ from simwars.campaign.items import item_functions, region_items
 from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, merchant, training, scout, units_scout
 from simwars.sounds.sound_manager import buy_oliphaunt, pause_background
 import simwars.sounds.sound_manager as sound_manager
-from dataclasses import field
 
 with open(DATA_DIR / "access_dict.json") as access_dict:
     access_dict = json.load(access_dict)
@@ -87,7 +86,7 @@ class PlayerTeam:
 # Init functions
 
     def __init__(self, type, set_difficulty=True, set_hero=True, set_nation=True, set_army=True, give_ring=True, set_name=True):
-        self.sub_armies: list["PlayerTeam"] = []
+        self.sub_armies: list[PlayerTeam] = []
         self.type = type
         self.team_items = []
         self.aligned = []
@@ -116,7 +115,7 @@ class PlayerTeam:
                 self.audio_level = 2
             if self.audio_level >= 2:
                 sound_manager.shorter_audio = True
-        
+
 
         if set_hero:
             hero_budget = round(10000000/(self.difficulty*0.7))
@@ -438,7 +437,7 @@ class PlayerTeam:
                 self.hero = crereturn(herop)
 
 
-        
+
 
         self.hero.is_hero = True
         if not hero:
@@ -598,7 +597,7 @@ class PlayerTeam:
         self.nation = self.hero.top_inherits
         self.nation_2 = self.hero.inherits
         self.time = 2
-        self.gold = round(8000)
+        self.gold = 8000
         self.hero.item = "The One Ring"
         self.add_item("The One Ring", self.hero)
         nation_buffs(self.nation)

@@ -16,20 +16,16 @@ from textual.widgets import (
     Label,
     RichLog,
     Select,
-    Static,
     Button)
 from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions, final_creatures_list, plural, ab_name
 from simwars.model.monster import Monster
 from rich.text import Text
-from collections import Counter
 import random
 import colorsys
 import textwrap
 from simwars.sounds.sound_manager import buy_unit, creature_keys
-from textual.widgets import ProgressBar, Label
-from textual.containers import Horizontal
+from textual.widgets import ProgressBar
 from rich.progress_bar import ProgressBar
-from rich.text import Text
 from simwars.data.abilities_powerfulness import ability_categories
 from simwars.ui.unit_leaderboard_ui import ArmyHallOfFameScreen
 
@@ -85,12 +81,6 @@ def checker(attribute, name):
         return f"\n{name}: " + str(attribute) if attribute else ""
 
 from rich.table import Table
-from rich.progress_bar import ProgressBar
-from rich.text import Text
-from rich.panel import Panel
-from rich.columns import Columns
-from rich.text import Text
-from rich import box
 
 def make_stat_bar(name, value, color, width=18, maximum=False):
     maximums = {"Power": 28, "Armor": 24, "Health": 100, "Value": 291600**0.4, "Attacks": 8, "Accuracy": 16}
@@ -184,7 +174,7 @@ def team_ui(
     if forbidden_units is None:
         forbidden_units = []
 
-    
+
 
     def teamadd(team: set, cre_num: dict, full_dict=cre_dict, pc=1):
         for creature in cre_num:
@@ -254,7 +244,7 @@ def team_ui(
                 return next(catagory for catagory, matching in ability_categories.items() if ability in matching)
             except StopIteration:
                 return "other"
-            
+
         def colorer(ability, level, unit, dim=False):
             colors = {
                 "offensive": "#F68181",
@@ -279,7 +269,7 @@ def team_ui(
             points += abili_level[1]
             return points
 
-        
+
         if len(units) == 1:
             unit = units[0]
             abilities = unit.abilities
@@ -319,7 +309,7 @@ def team_ui(
 
         if not ability_data:
             return Text("None", style="dim")
-        
+
         result = Text()
         ability_lines = []
 
@@ -357,7 +347,7 @@ def team_ui(
         return groups
 
     class Team_Pick(App):
-        
+
         def get_full_team(self):
             result = self.base_team.copy()
             for k, v in self.purchased_team.items():
@@ -577,7 +567,7 @@ Ranged: {units[0].ranged}
 {"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
 {"Avg " if count > 1 else ""}Level: {avg("level"):.1f}""")
             panel.write(make_stat_bar("XP", avg("xp"), "#627DF6", maximum = avg("xp_to_next")))
-            panel.write(f"Abilities:")
+            panel.write("Abilities:")
             panel.write(format_abilities(units))
 
         def on_unmount(self):
@@ -947,7 +937,7 @@ Ranged: {units[0].ranged}
                 panel.styles.border_right = ("heavy", color)
                 panel.styles.border_top = ("heavy", color)
                 panel.styles.border_bottom = ("heavy", color)
-                
+
                 self.call_after_refresh(panel.scroll_home, animate=False)
                 inp = self.query_one("#buy_input", Input)
                 inp.clear()

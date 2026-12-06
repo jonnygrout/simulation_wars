@@ -6,7 +6,7 @@ from simwars.paths import DATA_DIR
 import json
 import simwars.model.real_creatures as rs
 import simwars.model.levels as ls
-from simwars.campaign.locations import helms_deep, minas_tirith, orthanc, barad_dur, kazad_dum, gondolin, terrain_applier, location_dict, stronghold_dict
+from simwars.campaign.locations import helms_deep, minas_tirith, terrain_applier, location_dict, stronghold_dict
 
 def team_regain(team, regain=0.4):
     for x in team:

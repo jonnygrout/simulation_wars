@@ -8,7 +8,6 @@ from simwars.campaign.player_team import PlayerTeam
 from simwars.paths import DATA_DIR, SOUND_DIR
 from simwars.sounds.sound_manager import background, play_file
 from simwars.campaign.items import region_items
-import simwars.abilities.unit_abilities as ua
 import random
 
 with open(DATA_DIR / "factions/generic_faction_perc.json") as cre_file:

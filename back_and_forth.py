@@ -1,24 +1,18 @@
 from simwars.campaign.player_team import PlayerTeam
-from simwars.model.crea_asbly import battlesetup, teamadd
+from simwars.model.crea_asbly import battlesetup
 from simwars.paths import DATA_DIR
-from simwars.sounds import sound_manager
 from simwars.model.nations import nation_buffs
-from simwars.ui.team_ui import team_ui, get_faction_color
+from simwars.ui.team_ui import get_faction_color
 from math import floor
-from simwars.model.real_creatures import cre_dict
 import simwars.campaign.locations as loc
-from textual import work
 import random
 import json
-from rich.console import Console
-from rich.table import Table
 from rich.panel import Panel
 from textual.app import App, ComposeResult
 from textual.containers import Horizontal
-from textual.widgets import Static, Input, RichLog
+from textual.widgets import Static, RichLog
 from simwars.campaign.rewards import reward_xp
 import sys
-import math
 from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, merchant, training, scout, powerful_aligned_units
 from simwars.model.crea_asbly import build_perc_team
 from simwars.model.real_creatures import nation_troops
@@ -56,7 +50,7 @@ class GameState:
         self.log = []           # messages to show on the next launch
         self.won = None
         self.buying_time = 0
-    
+
     def tile_of(self, army):
         return next((t for r in self.tile_map for t in r if t.army is army), None)
 
@@ -106,7 +100,7 @@ class Tile:
                     self.owner = team
                     self.not_owner = next(arm for arm in self.turned if arm != team)
         for team in self.turned:
-            if not (self.army in team.sub_armies):
+            if self.army not in team.sub_armies:
                 self.turned[team] *= 0.8
 
     @property
@@ -119,7 +113,7 @@ class Tile:
             am = max(self.turned.values())
             perc = round(am/100, 1)
         return perc
-        
+
     def get_distance_from(self, dest_index):
         return sum([abs(self.index[ind]-dest_index[ind]) for ind in range(2)])
 
@@ -223,7 +217,7 @@ for row in range(row_number):
             tile.turned[tile.not_owner] = 0
 
         if row == round((row_number-1)/2):
-        
+
             if x == 0:
                 tile.army = create_sub_army(team1, team1.units)
                 loc.terrain_applier(tile.army.units, tile.terrain)
@@ -290,7 +284,7 @@ def tile_battle(state, tile_1, tile_2):
     tile_1.army.units, tile_2.army.units = battlesetup(tile_1.army.units, 0, tile_2.army.units, 0, sleep=tile_2.army.time, xp=1.8, narration=True, extended_stats=True
                 , team1_ambushed=tile_2.army.ambushing, chokepoint=tile_2.army.chokepoint, army_bonuses=True, team2_ambushed=tile_1.army.ambushing
                 ,random_stuff=False, team1_name=tile_1.army.name, team2_name=tile_2.army.name, titles=True, audio_level=tile_2.army.audio_level)
-    
+
     if not tile_2.army.units: # Invading army wins
         tile_1.army = None
         tile_2.army = army
@@ -411,12 +405,9 @@ def player_panel(team, title):
     )
     return Panel(body, title=title, border_style=get_faction_color(team.nation_2, True, 2))
 
-from textual.app import App, ComposeResult
 from textual.binding import Binding
-from textual.containers import Horizontal, Vertical
-from textual.widgets import Static, RichLog, Footer
-from rich.panel import Panel
-from concurrent.futures import ThreadPoolExecutor
+from textual.containers import Vertical
+from textual.widgets import Footer
 
 
 class TileWidget(Static):
@@ -551,7 +542,7 @@ TileWidget { width: 1fr; height: auto; }
         src = next(t for r in self.state.tile_map for t in r if t.army is army)
         dest_index = (src.index[0] + direction[0], src.index[1] + direction[1])
         self.exit(("move", army, dest_index))    # board closes here
-        
+
 
     def all_moved(self) -> bool:
         return all(a in self.state.moved for a in self.state.current.sub_armies if self.tile_of(a))
@@ -579,13 +570,13 @@ while True:
                 team.sub_armies.remove(new_army)
             else:
                 start_tile.army = new_army
-                
+
     action = BoardApp(state).run()      # returns when the player does something
 
     if action is None or action[0] == "quit":
         break
     elif action[0] == "end_turn":
-        
+
         end_turn(state)
     elif action[0] == "move":
         _, army, dest_index = action
