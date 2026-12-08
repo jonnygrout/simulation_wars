@@ -86,7 +86,7 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
         random_abilities = info.get("random_abilities")
         if random_abilities:
             number = valuer(random_abilities["number"], multiplier)
-            for _ in range(number):
+            for _ in range(round(number)):
                 ability = random.choice(list(all_abilities.keys()))
                 add_ability(ability, valuer(random_abilities["level"], multiplier), ignore_max=True)
 
@@ -107,11 +107,11 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
                     weights=variant_weights,
                     k=1)[0]
                 multiplier = variants[chosen_title]
-                apply_title_bonuses(title_name, data, multiplier)
+                apply_title_bonuses(chosen_title, data, multiplier)
             else:
                 apply_title_bonuses(title_name, data)
 
-        return applied_titles
+    return applied_titles
 
 with open(DATA_DIR / "naming/tags.json") as cre_file:
     tags = json.load(cre_file)

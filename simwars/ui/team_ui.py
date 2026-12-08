@@ -82,7 +82,7 @@ def checker(attribute, name):
 
 from rich.table import Table
 
-def make_stat_bar(name, value, color, width=18, maximum=False):
+def make_stat_bar(name, value, color, width=12, maximum=False):
     maximums = {"Power": 28, "Armor": 24, "Health": 100, "Value": 291600**0.4, "Attacks": 8, "Accuracy": 16}
     dis_value = value**0.4 if name == "Value" else value
     maxi = maximum if maximum else maximums[name]
@@ -382,7 +382,7 @@ def team_ui(
                 except KeyError:
                     panel.write("No Stats")
 
-                panel.write(make_stat_bar("Value", m.value, "#B88A27"))
+                panel.write(make_stat_bar("Value", m.value, "#B88A27")) # type: ignore
                 panel.write(make_stat_bar("Health", m.health, "#A83238"))
                 panel.write(make_stat_bar("Armor", m.armor, "#386F9B"))
                 panel.write(make_stat_bar("Power", m.power, "#75439D"))
@@ -1023,7 +1023,7 @@ Ranged: {units[0].ranged}
         random.shuffle(havnt)
         possible_types = random.choices(final_creatures_list, k=3)
         for unit in possible_types:
-            temp_val = random.randint(round(tot_value*0.55), round(tot_value*1.45))
+            temp_val = random.randint(round(tot_value*0.65), round(tot_value*1.4))
             number = 0
             final_unit = unit
             first = True
@@ -1034,7 +1034,8 @@ Ranged: {units[0].ranged}
                 if temp_val - number*cre_dict[final_unit]["value"] >= 0.75*cre_dict[final_unit]["value"]:
                     number += 1
                 if number == 0:
-                    havnt.remove(final_unit)
+                    if final_unit in havnt:
+                       havnt.remove(final_unit)
                 else:
                     break
                 if not havnt:

@@ -228,7 +228,7 @@ class PlayerTeam:
             pause_background()
         self.resting = rest == "y"
         self.surprised = False if not self.resting or self.ambushing else random.random() < 0.3
-        self.tension_multiplier = self.tension_multiplier + 0.03 if not self.resting else max(self.tension_multiplier - 0.12, 0)
+        self.tension_multiplier = self.tension_multiplier + 0.05 if not self.resting else max(self.tension_multiplier - 0.1, 0)
         self.update_team_value()
 
         self.update_tier_access()

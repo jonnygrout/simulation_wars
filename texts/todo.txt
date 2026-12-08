@@ -56,3 +56,4 @@ supply station functions
 
 split playerteam with subclasses
 find why no non-masterful titles are working
+fix shop unit value displaying

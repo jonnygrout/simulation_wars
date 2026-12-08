@@ -19,9 +19,9 @@ if __name__ != "__main__":
     for title, data in titles.items():
         if data.get("family", False):
             for type, short in data.get("types_short", {}).items():
-                title_short[" "+type] = " "+short
+                title_short[type] = " "+short
         else:
-            title_short[" "+title] = " "+data.get("short", "(__)")
+            title_short[title] = " "+data.get("short", "(__)")
 
 def get_lowest_descendants(faction):
     children = [
@@ -53,9 +53,9 @@ def ab_name(name:str, type:int=0, number:int=1):
     titles_have = []
     for title in title_short:
         if title in name:
-            titles_have.append(title)
+            titles_have.append(title.lstrip())
     for title in titles_have:
-        if (type == 0 or (number > 30 and len(titles_have) < 2)) and titles[title.lstrip()]["value"] < 190:
+        if (type == 0 or (number > 30 and len(titles_have) < 2)) and titles[title]["value"] < 190:
             name = name.replace(title, "")
         if type == 1:
             name = name.replace(title, title_short[title])

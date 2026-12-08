@@ -25,8 +25,8 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     tension_level = 0
     tier2s = {x.inherits for x in team}
     tension_level += len(tier2s)
-    tension_level *= 1.7 if any(True for x in tier2s if x in GOOD) and any(True for x in tier2s if x in EVIL) else 1
-    tension_level *= 1 + 0.1*(len({x.top_inherits for x in team})-1)
+    tension_level *= 1.8 if any(True for x in tier2s if x in GOOD) and any(True for x in tier2s if x in EVIL) else 1
+    tension_level *= 1 + 0.15*(len({x.top_inherits for x in team})-1)
     tension_level *= tension_multiplier
     tension_level = random.uniform(round(tension_level*0.8), round(tension_level*1.2))
     command = 0
@@ -34,11 +34,11 @@ def tribes_tension(team, tension_multiplier) -> set[Monster]:
     for x in team:
         if sum(x._abilities.get(y, 0) for y in x._abilities if y in commanding_abilities) >= 1 or "captain" in x.name.lower():
             x_command += sum(x._abilities.get(y, 0) for y in commanding_abilities)
-        command += round(x_command/2.3, 1)
+        command += round(x_command/3, 1)
     if command:
         tension_level = round(tension_level/command, 1)
     if len(team) < 15:
-        tension_level = tension_level/2
+        tension_level = tension_level*0.8
     if len(team) == 1:
         tension_level = 0.7
     tension_level = max(round(tension_level, 1), 0)
