@@ -81,6 +81,7 @@ class PlayerTeam:
     team_items:list
     location_changes:dict
     team_value:int = 0
+    control_multiplier:float = 1
 
 
 # Init functions
@@ -187,7 +188,7 @@ class PlayerTeam:
                 control += max(math.log(unit.level_value)*1.5, 2)
             if unit.is_hero:
                 control += max(math.log(unit.level_value)*3, 10)
-        return round(control)
+        return round(control*self.control_multiplier)
 
     @property
     def allowed_units(self):
@@ -591,7 +592,7 @@ class PlayerTeam:
     def set_testing(self):
         self.difficulty = 2
         self.audio_level = 1
-        self.hero = crereturn(random.choice(["Aragorn", "Durin", "Fingolfin", "Gil-galad", "Bard"]), pc=2)
+        self.hero = crereturn(random.choice(["Aragorn", "Durin", "Fingolfin", "Gil-galad", "Bard", "Eorl", "Thorin", "Legolas", "Elendil", "Balrog"]), pc=2)
         self.units = {self.hero}
         self.nation = self.hero.top_inherits
         self.nation_2 = self.hero.inherits

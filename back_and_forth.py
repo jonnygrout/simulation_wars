@@ -17,6 +17,11 @@ from simwars.campaign.campaign_functions import personal_shrine, recruitment, sh
 from simwars.model.crea_asbly import build_perc_team
 from simwars.model.real_creatures import nation_troops
 
+def leader_powers(team:PlayerTeam):
+    leader = team.hero.key
+    if leader in ["Witch-King", "Ar-Pharazon"]:
+        team.control_multiplier += 0.3
+
 side_bonus_dict = [personal_shrine, recruitment, shrine, gamble, rest_stop, shop, merchant, training, scout]
 with open(DATA_DIR / "factions/generic_faction_perc.json") as cre_file:
     perc_dict = json.load(cre_file)
@@ -144,6 +149,8 @@ def create_sub_army(team, units):
     sub_army.name = team.name
     sub_army.time = team.time
     sub_army.audio_level = team.audio_level
+    if team.hero.key == "Eorl":
+        sub_army.move_limit = 2
     return sub_army
 
 # input("Welcome to the Back and Forth Campaign! In this campaign, you will be moving back and forth between two regions, fighting for control. Press Enter to continue...")
@@ -190,7 +197,7 @@ if not team2.name:
 for team in [team1, team2]:
     team.time = time
     team.audio_level = audio_level
-
+    leader_powers(team)
 print("")
 team3 = PlayerTeam("generic")
 team3.name = "Neutral Team"
@@ -201,7 +208,10 @@ team3.nation_2 = team3.hero.inherits
 nation_buffs(team3.nation)
 tile_map = []
 half_way = floor(tile_number / 2)
-half_nation = next(nation for nation, cres in nation_troops.items() if team3.nation_2 in cres)
+try:
+    half_nation = next(nation for nation, cres in nation_troops.items() if team3.nation_2 in cres)
+except StopIteration as e:
+    print(team3.nation_2)
 used_forts = []
 row_number = 5
 for row in range(row_number):
@@ -382,6 +392,8 @@ def resolve_move(state:GameState, army, dest_index):
 def move_to_tile(state:GameState, army:PlayerTeam, tile:Tile):
     '''tile should be destination tile'''
     # Applying/deleting bonuses
+    if army.hero.key in ["Azaghal", "Glaurung"] and random.random() < 0.3:
+        tile.terrain = "Volcanic"
     for unit in army.units:
         unit.delete_bonus_change("terrain")
         unit.delete_bonus_change("location")
@@ -392,7 +404,9 @@ def move_to_tile(state:GameState, army:PlayerTeam, tile:Tile):
     if tile.function:
         army.random_event(better_ones=random.random()<0.5, not_relic=True)
     loc.terrain_applier(army.units, tile.terrain)
-    state.moved.add(army)
+    army.moved += 1
+    if army.moved >= army.move_limit:
+        state.moved.add(army)
     state.log.append(f"Army moved to tile {tile.index}.")
 
 
@@ -445,9 +459,9 @@ def tile_panel(tile:Tile, selected=False, moved=False):
         icons.append(FUNCTION)
     body = (
         f"{tile.terrain}\n"
-        f"Turned: {tile.turned_perc if tile.turned_perc == "?" else tile.turned_perc*100}%\n"
-        f"{" ".join(icons)}\n"
-        f"{tile.text or ''}"
+        f"Turned: {tile.turned_perc if tile.turned_perc == "?" else tile.turned_perc*100}%"
+        f"{"\n"+"".join(icons) if icons else ""}"
+        f"{"\n" if tile.text else ''}{tile.text or ''}"
     )
     default = "#EAC41C" if selected else "#ffffff"
 
@@ -461,7 +475,7 @@ def tile_panel(tile:Tile, selected=False, moved=False):
 class BoardApp(App):
     CSS = """
 #outer { height: auto; }
-#p1, #p2 { width: 24; height: auto; }
+#p1, #p2 { width: 10; height: auto; }
 #board_col { width: 1fr; height: auto; }
 #board_col > Horizontal { height: auto; }
 TileWidget { width: 1fr; height: auto; }

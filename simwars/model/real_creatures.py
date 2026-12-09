@@ -15,13 +15,16 @@ else:
 if __name__ != "__main__":
     with open(DATA_DIR / "titles.json") as cre_file:
         titles = json.load(cre_file)
+    title_values = {}
     title_short = {}
     for title, data in titles.items():
         if data.get("family", False):
             for type, short in data.get("types_short", {}).items():
                 title_short[type] = " "+short
+                title_values[type] = data.get("value", 50) * data.get("types", {}).get(type)
         else:
             title_short[title] = " "+data.get("short", "(__)")
+            title_values[title] = data.get("value", 50)
 
 def get_lowest_descendants(faction):
     children = [
@@ -55,7 +58,7 @@ def ab_name(name:str, type:int=0, number:int=1):
         if title in name:
             titles_have.append(title.lstrip())
     for title in titles_have:
-        if (type == 0 or (number > 30 and len(titles_have) < 2)) and titles[title]["value"] < 190:
+        if (type == 0 or (number > 30 and len(titles_have) < 2)) and title_values[title] < 190:
             name = name.replace(title, "")
         if type == 1:
             name = name.replace(title, title_short[title])

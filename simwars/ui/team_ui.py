@@ -82,7 +82,7 @@ def checker(attribute, name):
 
 from rich.table import Table
 
-def make_stat_bar(name, value, color, width=12, maximum=False):
+def make_stat_bar(name, value, color, width=12, maximum=False, end_append=""):
     maximums = {"Power": 28, "Armor": 24, "Health": 100, "Value": 291600**0.4, "Attacks": 8, "Accuracy": 16}
     dis_value = value**0.4 if name == "Value" else value
     maxi = maximum if maximum else maximums[name]
@@ -104,7 +104,7 @@ def make_stat_bar(name, value, color, width=12, maximum=False):
     result.add_row(
         Text(name),
         bar,
-        Text(f"{round(value, 1):g}")
+        Text(f"{round(value, 1):g} {end_append}")
     )
 
     return result
@@ -543,22 +543,21 @@ Abilities: """)
             def differance(att:str, reg:str=regular):
                 reg = cre_dict.get(reg)
                 if att in reg and reg.get(att, 0) != 0:
-                    more =  avg(att) - reg.get(att)
-                    perc_gained = round(more / reg.get(att) * 100, 1)
-                    perc_gained = "+"+str(perc_gained)+"%" if perc_gained >= 0 else str(perc_gained)+"%"
-                    return perc_gained
+                    perc = round((avg(att)/reg.get(att))*100, 1)
+                    perc_str = str(perc)+"%"
+                    return perc_str
             def averager_and_differencer(stat:str, only_value=False):
                 if only_value:
                     return
                 return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
             panel.write(Text(units[0].display_name, style=get_faction_color(units[0].inherits, True, tint=2)))
             panel.write(f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else "")
-            panel.write(make_stat_bar("Value", avg("value"), "#B88A27"))
-            panel.write(make_stat_bar("Health", avg("health"), "#A83238"))
-            panel.write(make_stat_bar("Armor", avg("armor"), "#386F9B"))
-            panel.write(make_stat_bar("Power", avg("power"), "#75439D"))
-            panel.write(make_stat_bar("Accuracy", avg("accuracy"), "#328267"))
-            panel.write(make_stat_bar("Attacks", avg("attacks"), "#B85B28"))
+            panel.write(make_stat_bar("Value", avg("value"), "#B88A27", end_append=differance("value")))
+            panel.write(make_stat_bar("Health", avg("health"), "#A83238", end_append=differance("health")))
+            panel.write(make_stat_bar("Armor", avg("armor"), "#386F9B", end_append=differance("armor")))
+            panel.write(make_stat_bar("Power", avg("power"), "#75439D", end_append=differance("power")))
+            panel.write(make_stat_bar("Accuracy", avg("accuracy"), "#328267", end_append=differance("accuracy")))
+            panel.write(make_stat_bar("Attacks", avg("attacks"), "#B85B28", end_append=differance("attacks")))
             panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
 Ranged: {units[0].ranged}
 {"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
