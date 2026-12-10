@@ -19,46 +19,48 @@ def team_recover() -> set[Monster]:
         print("No saved team found. Starting with an empty team.")
         return set()
 
-def tribes_tension(team, tension_multiplier) -> set[Monster]:
-    if not team:
+def tribes_tension(units, tension_multiplier, yes_print=True, extra_add=0) -> set[Monster]:
+    if not units:
         return None
     tension_level = 0
-    tier2s = {x.inherits for x in team}
+    tier2s = {x.inherits for x in units}
     tension_level += len(tier2s)
+    tension_level += extra_add
     tension_level *= 1.8 if any(True for x in tier2s if x in GOOD) and any(True for x in tier2s if x in EVIL) else 1
-    tension_level *= 1 + 0.15*(len({x.top_inherits for x in team})-1)
+    tension_level *= 1 + 0.15*(len({x.top_inherits for x in units})-1)
     tension_level *= tension_multiplier
     tension_level = random.uniform(round(tension_level*0.8), round(tension_level*1.2))
     command = 0
     x_command = 0
-    for x in team:
+    for x in units:
         if sum(x._abilities.get(y, 0) for y in x._abilities if y in commanding_abilities) >= 1 or "captain" in x.name.lower():
             x_command += sum(x._abilities.get(y, 0) for y in commanding_abilities)
         command += round(x_command/3, 1)
     if command:
         tension_level = round(tension_level/command, 1)
-    if len(team) < 15:
+    if len(units) < 15:
         tension_level = tension_level*0.8
-    if len(team) == 1:
+    if len(units) == 1:
         tension_level = 0.7
     tension_level = max(round(tension_level, 1), 0)
-    hurt = [] if tension_level <= 1 else random.sample(list(team), min(round(tension_level-0.5), len(team)))
-    offended = [] if round(tension_level/3.5) <= 1 else random.sample(list(team), min(round(tension_level/3.5)-1, len(team)))
+    hurt = [] if tension_level <= 1 else random.sample(list(units), min(round(tension_level-0.5), len(units)))
+    offended = [] if round(tension_level/3.5) <= 1 else random.sample(list(units), min(round(tension_level/3.5)-1, len(units)))
     for x in hurt:
         x.health = round(x.health*0.7)
         if x.health <= 0:
-            team.remove(x)
+            units.remove(x)
     for x in offended:
         if x.is_hero:
             offended.remove(x)
         else:
-            team.remove(x)
-    if tension_level >= 1:
-        input(f"Your army's tension level is {tension_level}. You can decrease it by having fewer numbers of groups in your army (rohirrim, gondorians, mordor orcs,...), having more commanding leaders, resting your army, and making sure your armies ethics align.")
-    if hurt:
-        input(f"{hurt} were hurt in fights between groups.")
-    if offended:
-        input(f"{offended} left your army because of the fights between groups.")
+            units.remove(x)
+    if yes_print:
+        if tension_level >= 1:
+            input(f"Your army's tension level is {tension_level}. You can decrease it by having fewer numbers of groups in your army (rohirrim, gondorians, mordor orcs,...), having more commanding leaders, resting your army, and making sure your armies ethics align.")
+        if hurt:
+            input(f"{hurt} were hurt in fights between groups.")
+        if offended:
+            input(f"{offended} left your army because of the fights between groups.")
 
 formation_explanations = {"flanking": "Both armies are forced to engage with more units, leading to a quicker battle.", "testudo": "Units become resistant to ranged attack, slightly smaller front lines.",
                           "wedge": "Units do more damage, slightly smaller front lines", "square": "Units get an armor boost, and both armies are forced to engage with less units, leading to a longer battle."}

@@ -15,6 +15,7 @@ from simwars.campaign.rewards import reward_xp
 import sys
 from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, merchant, training, scout, powerful_aligned_units
 from simwars.model.crea_asbly import build_perc_team
+from simwars.model.team_functions import tribes_tension
 from simwars.model.real_creatures import nation_troops
 
 def leader_powers(team:PlayerTeam):
@@ -149,8 +150,13 @@ def create_sub_army(team, units):
     sub_army.name = team.name
     sub_army.time = team.time
     sub_army.audio_level = team.audio_level
-    if team.hero.key == "Eorl":
-        sub_army.move_limit = 2
+    if team.hero.key in ["Eorl", "Fingolfin"]:
+        if team.hero.key == "Fingolfin" and len(units) == 1:
+            sub_army.move_limit = 2
+        else:
+            sub_army.move_limit = 2
+    if team.hero.key in ["Thranduil"]:
+        sub_army.ambushing = 2
     return sub_army
 
 # input("Welcome to the Back and Forth Campaign! In this campaign, you will be moving back and forth between two regions, fighting for control. Press Enter to continue...")
@@ -244,10 +250,10 @@ for row in range(row_number):
                 used_forts.append(tile.fortress)
             if x == half_way:
                 tile.fortress = random.choice(loc.creature_fortresses.get(team3.nation_2, [loc.fortress]))
-                tile.army = create_sub_army(team3, build_perc_team(4000, perc_dict[half_nation], "HaradrimSword", True))
+                tile.army = create_sub_army(team3, build_perc_team(random.randint(8000, 24000), perc_dict[half_nation], "HaradrimSword", True))
         else:
             if x == half_way and random.random() < 0.2:
-                tile.army = create_sub_army(team3, build_perc_team(4000, perc_dict[half_nation], "HaradrimSword", True))
+                tile.army = create_sub_army(team3, build_perc_team(random.randint(2500, 6000), perc_dict[half_nation], "HaradrimSword", True))
         tile_row.append(tile)
     tile_map.append(tile_row)
 
@@ -262,9 +268,10 @@ def generate_money(state, team):
                 if tile.fortress:
                     owned_tiles += 2
     bonus_money = owned_tiles * 250
-    team.gold += bonus_money
+    multi = 1.3 if team.hero.key in ["Durin", "Thorin"] else 1
+    team.gold += round(bonus_money*multi)
 
-def end_turn(state):
+def end_turn(state:GameState):
     state.buying_time = floor(state.buying_time)
     if state.won:
         print(f"{state.current.name} Won!!")
@@ -274,6 +281,7 @@ def end_turn(state):
         s_army.gold = 0
         state.current.units.update(s_army.units)
         s_army.moved = 0
+        s_army.since_fortress += 1
     state.moved = set()
     state.current = state.team2 if state.current is state.team1 else state.team1
     calculate_control(state, tile_map)
@@ -401,6 +409,7 @@ def move_to_tile(state:GameState, army:PlayerTeam, tile:Tile):
         units_pur = state.current.spend_gold(spend_limit=round(state.current.gold / 5), return_units=True)
         army.units.update(units_pur)
         tile.fortress(army)
+        team.since_fortress = 0
     if tile.function:
         army.random_event(better_ones=random.random()<0.5, not_relic=True)
     loc.terrain_applier(army.units, tile.terrain)
@@ -566,21 +575,25 @@ TileWidget { width: 1fr; height: auto; }
 state = GameState(tile_map, team1, team2, team3)
 
 while True:
-    if state.buying_time % 5 == 0:
-        for team in [team1, team2]:
+    for team in [team1, team2]:
+        if state.buying_time % 5 == 0:
             start_tile = next(tile for row in state.tile_map for tile in row if tile.start_of == team)
             input(f"{team.name}, you get to recruit more units!")
             units_pur = team.spend_gold(return_units=True)
-            new_army = create_sub_army(team, units_pur)
-            if start_tile.fortress:
-                start_tile.fortress(new_army)
-            loc.terrain_applier(new_army.units, start_tile.terrain)
+            if units_pur:
+                new_army = create_sub_army(team, units_pur)
+                if start_tile.fortress:
+                    start_tile.fortress(new_army)
+                loc.terrain_applier(new_army.units, start_tile.terrain)
 
             if start_tile.army:
                 start_tile.army.units.update(new_army.units)
                 team.sub_armies.remove(new_army)
             else:
                 start_tile.army = new_army
+
+        for sub_army in team.sub_armies:
+            tribes_tension(sub_army.units, sub_army.tension_multiplier+sub_army.since_fortress*0.1, sub_army.since_fortress*0.1)
 
     action = BoardApp(state).run()      # returns when the player does something
 

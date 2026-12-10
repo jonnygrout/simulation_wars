@@ -98,6 +98,7 @@ class PlayerTeam:
             set_difficulty, set_hero, set_nation, set_army, give_ring, set_name = False, False, False, False, False, False
             self.move_limit = 1
             self.moved = 0
+            self.since_fortress = 0
         if set_difficulty and type != "2_player":
             diff = input("What difficulty do you want: 0: Very Easy, 1: Easy, 2: Medium, 3: Hard, or 4: Very Hard ")
             diff = diff if diff else "2"
