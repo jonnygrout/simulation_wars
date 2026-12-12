@@ -1,4 +1,71 @@
 {
+  "Wolf of the North": [
+    "Terror of the Northern Wilds",
+    "Fang of the Frozen North",
+    "Hunter Beneath the Winter Moon"
+  ],
+  "Azaghal King of Belegost": [
+    "King Beneath the Blue Mountains",
+    "Dragon-Slayer of the First Age",
+    "Lord of the Broadbeam Halls",
+    "Bearer of the Dragon-helm"
+  ],
+  "Belegost Dwarf Captain": [
+    "Captain of the Broadbeam Host",
+    "Warden of the Blue Mountain Halls",
+    "Commander of the Deep Muster"
+  ],
+  "Belegost Dwarf Champion": [
+    "Champion of the Broadbeam Host",
+    "Shield of the Blue Mountains",
+    "Defender of the Dwarven Halls"
+  ],
+  "Belegost Flamecaster": [
+    "Master of the Forge-Flame",
+    "Bearer of the Burning Crucible",
+    "Caster of the Deep Fire"
+  ],
+  "Belegost Dwarf Demolisher": [
+    "Breaker of the Mountain Gates",
+    "Ruin of the Enemy Walls",
+    "Hammer of the Deep Halls"
+  ],
+  "Belegost Dwarf Berserker": [
+    "Fury of the Broadbeam Kin",
+    "Ravager of the Battle Line",
+    "Wrath of the Blue Mountains"
+  ],
+  "Elladan": [
+    "Son of Elrond",
+    "Twin of the Hidden Valley",
+    "Hunter of the Orc-host"
+  ],
+  "Elrohir": [
+    "Son of Elrond",
+    "Twin of the Hidden Valley",
+    "Rider of the Northern Wilds"
+  ],
+  "Glaurung": [
+    "Father of Dragons",
+    "The Great Worm of Angband",
+    "The Golden, the Deceiver",
+    "Scourge of the Children of Húrin"
+  ],
+  "Uruk Hai Torchbearer": [
+    "Bearer of Isengard's Burning Brand",
+    "Light of the White Hand",
+    "Torch of the Uruk Host"
+  ],
+  "Fire of Orthanc": [
+    "Flame of the White Hand",
+    "Wrath of the Isengard Forge",
+    "Burning Heart of Orthanc"
+  ],
+  "Darkness of Orthanc": [
+    "Shadow of the White Hand",
+    "Gloom Beneath the Tower",
+    "Darkness of the Isengard Pit"
+  ],
     "Black Numenorean Archer": [
         "Shadow of the Black Host",
         "Arrow of Unending Dread",

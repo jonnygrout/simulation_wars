@@ -8,14 +8,16 @@ with open(DATA_DIR / "titles.json") as cre_file:
     titles = json.load(cre_file)
 
 test = [
-        "MountainDwarfChariot","MordorOrcSword","HighElfSwords","MountainDwarfAxe","HillTroll","UrukHaiSpear","NumenoreanSword","EasterlingKataphrakt"
+        "HouseOfTheHammer", "MountainDwarfChariot","MordorOrcSword","HighElfSwords","MountainDwarfAxe","HillTroll","UrukHaiSpear","NumenoreanSword","EasterlingKataphrakt"
     ]
 
 title_values = {}
 changes = []
-for title in ["the Dragon Reborn", "the Legend"]:
+titles_testing = ["the Shelled", "the Armored", "the Ironclad"]
+for title in titles_testing:
     print(f"Testing {title}")
-    rangee = 1 if title != "the Legend" else 4
+    rangee = 2 if title != "the Legend" else 4
+    rangee *= len(titles.get("title", {}).get("types", [1]))
     for creature in test:
         for _x in range(rangee):
             cre = crereturn(creature, pc=0)
@@ -26,7 +28,7 @@ for title in ["the Dragon Reborn", "the Legend"]:
                 value_dict[creature] += add_value
             change_per = (value_dict[creature] - cre.raw_value)/ (cre.raw_value / 100)
             changes.append(change_per)
-    print(f"All Changes (per 100 units of value): {changes}")
+    # print(f"All Changes (per 100 units of value): {changes}")
     title_value = round(sum(changes)/len(changes), 1)
     title_values[title] = title_value
     print(f"----------Value of {title}---------")

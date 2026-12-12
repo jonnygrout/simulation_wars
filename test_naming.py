@@ -1,4 +1,4 @@
-from simwars.model.real_creatures import cre_dict, tier2, final_creatures_list
+from simwars.model.real_creatures import cre_dict, tier2, final_creatures_list, HEROES_SHORT
 from simwars.paths import DATA_DIR
 import json
 from simwars.campaign.gamestages import gamestages
@@ -38,20 +38,22 @@ not_used = [x for x in cre_dict if cre_dict[x]["final"] is True and cre_dict[x][
 #     game = gamestages[region]
 #     for stage_number, stage in enumerate(game["stages"]):
 #         print(f"{region} stage {stage_number+1}: {test_dict_team(stage)}")
-all_tag_listed = [unit for tag, u_list in tags.items() for unit in u_list]
+all_tag_listed = {unit for tag, u_list in tags.items() for unit in u_list}
 no_titles = [remove_accents(cre_dict[x]["name"]) for x in cre_dict if remove_accents(cre_dict[x]["name"]) not in titles and cre_dict[x]["final"]]
 no_sirnames = [remove_accents(cre_dict[x]["name"]) for x in cre_dict if remove_accents(cre_dict[x]["name"]) not in sirnames and cre_dict[x]["final"]]
 no_names = [x for x in tier2 if x not in names]
-no_tag = [x for x in final_creatures_list if x not in all_tag_listed]
+no_tag = [x for x in final_creatures_list if x not in all_tag_listed and x not in HEROES_SHORT]
 def remove_extra(lst):
     return [x for x in lst if not (any(True for word in ["base", "monster", "meteor"] if word in x.lower()))]
 no_titles = remove_extra(no_titles)
 no_sirnames = remove_extra(no_sirnames)
 no_names = remove_extra(no_names)
+no_tag = remove_extra(no_tag)
 print("Missing Titles: ", end="")
-print(no_titles)
+print(", ".join(no_titles))
 print("\n\nMissing Sirnames: ", end="")
-print(no_sirnames)
+print(", ".join(no_sirnames))
 print("\n\nMissing Names: ", end="")
-print(no_names)
+print(", ".join(no_names))
 print("\n\nNot in tag list: ", end="")
+print(", ".join(no_tag))

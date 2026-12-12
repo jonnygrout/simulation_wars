@@ -19,7 +19,9 @@
         "HaradrimSpear",
         "HaradrimSword",
         "CorsairReaver",
-        "WestfoldMilitia"
+        "WestfoldMilitia",
+        "HighElfBladeDancer",
+        "MorgulStalker"
     ],
 
     "mediuminfantry": [
@@ -57,7 +59,7 @@
         "HaradrimStandardBearer",
         "HaradrimChampion",
         "AngmarHexer",
-        "MorgulStalker"
+        "GoblinCaveBurrower"
     ],
 
     "heavyinfantry": [

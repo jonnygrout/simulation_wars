@@ -410,7 +410,7 @@ def chain_attack(ctx:CombatContext):
 def explode(ctx:CombatContext):
     _attacker, target, explode_level = setup_ability(ctx, "explode", defender=True)
     dam_count = 0
-    damage = 2 + round(explode_level * 2, 1)
+    damage = 2 + round(explode_level * 2.5, 1)
     hit_total = explode_level*2 + target.synergies["explosion_radius_bonus"] + target.synergies["death_terror_bonus"]
 
     for i, unit in enumerate(prioritized_targets(ctx.friendly_front, ctx.friendly_team)):
@@ -429,7 +429,7 @@ def dread(ctx:CombatContext):
     attacker, _target, dread_level = setup_ability(ctx, "dread")
     if random.random() > dread_level/5:
         return None
-    max_targets = 3 + dread_level * 2 + attacker.synergies["mass_control_bonus"] + attacker.synergies["ultra_fear"]*3
+    max_targets = 2 + dread_level * 2 + attacker.synergies["mass_control_bonus"] + attacker.synergies["ultra_fear"]*3
     tot_hit = 0
     for i, x in enumerate(prioritized_targets(ctx.enemy_front, ctx.enemy_team)):
         if i == max_targets:

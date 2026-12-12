@@ -1,4 +1,16 @@
 {
+    "the Normal": {"short": "(Nor)","chance":0.001,"value":1},
+    "the Explosive": {
+        "short": "(Exp)",
+        "stat_changes_multiply": {
+            "health": 1.2
+        },
+        "abilities": {
+            "explode": 5
+        },
+        "chance": 0.006,
+        "value": 180
+    },
     "the Masterful": {
         "short": "(Ma)",
         "stat_changes_add": {
@@ -62,7 +74,7 @@
         "family": true,
         "chance": 0.01,
         "value": 31,
-        "types": {"the Large": 0.8, "the Giant": 1, "the Colossal": 2},
+        "types": {"the Large": 0.8, "the Giant": 1, "the Colossal": 3},
         "types_short": {"the Large": "(La)", "the Giant": "(Gi)", "the Colossal": "(CO)"},
         "type_chances": [0.6, 0.3, 0.1],
         "abilities": {
@@ -124,5 +136,173 @@
         },
         "chance": 0.001,
         "value": 200
-    }
+    },
+    "the Unbroken": {
+        "short": "(Un)",
+        "abilities": {
+        "unyielding": 3,
+        "fortify": 1.5
+        },
+        "stat_changes_multiply": {
+        "health": 1.25,
+        "armor": 1.1
+        },
+        "chance": 0.012,
+        "value": 36
+        },
+
+    "the Last Stand": {
+        "short": "(Ls)",
+        "abilities": {
+        "berserk": 1,
+        "revenge": 2,
+        "Hurin_last_stand": 2
+        },
+        "stat_changes_multiply": {
+        "power": 1.2,
+        "armor": 0.9
+        },
+        "chance": 0.01,
+        "value": 27
+        },
+
+    "the Executioner": {
+        "short": "(Ex)",
+        "abilities": {
+        "crit": 2,
+        "cleave": 1,
+        "execute": 2,
+        "soul_harvest": 1
+        },
+        "stat_changes_multiply": {
+        "power": 1.2,
+        "accuracy": 1.1
+        },
+        "chance": 0.012,
+        "value": 39
+        },
+
+    "the Oathbound": {
+        "short": "(Ob)",
+        "abilities": {
+        "warcry": 2,
+        "shieldwall": 2,
+        "unyielding": 1
+        },
+        "stat_changes_multiply": {
+        "health": 1.15,
+        "armor": 1.15
+        },
+        "stat_changes_add": {
+            "front_first": 3
+        },
+        "chance": 0.01,
+        "value": 45
+        },
+
+    "the Avenger": {
+        "short": "(Av)",
+        "abilities": {
+        "revenge": 3,
+        "chain_attack": 1.5,
+        "berserk": 1
+        },
+        "stat_changes_multiply": {
+        "power": 1.15
+        },
+        "chance": 0.012,
+        "value": 43
+        },
+    "the Armored": {
+        "family": true,
+        "chance": 0.012,
+        "value": 37,
+        "types": {"the Shelled": 0.8, "the Armored": 1, "the Ironclad": 2.5},
+        "types_short": {"the Shelled": "(Sh)", "the Armored": "(Ar)", "the Ironclad": "(IC)"},
+        "type_chances": [0.55, 0.35, 0.1],
+        "abilities": {
+            "block": 2,
+            "deflect": 2,
+            "fortify": 1,
+            "thorns": 1
+        },
+        "stat_changes_multiply": {
+            "armor": 1.2,
+            "health": 1.1,
+            "accuracy": 0.9
+        }
+    },
+
+    "the Eagle-Eyed": {
+        "short": "(Ee)",
+        "abilities": {
+        "focus": 2,
+        "pierce": 2,
+        "hunter": 1,
+        "crit": 2
+        },
+        "stat_changes_multiply": {
+        "accuracy": 1.3,
+        "power": 1.05,
+        "range": 2
+        },
+        "chance": 0.012,
+        "value": 58
+        },
+
+    "the Skirmisher": {
+        "short": "(Sk)",
+        "abilities": {
+        "disengage": 2,
+        "shock_charge": 1.5,
+        "focus": 1
+        },
+        "stat_changes_multiply": {
+        "accuracy": 1.1,
+        "power": 1.1,
+        "armor": 0.95,
+        "speed": 1.5
+        },
+        "stat_changes_add": {
+            "initiative": 1.5
+        },
+        "chance": 0.015,
+        "value": 51
+        },
+
+    "the Beast-Hunter": {
+        "short": "(Bh)",
+        "abilities": {
+        "hunter": 3,
+        "crit": 1.5
+        },
+        "stat_changes_multiply": {
+        "power": 1.2,
+        "accuracy": 1.1,
+        "health": 1.1
+        },
+        "chance": 0.01,
+        "value": 55
+        },
+
+    "the Conqueror": {
+        "short": "(CON)",
+        "abilities": {
+        "warcry": 2,
+        "formation_break": 2,
+        "banner": 1,
+        "berserk": 1,
+        "charge": 1
+        },
+        "stat_changes_multiply": {
+        "health": 1.2,
+        "power": 1.2,
+        "armor": 1.1
+        },
+        "stat_changes_add": {
+        "xp_multiplier": [2, 3]
+        },
+        "chance": 0.004,
+        "value": 69
+        }
 }

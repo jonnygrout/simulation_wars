@@ -1,4 +1,69 @@
 {
+  "Wolf of the North": [
+    "Frostfang",
+    "Wolfsbane",
+    "Northclaw"
+  ],
+  "Azaghal King of Belegost": [
+    "Dragonbane",
+    "Ironcrown",
+    "Belegostking"
+  ],
+  "Belegost Dwarf Captain": [
+    "Deepwarden",
+    "Ironmarshal",
+    "Stonecaptain"
+  ],
+  "Belegost Dwarf Champion": [
+    "Anvilchampion",
+    "Dragonshield",
+    "Ironheart"
+  ],
+  "Belegost Flamecaster": [
+    "Embercaster",
+    "Flamebeard",
+    "Forgefire"
+  ],
+  "Belegost Dwarf Demolisher": [
+    "Wallbreaker",
+    "Deepdelver",
+    "Anvilbreaker"
+  ],
+  "Belegost Dwarf Berserker": [
+    "Furyaxe",
+    "Bloodforge",
+    "Ragehammer"
+  ],
+  "Elladan": [
+    "Starwarden",
+    "Orcslayer",
+    "Twinblade"
+  ],
+  "Elrohir": [
+    "Dawnwarden",
+    "Shadowbane",
+    "Twinblade"
+  ],
+  "Glaurung": [
+    "Goldthief",
+    "FatherofDragons",
+    "Firewyrm"
+  ],
+  "Uruk Hai Torchbearer": [
+    "Firebrand",
+    "Ashbearer",
+    "Torchmaw"
+  ],
+  "Fire of Orthanc": [
+    "Flameheart",
+    "Furnaceborn",
+    "Blazewarden"
+  ],
+  "Darkness of Orthanc": [
+    "Shadowveil",
+    "Nightfall",
+    "Dreadshade"
+  ],
     "Black Numenorean Archer": [
         "Shadowbow",
         "Dreadbow",

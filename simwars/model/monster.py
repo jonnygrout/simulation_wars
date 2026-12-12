@@ -78,7 +78,9 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
             add_stat(stat, valuer(amount, multiplier))
 
         for stat, mul in info.get("stat_changes_multiply", {}).items():
-            multiply_stat(stat, valuer(mul, multiplier))
+            multi = valuer(mul)-1
+            multi = round(multiplier*multi)
+            multiply_stat(stat, multi)
 
         for ability, level in info.get("abilities", {}).items():
             add_ability(ability, valuer(level, multiplier))
@@ -97,7 +99,7 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
         applied_titles.append(title)
 
     for title_name, data in title_dict.items():
-        if random.random() < data.get("chance")*chance_multiplier or title_name in specific_add:
+        if random.random() < data.get("chance")*chance_multiplier or title_name in specific_add or any(fam_title in specific_add for fam_title in data.get("types", [])):
             # Family titles have one shared chance and select a weighted variant.
             if data.get("family", False):
                 variants = data["types"]
@@ -105,7 +107,7 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
                 chosen_title = random.choices(
                     list(variants.keys()),
                     weights=variant_weights,
-                    k=1)[0]
+                    k=1)[0] if not any(var in specific_add for var in variants) else next(x for x in variants if x in specific_add)
                 multiplier = variants[chosen_title]
                 apply_title_bonuses(chosen_title, data, multiplier)
             else:
