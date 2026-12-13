@@ -28,6 +28,7 @@ from textual.widgets import ProgressBar
 from rich.progress_bar import ProgressBar
 from simwars.data.abilities_powerfulness import ability_categories
 from simwars.ui.unit_leaderboard_ui import ArmyHallOfFameScreen
+from textual_widgets import VerticalSplitter
 
 
 
@@ -74,37 +75,51 @@ def smart_round(x):
         return int(x) if x.is_integer() else x
     return x
 
-def checker(attribute, name):
+def checker(attribute, name, color="#ffffff"):
     if isinstance(attribute, (list, set, dict)):
-        return (f"\n{name}: " + ", ".join(attribute)) if attribute else ""
+        return Text(f"\n{name}: " + ", ".join(attribute), style=color) if attribute else ""
     else:
-        return f"\n{name}: " + str(attribute) if attribute else ""
+        return Text(f"\n{name}: " + str(attribute), style=color) if attribute else ""
 
 from rich.table import Table
+from textual.color import Gradient
+from rich.progress_bar import ProgressBar as RichProgressBar
 
-def make_stat_bar(name, value, color, width=12, maximum=False, end_append=""):
+def make_progress_bar(color, completed, total=100):
+    return RichProgressBar(
+        total=total,
+        completed=completed,
+        width=35,
+        style="#292929",
+        complete_style=emphasize(color, amount=0.25, saturation=1.5),
+        finished_style=emphasize(color, amount=0.4, saturation=2),
+        pulse_style=emphasize(color, amount=0.3, saturation=2),
+    )
+
+def make_stat_bar(name, value, color, width=18, maximum=False, end_append=""):
     maximums = {"Power": 28, "Armor": 24, "Health": 100, "Value": 291600**0.4, "Attacks": 8, "Accuracy": 16}
     dis_value = value**0.4 if name == "Value" else value
     maxi = maximum if maximum else maximums[name]
-    bar = ProgressBar(
+
+    bar = RichProgressBar(
         total=maxi,
         completed=min(dis_value, maxi),
         width=width,
-        animation_time=0.2,
-
-        complete_style=color,
-        finished_style=emphasize(color, 0.25, 0.2),
+        style=emphasize(color, amount=-0.75, saturation=-0.5),
+        complete_style=emphasize(color, amount=0.25, saturation=1.5),
+        finished_style=emphasize(color, amount=0.4, saturation=2),
+        pulse_style=emphasize(color, amount=0.3, saturation=2),
     )
 
     result = Table.grid(padding=(0, 1))
-    result.add_column(width=8)
+    result.add_column(width=9)
     result.add_column(width=width)
     result.add_column(justify="right")
 
     result.add_row(
-        Text(name),
+        Text(name+"-"*(9-len(name)), style=emphasize(color, amount=0.2, saturation=1)),
         bar,
-        Text(f"{round(value, 1):g} {end_append}")
+        Text(f"{round(value, 1):g} {end_append}", style=emphasize(color, amount=0.2, saturation=1))
     )
 
     return result
@@ -381,6 +396,7 @@ def team_ui(
                     m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=0)
                 except KeyError:
                     panel.write("No Stats")
+                color = get_faction_color(title, False, 2)
 
                 panel.write(make_stat_bar("Value", m.value, "#B88A27")) # type: ignore
                 panel.write(make_stat_bar("Health", m.health, "#A83238"))
@@ -388,10 +404,13 @@ def team_ui(
                 panel.write(make_stat_bar("Power", m.power, "#75439D"))
                 panel.write(make_stat_bar("Accuracy", m.accuracy, "#328267"))
                 panel.write(make_stat_bar("Attacks", m.attacks, "#B85B28"))
-                panel.write(f"""{checker(m.weak_to, "Weak To")} {checker(m.resist, "Resistant To")}
-Ranged: {m.ranged} {checker(m.range, "Range")}
+                panel.write(checker(m.weak_to, "Weak To", color))
+                panel.write(checker(m.resist, "Resistant To", color))
+                panel.write(checker(m.ranged, "Ranged", color))
+                panel.write(checker(m.range, "Range", color))
 
-Abilities: """)
+                if m.abilities:
+                    panel.write(Text("\nAbilities:", style=color))
                 panel.write(format_abilities([m]))
 
 
@@ -550,6 +569,9 @@ Abilities: """)
                 if only_value:
                     return
                 return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
+
+            colord = get_faction_color(units[0].key, False, 2)
+
             panel.write(Text(units[0].display_name, style=get_faction_color(units[0].inherits, True, tint=2)))
             panel.write(f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else "")
             panel.write(make_stat_bar("Value", avg("value"), "#B88A27", end_append=differance("value")))
@@ -559,13 +581,14 @@ Abilities: """)
             panel.write(make_stat_bar("Accuracy", avg("accuracy"), "#328267", end_append=differance("accuracy")))
             panel.write(make_stat_bar("Attacks", avg("attacks"), "#B85B28", end_append=differance("attacks")))
             panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
-Ranged: {units[0].ranged}
-{"\nItems: "+", ".join(sorted({x.item for x in units if x.item})) if any(x.item for x in units if x.item) else ""}
-{"Avg " if count > 1 else ""}Kills: {avg("kills"):.1f}
-{"Avg " if count > 1 else ""}Level: {avg("level"):.1f}""")
+{checker(units[0].ranged, "Ranged", colord)} {checker(units[0].range, "Range", colord)}
+{Text("\nItems: "+", ".join(sorted({x.item for x in units if x.item})), style=colord) if any(x.item for x in units if x.item) else ""}
+{Text("Avg ", style=colord) if count > 1 else ""}{Text("Kills:" + avg("kills"), style=colord):.1f}
+{Text("Avg ", style=colord) if count > 1 else ""}{Text("Level:"+ avg("level"), style=colord):.1f}""")
             panel.write(make_stat_bar("XP", avg("xp"), "#627DF6", maximum = avg("xp_to_next")))
-            panel.write("Abilities:")
-            panel.write(format_abilities(units))
+            if any(m.abilities for m in units):
+                panel.write(Text("\nAbilities:", style=colord))
+                panel.write(format_abilities(units))
 
         def on_unmount(self):
             if not hasattr(self, "_result"):
@@ -596,7 +619,7 @@ Ranged: {units[0].ranged}
     )
             yield Footer()
             with Horizontal():
-                with Vertical():
+                with Vertical(id="left_panel"):
                     Troops = Tree("Troops", id="Troops")
                     nation_race = []
                     if "Bombadil" in tier2 and random.random() < 0.85:
@@ -644,6 +667,11 @@ Ranged: {units[0].ranged}
                         placeholder="enter to add/remove",
                         id="buy_input",
                     )
+                yield VerticalSplitter(
+                    target_id="left_panel",
+                    min_size=20,
+                    max_size=60,
+                )
                 with Vertical(id="middle_panel"):
                     yield RichLog(id="stats_panel", markup=True, wrap=True, auto_scroll=False)
 
@@ -658,7 +686,14 @@ Ranged: {units[0].ranged}
                     with Vertical(id="remaining_box"):
                         yield Label("Remaining Value")
                         yield self.rem
-                with Vertical():
+
+                yield VerticalSplitter(
+                target_id="middle_panel",
+                min_size=25,
+                max_size=65,
+            )
+                    
+                with Vertical(id="right_panel"):
                     te = DataTable(id="army_table")
                     te.cursor_type = "row"
                     te.add_column("Troop")
@@ -969,7 +1004,7 @@ Ranged: {units[0].ranged}
                 width = max(10, panel.size.width - 2)   # subtract a little for borders/padding
 
                 panel.clear()
-                panel.write(textwrap.fill(tier2_descriptions[value], width=width))
+                panel.write(Text(textwrap.fill(tier2_descriptions[value], width=width), style=get_faction_color(value, True, 2)))
 
 
                 color = get_faction_color(value, True, tint=2)

@@ -11,7 +11,20 @@ Header {
     color: #ffffff;
     text-style: bold;
 }
+#left_panel {
+    width: 25%;
+    height: 1fr;
+}
 
+#middle_panel {
+    width: 45%;
+    height: 1fr;
+}
+
+#right_panel {
+    width: 30%;
+    height: 1fr;
+}
 Footer {
     background: #1f2933;
     color: #aaaaaa;
@@ -50,9 +63,6 @@ Input:focus {
     border: solid #5aa9ff;
 }
 
-#middle_panel {
-    height: 1fr;
-}
 
 #values {
     height: auto;
