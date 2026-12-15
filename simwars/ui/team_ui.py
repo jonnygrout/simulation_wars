@@ -17,7 +17,7 @@ from textual.widgets import (
     RichLog,
     Select,
     Button)
-from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions, final_creatures_list, plural, ab_name
+from simwars.model.real_creatures import cre_dict, inherit, tier2, tier2_descriptions, final_creatures_list, plural, ab_name, stat_maxes
 from simwars.model.monster import Monster
 from rich.text import Text
 import random
@@ -97,27 +97,28 @@ def make_progress_bar(color, completed, total=100):
     )
 
 def make_stat_bar(name, value, color, width=18, maximum=False, end_append=""):
-    maximums = {"Power": 28, "Armor": 24, "Health": 100, "Value": 291600**0.4, "Attacks": 8, "Accuracy": 16}
-    dis_value = value**0.4 if name == "Value" else value
-    maxi = maximum if maximum else maximums[name]
+    maxi = maximum if maximum else stat_maxes[name.lower()]
+    maxi = maxi**0.5
+    dis_value = value**0.5
 
     bar = RichProgressBar(
         total=maxi,
         completed=min(dis_value, maxi),
         width=width,
-        style=emphasize(color, amount=-0.75, saturation=-0.5),
+        style=emphasize(color, amount=-0.6, saturation=-0.5),
         complete_style=emphasize(color, amount=0.25, saturation=1.5),
         finished_style=emphasize(color, amount=0.4, saturation=2),
         pulse_style=emphasize(color, amount=0.3, saturation=2),
     )
 
     result = Table.grid(padding=(0, 1))
-    result.add_column(width=9)
+    space_req = max(len(key)+1 for key in stat_maxes)
+    result.add_column(width=space_req)
     result.add_column(width=width)
     result.add_column(justify="right")
 
     result.add_row(
-        Text(name+"-"*(9-len(name)), style=emphasize(color, amount=0.2, saturation=1)),
+        Text(name+"-"*(space_req-len(name)), style=emphasize(color, amount=0.2, saturation=1)),
         bar,
         Text(f"{round(value, 1):g} {end_append}", style=emphasize(color, amount=0.2, saturation=1))
     )
@@ -396,9 +397,23 @@ def team_ui(
                     m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=0)
                 except KeyError:
                     panel.write("No Stats")
+                def offensive(unit:Monster):
+                    score = 1
+                    for stat in ["power", "accuracy", "attacks"]:
+                        score *= unit.__getattribute__(stat)/stat_maxes[stat]
+                    return round(score*100)
+                def defensive(unit:Monster):
+                    score = 1
+                    for stat in ["health", "armor"]:
+                        score *= unit.__getattribute__(stat)/stat_maxes[stat]
+                    return round(score*100)
                 color = get_faction_color(title, False, 2)
 
-                panel.write(make_stat_bar("Value", m.value, "#B88A27")) # type: ignore
+                panel.write(make_stat_bar("Value", m.value, "#B88A27"))
+                panel.write(make_stat_bar("Offensive", offensive(m), "#A11FAA", maximum=100))
+                panel.write(make_stat_bar("Defensive", defensive(m), "#2F3AAC", maximum=100))
+                panel.write("")
+                
                 panel.write(make_stat_bar("Health", m.health, "#A83238"))
                 panel.write(make_stat_bar("Armor", m.armor, "#386F9B"))
                 panel.write(make_stat_bar("Power", m.power, "#75439D"))
@@ -559,12 +574,23 @@ def team_ui(
             (x for x in cre_dict if cre_dict[x]["name"] == units[0].base_name),
             None
         )
-            def differance(att:str, reg:str=regular):
-                reg = cre_dict.get(reg)
-                if att in reg and reg.get(att, 0) != 0:
-                    perc = round((avg(att)/reg.get(att))*100, 1)
-                    perc_str = str(perc)+"%"
-                    return perc_str
+            reg_dict = cre_dict[regular]
+            def differance(att, orig):
+                perc = round((att/orig)*100, 1)
+                perc_str = str(perc)+"%"
+                return perc_str
+            def offensive(unit=None):
+                score = 1
+                for stat in ["power", "accuracy", "attacks"]:
+                    stat_val = avg(stat) if not unit else cre_dict[unit].get(stat)
+                    score *= stat_val/stat_maxes[stat]
+                return round(score*100)
+            def defensive():
+                score = 1
+                for stat in ["health", "armor"]:
+                    stat_val = avg(stat) if not unit else cre_dict[unit].get(stat)
+                    score *= stat_val/stat_maxes[stat]
+                return round(score*100)
             def averager_and_differencer(stat:str, only_value=False):
                 if only_value:
                     return
@@ -573,13 +599,25 @@ def team_ui(
             colord = get_faction_color(units[0].key, False, 2)
 
             panel.write(Text(units[0].display_name, style=get_faction_color(units[0].inherits, True, tint=2)))
+            stat_color_dict = {"value": "#B88A27", "offensive": "#A11FAA", "defensive": "#2F3AAC", "health": "#A83238",
+                               "armor": "#386F9B", "power": "#75439D", "accuracy": "#328267", "attacks": "#B85B28", "xp": "#627DF6"}
             panel.write(f"Former Name: {units[0].base_name}" if units[0].base_name != units[0].name else "")
-            panel.write(make_stat_bar("Value", avg("value"), "#B88A27", end_append=differance("value")))
-            panel.write(make_stat_bar("Health", avg("health"), "#A83238", end_append=differance("health")))
-            panel.write(make_stat_bar("Armor", avg("armor"), "#386F9B", end_append=differance("armor")))
-            panel.write(make_stat_bar("Power", avg("power"), "#75439D", end_append=differance("power")))
-            panel.write(make_stat_bar("Accuracy", avg("accuracy"), "#328267", end_append=differance("accuracy")))
-            panel.write(make_stat_bar("Attacks", avg("attacks"), "#B85B28", end_append=differance("attacks")))
+            panel.write(make_stat_bar("Value", avg("value"), "#B88A27", end_append=differance(avg("value"), reg_dict["value"])))
+            
+            
+            panel.write(make_stat_bar("Offensive", offensive(), "#A11FAA", end_append=differance(offensive(), offensive(units[0].key)), maximum=100))
+            panel.write(make_stat_bar("Defensive", defensive(), "#2F3AAC", end_append=differance(defensive(), defensive(units[0].key)), maximum=100))
+            panel.write("")
+            for stat, scolor in stat_color_dict.values():
+                if stat in ["value, offensive", "defensive", "xp"]:
+                    continue
+                panel.write(make_stat_bar(stat.capitalize(), avg(stat), scolor, end_append=differance(avg(stat), reg_dict[stat])))
+
+            # panel.write(make_stat_bar("Health", avg("health"), "#A83238", end_append=differance(avg("health"), reg_dict["health"])))
+            # panel.write(make_stat_bar("Armor", avg("armor"), "#386F9B", end_append=differance(avg("armor"), reg_dict["armor"])))
+            # panel.write(make_stat_bar("Power", avg("power"), "#75439D", end_append=differance(avg("power"), reg_dict["power"])))
+            # panel.write(make_stat_bar("Accuracy", avg("accuracy"), "#328267", end_append=differance(avg("accuracy"), reg_dict["accuracy"])))
+            # panel.write(make_stat_bar("Attacks", avg("attacks"), "#B85B28", end_append=differance(avg("attacks"), reg_dict["attacks"])))
             panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
 {checker(units[0].ranged, "Ranged", colord)} {checker(units[0].range, "Range", colord)}
 {Text("\nItems: "+", ".join(sorted({x.item for x in units if x.item})), style=colord) if any(x.item for x in units if x.item) else ""}

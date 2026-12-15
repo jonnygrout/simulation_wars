@@ -54,7 +54,7 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
 
     applied_titles = []
 
-    def valuer(value, multiplier):
+    def valuer(value, multiplier=1):
         """Resolve a fixed value or [minimum, maximum] range."""
         if isinstance(value, list):
             minimum, maximum = value
@@ -78,7 +78,7 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
             add_stat(stat, valuer(amount, multiplier))
 
         for stat, mul in info.get("stat_changes_multiply", {}).items():
-            multi = valuer(mul)-1
+            multi = valuer(mul, 1)-1
             multi = round(multiplier*multi)
             multiply_stat(stat, multi)
 

@@ -1,14 +1,16 @@
 from simwars.abilities.abilities import (
-    on_attack,
-    on_hit,
-    on_kill,
     swicth_abilities,
     damage_unit,
-    on_round_start,
-    on_turn_start,
     CombatContext,
     setup_ability,
     add_ability_event
+)
+from simwars.abilities.register import (
+    on_attack,
+    on_hit,
+    on_kill,
+    on_turn_start,
+    on_round_start,
 )
 from simwars.sounds.sound_manager import play_file, current_file
 from simwars.paths import SOUND_DIR

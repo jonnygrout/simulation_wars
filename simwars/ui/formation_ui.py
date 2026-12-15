@@ -77,17 +77,17 @@ def unit_priority(unit):
         base -= 0.5
 
     return base
-
+from textual.binding import Binding
 class DeploymentScreen(Screen):
     BINDINGS = [
         ("w", "move_up", "Move Up"),
         ("s", "move_down", "Move Down"),
         ("W", "move_up_full", "Move Up Full"),
         ("S", "move_down_full", "Move Down Full"),
-        ("enter", "battle", "Start Battle"),
+        Binding("enter", "battle", "Start Battle", priority=True),
         ("-", "delete_selected", "Delete Formation"),
         ("=", "create_selected", "Create Formation"),
-        ("a", "create_all", "Create All Selected")
+        Binding("a", "create_all", "Create All Selected", priority=True)
     ]
     CSS_PATH = "tcss/formation.tcss"
 
@@ -412,8 +412,14 @@ class DeploymentScreen(Screen):
 
     def make_formation(self, choice, selected_index, total_choices):
         # 1. build formation first (NO mutation yet)
-        formation = choice.preview
-        # formation = build_formation(self.remaining_units(), choice.name)
+        formation = next(
+        (
+            c.preview
+            for c in available_formations(self.remaining_units())
+            if c.name == choice.name
+        ),
+        None
+    )
 
         if formation is None:
             return
@@ -453,16 +459,37 @@ class DeploymentScreen(Screen):
     def action_create_all(self):
         listview = self.query_one("#formation_list", ListView)
         item = listview.highlighted_child
+
         if item is None:
             return
 
         choice = item.data
+        formation_name = choice.name
         selected_index = listview.index
         total_choices = len(listview.children)
 
-        for _x in range(choice.max_blocks):
-            self.make_formation(choice, selected_index, total_choices)
-        # 5. refresh UI
+        for _ in range(choice.max_blocks):
+
+            # Recalculate how many formations can still be made
+            current_choices = available_formations(self.remaining_units())
+
+            current_choice = next(
+                (
+                    c for c in current_choices
+                    if c.name == formation_name
+                ),
+                None
+            )
+
+            if current_choice is None:
+                break
+
+            self.make_formation(
+                current_choice,
+                selected_index,
+                total_choices
+            )
+
         self.refresh_formations()
         self.refresh_deployment()
 

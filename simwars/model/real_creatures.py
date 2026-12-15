@@ -1,18 +1,12 @@
 import json
-if __name__ != "__main__":
-    from simwars.paths import DATA_DIR
 import sys
 
 
 if __name__ != "__main__":
+    from simwars.paths import DATA_DIR
     with open(DATA_DIR / "creatures.json") as cre_file:
         cre_dict = json.load(cre_file)
 
-else:
-    with open("simwars/data/creatures.json") as cre_file:
-            cre_dict = json.load(cre_file)
-
-if __name__ != "__main__":
     with open(DATA_DIR / "titles.json") as cre_file:
         titles = json.load(cre_file)
     title_values = {}
@@ -25,6 +19,12 @@ if __name__ != "__main__":
         else:
             title_short[title] = " "+data.get("short", "(__)")
             title_values[title] = data.get("value", 50)
+
+else:
+    with open("simwars/data/creatures.json") as cre_file:
+            cre_dict = json.load(cre_file)
+
+
 
 def get_lowest_descendants(faction):
     children = [
@@ -112,11 +112,15 @@ def build_full_cre_dict(raw_dict: dict[str, dict]) -> dict[str, dict]:
         merged.setdefault("value", 0)
         merged.setdefault("ability", None)
         merged.setdefault("name", key)
-
+        for stat in ["health", "armor", "accuracy", "power", "attacks", "value"]:
+            merged.setdefault(stat, 0 if stat != "attacks" else 1)
+            if merged[stat] > stat_maxes.get(stat, 0):
+                stat_maxes[stat] = merged[stat]
         full[key] = merged
 
     return full
 
+stat_maxes = {}
 cre_dict = build_full_cre_dict(cre_dict)
 final_creatures_list = [x for x in cre_dict if cre_dict[x]["final"] is True]
 final_creatures_list.remove("Monster")

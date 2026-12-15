@@ -16,9 +16,8 @@ from simwars.abilities.abilities import (
     apply_on_attack,
     apply_on_kill,
     apply_on_round_start,
-    ON_ROUND_START,
-    ON_TURN_START
 )
+from simwars.abilities.register import ON_ROUND_START, ON_TURN_START
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
 from simwars.campaign.rewards import grant_battle_xp
 from random import uniform
