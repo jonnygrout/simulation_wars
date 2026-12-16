@@ -401,12 +401,12 @@ def team_ui(
                     score = 1
                     for stat in ["power", "accuracy", "attacks"]:
                         score *= unit.__getattribute__(stat)/stat_maxes[stat]
-                    return round(score*100)
+                    return round(score*1200/7, 1)
                 def defensive(unit:Monster):
                     score = 1
                     for stat in ["health", "armor"]:
                         score *= unit.__getattribute__(stat)/stat_maxes[stat]
-                    return round(score*100)
+                    return round(score*1200/17, 1)
                 color = get_faction_color(title, False, 2)
 
                 panel.write(make_stat_bar("Value", m.value, "#B88A27"))
@@ -568,7 +568,7 @@ def team_ui(
                 value = getattr(obj, attr, 0)
                 return value() if callable(value) else value
             def avg(attr):
-                return sum(get_value(u, attr) for u in units) / count
+                return round(sum(get_value(u, attr) for u in units) / count, 1)
 
             regular = next(
             (x for x in cre_dict if cre_dict[x]["name"] == units[0].base_name),
@@ -584,17 +584,13 @@ def team_ui(
                 for stat in ["power", "accuracy", "attacks"]:
                     stat_val = avg(stat) if not unit else cre_dict[unit].get(stat)
                     score *= stat_val/stat_maxes[stat]
-                return round(score*100)
-            def defensive():
+                return round(score*1200/7, 1)
+            def defensive(unit=None):
                 score = 1
                 for stat in ["health", "armor"]:
                     stat_val = avg(stat) if not unit else cre_dict[unit].get(stat)
                     score *= stat_val/stat_maxes[stat]
-                return round(score*100)
-            def averager_and_differencer(stat:str, only_value=False):
-                if only_value:
-                    return
-                return f"{"Avg " if count > 1 else ""}{stat.capitalize()}: {avg(stat):.1f} {differance(stat) if regular else ""}"
+                return round(score*1200/17, 1)
 
             colord = get_faction_color(units[0].key, False, 2)
 
@@ -608,21 +604,16 @@ def team_ui(
             panel.write(make_stat_bar("Offensive", offensive(), "#A11FAA", end_append=differance(offensive(), offensive(units[0].key)), maximum=100))
             panel.write(make_stat_bar("Defensive", defensive(), "#2F3AAC", end_append=differance(defensive(), defensive(units[0].key)), maximum=100))
             panel.write("")
-            for stat, scolor in stat_color_dict.values():
-                if stat in ["value, offensive", "defensive", "xp"]:
+            for stat, scolor in stat_color_dict.items():
+                if stat in ["value", "offensive", "defensive", "xp"]:
                     continue
                 panel.write(make_stat_bar(stat.capitalize(), avg(stat), scolor, end_append=differance(avg(stat), reg_dict[stat])))
 
-            # panel.write(make_stat_bar("Health", avg("health"), "#A83238", end_append=differance(avg("health"), reg_dict["health"])))
-            # panel.write(make_stat_bar("Armor", avg("armor"), "#386F9B", end_append=differance(avg("armor"), reg_dict["armor"])))
-            # panel.write(make_stat_bar("Power", avg("power"), "#75439D", end_append=differance(avg("power"), reg_dict["power"])))
-            # panel.write(make_stat_bar("Accuracy", avg("accuracy"), "#328267", end_append=differance(avg("accuracy"), reg_dict["accuracy"])))
-            # panel.write(make_stat_bar("Attacks", avg("attacks"), "#B85B28", end_append=differance(avg("attacks"), reg_dict["attacks"])))
             panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
 {checker(units[0].ranged, "Ranged", colord)} {checker(units[0].range, "Range", colord)}
 {Text("\nItems: "+", ".join(sorted({x.item for x in units if x.item})), style=colord) if any(x.item for x in units if x.item) else ""}
-{Text("Avg ", style=colord) if count > 1 else ""}{Text("Kills:" + avg("kills"), style=colord):.1f}
-{Text("Avg ", style=colord) if count > 1 else ""}{Text("Level:"+ avg("level"), style=colord):.1f}""")
+{Text("Avg ", style=colord) if count > 1 else ""}{Text(str("Kills: " + str(avg("kills"))), style=colord)}
+{Text("Avg ", style=colord) if count > 1 else ""}{Text(str("Level: "+ str(avg("level"))), style=colord)}""")
             panel.write(make_stat_bar("XP", avg("xp"), "#627DF6", maximum = avg("xp_to_next")))
             if any(m.abilities for m in units):
                 panel.write(Text("\nAbilities:", style=colord))

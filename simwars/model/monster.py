@@ -79,8 +79,8 @@ def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, sp
 
         for stat, mul in info.get("stat_changes_multiply", {}).items():
             multi = valuer(mul, 1)-1
-            multi = round(multiplier*multi)
-            multiply_stat(stat, multi)
+            multi = round(multiplier*multi, 2)
+            multiply_stat(stat, 1+multi)
 
         for ability, level in info.get("abilities", {}).items():
             add_ability(ability, valuer(level, multiplier))

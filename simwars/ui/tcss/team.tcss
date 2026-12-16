@@ -22,7 +22,7 @@ Header {
 }
 
 #right_panel {
-    width: 30%;
+    width: 1fr;
     height: 1fr;
 }
 Footer {

@@ -1,0 +1,27 @@
+macOS & Linux
+
+1. Create the environment.bash
+python3 -m venv .venv
+
+2. Start (activate) it.bash
+source .venv/bin/activate
+
+
+
+
+Windows (Command Prompt & PowerShell)
+
+1. Create the environment.powershell
+python -m venv .venv
+
+2. Start (activate) it.
+powershell:
+.venv\Scripts\Activate.ps1
+
+command prompt:
+.venv\Scripts\activate.bat
+
+
+
+Then:
+pip install -r texts/requirements.txt

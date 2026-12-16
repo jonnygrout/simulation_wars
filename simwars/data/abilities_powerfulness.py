@@ -66,7 +66,8 @@ ability_categories = {
         "thorns",
         "charge",
         "duelist",
-        "orc_hunter"
+        "orc_hunter",
+        "shock-charge"
     ],
 
     "defensive": [

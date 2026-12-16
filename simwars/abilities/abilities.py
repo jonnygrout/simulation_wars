@@ -13,6 +13,11 @@ from simwars.abilities.register import (
     on_kill,
     on_turn_start,
     on_round_start,
+    ON_ATTACK,
+    ON_HIT,
+    ON_KILL,
+    ON_ROUND_START,
+    ON_TURN_START
 )
 
 if not current_file:
@@ -651,12 +656,13 @@ def heal_army(ctx:CombatContext):
 def heal_elite(ctx:CombatContext):
     unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
     total_units = max(round(heal_elite_level/9), 1)
-    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/u.max_health)), reverse=True)):
+    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/max(1, u.max_health))), reverse=True)):
         if i >= total_units:
             break
         if x == unit:
             break
         x.health = min(x.max_health, round(x.health+heal_elite_level*4+unit.synergies["healing_power_bonus"]))
+
 
 @on_turn_start("regenerate")
 def regenerate(ctx:CombatContext):
