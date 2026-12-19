@@ -97,6 +97,7 @@ def make_progress_bar(color, completed, total=100):
     )
 
 def make_stat_bar(name, value, color, width=18, maximum=False, end_append=""):
+    value = max(value, 0)
     maxi = maximum if maximum else stat_maxes[name.lower()]
     maxi = maxi**0.5
     dis_value = value**0.5

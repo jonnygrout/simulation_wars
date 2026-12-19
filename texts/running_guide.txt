@@ -1,9 +1,9 @@
 macOS & Linux
 
-1. Create the environment.bash
+1. Create the environment
 python3 -m venv .venv
 
-2. Start (activate) it.bash
+2. Start (activate) it
 source .venv/bin/activate
 
 
@@ -11,7 +11,7 @@ source .venv/bin/activate
 
 Windows (Command Prompt & PowerShell)
 
-1. Create the environment.powershell
+1. Create the environment
 python -m venv .venv
 
 2. Start (activate) it.
