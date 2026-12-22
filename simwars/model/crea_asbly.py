@@ -25,16 +25,23 @@ def make_number(thing: str, default:int|float=0, mini=0, maxi=None):
     return round(turn)
 
 def build_perc_team(total_value, perc_dict, default_add, team_set=False):
-    team_dict = {}
+    team_dict = {cre: 0 for cre in perc_dict}
     remaining_value = total_value
+    sor_perc_dict = {i: perc_dict[i] for i in sorted(perc_dict, key=lambda x: perc_dict[x])}
 
-    for creature, percent in perc_dict.items():
+    for creature, percent in sor_perc_dict.items():
         spend = floor(total_value * percent)
         number = floor(spend / cre_dict[creature]["value"])
+        if number > 0:
+            team_dict[creature] += number
+            remaining_value -= number * cre_dict[creature]["value"]
 
-        team_dict[creature] = number
-        remaining_value -= number * cre_dict[creature]["value"]
-
+    for creature, percent in sor_perc_dict.items():
+        spend = min(floor(total_value * percent * 2), remaining_value)
+        number = floor(spend / cre_dict[creature]["value"])
+        if number > 0:
+            team_dict[creature] += number
+            remaining_value -= number * cre_dict[creature]["value"]
 
     # Spend whatever remains on the default unit
     if remaining_value >= cre_dict[default_add]["value"]:

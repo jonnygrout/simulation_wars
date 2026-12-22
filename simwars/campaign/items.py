@@ -488,8 +488,8 @@ def sicken(team, gold):
     return gold
 
 def corrupt(team, gold):
-    sort_team = sorted(team, key=lambda u: u.level * 100 * u.value / 180 + u.value, reverse=True)
-    corrupt_level = random.randint(round(len(sort_team)*0.9), len(sort_team)-1) - 1
+    sort_team = sorted(team, key=lambda u: u.level_value)
+    corrupt_level = random.randint(round(len(sort_team)*0.9), len(sort_team)) - 1
     corrupted = sort_team[corrupt_level]
     input(f"The Ring has fuly corrupted {corrupted.display_name} and he has turned against you.")
     team.remove(corrupted)

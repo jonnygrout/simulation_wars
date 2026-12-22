@@ -35,10 +35,13 @@
     "Isengard": [
         835600.5
     ],
-    "Rohan": [],
+    "Rohan": [
+        292050
+    ],
     "Gondor": [],
     "Khazad-dum": [],
     "Numenor": [],
-    "Gondolin": [],
+    "Gondolin": [
+    ],
     "Mordor": []
 }

@@ -86,7 +86,7 @@ class PlayerTeam:
 
 # Init functions
 
-    def __init__(self, type, set_difficulty=True, set_hero=True, set_nation=True, set_army=True, give_ring=True, set_name=True):
+    def __init__(self, type, set_difficulty=True, set_hero=True, set_nation=True, set_army=True, give_ring=True, set_name=True, extra_cash=0):
         self.sub_armies: list[PlayerTeam] = []
         self.type = type
         self.team_items = []
@@ -150,7 +150,7 @@ class PlayerTeam:
             self.time = self.time / 2
 
             if set_army:
-                self.gold = round(8000/self.difficulty)
+                self.gold = round((8000+extra_cash)/self.difficulty)
 
             if give_ring:
                 ring = input(f"Do you want {self.hero.display_name} to bear the Ring of Power (y/n)? ") == "y"

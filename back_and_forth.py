@@ -194,13 +194,13 @@ input("\nPlayer 1, make your army! First you will select one commander.")
 # time = 1
 # audio_level = 1
 # tile_number = 7
-team1 = PlayerTeam("campaign", False, set_army=False, give_ring=False)
-team1.tier_access[team1.nation] += 3
+team1 = PlayerTeam("test", False, set_army=False, give_ring=False)
+team1.tier_access[team1.nation_2] += 3
 if not team1.name:
     team1.name = "Player 1"
 input("\nPlayer 2, make your army! First you will select one commander.")
-team2 = PlayerTeam("campaign", False, set_army=False, give_ring=False)
-team2.tier_access[team2.nation] += 3
+team2 = PlayerTeam("test", False, set_army=False, give_ring=False)
+team2.tier_access[team2.nation_2] += 3
 if not team2.name:
     team2.name = "Player 2"
 for team in [team1, team2]:
@@ -222,7 +222,8 @@ try:
 except StopIteration as e:
     print(team3.nation_2)
 used_forts = []
-row_number = 5
+# row number should be about 5
+row_number = 1
 for row in range(row_number):
     tile_row = []
     for x in range(tile_number):
@@ -253,10 +254,10 @@ for row in range(row_number):
                 used_forts.append(tile.fortress)
             if x == half_way:
                 tile.fortress = random.choice(loc.creature_fortresses.get(team3.nation_2, [loc.fortress]))
-                tile.army = create_sub_army(team3, build_perc_team(random.randint(20000, 54000), perc_dict[half_nation], "HaradrimSword", True))
+                tile.army = create_sub_army(team3, build_perc_team(random.randint(40000, 100000), perc_dict[half_nation], "HaradrimSword", True))
         else:
-            if x == half_way and random.random() < 0.4:
-                tile.army = create_sub_army(team3, build_perc_team(random.randint(3000, 8000), perc_dict[half_nation], "HaradrimSword", True))
+            if x == half_way and random.random() < 0.7:
+                tile.army = create_sub_army(team3, build_perc_team(random.randint(4000, 10000), perc_dict[half_nation], "HaradrimSword", True))
         tile_row.append(tile)
     tile_map.append(tile_row)
 

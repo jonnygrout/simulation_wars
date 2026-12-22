@@ -247,7 +247,7 @@ def tagger(unit):
             unit.tags.add("commander")
         if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits, "Monster")]["value"]*1.85) and unit.value > 120:
             unit.tags.add("elite")
-        if unit.is_hero or any(word in unit.base_name for word in HEROES_SHORT):
+        if unit.is_hero or unit.base_name in HEROES_SHORT:
             unit.tags.add("hero")
         if any(word in name for word in SIEGE):
             unit.tags.add("siege")
@@ -556,9 +556,8 @@ class Monster:
         # undo flat ability bonuses
         for ability, amount in self.ability_changes[bonus].items():
             if ability not in self.base_abilities:
-                input(f"Problem in monster.py line 553\ncreature: {self.name}\nbonus: {bonus}\nability, amount: {ability} {amount}")
-                del self.ability_changes[bonus][ability]
-                # broken right after power of fear from one ring?
+                input(f"Problem in monster.py line 559\ncreature: {self.name}\nbonus: {bonus}\nability, amount: {ability} {amount}")
+                # broken right after power of fear from one ring? focus?
                 continue
             self.base_abilities[ability] -= amount*perc_delete
             self.ability_changes[bonus][ability] -= amount*perc_delete

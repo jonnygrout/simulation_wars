@@ -68,18 +68,20 @@ def encounter_scouts(region_name, region_id, stage, team):
     if place != region_name and team.audio_level > 0:
         background(region_name)
 
-def campaign():
-    background("", "backgrounds/SetupScreen.wav")
-    team = PlayerTeam("campaign")
 
-    for region_id, region_name in region_order:
+def campaign(specific_region=False, extra_money = 0):
+    background("", "backgrounds/SetupScreen.wav")
+    team = PlayerTeam("campaign", extra_cash=extra_money)
+
+    def run_region(region_id, region_name):
         print(f"\n=== Entering {region_name} ===")
         try:
             if team.audio_level > 0:
                 background(region_name)
             team.start_region(region_name, gs.gamestages[region_name]["forbidden"])
             #record how much value each region on-average starts at.
-            save_data(region_id, team)
+            if not specific_region:
+                save_data(region_id, team)
             region_special_effects(region_name, team)
 
             stage_number = 1
@@ -112,6 +114,14 @@ def campaign():
             team.store_team()
             raise e
         team.store_team()
+
+
+    if specific_region:
+        run_region(specific_region, next(name for number, name in region_order if number == specific_region))
+        return
+    for region_id, region_name in region_order:
+        run_region(region_id, region_name)
+        
 
     print("\n=== CAMPAIGN COMPLETE ===")
     test = input("Would you like to test your army against pregressively harder battles? (y/n): ")
@@ -221,27 +231,15 @@ if play_type == 1:
     if re == 1:
         region = int(
             input(
-                "Would you like to play? 1: Goblin Town, 2: Harad, 3: Mirkwood, 4: Isengard, 5: Rohan, 6: Gondor, 7: Khazad-dum, 8: Numenor, 9: Gondolin, 10: Mordor "
+                f"Would you like to play? {region_order}\n"
             )
         )
-        team = PlayerTeam("campaign", set_army=False, give_ring=False)
-        region_name = next(name for number, name in region_order if number == region)
-        background(region_name)
-        team.start_region(region_name, gs.gamestages[next(x[1] for x in region_order if x[0] == region)]["forbidden"])
-        region_data = regiondict[region]()
-        # starting money is not balenced
-        if region_end_data[region-1]:
-            gold = len(region_end_data[region-1])/sum(region_end_data[region-1])
-        else:
-            gold = 8500 * region
-        team.units, gold = ca.team_ui(gold, tier2, team.units, team.nation)
-        for stage_func, text in region_data:
-            if stage_func is None:
-                break
-            team.start_stage(region)
-            input(text)
-            stage_func(team)
-            team.end_stage()
+
+        # if region_end_data[region-1]:
+        #     gold = len(region_end_data[region-1])/sum(region_end_data[region-1])
+        gold = int(input("How much money would you like to start with (integer)? "))
+        campaign(region, gold)
+
     if re == 2:
         battle = int(
             input(
