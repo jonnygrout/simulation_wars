@@ -33,7 +33,7 @@ ITEM_PREFIXES = {
 }
 item_list = list(ITEM_PREFIXES)
 
-def apply_titles(unit, title_dict, chance_multiplier=1.0, all_abilities=None, specific_add=None):
+def apply_titles(unit, title_dict, chance_multiplier=0.7, all_abilities=None, specific_add=None):
     """Randomly apply titles and their effects to a unit.
 
     Args:

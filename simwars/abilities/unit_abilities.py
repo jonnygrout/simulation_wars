@@ -380,6 +380,8 @@ def Bandobras_took_king(ctx:CombatContext):
 @on_turn_start("Glaurung_Hypnotism")
 def Glaurung_Hypnotism(ctx:CombatContext):
     Glaurung, Glaurung_Hypnotism_level = setup_ability(ctx, "Glaurung_Hypnotism", unit=ctx.unit)
+    if not ctx.enemy_front:
+        return
     target = sorted(ctx.enemy_front, key= lambda x: x.level_value, reverse= True)[0]
     target.level_value * 0.00025
     if random.random() < (Glaurung_Hypnotism_level / 5) - 0.08*(len(str(round(target.level_value)))-3):

@@ -17,6 +17,7 @@ from simwars.campaign.campaign_functions import personal_shrine, recruitment, sh
 from simwars.model.crea_asbly import build_perc_team
 from simwars.model.team_functions import tribes_tension
 from simwars.model.real_creatures import nation_troops
+import simwars.sounds.sound_manager as sm
 
 def leader_powers(team:PlayerTeam):
     leader = team.hero.key
@@ -159,45 +160,45 @@ def create_sub_army(team, units):
         sub_army.ambushing = 2
     return sub_army
 
-# input("Welcome to the Back and Forth Campaign! In this campaign, you will be moving back and forth between two regions, fighting for control. Press Enter to continue...")
-# tile_number = input("How many tiles do you want in this campaign? (Default is 5, must be odd and over 3) ")
-# try:
-#     tile_number = int(tile_number)
-#     if tile_number % 2 == 0:
-#         print("You entered an even number, so 1 has been added to make it odd.")
-#         tile_number += 1
-#     if tile_number < 3:
-#         print("You entered a number less than 3, so 3 has been chosen.")
-#         tile_number = 3
-# except Exception:
-#     tile_number = 5
-# # Combined settings
-# audio = input("How much audio do you want in this game(1,2,3)? ")
-# try:
-#     audio_level = int(audio)-1
-# except Exception:
-#     audio_level = 2
-# if audio_level >= 2:
-#     sound_manager.shorter_audio = True
-# time = input("How fast do you want battles to go? 1: fast, 2: medium, 3: slow ")
-# if time == "":
-#     time = 2
-# try:
-#     time = float(time)
-# except Exception:
-#     time = 2
-#     print("You did not enter a valid option, medium has been chosen.")
-# time = time / 2
+input("Welcome to the Back and Forth Campaign! In this campaign, you will be moving back and forth between two regions, fighting for control. Press Enter to continue...")
+tile_number = input("How many tiles do you want in this campaign? (Default is 5, must be odd and over 3) ")
+try:
+    tile_number = int(tile_number)
+    if tile_number % 2 == 0:
+        print("You entered an even number, so 1 has been added to make it odd.")
+        tile_number += 1
+    if tile_number < 3:
+        print("You entered a number less than 3, so 3 has been chosen.")
+        tile_number = 3
+except Exception:
+    tile_number = 5
+# Combined settings
+audio = input("How much audio do you want in this game(1,2,3)? ")
+try:
+    audio_level = int(audio)-1
+except Exception:
+    audio_level = 2
+if audio_level >= 2:
+    sm.shorter_audio = True
+time = input("How fast do you want battles to go? 1: fast, 2: medium, 3: slow ")
+if time == "":
+    time = 2
+try:
+    time = float(time)
+except Exception:
+    time = 2
+    print("You did not enter a valid option, medium has been chosen.")
+time = time / 2
 # Team creation
 input("\nPlayer 1, make your army! First you will select one commander.")
-time = 1
-audio_level = 1
-tile_number = 7
-team1 = PlayerTeam("test", False, set_army=False, give_ring=False)
+# time = 1
+# audio_level = 1
+# tile_number = 7
+team1 = PlayerTeam("campaign", False, set_army=False, give_ring=False)
 if not team1.name:
     team1.name = "Player 1"
 input("\nPlayer 2, make your army! First you will select one commander.")
-team2 = PlayerTeam("test", False, set_army=False, give_ring=False)
+team2 = PlayerTeam("campaign", False, set_army=False, give_ring=False)
 if not team2.name:
     team2.name = "Player 2"
 for team in [team1, team2]:
@@ -250,10 +251,10 @@ for row in range(row_number):
                 used_forts.append(tile.fortress)
             if x == half_way:
                 tile.fortress = random.choice(loc.creature_fortresses.get(team3.nation_2, [loc.fortress]))
-                tile.army = create_sub_army(team3, build_perc_team(random.randint(8000, 24000), perc_dict[half_nation], "HaradrimSword", True))
+                tile.army = create_sub_army(team3, build_perc_team(random.randint(20000, 54000), perc_dict[half_nation], "HaradrimSword", True))
         else:
-            if x == half_way and random.random() < 0.2:
-                tile.army = create_sub_army(team3, build_perc_team(random.randint(2500, 6000), perc_dict[half_nation], "HaradrimSword", True))
+            if x == half_way and random.random() < 0.4:
+                tile.army = create_sub_army(team3, build_perc_team(random.randint(3000, 8000), perc_dict[half_nation], "HaradrimSword", True))
         tile_row.append(tile)
     tile_map.append(tile_row)
 
@@ -576,7 +577,7 @@ state = GameState(tile_map, team1, team2, team3)
 
 while True:
     for team in [team1, team2]:
-        if state.buying_time % 5 == 0:
+        if state.buying_time % 5 == 4:
             start_tile = next(tile for row in state.tile_map for tile in row if tile.start_of == team)
             input(f"{team.name}, you get to recruit more units!")
             units_pur = team.spend_gold(return_units=True)

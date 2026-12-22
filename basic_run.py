@@ -2,32 +2,14 @@ from simwars.model.crea_asbly import teamadd, crereturn
 import random
 from simwars.model.crea_asbly import battlesetup
 from simwars.model.real_creatures import final_creatures_list, cre_dict, stat_maxes
+from simwars.ui.team_ui import team_ui
+import sys
 
-def offensive(unit):
-    score = 1
-    for stat in ["power", "accuracy", "attacks"]:
-        score *= unit.__getattribute__(stat)/stat_maxes[stat]
-    return round(score*100)
-def defensive(unit):
-    score = 1
-    for stat in ["health", "armor"]:
-        score *= unit.__getattribute__(stat)/stat_maxes[stat]
-    return round(score*100)
 # print(final_creatures_list)
-random.seed(9)
-team1 = teamadd(set(), {'MordorOrcSpear': 200, "MordorOrcSword": 5, "MountainDwarfAxe":10, "MountainDwarfShield":15}, pc=2)
-team2 = teamadd(set(), {'IronHillsPikeman': 100, "WactcherOfTheWaters": 1, "MountainDwarfWarHorner":5, "Dain":1}, pc=2)
-# print(tier2)
-offensive_dict = {}
-defensive_dict = {}
-for cre in final_creatures_list:
-    cre_a = crereturn(cre)
-    offensive_dict[cre] = offensive(cre_a)
-    defensive_dict[cre] = defensive(cre_a)
 
-print("Average offensive score: "+str(round(sum(offensive_dict.values())/len(offensive_dict))))
-print("Average defensive score: "+str(round(sum(defensive_dict.values())/len(defensive_dict))))
-# battlesetup(team1, 0, team2, 0, narration=True, pause=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, audio_level=2)
+sys.setrecursionlimit(10000)
+
+battlesetup(set(), 120000, set(), 120000, narration=True, pause=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, audio_level=2)
 
 # with open(DATA_DIR / "gamestages.json") as cre_file:
 #     gamestages = json.load(cre_file)

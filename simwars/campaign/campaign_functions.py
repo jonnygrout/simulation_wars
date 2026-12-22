@@ -463,7 +463,7 @@ def personal_shrine(team):
     rarity = random.choices(["COMMON", "RARE", "EPIC"], weights=[0.7, 0.2, 0.1])[0]
     value_threshold = {"COMMON": 0.3, "RARE": 0.5, "EPIC": 0.9}[rarity]
     sor_team = sorted(team.units, key=lambda x: x.level_value, reverse=True)
-    place = min(max(0, round((len(sor_team)-1) * value_threshold)), len(sor_team-1))
+    place = min(max(0, round((len(sor_team)-1) * value_threshold)), len(sor_team)-1)
     creature = sor_team[place]
     print(f"You discover a {rarity.lower()} shrine dedicated to {creature.name}.")
     for _x in range(random.randint(1, 3)):

@@ -2512,7 +2512,7 @@
             "formation_break": 1,
             "disengage": 1
         },
-        "value": 48,
+        "value": 81,
         "accuracy": 4,
         "tags": [
             "axeman"
@@ -2529,7 +2529,7 @@
         "abilities": {
             "explode": 0.6
         },
-        "value": 51,
+        "value": 101,
         "accuracy": 3,
         "tags": [
             "support"

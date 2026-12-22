@@ -1,6 +1,7 @@
 import random
 from simwars.combat.battle_narration import add_event
 import simwars.model.crea_asbly as ca
+import sys
 from simwars.model.real_creatures import cre_dict
 from simwars.model.monster import Monster
 import simwars.data.ability_info as ai
@@ -396,9 +397,10 @@ def charge(ctx:CombatContext):
 def self_destruct(ctx:CombatContext):
     attacker, target, self_destruct_level = setup_ability(ctx, "self_destruct")
     attacker.health = 0
-    ctx.friendly_team.remove(attacker)
-    ctx.friendly_front.remove(attacker)
-    ctx.friendly_dead.add(attacker)
+    if attacker in ctx.friendly_team:
+        ctx.friendly_team.remove(attacker)
+        ctx.friendly_front.remove(attacker)
+        ctx.friendly_dead.add(attacker)
     ctx.enemy_dead, ctx.friendly_dead = apply_on_kill(
         target,
         attacker,
