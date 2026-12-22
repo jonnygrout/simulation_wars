@@ -190,9 +190,10 @@ def TomBombadil_Bombadil_is_Master(ctx:CombatContext):
             act_stopped += 1
         else:
             stoped += 0.3
-    add_ability_event(ctx,f"{tom.display_name} rebuked {act_stopped} wraiths.")
-    if random.random() < 0.9 and "banishing" not in current_file.name:
-        play_file(SOUND_DIR / "abilities/banishing.wav", no_overlap=True)
+    if act_stopped:
+        add_ability_event(ctx,f"{tom.display_name} rebuked {act_stopped} wraiths.")
+        if random.random() < 0.9 and "banishing" not in current_file.name:
+            play_file(SOUND_DIR / "abilities/banishing.wav", no_overlap=True)
 
 @on_hit("defender:TomBombadil_Eldest")
 def TomBombadil_Eldest(ctx:CombatContext):

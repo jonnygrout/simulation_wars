@@ -69,6 +69,7 @@ def encounter_scouts(region_name, region_id, stage, team):
         background(region_name)
 
 def campaign():
+    background("", "backgrounds/SetupScreen.wav")
     team = PlayerTeam("campaign")
 
     for region_id, region_name in region_order:

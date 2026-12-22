@@ -49,7 +49,7 @@ def get_audio_length(filename):
 current_background = None
 current_background_list = None
 
-def play_backgrounds(path_list, volume=70):
+def play_backgrounds(path_list, volume=55):
     global current_background, current_background_list
 
     if current_background:
@@ -58,6 +58,8 @@ def play_backgrounds(path_list, volume=70):
     media_list = vlc_instance.media_list_new()
     random.shuffle(path_list)
     for path in path_list:
+        if not path.exists():
+            continue
         media = vlc_instance.media_new(str(path))
         media_list.add_media(media)
 
@@ -117,18 +119,21 @@ def play_file(file_path, sleep: bool | int = False, no_overlap=False, loop=False
 def buy_oliphaunt(sleep=False):
     play_file(SOUND_DIR / "on_buy/#Oliphaunt.wav", sleep)
 
-def background(region_name):
+def background(region_name, file_path=None):
     global current_background
     if current_background:
         current_background.stop()
     region_name = region_name.replace("-", "_").replace(" ", "_")
     background_files = []
-    for x in range(10):
-        background = Path(SOUND_DIR / f"backgrounds/{region_name}_background{x+1}.wav")
-        if not background.exists():
-            break
-        else:
-            background_files.append(background)
+    if file_path:
+        background_files.append(Path(SOUND_DIR / file_path))
+    else:
+        for x in range(10):
+            background = Path(SOUND_DIR / f"backgrounds/{region_name}_background{x+1}.wav")
+            if not background.exists():
+                break
+            else:
+                background_files.append(background)
     if not background_files:
         return None
     play_backgrounds(background_files)

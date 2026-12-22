@@ -195,10 +195,12 @@ input("\nPlayer 1, make your army! First you will select one commander.")
 # audio_level = 1
 # tile_number = 7
 team1 = PlayerTeam("campaign", False, set_army=False, give_ring=False)
+team1.tier_access[team1.nation] += 3
 if not team1.name:
     team1.name = "Player 1"
 input("\nPlayer 2, make your army! First you will select one commander.")
 team2 = PlayerTeam("campaign", False, set_army=False, give_ring=False)
+team2.tier_access[team2.nation] += 3
 if not team2.name:
     team2.name = "Player 2"
 for team in [team1, team2]:
