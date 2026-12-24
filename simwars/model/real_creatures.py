@@ -92,6 +92,8 @@ def tier2_maker(cre_dict: dict[str, dict]) -> list:
     tier2 = set()
     for x in cre_dict:
         inherits_from = cre_dict[x].get("aainherits", None)
+        if x == "Kelsier":
+            print("")
         if cre_dict[x]["final"] is True and inherits_from and cre_dict.get(inherits_from).get("aainherits", None)!="Secret":
             tier2.add(inherits_from)
     return sorted(tier2)
@@ -120,27 +122,57 @@ def build_full_cre_dict(raw_dict: dict[str, dict]) -> dict[str, dict]:
 
     return full
 
+def build_inheritance_tree(cre_dict):
+    tree = {}
+
+    for unit in cre_dict:
+        hierarchy = []
+        current_name = unit
+        visited = set()
+
+        # Follow inheritance up to the root
+        while current_name in cre_dict:
+            if current_name in visited:
+                raise ValueError(f"Inheritance cycle detected: {unit}")
+
+            visited.add(current_name)
+
+            parent = cre_dict[current_name].get("aainherits")
+
+            if not parent:
+                break
+
+            hierarchy.append(parent)
+            current_name = parent
+
+        # Build the tree from the root downward
+        current = tree
+
+        for ancestor in reversed(hierarchy):
+            current = current.setdefault(ancestor, {})
+
+        # Don't overwrite children that already exist!
+        current.setdefault(unit, {})
+
+    return tree
+
+
+
 stat_maxes = {}
 cre_dict = build_full_cre_dict(cre_dict)
 final_creatures_list = [x for x in cre_dict if cre_dict[x]["final"] is True]
 final_creatures_list.remove("Monster")
 tier2 = tier2_maker(cre_dict)
 units_by_faction = {tier: [x for x in cre_dict if cre_dict[x]["aainherits"] == tier] for tier in tier2}
+complete_tier_dict = build_inheritance_tree(cre_dict)
 
-
-
-units_by_faction = {
-    tier: [x for x in cre_dict if cre_dict[x]["aainherits"] == tier]
-    for tier in tier2
-}
-
-tier1 = ["Orc", "Elf", "Dwarf", "Westron Man"]
+tier1 = ["Orc", "Elf", "Dwarf", "Westron Man", "Cosmere", "Star Wars"]
 
 for tier in tier1:
     if tier not in units_by_faction:
         units_by_faction[tier] = get_lowest_descendants(tier)
 if __name__ == "__main__":
-    print(tier2)
+    print(complete_tier_dict)
 
 # Places you need to add a teir 2 creature: access_dict.json, names.json, below, team_ui line 120
 
@@ -256,6 +288,9 @@ nation_troops = {
 }
 
 tier2_descriptions =  {
+    "StarWars": ("Creatures from star wars."),
+    "Random": ("An assorted group of random guys off the street."),
+    "Cosmere": ("Creatures from the Cosmere."),
     "BlackBeast": (
         "Dark and monstrous creatures bred or corrupted by evil. Black Beasts are "
         "powerful shock units with immense strength, high health, and terrifying presence."
@@ -379,6 +414,9 @@ tier2_descriptions =  {
 }
 
 HEROES_LONG = [
+    "Santa Clause",
+    "Yoda",
+    "Kelsier Survivor of Hathsin",
     "Azaghâl King of Belegost",
     "Saruman",
     "Gandalf",
@@ -420,8 +458,11 @@ HEROES_LONG = [
 ]
 
 HEROES_SHORT = [
-    "Azaghal"
-    "Elrond"
+    "Santa",
+    "Yoda",
+    "Kelsier",
+    "Azaghal",
+    "Elrond",
     "Saruman",
     "Gandalf",
     "Bard",

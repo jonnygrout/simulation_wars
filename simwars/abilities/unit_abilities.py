@@ -266,7 +266,7 @@ def Elendil_westron_men_king(ctx:CombatContext):
             if random.random() < Elendil_westron_men_king_level/10:
                 unit.add_ability("block", 1, temporary=True)
             count += 1
-    if "elendil!" not in current_file.name:
+    if "elendil!" not in current_file.name and random.random() < 0.5:
         play_file(SOUND_DIR / "abilities/elendil!.wav", no_overlap=True)
     add_ability_event(ctx, f"{elendil.display_name} inspired {round(Elendil_westron_men_king_level*3.5)} Westron Men.")
 
@@ -785,6 +785,37 @@ def Legolas_master_of_weapons(ctx: CombatContext):
 
         add_ability_event(ctx,f"{legolas.display_name} switched to his {desired}.")
 
+
+@on_turn_start("Kelsier_Adaptability")
+def Kelsier_Adaptability(ctx: CombatContext):
+    legolas, level = setup_ability(ctx, "Kelsier_Adaptability", unit=ctx.unit)
+    bow_abilities = ["pierce", "hunter", "headhunter"]
+    knives_abilities = ["double_strike", "block", "execute"]
+    desired = "bow"
+    # Enemy is in melee with Legolas
+    if legolas in ctx.friendly_front:
+        desired = "knives"
+    # Plenty of room to shoot
+    elif len(ctx.enemy_front) >= 2:
+        desired = "bow"
+    # swicth from knives to bow
+    if desired == "bow" and legolas.form == "knives":
+        legolas.accuracy += 1
+        legolas.ranged = True
+        legolas.power += 1
+        swicth_abilities(legolas, level, bow_abilities, knives_abilities)
+
+    # swicth from bow to knives
+    if desired == "knives" and legolas.form == "bow":
+        legolas.ranged = False
+        legolas.attacks += 1
+        swicth_abilities(legolas, level, knives_abilities, bow_abilities)
+
+    if desired != legolas.form:
+        legolas.form = desired
+
+        add_ability_event(ctx,f"{legolas.display_name} switched to his {desired}.")
+
 @on_turn_start("Elladan_Elrohir")
 def Elladan_Elrohir(ctx: CombatContext):
     _character, level = setup_ability(ctx, "Elladan_Elrohir", unit=ctx.unit)
@@ -830,3 +861,61 @@ def Elladan_Elrohir(ctx: CombatContext):
             bow_to_sword(elladan)
 
         add_ability_event(ctx,f"{elladan.display_name} and {elrohir.display_name} switched weapons.")
+
+@on_turn_start("ParshendiWarrior_Forms")
+def ParshendiWarrior_Forms(ctx: CombatContext):
+    parshendi, level = setup_ability(ctx, "ParshendiWarrior_Forms", unit=ctx.unit)
+    desired = "war"
+    # Enemy is in melee with parshendi
+    if parshendi in ctx.friendly_front:
+        desired = "war"
+    # Plenty of room to shoot
+    else:
+        desired = "nimble"
+    # swicth from knives to bow
+    if desired == "nimble" and parshendi.form == "war":
+        parshendi.accuracy += 2
+        parshendi.add_ability("dodge", 1)
+        parshendi.ranged = True
+        parshendi.power -= 1
+        parshendi.armor -= 1
+
+    # swicth from bow to knives
+    if desired == "war" and parshendi.form == "nimble":
+        parshendi.add_ability("dodge", -1)
+        parshendi.accuracy -= 2
+        parshendi.ranged = False
+        parshendi.power += 1
+        parshendi.armor += 1
+
+    if desired != parshendi.form:
+        parshendi.form = desired
+
+@on_turn_start("ParshendiRegal_Forms")
+def ParshendiRegal_Forms(ctx: CombatContext):
+    parshendi, level = setup_ability(ctx, "ParshendiRegal_Forms", unit=ctx.unit)
+    rotation_list = ["storm", "dire", "decay"]
+    form_dict_set = {"storm": {"damage_type": "lightning", "ranged": True, "range": 4},
+                     "dire": {"damage_type": "slash", "ranged": False, "range": 0},
+                     "decay": {"damage_type": "necrotic", "ranged": False, "range": 0},}
+    form_dict = {"storm": {"accuracy": 1, "power": 1},
+                 "dire": {"armor": 1, "power": 2},
+                 "decay": {}}
+    form_abilities = {"storm": ["dread", "splash", "crit", "charge"], 
+                      "dire": ["chain_attack", "thorns", "shock-charge", "berserk"],
+                      "decay": ["splash", "fear", "terror", "soul_harvest", "poison", "dread", "cripple"]}
+    parshendi.next_shift += 1
+    if parshendi.next_shift % 4 == 0:
+        next_form = rotation_list[(rotation_list.index(parshendi.form)+1)%len(rotation_list)]
+
+        for setting, value in form_dict_set[next_form].items():
+            parshendi.__setattr__(setting, value)
+        for stat, value in form_dict[next_form].items():
+            parshendi.__setattr__(stat, parshendi.__getattribute__(stat)+value)
+        for stat, value in form_dict[parshendi.form].items():
+            parshendi.__setattr__(stat, parshendi.__getattribute__(stat)-value)
+
+        swicth_abilities(parshendi, level*0.8, form_abilities[next_form], form_abilities[parshendi.form])
+        parshendi.form = next_form
+
+        add_ability_event(ctx,f"{parshendi.display_name} switched to {next_form.capitalize()}-form.")

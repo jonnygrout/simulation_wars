@@ -7,9 +7,9 @@ import sys
 
 # print(final_creatures_list)
 
-sys.setrecursionlimit(10000)
-
-battlesetup(set(), 120000, set(), 120000, narration=True, pause=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, audio_level=2)
+team_ui(100000, new_try=False)
+team_ui(100000, new_try=False)
+# battlesetup(set(), 120, set(), 120, narration=True, pause=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, audio_level=2)
 
 # with open(DATA_DIR / "gamestages.json") as cre_file:
 #     gamestages = json.load(cre_file)

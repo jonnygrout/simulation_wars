@@ -406,11 +406,9 @@ class PlayerTeam:
         self.gold -= upkeep_fee
         self.gold = round(round(self.gold*2, -1)/2)
         print(f"You had to pay {upkeep_fee} to maintain your army.")
-        print(f"Total gold: {self.gold}")
-        if self.gold > 0 and spend:
-            spend = input("Spend gold now? (y/n): ")
-            if spend.lower() == "y":
-                self.spend_gold(self.allowed_units)
+        tom = input(f"Total gold: {self.gold}")
+        if tom.lower() == "ballay":
+            self.gold *= 2
 
 
 # Init helper functions

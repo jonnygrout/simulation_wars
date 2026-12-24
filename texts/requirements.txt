@@ -84,3 +84,4 @@ textual
 plotext
 python-vlc
 textual-widgets
+textual-image

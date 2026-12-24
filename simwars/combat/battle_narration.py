@@ -367,9 +367,10 @@ def random_event(team1, team2):
         chosen.xp_multiplier *= 1.5
         team1.dead.remove(chosen)
         team1.units.add(chosen)
+    
 
-    # 0.1% chance
-    elif random.random() < 0.01:
+    # 0.05% chance
+    elif random.random() < 0.005:
         input("Somewhere, Tom Bombadil is laughing.")
 
     elif random.random() < 0.01 and any(unit.top_inherits == "Dwarf" for unit in team1.units|team2.units) and any(unit.top_inherits == "Elf" for unit in team1.units|team2.units):

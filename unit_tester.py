@@ -16,4 +16,4 @@ def balance_any(units:list, save=True, print_text=False):
 
 not_done_units = []
 to_not_to = []
-balance_any(["Eorl", "Boromir"], print_text=True, save=False)
+balance_any(["Santa", "StormTrooper"], print_text=True, save=False)

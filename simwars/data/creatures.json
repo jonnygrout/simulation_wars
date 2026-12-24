@@ -1711,6 +1711,7 @@
         "power": 16.5,
         "attacks": 8,
         "armor": 16.5,
+        "awesomeness": 1090032834,
         "health": 75,
         "abilities": {
             "focus": 7,
@@ -2403,9 +2404,9 @@
         "name": "Tom Bombadil",
         "armor": 8,
         "health": 22,
-        "value": 1600,
+        "value": 3600,
         "accuracy": 16,
-        "power": 5,
+        "power": 4,
         "abilities": {
             "regenerate": 2,
             "reincarnate": 1,
@@ -3186,6 +3187,7 @@
         "front_first": 0,
         "kills": 0,
         "level": 1,
+        "form": "",
         "ranged": false,
         "resist": [],
         "speed": 1,
@@ -3648,5 +3650,191 @@
         "name": "Troops",
         "value": 60,
         "final": false
+    },
+    "SecretUnits": {
+        "aainherits": "Monster",
+        "name": "Secret Units",
+        "final": false
+    },
+    "Cosmere": {
+        "aainherits": "SecretUnits",
+        "name": "Cosmere",
+        "final": false
+    },
+    "StarWars": {
+        "aainherits": "SecretUnits",
+        "name": "Star Wars",
+        "final": false
+    },
+    "Random": {
+        "aainherits": "SecretUnits",
+        "name": "Random",
+        "final": false
+    },
+    "Kelsier": {
+        "aainherits": "Cosmere",
+        "name": "Kelsier Survivor of Hathsin",
+        "power": 20,
+        "attacks": 4,
+        "armor": 12,
+        "health": 56,
+        "abilities": {
+            "splash": 3,
+            "assassinate": 3,
+            "headhunter": 3,
+            "execute": 2,
+            "revenge": 2,
+            "dodge": 3,
+            "chain_attack": 2,
+            "deflect": 2,
+            "disengage": 4,
+            "unyielding": 2,
+            "cripple": 2,
+            "fear": 2,
+            "formation_break": 2,
+            "banner": 2,
+            "crit": 3
+        },
+        "value": 9750,
+        "accuracy": 12,
+        "tags": [
+            "Kelsier"
+        ],
+        "final": true
+    },
+    "Shardbearer": {
+        "aainherits": "Cosmere",
+        "name": "Shardbearer",
+        "power": 23,
+        "attacks": 2,
+        "armor": 18,
+        "health": 22,
+        "speed": 1.4,
+        "abilities": {
+            "armor_break": 3,
+            "execute": 2,
+            "shock-charge": 2,
+            "formation_break": 2,
+            "deflect": 3,
+            "charge": 3,
+            "cleave": 3
+        },
+        "value": 7029,
+        "accuracy": 11,
+        "final": true
+    },
+    "ParshendiWarrior": {
+        "aainherits": "Cosmere",
+        "name": "Parshendi Warrior",
+        "power": 9,
+        "armor": 13,
+        "health": 13,
+        "value": 220,
+        "accuracy": 5,
+        "form": "war",
+        "final": true
+    },
+    "ParshendiRegal": {
+        "aainherits": "Cosmere",
+        "name": "Parshendi Regal",
+        "form": "dire",
+        "power": 12,
+        "attacks": 2,
+        "armor": 15,
+        "health": 35,
+        "abilities": {
+            "chain_attack": 0.8,
+            "thorns": 0.8,
+            "shock-charge": 0.8,
+            "berserk": 0.8
+        },
+        "value": 1456,
+        "accuracy": 6,
+        "damage_type": "slash",
+        "speed": 1.2,
+        "final": true
+    },
+    "Chewbaca": {
+        "aainherits": "StarWars",
+        "name": "Chewbaca",
+        "power": 16,
+        "attacks": 2,
+        "armor": 8,
+        "health": 42,
+        "speed": 1.4,
+        "abilities": {
+            "berserk": 3,
+            "chain_attack": 2,
+            "charge": 3,
+            "cleave": 1,
+            "regenerate": 1,
+            "shock-charge": 3,
+            "formation_break": 4,
+            "revenge": 2,
+            "unyielding": 3
+        },
+        "value": 4228,
+        "accuracy": 9,
+        "final": true
+    },
+    "Yoda": {
+        "aainherits": "StarWars",
+        "name": "Yoda",
+        "power": 23,
+        "attacks": 5,
+        "armor": 11,
+        "health": 52,
+        "speed": 1.4,
+        "abilities": {
+            "armor_break": 3,
+            "block": 2,
+            "execute": 1,
+            "dodge": 3,
+            "shock-charge": 2,
+            "double_strike": 2,
+            "deflect": 3,
+            "charge": 3,
+            "cleave": 3
+        },
+        "value": 10800,
+        "accuracy": 14,
+        "final": true
+    },
+    "StormTrooper": {
+        "aainherits": "StarWars",
+        "name": "Storm Trooper",
+        "power": 10,
+        "armor": 10,
+        "health": 8,
+        "smart": -84,
+        "value": 250,
+        "accuracy": -2,
+        "range": 5,
+        "damage_type": "radiant",
+        "final": true,
+        "ranged": true
+    },
+    "Santa": {
+        "aainherits": "Random",
+        "name": "Santa Clause",
+        "power": 15,
+        "armor": 14,
+        "health": 52,
+        "accuracy": 15,
+        "speed": 2.6,
+        "abilities": {
+            "stun": 3,
+            "formation_break": 5,
+            "charge": 5,
+            "disengage": 5,
+            "dodge": 2,
+            "warcry": 2,
+            "dread": 1,
+            "explode": 5,
+            "splash": 1,
+            "cleave": 2
+        },
+        "value": 707,
+        "final": true
     }
 }

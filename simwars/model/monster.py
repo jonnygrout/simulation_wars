@@ -614,6 +614,7 @@ class Monster:
             attacks=data["attacks"],
             ranged=data["ranged"],
             champion=data["champion"],
+            form=data["form"],
             speed=data["speed"],
             damage_type=data["damage_type"],
             skirmish_accuracy=data.get("skirmish_accuracy", 0),

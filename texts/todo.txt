@@ -1,59 +1,50 @@
 THINGS TO ADD
 skirmisher units
-more unit tags
 
 alt campaigns:
 Hero's path (including fellowship)
 defend a fortress
-random expeditions (cave, city, camp, ...)
 Monster Hunt
 
 different battle objectives
 
-group mass formations
-
-simplify tag displays for formations
-
-
 unique things about factions:
 mordor orc Sauron drive
-southrons
 
 sounds:
-unique abilities
 new characters
 
-custom orcs
-have there be ways that people can get the campaign function they want.
-
-Fix Formation Making
-
 demi-ui:
-campaign history (biggest battles, most losses, total money, ...)
 Unit performance graphs
 Unit type performance graphs
 Individual unit performance
+
+---startup screen ui---
 
 
 add unit orcobal? (orc in fall on gondolin, killed by ecthelion)
 Isildur audio
 
-Two player thingy
-
 BACK AND FORTH--------------
-single line game
-extended 2d controls for armies
-multi-lined
-armies extended controls
-fortress extended control
 supply stations
-
 heroes' powers
 hexagon?
 different boards
-supply station functions
-
 
 split playerteam with subclasses
 
-balance offensive score, defensive score
+-----secret units-----:
+cosmere---:
+Dalinar
+Szeth
+Jasnah?
+Vin?
+Inquisitor?
+Coinshot?
+Parshendi (different forms)?
+star wars---:
+other---:
+Drinlings/amar-kabal?
+Wheel of Time:
+Chanelers
+Characters

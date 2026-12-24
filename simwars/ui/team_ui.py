@@ -155,6 +155,7 @@ def get_faction_color(cre_key, tier2=False, tint=1):
             "BlackBeast": "#965B5B",       # dried blood red
             "Hobbits": "#72d673",          # fresh meadow green
             "HaradrimMumakil": "#bdb1a0",  # sun-bleached tan
+            "Cosmere": "#932fc2"
         }
         FACTION_COLORS["Bombadil"] = random.choice(["#FFD700", "#FFEA00", "#00D2FF", "#FF3D00"])
 
@@ -611,7 +612,7 @@ def team_ui(
                 panel.write(make_stat_bar(stat.capitalize(), avg(stat), scolor, end_append=differance(avg(stat), reg_dict[stat])))
 
             panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
-{checker(units[0].ranged, "Ranged", colord)} {checker(units[0].range, "Range", colord)}
+{checker(units[0].ranged, "Ranged", colord)} {checker(units[0].range, "Range", colord)} {checker(units[0].form, "Form", colord)}
 {Text("\nItems: "+", ".join(sorted({x.item for x in units if x.item})), style=colord) if any(x.item for x in units if x.item) else ""}
 {Text("Avg ", style=colord) if count > 1 else ""}{Text(str("Kills: " + str(avg("kills"))), style=colord)}
 {Text("Avg ", style=colord) if count > 1 else ""}{Text(str("Level: "+ str(avg("level"))), style=colord)}""")
@@ -654,8 +655,17 @@ def team_ui(
                     nation_race = []
                     if "Bombadil" in tier2 and random.random() < 0.85:
                         tier2.remove("Bombadil")
-                    if random.random() < 0.03:
+                    # 0.03
+                    if random.random() < 0.1 and "Bombadil" not in tier2:
                         tier2.append("Bombadil")
+                    # if (not any(x.key == "TomBombadil" for x in self.all_units)) and "StarWars" in tier2:
+                    #     tier2.remove("Cosmere")
+                    #     tier2.remove("StarWars")
+                    #     tier2.remove("Random")
+                    # else:
+                    #     tier2.append("Cosmere")
+                    #     tier2.append("StarWars")
+                    #     tier2.remove("Random")
                     for x in tier2:
                         tier_can_show = [w for w in cre_dict if cre_dict[w]["aainherits"] == x and (w not in forbidden_units and cre_dict[w]["aainherits"] not in forbidden_units)]
                         if only_affordable:
@@ -1034,7 +1044,8 @@ def team_ui(
                 width = max(10, panel.size.width - 2)   # subtract a little for borders/padding
 
                 panel.clear()
-                panel.write(Text(textwrap.fill(tier2_descriptions[value], width=width), style=get_faction_color(value, True, 2)))
+                if tier2_descriptions.get(value):
+                    panel.write(Text(textwrap.fill(tier2_descriptions[value], width=width), style=get_faction_color(value, True, 2)))
 
 
                 color = get_faction_color(value, True, tint=2)

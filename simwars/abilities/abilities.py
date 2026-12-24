@@ -29,18 +29,18 @@ def add_ability_event(ctx, text):
         return None
     add_event(ctx.round_logs, ctx.round, text+"!!")
 
-def swicth_abilities(creature, level, add_abilities, remove_abilities, resist_t=None, old_kw=None, new_kw=None):
+def swicth_abilities(creature:Monster, level, add_abilities, remove_abilities, resist_t=None, old_kw=None, new_kw=None):
         if old_kw:
             for k in list(creature.temp_abilities.keys()):
-                creature.add_ability(k, -1*level, True, True)
+                creature.add_ability(k, -1*level, ignore_max=True)
         if new_kw:
             for x in ai.ALL_ABILITIES:
                 if new_kw in x:
-                    creature.add_ability(x, level, True, True)
+                    creature.add_ability(x, level, ignore_max=True)
         for x in add_abilities:
-            creature.add_ability(x, level, True, True)
+            creature.add_ability(x, level, ignore_max=True)
         for x in remove_abilities:
-            creature.add_ability(x, -1*level, True, True)
+            creature.add_ability(x, -1*level, ignore_max=True)
         if resist_t:
             if resist_t[0] in creature.resist:
                 creature.resist.remove(resist_t[0])

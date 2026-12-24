@@ -211,7 +211,7 @@ def merchant(team):
     if spend_gold > 100:
         team.gold -= spend_gold
         spend_gold = round(spend_gold*2)
-        team.units, spend_gold = team_ui(spend_gold, forbidden_units=[x for x in final_creatures_list if x not in team.allowed_units], current_team=team.units, nation=team.nation, audio_level=team.audio_level)
+        team.units, spend_gold = team_ui(spend_gold, forbidden_units=[x for x in final_creatures_list if x not in team.allowed_units], current_team=team.units, nation=team.nation, audio_level=team.audio_level, new_try=True)
     if team.gold >= 1000:
         buy = input(f"Would you like to pay for one of the following (enter the name of the bonus)? {buffs_dict} ")
         if buy in buffs_dict:
