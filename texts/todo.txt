@@ -48,3 +48,6 @@ Drinlings/amar-kabal?
 Wheel of Time:
 Chanelers
 Characters
+
+--optimization--:
+mass-simulate mass attacks?

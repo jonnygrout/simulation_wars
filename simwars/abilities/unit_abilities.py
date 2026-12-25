@@ -467,7 +467,7 @@ def Azaghal_fortify_formation(ctx:CombatContext):
         return None
     for unit in ctx.friendly_team:
         if unit.formation_id[1] == azaghal.formation_id[1]:
-            unit.add_ability("resist_fire", 1.5, True)
+            unit.add_ability("resist_fire", 0.8, True)
             if random.random() < Azaghal_fortify_formation_level/5:
                 unit.add_ability("shock-charge", 1, True)
                 unit.add_ability("dragon-slayer", 1, True)

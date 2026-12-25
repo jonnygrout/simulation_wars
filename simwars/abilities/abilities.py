@@ -66,6 +66,8 @@ def damage_num(attacker, defender, damage) -> int:
     return dam
 
 def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, on_hit_abilities=False, targeting_attackers=False):
+    if target.health <= 0:
+        return
     damage = damage if damage <= 2 else damage_num(attacker, target, damage)
     if on_hit_abilities:
         damage, ctx.friendly_dead, ctx.enemy_dead = apply_on_hit(
@@ -192,6 +194,7 @@ def apply_on_hit(
 
     ability_runner(attacker, ctx, ON_HIT)
     ability_runner(target, ctx, ON_HIT, defender=True)
+    ctx.value = max(ctx.value, 0)
     return ctx.value, ctx.friendly_dead, ctx.enemy_dead
 
 
@@ -323,12 +326,14 @@ def reincarnate(ctx:CombatContext):
     _attacker, target, reincarnate_level = setup_ability(ctx, "reincarnate", defender=True)
     if target.reincarnated is True:
         return
-    if target not in ctx.enemy_dead:
-        print(f"Reincarnate is broken {target}")
-        input(ctx.enemy_front, ctx.friendly_front)
-    else:
-        ctx.enemy_dead.remove(target)
-        target.health = target.max_health / (6 - reincarnate_level) + target.synergies["rebirth_health_bonus"]
+    ctx.enemy_dead.discard(target)
+    target.health = min(
+        target.max_health,
+        target.max_health / max(6 - reincarnate_level, 1)
+        + target.synergies["rebirth_health_bonus"]
+    )
+
+    ctx.tar_team.units.add(target)
     if random.random() > reincarnate_level/8+target.synergies["undying_bonus"]:
         target.reincarnated = True
     add_ability_event(ctx,f"{target.display_name} reincarnated and came back to life at {target.health} health.")
@@ -690,7 +695,7 @@ def heal_army(ctx: CombatContext):
 def heal_elite(ctx:CombatContext):
     unit, heal_elite_level = setup_ability(ctx, "heal_elite", unit=ctx.unit)
     total_units = max(round(heal_elite_level/9), 1)
-    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 100) * (1-(u.health/max(1, u.max_health))), reverse=True)):
+    for i, x in enumerate(sorted((u for u in ctx.friendly_team if u.health < u.max_health), key=lambda u: (u.value / 100) * (1-(u.health/max(1, u.max_health))), reverse=True)):
         if i >= total_units:
             break
         if x == unit:
@@ -763,10 +768,10 @@ def shieldwall(ctx:CombatContext):
                 break
             if x == unit:
                 continue
-            x.armor += 1 + unit.synergies["fortification_bonus"]
             x.armor = min(
-                    was,
-                    x.max_armor + round(shieldwall_level*1.1))
+    x.armor + 1 + unit.synergies["fortification_bonus"],
+    x.max_armor + round(shieldwall_level * 1.1)
+)
         add_ability_event(ctx, f"{unit.display_name} reinforced {round(min(total_units, len(ctx.friendly_front)))} of his allies.")
 
 
@@ -775,8 +780,10 @@ def fortify(ctx:CombatContext):
     unit, fortify_level = setup_ability(ctx, "fortify", unit=ctx.unit)
     was = unit.armor
     if ctx.round % max(round(9 - fortify_level), 1) == 0:
-        unit.armor += 1 + round(fortify_level / 9.5)+unit.synergies["immovable_bonus"]*2
-    unit.armor = min(was, unit.max_armor+fortify_level*1.5)
+        unit.armor = min(
+    unit.armor + 1 + round(fortify_level / 9.5)
+        + unit.synergies["immovable_bonus"] * 2,
+    unit.max_armor + fortify_level * 1.5)
 
 
 @on_turn_start("banner")
@@ -789,11 +796,9 @@ def banner(ctx:CombatContext):
         for i, ally in enumerate(ctx.friendly_team):
             if ally == unit:
                 continue
-
-            ally.accuracy += 1 + unit.synergies["discipline_bonus"]
-
             if i >= total_units:
                 break
+            ally.accuracy += 1 + unit.synergies["discipline_bonus"]
 
 
 @on_turn_start("formation_break")
@@ -870,13 +875,13 @@ def cleave(ctx:CombatContext):
 @on_hit("dragon-slayer")
 def dragon_slayer_attack(ctx:CombatContext):
     _attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer")
-    if any(word in target.name.lower() for word in ["Dragon", "Glaurung"]):
+    if any(word in target.name.lower() for word in ["dragon", "glaurung"]):
         ctx.value *= 1+dragon_slayer_level/5
 
 @on_hit("defender:dragon-slayer")
 def dragon_slayer_defense(ctx:CombatContext):
     _attacker, target, dragon_slayer_level = setup_ability(ctx, "dragon-slayer", defender=True)
-    if any(word in target.name.lower() for word in ["Dragon", "Glaurung"]):
+    if any(word in target.name.lower() for word in ["dragon", "glaurung"]):
         ctx.value *= 1-dragon_slayer_level/5
 
 @on_attack("orc_hunter")

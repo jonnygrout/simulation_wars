@@ -17,7 +17,7 @@ from simwars.abilities.abilities import (
     apply_on_kill,
     apply_on_round_start,
 )
-from simwars.abilities.register import ON_ROUND_START, ON_TURN_START
+from simwars.abilities.register import ON_ROUND_START, ON_TURN_START, ON_ATTACK, ON_HIT, ON_KILL
 from simwars.combat.frontlines import compute_frontlines, assemble_fronts, fix_fronts
 from simwars.campaign.rewards import grant_battle_xp
 from random import uniform
@@ -103,24 +103,31 @@ def start_turn(
     else:
         attacker.stunned = False
 
-    for damage_set in [(attacker.burn_duration, attacker.burn_damage, "fire"), (attacker.poison_duration, attacker.poison_damage, "poison")]:
-        duration = damage_set[0]
-        cdamage = damage_set[1]
-        damage_type = damage_set[2]
+    for effect, damage_type in (
+    ("burn", "fire"),
+    ("poison", "poison"),):
+        duration_attr = f"{effect}_duration"
+        damage_attr = f"{effect}_damage"
+
+        duration = getattr(attacker, duration_attr)
+        base_damage = getattr(attacker, damage_attr)
+
         if duration > 0:
-            cdamage = max(attacker.abilities.get(f"resist_{damage_type}", 0), 0.3)
-            attacker.health -= damage(None, attacker, cdamage, damage_type)
+            resistance = attacker.abilities.get(f"resist_{damage_type}", 0)
+            actual_damage = base_damage * max(0, 1 - resistance)
+
+            attacker.health -= damage(None, attacker, actual_damage, damage_type)
+
+            setattr(attacker, duration_attr, max(duration - 1, 0))
+
             if attacker.health <= 0:
-                if attacker in ateam.units:
-                    ateam.units.remove(attacker)
-                if attacker in ateam.frontline:
-                    ateam.frontline.remove(attacker)
                 ateam.dead.add(attacker)
-            duration = max(duration - 1, 0)
-    if attacker.burn_duration == 0:
-        attacker.burn_damage = 0
-    if attacker.poison_duration == 0:
-        attacker.poison_damage = 0
+                ateam.units.discard(attacker)
+                ateam.frontline.discard(attacker)
+                return
+
+        if getattr(attacker, duration_attr) == 0:
+            setattr(attacker, damage_attr, 0)
 
     if any(ability for ability in attacker._abilities if ability in ON_TURN_START):
         ateam.dead, dteam.dead = apply_on_turn_start(
@@ -397,8 +404,8 @@ def melee_attack(
             break
 
         # Loading next attacks
-        unit_1.attack_readiness += unit_1.attack_ratio + unit_1.initiative
-        unit_2.attack_readiness += unit_2.attack_ratio + unit_2.initiative
+        unit_1.attack_readiness += unit_1.attack_ratio + unit_1.initiative if unit_1.attacked == 0 else unit_1.attack_ratio
+        unit_2.attack_readiness += unit_2.attack_ratio + unit_2.initiative if unit_2.attacked == 0 else unit_2.attack_ratio
 
         attack_order = [
             (unit_1, unit_2, team1, team2),
@@ -427,11 +434,28 @@ def ranged_team_attack(
         alive = [t for t in dteam.units if t.health > 0]
         if not alive:
             returning = True
+    
+              
     for attacker in arange:
         if battle.round_num % 3 != 1:
             continue
         start_turn(attacker, ateam, dteam, battle)
         attacker.reset_battle_round()
+
+    if battle.round_num % 3 == 1 and len(arange) > 100:
+        from collections import Counter
+        arange_groups = Counter(x.name for x in arange)
+        use_abilities = [*ON_ATTACK, *ON_HIT, *ON_KILL]
+        for name, number in arange_groups.items():
+            example = next(x for x in arange if x.name == name)
+            name_units = [x for x in arange if x.name == name]
+            if any(ability in use_abilities for ability in name_units[0].abilities):
+                continue
+            nm_attks = sum(x.attacks for x in name_units)
+
+    for attacker in arange:
+        if battle.round_num % 3 != 1:
+            continue
         if returning:
             continue
         for _ in range(round(attacker.attacks)):
@@ -450,20 +474,7 @@ def ranged_team_attack(
             if returning:
                 break
 
-            result = attack(
-                attacker,
-                target,
-                ateam,
-                dteam,
-                True,
-                battle,
-                ranged_size=len(arange),
-            )
-
-            #if target not in alive:
-                #input(f"{id(target)} {target.display_name} {target in alive} {target in dteam.units} {target.health}")
-
-            ateam.damages.append(result)
+            result = attack(attacker,target,ateam,dteam,True,battle,ranged_size=len(arange))
             if target.health <= 0:
                 if target not in alive:
                     print("HelP!!")

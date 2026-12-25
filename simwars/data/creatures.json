@@ -3763,15 +3763,37 @@
         "abilities": {
             "chain_attack": 2,
             "thorns": 1,
-            "shock-charge": 1,
-            "berserk": 1,
-            "headhunter": 1,
-            "hunter": 1,
+            "headhunter": 1.5,
+            "regenerate": 1,
+            "hunter": 1.5,
             "cripple": 1
         },
         "value": 2148,
         "accuracy": 7,
         "damage_type": "stab",
+        "speed": 1.2,
+        "final": true
+    },
+    "MagnifiedOne": {
+        "aainherits": "Cosmere",
+        "name": "Magnified One",
+        "power": 15,
+        "attacks": 2,
+        "armor": 18,
+        "health": 54,
+        "abilities": {
+            "chain_attack": 2,
+            "thorns": 3,
+            "shock-charge": 2,
+            "berserk": 2,
+            "regenerate": 1,
+            "cripple": 2,
+            "block": 1,
+            "cleave": 1
+        },
+        "value": 2148,
+        "accuracy": 7,
+        "damage_type": "smash",
         "speed": 1.2,
         "final": true
     },
