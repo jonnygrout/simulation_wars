@@ -356,9 +356,12 @@ def team_ui(
     def group_by_display_name(team_set, army_display=False):
         groups = {}
         for unit in team_set:
-            num = len([x for x in team_set if x.name == unit.name and abs(x.level-unit.level) < 4])
             name = unit.display_name
             if army_display:
+                num = sum(
+                    x.name == unit.name and abs(x.level - unit.level) < 4
+                    for x in team_set
+                )
                 name = ab_name(name, 1, num)
             groups.setdefault(name, []).append(unit)
         return groups
@@ -395,6 +398,17 @@ def team_ui(
             # SHOP VIEW (template data)
             # -------------------------
             if kind == "shop":
+                if title == "Santa":
+                    from rich.console import Console
+                    from textual_image.renderable import Image
+                    import time
+                    from simwars.paths import SOUND_DIR
+                    image = Image(
+                        SOUND_DIR / "pictures/SANTA.png",
+                        width=panel.size.width - 2)
+
+                    panel.write(image)
+
                 try:
                     m = Monster.from_dict(cre_dict[title], title, template_unit=True, player_controlled=0)
                 except KeyError:
@@ -656,16 +670,16 @@ def team_ui(
                     if "Bombadil" in tier2 and random.random() < 0.85:
                         tier2.remove("Bombadil")
                     # 0.03
-                    if random.random() < 0.1 and "Bombadil" not in tier2:
+                    if random.random() < 0.05 and "Bombadil" not in tier2:
                         tier2.append("Bombadil")
-                    # if (not any(x.key == "TomBombadil" for x in self.all_units)) and "StarWars" in tier2:
-                    #     tier2.remove("Cosmere")
-                    #     tier2.remove("StarWars")
-                    #     tier2.remove("Random")
-                    # else:
-                    #     tier2.append("Cosmere")
-                    #     tier2.append("StarWars")
-                    #     tier2.remove("Random")
+                    if (not any(x.key == "TomBombadil" for x in self.all_units)) and "StarWars" in tier2:
+                        tier2.remove("Cosmere")
+                        tier2.remove("StarWars")
+                        tier2.remove("Random")
+                    else:
+                        tier2.append("Cosmere")
+                        tier2.append("StarWars")
+                        tier2.append("Random")
                     for x in tier2:
                         tier_can_show = [w for w in cre_dict if cre_dict[w]["aainherits"] == x and (w not in forbidden_units and cre_dict[w]["aainherits"] not in forbidden_units)]
                         if only_affordable:

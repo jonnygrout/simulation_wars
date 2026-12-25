@@ -19,7 +19,7 @@
         "stat_changes_multiply": {
             "accuracy": 1.2
         },
-        "chance": 0.02,
+        "chance": 0.01,
         "value": 180
     },
     "the Lucky": {
@@ -31,7 +31,7 @@
             "dodge": 3.5,
             "disengage": 3.5
         },
-        "chance": 0.03,
+        "chance": 0.015,
         "value": 95
     },
     "the Grim": {
@@ -54,9 +54,10 @@
         },
         "abilities": {
             "crit": 3,
-            "charge": 1
+            "charge": 2,
+            "execute": 2
         },
-        "chance": 0.025,
+        "chance": 0.015,
         "value": 48
     },
     "the Thorned": {

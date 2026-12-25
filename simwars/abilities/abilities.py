@@ -437,15 +437,24 @@ def duelist_attack(ctx:CombatContext):
         add_ability_event(ctx, f"{attacker.display_name}'s skill at dueling comes to bear.")
 
 
+import heapq
+
 @on_hit("headhunter")
-def headhunter(ctx:CombatContext):
-    attacker, target, headhunter_level = setup_ability(ctx, "headhunter")
-    sorted_units = sorted(ctx.enemy_team, key=lambda u: u.level * 25 + u.value, reverse=True)
-    # top level% are elites
-    cutoff = max(1, round(int(len(sorted_units) * headhunter_level / 10)))
-    head = set(sorted_units[:cutoff])
-    if target in head:
-        ctx.value *= headhunter_level / 1.6 + attacker.synergies["priority_damage_bonus"] + attacker.synergies["master_duelist_bonus"]
+def headhunter(ctx: CombatContext):
+    attacker, target, level = setup_ability(ctx, "headhunter")
+
+    enemies = ctx.enemy_team
+    cutoff = max(1, round(len(enemies) * level / 10))
+    top_units = heapq.nlargest(
+        cutoff,
+        enemies,
+        key=lambda u: u.level * 25 + u.value)
+    if target in top_units:
+        ctx.value *= (
+            level / 1.6
+            + attacker.synergies["priority_damage_bonus"]
+            + attacker.synergies["master_duelist_bonus"]
+        )
 
 @on_hit("hunter")
 def hunter_hit(ctx:CombatContext):
@@ -611,21 +620,26 @@ def revenge(ctx:CombatContext):
 
 
 @on_hit("assassinate")
-def assassinate_attack(ctx:CombatContext):
-    attacker, target, assassinate_level = setup_ability(ctx, "assassinate")
-    if ctx.enemy_front:
-        front_max = max(ctx.enemy_front, key=lambda u: (u.value * 1.2) / (max(u.health, 0.1) * max(u.armor, 1) * 0.8))
-    else:
-        front_max = None
-    team_max = max(ctx.enemy_team, key=lambda u: (u.value * 1.2) / (max(u.health, 0.1) * max(u.armor, 1) * 0.8))
+def assassinate_attack(ctx: CombatContext):
+    attacker, target, level = setup_ability(ctx, "assassinate")
 
-    if target.value == front_max or target.value == team_max:
+    def priority(u):
+        return u.value / (max(u.health, 0.1) * max(u.armor, 1))
+    front_max = max(ctx.enemy_front, key=priority, default=None)
+    team_max = max(ctx.enemy_team, key=priority, default=None)
+    if target is front_max or target is team_max:
+        synergies = attacker.synergies
         ctx.value = round(
-            ctx.value * (1 + assassinate_level / 8 + attacker.synergies["assassination_mastery_bonus"] + attacker.synergies["priority_damage_bonus"]) + attacker.synergies["assassin_crit_bonus"],
-            1,
-        )
+            ctx.value * (
+                1 + level / 8
+                + synergies["assassination_mastery_bonus"]
+                + synergies["priority_damage_bonus"]
+            ) + synergies["assassin_crit_bonus"],1,)
         if ctx.value > target.health:
-            add_ability_event(ctx, f"{attacker.display_name} assassinated {target.display_name}, doing {ctx.value} damage.")
+            add_ability_event(
+                ctx,
+                f"{attacker.display_name} assassinated {target.display_name}, doing {ctx.value} damage."
+            )
             attacker.assassinated += 1
 
 
@@ -643,16 +657,37 @@ def double_strike(ctx:CombatContext):
     if random.random() < double_strike_level / 8 + unit.synergies["extra_attack_chance_bonus"] + unit.synergies["combo_attack_bonus"]:
         unit.attack_counter += 1 + round(double_strike_level / 7)
 
+import heapq
+
 @on_round_start("heal_army")
-def heal_army(ctx:CombatContext):
-    unit, heal_army_level = setup_ability(ctx, "heal_army", unit=ctx.unit)
-    total_units = round(heal_army_level*2 + unit.synergies["inspire_bonus"] + unit.synergies["master_warlord"]*4)
-    for i, x in enumerate(sorted(ctx.friendly_team, key=lambda u: (u.value / 500) * (1-(u.health/u.max_health)), reverse=True)):
-        if i >= total_units:
-            break
-        if x == unit:
-            break
-        x.health = min(x.max_health, round(x.health+max(heal_army_level*0.8+unit.synergies["healing_power_bonus"], 1)))
+def heal_army(ctx: CombatContext):
+    unit, level = setup_ability(ctx, "heal_army", unit=ctx.unit)
+    total_units = round(
+        level * 2
+        + unit.synergies["inspire_bonus"]
+        + unit.synergies["master_warlord"] * 4
+    )
+    if total_units <= 0:
+        return
+    team = list(ctx.friendly_team)
+    # Find the unit's position in the original ordering
+    unit_index = next((i for i, u in enumerate(team) if u == unit), len(team))
+    unit_score = unit.value * (unit.max_health - unit.health) / unit.max_health
+    ranked = []
+    for i, u in enumerate(team):
+        if i == unit_index:
+            continue
+        score = u.value * (u.max_health - u.health) / u.max_health
+        # Preserve the original sorting cutoff at the caster
+        if (score, -i) > (unit_score, -unit_index):
+            ranked.append((score, -i, u))
+
+    targets = heapq.nlargest(total_units, ranked)
+    heal_amount = round(max(
+        level * 0.8 + unit.synergies["healing_power_bonus"], 1
+    ))
+    for _, _, x in targets:
+        x.health = min(x.max_health, x.health + heal_amount)
 
 @on_round_start("heal_elite")
 def heal_elite(ctx:CombatContext):

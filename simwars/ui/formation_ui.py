@@ -29,10 +29,12 @@ def set_formations_ui(army=None, order=True, keep_formations=True):
         army = set()
 
     app = SimApp(army)
-    army = app.run()
+    narmy = app.run()
 
     flattened = set()
-
+    if not narmy:
+        input("Broken inside SimApp, formation_ui, line 36")
+        return army
     for x in army:
         if isinstance(x, set):
             flattened.update(x)

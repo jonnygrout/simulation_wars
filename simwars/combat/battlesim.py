@@ -46,6 +46,8 @@ class TeamState:
     ambushed: int = 0
     damages: list = field(default_factory=list)
     chasing: bool = False
+    dead_cashe:int = 0
+    heal_pri:list = None
 
     def __init__(self, units: set, frontline: set, dead: set, formation_bonus: int = 1, ambushed: int = 0):
         self.units = units
@@ -54,11 +56,19 @@ class TeamState:
         self.formation_bonus = formation_bonus
         self.ambushed = ambushed
         self.damages = []
+        self.heal_pri = []
         self.only_ranged = bool(not self.melee and self.ranged)
 
     @property
     def ranged(self):
         return any(unit.ranged for unit in self.units)
+
+    @property
+    def healing_priority(self):
+        if len(self.dead) != self.dead_cashe:
+            self.dead_cashe = len(self.dead)
+            self.heal_pri = sorted(self.units, key=lambda u: (u.value / 100) * (1-(u.health/max(1, u.max_health))), reverse=True)
+        return self.heal_pri
 
     @property
     def teamfn(self):

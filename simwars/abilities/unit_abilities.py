@@ -919,3 +919,59 @@ def ParshendiRegal_Forms(ctx: CombatContext):
         parshendi.form = next_form
 
         add_ability_event(ctx,f"{parshendi.display_name} switched to {next_form.capitalize()}-form.")
+
+@on_round_start("Santa_Ho_Ho_Ho")
+def Santa_Ho_Ho_Ho(ctx: CombatContext):
+    santa, Santa_Ho_Ho_Ho_level = setup_ability(ctx, "Santa_Ho_Ho_Ho", unit=ctx.unit)
+    count = 0
+    for unit in ctx.friendly_team:
+        if count >= Santa_Ho_Ho_Ho_level*3.5:
+            break
+        unit.power += random.uniform(1, max(Santa_Ho_Ho_Ho_level, 2))
+        if unit.health < unit.max_health:
+            unit.health += random.randint(1, 2)
+        if random.random() < Santa_Ho_Ho_Ho_level/5:
+            unit.add_ability("shock-charge", Santa_Ho_Ho_Ho_level*1.2, temporary=True)
+        if random.random() < Santa_Ho_Ho_Ho_level/3:
+            unit.add_ability("banner", Santa_Ho_Ho_Ho_level*1.2, temporary=True)
+        count += 1
+    add_ability_event(ctx, f"{santa.display_name} encuraged {round(Santa_Ho_Ho_Ho_level*3.5)} people looking forward to christmas.")
+
+@on_hit("Santa_Sleigh_Ride")
+def Santa_Sleigh_Ride(ctx:CombatContext):
+    santa, target, Santa_Sleigh_Ride_level = setup_ability(ctx, "Santa_Sleigh_Ride")
+    count = 0
+    cho = break_chokepoint(1.2, ctx)
+    forma = break_formation(0.7, target, ctx)
+    for unit in ctx.enemy_front:
+        if count >= Santa_Sleigh_Ride_level*3:
+            break
+        if unit.armor > unit.max_armor:
+            unit.armor -= 2
+            count += 1
+    if count or ctx.battle.chokepoint or forma:
+        santa_text = f"{santa.display_name}"
+        santa_text += " destroyed an enemy formations and" if forma else ""
+        santa_text += "broke the walls open and" if cho else ""
+        santa_text += f"destroyed {count} enemies shieldwalls."
+        add_ability_event(ctx,santa_text)
+
+@on_hit("defender:Santa_Naughty_List")
+def Santa_Naughty_List(ctx:CombatContext):
+    attacker, santa, Santa_Naughty_List_level = setup_ability(ctx, "Santa_Naughty_List", defender=True)
+    santa.targeted_list.append(attacker)
+    add_ability_event(ctx, f"{attacker.display_name} was added to {santa.display_name}'s naughty list.")
+
+@on_attack("Santa_Naughty_List")
+def Santa_Naughty_List(ctx:CombatContext):
+    santa, target, Santa_Naughty_List_level = setup_ability(ctx, "Santa_Naughty_List")
+    if target in santa.targeted_list:
+        ctx.value *= Santa_Naughty_List_level
+        add_ability_event(ctx, f"{target.display_name} was targeted by {santa.display_name}'s naughty list.")
+
+@on_hit("Santa_Naughty_List")
+def Santa_Naughty_List(ctx:CombatContext):
+    santa, target, Santa_Naughty_List_level = setup_ability(ctx, "Santa_Naughty_List")
+    if target in santa.targeted_list:
+        ctx.value *= 1+Santa_Naughty_List_level/3
+        add_ability_event(ctx, f"{target.display_name} was smashed via {santa.display_name}'s naughty list.")

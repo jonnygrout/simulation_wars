@@ -10,4 +10,4 @@ while True:
     if tot_money:
         break
 
-battlesetup(set(), tot_money, set(), tot_money, narration=True, extended_stats=True, titles=True, audio_level=1)
+battlesetup(set(), tot_money, set(), tot_money, narration=True, extended_stats=True, titles=True, audio_level=0)

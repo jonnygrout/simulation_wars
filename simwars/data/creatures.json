@@ -3697,9 +3697,6 @@
         },
         "value": 9750,
         "accuracy": 12,
-        "tags": [
-            "Kelsier"
-        ],
         "final": true
     },
     "Shardbearer": {
@@ -3807,8 +3804,8 @@
         "armor": 10,
         "health": 8,
         "smart": -84,
-        "value": 250,
-        "accuracy": -2,
+        "value": 300,
+        "accuracy": -1,
         "range": 5,
         "damage_type": "radiant",
         "final": true,
@@ -3828,13 +3825,15 @@
             "charge": 5,
             "disengage": 5,
             "dodge": 2,
+            "shock-charge": 4,
             "warcry": 2,
             "dread": 1,
+            "heal_army": 5,
             "explode": 5,
             "splash": 1,
             "cleave": 2
         },
-        "value": 707,
+        "value": 10329,
         "final": true
     }
 }

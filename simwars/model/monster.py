@@ -33,7 +33,7 @@ ITEM_PREFIXES = {
 }
 item_list = list(ITEM_PREFIXES)
 
-def apply_titles(unit, title_dict, chance_multiplier=0.5, all_abilities=None, specific_add=None):
+def apply_titles(unit, title_dict, chance_multiplier=0.3, all_abilities=None, specific_add=None):
     """Randomly apply titles and their effects to a unit.
 
     Args:
@@ -345,6 +345,8 @@ class Monster:
     assassinated: int = 0
     battle_start_health: int = 0
     his_stats: defaultdict = field(default_factory=int)
+    targeted_list: list = None
+    _abilities_cache = None
 
 
     # derived stats
@@ -358,6 +360,7 @@ class Monster:
 
 
     def __post_init__(self):
+        self.targeted_list = []
         if not self.template_unit:
             self.health = round(random.uniform(self.health*0.9, self.health*1.1))
         if self.player_controlled >= 1:
@@ -444,24 +447,19 @@ class Monster:
         )
 
 
-# Ability section
+    # Ability section
     @property
     def abilities(self):
-        merged = defaultdict(float)
+        if self._abilities_cache is None:
+            merged = self.base_abilities.copy()
 
-        # base abilities
-        for k, v in self.base_abilities.items():
-            merged[k] += v
+            for source in (self.temp_abilities, self.unique_abilities):
+                for k, v in source.items():
+                    merged[k] = merged.get(k, 0) + v
 
-        # temporary abilities
-        for k, v in self.temp_abilities.items():
-            merged[k] += v
+            self._abilities_cache = merged
 
-        # unique abilities
-        for k, v in self.unique_abilities.items():
-            merged[k] += v
-
-        return dict(merged)
+        return self._abilities_cache
 
     @abilities.setter
     def abilities(self, value):
@@ -481,10 +479,11 @@ class Monster:
                 else:
                     target[name] = round(target[name], 1)
         self._abilities = self.abilities
+        self._abilities_cache = None
 
 
-
-        self._refresh_post_ability_change()
+        if not temporary:
+            self._refresh_post_ability_change()
 
     def _refresh_post_ability_change(self):
         self.synergies = get_synergy_bonus(self)
@@ -679,7 +678,8 @@ class Monster:
             "item": self.item,
             "_abilities":{},
             "level_value": self.level_value,
-            "id": self.id
+            "id": self.id,
+            "form": self.form
         }
 
 # Other section
