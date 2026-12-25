@@ -670,13 +670,13 @@ def team_ui(
                     if "Bombadil" in tier2 and random.random() < 0.85:
                         tier2.remove("Bombadil")
                     # 0.03
-                    if random.random() < 0.05 and "Bombadil" not in tier2:
+                    if random.random() < 0.2 and "Bombadil" not in tier2:
                         tier2.append("Bombadil")
                     if (not any(x.key == "TomBombadil" for x in self.all_units)) and "StarWars" in tier2:
                         tier2.remove("Cosmere")
                         tier2.remove("StarWars")
                         tier2.remove("Random")
-                    else:
+                    elif any(x.key == "TomBombadil" for x in self.all_units):
                         tier2.append("Cosmere")
                         tier2.append("StarWars")
                         tier2.append("Random")

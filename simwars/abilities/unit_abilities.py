@@ -975,3 +975,50 @@ def Santa_Naughty_List(ctx:CombatContext):
     if target in santa.targeted_list:
         ctx.value *= 1+Santa_Naughty_List_level/3
         add_ability_event(ctx, f"{target.display_name} was smashed via {santa.display_name}'s naughty list.")
+
+@on_turn_start("HuskedOne_Husk_Ejection")
+def HuskedOne_Husk_Ejection(ctx: CombatContext):
+    husk, level = setup_ability(ctx, "HuskedOne_Husk_Ejection", unit=ctx.unit)
+    if not hasattr(husk, "total_shifts"):
+        husk.total_shifts = 0
+    if husk.total_shifts >= level*1.2:
+        return
+    husk.next_shift += 1
+    shift_time = 3 if husk.form == "ribbon" else 10
+    next_form = "ribbon" if husk.form == "husk" else "husk"
+    if husk.next_shift % shift_time == 0:
+        if husk.form == "ribbon" and next_form == "husk":
+            husk.accuracy += 5
+            husk.power += husk.max_power*0.9
+            husk.armor += 3
+            for x in ["stab", "smash", "slash"]:
+                husk.resist.remove(x)
+
+        if husk.form == "husk" and next_form == "ribbon":
+            husk.accuracy -= 5
+            husk.power -= husk.max_power*0.9
+            husk.total_shifts += 1
+            husk.armor += 3
+            husk.resist.extend(["stab", "smash", "slash"])
+
+        husk.form = next_form
+        husk.next_shift = 0
+
+@on_hit("defender:HuskedOne_Husk_Ejection")
+def HuskedOne_Husk_Ejection(ctx:CombatContext):
+    attacker, husk, level = setup_ability(ctx, "HuskedOne_Husk_Ejection", defender=True)
+    if ctx.value < husk.health and husk.form == "husk":
+        return
+    if not hasattr(husk, "total_shifts"):
+        husk.total_shifts = 0
+    if husk.total_shifts >= level*1.2:
+        return
+
+    ctx.value -= 5
+    husk.accuracy -= 5
+    husk.power -= husk.max_power*0.9
+    husk.total_shifts += 1
+    husk.resist.extend(["stab", "smash", "slash"])
+
+    husk.form = "ribbon"
+    husk.next_shift = 0

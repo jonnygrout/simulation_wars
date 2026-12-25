@@ -223,6 +223,33 @@ def merchant(team):
 
 
 
+def fire_units(team):
+    print("You now have the chance fire some of your units.")
+    options = {x.name for x in team.units}
+    while True:
+        cre = input("Which group would you fire some of? " \
+        f"Choices: {options}" \
+        " Choose one, you can select others later: ")
+        if cre in ["none", ""]:
+            break
+        amount = input(f"How many of these units would you like to fire (max:{len(x for x in team.units if x.name == cre)})? ")
+        try:
+            amount = int(amount)
+            amount = min(amount, len(x for x in team.units if x.name == cre))
+        except ValueError:
+            amount = 0
+            continue
+        units = [x for x in team.units if x.name == cre]
+        if units == []:
+            print("You did not enter a valid unit. Try again.")
+            continue
+        power_list = sorted(team.units, key=lambda x: x.level_value)
+        fired_units = power_list[:amount]
+        print(f"You fired {amount} {cre}s")
+        team.units.difference_update(power_list)
+
+
+
 def training(team):
     """
     Spend gold to grant XP.

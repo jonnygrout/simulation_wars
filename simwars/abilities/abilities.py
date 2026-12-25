@@ -445,10 +445,7 @@ def headhunter(ctx: CombatContext):
 
     enemies = ctx.enemy_team
     cutoff = max(1, round(len(enemies) * level / 10))
-    top_units = heapq.nlargest(
-        cutoff,
-        enemies,
-        key=lambda u: u.level * 25 + u.value)
+    top_units = ctx.tar_team.power_sorted[:cutoff]
     if target in top_units:
         ctx.value *= (
             level / 1.6
@@ -739,7 +736,8 @@ def warcry(ctx:CombatContext):
             x.attack_counter += 1 + unit.synergies["frontline_buff_bonus"]
             if warcry_level >= 2:
                 x.stunned_duration = max(x.stunned_duration - (1+unit.synergies["inspire_bonus"]), 0)
-        add_ability_event(ctx, f"{unit.display_name} let out an inspiring battle cry to {i} of his allies.")
+            
+        add_ability_event(ctx, f"{unit.display_name} let out an inspiring battle cry to his allies.")
 
 @on_turn_start("inspire")
 def inspire(ctx:CombatContext):

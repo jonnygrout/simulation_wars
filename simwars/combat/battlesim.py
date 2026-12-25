@@ -58,6 +58,7 @@ class TeamState:
         self.damages = []
         self.heal_pri = []
         self.only_ranged = bool(not self.melee and self.ranged)
+        self.power_sorted = sorted(self.units,key=lambda u: u.level_value, reverse=True)
 
     @property
     def ranged(self):

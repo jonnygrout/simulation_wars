@@ -167,25 +167,19 @@ for title, data in titles.items():
     else:
         title_short[" "+title] = " "+data.get("short", "(__)")
 
-def make_stat_block(default= float):
-    dictionary = {
-        "block": defaultdict(default),
-        "formation": defaultdict(default),
-        "item": defaultdict(default),
-        "location": defaultdict(default),
-        "terrain": defaultdict(default),
-    }
-    for x in item_list:
-        dictionary[x] = defaultdict(default)
-    return dictionary
+STAT_KEYS = ("block", "formation", "item", "location", "terrain", *item_list)
 
-def give_titles(unit, chance_multiplier=1):
+def make_stat_block(default=float):
+    return {key: defaultdict(default) for key in STAT_KEYS}
+
+
+def give_titles(unit, chance_multiplier=0.7):
     if unit.key in HEROES_SHORT:
-        chance_multiplier *= 1.15
+        chance_multiplier *= 1.2
     if unit.value > 5000:
         chance_multiplier *= 1.1
     if unit.value > 50000:
-        chance_multiplier *= 1.1
+        chance_multiplier *= 1.2
     apply_titles(unit, titles, chance_multiplier)
 
 def inherit(creature: str, data: dict[str, dict]) -> dict:
@@ -212,45 +206,45 @@ def inherit(creature: str, data: dict[str, dict]) -> dict:
     return cre
 
 def tagger(unit):
-        for tag, units in tags.items():
-            if unit.id in units:
-                if "heavy" in tag:
-                    unit.tags.add("heavy")
-                if "light" in tag:
-                    unit.tags.add("light")
-                if "medium" in tag:
-                    unit.tags.add("medium")
-                unit.tags.add(tag)
-        name = unit.base_name.lower()
-        if any(word in name for word in SPEARMAN):
-            unit.tags.add("spearman")
-        if any(word in name for word in SWORDSMAN):
-            unit.tags.add("swordsman")
-        if any(word in name for word in AXEMAN):
-            unit.tags.add("axeman")
-        if any(word in name for word in PIKEMAN):
-            unit.tags.add("pikeman")
-        if any(word in name for word in CROSSBOWMAN):
-            unit.tags.add("crossbowman")
-        elif any(word in name for word in ARCHER):
-            unit.tags.add("archer")
-        if any(word in name for word in CAVALRY):
-            if unit.ranged:
-                unit.tags.add("ranged cavalry")
-            else:
-                unit.tags.add("charge cavalry")
-        if any(word in name for word in SHIELD):
-            unit.tags.add("shieldbearer")
-        if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"] or "mumakil" in name:
-            unit.tags.add("beast")
-        if any(unit._abilities.get(y, 0) >= 1 for y in unit._abilities if y in commanding_abilities) or "captain" in name:
-            unit.tags.add("commander")
-        if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits, "Monster")]["value"]*1.85) and unit.value > 120:
-            unit.tags.add("elite")
-        if unit.is_hero or unit.base_name in HEROES_SHORT:
-            unit.tags.add("hero")
-        if any(word in name for word in SIEGE):
-            unit.tags.add("siege")
+    for tag, units in tags.items():
+        if unit.id in units:
+            if "heavy" in tag:
+                unit.tags.add("heavy")
+            if "light" in tag:
+                unit.tags.add("light")
+            if "medium" in tag:
+                unit.tags.add("medium")
+            unit.tags.add(tag)
+    name = unit.base_name.lower()
+    if any(word in name for word in SPEARMAN):
+        unit.tags.add("spearman")
+    if any(word in name for word in SWORDSMAN):
+        unit.tags.add("swordsman")
+    if any(word in name for word in AXEMAN):
+        unit.tags.add("axeman")
+    if any(word in name for word in PIKEMAN):
+        unit.tags.add("pikeman")
+    if any(word in name for word in CROSSBOWMAN):
+        unit.tags.add("crossbowman")
+    elif any(word in name for word in ARCHER):
+        unit.tags.add("archer")
+    if any(word in name for word in CAVALRY):
+        if unit.ranged:
+            unit.tags.add("ranged cavalry")
+        else:
+            unit.tags.add("charge cavalry")
+    if any(word in name for word in SHIELD):
+        unit.tags.add("shieldbearer")
+    if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"] or "mumakil" in name:
+        unit.tags.add("beast")
+    if any(unit._abilities.get(y, 0) >= 1 for y in unit._abilities if y in commanding_abilities) or "captain" in name:
+        unit.tags.add("commander")
+    if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits, "Monster")]["value"]*1.85) and unit.value > 120:
+        unit.tags.add("elite")
+    if unit.is_hero or unit.base_name in HEROES_SHORT:
+        unit.tags.add("hero")
+    if any(word in name for word in SIEGE):
+        unit.tags.add("siege")
 
 def remove_accents(text):
     normalized = unicodedata.normalize("NFKD", text)
@@ -355,6 +349,7 @@ class Monster:
     max_accuracy: float = field(init=False)
     max_power: float = field(init=False)
     max_attacks: float = field(init=False)
+    
 
     synergies: dict = field(init=False)
 
@@ -530,6 +525,7 @@ class Monster:
         self.battle_damage = 0
         self.rounds_on_front = 0
         self.towards_ranged = 0
+        self.next_shift = 0
         self.initiative = 0
         self.battle_start_health = 0
         if complete:
@@ -625,7 +621,7 @@ class Monster:
             kills=data["kills"],
             resist=data["resist"].copy(),
             weak_to=data["weak_to"].copy(),
-            xp=data["xp"],
+            xp=0,
             level=data["level"],
             attacked=False,
             base_abilities=data["abilities"].copy(),

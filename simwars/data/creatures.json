@@ -3713,10 +3713,11 @@
             "shock-charge": 2,
             "formation_break": 2,
             "deflect": 3,
+            "cripple": 2,
             "charge": 3,
             "cleave": 3
         },
-        "value": 7029,
+        "value": 7744,
         "accuracy": 11,
         "final": true
     },
@@ -3748,6 +3749,29 @@
         "value": 1456,
         "accuracy": 6,
         "damage_type": "slash",
+        "speed": 1.2,
+        "final": true
+    },
+    "HuskedOne": {
+        "aainherits": "Cosmere",
+        "name": "Husked One",
+        "form": "husk",
+        "power": 13,
+        "attacks": 2,
+        "armor": 15,
+        "health": 44,
+        "abilities": {
+            "chain_attack": 2,
+            "thorns": 1,
+            "shock-charge": 1,
+            "berserk": 1,
+            "headhunter": 1,
+            "hunter": 1,
+            "cripple": 1
+        },
+        "value": 2148,
+        "accuracy": 7,
+        "damage_type": "stab",
         "speed": 1.2,
         "final": true
     },
@@ -3834,6 +3858,30 @@
             "cleave": 2
         },
         "value": 10329,
+        "final": true
+    },
+    "Blackthorn": {
+        "aainherits": "Cosmere",
+        "name": "Dalinar Blackthron",
+        "power": 25,
+        "attacks": 3,
+        "armor": 18,
+        "health": 60,
+        "abilities": {
+            "berserk": 3,
+            "thorns": 2,
+            "fear": 2,
+            "unyielding": 2,
+            "cripple": 3,
+            "crit": 2,
+            "disengage": 1,
+            "shock-charge": 3,
+            "charge": 2,
+            "formation_break": 4,
+            "cleave": 4
+        },
+        "value": 38677,
+        "accuracy": 12,
         "final": true
     }
 }
