@@ -984,13 +984,14 @@ def HuskedOne_Husk_Ejection(ctx: CombatContext):
     if husk.total_shifts >= level*1.2:
         return
     husk.next_shift += 1
-    shift_time = 3 if husk.form == "ribbon" else 10
+    shift_time = 3 if husk.form == "ribbon" else 12
     next_form = "ribbon" if husk.form == "husk" else "husk"
     if husk.next_shift % shift_time == 0:
         if husk.form == "ribbon" and next_form == "husk":
             husk.accuracy += 5
             husk.power += husk.max_power*0.9
-            husk.armor += 3
+            husk.armor -= 4
+            husk.health = min(husk.max_health * (0.75+level*0.05), husk.max_health)
             for x in ["stab", "smash", "slash"]:
                 husk.resist.remove(x)
 
@@ -998,8 +999,10 @@ def HuskedOne_Husk_Ejection(ctx: CombatContext):
             husk.accuracy -= 5
             husk.power -= husk.max_power*0.9
             husk.total_shifts += 1
-            husk.armor += 3
+            husk.armor += 4
             husk.resist.extend(["stab", "smash", "slash"])
+            ctx.friendly_front.discard(husk)
+            husk.front_first -= 3
 
         husk.form = next_form
         husk.next_shift = 0
@@ -1014,11 +1017,86 @@ def HuskedOne_Husk_Ejection(ctx:CombatContext):
     if husk.total_shifts >= level*1.2:
         return
 
-    ctx.value -= 5
+    ctx.value = max(ctx.value-(5+level), 0)
     husk.accuracy -= 5
     husk.power -= husk.max_power*0.9
     husk.total_shifts += 1
+    husk.armor += 4
     husk.resist.extend(["stab", "smash", "slash"])
+    ctx.friendly_front.discard(husk)
+    husk.front_first -= 3
 
     husk.form = "ribbon"
     husk.next_shift = 0
+
+@on_kill("Szeth_Nightblood")
+def Szeth_Nightblood(ctx:CombatContext):
+    szeth, target, Szeth_nightblood_level = setup_ability(ctx, "Szeth_Nightblood")
+    szeth.stormlight += 1.2 if target.level_value < 1000 else 2.5 if target.level_value < 8000 else 4
+    szeth.power += Szeth_nightblood_level/20
+    szeth.accuracy += Szeth_nightblood_level/30
+    if random.random() < Szeth_nightblood_level/12:
+        szeth.add_ability("execute", 1, True, True)
+    add_ability_event(ctx, f"{szeth.display_name} gained power from Nightblood.")
+
+@on_hit("Szeth_Nightblood")
+def Szeth_Nightblood(ctx:CombatContext):
+    szeth, target, Szeth_nightblood_level = setup_ability(ctx, "Szeth_Nightblood")
+    if not hasattr(szeth, "stormlight"):
+        szeth.stormlight = 10
+    mul = 1 if szeth.stormlight > 3 else 0.9
+    ctx.value *= (random.uniform(1.3, 2.8)+Szeth_nightblood_level*0.05)*mul
+    szeth.stormlight = szeth.stormlight-(1.8*mul)
+
+@on_turn_start("Szeth_Stormlight")
+def Szeth_Stormlight(ctx:CombatContext):
+    szeth, level = setup_ability(ctx, "Szeth_Stormlight", unit=ctx.unit)
+    if not hasattr(szeth, "stormlight"):
+        szeth.stormlight = 10
+    szeth.stormlight += 0.2+level*0.05
+    if szeth.stormlight <= 3:
+        szeth.add_ability("dodge", -1, True)
+        if random.random() - level*0.1 > 0.6:
+            szeth.attacks = max(szeth.attacks - 1, 2)
+        szeth.power -= 1
+        szeth.accuracy -= 0.5
+        add_ability_event(ctx, f"{szeth.display_name} suffered from Nightblood stealing stormlight.")
+    if szeth.stormlight < 0:
+        szeth.attacks = max(szeth.attacks - 1, 2)
+        damage_unit(None, szeth, max(10-level, 0), ctx, False)
+        szeth.health -= max(10-level, 0)
+
+@on_round_start("Szeth_Stormlight")
+def Szeth_Stormlight(ctx:CombatContext):
+    szeth, level = setup_ability(ctx, "Szeth_Stormlight", unit=ctx.unit)
+    if not hasattr(szeth, "stormlight"):
+        szeth.stormlight = 10
+    szeth.stormlight += 0.25+level*0.05
+
+def lashing_fling(ctx:CombatContext, szeth, victim, level):
+    victim.flying_duration = level*1.2 if szeth.stormlight > 5 else level*0.7
+    victim.flying_damage = 5+level*2
+    victim.attacked = True
+    victim.attack_counter = 0
+    ctx.enemy_front.discard(victim)
+    victim.front_first -= 3
+    victim.stunned_duration += round(level*0.3)
+    szeth.stormlight -= 1
+
+@on_turn_start("Szeth_Lashings")
+def Szeth_Lashings(ctx:CombatContext):
+    szeth, level = setup_ability(ctx, "Szeth_Lashings", unit=ctx.unit)
+    if szeth.stormlight > 6:
+        if ctx.round % max(5 - round(level / 2), 2):
+            return
+        if not ctx.enemy_team:
+            return
+        victim = random.choice(list(ctx.enemy_team))
+        lashing_fling(ctx, szeth, victim, level)
+
+@on_hit("defender:Szeth_Lashings")
+def Szeth_Lashings(ctx:CombatContext):
+    attacker, szeth, level = setup_ability(ctx, "Szeth_Lashings", defender=True)
+    if szeth.stormlight >= 4:
+        ctx.value *= 0.3
+        lashing_fling(ctx, szeth, attacker, level)

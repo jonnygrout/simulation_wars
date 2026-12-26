@@ -80,11 +80,12 @@ def damage_unit(attacker, target, damage, ctx, trigger_kill_abilities=True, on_h
                     in_ability=True,
                     is_cleave=ctx.is_cleave
                 )
-    attacker.battle_damage += max(min(target.health, damage), 0)
+    if attacker:
+        attacker.battle_damage += max(min(target.health, damage), 0)
     target.health -= damage
     if target.health <= 0:
         attacker.kills += 1
-        if target.level_value > 2500:
+        if target.level_value > 2500 and attacker:
             attacker.his_stats["imp_kil"].append(target.display_name)
         if targeting_attackers:
             team_stuff = (ctx.friendly_dead, ctx.friendly_front, ctx.friendly_team)
@@ -125,7 +126,7 @@ def setup_ability(ctx, ability, unit=False, defender=False):
     return attacker, target, level
 
 
-def ability_runner(attacker, ctx, dict, defender=False, unit=False):
+def ability_runner(attacker, ctx, dict, defender=False):
     for ability in attacker.abilities:
         func = dict.get(ability) if not defender else dict.get(f"defender:{ability}")
         attacker.his_stats["abi_trg_rnd"].append(ability)
@@ -236,7 +237,7 @@ def apply_on_turn_start(unit, atk_team, tar_team, battle):
         unit=unit,
     )
 
-    ability_runner(unit, ctx, ON_TURN_START, unit=True)
+    ability_runner(unit, ctx, ON_TURN_START)
     unit.has_attacked = 0
 
     return ctx.friendly_dead, ctx.enemy_dead
@@ -255,7 +256,7 @@ def apply_on_round_start(unit, atk_team, tar_team, battle):
         unit=unit,
     )
 
-    ability_runner(unit, ctx, ON_ROUND_START, unit=True)
+    ability_runner(unit, ctx, ON_ROUND_START)
     return None
 
 def apply_on_kill(
@@ -726,6 +727,15 @@ def disengage(ctx:CombatContext):
         ctx.friendly_front.remove(unit)
         unit.front_first = 0
         add_ability_event(ctx, f"{unit.display_name} was wounded, but retreated to the back lines.")
+
+
+@on_kill("hit_n_run")
+def hit_n_run(ctx:CombatContext):
+    unit, target, hit_n_run_level = setup_ability(ctx, "hit_n_run", unit=ctx.unit)
+    if (len(ctx.friendly_team) > 11 - hit_n_run_level) and random.random() < hit_n_run_level/10:
+        ctx.friendly_front.discard(unit)
+        unit.front_first = max(unit.front_first-1, 0)
+        add_ability_event(ctx, f"{unit.display_name} wizzed to the back lines.")
 
 
 @on_turn_start("warcry")

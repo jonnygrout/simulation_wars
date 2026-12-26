@@ -82,7 +82,7 @@ class AbilityPickerScreen(ModalScreen[list[str]]):
                     yield Label("Abilities with Most Synergies", classes="tier2")
                     yield RichLog(id="most_synergies", auto_scroll=False)
 
-        yield Checkbox("Make default", id="default")
+        yield Checkbox("Make default", value=True, id="default")
 
         with Horizontal(id="buttons"):
             yield Button("Confirm", variant="success", id="confirm")

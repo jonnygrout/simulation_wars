@@ -1293,7 +1293,7 @@
             "fear": 1,
             "shieldwall": 1
         },
-        "value": 407,
+        "value": 417,
         "damage_type": "smash",
         "final": true,
         "tags": [
@@ -1317,7 +1317,7 @@
             "shieldwall": 1,
             "disengage": 1
         },
-        "value": 178,
+        "value": 188,
         "tags": [
             "support"
         ],
@@ -3730,6 +3730,7 @@
         "value": 220,
         "accuracy": 5,
         "form": "war",
+        "tags": ["singers"],
         "final": true
     },
     "ParshendiRegal": {
@@ -3750,51 +3751,52 @@
         "accuracy": 6,
         "damage_type": "slash",
         "speed": 1.2,
+        "tags": ["regal"],
         "final": true
     },
     "HuskedOne": {
         "aainherits": "Cosmere",
         "name": "Husked One",
         "form": "husk",
-        "power": 13,
+        "power": 10,
         "attacks": 2,
-        "armor": 15,
-        "health": 44,
+        "armor": 14,
+        "health": 29,
         "abilities": {
             "chain_attack": 2,
             "thorns": 1,
             "headhunter": 1.5,
-            "regenerate": 1,
-            "hunter": 1.5,
+            "regenerate": 1.2,
+            "hunter": 0.5,
             "cripple": 1
         },
-        "value": 2148,
+        "value": 1400,
         "accuracy": 7,
         "damage_type": "stab",
         "speed": 1.2,
+        "tags": ["fused"],
         "final": true
     },
     "MagnifiedOne": {
         "aainherits": "Cosmere",
         "name": "Magnified One",
-        "power": 15,
+        "power": 12,
         "attacks": 2,
-        "armor": 18,
-        "health": 54,
+        "armor": 17,
+        "health": 22,
         "abilities": {
             "chain_attack": 2,
-            "thorns": 3,
-            "shock-charge": 2,
-            "berserk": 2,
-            "regenerate": 1,
-            "cripple": 2,
-            "block": 1,
+            "thorns": 2,
+            "shock-charge": 1,
+            "berserk": 1,
+            "regenerate": 1.2,
             "cleave": 1
         },
-        "value": 2148,
+        "value": 1300,
         "accuracy": 7,
         "damage_type": "smash",
         "speed": 1.2,
+        "tags": ["fused"],
         "final": true
     },
     "Chewbaca": {
@@ -3902,8 +3904,38 @@
             "formation_break": 4,
             "cleave": 4
         },
-        "value": 38677,
+        "value": 40859,
         "accuracy": 12,
+        "final": true
+    },
+    "Szeth": {
+        "aainherits": "Cosmere",
+        "name": "Szeth Truthless of Shinovar",
+        "power": 23,
+        "attacks": 5,
+        "armor": 13,
+        "health": 30,
+        "speed": 1.5,
+        "abilities": {
+            "focus": 3,
+            "double_strike": 3,
+            "disengage": 1,
+            "hit_n_run": 1,
+            "formation_break": 2,
+            "fear": 2,
+            "regenerate": 2,
+            "dread": 1,
+            "assassinate": 5,
+            "headhunter": 4,
+            "cleave": 2,
+            "cripple": 3,
+            "splash": 1,
+            "shock-charge": 2,
+            "chain_attack": 2,
+            "dodge": 4
+        },
+        "value": 66226,
+        "accuracy": 15,
         "final": true
     }
 }

@@ -279,7 +279,7 @@ def level_crowd_control_melee(unit, print_t):
 
 def level_tough_melee(unit, print_t):
     # Focuses on armor and health
-    unit.max_health += min(max(round(unit.max_health * 0.11, 1), 2), 4)
+    unit.max_health += min(max(round(unit.max_health * 0.11, 1), 2), 3)
     unit.health = unit.max_health
 
     unit.power += min(max(round(unit.power * 0.035, 1), 1), 1)

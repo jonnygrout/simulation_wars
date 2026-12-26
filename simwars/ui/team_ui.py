@@ -624,12 +624,17 @@ def team_ui(
                 if stat in ["value", "offensive", "defensive", "xp"]:
                     continue
                 panel.write(make_stat_bar(stat.capitalize(), avg(stat), scolor, end_append=differance(avg(stat), reg_dict[stat])))
-
-            panel.write(f"""{checker(units[0].weak_to, "Weak To")} {checker(units[0].resist, "Resistant To")}
-{checker(units[0].ranged, "Ranged", colord)} {checker(units[0].range, "Range", colord)} {checker(units[0].form, "Form", colord)}
-{Text("\nItems: "+", ".join(sorted({x.item for x in units if x.item})), style=colord) if any(x.item for x in units if x.item) else ""}
-{Text("Avg ", style=colord) if count > 1 else ""}{Text(str("Kills: " + str(avg("kills"))), style=colord)}
-{Text("Avg ", style=colord) if count > 1 else ""}{Text(str("Level: "+ str(avg("level"))), style=colord)}""")
+            examp_unit = units[0]
+            checker_dict = {"Weak To": examp_unit.weak_to, "Resistant To": examp_unit.resist, "Ranged": examp_unit.ranged, "Range": examp_unit.range, "Form": examp_unit.form}
+            for name, stats in checker_dict.items():
+                if stats:
+                    panel.write(checker(stats, name, colord))
+            if any(x.item for x in units if x.item):
+                panel.write(Text("\nItems: "+", ".join(sorted({x.item for x in units if x.item})), style=colord))
+            panel.write(Text(str(f"{"Avg " if count > 1 else ""}Kills: " + str(avg("kills"))), style=colord))
+            panel.write(Text(str(f"{"Avg " if count > 1 else ""}Level: " + str(avg("level"))), style=colord))
+            if hasattr(examp_unit, "stormlight"):
+                panel.write(f"Stormlight: {round(sum(u.stormlight for u in units)/len(units), 1)}")
             panel.write(make_stat_bar("XP", avg("xp"), "#627DF6", maximum = avg("xp_to_next")))
             if any(m.abilities for m in units):
                 panel.write(Text("\nAbilities:", style=colord))
@@ -667,16 +672,16 @@ def team_ui(
                 with Vertical(id="left_panel"):
                     Troops = Tree("Troops", id="Troops")
                     nation_race = []
-                    if "Bombadil" in tier2 and random.random() < 0.85:
+                    if "Bombadil" in tier2 and random.random() < 0.9:
                         tier2.remove("Bombadil")
                     # 0.03
                     if random.random() < 0.2 and "Bombadil" not in tier2:
                         tier2.append("Bombadil")
-                    if (not any(x.key == "TomBombadil" for x in self.all_units)) and "StarWars" in tier2:
-                        tier2.remove("Cosmere")
-                        tier2.remove("StarWars")
-                        tier2.remove("Random")
-                    elif any(x.key == "TomBombadil" for x in self.all_units):
+                    # if (not any(x.key == "TomBombadil" for x in self.all_units)) and "StarWars" in tier2:
+                    #     tier2.remove("Cosmere")
+                    #     tier2.remove("StarWars")
+                    #     tier2.remove("Random")
+                    elif any(x.key == "TomBombadil" for x in self.all_units) and "StarWars" not in tier2:
                         tier2.append("Cosmere")
                         tier2.append("StarWars")
                         tier2.append("Random")

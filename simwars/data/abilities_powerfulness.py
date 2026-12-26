@@ -81,6 +81,7 @@ ability_categories = {
         "unyielding",
         "fear",
         "disengage",
+        "hit_n_run",
         "focus",
     ],
 

@@ -151,7 +151,7 @@ def solve_unit_value(unit_a, unit_b, base_n, baseline_value, full_base, full_tes
     low = max(round((base_n * a_val) / max(b_val, 1) / 4), 1)
     high = max(
         10,
-        round((base_n * a_val) / max(b_val, 1) * 3),
+        round((base_n * a_val) / max(b_val, 1) * 5),
     )
 
     best = high

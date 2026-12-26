@@ -201,7 +201,7 @@ def calculate_level_value(base_value, level):
 
     return value
 
-_use, creature_level_values = test_level_type(tough, range(1, 21), number_tested=15, end_print_unit=True, number_iterations=2)
+_use, creature_level_values = test_level_type(tough, range(1, 6), number_tested=10, end_print_unit=True, number_iterations=1, incremental_print=True)
 # all_perc_off = []
 # for creature, values in creature_level_values.items():
 #     perc_off_total = []

@@ -414,6 +414,7 @@ tier2_descriptions =  {
 }
 
 HEROES_LONG = [
+    "Szeth Truthless of Shinovar",
     "Santa Clause",
     "Yoda",
     "Kelsier Survivor of Hathsin",
@@ -458,6 +459,7 @@ HEROES_LONG = [
 ]
 
 HEROES_SHORT = [
+    "Szeth",
     "Santa",
     "Yoda",
     "Kelsier",

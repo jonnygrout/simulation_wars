@@ -129,6 +129,22 @@ def start_turn(
         if getattr(attacker, duration_attr) == 0:
             setattr(attacker, damage_attr, 0)
 
+    if attacker.flying_duration:
+        attacker.flying_duration -= 1
+        if attacker.flying_duration <= 0:
+            attacker.health -= damage(None, attacker, attacker.flying_damage, "smash")
+            attacker.flying_duration = 0
+            if attacker.health <= 0:
+                ateam.dead.add(attacker)
+                ateam.units.discard(attacker)
+                ateam.frontline.discard(attacker)
+                return
+        else:
+            attacker.attacked = True
+            attacker.attack_counter = 0
+            
+
+
     if any(ability for ability in attacker._abilities if ability in ON_TURN_START):
         ateam.dead, dteam.dead = apply_on_turn_start(
             attacker, ateam, dteam, battle
@@ -386,34 +402,31 @@ def melee_attack(
     if not (unit_2.ranged or unit_1.ranged) and (unit_2.towards_ranged):
         unit_2.towards_ranged -= unit_2.speed
 
+    # Checking if they are in range (melee vs. ranged)
+    if (unit_1.ranged and not unit_2.ranged and unit_2.towards_ranged < unit_1.range) or (unit_2.ranged and not unit_1.ranged and unit_1.towards_ranged < unit_2.range):
+        return
+    
+    attack_order = [
+            (unit_1, unit_2, team1, team2),
+            (unit_2, unit_1, team2, team1)
+        ]
+    first = random.choice([1,2])
+    if first == 2 and unit_2.initiative >= unit_1.initiative:
+        attack_order.reverse()
+
     while True:
         # Checking if they are both still alive
         if unit_1.health <= 0 or unit_2.health <= 0:
             break
-
         # Checking if either has attacks left
         if not ((not unit_1.ranged and unit_1.attack_counter) or (not unit_2.ranged and unit_2.attack_counter)):
             break
-
         # Checking if they are on their own team
         if unit_1 not in team1.frontline or unit_2 not in team2.frontline:
             return False
-
-        # Checking if they are in range (melee vs. ranged)
-        if (unit_1.ranged and not unit_2.ranged and unit_2.towards_ranged < unit_1.range) or (unit_2.ranged and not unit_1.ranged and unit_1.towards_ranged < unit_2.range):
-            break
-
         # Loading next attacks
         unit_1.attack_readiness += unit_1.attack_ratio + unit_1.initiative if unit_1.attacked == 0 else unit_1.attack_ratio
         unit_2.attack_readiness += unit_2.attack_ratio + unit_2.initiative if unit_2.attacked == 0 else unit_2.attack_ratio
-
-        attack_order = [
-            (unit_1, unit_2, team1, team2),
-            (unit_2, unit_1, team2, team1)
-        ]
-        first = random.choice([1,2])
-        if first == 2 and unit_2.initiative >= unit_1.initiative:
-            attack_order.reverse()
 
         for attacker, defender, ateam, dteam in attack_order:
             if attacker.attack_readiness - attacker.has_attacked >= 0.5:
@@ -565,10 +578,10 @@ def simulate_battle(
     broke = False
 
     while war is True:
-        for unit in team1.units:
-            if (unit.power < 1 or unit.accuracy < 1) and not broke:
-                #input(f"This May Be Broken\nRound {battle.round_num}")
-                broke = True
+        # for unit in team1.units:
+        #     if (unit.power < 1 or unit.accuracy < 1) and not broke:
+        #         #input(f"This May Be Broken\nRound {battle.round_num}")
+        #         broke = True
         if unit_titles:
             creature_battle_sounds(team1.units)
             creature_battle_sounds(team2.units)

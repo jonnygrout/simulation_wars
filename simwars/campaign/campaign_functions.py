@@ -784,7 +784,7 @@ def gamble(team):
 
             elif reward == "unit":
                 ava = team.nation_2
-                ava = powerful_aligned_units.get(ava)
+                ava = powerful_aligned_units.get(ava, ['Beorn', 'GreatEagle'])
                 unit = random.choice(ava)
                 team.units.add(crereturn(unit))
                 print(f"You recruit a {unit}!")

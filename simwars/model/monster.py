@@ -205,46 +205,54 @@ def inherit(creature: str, data: dict[str, dict]) -> dict:
 
     return cre
 
+TAGS_BY_UNIT = defaultdict(list)
+
 def tagger(unit):
+    if unit.base_name in TAGS_BY_UNIT:
+        unit.tags.update(TAGS_BY_UNIT[unit.base_name])
+        return
+    tags_to_add = set()
     for tag, units in tags.items():
         if unit.id in units:
             if "heavy" in tag:
-                unit.tags.add("heavy")
+                tags_to_add.add("heavy")
             if "light" in tag:
-                unit.tags.add("light")
+                tags_to_add.add("light")
             if "medium" in tag:
-                unit.tags.add("medium")
-            unit.tags.add(tag)
+                tags_to_add.add("medium")
+            tags_to_add.add(tag)
     name = unit.base_name.lower()
     if any(word in name for word in SPEARMAN):
-        unit.tags.add("spearman")
+        tags_to_add.add("spearman")
     if any(word in name for word in SWORDSMAN):
-        unit.tags.add("swordsman")
+        tags_to_add.add("swordsman")
     if any(word in name for word in AXEMAN):
-        unit.tags.add("axeman")
+        tags_to_add.add("axeman")
     if any(word in name for word in PIKEMAN):
-        unit.tags.add("pikeman")
+        tags_to_add.add("pikeman")
     if any(word in name for word in CROSSBOWMAN):
-        unit.tags.add("crossbowman")
+        tags_to_add.add("crossbowman")
     elif any(word in name for word in ARCHER):
-        unit.tags.add("archer")
+        tags_to_add.add("archer")
     if any(word in name for word in CAVALRY):
         if unit.ranged:
-            unit.tags.add("ranged cavalry")
+            tags_to_add.add("ranged cavalry")
         else:
-            unit.tags.add("charge cavalry")
+            tags_to_add.add("charge cavalry")
     if any(word in name for word in SHIELD):
-        unit.tags.add("shieldbearer")
+        tags_to_add.add("shieldbearer")
     if unit.inherits in ["Troll", "BlackBeast", "WildBeasts"] or "mumakil" in name:
-        unit.tags.add("beast")
+        tags_to_add.add("beast")
     if any(unit._abilities.get(y, 0) >= 1 for y in unit._abilities if y in commanding_abilities) or "captain" in name:
-        unit.tags.add("commander")
+        tags_to_add.add("commander")
     if unit.top_inherits in ["Orc", "Elf", "Dwarf", "Westron Man", "Southrons", "Eorlingas", "BlackNumenorean"] and ("Champion" in unit.name or ((unit.value+(unit.level-1)*unit.value/5)*(0.8 if unit.ranged else 1)) > cre_dict[base_units.get(unit.inherits, "Monster")]["value"]*1.85) and unit.value > 120:
-        unit.tags.add("elite")
+        tags_to_add.add("elite")
     if unit.is_hero or unit.base_name in HEROES_SHORT:
-        unit.tags.add("hero")
+        tags_to_add.add("hero")
     if any(word in name for word in SIEGE):
-        unit.tags.add("siege")
+        tags_to_add.add("siege")
+    TAGS_BY_UNIT[unit.base_name] = tags_to_add
+    unit.tags.update(tags_to_add)
 
 def remove_accents(text):
     normalized = unicodedata.normalize("NFKD", text)
@@ -322,6 +330,8 @@ class Monster:
     burn_duration: int = 0
     poison_damage: int = 0
     poison_duration: int = 0
+    flying_damage: int = 0
+    flying_duration: int = 0
     total_kills: int = 0
     battle_damage: int = 0
     next_shift: int = 0
@@ -355,6 +365,7 @@ class Monster:
 
 
     def __post_init__(self):
+        
         self.targeted_list = []
         if not self.template_unit:
             self.health = round(random.uniform(self.health*0.9, self.health*1.1))
@@ -390,9 +401,10 @@ class Monster:
 
         if not self.display_name:
             self.display_name = self.name
-
         if not self.base_name:
             self.base_name = self.name
+        if self.base_name == "Szeth":
+            self.stormlight = 10
 
         self.synergies = get_synergy_bonus(self)
 
@@ -428,7 +440,7 @@ class Monster:
             self.xp -= self.xp_to_next()
             level_up(self, num_unit, num_unit < 500 and print_text, auto_choose)
             tagger(self)
-            self.level_value += self.value / 10 + 20 if self.level % 4 != 0 else self.value / 8 + 40
+            self.level_value += (self.value / 100) * 60 if self.raw_value <= 300 else (self.value / 100) * 20
 
     def xp_to_next(self):
         return (

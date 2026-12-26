@@ -6,10 +6,8 @@ from simwars.ui.team_ui import team_ui
 import sys
 
 # print(final_creatures_list)
-
-team_ui(100000, new_try=False)
-team_ui(100000, new_try=False)
-# battlesetup(set(), 120, set(), 120, narration=True, pause=True, extended_stats=True, sleep=1, plot=True, immediate_show=True, titles=True, audio_level=2)
+random.seed(0)
+battlesetup(teamadd(set(), {"MagnifiedOne": 300}), 0, teamadd(set(), {"HighElfSwords": 1000}), 0, narration=True, pause=False, extended_stats=True, sleep=0, plot=False, immediate_show=True, titles=True, audio_level=2)
 
 # with open(DATA_DIR / "gamestages.json") as cre_file:
 #     gamestages = json.load(cre_file)

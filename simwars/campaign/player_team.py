@@ -10,7 +10,7 @@ import random
 import math
 import sys
 from simwars.campaign.items import item_functions, region_items
-from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, gamble, rest_stop, shop, relic, merchant, training, scout, units_scout
+from simwars.campaign.campaign_functions import personal_shrine, recruitment, shrine, fire_units, gamble, rest_stop, shop, relic, merchant, training, scout, units_scout
 from simwars.sounds.sound_manager import buy_oliphaunt, pause_background
 import simwars.sounds.sound_manager as sound_manager
 
@@ -307,6 +307,7 @@ class PlayerTeam:
         self.invested = round(1.3*self.invested)
 
         self.heal_army(True)
+        fire_units(self)
         self.random_event(better_ones=True)
 
         if random.random() < 0.1+region_number/8 and possible_items:
@@ -578,7 +579,7 @@ class PlayerTeam:
     def random_event(self, number_of_events=1, better_ones=False, scenario=False, specific_event=None, not_relic=False):
         for event_num in range(number_of_events):
             if specific_event:
-                event_func = globals()[specific_event]()
+                event_func = globals()[specific_event](self)
             else:
                 event_func = random.choices(worse, weights=[side_bonus_dict[x] for x in worse])[0]
                 if better_ones:
